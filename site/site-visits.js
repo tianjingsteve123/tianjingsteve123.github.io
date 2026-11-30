@@ -11,23 +11,33 @@
   const date = Object.fromEntries(dateParts.map(({ type, value }) => [type, value]));
   const today = `${date.year}-${date.month}-${date.day}`;
   const counts = new Intl.NumberFormat('en');
-  const endpoint = `https://abacus.jasoncameron.dev/hit/${site}`;
+  const endpoint = 'https://abacus.jasoncameron.dev';
 
-  async function countVisit(key, output) {
+  async function requestCount(action, key) {
     try {
-      const response = await fetch(`${endpoint}/${key}`, {
+      const response = await fetch(`${endpoint}/${action}/${site}/${key}`, {
         cache: 'no-store',
         credentials: 'omit',
         referrerPolicy: 'no-referrer'
       });
-      if (!response.ok) return;
+      if (!response.ok) return null;
       const { value } = await response.json();
-      if (Number.isSafeInteger(value) && value >= 0) output.textContent = counts.format(value);
+      return Number.isSafeInteger(value) && value >= 0 ? value : null;
     } catch {
-      // Keep the count unavailable when the service cannot be reached.
+      return null;
     }
   }
 
-  countVisit('homepage-total', document.querySelector('[data-total-visits]'));
-  countVisit(`homepage-day-${today}`, document.querySelector('[data-today-visits]'));
+  async function countVisit(key, output) {
+    // A failed response may follow a successful increment. Read without adding another hit.
+    const value = await requestCount('hit', key) ?? await requestCount('get', key);
+    if (value !== null) output.textContent = counts.format(value);
+  }
+
+  async function updateCounts() {
+    await countVisit('homepage-total', document.querySelector('[data-total-visits]'));
+    await countVisit(`homepage-day-${today}`, document.querySelector('[data-today-visits]'));
+  }
+
+  updateCounts();
 })();
