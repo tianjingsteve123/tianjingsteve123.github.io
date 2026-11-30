@@ -28,15 +28,19 @@
     }
   }
 
-  async function countVisit(key, output) {
-    // A failed response may follow a successful increment. Read without adding another hit.
-    const value = await requestCount('hit', key) ?? await requestCount('get', key);
-    if (value !== null) output.textContent = counts.format(value);
+  function showCount(selector, value) {
+    if (value !== null) document.querySelector(selector).textContent = counts.format(value);
   }
 
   async function updateCounts() {
-    await countVisit('homepage-total', document.querySelector('[data-total-visits]'));
-    await countVisit(`homepage-day-${today}`, document.querySelector('[data-today-visits]'));
+    const totalKey = 'homepage-total';
+    const todayKey = `homepage-day-${today}`;
+    const total = await requestCount('hit', totalKey);
+
+    // Count today only after the total increment is confirmed. Read uncertain hits without repeating them.
+    showCount('[data-total-visits]', total ?? await requestCount('get', totalKey));
+    const daily = total === null ? null : await requestCount('hit', todayKey);
+    showCount('[data-today-visits]', daily ?? await requestCount('get', todayKey));
   }
 
   updateCounts();
