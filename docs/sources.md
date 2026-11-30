@@ -61,11 +61,15 @@ Both videos were captured from their actual browser-rendered canvases at
 invented molecular coordinates or new scientific run was used. Source licences
 and third-party notices remain alongside the demos.
 
+The December 2026 home page re-encode retained the original frame size, frame
+rate and duration. Both previews scored above 0.996 full-frame SSIM against
+the previous site encodes.
+
 | Homepage asset | SHA-256 |
 | --- | --- |
-| RFD4 loop | `3b44a579163e471bda5eac7eb8e1336ce89cbf17be9f811bc2dc8aafcd96bda5` |
+| RFD4 loop | `02c9bc3c951f1dcd05c101ba3fde4490ea7e74aa2555d98e15c40088ef62a064` |
 | RFD4 poster | `4ad1c8437016aa5e250aa40fed8cb9a6c41df93694cb1f516f711af9038aca27` |
-| cuPotential loop | `fab51c3b882e67b7b3c34b2ff7218cd15e9005e8fbee2d9685dbb37415f6d069` |
+| cuPotential loop | `61c9d860f93cda2d38566b38c1a43458c07f28d6ec639a4ac428f7d1a4dc08a5` |
 | cuPotential poster | `85eb75cb2638dca1da8cbb36c4e20e5088efeecca7681fc85cf70e11dfc147bb` |
 
 ### Reading layout

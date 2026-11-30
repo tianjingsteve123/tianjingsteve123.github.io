@@ -4,7 +4,6 @@
   const hint = music.querySelector('[data-music-hint]');
   const track = `https://api.soundcloud.com/tracks/${embed.dataset.musicEmbed}`;
   const playerOptions = {
-    auto_play: true,
     visual: false,
     show_comments: false,
     show_teaser: false,
@@ -12,6 +11,29 @@
   };
   let widgetApi;
   let releaseControls;
+  let panelWasToggled = false;
+
+  async function allowsAudibleAutoplay() {
+    if (typeof navigator.getAutoplayPolicy === 'function') {
+      try {
+        return navigator.getAutoplayPolicy('mediaelement') === 'allowed';
+      } catch {
+        // Some browsers only support querying policy for a specific element.
+      }
+    }
+
+    // Four milliseconds of silent PCM with muting left off tests the media policy locally.
+    const silentWave = 'UklGRmQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA';
+    const probe = new Audio(`data:audio/wav;base64,${silentWave}`);
+    try {
+      await probe.play();
+      return true;
+    } catch {
+      return false;
+    } finally {
+      probe.pause();
+    }
+  }
 
   function loadWidgetApi() {
     if (widgetApi) return widgetApi;
@@ -38,41 +60,34 @@
     return widgetApi;
   }
 
-  async function enablePlaybackControls(player, playerUrl) {
-    const startup = new AbortController();
-    let play;
+  async function enablePlaybackControls(player, playerUrl, autoplay) {
     let unbindControls;
     let repeatTimer;
     const hintTimer = setTimeout(() => { hint.hidden = false; }, 2500);
 
-    function stopPendingStart() {
-      startup.abort();
+    function hideHint() {
       clearTimeout(hintTimer);
       hint.hidden = true;
     }
 
-    document.addEventListener('click', event => {
-      if (event.isTrusted && music.open && !music.contains(event.target)) play?.();
-    }, { capture: true, signal: startup.signal });
+    function playerIsOpen() {
+      return music.open && player.isConnected;
+    }
 
     releaseControls = () => {
-      stopPendingStart();
+      hideHint();
       clearTimeout(repeatTimer);
       unbindControls?.();
     };
 
     try {
       const Widget = await loadWidgetApi();
-      if (!player.isConnected) return;
+      if (!playerIsOpen()) return;
 
       // Install the API's message listener before the frame can send READY.
       player.src = playerUrl;
       const widget = Widget(player);
       const { READY, PLAY_PROGRESS, FINISH } = Widget.Events;
-
-      function playerIsOpen() {
-        return music.open && player.isConnected;
-      }
 
       function resumeAfterFinish() {
         if (!playerIsOpen()) return;
@@ -83,10 +98,11 @@
           widget.getPosition(position => {
             if (position !== 0 || !playerIsOpen()) return;
             widget.isPaused(paused => {
-              if (!paused || !playerIsOpen()) return;
+              if (!paused || !playerIsOpen() || document.hidden) return;
               // Reinitializing the track recovers a player left paused at zero.
               widget.load(track, {
                 ...playerOptions,
+                auto_play: true,
                 callback: () => {
                   if (playerIsOpen()) widget.play();
                 }
@@ -98,19 +114,18 @@
 
       widget.bind(PLAY_PROGRESS, ({ currentPosition }) => {
         if (!(currentPosition > 0)) return;
-        stopPendingStart();
+        hideHint();
         widget.unbind(PLAY_PROGRESS);
       });
       widget.bind(FINISH, () => {
         // A single-track widget resets its position as it finishes.
         if (playerIsOpen()) repeatTimer = setTimeout(resumeAfterFinish, 300);
       });
-      widget.bind(READY, () => {
-        if (startup.signal.aborted || !playerIsOpen()) return;
-        play = () => widget.play();
-        // Try once when the widget is ready, using any activation the browser already granted.
-        if (!document.hidden) play();
-      });
+      if (autoplay) {
+        widget.bind(READY, () => {
+          if (playerIsOpen() && !document.hidden) widget.play();
+        });
+      }
 
       unbindControls = () => {
         widget.unbind(READY);
@@ -119,15 +134,14 @@
       };
     } catch {
       // The native SoundCloud controls remain available.
-      if (player.isConnected) {
+      if (playerIsOpen()) {
         if (!player.hasAttribute('src')) player.src = playerUrl;
-        stopPendingStart();
       }
       widgetApi = undefined;
     }
   }
 
-  function updatePlayer() {
+  function updatePlayer(autoplay = false) {
     if (!music.open) {
       releaseControls?.();
       releaseControls = undefined;
@@ -138,16 +152,31 @@
     if (embed.firstElementChild) return;
 
     const playerUrl = new URL('https://w.soundcloud.com/player/');
-    playerUrl.search = new URLSearchParams({ url: track, ...playerOptions });
+    playerUrl.search = new URLSearchParams({ url: track, ...playerOptions, auto_play: autoplay });
 
     const player = document.createElement('iframe');
     player.title = 'Luv(sic.) pt3 by Nujabes featuring Shing02';
     player.allow = 'autoplay';
     player.referrerPolicy = 'strict-origin-when-cross-origin';
     embed.replaceChildren(player);
-    enablePlaybackControls(player, playerUrl.href);
+    enablePlaybackControls(player, playerUrl.href, autoplay);
   }
 
-  music.addEventListener('toggle', updatePlayer);
-  updatePlayer();
+  music.addEventListener('toggle', () => {
+    panelWasToggled = true;
+    updatePlayer();
+  });
+
+  async function openForDesktopAutoplay() {
+    const desktop = matchMedia('(min-width: 901px) and (pointer: fine)');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    if (!desktop.matches || reducedMotion.matches || document.hidden) return;
+    if (!(await allowsAudibleAutoplay()) || panelWasToggled || music.open || document.hidden) return;
+    if (!desktop.matches || reducedMotion.matches) return;
+
+    music.open = true;
+    updatePlayer(true);
+  }
+
+  openForDesktopAutoplay();
 })();

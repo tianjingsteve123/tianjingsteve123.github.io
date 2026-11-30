@@ -29,9 +29,9 @@ Both source projects live in [digital-bio](https://github.com/tianjingsteve123/d
 
 The homepage uses silent H.264 loops with JPEG posters in `site/assets/demos/`.
 They load and play when visible, pause offscreen or in a hidden tab, and respect
-manual Pause. Reduced motion and JavaScript-free browsing show the posters;
-reduced-motion users can explicitly choose Play. Full interactive links remain
-available below each preview. The combined videos are about 2 MB.
+manual Pause. Reduced-motion users can choose Play. The videos also provide
+native controls when JavaScript is unavailable. Full interactive links remain
+available below each preview. The combined videos are about 0.83 MB.
 
 The RFD4 capture interface and scientific scope are documented in
 [`site/demos/rfd4/PREVIEW.md`](site/demos/rfd4/PREVIEW.md). The separate
