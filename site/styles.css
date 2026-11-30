@@ -113,13 +113,13 @@ h1 { font: 400 clamp(42px, 5.5vw, 68px)/1.08 var(--serif); letter-spacing: -.045
 .about-copy p { margin: 0 0 20px; font-size: 16px; line-height: 1.85; }
 .about-copy > p { max-width: 65ch; }
 .career { margin: 30px 0 0; }
-.career-row { display: grid; grid-template-columns: 120px minmax(0,1fr); gap: 24px; padding-block: 16px; border-top: 1px solid var(--line); }
-.career dt { font: 13px/1.8 var(--sans); color: var(--muted); font-variant-numeric: tabular-nums; }
-.career dd { display: grid; grid-template-columns: 76px minmax(0, 1fr); align-items: start; gap: 15px; margin: 0; font-size: 14px; line-height: 1.8; }
-.career-logo { display: block; width: 76px; height: 48px; object-fit: contain; padding: 7px; border: 1px solid var(--line); border-radius: 3px; background: #fff; }
-.career .company { display: block; font-weight: 600; color: var(--ink); }
-.career .position { color: var(--muted); }
-.career-location { display: block; color: var(--muted); font-size: 13px; }
+.career-row { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 24px; padding-block: 18px; border-top: 1px solid var(--line); }
+.career dt { display: grid; gap: 6px; justify-items: start; font: 13px/1.65 var(--sans); color: var(--muted); font-variant-numeric: tabular-nums; }
+.career dd { margin: 0; font-size: 14px; line-height: 1.65; }
+.career-logo { width: 160px; height: 64px; object-fit: contain; padding: 8px; border: 1px solid var(--line); border-radius: 3px; background: #fff; }
+.career .company { display: block; font-size: 16px; font-weight: 600; }
+.career-location { display: block; color: var(--ink); font-size: 14px; }
+.career .position { display: block; margin-top: 4px; color: var(--muted); }
 .site-footer { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 18px; border-top: 1px solid var(--line); padding-block: 26px 44px; font-size: 12px; color: var(--muted); }
 .site-footer p { margin: 0; }
 .site-footer a { color: var(--muted); }
@@ -156,9 +156,8 @@ h1 { font: 400 clamp(42px, 5.5vw, 68px)/1.08 var(--serif); letter-spacing: -.045
   .preview-label { padding: 14px 16px 25px; }
   .motion-toggle { right: 12px; bottom: 12px; min-height: 40px; }
   .publication h3 { font-size: 21px; }
-  .career-row { grid-template-columns: minmax(0,1fr); gap: 5px; }
-  .career dd { grid-template-columns: 62px minmax(0, 1fr); gap: 12px; }
-  .career-logo { width: 62px; height: 44px; padding: 5px; }
+  .career-row { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .career dt { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .site-footer { padding-block: 24px 32px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
