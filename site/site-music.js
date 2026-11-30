@@ -2,7 +2,7 @@
   const music = document.getElementById('site-music');
   const embed = music.querySelector('[data-music-embed]');
   let widgetApi;
-  let widget;
+  let releaseControls;
 
   function loadWidgetApi() {
     if (widgetApi) return widgetApi;
@@ -21,17 +21,36 @@
     return widgetApi;
   }
 
-  async function enableRepeat(player) {
+  async function enablePlaybackControls(player) {
     try {
       const Widget = await loadWidgetApi();
       if (!player.isConnected) return;
 
-      widget = Widget(player);
+      const widget = Widget(player);
+
+      function stopGestureFallback() {
+        document.removeEventListener('click', startOnNavigation);
+      }
+
+      function startOnNavigation(event) {
+        if (!event.isTrusted || !event.target.closest?.('a[href^="#"]')) return;
+        stopGestureFallback();
+        if (music.open && player.isConnected) widget.play();
+      }
+
+      document.addEventListener('click', startOnNavigation);
+      widget.bind(Widget.Events.PLAY, stopGestureFallback);
       widget.bind(Widget.Events.FINISH, () => {
         if (!music.open || !player.isConnected) return;
         widget.seekTo(0);
         widget.play();
       });
+
+      releaseControls = () => {
+        stopGestureFallback();
+        widget.unbind(Widget.Events.PLAY);
+        widget.unbind(Widget.Events.FINISH);
+      };
     } catch {
       // The native SoundCloud controls remain available.
       widgetApi = undefined;
@@ -40,8 +59,8 @@
 
   function updatePlayer() {
     if (!music.open) {
-      widget?.unbind(window.SC.Widget.Events.FINISH);
-      widget = undefined;
+      releaseControls?.();
+      releaseControls = undefined;
       embed.replaceChildren();
       return;
     }
@@ -64,7 +83,7 @@
     player.allow = 'autoplay';
     player.referrerPolicy = 'strict-origin-when-cross-origin';
     embed.replaceChildren(player);
-    enableRepeat(player);
+    enablePlaybackControls(player);
   }
 
   music.addEventListener('toggle', updatePlayer);
