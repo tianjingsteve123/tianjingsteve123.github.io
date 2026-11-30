@@ -4,7 +4,11 @@ Checked October 4, 2026. These notes document the public claims used in the home
 
 ## Biography and career
 
-[Tianjing Zhang's LinkedIn profile](https://www.linkedin.com/in/tianjing-z-steve/) and profile text supplied by its owner support the displayed role and career titles and dates. The owner supplied the education levels, project descriptions, and the account of his 2018 move into healthcare AI. The Education section lists Northwestern University for graduate studies and Northeastern University (China) for undergraduate studies. The degree titles and enrollment dates are unconfirmed.
+[Tianjing Zhang's LinkedIn profile](https://www.linkedin.com/in/tianjing-z-steve/) and profile text supplied by its owner support the displayed role and career titles and dates. The owner supplied the education levels, project descriptions, and the account of his 2018 move into healthcare AI.
+
+The Education entries follow LinkedIn’s school, degree, and date format. The degree fields and attendance dates come from [Tianjing Zhang’s ResearchGate profile](https://www.researchgate.net/profile/Tianjing-Zhang). His [BIO KOREA 2025 speaker CV](https://www.scribd.com/document/973084314/5-7-i-i-i-i-i-10i-i-i-Bio-Korea-2025-e-i-%25C2%25B5) also lists the degree levels, fields, and graduation years. LinkedIn’s detailed Education section was unavailable for comparison.
+
+The named research workbenches in About use the product names published by their makers. [Claude Science](https://claude.com/product/claude-science) · [Rosalind Workbench](https://openai.com/rosalind/) · [Tencent Healthcare BioNexus](https://developer.cloud.tencent.com/article/2797277)
 
 The owner supplied two additional career records on October 4, 2026: Cedars-Sinai, Research Associate II, 2012–2013, Greater Los Angeles Area, USA, pre-clinical MR imaging research; and Neusoft Medical, Intern, July–September 2009, Shenyang, China, a software engineering project. These support the added biography sentence and timeline rows. No Cedars-Sinai department is inferred. Later MRI publications corroborate collaboration with Cedars-Sinai researchers, but their author affiliations do not establish the earlier employment record.
 
@@ -70,5 +74,8 @@ The owner requested small refinements inspired by engineering blogs. The rendere
 
 ## Images
 
+- `site/assets/education/northwestern-university.png`: official [Northwestern University wordmark](https://www.northwestern.edu/brand/images/vertical-workmark.png).
+- `site/assets/education/northeastern-university-china.png`: official school badge from the [Northeastern University (China) English website](https://english.neu.edu.cn/).
+- `site/assets/about/sport-music.jpg` and `site/assets/about/markets-engineering.jpg`: generated illustrations of the author’s interests.
 - `site/assets/tianjing-zhang.jpg`: the 256 × 256 original portrait from [Tianjing Zhang's public Google Scholar profile photo](https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=bsWjq1UAAAAJ&citpid=5). Identity was checked through the profile's NVIDIA affiliation, name, and matching LinkedIn link, then the image was visually inspected. Reuse of the user's own profile portrait was authorized for this website. LinkedIn's own image could not be retrieved publicly; this is not claimed to be its current hosted photo. No image generation or retouching was used.
 - `site/assets/kilauea.jpg`: USGS / K. Mulliken, July 28, 2026, public domain; reused from the published Kīlauea essay, which contains the original source and detailed media credits. The essay is presented as researched writing without implying a personal visit.
