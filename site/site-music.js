@@ -3,6 +3,8 @@
   const playerSlot = music.querySelector('[data-spotify-player]');
   const track = new URL(music.querySelector('[data-spotify-track]').href);
   track.searchParams.set('theme', '0');
+  const fullTrackDuration = 336_866;
+  const endWindow = 2_000;
 
   async function allowsAudibleAutoplay() {
     // A short silent WAV checks permission without starting the Spotify player.
@@ -23,29 +25,46 @@
       music.querySelector('iframe').title = 'Luv(sic.) pt3 by Nujabes featuring Shing02';
       let previousUpdate;
 
+      function playOnFirstNavigation(event) {
+        if (!event.isTrusted || !event.target.closest?.('a[href^="#"]')) return;
+        document.removeEventListener('click', playOnFirstNavigation);
+        if (music.open && !document.hidden) player.play();
+      }
+
       function pauseWhenClosed() {
-        if (!music.open) player.pause();
+        if (music.open) return;
+        document.removeEventListener('click', playOnFirstNavigation);
+        player.pause();
       }
 
       player.addListener('ready', async () => {
         if (!music.open || document.hidden) return;
         const autoplayAllowed = await allowsAudibleAutoplay();
-        if (autoplayAllowed && music.open && !document.hidden) player.play();
+        if (!music.open || document.hidden) return;
+        if (autoplayAllowed) {
+          player.play();
+        } else {
+          document.addEventListener('click', playOnFirstNavigation);
+        }
       });
 
       player.addListener('playback_update', ({ data: update }) => {
         const previous = previousUpdate;
         previousUpdate = update;
-        if (!previous || previous.isPaused || !update.isPaused || update.isBuffering) return;
+        if (!previous || previous.isPaused || update.isBuffering) return;
         if (!music.open || document.hidden) return;
 
         // The iFrame API reports progress instead of a dedicated ended event.
         const duration = update.duration || previous.duration;
-        const reachedEnd = duration > 0 && update.position >= duration;
-        const resetAtEnd = duration > 0 && update.position === 0 && previous.position >= duration - 2000;
+        if (duration < fullTrackDuration - endWindow || previous.position >= duration) return;
+        const reachedEnd = update.position >= duration;
+        const resetAtEnd = update.isPaused && update.position === 0 && previous.position >= duration - endWindow;
         if (reachedEnd || resetAtEnd) player.restart();
       });
-      player.addListener('playback_started', pauseWhenClosed);
+      player.addListener('playback_started', () => {
+        document.removeEventListener('click', playOnFirstNavigation);
+        pauseWhenClosed();
+      });
       music.addEventListener('toggle', pauseWhenClosed);
     });
   };
