@@ -48,3 +48,28 @@ The RFD4 viewer loaded all six designs. Selecting the second design changed the 
 The cuPotential sample was built from public source with a frozen dependency lockfile and installation scripts disabled. `results.json` exactly matches the committed synthetic `sample.json`; no private results or GPU runtime were accessed. Workbench, Story and Report rendered at 1440px, and play/pause advanced the displayed slider. Workbench also rendered at 800px. At 390px, Report is readable; Workbench displays its own narrow-window notice and Story's scaled text is small. The homepage therefore identifies the workbench as a desktop entry and also provides a direct English sample-report link. Both preserve the visible synthetic-data banner. Page/console errors were empty; the standalone preview's automatic favicon request returned 404 and did not affect the application.
 
 The source and artifact hashes, attribution and licences are recorded in `docs/sources.md` and alongside the demo HTML files. Publication is checked against the resulting commit and public HTML/CSS/demo bytes after the local commit is pushed.
+
+## November 30, 2026: animated homepage previews
+
+The two homepage previews are local silent videos with visible scope labels and
+Play/Pause buttons. Browser checks at 1440, 390 and 320px found no horizontal
+overflow. Both videos decode at 960×600; playback advances, Pause freezes time,
+manual pause survives scrolling away and back, and offscreen previews pause.
+Reduced motion starts with posters and no MP4 request; explicit Play still works.
+The seven publications and seven career records are retained. Existing school
+removal, portrait, Cedars-Sinai record and Kīlauea links are unchanged.
+
+The homepage axe-core 4.12.1 check reports zero violations and two incomplete
+rules requiring manual assessment: contrast over moving video, and video
+captions. The label area has a dark scrim and high-contrast text; controls have
+a dark background and visible focus. Both clips are silent, with no speech or
+audio to caption; visible labels and adjacent project descriptions identify
+their scope. This is targeted validation, not complete WCAG certification.
+
+RFD4's recorded JSON is byte-identical to the upstream artifact. Compact-mode
+tests cover deterministic capture, Pause, reduced motion, visibility gating,
+message origin checks and the original six-design full viewer. The cuPotential
+capture page passes TypeScript and Parcel checks; its documented build reproduces
+the shipped HTML byte-for-byte. Its original full Workbench remains byte-identical
+to the previous release. Both capture pages were inspected at desktop and phone
+sizes; first/last camera states of the cuPotential loop match exactly.

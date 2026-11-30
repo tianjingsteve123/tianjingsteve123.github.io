@@ -8,7 +8,8 @@
   <meta name="description" content="Tianjing Zhang works on developer ecosystems across accelerated AI infrastructure, generative AI, and digital biology at NVIDIA. Explore RFdiffusion4 and cuPotential demos, selected research, and writing.">
   <link rel="canonical" href="https://tianjingsteve123.github.io/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=1643fd78809d">
+  <link rel="stylesheet" href="styles.css?v=25a2fea0e497">
+  <script src="demo-motion.js?v=6de6df8c172e" defer></script>
   <meta property="og:type" content="website">
   <meta property="og:title" content="Tianjing Zhang — Digital Biology & AI">
   <meta property="og:description" content="Developer ecosystems, accelerated AI infrastructure, and digital biology. RFdiffusion4 and cuPotential demos, selected research, and writing.">
@@ -62,19 +63,35 @@
           <ul class="demo-list">
             <li class="demo">
               <h3><a href="demos/rfd4/">RFdiffusion4 / RFD4-Proteina</a></h3>
+              <figure class="demo-preview" aria-label="Animated preview of a recorded backbone design">
+                <video width="960" height="600" muted loop playsinline preload="none" poster="assets/demos/rfd4-poster.jpg" aria-label="A recorded protein backbone denoising trajectory" aria-describedby="rfd4-motion-description" data-demo-video>
+                  <source data-src="assets/demos/rfd4-loop.mp4" type="video/mp4">
+                </video>
+                <figcaption class="preview-label">Backbone design <span>Recorded trajectory</span></figcaption>
+                <p class="sr-only" id="rfd4-motion-description">Silent animation: a disordered backbone changes into a generated design as stored denoising frames play and the camera slowly rotates. The loop ends with a hold on the final structure. Playback timing does not represent physical folding time.</p>
+                <button class="motion-toggle" type="button" aria-label="Play RFD4 animation" aria-pressed="false" hidden><span class="motion-symbol" aria-hidden="true">▶</span> <span data-motion-label>Play</span></button>
+              </figure>
               <p>Rotate six generated protein backbones, replay their denoising trajectories, and inspect geometric quality. A recorded GPU run of a scaled-down reference model trained on synthetic geometry.</p>
-              <p class="demo-note">Run replay · Chinese interface · Best viewed on desktop</p>
+              <p class="demo-note">Recorded run · Interpolated replay, not a physical folding simulation</p>
               <div class="demo-links">
-                <a href="demos/rfd4/">Explore the replay</a>
+                <a href="demos/rfd4/">Explore all six designs (desktop)</a>
                 <a href="https://github.com/tianjingsteve123/digital-bio/tree/main/projects/26-rfd4-proteina">Code &amp; reproduction notes</a>
               </div>
             </li>
             <li class="demo">
-              <h3><a href="demos/cupotential/?lang=en&amp;mode=workbench&amp;autoplay=0">cuPotential × OpenMM</a></h3>
+              <h3><a href="demos/cupotential/?lang=en&amp;mode=workbench&amp;sel=edge%3Acomplex&amp;autoplay=0">cuPotential × OpenMM</a></h3>
+              <figure class="demo-preview" aria-label="Animated preview of the cuPotential complex view">
+                <video width="960" height="600" muted loop playsinline preload="none" poster="assets/demos/cupotential-poster.jpg" aria-label="A synthetic molecular complex with an illustrative ligand transformation" aria-describedby="cupotential-motion-description" data-demo-video>
+                  <source data-src="assets/demos/cupotential-loop.mp4" type="video/mp4">
+                </video>
+                <figcaption class="preview-label">Molecular complex <span>Synthetic sample</span></figcaption>
+                <p class="sr-only" id="cupotential-motion-description">Silent animation: the camera rocks around a synthetic protein–ligand complex while two ligand groups fade between states and back. This illustrates a ligand transformation using sample coordinates, not a molecular dynamics trajectory.</p>
+                <button class="motion-toggle" type="button" aria-label="Play cuPotential animation" aria-pressed="false" hidden><span class="motion-symbol" aria-hidden="true">▶</span> <span data-motion-label>Play</span></button>
+              </figure>
               <p>Explore molecular trajectories, ON/OFF comparisons, and a relative binding free-energy workflow in an interactive workbench, guided story, and report.</p>
               <p class="demo-note">Synthetic sample data · Illustrative values, not measured performance</p>
               <div class="demo-links">
-                <a href="demos/cupotential/?lang=en&amp;mode=workbench&amp;autoplay=0">Open workbench (desktop)</a>
+                <a href="demos/cupotential/?lang=en&amp;mode=workbench&amp;sel=edge%3Acomplex&amp;autoplay=0">Explore the complex (desktop)</a>
                 <a href="demos/cupotential/?lang=en&amp;mode=report&amp;autoplay=0">Read the sample report</a>
                 <a href="https://github.com/tianjingsteve123/digital-bio/tree/main/projects/26-cupotential-openmm-md">Code &amp; setup</a>
               </div>

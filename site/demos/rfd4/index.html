@@ -37,6 +37,14 @@
   Shading: true 3D face normals -> Blinn-Phong + rim light + depth fog.
   Sorting: back-face culling then painter's algorithm.
 -->
+<script>
+// Homepage preview uses the same recorded coordinates and renderer as the full viewer.
+const RFD_PARAMS = new URLSearchParams(location.search);
+const RFD_EMBED = RFD_PARAMS.get("embed") === "1";
+const RFD_CAPTURE = RFD_EMBED && RFD_PARAMS.get("capture") === "1";
+if (RFD_EMBED) document.documentElement.classList.add("preview-mode");
+if (RFD_CAPTURE) document.documentElement.classList.add("capture-mode");
+</script>
 <style>
 :root{
   --bg:#080b0f; --panel:#0e141b; --panel-2:#0b1016; --line:#1a2430; --line-2:#243344;
@@ -278,6 +286,35 @@ header .stamp b{color:var(--ink);font-weight:400}
   #strip{grid-template-columns:repeat(2,1fr)} #strip figure:nth-child(3){display:none} }
 @media (max-width:1040px){ main{grid-template-columns:230px 1fr} .rail.right{display:none}
   header .stamp{display:none} }
+/* Compact, accessible preview. The full scientific viewer retains its layout. */
+.preview-mode #app{display:block;height:100dvh}
+.preview-mode #app>header,.preview-mode .rail,.preview-mode #sstrip,
+.preview-mode #transport,.preview-mode #strip,.preview-mode #viewport>.ov,
+.preview-mode #shot{display:none}
+.preview-mode main{display:block;height:100%}
+.preview-mode #stage{height:100%;grid-template-rows:minmax(0,1fr) auto}
+.preview-mode #scene{pointer-events:none;cursor:default}
+.preview-heading{position:absolute;z-index:1;top:15px;left:18px;right:18px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  color:#d5e1ec;font:11px/1.5 var(--mono);letter-spacing:.08em}
+.preview-heading select{flex:none;width:144px;min-height:34px;color:#d5e1ec;
+  border-color:#344454;background:#101820;font-size:11px;letter-spacing:0}
+.preview-transport{padding:12px 18px 10px;border-top:1px solid #25313e;background:#0d141c}
+.preview-controls{display:flex;align-items:center;gap:14px}
+.preview-controls button{min-width:68px;min-height:38px;color:#ecf3f9;border-color:#4e667b;background:#182431;font:12px var(--sans)}
+.preview-controls input{width:0;height:22px;accent-color:#9bc75b}
+.preview-controls output{font:11px var(--mono);font-variant-numeric:tabular-nums;color:#c2d1df;min-width:54px;text-align:right}
+.preview-description{margin:5px 0 0;color:#a7b6c4;font:10px/1.5 var(--sans)}
+.preview-mode :focus-visible{outline:2px solid #c1e884;outline-offset:3px}
+.capture-mode #stage{display:block}
+.capture-mode #viewport{height:100%}
+.capture-mode .preview-heading,.capture-mode .preview-transport{display:none}
+@media(max-width:360px){
+  .preview-heading{left:12px;right:12px;font-size:10px;gap:8px}
+  .preview-heading select{width:140px}
+  .preview-transport{padding:9px 12px 8px}
+  .preview-controls{gap:9px}
+}
 </style>
 </head>
 <body>
@@ -513,7 +550,8 @@ function norm(a){const l=Math.hypot(a[0],a[1],a[2])||1;return [a[0]/l,a[1]/l,a[2
 const S={design:0,frame:0,playing:false,yaw:.6,pitch:-.22,zoom:1,autoSpin:true,
   repr:"cartoon",colorMode:"ss",drag:false,lx:0,ly:0,vx:0,vy:0,hover:-1,dirty:true};
 const dg=()=>D.designs[S.design];
-const pts=()=>dg().coords[clamp(S.frame,0,dg().coords.length-1)];
+let previewPoints=null,previewExtent=0;
+const pts=()=>previewPoints||dg().coords[clamp(S.frame,0,dg().coords.length-1)];
 const ssOf=i=>{const s=dg().secondary_structure||"";return s[clamp(i,0,s.length-1)]||"L";};
 
 /* ══════════════════════════════════════════════════════════════════════════
@@ -648,7 +686,7 @@ function draw(){
   const dpr=Math.min(window.devicePixelRatio||1,2);
   const w=scene.clientWidth,h=scene.clientHeight;
   if(!w||!h) return;
-  if(scene.width!==Math.round(w*dpr)){scene.width=Math.round(w*dpr);scene.height=Math.round(h*dpr);}
+  if(scene.width!==Math.round(w*dpr)||scene.height!==Math.round(h*dpr)){scene.width=Math.round(w*dpr);scene.height=Math.round(h*dpr);}
   sctx.setTransform(dpr,0,0,dpr,0,0);
   sctx.fillStyle="#0a0e13"; sctx.fillRect(0,0,w,h);
 
@@ -658,7 +696,7 @@ function draw(){
   let cx=0,cy=0,cz=0; for(const p of P){cx+=p[0];cy+=p[1];cz+=p[2];} cx/=n;cy/=n;cz/=n;
   const C0=P.map(p=>[p[0]-cx,p[1]-cy,p[2]-cz]);
   let ext=0; for(const p of C0) ext=Math.max(ext,Math.hypot(p[0],p[1],p[2]));
-  const fit=Math.min(w,h)*.455/Math.max(ext,.4)*S.zoom;
+  const fit=Math.min(w,h)*(RFD_EMBED?.516:.455)/Math.max(RFD_EMBED?previewExtent:ext,.4)*S.zoom;
 
   const R=p=>rot(p,S.yaw,S.pitch);
   const V=C0.map(R);
@@ -1363,6 +1401,7 @@ $("#dlCif").onclick=()=>saveBlob(`${dg().id}.cif`,
   new Blob([toCIF(dg())],{type:"chemical/x-cif"}));
 window.addEventListener("resize",()=>{charts();contacts();ssStrip();S.dirty=true;});
 document.addEventListener("keydown",e=>{
+  if(RFD_EMBED) return;
   const n=dg().coords.length;
   if(e.key==="ArrowRight"){S.frame=clamp(S.frame+1,0,n-1);syncFrame();}
   else if(e.key==="ArrowLeft"){S.frame=clamp(S.frame-1,0,n-1);syncFrame();}
@@ -1389,10 +1428,114 @@ function tick(now){
   requestAnimationFrame(tick);
 }
 
+
+/**
+ * A 12-second editorial replay, not molecular dynamics or a folding prediction.
+ * Coordinates are linearly interpolated between recorded frames by flow time t.
+ * The camera scale is fixed per design so contraction remains visible.
+ */
+function startPreview(){
+  document.documentElement.lang="en";
+  document.title="RFD4 — recorded denoising replay";
+  scene.setAttribute("role","img");
+  scene.setAttribute("aria-label","A recorded protein backbone denoising trajectory, interpolated for playback");
+  const heading=document.createElement("div");
+  heading.className="preview-heading";
+  heading.innerHTML='<span>RFD4 REPLAY</span><select aria-label="Protein design">'+D.designs.map((d,i)=>`<option value="${i}">Design ${String(i+1).padStart(2,"0")}</option>`).join("")+"</select>";
+  $("#viewport").append(heading);
+  const transport=document.createElement("div");
+  transport.className="preview-transport";
+  transport.innerHTML='<div class="preview-controls"><button type="button" id="preview-play">Play</button><input id="preview-scrub" type="range" min="0" max="1" step="0.01" value="0" aria-label="Flow time in recorded denoising replay"><output id="preview-time" for="preview-scrub">t 0.00</output></div><p class="preview-description">Recorded frames · interpolated playback · not physical time</p>';
+  $("#stage").append(transport);
+  const play=$("#preview-play"),scrub=$("#preview-scrub"),time=$("#preview-time");
+  const motion=matchMedia("(prefers-reduced-motion: reduce)");
+  const duration=12000;
+  let requested=RFD_PARAMS.get("autoplay")!=="0"&&!motion.matches;
+  let visible=window.parent===window,clock=requested?0:8500,raf=0,last=0,lastDraw=0;
+  const active=()=>requested&&visible&&!document.hidden;
+
+  function measureExtent(){
+    previewExtent=0;
+    for(const frame of dg().coords){
+      const center=[0,0,0];
+      for(const p of frame) for(let k=0;k<3;k++) center[k]+=p[k]/frame.length;
+      for(const p of frame) previewExtent=Math.max(previewExtent,Math.hypot(...p.map((v,k)=>v-center[k])));
+    }
+  }
+  function render(ms){
+    const phase=((ms%duration)+duration)%duration;
+    const t=clamp((phase-1500)/7000,0,1),d=dg(),times=d.times;
+    let i=0;
+    while(i<times.length-2&&times[i+1]<t) i++;
+    const u=clamp((t-times[i])/Math.max(times[i+1]-times[i],1e-8),0,1);
+    previewPoints=d.coords[i].map((p,j)=>p.map((v,k)=>lerp(v,d.coords[i+1][j][k],u)));
+    S.frame=u===1?i+1:i;
+    S.yaw=.6+phase*.00012;S.pitch=-.22;S.zoom=1;S.hover=-1;
+    draw();
+    const opacity=phase<500?phase/500:phase>11500?(12000-phase)/500:1;
+    if(opacity<1){
+      sctx.fillStyle=`rgba(10,14,19,${1-opacity})`;
+      sctx.fillRect(0,0,scene.clientWidth,scene.clientHeight);
+    }
+    scrub.value=t;
+    scrub.setAttribute("aria-valuetext",`Flow time ${t.toFixed(2)}; recorded denoising replay`);
+    time.textContent=`t ${t.toFixed(2)}`;
+  }
+  function updateButton(){
+    play.textContent=requested?"Pause":"Play";
+    play.setAttribute("aria-label",requested?"Pause denoising replay":"Play denoising replay");
+  }
+  function stopLoop(){
+    if(raf) cancelAnimationFrame(raf);
+    raf=0;last=0;lastDraw=0;
+  }
+  function animate(now){
+    raf=0;
+    if(!active()){last=0;return;}
+    if(last) clock=(clock+Math.min(now-last,100))%duration;
+    last=now;
+    if(!lastDraw||now-lastDraw>=1000/30){render(clock);lastDraw=now;}
+    raf=requestAnimationFrame(animate);
+  }
+  function reconcile(){
+    updateButton();
+    if(active()){if(!raf) raf=requestAnimationFrame(animate);}
+    else stopLoop();
+  }
+  function pause(){requested=false;reconcile();}
+  play.onclick=()=>{requested=!requested;reconcile();};
+  scrub.oninput=()=>{pause();clock=1500+Number(scrub.value)*7000;render(clock);};
+  heading.querySelector("select").onchange=e=>{
+    S.design=Number(e.target.value);measureExtent();clock=requested?0:8500;render(clock);
+  };
+  document.addEventListener("keydown",e=>{
+    if(e.code!=="Space"||e.target.closest("button,input,select,a")) return;
+    e.preventDefault();play.click();
+  });
+  document.addEventListener("visibilitychange",reconcile);
+  window.addEventListener("message",e=>{
+    if(e.origin!==location.origin||e.source!==parent||e.data?.type!=="demo-visibility"||typeof e.data.visible!=="boolean") return;
+    visible=e.data.visible;reconcile();
+  });
+  motion.addEventListener("change",e=>{if(e.matches) pause();});
+  window.addEventListener("resize",()=>render(clock));
+  // A deterministic render interface for the homepage video export. renderAt
+  // freezes the live clock; it does not alter or export the source coordinates.
+  window.rfd4Preview=Object.freeze({
+    duration,
+    renderAt(ms){pause();clock=Number(ms)||0;render(clock);},
+    play(){requested=true;reconcile();},
+    pause,
+    getState(){return{clock,requested,visible,active:active(),frame:S.frame,design:S.design};}
+  });
+  measureExtent();render(clock);reconcile();
+  if(parent!==window) parent.postMessage({type:"demo-ready"},location.origin);
+}
+
 statics(); oosPanel(); renderList();
 S.frame=dg().coords.length-1;
 syncDesign();
-requestAnimationFrame(tick);
+if(RFD_EMBED) startPreview(); else requestAnimationFrame(tick);
 </script>
 </body>
 </html>

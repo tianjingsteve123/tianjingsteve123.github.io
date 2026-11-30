@@ -4,7 +4,7 @@ An English personal homepage for [tianjingsteve123.github.io](https://tianjingst
 
 ## Edit and preview
 
-The complete site is in `site/`. Edit `site/index.html` for biography, demos, research, and writing; edit `site/styles.css` for the homepage layout. The homepage requires no build step or JavaScript dependency. The two interactive demos are self-contained HTML artifacts served from `site/demos/`.
+The complete site is in `site/`. Edit `site/index.html` for biography, demos, research, and writing; edit `site/styles.css` for the homepage layout. The homepage requires no build step or JavaScript dependency. A small `demo-motion.js` controls the two local animation previews. The full interactive demos are self-contained HTML artifacts served from `site/demos/`.
 
 ```sh
 python3 -m http.server 8862 --directory site --bind 127.0.0.1
@@ -24,3 +24,28 @@ The Kīlauea essay remains in its separate repository. Its existing English and 
 - [cuPotential × OpenMM](https://tianjingsteve123.github.io/demos/cupotential/?lang=en&mode=workbench&autoplay=0): a Workbench, Story and Report built exclusively from the project's public synthetic sample. Its values are illustrative and do not report measured performance.
 
 Both source projects live in [digital-bio](https://github.com/tianjingsteve123/digital-bio). The exact source revision, data scope and notices are recorded in [sources](docs/sources.md). The Pages workflow publishes the already-built files; it does not run training, simulations, benchmarks or the demo frontend build.
+
+## Homepage animations
+
+The homepage uses silent H.264 loops with JPEG posters in `site/assets/demos/`.
+They load and play when visible, pause offscreen or in a hidden tab, and respect
+manual Pause. Reduced motion and JavaScript-free browsing show the posters;
+reduced-motion users can explicitly choose Play. Full interactive links remain
+available below each preview. The combined videos are about 2 MB.
+
+The RFD4 capture interface and scientific scope are documented in
+[`site/demos/rfd4/PREVIEW.md`](site/demos/rfd4/PREVIEW.md). The separate
+cuPotential capture source, fixed upstream version and reproducible build are in
+[`site/demos/cupotential/preview-source/`](site/demos/cupotential/preview-source/).
+Capture each renderer at 960×600, sample `renderAt(frame * 1000 / 30)` for 360
+RFD4 frames or 480 cuPotential frames, and save the canvas as numbered PNGs.
+Encode with FFmpeg:
+
+```sh
+ffmpeg -framerate 30 -i frames/%04d.png -c:v libx264 -preset slow -crf 20 \
+  -pix_fmt yuv420p -movflags +faststart -an loop.mp4
+```
+
+The RFD4 poster is frame 255; the cuPotential poster is frame 120. Preview
+timing is editorial; neither animation establishes physical folding, measured
+performance or experimental validity. Preserve the visible scope labels.

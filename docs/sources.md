@@ -33,6 +33,39 @@ The cuPotential frontend was built in an isolated checkout using the fixed depen
 
 ## Layout references
 
+### Homepage animation adaptations — November 30, 2026
+
+The homepage now uses rendered loops rather than embedding both complete
+applications. The source JSON remains unchanged. The RFD4 viewer has an added
+English compact/capture mode; its original upstream source hash above is a
+provenance reference, not the hash of the adapted file. The adaptation directly
+interpolates the 36 recorded frames of the first 96-residue design, uses a fixed
+camera scale, and renders a 12-second loop with introductory and final holds.
+It is a replay of the reference model, not a molecular-dynamics trajectory or
+validation of foldability. The six-design full viewer remains available.
+
+The cuPotential homepage loop uses the same Mol* complex renderer and synthetic
+`structures.tyk2_site` input as the public Workbench. Its 16-second cycle rocks
+the camera ±10° while the unique ligand groups fade with λ 0→1→0. This is an
+illustrative transition between synthetic ligand states, not a simulation
+trajectory. The full Workbench file is unchanged; its homepage link now selects
+`sel=edge%3Acomplex`, as requested by the owner. Capture source and a reproducible
+build script are distributed under `site/demos/cupotential/preview-source/`.
+
+Both videos were captured from their actual browser-rendered canvases at
+960×600, 30 fps, then encoded to H.264/yuv420p with no audio. No generative video,
+invented molecular coordinates or new scientific run was used. Source licences
+and third-party notices remain alongside the demos.
+
+| Homepage asset | SHA-256 |
+| --- | --- |
+| RFD4 loop | `3b44a579163e471bda5eac7eb8e1336ce89cbf17be9f811bc2dc8aafcd96bda5` |
+| RFD4 poster | `4ad1c8437016aa5e250aa40fed8cb9a6c41df93694cb1f516f711af9038aca27` |
+| cuPotential loop | `fab51c3b882e67b7b3c34b2ff7218cd15e9005e8fbee2d9685dbb37415f6d069` |
+| cuPotential poster | `85eb75cb2638dca1da8cbb36c4e20e5088efeecca7681fc85cf70e11dfc147bb` |
+
+### Reading layout
+
 The owner requested small refinements inspired by engineering blogs. The rendered pages of [Andrej Karpathy](https://karpathy.ai/), [Simon Willison](https://simonwillison.net/), and [Julia Evans](https://jvns.ca/) were inspected on October 4, 2026. Visible link affordances and constrained reading widths informed subtle underlines on research and essay titles, local text-width caps, and a shorter Background paragraph. The existing warm-paper palette, photograph, numbered sections and static delivery are retained. These references are not an asserted popularity ranking.
 
 ## Images
