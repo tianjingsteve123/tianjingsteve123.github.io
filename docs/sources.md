@@ -4,7 +4,7 @@ Checked October 4, 2026. These notes document the public claims used in the home
 
 ## Biography and career
 
-[Tianjing Zhang's LinkedIn profile](https://www.linkedin.com/in/tianjing-z-steve/) and profile text supplied by its owner support the displayed role, About statement, and career titles and dates. LinkedIn's public page was gated during retrieval. No degree, field of study, education dates, citation totals, awards, or contribution roles were inferred. School information was removed at the owner's request on November 30, 2026.
+[Tianjing Zhang's LinkedIn profile](https://www.linkedin.com/in/tianjing-z-steve/) and profile text supplied by its owner support the displayed role and career titles and dates. The owner supplied the education levels, project descriptions, and the account of his 2018 move into healthcare AI. The Education section lists Northwestern University for graduate studies and Northeastern University (China) for undergraduate studies. The degree titles and enrollment dates are unconfirmed.
 
 The owner supplied two additional career records on October 4, 2026: Cedars-Sinai, Research Associate II, 2012–2013, Greater Los Angeles Area, USA, pre-clinical MR imaging research; and Neusoft Medical, Intern, July–September 2009, Shenyang, China, a software engineering project. These support the added biography sentence and timeline rows. No Cedars-Sinai department is inferred. Later MRI publications corroborate collaboration with Cedars-Sinai researchers, but their author affiliations do not establish the earlier employment record.
 
