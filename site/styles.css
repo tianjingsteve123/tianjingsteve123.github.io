@@ -115,6 +115,9 @@ h1 { font: 400 clamp(42px, 5.5vw, 68px)/1.08 var(--serif); letter-spacing: -.045
 .all-research { margin-top: 21px; font-size: 14px; }
 .about-copy p { margin: 0 0 20px; font-size: 16px; line-height: 1.85; }
 .about-copy > p { max-width: 65ch; }
+.about-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin: 19px 0 24px; }
+.about-gallery img { width: 100%; height: auto; border-radius: 2px; }
+.about-gallery figcaption { grid-column: 1 / -1; color: var(--muted); font-size: 11px; }
 .career { margin: 30px 0 0; }
 .career-row { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 24px; padding-block: 18px; border-top: 1px solid var(--line); }
 .career dt { display: grid; gap: 6px; justify-items: start; font: 13px/1.65 var(--sans); color: var(--muted); font-variant-numeric: tabular-nums; }
