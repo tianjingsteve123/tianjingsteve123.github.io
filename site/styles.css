@@ -103,6 +103,8 @@ h1 { font: 400 clamp(42px, 5.5vw, 68px)/1.08 var(--serif); letter-spacing: -.045
 .publication { display: grid; grid-template-columns: 120px minmax(0, 1fr); align-items: start; gap: 20px; padding-block: 21px; border-top: 1px solid var(--line); }
 .publication:first-child { padding-top: 0; border-top: 0; }
 .paper-thumb { width: 100%; height: auto; aspect-ratio: 50 / 33; border-radius: 3px; background: #101a22; }
+.paper-figure { display: block; }
+.paper-thumb-original { aspect-ratio: auto; background: #fff; border: 1px solid var(--line); }
 .publication h3 { font: 400 21px/1.4 var(--serif); margin: 0 0 10px; max-width: 34em; }
 .publication h3 a { text-decoration: underline; text-decoration-color: #aaa398; }
 .publication h3 a:hover, .story h3 a:hover { text-decoration-color: currentColor; }
