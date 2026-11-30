@@ -119,6 +119,7 @@ h1 { font: 400 clamp(42px, 5.5vw, 68px)/1.08 var(--serif); letter-spacing: -.045
 .career-logo { display: block; width: 76px; height: 48px; object-fit: contain; padding: 7px; border: 1px solid var(--line); border-radius: 3px; background: #fff; }
 .career .company { display: block; font-weight: 600; color: var(--ink); }
 .career .position { color: var(--muted); }
+.career-location { display: block; color: var(--muted); font-size: 13px; }
 .site-footer { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 18px; border-top: 1px solid var(--line); padding-block: 26px 44px; font-size: 12px; color: var(--muted); }
 .site-footer p { margin: 0; }
 .site-footer a { color: var(--muted); }
