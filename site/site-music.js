@@ -2,6 +2,14 @@
   const music = document.getElementById('site-music');
   const embed = music.querySelector('[data-music-embed]');
   const hint = music.querySelector('[data-music-hint]');
+  const track = `https://api.soundcloud.com/tracks/${embed.dataset.musicEmbed}`;
+  const playerOptions = {
+    auto_play: true,
+    visual: false,
+    show_comments: false,
+    show_teaser: false,
+    color: '#a4482c'
+  };
   let widgetApi;
   let releaseControls;
 
@@ -66,21 +74,26 @@
         return music.open && player.isConnected;
       }
 
-      function resumeAfterFinish(allowRetry) {
+      function resumeAfterFinish() {
         if (!playerIsOpen()) return;
         widget.play();
 
-        if (allowRetry) {
-          repeatTimer = setTimeout(() => {
-            if (!playerIsOpen()) return;
-            widget.getPosition(position => {
-              if (position !== 0 || !playerIsOpen()) return;
-              widget.isPaused(paused => {
-                if (paused) resumeAfterFinish(false);
+        repeatTimer = setTimeout(() => {
+          if (!playerIsOpen()) return;
+          widget.getPosition(position => {
+            if (position !== 0 || !playerIsOpen()) return;
+            widget.isPaused(paused => {
+              if (!paused || !playerIsOpen()) return;
+              // Reinitializing the track recovers a player left paused at zero.
+              widget.load(track, {
+                ...playerOptions,
+                callback: () => {
+                  if (playerIsOpen()) widget.play();
+                }
               });
             });
-          }, 1600);
-        }
+          });
+        }, 1600);
       }
 
       widget.bind(PLAY_PROGRESS, ({ currentPosition }) => {
@@ -90,7 +103,7 @@
       });
       widget.bind(FINISH, () => {
         // A single-track widget resets its position as it finishes.
-        if (playerIsOpen()) repeatTimer = setTimeout(() => resumeAfterFinish(true), 300);
+        if (playerIsOpen()) repeatTimer = setTimeout(resumeAfterFinish, 300);
       });
       widget.bind(READY, () => {
         if (startup.signal.aborted || !playerIsOpen()) return;
@@ -125,14 +138,7 @@
     if (embed.firstElementChild) return;
 
     const playerUrl = new URL('https://w.soundcloud.com/player/');
-    playerUrl.search = new URLSearchParams({
-      url: `https://api.soundcloud.com/tracks/${embed.dataset.musicEmbed}`,
-      auto_play: 'true',
-      visual: 'false',
-      show_comments: 'false',
-      show_teaser: 'false',
-      color: '#a4482c'
-    });
+    playerUrl.search = new URLSearchParams({ url: track, ...playerOptions });
 
     const player = document.createElement('iframe');
     player.title = 'Luv(sic.) pt3 by Nujabes featuring Shing02';
