@@ -79,7 +79,7 @@ The owner requested small refinements inspired by engineering blogs. The rendere
 ## Images
 
 - `site/assets/education/northwestern-linkedin.jpg`: purple and white [Academic N](https://www.northwestern.edu/brand/visual-identity/logos-lockups/academic-n/) avatar from [Northwestern University's official LinkedIn page](https://www.linkedin.com/school/northwestern-university/posts/?feedView=all).
-- `site/assets/gallery/`: the author's tennis and café photographs and videos, plus a photograph from his [October Kīlauea visit](https://tianjingsteve123.github.io/kilauea/en/). The gallery's pour-over image is shared with [The Weekend Pour-Over](../site/coffee/index.html).
+- `site/assets/gallery/`: the author's tennis and café photographs and videos. The archived `kilauea-mist.jpg` came from his [October Kīlauea visit](https://tianjingsteve123.github.io/kilauea/en/).
 - `site/assets/education/northeastern-university-china.png`: official school badge from the [Northeastern University (China) English website](https://english.neu.edu.cn/).
 - `site/assets/about/sport-music.jpg` and `site/assets/about/markets-engineering.jpg`: generated illustrations of the author’s interests.
 - The digital biology workbench image was generated with built-in ImageGen. The diagram and panels are illustrative. [Image asset](../site/assets/about/digital-biology-workbench.jpg)
