@@ -1,16 +1,24 @@
 # Tianjing Zhang — personal homepage
 
-An English personal homepage for [tianjingsteve123.github.io](https://tianjingsteve123.github.io/). The warm paper palette, Georgia headings, restrained red accent, numbered sections, and thin rules continue the visual language of the [Kīlauea essay](https://tianjingsteve123.github.io/kilauea/en/).
+An English personal homepage for [tianjingsteve123.github.io](https://tianjingsteve123.github.io/). The homepage is laid out as a lab notebook on a café counter: crema paper, espresso ink, one roasted-copper accent, monospace metadata, numbered sections, and thin rules. It grew out of the visual language of the [Kīlauea essay](https://tianjingsteve123.github.io/kilauea/en/).
 
 ## Edit and preview
 
-The complete site is in `site/`. Edit `site/index.html` for biography, demos, research, and writing; edit `site/styles.css` for the homepage layout. The homepage requires no build step or JavaScript dependency. A small `demo-motion.js` controls the two local animation previews. The full interactive demos are self-contained HTML artifacts served from `site/demos/`.
+The complete site is in `site/`. Edit `site/index.html` for biography, demos, research, and writing; edit `site/styles.css` for the base layout and `site/proposal.css`, which loads after it, for the presentation layer (palette, type scale, masthead, demo frames, and the now-playing bar). The homepage requires no build step or JavaScript dependency. A small `demo-motion.js` controls the two local animation previews. The full interactive demos are self-contained HTML artifacts served from `site/demos/`.
 
 ```sh
 python3 -m http.server 8862 --directory site --bind 127.0.0.1
 ```
 
 Open `http://127.0.0.1:8862/`. Check desktop and mobile before publishing. Commits on `main` deploy the `site/` directory through GitHub Pages.
+
+Local stylesheets, scripts, the favicon, the two demo videos and the two enlargeable paper figures are linked with a `?v=` cache fingerprint: the first 12 hex digits of the file's SHA-256. Recompute it when a file changes, in `site/index.html` and, for `styles.css`, `proposal.css` and `favicon.svg`, also in `site/404.html`:
+
+```sh
+shasum -a 256 site/proposal.css | cut -c1-12
+```
+
+The two paper figures have `-240` and `-360` variants and the two story images have `-640`, `-960` and `-1280` variants next to the originals; the page picks one through `srcset`. The Kīlauea photo also has a `-1644` variant, which stands in for the 2200px original in its `srcset`; the original stays in the tree as the source of the variants. `site/assets/og-card.jpg` is the 1200×630 link-preview card and `site/apple-touch-icon.png` the home-screen icon; both are drawn from the page's own name, role and palette.
 
 ## Editorial sources
 
