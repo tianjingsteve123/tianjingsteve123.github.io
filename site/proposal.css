@@ -1,0 +1,852 @@
+/* ==========================================================================
+   Tianjing Zhang — home page, presentation layer (final)
+
+   Concept: a lab notebook open on the counter of a quiet specialty café.
+     paper      crema page + oat trays (one stock, two shades)      reading
+     ink        espresso text, roasted-copper marks                 annotation
+     the bar    espresso surfaces with a crema edge: the two demo
+                instruments, the now-playing bar, the colophon      instruments
+   Three voices: serif reads, sans explains, mono measures.
+   Two kinds of mark: copper squares and dashes are ink on paper;
+   crema dots and rings are lights on an instrument.
+
+   Loaded after styles.css, so a rule here beats an equally specific rule
+   there at every width. CSS only, system fonts only, no content, nothing
+   hidden — and nothing un-hidden: no rule sets `display` on the player's
+   status hint, so its hidden attribute stays in charge. Screen rules sit
+   inside @media screen; the print sheet in styles.css is touched only by the
+   tokens and by section 16. The two @supports fallbacks at the end of
+   section 17 sit outside @media on purpose.
+
+   The now-playing bar is laid out in three places: section 12 (its parts and
+   the default strip), section 14 (every layout by width, height and pointer,
+   with a table of them) and section 15 (the 44px link on touch screens).
+
+   1 Tokens · 2 Base · 3 Masthead · 4 Hero · 5 Sections and rail · 6 About
+   7 Demos · 8 Writing · 9 Research · 10 Background · 11 Colophon
+   12 Now playing · 13 Page layout by width · 14 Now playing by width
+   15 Pointer, motion, contrast · 16 Print · 17 Adjustments after verification
+   ========================================================================== */
+
+/* ---------- 1. Tokens ----------------------------------------------------- */
+:root {
+  /* One light scheme, and it is the only one. `only` opts the page out of a
+     browser's forced dark mode, which darkens the paper under the multiply-
+     blended portrait and wordmarks and turns them into silhouettes. */
+  color-scheme: light;
+  color-scheme: only light;
+  /* paper: one stock, two shades */
+  --paper: #f5efe4;          /* crema page — the reading surface */
+  --oat: #ebe3d3;            /* one shade deeper — masthead band, trays, mats */
+  --line: #dcd2c0;           /* hairline on paper */
+  --kraft: #d8cbb3;          /* hairline on oat */
+  /* ink */
+  --ink: #2a201b;            /* espresso ink            13.89:1 on paper */
+  --muted: #564b41;          /* second ink               7.40:1 on paper */
+  --accent: #8f4318;         /* roasted copper           6.15:1 on paper */
+  --dot: #857866;            /* dotted entry rules, link underlines (non-text) */
+  --margin-rule: #8f43184d;  /* notebook margin line (decorative) */
+  /* the bar: espresso surfaces */
+  --espresso: #1f1713;       /* instrument housings, now-playing bar, colophon */
+  --espresso-2: #2b211b;     /* hover on espresso */
+  --bar-line: #4a3c32;       /* hairlines and minor ticks on espresso */
+  --bar-tick: #5c4c40;       /* mid ticks on espresso */
+  --bar-tick-2: #7a6857;     /* major ticks on espresso */
+  --bar-dot: #8d7f6d;        /* link underlines on espresso (non-text) */
+  --foam: #f3eadb;           /* text on espresso        14.79:1 */
+  --foam-2: #cfc2ad;         /* second text on espresso 10.06:1 */
+  --crema: #dba76a;          /* the one accent on espresso 8.19:1 */
+  --ticket: #efe7d8;         /* paper label the player sits on */
+  /* focus ring: each surface names its own colour */
+  --focus: var(--accent);
+  /* type: three voices */
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", ui-serif, Georgia, "Songti SC", "Noto Serif CJK SC", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  /* only fixed-width faces here: a CJK glyph falls back per character, so the stack can never land on a proportional face */
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, "JetBrains Mono", Menlo, Consolas, "Roboto Mono", "Noto Sans Mono", "DejaVu Sans Mono", "Liberation Mono", monospace;
+  /* type scale: seven sizes, seven roles */
+  --fs-meta: 12px;                          /* mono: labels, datelines, captions, counters */
+  --fs-ui: 14px;                            /* sans: links, bibliographic lines, byline */
+  --fs-body: 16px;                          /* sans: descriptions */
+  --fs-prose: 17px;                         /* serif: the About essay */
+  --fs-title: 20px;                         /* serif: paper titles, employers, rail names */
+  --fs-head: clamp(22px, 1.75vw, 25px);     /* serif: deck, feature and topic titles */
+  --fs-display: clamp(44px, 6vw, 76px);     /* serif: the name */
+  /* measures (spacing steps used throughout: 4 8 12 16 24 32 40 56 72) */
+  --measure: 608px;          /* reading column for prose */
+  --radius: 2px;             /* the only corner radius; circles are kept for lights and timeline nodes */
+  --gutter: calc((100% - min(100% - clamp(40px, 8vw, 96px), 1040px)) / 2); /* .wrap's side margin, so full-bleed bars sit on the page grid */
+}
+
+@media screen {
+
+/* ---------- 2. Base ------------------------------------------------------- */
+/* overscroll at the top shows the masthead's oat; anchors and focus stop above the
+   closed bar (52px + 20px; section 12 takes over while the bar is open) */
+html { background: var(--oat); scroll-padding-bottom: 72px; }
+body {
+  min-height: 100vh;
+  font: var(--fs-body)/1.65 var(--sans);
+  font-kerning: normal;
+  font-variant-numeric: lining-nums;
+}
+::selection { background: #e6cfa8; color: var(--ink); }
+a { text-decoration-color: var(--dot); }
+a:hover { color: var(--accent); text-decoration-color: currentColor; }
+a:focus-visible, summary:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: var(--radius); }
+.skip-link { --focus: var(--ink); padding: 16px 18px; border-radius: var(--radius); background: var(--ink); color: var(--paper); font: 500 var(--fs-meta)/20px var(--mono); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; }
+.skip-link:hover { color: var(--paper); }
+
+/* The ruler: 8px minor, 40px mid, 80px major ticks plus an end tick. One drawing,
+   three places: under the masthead, under each demo screen, on the colophon's edge. */
+.site-header, .site-footer, .demo-preview {
+  background-image:
+    linear-gradient(var(--tick-1), var(--tick-1)),
+    repeating-linear-gradient(90deg, var(--tick-1) 0 1px, transparent 1px 80px),
+    repeating-linear-gradient(90deg, var(--tick-2) 0 1px, transparent 1px 40px),
+    repeating-linear-gradient(90deg, var(--tick-3) 0 1px, transparent 1px 8px);
+  background-repeat: no-repeat;
+}
+.site-header, .site-footer { background-size: 1px 11px, 100% 11px, 100% 7px, 100% 4px; }
+.site-footer, .demo-preview { --tick-1: var(--bar-tick-2); --tick-2: var(--bar-tick); --tick-3: var(--bar-line); }
+
+/* ---------- 3. Masthead: an oat band with a roaster's stamp ----------------- */
+.site-header {
+  --tick-1: var(--ink);
+  --tick-2: #2a201bbf;
+  --tick-3: #2a201b80;
+  padding-block: 18px 30px;
+  border-bottom: 1px solid var(--ink);
+  background-color: var(--oat);
+  background-position: 100% 100%, 0 100%, 0 100%, 0 100%;
+  box-shadow: 0 0 0 100vmax var(--oat);   /* full-bleed band; the negative inset clips nothing */
+  clip-path: inset(0 -100vmax);
+}
+.monogram {
+  display: inline-grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--ink);
+  box-shadow: inset 0 0 0 3px var(--ink), inset 0 0 0 4px #f5efe499;
+  color: var(--paper);
+  font: italic 400 var(--fs-title)/1 var(--serif);
+  letter-spacing: .01em;
+}
+.monogram:hover { background: var(--paper); box-shadow: inset 0 0 0 3px var(--paper), inset 0 0 0 4px var(--ink); color: var(--ink); }
+.site-nav { gap: 0; font: 500 var(--fs-meta)/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.site-nav a { padding: 11px 18px; border-left: 1px solid var(--kraft); }
+.site-nav a:first-child { border-left: 0; }
+.site-nav a:last-child { padding-right: 0; }
+
+/* ---------- 4. Hero: dateline, name, deck, byline --------------------------- */
+.intro {
+  grid-template-columns: minmax(0, 1fr) 208px;
+  column-gap: 80px;
+  padding-block: clamp(48px, 6vw, 80px) clamp(44px, 4.5vw, 60px);
+}
+.eyebrow {
+  margin: 0 0 24px;
+  font: 500 var(--fs-meta)/1.5 var(--mono);
+  letter-spacing: .08em;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+/* copper square = an ink mark; wrapped lines hang clear of it */
+.intro .eyebrow, .story .eyebrow, .publication .paper-note { padding-left: 17px; text-indent: -17px; }
+.intro .eyebrow::before, .story .eyebrow::before, .publication .paper-note::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 10px;
+  background: var(--accent);
+}
+.intro h1 {
+  margin: 0 0 28px;
+  font: 400 var(--fs-display)/1.02 var(--serif);
+  letter-spacing: -.022em;
+  text-wrap: balance;
+}
+.intro-copy p { margin: 0; }
+.intro-copy .lead { font: 400 var(--fs-head)/1.42 var(--serif); letter-spacing: -.006em; text-wrap: pretty; }
+/* the role is a byline under a hairline, in the explaining voice */
+.intro-copy .role { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: var(--fs-ui); line-height: 1.6; }
+.profile-links { gap: 10px; margin-top: 24px; font: 500 var(--fs-meta)/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.profile-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  text-decoration: none;
+}
+.profile-links a:hover { background: var(--ink); color: var(--paper); }
+/* the portrait is a plate on an oat mat; multiply lets its white backdrop sink into the paper */
+.portrait { padding: 12px; border-top: 1px solid var(--ink); background: var(--oat); }
+.portrait img { width: 100%; height: auto; aspect-ratio: 23 / 27; mix-blend-mode: multiply; filter: contrast(1.03) saturate(.92); }
+
+/* ---------- 5. Sections and the rail ---------------------------------------- */
+.section { padding-block: 40px 56px; border-top: 1px solid var(--ink); }
+.section-heading { align-items: center; gap: 0; }
+.section-heading .number {
+  font: 500 var(--fs-meta)/1 var(--mono);
+  letter-spacing: .08em;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+/* a copper dash follows each number; the unnumbered chapter opens with the same dash */
+.section-heading .number::after, .section-heading h2:first-child::before {
+  content: "";
+  display: inline-block;
+  width: 28px;
+  height: 1px;
+  margin-inline: 10px 12px;
+  vertical-align: middle;
+  background: var(--accent);
+}
+.section-heading h2:first-child::before { margin-inline-start: 0; }
+.section-heading h2 { font: italic 400 var(--fs-title)/1.25 var(--serif); }
+.section-intro { max-width: 36em; margin: 0 0 32px; font: italic 400 var(--fs-prose)/1.6 var(--serif); }
+
+/* ---------- 6. About: set as a column, not a résumé note --------------------- */
+.about-nav {
+  width: fit-content;
+  max-width: 100%;
+  gap: 0;
+  margin-bottom: 40px;
+  padding: 0 14px;
+  border: 0;
+  background: var(--oat);
+  font: var(--fs-meta)/1.4 var(--mono);
+  letter-spacing: .03em;
+}
+.about-nav a { min-height: 40px; margin-inline-end: 14px; padding-inline-end: 14px; border-right: 1px solid var(--kraft); text-decoration: none; }
+.about-nav a:last-child { margin-inline-end: 0; padding-inline-end: 0; border-right: 0; }
+.about-nav a:hover { text-decoration: underline; }
+.about-copy p { margin: 0 0 18px; font: 400 var(--fs-prose)/1.75 var(--serif); text-wrap: pretty; }
+/* One two-line copper initial where the essay begins. It keys on structure
+   (first paragraph after the first topic heading) and on language, never on
+   wording; browsers without initial-letter get the float version. */
+.about-nav + .about-topic > h3 + p:lang(en)::first-letter {
+  float: left;
+  margin: .1em 0 0;   /* no extra gap: the initial sits tight against its word, so the two read as one */
+  color: var(--accent);
+  font: 400 3.5em/.8 var(--serif);
+}
+@supports (initial-letter: 2) or (-webkit-initial-letter: 2) {
+  .about-nav + .about-topic > h3 + p:lang(en)::first-letter {
+    float: none;
+    margin: 0 1px 0 0;
+    font-size: inherit;
+    line-height: inherit;
+    -webkit-initial-letter: 2;
+    initial-letter: 2;
+  }
+}
+.about-topic { max-width: var(--measure); }
+.about-topic + .about-topic, .about-gallery + .about-topic { margin-top: 56px; }
+.about-topic h3 { margin: 0 0 16px; font: 400 var(--fs-head)/1.2 var(--serif); letter-spacing: -.012em; }
+/* each topic opens with the rail's copper dash, so four topics read as four parts of one essay */
+.about-topic h3::before { content: ""; display: block; width: 28px; height: 1px; margin-bottom: 16px; background: var(--accent); }
+/* illustrations are plates in oat trays */
+.about-topic-image { padding: 8px; border-radius: 0; background: var(--oat); }
+.about-gallery { gap: 10px; margin: 40px 0 0; padding: 10px; background: var(--oat); }
+.about-gallery img { border-radius: 0; }
+.about-gallery figcaption, .image-credit { font: var(--fs-meta)/1.5 var(--mono); }
+.about-gallery figcaption { letter-spacing: .08em; text-transform: uppercase; }
+/* the three directions read like entries on a menu board */
+.about-directions { margin: 24px 0 0; padding: 0; list-style: none; font: 400 var(--fs-prose)/1.75 var(--serif); }
+.about-directions li { position: relative; padding: 16px 0 16px 28px; border-top: 1px dotted var(--dot); }
+.about-directions li + li { margin-top: 0; }
+.about-directions li::before { content: ""; position: absolute; left: 2px; top: calc(16px + .875em - 3.5px); width: 7px; height: 7px; background: var(--accent); }
+
+/* ---------- 7. Demos: instruments on the bar -------------------------------- */
+.demo { padding-block: 40px; border-top: 1px dotted var(--dot); }
+.demo h3 { margin: 0 0 18px; font: 400 var(--fs-head)/1.2 var(--serif); letter-spacing: -.012em; }
+.demo > p { max-width: var(--measure); margin: 0 0 14px; }
+/* the caveat is set like a calibration note */
+.demo .demo-note { padding-left: 12px; border-left: 2px solid var(--accent); font: var(--fs-meta)/1.6 var(--mono); letter-spacing: .02em; }
+.demo-links, .story-links { gap: 4px 24px; margin-top: 18px; font-weight: 500; }
+.demo-links a, .story-links a, .all-research a, .site-footer a { display: inline-flex; align-items: center; gap: .6em; min-height: 28px; }
+/* each entry has one primary way in */
+.demo-links a:first-child, .story-links a:first-child { color: var(--accent); text-decoration-color: currentColor; }
+.demo-links a:first-child:hover, .story-links a:first-child:hover { color: var(--ink); }
+/* housing: title strip above the screen, the ruler hanging from its lower edge */
+.demo-preview {
+  --focus: var(--foam);
+  --pad: 6px;
+  display: flex;
+  flex-direction: column;
+  margin: 0 0 22px;
+  padding: 0 var(--pad) 14px;
+  border-radius: var(--radius);
+  background-color: var(--espresso);
+  background-size: 1px 8px, calc(100% - 2 * var(--pad)) 8px, calc(100% - 2 * var(--pad)) 5px, calc(100% - 2 * var(--pad)) 3px;
+  background-position: calc(100% - var(--pad)) calc(100% - 6px), var(--pad) calc(100% - 6px), var(--pad) calc(100% - 9px), var(--pad) calc(100% - 11px);
+}
+.demo-preview video { background: #0b1018; outline: 1px solid #f3eadb24; outline-offset: -1px; }
+/* registration marks in the four corners of the screen */
+.demo-preview::after {
+  content: "";
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  bottom: 14px;
+  aspect-ratio: 8 / 5;
+  padding: 8px;
+  pointer-events: none;
+  --m: #f3eadb80;
+  background:
+    linear-gradient(var(--m), var(--m)) 0 0 / 10px 1px, linear-gradient(var(--m), var(--m)) 0 0 / 1px 10px,
+    linear-gradient(var(--m), var(--m)) 100% 0 / 10px 1px, linear-gradient(var(--m), var(--m)) 100% 0 / 1px 10px,
+    linear-gradient(var(--m), var(--m)) 0 100% / 10px 1px, linear-gradient(var(--m), var(--m)) 0 100% / 1px 10px,
+    linear-gradient(var(--m), var(--m)) 100% 100% / 10px 1px, linear-gradient(var(--m), var(--m)) 100% 100% / 1px 10px;
+  background-repeat: no-repeat;
+  background-origin: content-box;
+}
+.preview-label {
+  position: static;
+  order: -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 10px;
+  padding: 11px 8px;
+  background: none;
+  color: var(--foam);
+  font: 500 var(--fs-meta)/1.4 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+/* crema dot = a light on an instrument */
+.preview-label::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--crema); box-shadow: 0 0 0 3px #dba76a33; }
+.preview-label span { display: inline; margin: 0 0 0 auto; color: var(--foam-2); font-size: var(--fs-meta); letter-spacing: .08em; }
+/* 22px in from the screen's edge, clear of the registration marks */
+.motion-toggle {
+  right: calc(var(--pad) + 22px);
+  bottom: 36px;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid #a8967f;
+  border-radius: var(--radius);
+  background: #1f1713eb;
+  color: var(--foam);
+  font: 500 var(--fs-meta)/1.2 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.motion-toggle:hover { border-color: var(--crema); background: var(--espresso-2); color: var(--crema); }
+.motion-toggle:focus-visible { outline-color: var(--focus); }
+.motion-symbol { font-size: var(--fs-meta); }
+
+/* ---------- 8. Writing: entries with a plate -------------------------------- */
+.story + .story { margin-top: 40px; padding-top: 40px; border-top: 1px dotted var(--dot); }
+.story .story-image { background: var(--oat); }
+.story-image img { height: auto; aspect-ratio: 7 / 4; object-position: 50% 60%; outline: 1px solid #2a201b1f; outline-offset: -1px; }
+.coffee-story .story-image img { object-position: 50% 6%; }
+.story .eyebrow { margin: 20px 0 12px; font-size: var(--fs-meta); }
+.story h3 { margin: 0 0 14px; font: 400 var(--fs-head)/1.2 var(--serif); letter-spacing: -.012em; text-wrap: balance; }
+/* one convention for every serif title that is a link (features, entries, papers):
+   a hairline rule at rest, which darkens on hover and focus */
+.story h3 a, .demo h3 a, .publication h3 a { text-decoration-line: underline; text-decoration-color: var(--dot); text-decoration-thickness: .5px; text-underline-offset: 5px; }
+.story h3 a:hover, .demo h3 a:hover, .publication h3 a:hover,
+.story h3 a:focus-visible, .demo h3 a:focus-visible, .publication h3 a:focus-visible { text-decoration-color: currentColor; }
+/* inline-block keeps the title's underline off the arrow */
+.story h3 .arrow { display: inline-block; padding-left: 4px; font: 400 var(--fs-title)/1 var(--sans); }
+.story p { max-width: 34em; font-size: var(--fs-body); line-height: 1.65; }
+/* a credit is set to a short caption measure under a short rule, like a footnote,
+   so it wraps after a separator at every screen width */
+.image-credit { max-width: 33ch; margin-top: 20px; padding-top: 10px; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums lining-nums; }
+
+/* ---------- 9. Research: a journal contents page ----------------------------- */
+/* text on the margin line, plate on the right — as in About and Writing */
+.publication { grid-template-columns: minmax(0, 1fr) 136px; gap: 32px; padding-block: 24px; border-top: 1px dotted var(--dot); }
+.publication > .paper-thumb, .publication > .paper-figure { grid-area: 1 / 2; }
+.paper-copy { grid-area: 1 / 1; }
+.paper-thumb { border-radius: 0; background: var(--espresso); outline: 1px solid #2a201b33; outline-offset: -1px; }
+/* original figures keep their white ground (restated because .paper-thumb above would
+   otherwise win); revert-layer hands back the ratio from the width/height attributes
+   (styles.css resets it), so they hold their space before loading */
+.paper-thumb-original { padding: 4px; border-color: var(--kraft); background: #fff; outline: 0; aspect-ratio: revert-layer; }
+/* the title is the way to the paper, so it carries the same hairline rule as the
+   other linked titles (section 8); the open leading keeps several ruled lines apart */
+.publication h3 { max-width: 33em; margin: 0 0 8px; font: 400 var(--fs-title)/1.36 var(--serif); letter-spacing: -.004em; text-wrap: pretty; }
+.publication p { line-height: 1.6; font-variant-numeric: tabular-nums lining-nums; }
+/* a note is a copper annotation; only the short preprint type gets a box */
+.publication .paper-note { margin-bottom: 8px; color: var(--accent); font: 500 var(--fs-meta)/1.5 var(--mono); letter-spacing: .03em; }
+.publication .paper-type { display: inline-block; padding: 1px 7px; border: 1px solid var(--accent); border-radius: var(--radius); color: var(--ink); font: var(--fs-meta)/1.4 var(--mono); letter-spacing: .03em; }
+.publication .paper-context { font: var(--fs-meta)/1.6 var(--mono); letter-spacing: .02em; }
+.publication .paper-context a { display: inline-block; padding-block: 4px; }
+.all-research { margin-top: 12px; padding-top: 20px; border-top: 1px dotted var(--dot); font-weight: 500; }
+
+/* ---------- 10. Background: a timeline ---------------------------------------- */
+.career { margin: 0; }
+.career-row, .education li { position: relative; grid-template-columns: 168px minmax(0, 1fr); gap: 24px; padding-block: 22px; border-top: 1px dotted var(--dot); }
+.career-row:first-child { padding-top: 0; border-top: 0; }
+.career dt { gap: 10px; font: var(--fs-meta)/1.5 var(--mono); letter-spacing: .04em; font-variant-numeric: tabular-nums lining-nums; }
+.career dt span { order: -1; }
+.career dd { line-height: 1.6; }
+/* wordmarks are printed into the paper in one ink; a row's own colours return on hover or press */
+.career-logo {
+  width: 150px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  object-position: left center;
+  filter: grayscale(1) contrast(1.08);
+  mix-blend-mode: multiply;
+}
+.career-row:hover .career-logo, .career-row:active .career-logo, .education li:hover .career-logo, .education li:active .career-logo { filter: none; }
+.career .company, .education li strong { display: block; font: 400 var(--fs-title)/1.3 var(--serif); letter-spacing: -.004em; }
+.career-location { margin-top: 2px; color: var(--muted); font: var(--fs-meta)/1.6 var(--mono); letter-spacing: .04em; }
+.career .position { margin-top: 8px; color: var(--ink); font-variant-numeric: tabular-nums lining-nums; }
+.education { margin-top: 56px; }
+.education h3 { margin: 0 0 20px; font: 400 var(--fs-head)/1.2 var(--serif); letter-spacing: -.012em; }
+.education-logo { height: 60px; }
+.education li span { line-height: 1.6; font-variant-numeric: tabular-nums lining-nums; }
+.education li .education-degree { margin-top: 2px; }
+.education li span:not([class]) { margin-top: 2px; font: var(--fs-meta)/1.6 var(--mono); letter-spacing: .04em; }
+.education-project { margin-top: 6px; }
+
+/* ---------- 11. Colophon: the page ends on the bar ----------------------------- */
+.site-footer {
+  --focus: var(--crema);
+  gap: 10px 18px;
+  padding-block: 36px calc(40px + var(--bar-h, 0px));   /* the last line always clears the fixed bar */
+  border-top: 0;
+  background-color: var(--espresso);
+  background-position: 100% 0, 0 0, 0 0, 0 0;
+  box-shadow: 0 0 0 100vmax var(--espresso);   /* full-bleed band; the negative inset clips nothing */
+  clip-path: inset(0 -100vmax -100vmax);
+  color: var(--foam-2);
+  font: var(--fs-meta)/1.6 var(--mono);
+  letter-spacing: .04em;
+}
+.site-footer p:first-child { color: var(--foam); }
+.site-footer a { color: var(--foam-2); text-decoration-color: var(--bar-dot); }
+.site-footer a:hover, .site-music-controls a:hover, .site-music summary:hover strong { color: var(--crema); }
+/* the visit counter reads like a meter: crema digits over a dashed rule */
+.site-visits { padding-top: 12px; border-top: 1px dashed var(--bar-line); font-size: var(--fs-meta); font-variant-numeric: tabular-nums lining-nums; }
+.site-visits [data-total-visits], .site-visits [data-today-visits] { color: var(--crema); }
+
+/* ---------- 12. Now playing: part of the bar, not a pop-up --------------------- */
+/* Docked to the bottom edge at every width and set on the page grid. Three parts:
+   the title (the summary), the player on its paper ticket, and the controls — a
+   status hint that site-music.js shows while the track has not started, and the
+   link to SoundCloud. This section sets the parts and the default strip (title
+   row / 120px player / controls row); section 14 gives phones a compact strip and
+   wider screens one or two rows.
+   --bar-open is the height of the open bar in the current layout. The two things
+   that must clear the bar are derived from it, so they cannot drift apart: --bar-h
+   (the colophon's bottom padding) and the scroll padding that stops anchors and
+   focused links above the bar. */
+html { --bar-open: 206px; }
+html:has(.site-music[open]) { scroll-padding-bottom: calc(var(--bar-open) + 16px); }
+.site-music {
+  --focus: var(--crema);
+  --edge-l: max(var(--gutter), env(safe-area-inset-left));    /* the page grid's side margins, clear of a notch */
+  --edge-r: max(var(--gutter), env(safe-area-inset-right));
+  inset-inline: 0;
+  inset-block-end: 0;
+  max-width: none;
+  padding: 0 var(--edge-r) env(safe-area-inset-bottom) var(--edge-l);
+  border: 0;
+  border-top: 2px solid var(--crema);   /* the crema line on the espresso */
+  border-radius: 0;
+  background: var(--espresso);
+  box-shadow: none;
+  color: var(--foam);
+  font: var(--fs-ui)/1.4 var(--sans);
+}
+.site-music[open] { width: auto; }
+.site-music ~ .wrap { --bar-h: 52px; padding-bottom: 0; }
+.site-music[open] ~ .wrap { --bar-h: var(--bar-open); padding-bottom: 0; }
+.site-music summary { grid-template-columns: 28px minmax(0, 1fr); gap: 12px; min-height: 50px; padding: 6px 0; }
+.site-music summary:focus-visible { outline-offset: -3px; }
+.site-music summary strong { display: block; font: 500 var(--fs-meta)/1.4 var(--mono); letter-spacing: .03em; }
+.site-music-icon { width: 28px; height: 28px; border-color: var(--crema); color: var(--crema); }
+.site-music-icon::before { font-size: var(--fs-meta); line-height: 1; }
+/* open = switched on: the ring lights up */
+.site-music[open] .site-music-icon { background: #dba76a1f; box-shadow: 0 0 14px #dba76a59; }
+.site-music[open] .site-music-icon::before { font-size: var(--fs-body); }
+.site-music-caption { margin-top: 1px; color: var(--foam-2); font: italic var(--fs-ui)/1.3 var(--serif); }
+.site-music-content { padding: 0 0 2px; }
+/* the player sits on a paper ticket, so a slow or blocked embed leaves a ticket, not a hole */
+.site-music-frame { border-radius: var(--radius); background: var(--ticket); }
+@media (scripting: none) { .site-music-frame:empty { display: none; } }   /* without the script there is no player to hold */
+/* SoundCloud's player is height-responsive: at 120px it serves its compact layout
+   (artwork, play, title, waveform, time). The light tint only warms its grey
+   ground toward the ticket; it does not lower the contrast of anything inside. */
+.site-music-frame iframe { height: 120px; border-radius: var(--radius); filter: sepia(.2) saturate(.85); }
+/* The controls. The box takes position, size and alignment, and sets the
+   measuring voice for both children; the link keeps what belongs to a link (its
+   own height, colour, underline, focus ring); the status is a crema light. In a
+   strip they share one row that cannot wrap — status at the left, under the
+   player's Play button, link at the right — so the bar keeps its height when the
+   script shows the status; a long status folds inside the row instead. */
+.site-music-controls { flex-wrap: nowrap; align-items: center; justify-content: flex-end; gap: 12px; min-height: 30px; padding-inline: 0; font: var(--fs-meta)/1.25 var(--mono); }
+.site-music-controls [data-music-hint] { min-width: 0; margin-inline-end: auto; color: var(--crema); text-wrap: balance; }
+.site-music-controls a { flex: none; display: inline-flex; align-items: center; min-height: 30px; margin: 0; color: var(--foam-2); line-height: 1.4; letter-spacing: .04em; text-decoration-color: var(--bar-dot); }
+
+} /* end @media screen */
+
+/* ---------- 13. Page layout by width -------------------------------------------- */
+@media screen and (min-width: 650px) {
+  /* text left, plate right */
+  .story { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 40%); grid-template-rows: auto auto auto auto 1fr; column-gap: 36px; align-items: start; }
+  .story > * { grid-column: 1; }
+  .story .story-image { grid-column: 2; grid-row: 1 / span 5; }
+  .story .eyebrow { margin-top: 2px; }
+  .about-topic-illustrated { max-width: none; column-gap: 32px; }
+  /* The plate keeps the reader company through its topic. Its cell starts beside
+     the first paragraph and runs to the topic's last block, however many blocks
+     follow the heading (a wrapper, or paragraphs and a list); rows left unused
+     are empty and take no height. */
+  .about-topic-image { position: sticky; top: 24px; grid-row: 2 / span 8; margin: 6px 0 0; }
+  /* grid items keep both margins, so the menu board gives back the paragraph's
+     18px and stands 24px below the text, as it does on phones */
+  .about-topic-illustrated > .about-directions { margin-top: 6px; }
+}
+
+@media screen and (min-width: 901px) {
+  .section { gap: 0; padding-block: 0; }
+  /* the rail stays with the reader, so the left column is never empty */
+  .section-heading { position: sticky; top: 0; align-self: start; flex-direction: column; align-items: flex-start; gap: 12px; padding: 40px 24px 24px 0; }
+  .section-heading .number::after { margin-inline-end: 0; }
+  .section-heading h1 { margin: 0; font: 400 var(--fs-head)/1.2 var(--serif); letter-spacing: -.012em; }   /* the 404 page's title */
+  .section-heading h2:first-child::before { display: block; margin: 5px 0 18px; }
+  /* notebook margin line … */
+  .section-content { padding: 40px 0 72px 40px; border-left: 1px solid var(--margin-rule); }
+  /* … which doubles as the timeline axis */
+  .career-row::before, .education li::before {
+    content: "";
+    position: absolute;
+    left: -45px;
+    top: 26px;
+    width: 9px;
+    height: 9px;
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+    background: var(--paper);
+  }
+  .career-row:first-child::before { top: 4px; }
+}
+
+@media screen and (max-width: 900px) {
+  .intro { grid-template-columns: minmax(0, 1fr) clamp(104px, 18vw, 160px); column-gap: clamp(20px, 3.5vw, 32px); row-gap: 28px; padding-block: 56px; }
+  .intro h1 { margin-bottom: 0; }
+  .intro .eyebrow { margin-bottom: 16px; }
+  .portrait { padding: 8px; }
+  .section-heading { margin-bottom: 28px; }
+}
+
+@media screen and (min-width: 601px) and (max-width: 900px) {
+  /* tablets keep the desktop hero: portrait beside name and deck */
+  .intro .portrait { grid-row: 1 / 3; }
+  .intro .intro-copy { grid-column: 1; }
+}
+
+@media screen and (max-width: 600px) {
+  .site-header { padding-block: 12px 24px; gap: 12px; }
+  .monogram { width: 44px; height: 44px; }
+  .site-nav { letter-spacing: .06em; }
+  .site-nav a { padding-inline: 9px; }
+  .intro { grid-template-columns: minmax(0, 1fr) 104px; column-gap: 20px; row-gap: 24px; padding-block: 40px 44px; }
+  .intro-name { align-self: end; }
+  .eyebrow { letter-spacing: .06em; }
+  .intro .eyebrow { margin-bottom: 14px; }
+  .intro h1 { line-height: 1.04; }
+  .portrait { padding: 6px; }
+  .intro-copy .role { margin-top: 18px; }
+  .profile-links { gap: 8px; margin-top: 20px; }
+  .section { padding-block: 32px 44px; }
+  .section-heading { margin-bottom: 24px; }
+  /* the index strip becomes a 2 × 2 table */
+  .about-nav { display: grid; grid-template-columns: auto minmax(0, 1fr); width: auto; margin-bottom: 32px; padding: 0; }
+  .about-nav a, .about-nav a:last-child { margin: 0; padding-inline: 14px; border-right: 0; border-bottom: 1px solid var(--kraft); }
+  .about-nav a:nth-child(odd) { border-right: 1px solid var(--kraft); }
+  .about-nav a:nth-last-child(-n+2) { border-bottom: 0; }
+  .about-topic + .about-topic, .about-gallery + .about-topic { margin-top: 48px; }
+  .about-gallery { gap: 6px; margin-top: 32px; padding: 6px; }
+  .demo { padding-block: 32px; }
+  .demo-preview { --pad: 4px; }
+  .demo-preview::after { aspect-ratio: 4 / 3; }
+  .preview-label { padding: 10px 8px; letter-spacing: .06em; }
+  .preview-label span { letter-spacing: .06em; }
+  /* catalogue card: the plate tucks into the top-right corner and the title runs
+     the full width beneath it — no empty cells, no reordering */
+  .publication { display: flow-root; padding-block: 22px; }
+  .publication > .paper-thumb, .publication > .paper-figure { float: right; width: clamp(76px, 22vw, 100px); margin: 4px 0 6px 16px; }
+  .publication h3 { line-height: 1.32; }
+  /* the bibliographic line starts below the plate, so a preprint chip stays on its line */
+  .publication .paper-copy > p:not([class]) { clear: right; }
+  .career-row { grid-template-columns: minmax(0, 1fr); gap: 12px; padding-block: 20px; }
+  .career dt span { order: 0; }
+  .career-logo { width: 132px; height: 40px; }
+  .education li { grid-template-columns: 96px minmax(0, 1fr); gap: 16px; }
+  .education-logo { width: 96px; height: 56px; }
+  .site-footer { padding-top: 32px; }
+}
+
+/* Narrow phones (360 is the commonest Android width, 375 the small iPhones).
+   Only tracking and side padding tighten, so the three profile buttons keep one
+   row, each cell of the index table one line, and the two instrument title
+   strips the same height. Type size and the 44px targets do not change. */
+@media screen and (max-width: 389px) {
+  .profile-links { gap: 6px; letter-spacing: .04em; }
+  .profile-links a { padding-inline: 10px; }
+  .about-nav { letter-spacing: 0; }
+  .about-nav a, .about-nav a:last-child { padding-inline: 10px; }
+  .preview-label, .preview-label span { letter-spacing: .03em; }
+}
+
+@media screen and (max-width: 380px) {
+  .site-nav { letter-spacing: .02em; }
+  .site-nav a { padding-inline: 6px; }
+  .intro { grid-template-columns: minmax(0, 1fr) 92px; column-gap: 16px; }
+  .eyebrow { letter-spacing: .03em; }
+  .site-music summary strong { letter-spacing: 0; }
+}
+
+@media screen and (max-width: 359px) {
+  .intro .eyebrow { letter-spacing: 0; }   /* the dateline keeps one line down to 360px */
+  .profile-links { letter-spacing: .02em; }
+  .profile-links a { padding-inline: 7px; }
+  /* two equal columns; only the longest label takes a second line */
+  .about-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* both strips set the status on its own line, under the name */
+  .preview-label span { flex-basis: 100%; margin-left: 17px; }
+}
+
+@media screen and (max-width: 340px) {
+  .site-nav { letter-spacing: 0; }
+  .site-nav a { padding-inline: 4px; }
+}
+
+/* ---------- 14. Now playing by width --------------------------------------------- */
+/* Every layout of the open bar, with the fix of section 17 it grew from:
+     width     height  pointer  layout                                              bar
+     <=600     any     any      compact strip: title / one-line player / controls   127  H1, H1m
+     601-699   >=521   touch    the strip of section 12, 120px player               206
+     700-900   >=521   touch    one row, controls pinned under the title            134  A1
+     601-900   >=521   mouse    two rows: title + link / one-line player             97  A2
+     601-779   <=520   any      the same two rows                                    97  H2, H2m
+     780-900   <=520   any      one row, one-line player, 292px title column         52  H3, H3b
+     >=901     any     mouse    one row, one-line player                             52
+     >=901     <=520   touch    one row, one-line player                             52  H3
+     >=901     >=521   touch    one row, 120px player                               134
+   Each block sets --bar-open, which section 12 turns into the colophon's padding
+   and the scroll padding (K). Where the status goes: in a strip, at the left of
+   the controls row; in one row, beside the link (on touch, above it where the row
+   is tall); in two rows, at the right end of the player's row; with a mouse, on
+   its own line above the link. */
+
+/* Which player. At 20px SoundCloud serves its one-line player (play, title, and
+   the waveform while playing); it is drawn 1.25× so the play control is 25px, and
+   it needs no tint because that layout is transparent over the ticket. It is
+   used wherever the bar should stay low: on phones, in short viewports and with
+   a mouse. Only touch screens at least 601px wide and 521px tall keep the 120px
+   player of section 12. */
+@media screen and (max-width: 600px), screen and (max-height: 520px), screen and (hover: hover) and (pointer: fine) {
+  .site-music[open] .site-music-frame { padding: 6px 12px 11px; }
+  .site-music[open] .site-music-frame iframe { width: 80%; height: 20px; border-radius: 0; filter: none; transform: scale(1.25); transform-origin: 0 0; }
+}
+
+/* Phones, at any height and with either pointer: the compact strip. The music
+   starts by itself and loops, so the bar is open on every visit and must not
+   take a quarter of the first screen. The controls row is a fixed 38px, enough
+   for a status folded onto two lines, so nothing the script shows can move the
+   bar's top edge. */
+@media screen and (max-width: 600px) {
+  .site-music-content { padding-bottom: 0; }
+  .site-music-controls { height: 38px; }
+  html { --bar-open: 128px; }
+}
+
+/* One row — title | player | controls — on wide screens, on upright tablets and
+   on a phone held sideways. The summary floats, so the row needs no flex or grid
+   support on <details>. A status beside the link folds onto two lines, so the
+   player gives up as little as possible while it shows. */
+@media screen and (min-width: 901px), screen and (min-width: 780px) and (max-height: 520px), screen and (pointer: coarse) and (min-width: 700px) and (min-height: 521px) {
+  .site-music[open] summary { float: left; width: 330px; min-height: 132px; }
+  .site-music[open] .site-music-content { display: flex; align-items: center; gap: 24px; min-height: 132px; padding: 0; }
+  .site-music[open] .site-music-frame { flex: 1; min-width: 0; }
+  .site-music[open] .site-music-controls { flex: none; }
+  .site-music[open] .site-music-controls [data-music-hint] { max-width: 16ch; text-align: right; }
+  html { --bar-open: 134px; }
+}
+/* … which is one line where the player is: with a mouse and in short viewports */
+@media screen and (min-width: 901px) and (hover: hover) and (pointer: fine), screen and (min-width: 780px) and (max-height: 520px) {
+  .site-music[open] summary, .site-music[open] .site-music-content { min-height: 50px; }
+  html { --bar-open: 52px; }
+}
+/* Where that row is at most 900px wide — a phone held sideways (780–900px) and
+   upright tablets — the title column is 292px: its one line without tracking,
+   also in SF Mono, which Safari uses and which is 2.6% wider than Menlo. */
+@media screen and (min-width: 780px) and (max-width: 900px) and (max-height: 520px), screen and (pointer: coarse) and (min-width: 700px) and (max-width: 900px) and (min-height: 521px) {
+  .site-music[open] summary { width: 292px; }
+  .site-music summary strong { letter-spacing: 0; }
+  .site-music[open] .site-music-content { gap: 16px; }
+  .site-music[open] .site-music-frame { margin-left: 12px; }
+}
+/* Touch screens with the tall row have free space above the link: the status
+   sits there, out of the flow, so neither the link nor the player moves. */
+@media screen and (pointer: coarse) and (min-width: 700px) and (min-height: 521px) {
+  .site-music[open] .site-music-controls { position: relative; }
+  .site-music[open] .site-music-controls [data-music-hint] { position: absolute; right: 0; bottom: 100%; }
+}
+/* Upright tablets, 700–900px: too narrow for title | 120px player | link, so the
+   title sits at the top of its column and the controls are pinned beneath it,
+   the status on one line above the link. */
+@media screen and (pointer: coarse) and (min-width: 700px) and (max-width: 900px) and (min-height: 521px) {
+  .site-music[open] summary { align-items: start; padding-top: 16px; }
+  .site-music[open] .site-music-controls { position: absolute; left: calc(var(--edge-l) + 40px); bottom: calc(8px + env(safe-area-inset-bottom)); }
+  .site-music[open] .site-music-controls [data-music-hint] { right: auto; left: 0; max-width: none; text-align: left; white-space: nowrap; }
+}
+
+/* Two rows — title with the link at its right end / one-line player — between
+   601 and 900px with a mouse, and with either pointer in short viewports up to
+   779px. The link is pinned to the title row and centred on the title block
+   whatever its height; the status takes the right end of the player's row, and
+   the player makes room for it only while it shows. */
+@media screen and (min-width: 601px) and (max-width: 900px) and (min-height: 521px) and (hover: hover) and (pointer: fine), screen and (min-width: 601px) and (max-width: 779px) and (max-height: 520px) {
+  .site-music[open] summary { margin-right: 212px; }
+  .site-music[open] .site-music-content { display: flex; align-items: center; padding-bottom: 8px; }
+  .site-music[open] .site-music-frame { flex: 1; min-width: 0; }
+  .site-music[open] .site-music-controls { flex: none; }
+  .site-music[open] .site-music-controls [data-music-hint] { margin-inline: 16px 0; }
+  .site-music[open] .site-music-controls a { position: absolute; top: 26px; right: var(--edge-r); transform: translateY(-50%); }
+  html { --bar-open: 98px; }
+}
+
+/* With a mouse, from 601px, the link needs no 44px box, so the controls are text
+   set like the title block and level with it: the link on the title's line and,
+   while the script shows it, the status on the caption's (17 + 19 = the 36px of
+   title and caption). The box has that height and the width of the status (27ch)
+   from the start, so nothing moves and the player keeps its width when the
+   status comes or goes. */
+@media screen and (min-width: 601px) and (hover: hover) and (pointer: fine) {
+  .site-music[open] .site-music-controls { flex-direction: column-reverse; align-items: flex-end; justify-content: flex-end; gap: 0; min-width: 27ch; min-height: 36px; }
+  .site-music[open] .site-music-controls [data-music-hint] { max-width: none; margin: 0; line-height: 19px; white-space: nowrap; }
+  .site-music[open] .site-music-controls a { min-height: 25px; padding-block: 4px; margin-block: -4px; }   /* 25px to click, 17px in the layout */
+  .site-music[open] .site-music-controls a:focus-visible { min-height: 17px; padding-block: 0; margin-block: 0; outline-offset: 1px; }   /* a one-line box: the ring goes around it, not inside (E in section 17) */
+}
+/* … and in the two rows that block, not the link alone, is pinned to the title row */
+@media screen and (min-width: 601px) and (max-width: 900px) and (min-height: 521px) and (hover: hover) and (pointer: fine), screen and (min-width: 601px) and (max-width: 779px) and (max-height: 520px) and (hover: hover) and (pointer: fine) {
+  .site-music[open] .site-music-controls { position: absolute; top: 26px; right: var(--edge-r); transform: translateY(-50%); }
+  .site-music[open] .site-music-controls a { position: static; transform: none; }
+}
+/* A short phone held sideways (540–600px wide) would give the strip 40% of its
+   height: it takes the two rows instead. Below 540px the title needs two lines. */
+@media screen and (min-width: 540px) and (max-width: 600px) and (max-height: 420px) {
+  .site-music[open] summary { margin-right: 180px; }
+  .site-music[open] .site-music-content { display: flex; align-items: center; padding-bottom: 8px; }
+  .site-music[open] .site-music-frame { flex: 1; min-width: 0; }
+  .site-music[open] .site-music-controls { flex: none; height: auto; }
+  .site-music[open] .site-music-controls [data-music-hint] { margin-inline: 16px 0; }
+  .site-music[open] .site-music-controls a { position: absolute; top: 26px; right: var(--edge-r); margin-top: 0; padding-top: 0; transform: translateY(-50%); }
+  html { --bar-open: 98px; }
+}
+
+/* ---------- 15. Pointer, motion, contrast -------------------------------------- */
+@media screen and (pointer: coarse) {
+  /* restate the 44px targets from styles.css for the links restyled above */
+  .profile-links a, .about-nav a, .demo-links a, .story-links a, .all-research a, .site-footer a, .site-music-controls a { min-height: 44px; }
+  .motion-toggle { min-height: 44px; }
+  .publication .paper-context a { padding-block: 13px; }
+  .publication > .paper-figure { min-height: 44px; }   /* the wide figure's plate is 43px tall below 358px */
+  /* one-line title links get a 44px-tall hit area; margins give the space back */
+  .story h3 a, .demo h3 a { display: inline-block; padding-block: 9px; }
+  .publication h3 a { padding-block: 8px; }
+  .story h3 { margin-bottom: 5px; }
+  .story .eyebrow { margin-bottom: 3px; }
+  .demo h3 { margin-block: -9px 9px; }
+  .story-links, .demo-links { row-gap: 0; }
+}
+/* In a strip the bar must not grow for that 44px link, so the link's box reaches
+   up over the empty band under the player and the label keeps its place: 6px of
+   ticket under the one-line player on phones, 10px under the waveform of the
+   120px player on small upright tablets (its content ends at 108 of 120px). */
+@media screen and (pointer: coarse) and (max-width: 600px) {
+  .site-music-controls a { position: relative; z-index: 1; margin-top: -6px; padding-top: 6px; }
+}
+@media screen and (pointer: coarse) and (min-width: 601px) and (max-width: 699px) and (min-height: 521px) {
+  .site-music-content { padding-bottom: 0; }
+  .site-music-controls a { position: relative; z-index: 1; margin-top: -10px; padding-top: 10px; }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  a, .monogram, .motion-toggle, .site-music summary strong, .site-music-icon { transition: color .15s ease, background-color .15s ease, border-color .15s ease, text-decoration-color .15s ease, box-shadow .15s ease; }
+  .career-logo { transition: filter .2s ease; }
+}
+@media screen and (prefers-contrast: more) {
+  :root { --muted: #3f352d; --dot: #5f5446; --line: #b3a58f; --kraft: #a89a82; --margin-rule: #8f4318; --foam-2: #e4d9c6; --bar-line: #7a6857; --bar-tick: #8d7f6d; --bar-tick-2: #b5a792; --bar-dot: #b5a792; }
+}
+/* A forced palette (Windows contrast themes) replaces the paper, so nothing may
+   be blended into it: the portrait and the wordmarks are shown as they are, the
+   wordmarks on their own white plate. */
+@media (forced-colors: active) {
+  .portrait img, .career-logo { mix-blend-mode: normal; filter: none; }
+  .career-logo { forced-color-adjust: none; padding: 6px 8px; background: #fff; }
+}
+
+/* ---------- 16. Print ----------------------------------------------------------- */
+@media print {
+  :root { --paper: #fff; --oat: #fff; --muted: #3d352e; }
+  body { color: #000; font: 12pt/1.6 var(--sans); }
+  h1 { font-family: var(--serif); letter-spacing: -.02em; }
+  .eyebrow, .section-heading .number, .paper-note, .paper-type, .paper-context, .demo-note, .image-credit, .career dt, .site-footer, .about-gallery figcaption {
+    font-family: var(--mono);
+    letter-spacing: .04em;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  .eyebrow, .story .eyebrow { font-size: 9pt; }
+  .section-heading .number { font-style: normal; font-size: 9pt; }
+  .section { border-top: 1px solid #000; }
+  .section-heading h2 { font: italic 400 13pt/1.3 var(--serif); }
+  .about-copy p, .about-directions, .intro-copy .lead, .story h3, .demo h3, .publication h3, .about-topic h3, .education h3 { font-family: var(--serif); }
+  a { text-decoration-color: #777; }
+  .section { break-inside: auto; }
+  .section-heading, .about-topic h3, .education h3, .demo h3, .story h3 { break-after: avoid; }   /* a heading goes with its first block */
+  .publication, .career-row, .education li, .demo, .story { break-inside: avoid; }
+  .career-logo { border: 0; padding: 0; object-position: left center; }
+  /* the three labels styles.css still prints at 11px */
+  .about-gallery figcaption, .image-credit, .site-visits { font-size: 9pt; }
+  /* styles.css reserves room for the player below 900px; paper needs none */
+  .site-music ~ .wrap, .site-music[open] ~ .wrap { padding-bottom: 0; }
+}
+
+/* ---------- 17. Adjustments after verification ---------------------------------
+   Each block fixes one defect found by the independent checks of the finished
+   sheet. They come last so they win over the sections above without touching
+   them. The fixes to the now-playing bar's layout (A1, A2, H1–H3, H1m, H2m, H3b,
+   K) were folded into section 14 when the page gained the controls box and the
+   status hint, and the compact strip of H1 became the phone layout at every
+   height; the table there names the fix behind each layout. H1m is gone: the
+   compact strip is the same 127px with a mouse. */
+/* B. index strip keeps one row from 601px (660px leaves room for a classic scrollbar and for SF Mono, which is wider than Menlo) */
+@media screen and (min-width: 601px) and (max-width: 660px) {
+  .about-nav { letter-spacing: 0; }
+  .about-nav a { margin-inline-end: 10px; padding-inline-end: 10px; }
+}
+/* C. date and wordmark stay 10px apart whatever the row height */
+@media screen { .career dt { align-content: start; } }
+/* E, E2. focused SoundCloud link: the ring sits on espresso, not on the ticket, and clears the first and last letters */
+@media screen { .site-music-controls a:focus-visible { padding-inline: 6px; margin-inline: -6px; background: var(--espresso); outline-offset: -2px; } }
+/* F. hover underline follows the text colour on espresso too */
+@media screen { .site-footer a:hover, .site-music-controls a:hover { text-decoration-color: currentColor; } }
+/* I. registration marks sit 8px from all four edges of the screen (pseudo-elements are content-box by default) */
+@media screen { .demo-preview::after { box-sizing: border-box; } }
+/* J. no single-word last lines in the three directions */
+@media screen { .about-directions li { text-wrap: pretty; } }
+/* L. 320px phones in Safari (SF Mono): 6px more for the track title so it keeps one line and the bar keeps its height */
+@media screen and (max-width: 340px) {
+  .site-music summary { gap: 6px; }
+}
+/* D. no full-bleed flood where clip-path is unsupported */
+@supports not (clip-path: inset(0 -100vmax)) { .site-header, .site-footer { box-shadow: none; } }
+/* G. browsers without clamp(): fixed fallbacks so headings keep their size */
+@supports not (width: clamp(1px, 1vw, 2px)) { :root { --fs-head: 24px; --fs-display: 48px; --gutter: 20px; } }
