@@ -4,36 +4,18 @@
   const hint = music.querySelector('[data-music-hint]');
   const track = `https://api.soundcloud.com/tracks/${embed.dataset.musicEmbed}`;
   const playerOptions = {
+    auto_play: true,
     visual: false,
     show_comments: false,
     show_teaser: false,
     color: '#a4482c'
   };
+  // Input a browser may count as the visitor's first interaction; a click alone misses the keyboard.
+  const activationEvents = ['pointerdown', 'pointerup', 'touchend', 'keydown', 'click'];
   let widgetApi;
   let releaseControls;
-  let panelWasToggled = false;
-
-  async function allowsAudibleAutoplay() {
-    if (typeof navigator.getAutoplayPolicy === 'function') {
-      try {
-        return navigator.getAutoplayPolicy('mediaelement') === 'allowed';
-      } catch {
-        // Some browsers only support querying policy for a specific element.
-      }
-    }
-
-    // Four milliseconds of silent PCM with muting left off tests the media policy locally.
-    const silentWave = 'UklGRmQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA';
-    const probe = new Audio(`data:audio/wav;base64,${silentWave}`);
-    try {
-      await probe.play();
-      return true;
-    } catch {
-      return false;
-    } finally {
-      probe.pause();
-    }
-  }
+  let apiFailed = false;
+  let stallRetries = 0;
 
   function loadWidgetApi() {
     if (widgetApi) return widgetApi;
@@ -41,7 +23,8 @@
     widgetApi = new Promise((resolve, reject) => {
       const script = document.createElement('script');
       script.src = 'https://w.soundcloud.com/player/api.js';
-      const timeout = setTimeout(fail, 3500);
+      // A slow network is not a failure: without the API there is no loop and no start on first input.
+      const timeout = setTimeout(fail, 12000);
 
       function fail() {
         clearTimeout(timeout);
@@ -60,37 +43,83 @@
     return widgetApi;
   }
 
-  async function enablePlaybackControls(player, playerUrl, autoplay) {
+  async function enablePlaybackControls(player, playerUrl, resuming) {
+    const startup = new AbortController();
+    const controls = new AbortController();
+    let play;
+    let showHintIfRefused;
     let unbindControls;
     let repeatTimer;
-    const hintTimer = setTimeout(() => { hint.hidden = false; }, 2500);
+    let stallTimer;
+    let hintDue = false;
+    const hintTimer = setTimeout(() => {
+      hintDue = true;
+      showHintIfRefused?.();
+    }, 2500);
 
-    function hideHint() {
+    function stopPendingStart() {
+      startup.abort();
       clearTimeout(hintTimer);
       hint.hidden = true;
     }
 
-    function playerIsOpen() {
-      return music.open && player.isConnected;
+    function replaceIfStalled() {
+      // A frame that fails to load or to play again gives no signal; start over with a new one.
+      clearTimeout(stallTimer);
+      stallTimer = setTimeout(replacePlayer, 30000);
     }
 
+    function playOnActivation(event) {
+      if (!event.isTrusted || !music.open || music.contains(event.target)) return;
+      // Audio can start only after input the browser counts as activation.
+      if (navigator.userActivation?.hasBeenActive === false) return;
+      play?.();
+    }
+
+    for (const type of activationEvents) {
+      document.addEventListener(type, playOnActivation, { capture: true, signal: startup.signal });
+    }
+    document.addEventListener('visibilitychange', () => {
+      // A tab opened in the background gets its attempt when it is first shown.
+      if (!document.hidden && music.open) play?.();
+    }, { signal: startup.signal });
+
     releaseControls = () => {
-      hideHint();
+      stopPendingStart();
+      controls.abort();
       clearTimeout(repeatTimer);
+      clearTimeout(stallTimer);
       unbindControls?.();
     };
+    if (resuming) replaceIfStalled();
 
     try {
       const Widget = await loadWidgetApi();
-      if (!playerIsOpen()) return;
+      apiFailed = false;
+      if (!player.isConnected) return;
 
       // Install the API's message listener before the frame can send READY.
       player.src = playerUrl;
       const widget = Widget(player);
-      const { READY, PLAY_PROGRESS, FINISH } = Widget.Events;
+      const { READY, PLAY, PAUSE, PLAY_PROGRESS, FINISH, ERROR } = Widget.Events;
+      let playing = false;
+      let leftPlaying = false;
+
+      function playerIsOpen() {
+        return music.open && player.isConnected;
+      }
+
+      function confirmPlayback({ currentPosition }) {
+        if (!(currentPosition > 0)) return;
+        stallRetries = 0;
+        stopPendingStart();
+        clearTimeout(stallTimer);
+        widget.unbind(PLAY_PROGRESS);
+      }
 
       function resumeAfterFinish() {
         if (!playerIsOpen()) return;
+        widget.bind(PLAY_PROGRESS, confirmPlayback);
         widget.play();
 
         repeatTimer = setTimeout(() => {
@@ -98,11 +127,10 @@
           widget.getPosition(position => {
             if (position !== 0 || !playerIsOpen()) return;
             widget.isPaused(paused => {
-              if (!paused || !playerIsOpen() || document.hidden) return;
+              if (!paused || !playerIsOpen()) return;
               // Reinitializing the track recovers a player left paused at zero.
               widget.load(track, {
                 ...playerOptions,
-                auto_play: true,
                 callback: () => {
                   if (playerIsOpen()) widget.play();
                 }
@@ -112,36 +140,79 @@
         }, 1600);
       }
 
-      widget.bind(PLAY_PROGRESS, ({ currentPosition }) => {
-        if (!(currentPosition > 0)) return;
-        hideHint();
-        widget.unbind(PLAY_PROGRESS);
+      widget.bind(PLAY_PROGRESS, confirmPlayback);
+      widget.bind(PLAY, () => { playing = true; });
+      widget.bind(PAUSE, () => {
+        playing = false;
+        showHintIfRefused?.();
       });
       widget.bind(FINISH, () => {
+        if (!playerIsOpen()) return;
+        replaceIfStalled();
         // A single-track widget resets its position as it finishes.
-        if (playerIsOpen()) repeatTimer = setTimeout(resumeAfterFinish, 300);
+        repeatTimer = setTimeout(resumeAfterFinish, 300);
       });
-      if (autoplay) {
-        widget.bind(READY, () => {
-          if (playerIsOpen() && !document.hidden) widget.play();
-        });
-      }
+      widget.bind(ERROR, () => {
+        // SoundCloud could not load the track; do not promise that a tap or Play will start it.
+        clearTimeout(hintTimer);
+        hintDue = false;
+        hint.hidden = true;
+      });
+      widget.bind(READY, () => {
+        clearTimeout(stallTimer);
+        if (startup.signal.aborted || !playerIsOpen()) return;
+        let asking = false;
+        play = () => {
+          if (asking) return;
+          asking = true;
+          // Pressing Play again would interrupt a start that is already under way.
+          widget.isPaused(paused => {
+            asking = false;
+            if (paused && !startup.signal.aborted && playerIsOpen()) widget.play();
+          });
+        };
+        showHintIfRefused = () => {
+          if (!hintDue || startup.signal.aborted) return;
+          // The widget stays paused only once the browser has refused to start it.
+          widget.isPaused(paused => {
+            if (paused && hintDue && !startup.signal.aborted) hint.hidden = false;
+          });
+        };
+        // Try once when the widget is ready, using any activation the browser already granted.
+        if (!document.hidden) widget.play();
+      });
+
+      // A browser pauses the audio of a page it keeps for Back; resume what the visitor left playing.
+      window.addEventListener('pagehide', () => { leftPlaying = playing; }, { signal: controls.signal });
+      window.addEventListener('pageshow', event => {
+        if (event.persisted && leftPlaying && playerIsOpen()) widget.play();
+      }, { signal: controls.signal });
 
       unbindControls = () => {
         widget.unbind(READY);
+        widget.unbind(PLAY);
+        widget.unbind(PAUSE);
         widget.unbind(PLAY_PROGRESS);
         widget.unbind(FINISH);
+        widget.unbind(ERROR);
       };
     } catch {
-      // The native SoundCloud controls remain available.
-      if (playerIsOpen()) {
-        if (!player.hasAttribute('src')) player.src = playerUrl;
-      }
       widgetApi = undefined;
+      if (!player.isConnected) return;
+      stopPendingStart();
+      if (player.hasAttribute('src')) return;
+      if (apiFailed) {
+        // The visitor opened the bar again: show SoundCloud's own player and its controls.
+        player.src = playerUrl;
+      } else {
+        // The API and the player share a host, so the frame would not load either: fold the bar away.
+        apiFailed = true;
+        music.open = false;
+      }
     }
   }
 
-  function updatePlayer(autoplay = false) {
+  function updatePlayer(resuming) {
     if (!music.open) {
       releaseControls?.();
       releaseControls = undefined;
@@ -150,33 +221,28 @@
     }
 
     if (embed.firstElementChild) return;
+    // The toggle event arrives as the argument too; only replacePlayer passes true.
+    if (resuming !== true) stallRetries = 0;
 
     const playerUrl = new URL('https://w.soundcloud.com/player/');
-    playerUrl.search = new URLSearchParams({ url: track, ...playerOptions, auto_play: autoplay });
+    playerUrl.search = new URLSearchParams({ url: track, ...playerOptions });
 
     const player = document.createElement('iframe');
     player.title = 'Luv(sic.) pt3 by Nujabes featuring Shing02';
     player.allow = 'autoplay';
     player.referrerPolicy = 'strict-origin-when-cross-origin';
     embed.replaceChildren(player);
-    enablePlaybackControls(player, playerUrl.href, autoplay);
+    enablePlaybackControls(player, playerUrl.href, resuming === true);
   }
 
-  music.addEventListener('toggle', () => {
-    panelWasToggled = true;
-    updatePlayer();
-  });
-
-  async function openForDesktopAutoplay() {
-    const desktop = matchMedia('(min-width: 901px) and (pointer: fine)');
-    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-    if (!desktop.matches || reducedMotion.matches || document.hidden) return;
-    if (!(await allowsAudibleAutoplay()) || panelWasToggled || music.open || document.hidden) return;
-    if (!desktop.matches || reducedMotion.matches) return;
-
-    music.open = true;
+  function replacePlayer() {
+    // Give up after a few silent replacements; opening the bar again starts over.
+    if (!music.open || ++stallRetries > 5) return;
+    releaseControls?.();
+    embed.replaceChildren();
     updatePlayer(true);
   }
 
-  openForDesktopAutoplay();
+  music.addEventListener('toggle', updatePlayer);
+  updatePlayer();
 })();
