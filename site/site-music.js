@@ -2,10 +2,13 @@
   const music = document.getElementById('site-music');
   const embed = music.querySelector('[data-music-embed]');
   const hint = music.querySelector('[data-music-hint]');
+  const startupHint = hint.textContent;
   const track = `https://api.soundcloud.com/tracks/${embed.dataset.musicEmbed}`;
+  const repeatLeadMs = 450;
   const playerOptions = {
     auto_play: true,
     visual: false,
+    hide_related: true,
     show_comments: false,
     show_teaser: false,
     color: '#a4482c'
@@ -15,7 +18,6 @@
   let widgetApi;
   let releaseControls;
   let apiFailed = false;
-  let stallRetries = 0;
 
   function loadWidgetApi() {
     if (widgetApi) return widgetApi;
@@ -43,15 +45,15 @@
     return widgetApi;
   }
 
-  async function enablePlaybackControls(player, playerUrl, resuming) {
+  async function enablePlaybackControls(player, playerUrl) {
     const startup = new AbortController();
     const controls = new AbortController();
     let play;
     let showHintIfRefused;
     let unbindControls;
     let repeatTimer;
-    let stallTimer;
     let hintDue = false;
+    hint.textContent = startupHint;
     const hintTimer = setTimeout(() => {
       hintDue = true;
       showHintIfRefused?.();
@@ -61,12 +63,6 @@
       startup.abort();
       clearTimeout(hintTimer);
       hint.hidden = true;
-    }
-
-    function replaceIfStalled() {
-      // A frame that fails to load or to play again gives no signal; start over with a new one.
-      clearTimeout(stallTimer);
-      stallTimer = setTimeout(replacePlayer, 30000);
     }
 
     function playOnActivation(event) {
@@ -88,10 +84,8 @@
       stopPendingStart();
       controls.abort();
       clearTimeout(repeatTimer);
-      clearTimeout(stallTimer);
       unbindControls?.();
     };
-    if (resuming) replaceIfStalled();
 
     try {
       const Widget = await loadWidgetApi();
@@ -104,62 +98,86 @@
       const { READY, PLAY, PAUSE, PLAY_PROGRESS, FINISH, ERROR } = Widget.Events;
       let playing = false;
       let leftPlaying = false;
+      let duration = 0;
+      let replayPending = false;
 
       function playerIsOpen() {
         return music.open && player.isConnected;
       }
 
-      function confirmPlayback({ currentPosition }) {
-        if (!(currentPosition > 0)) return;
-        stallRetries = 0;
-        stopPendingStart();
-        clearTimeout(stallTimer);
-        widget.unbind(PLAY_PROGRESS);
+      function cancelReplay() {
+        replayPending = false;
+        clearTimeout(repeatTimer);
       }
 
-      function resumeAfterFinish() {
-        if (!playerIsOpen()) return;
-        widget.bind(PLAY_PROGRESS, confirmPlayback);
-        widget.play();
-
+      function waitForReplay() {
         repeatTimer = setTimeout(() => {
-          if (!playerIsOpen()) return;
-          widget.getPosition(position => {
-            if (position !== 0 || !playerIsOpen()) return;
-            widget.isPaused(paused => {
-              if (!paused || !playerIsOpen()) return;
-              // Reinitializing the track recovers a player left paused at zero.
-              widget.load(track, {
-                ...playerOptions,
-                callback: () => {
-                  if (playerIsOpen()) widget.play();
-                }
-              });
-            });
+          if (!playerIsOpen() || !replayPending) return;
+          // The widget can report playing at zero while its audio is stalled.
+          playing = false;
+          widget.load(track, {
+            ...playerOptions,
+            callback: () => {
+              if (playerIsOpen() && replayPending) widget.play();
+            }
           });
-        }, 1600);
+          repeatTimer = setTimeout(() => {
+            if (!playerIsOpen() || !replayPending) return;
+            hint.textContent = 'Press Play to resume.';
+            hint.hidden = false;
+          }, 6000);
+        }, 4000);
       }
 
-      widget.bind(PLAY_PROGRESS, confirmPlayback);
+      function onProgress({ currentPosition }) {
+        if (!playerIsOpen() || !playing || !(currentPosition >= 0)) return;
+        if (currentPosition > 0 && !startup.signal.aborted) stopPendingStart();
+
+        if (duration > 0 && currentPosition >= duration - repeatLeadMs) {
+          // Keep the authorized audio playing. An ended embed can require another click to start.
+          if (!replayPending) {
+            replayPending = true;
+            widget.seekTo(0);
+            waitForReplay();
+          }
+          return;
+        }
+
+        if (replayPending && currentPosition > 0) {
+          cancelReplay();
+          hint.hidden = true;
+        }
+      }
+
+      widget.bind(PLAY_PROGRESS, onProgress);
       widget.bind(PLAY, () => { playing = true; });
       widget.bind(PAUSE, () => {
+        if (playing) cancelReplay();
         playing = false;
         showHintIfRefused?.();
       });
       widget.bind(FINISH, () => {
         if (!playerIsOpen()) return;
-        replaceIfStalled();
-        // A single-track widget resets its position as it finishes.
-        repeatTimer = setTimeout(resumeAfterFinish, 300);
+        playing = false;
+        replayPending = true;
+        clearTimeout(repeatTimer);
+        // A throttled progress event can miss the rewind. Let SoundCloud finish resetting first.
+        repeatTimer = setTimeout(() => {
+          if (!playerIsOpen() || !replayPending) return;
+          widget.seekTo(0);
+          widget.play();
+          waitForReplay();
+        }, 900);
       });
       widget.bind(ERROR, () => {
         // SoundCloud could not load the track; do not promise that a tap or Play will start it.
+        cancelReplay();
         clearTimeout(hintTimer);
         hintDue = false;
         hint.hidden = true;
       });
       widget.bind(READY, () => {
-        clearTimeout(stallTimer);
+        widget.getDuration(value => { duration = value; });
         if (startup.signal.aborted || !playerIsOpen()) return;
         let asking = false;
         play = () => {
@@ -212,7 +230,7 @@
     }
   }
 
-  function updatePlayer(resuming) {
+  function updatePlayer() {
     if (!music.open) {
       releaseControls?.();
       releaseControls = undefined;
@@ -221,8 +239,6 @@
     }
 
     if (embed.firstElementChild) return;
-    // The toggle event arrives as the argument too; only replacePlayer passes true.
-    if (resuming !== true) stallRetries = 0;
 
     const playerUrl = new URL('https://w.soundcloud.com/player/');
     playerUrl.search = new URLSearchParams({ url: track, ...playerOptions });
@@ -232,15 +248,7 @@
     player.allow = 'autoplay';
     player.referrerPolicy = 'strict-origin-when-cross-origin';
     embed.replaceChildren(player);
-    enablePlaybackControls(player, playerUrl.href, resuming === true);
-  }
-
-  function replacePlayer() {
-    // Give up after a few silent replacements; opening the bar again starts over.
-    if (!music.open || ++stallRetries > 5) return;
-    releaseControls?.();
-    embed.replaceChildren();
-    updatePlayer(true);
+    enablePlaybackControls(player, playerUrl.href);
   }
 
   music.addEventListener('toggle', updatePlayer);
