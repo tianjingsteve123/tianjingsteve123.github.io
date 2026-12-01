@@ -396,6 +396,7 @@ a:focus-visible, summary:focus-visible, button:focus-visible { outline: 2px soli
   border-radius: 0;
   background: transparent;
   object-position: left center;
+  mix-blend-mode: multiply;   /* full colour; the white plate some wordmarks carry sinks into the paper */
 }
 .career .company, .education li strong { display: block; font: 400 var(--fs-title)/1.3 var(--serif); letter-spacing: -.004em; }
 .career-location { margin-top: 2px; color: var(--muted); font: var(--fs-meta)/1.6 var(--mono); letter-spacing: .04em; }
