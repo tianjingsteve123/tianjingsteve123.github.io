@@ -12,7 +12,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="author" content="Tianjing Zhang">
   <link rel="stylesheet" href="styles.css?v=e4e8b043dc68">
-  <link rel="stylesheet" href="proposal.css?v=b49797641b05">
+  <link rel="stylesheet" href="proposal.css?v=fa51c2add9d9">
   <script src="demo-motion.js?v=71fa95d994c3" defer></script>
   <script src="site-music.js?v=4e6dd44c7656" defer></script>
   <script src="site-visits.js?v=063c272cb728" defer></script>
@@ -53,6 +53,7 @@
         <a href="#about">About</a>
         <a href="#demos">Demos</a>
         <a href="#writing">Writing</a>
+        <a href="#gallery">Gallery</a>
         <a href="#research">Research</a>
       </nav>
     </header>
@@ -215,9 +216,73 @@
         </div>
       </section>
 
-      <section class="section" id="research" aria-labelledby="research-heading">
+      <section class="section" id="gallery" aria-labelledby="gallery-heading">
         <div class="section-heading">
           <span class="number" aria-hidden="true">03</span>
+          <h2 id="gallery-heading">Gallery</h2>
+        </div>
+        <div class="section-content gallery-grid">
+          <figure>
+            <a href="assets/gallery/tennis-practice.jpg" aria-label="Open a larger photo of the tennis court">
+              <img src="assets/gallery/tennis-practice.jpg" width="1280" height="960" alt="Purple outdoor tennis courts with apartment towers beyond the fence" loading="lazy" decoding="async">
+            </a>
+            <figcaption>
+              <strong>An easy day on court</strong>
+              <p>I practice at Gold Slam Tennis Club near the Tianhe Racecourse. Still getting over a cold, I kept it light with easy forehand and backhand rallies, a few volleys at the net, and some serves.</p>
+            </figcaption>
+          </figure>
+          <figure>
+            <video controls playsinline preload="metadata" width="1280" height="720" aria-label="Vintage Japanese commercials playing on the television at Saturn">
+              <source src="assets/gallery/saturn.mp4" type="video/mp4">
+              <a href="assets/gallery/saturn.mp4">Watch the Saturn clip</a>
+            </video>
+            <figcaption>
+              <strong>The sofa at Saturn</strong>
+              <p>Saturn (三吨) is a café by day and a bar after dark. My friend Water Zhou from NVIDIA and I both love it. At the new location, there’s a sofa made for zoning out while the TV plays its daily lineup of old commercials from Japan’s boom years.</p>
+            </figcaption>
+          </figure>
+          <figure class="gallery-feature">
+            <figcaption>
+              <strong>A coffee stop in Liede</strong>
+              <p>Yu Xiaoka (与小咖) has banyan trees overhead and a view of the Liede waterfront. I often walk over to sit for a while, or ask a friend to join me for a coffee and a catch-up.</p>
+            </figcaption>
+            <div class="gallery-media">
+              <a href="assets/gallery/liede-cafe-exterior.jpg" aria-label="Open a larger photo of the café terrace">
+                <img src="assets/gallery/liede-cafe-exterior.jpg" width="1280" height="720" alt="Outdoor café seating beneath large trees beside a brick building in Liede" loading="lazy" decoding="async">
+              </a>
+              <a href="assets/gallery/liede-cafe-table.jpg" aria-label="Open a larger photo of the café table">
+                <img src="assets/gallery/liede-cafe-table.jpg" width="1280" height="960" alt="A laptop and glass coffee server on a table beneath leafy trees" loading="lazy" decoding="async">
+              </a>
+              <video controls playsinline preload="metadata" width="1280" height="720" aria-label="A pan across the café terrace in Liede">
+                <source src="assets/gallery/liede-cafe.mp4" type="video/mp4">
+                <a href="assets/gallery/liede-cafe.mp4">Watch the Liede café clip</a>
+              </video>
+            </div>
+          </figure>
+          <figure>
+            <a href="coffee/coffee-setup.jpg" aria-label="Open a larger photo of the pour-over setup">
+              <img src="coffee/coffee-setup-640.jpg" srcset="coffee/coffee-setup-640.jpg 640w, coffee/coffee-setup-960.jpg 960w" sizes="(max-width: 540px) calc(100vw - 40px), (max-width: 1040px) 44vw, 400px" width="640" height="480" alt="A hand grinder, a metal cup, and a paper filter full of coffee grounds on a wooden counter" loading="lazy" decoding="async">
+            </a>
+            <figcaption>
+              <strong>Weekend pour-over</strong>
+              <p>My grinder, filter, and cup lined up on the kitchen counter before a weekend brew.</p>
+            </figcaption>
+          </figure>
+          <figure>
+            <a href="assets/gallery/kilauea-mist.jpg" aria-label="Open a larger photo of Kīlauea">
+              <img src="assets/gallery/kilauea-mist.jpg" width="1280" height="960" alt="Mist and a narrow band of sunlight over a dark lava field at Kīlauea" loading="lazy" decoding="async">
+            </a>
+            <figcaption>
+              <strong>Mist at Kīlauea</strong>
+              <p>A sliver of sunlight above the lava field during our October trip to Hawaiʻi.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section" id="research" aria-labelledby="research-heading">
+        <div class="section-heading">
+          <span class="number" aria-hidden="true">04</span>
           <h2 id="research-heading">Selected research</h2>
         </div>
         <div class="section-content">
@@ -287,7 +352,7 @@
 
       <section class="section" id="background" aria-labelledby="background-heading">
         <div class="section-heading">
-          <span class="number" aria-hidden="true">04</span>
+          <span class="number" aria-hidden="true">05</span>
           <h2 id="background-heading">Background</h2>
         </div>
         <div class="section-content">
@@ -374,7 +439,7 @@
             <h3 id="education-heading">Education</h3>
             <ul>
               <li>
-                <img class="career-logo education-logo" src="assets/education/northwestern-university.png" width="160" height="64" alt="" loading="lazy" decoding="async">
+                <img class="career-logo education-logo northwestern-logo" src="assets/education/northwestern-linkedin.jpg" width="200" height="200" alt="" loading="lazy" decoding="async">
                 <div>
                   <strong>Northwestern University</strong>
                   <span class="education-degree">Master of Science in Biomedical Engineering</span>

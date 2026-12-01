@@ -23,7 +23,7 @@
    with a table of them) and section 15 (the 44px link on touch screens).
 
    1 Tokens · 2 Base · 3 Masthead · 4 Hero · 5 Sections and rail · 6 About
-   7 Demos · 8 Writing · 9 Research · 10 Background · 11 Colophon
+   7 Demos · 8 Writing and Gallery · 9 Research · 10 Background · 11 Colophon
    12 Now playing · 13 Page layout by width · 14 Now playing by width
    15 Pointer, motion, contrast · 16 Print · 17 Adjustments after verification
    ========================================================================== */
@@ -360,6 +360,23 @@ a:focus-visible, summary:focus-visible, button:focus-visible { outline: 2px soli
    so it wraps after a separator at every screen width */
 .image-credit { max-width: 33ch; margin-top: 20px; padding-top: 10px; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums lining-nums; }
 
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px clamp(16px, 2.2vw, 24px);
+}
+.gallery-grid figure { margin: 0; }
+.gallery-grid a { display: block; }
+.gallery-grid :is(img, video) { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; outline: 1px solid #2a201b1f; outline-offset: -1px; }
+.gallery-grid img { object-fit: cover; }
+.gallery-grid video { object-fit: contain; background: var(--espresso); }
+.gallery-grid figcaption { margin-top: 12px; color: var(--muted); font: var(--fs-ui)/1.6 var(--sans); }
+.gallery-grid figcaption strong { display: block; color: var(--ink); font: 400 var(--fs-title)/1.3 var(--serif); }
+.gallery-grid figcaption p { margin: 4px 0 0; }
+.gallery-grid .gallery-feature { grid-column: 1 / -1; }
+.gallery-feature figcaption { max-width: var(--measure); margin: 0 0 12px; }
+.gallery-media { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+
 /* ---------- 9. Research: a journal contents page ----------------------------- */
 /* text on the margin line, plate on the right — as in About and Writing */
 .publication { grid-template-columns: minmax(0, 1fr) 136px; gap: 32px; padding-block: 24px; border-top: 1px dotted var(--dot); }
@@ -404,6 +421,7 @@ a:focus-visible, summary:focus-visible, button:focus-visible { outline: 2px soli
 .education { margin-top: 56px; }
 .education h3 { margin: 0 0 20px; font: 400 var(--fs-head)/1.2 var(--serif); letter-spacing: -.012em; }
 .education-logo { height: 60px; }
+.northwestern-logo { mix-blend-mode: normal; }
 .education li span { line-height: 1.6; font-variant-numeric: tabular-nums lining-nums; }
 .education li .education-degree { margin-top: 2px; }
 .education li span:not([class]) { margin-top: 2px; font: var(--fs-meta)/1.6 var(--mono); letter-spacing: .04em; }
@@ -492,6 +510,16 @@ html:has(.site-music[open]) { scroll-padding-bottom: calc(var(--bar-open) + 16px
 } /* end @media screen */
 
 /* ---------- 13. Page layout by width -------------------------------------------- */
+@media screen and (max-width: 760px) {
+  .gallery-media { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gallery-media video { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
+}
+
+@media screen and (max-width: 540px) {
+  .gallery-grid { grid-template-columns: minmax(0, 1fr); }
+  .gallery-grid video { aspect-ratio: 16 / 9; }
+}
+
 @media screen and (min-width: 650px) {
   /* text left, plate right */
   .story { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 40%); grid-template-rows: auto auto auto auto 1fr; column-gap: 36px; align-items: start; }
@@ -622,6 +650,16 @@ html:has(.site-music[open]) { scroll-padding-bottom: calc(var(--bar-open) + 16px
 @media screen and (max-width: 340px) {
   .site-nav { letter-spacing: 0; }
   .site-nav a { padding-inline: 4px; }
+}
+
+@media screen and (max-width: 430px) {
+  .monogram { flex: none; }
+  .site-nav { column-gap: 8px; }
+  .site-nav a { border-left: 0; padding-inline: 0; }
+}
+
+@media screen and (max-width: 365px) {
+  .site-nav { display: grid; grid-template-columns: repeat(3, max-content); column-gap: 12px; }
 }
 
 /* ---------- 14. Now playing by width --------------------------------------------- */
