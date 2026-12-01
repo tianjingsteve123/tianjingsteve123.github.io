@@ -388,7 +388,6 @@ a:focus-visible, summary:focus-visible, button:focus-visible { outline: 2px soli
 .career dt { gap: 10px; font: var(--fs-meta)/1.5 var(--mono); letter-spacing: .04em; font-variant-numeric: tabular-nums lining-nums; }
 .career dt span { order: -1; }
 .career dd { line-height: 1.6; }
-/* wordmarks are printed into the paper in one ink; a row's own colours return on hover or press */
 .career-logo {
   width: 150px;
   height: 44px;
@@ -397,16 +396,14 @@ a:focus-visible, summary:focus-visible, button:focus-visible { outline: 2px soli
   border-radius: 0;
   background: transparent;
   object-position: left center;
-  filter: grayscale(1) contrast(1.08);
-  mix-blend-mode: multiply;
 }
-.career-row:hover .career-logo, .career-row:active .career-logo, .education li:hover .career-logo, .education li:active .career-logo { filter: none; }
+.education li:hover .education-logo, .education li:active .education-logo { filter: none; }
 .career .company, .education li strong { display: block; font: 400 var(--fs-title)/1.3 var(--serif); letter-spacing: -.004em; }
 .career-location { margin-top: 2px; color: var(--muted); font: var(--fs-meta)/1.6 var(--mono); letter-spacing: .04em; }
 .career .position { margin-top: 8px; color: var(--ink); font-variant-numeric: tabular-nums lining-nums; }
 .education { margin-top: 56px; }
 .education h3 { margin: 0 0 20px; font: 400 var(--fs-head)/1.2 var(--serif); letter-spacing: -.012em; }
-.education-logo { height: 60px; }
+.education-logo { height: 60px; filter: grayscale(1) contrast(1.08); mix-blend-mode: multiply; }
 .education li span { line-height: 1.6; font-variant-numeric: tabular-nums lining-nums; }
 .education li .education-degree { margin-top: 2px; }
 .education li span:not([class]) { margin-top: 2px; font: var(--fs-meta)/1.6 var(--mono); letter-spacing: .04em; }
@@ -780,7 +777,7 @@ html:has(.site-music[open]) { scroll-padding-bottom: calc(var(--bar-open) + 16px
 }
 @media screen and (prefers-reduced-motion: no-preference) {
   a, .monogram, .motion-toggle, .site-music summary strong, .site-music-icon { transition: color .15s ease, background-color .15s ease, border-color .15s ease, text-decoration-color .15s ease, box-shadow .15s ease; }
-  .career-logo { transition: filter .2s ease; }
+  .education-logo { transition: filter .2s ease; }
 }
 @media screen and (prefers-contrast: more) {
   :root { --muted: #3f352d; --dot: #5f5446; --line: #b3a58f; --kraft: #a89a82; --margin-rule: #8f4318; --foam-2: #e4d9c6; --bar-line: #7a6857; --bar-tick: #8d7f6d; --bar-tick-2: #b5a792; --bar-dot: #b5a792; }
