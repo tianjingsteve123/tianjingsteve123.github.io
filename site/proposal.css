@@ -376,6 +376,7 @@ a:focus-visible, summary:focus-visible, button:focus-visible { outline: 2px soli
 .gallery-grid .gallery-feature { grid-column: 1 / -1; }
 .gallery-feature figcaption { max-width: var(--measure); margin: 0 0 12px; }
 .gallery-media { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.gallery-portraits img { aspect-ratio: auto; }
 
 /* ---------- 9. Research: a journal contents page ----------------------------- */
 /* text on the margin line, plate on the right — as in About and Writing */
@@ -511,7 +512,7 @@ html:has(.site-music[open]) { scroll-padding-bottom: calc(var(--bar-open) + 16px
 
 /* ---------- 13. Page layout by width -------------------------------------------- */
 @media screen and (max-width: 760px) {
-  .gallery-media { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gallery-media:not(.gallery-portraits) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .gallery-media video { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
 }
 
