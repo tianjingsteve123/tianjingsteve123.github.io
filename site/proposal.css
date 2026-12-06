@@ -10,21 +10,13 @@
    Two kinds of mark: copper squares and dashes are ink on paper;
    crema dots and rings are lights on an instrument.
 
-   Loaded after styles.css, so a rule here beats an equally specific rule
-   there at every width. CSS only, system fonts only, no content, nothing
-   hidden — and nothing un-hidden: no rule sets `display` on the player's
-   status hint, so its hidden attribute stays in charge. Screen rules sit
-   inside @media screen; the print sheet in styles.css is touched only by the
-   tokens and by section 16. The two @supports fallbacks at the end of
-   section 17 sit outside @media on purpose.
-
-   The now-playing bar is laid out in three places: section 12 (its parts and
-   the default strip), section 14 (every layout by width, height and pointer,
-   with a table of them) and section 15 (the 44px link on touch screens).
+   Loaded after styles.css, with system fonts. Screen rules are separate from
+   print rules. The layout uses a sticky masthead and a single-row music bar;
+   the embedded SoundCloud controls appear only when a listener needs them.
 
    1 Tokens · 2 Base · 3 Masthead · 4 Hero · 5 Sections and rail · 6 About
    7 Demos · 8 Writing and Gallery · 9 Research · 10 Background · 11 Colophon
-   12 Now playing · 13 Page layout by width · 14 Now playing by width
+   12 Now playing · 13 Page layout by width · 14 Sticky navigation
    15 Pointer, motion, contrast · 16 Print · 17 Adjustments after verification
    ========================================================================== */
 
@@ -81,9 +73,14 @@
 @media screen {
 
 /* ---------- 2. Base ------------------------------------------------------- */
-/* overscroll at the top shows the masthead's oat; anchors and focus stop above the
-   closed bar (52px + 20px; section 12 takes over while the bar is open) */
-html { background: var(--oat); scroll-padding-bottom: 72px; }
+/* Give anchors and keyboard focus room on either side of the reading area. */
+html {
+  --masthead-height: 0px;
+  --music-height: 0px;
+  background: var(--oat);
+  scroll-padding-block: calc(var(--masthead-height) + 16px) calc(var(--music-height) + 16px);
+}
+.skip-link:focus { position: fixed; }
 body {
   min-height: 100vh;
   font: var(--fs-body)/1.65 var(--sans);
@@ -432,7 +429,7 @@ a:focus-visible, summary:focus-visible, button:focus-visible { outline: 2px soli
 .site-footer {
   --focus: var(--crema);
   gap: 10px 18px;
-  padding-block: 36px calc(40px + var(--bar-h, 0px));   /* the last line always clears the fixed bar */
+  padding-block: 36px calc(40px + var(--music-height));
   border-top: 0;
   background-color: var(--espresso);
   background-position: 100% 0, 0 0, 0 0, 0 0;
@@ -444,69 +441,99 @@ a:focus-visible, summary:focus-visible, button:focus-visible { outline: 2px soli
 }
 .site-footer p:first-child { color: var(--foam); }
 .site-footer a { color: var(--foam-2); text-decoration-color: var(--bar-dot); }
-.site-footer a:hover, .site-music-controls a:hover, .site-music summary:hover strong { color: var(--crema); }
+.site-footer a:hover { color: var(--crema); text-decoration-color: currentColor; }
 /* the visit counter reads like a meter: crema digits over a dashed rule */
 .site-visits { padding-top: 12px; border-top: 1px dashed var(--bar-line); font-size: var(--fs-meta); font-variant-numeric: tabular-nums lining-nums; }
 .site-visits [data-total-visits], .site-visits [data-today-visits] { color: var(--crema); }
 
-/* ---------- 12. Now playing: part of the bar, not a pop-up --------------------- */
-/* Docked to the bottom edge at every width and set on the page grid. Three parts:
-   the title (the summary), the player on its paper ticket, and the controls — a
-   status hint that site-music.js shows while the track has not started, and the
-   link to SoundCloud. This section sets the parts and the default strip (title
-   row / 120px player / controls row); section 14 gives phones a compact strip and
-   wider screens one or two rows.
-   --bar-open is the height of the open bar in the current layout. The two things
-   that must clear the bar are derived from it, so they cannot drift apart: --bar-h
-   (the colophon's bottom padding) and the scroll padding that stops anchors and
-   focused links above the bar. */
-html { --bar-open: 206px; }
-html:has(.site-music[open]) { scroll-padding-bottom: calc(var(--bar-open) + 16px); }
+/* ---------- 12. Now playing ------------------------------------------------ */
+html:has(.site-music) { --music-height: calc(52px + env(safe-area-inset-bottom)); }
+html:has(.site-music-native[data-visible]) { --music-height: calc(146px + env(safe-area-inset-bottom)); }
+
 .site-music {
   --focus: var(--crema);
-  --edge-l: max(var(--gutter), env(safe-area-inset-left));    /* the page grid's side margins, clear of a notch */
+  --edge-l: max(var(--gutter), env(safe-area-inset-left));
   --edge-r: max(var(--gutter), env(safe-area-inset-right));
-  inset-inline: 0;
-  inset-block-end: 0;
-  max-width: none;
+  position: fixed;
+  z-index: 4;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
   padding: 0 var(--edge-r) env(safe-area-inset-bottom) var(--edge-l);
-  border: 0;
-  border-top: 2px solid var(--crema);   /* the crema line on the espresso */
-  border-radius: 0;
+  border-top: 2px solid var(--crema);
   background: var(--espresso);
-  box-shadow: none;
   color: var(--foam);
-  font: var(--fs-ui)/1.4 var(--sans);
 }
-.site-music[open] { width: auto; }
-.site-music ~ .wrap { --bar-h: 52px; padding-bottom: 0; }
-.site-music[open] ~ .wrap { --bar-h: var(--bar-open); padding-bottom: 0; }
-.site-music summary { grid-template-columns: 28px minmax(0, 1fr); gap: 12px; min-height: 50px; padding: 6px 0; }
-.site-music summary:focus-visible { outline-offset: -3px; }
-.site-music summary strong { display: block; font: 500 var(--fs-meta)/1.4 var(--mono); letter-spacing: .03em; }
-.site-music-icon { width: 28px; height: 28px; border-color: var(--crema); color: var(--crema); }
-.site-music-icon::before { font-size: var(--fs-meta); line-height: 1; }
-/* open = switched on: the ring lights up */
-.site-music[open] .site-music-icon { background: #dba76a1f; box-shadow: 0 0 14px #dba76a59; }
-.site-music[open] .site-music-icon::before { font-size: var(--fs-body); }
-.site-music-caption { margin-top: 1px; color: var(--foam-2); font: italic var(--fs-ui)/1.3 var(--serif); }
-.site-music-content { padding: 0 0 2px; }
-/* the player sits on a paper ticket, so a slow or blocked embed leaves a ticket, not a hole */
-.site-music-frame { border-radius: var(--radius); background: var(--ticket); }
-@media (scripting: none) { .site-music-frame:empty { display: none; } }   /* without the script there is no player to hold */
-/* SoundCloud's player is height-responsive: at 120px it serves its compact layout
-   (artwork, play, title, waveform, time). The light tint only warms its grey
-   ground toward the ticket; it does not lower the contrast of anything inside. */
-.site-music-frame iframe { height: 120px; border-radius: var(--radius); filter: sepia(.2) saturate(.85); }
-/* The controls. The box takes position, size and alignment, and sets the
-   measuring voice for both children; the link keeps what belongs to a link (its
-   own height, colour, underline, focus ring); the status is a crema light. In a
-   strip they share one row that cannot wrap — status at the left, under the
-   player's Play button, link at the right — so the bar keeps its height when the
-   script shows the status; a long status folds inside the row instead. */
-.site-music-controls { flex-wrap: nowrap; align-items: center; justify-content: flex-end; gap: 12px; min-height: 30px; padding-inline: 0; font: var(--fs-meta)/1.25 var(--mono); }
-.site-music-controls [data-music-hint] { min-width: 0; margin-inline-end: auto; color: var(--crema); text-wrap: balance; }
-.site-music-controls a { flex: none; display: inline-flex; align-items: center; min-height: 30px; margin: 0; color: var(--foam-2); line-height: 1.4; letter-spacing: .04em; text-decoration-color: var(--bar-dot); }
+.site-music-inner { display: flex; align-items: center; gap: 6px; min-height: 50px; }
+.site-music-label { flex: 1; align-self: stretch; position: relative; display: grid; align-content: center; min-width: 0; padding-block: 4px; }
+.site-music-track {
+  display: inline-block;
+  color: var(--foam);
+  font: 500 var(--fs-meta)/1.3 var(--mono);
+  overflow-wrap: anywhere;
+  text-decoration-color: var(--bar-dot);
+}
+.site-music-track::after { content: ""; position: absolute; inset: 0; }
+.site-music-track strong { font-weight: inherit; }
+.site-music-track:hover { color: var(--crema); }
+.site-music-caption, .site-music-status { display: block; color: var(--foam-2); font: italic 12px/1.3 var(--serif); }
+.site-music-status { color: var(--crema); font: 12px/1.3 var(--sans); }
+.site-music-label:has(.site-music-status:not([hidden])) .site-music-caption { display: none; }
+
+.site-music-button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--crema);
+  font: 20px/1 var(--sans);
+  cursor: pointer;
+}
+.site-music-button:hover { border-color: var(--bar-line); background: var(--espresso-2); }
+.site-music-button:focus-visible { outline-offset: -2px; }
+.site-music [hidden] { display: none; }
+.site-music-icon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+.site-music-icon::before { content: "▶"; font-size: 10px; padding-inline-start: 1px; }
+[data-playing] .site-music-icon::before {
+  content: "";
+  width: 4px;
+  height: 10px;
+  padding: 0;
+  border-inline: 2px solid currentColor;
+}
+
+.site-music-native:not([data-visible]) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  pointer-events: none;
+}
+.site-music-native iframe { display: block; width: 100%; height: 86px; border: 0; }
+.site-music-native:not([data-visible]) iframe { width: 320px; }
+.site-music-native[data-visible] { order: -1; margin-block: 6px 2px; }
+
+.site-music [data-music-reopen], .site-music[data-closed] .site-music-inner { display: none; }
+.site-music[data-closed] {
+  inset: auto max(10px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+}
+.site-music[data-closed] [data-music-reopen]:not([hidden]) { display: grid; border-color: var(--bar-line); }
 
 } /* end @media screen */
 
@@ -532,7 +559,7 @@ html:has(.site-music[open]) { scroll-padding-bottom: calc(var(--bar-open) + 16px
      the first paragraph and runs to the topic's last block, however many blocks
      follow the heading (a wrapper, or paragraphs and a list); rows left unused
      are empty and take no height. */
-  .about-topic-image { position: sticky; top: 24px; grid-row: 2 / span 8; margin: 6px 0 0; }
+  .about-topic-image { position: sticky; top: calc(var(--masthead-height) + 24px); grid-row: 2 / span 8; margin: 6px 0 0; }
   /* grid items keep both margins, so the menu board gives back the paragraph's
      18px and stands 24px below the text, as it does on phones */
   .about-topic-illustrated > .about-directions { margin-top: 6px; }
@@ -541,7 +568,7 @@ html:has(.site-music[open]) { scroll-padding-bottom: calc(var(--bar-open) + 16px
 @media screen and (min-width: 901px) {
   .section { gap: 0; padding-block: 0; }
   /* the rail stays with the reader, so the left column is never empty */
-  .section-heading { position: sticky; top: 0; align-self: start; flex-direction: column; align-items: flex-start; gap: 12px; padding: 40px 24px 24px 0; }
+  .section-heading { position: sticky; top: var(--masthead-height); align-self: start; flex-direction: column; align-items: flex-start; gap: 12px; padding: 40px 24px 24px 0; }
   .section-heading .number::after { margin-inline-end: 0; }
   .section-heading h1 { margin: 0; font: 400 var(--fs-head)/1.2 var(--serif); letter-spacing: -.012em; }   /* the 404 page's title */
   .section-heading h2:first-child::before { display: block; margin: 5px 0 18px; }
@@ -635,7 +662,6 @@ html:has(.site-music[open]) { scroll-padding-bottom: calc(var(--bar-open) + 16px
   .site-nav a { padding-inline: 6px; }
   .intro { grid-template-columns: minmax(0, 1fr) 92px; column-gap: 16px; }
   .eyebrow { letter-spacing: .03em; }
-  .site-music summary strong { letter-spacing: 0; }
 }
 
 @media screen and (max-width: 359px) {
@@ -648,150 +674,46 @@ html:has(.site-music[open]) { scroll-padding-bottom: calc(var(--bar-open) + 16px
   .preview-label span { flex-basis: 100%; margin-left: 17px; }
 }
 
-@media screen and (max-width: 340px) {
-  .site-nav { letter-spacing: 0; }
-  .site-nav a { padding-inline: 4px; }
-}
-
-@media screen and (max-width: 430px) {
+@media screen and (max-width: 500px) {
   .monogram { flex: none; }
   .site-nav { column-gap: 8px; }
   .site-nav a { border-left: 0; padding-inline: 0; }
 }
 
-@media screen and (max-width: 365px) {
-  .site-nav { display: grid; grid-template-columns: repeat(3, max-content); column-gap: 12px; }
+@media screen and (max-width: 366px) {
+  .site-nav { display: grid; grid-template-columns: repeat(3, max-content); column-gap: 12px; letter-spacing: 0; }
 }
 
-/* ---------- 14. Now playing by width --------------------------------------------- */
-/* Every layout of the open bar, with the fix of section 17 it grew from:
-     width     height  pointer  layout                                              bar
-     <=600     any     any      compact strip: title / one-line player / controls   127  H1, H1m
-     601-699   >=521   touch    the strip of section 12, 120px player               206
-     700-900   >=521   touch    one row, controls pinned under the title            134  A1
-     601-900   >=521   mouse    two rows: title + link / one-line player             97  A2
-     601-779   <=520   any      the same two rows                                    97  H2, H2m
-     780-900   <=520   any      one row, one-line player, 292px title column         52  H3, H3b
-     >=901     any     mouse    one row, one-line player                             52
-     >=901     <=520   touch    one row, one-line player                             52  H3
-     >=901     >=521   touch    one row, 120px player                               134
-   Each block sets --bar-open, which section 12 turns into the colophon's padding
-   and the scroll padding (K). Where the status goes: in a strip, at the left of
-   the controls row; in one row, beside the link (on touch, above it where the row
-   is tall); in two rows, at the right end of the player's row; with a mouse, on
-   its own line above the link. */
-
-/* Which player. At 20px SoundCloud serves its one-line player (play, title, and
-   the waveform while playing); it is drawn 1.25× so the play control is 25px, and
-   it needs no tint because that layout is transparent over the ticket. It is
-   used wherever the bar should stay low: on phones, in short viewports and with
-   a mouse. Only touch screens at least 601px wide and 521px tall keep the 120px
-   player of section 12. */
-@media screen and (max-width: 600px), screen and (max-height: 520px), screen and (hover: hover) and (pointer: fine) {
-  .site-music[open] .site-music-frame { padding: 6px 12px 11px; }
-  .site-music[open] .site-music-frame iframe { width: 80%; height: 20px; border-radius: 0; filter: none; transform: scale(1.25); transform-origin: 0 0; }
+/* ---------- 14. Sticky navigation ------------------------------------------- */
+@media screen and (min-height: 421px) {
+  html:has([data-sticky-masthead]) { --masthead-height: var(--masthead-measured, 67px); }
+  [data-sticky-masthead] {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 3;
+    padding-block: 8px 12px;
+    gap: 12px;
+  }
 }
-
-/* Phones, at any height and with either pointer: the compact strip. The music
-   starts by itself and loops, so the bar is open on every visit and must not
-   take a quarter of the first screen. The controls row is a fixed 38px, enough
-   for a status folded onto two lines, so nothing the script shows can move the
-   bar's top edge. */
-@media screen and (max-width: 600px) {
-  .site-music-content { padding-bottom: 0; }
-  .site-music-controls { height: 38px; }
-  html { --bar-open: 128px; }
+@media screen and (min-height: 421px) and (max-width: 366px) {
+  html:has([data-sticky-masthead]) { --masthead-height: var(--masthead-measured, 109px); }
 }
-
-/* One row — title | player | controls — on wide screens, on upright tablets and
-   on a phone held sideways. The summary floats, so the row needs no flex or grid
-   support on <details>. A status beside the link folds onto two lines, so the
-   player gives up as little as possible while it shows. */
-@media screen and (min-width: 901px), screen and (min-width: 780px) and (max-height: 520px), screen and (pointer: coarse) and (min-width: 700px) and (min-height: 521px) {
-  .site-music[open] summary { float: left; width: 330px; min-height: 132px; }
-  .site-music[open] .site-music-content { display: flex; align-items: center; gap: 24px; min-height: 132px; padding: 0; }
-  .site-music[open] .site-music-frame { flex: 1; min-width: 0; }
-  .site-music[open] .site-music-controls { flex: none; }
-  .site-music[open] .site-music-controls [data-music-hint] { max-width: 16ch; text-align: right; }
-  html { --bar-open: 134px; }
+@media screen {
+  [data-sticky-masthead] .monogram { flex: none; }
+  [data-sticky-masthead] .site-nav a { display: inline-flex; align-items: center; min-height: 44px; }
 }
-/* … which is one line where the player is: with a mouse and in short viewports */
-@media screen and (min-width: 901px) and (hover: hover) and (pointer: fine), screen and (min-width: 780px) and (max-height: 520px) {
-  .site-music[open] summary, .site-music[open] .site-music-content { min-height: 50px; }
-  html { --bar-open: 52px; }
+@media screen and (max-width: 366px) {
+  .site-music-inner { gap: 2px; }
 }
-/* Where that row is at most 900px wide — a phone held sideways (780–900px) and
-   upright tablets — the title column is 292px: its one line without tracking,
-   also in SF Mono, which Safari uses and which is 2.6% wider than Menlo. */
-@media screen and (min-width: 780px) and (max-width: 900px) and (max-height: 520px), screen and (pointer: coarse) and (min-width: 700px) and (max-width: 900px) and (min-height: 521px) {
-  .site-music[open] summary { width: 292px; }
-  .site-music summary strong { letter-spacing: 0; }
-  .site-music[open] .site-music-content { gap: 16px; }
-  .site-music[open] .site-music-frame { margin-left: 12px; }
-}
-/* Touch screens with the tall row have free space above the link: the status
-   sits there, out of the flow, so neither the link nor the player moves. */
-@media screen and (pointer: coarse) and (min-width: 700px) and (min-height: 521px) {
-  .site-music[open] .site-music-controls { position: relative; }
-  .site-music[open] .site-music-controls [data-music-hint] { position: absolute; right: 0; bottom: 100%; }
-}
-/* Upright tablets, 700–900px: too narrow for title | 120px player | link, so the
-   title sits at the top of its column and the controls are pinned beneath it,
-   the status on one line above the link. */
-@media screen and (pointer: coarse) and (min-width: 700px) and (max-width: 900px) and (min-height: 521px) {
-  .site-music[open] summary { align-items: start; padding-top: 16px; }
-  .site-music[open] .site-music-controls { position: absolute; left: calc(var(--edge-l) + 40px); bottom: calc(8px + env(safe-area-inset-bottom)); }
-  .site-music[open] .site-music-controls [data-music-hint] { right: auto; left: 0; max-width: none; text-align: left; white-space: nowrap; }
-}
-
-/* Two rows — title with the link at its right end / one-line player — between
-   601 and 900px with a mouse, and with either pointer in short viewports up to
-   779px. The link is pinned to the title row and centred on the title block
-   whatever its height; the status takes the right end of the player's row, and
-   the player makes room for it only while it shows. */
-@media screen and (min-width: 601px) and (max-width: 900px) and (min-height: 521px) and (hover: hover) and (pointer: fine), screen and (min-width: 601px) and (max-width: 779px) and (max-height: 520px) {
-  .site-music[open] summary { margin-right: 212px; }
-  .site-music[open] .site-music-content { display: flex; align-items: center; padding-bottom: 8px; }
-  .site-music[open] .site-music-frame { flex: 1; min-width: 0; }
-  .site-music[open] .site-music-controls { flex: none; }
-  .site-music[open] .site-music-controls [data-music-hint] { margin-inline: 16px 0; }
-  .site-music[open] .site-music-controls a { position: absolute; top: 26px; right: var(--edge-r); transform: translateY(-50%); }
-  html { --bar-open: 98px; }
-}
-
-/* With a mouse, from 601px, the link needs no 44px box, so the controls are text
-   set like the title block and level with it: the link on the title's line and,
-   while the script shows it, the status on the caption's (17 + 19 = the 36px of
-   title and caption). The box has that height and the width of the status (27ch)
-   from the start, so nothing moves and the player keeps its width when the
-   status comes or goes. */
-@media screen and (min-width: 601px) and (hover: hover) and (pointer: fine) {
-  .site-music[open] .site-music-controls { flex-direction: column-reverse; align-items: flex-end; justify-content: flex-end; gap: 0; min-width: 27ch; min-height: 36px; }
-  .site-music[open] .site-music-controls [data-music-hint] { max-width: none; margin: 0; line-height: 19px; white-space: nowrap; }
-  .site-music[open] .site-music-controls a { min-height: 25px; padding-block: 4px; margin-block: -4px; }   /* 25px to click, 17px in the layout */
-  .site-music[open] .site-music-controls a:focus-visible { min-height: 17px; padding-block: 0; margin-block: 0; outline-offset: 1px; }   /* a one-line box: the ring goes around it, not inside (E in section 17) */
-}
-/* … and in the two rows that block, not the link alone, is pinned to the title row */
-@media screen and (min-width: 601px) and (max-width: 900px) and (min-height: 521px) and (hover: hover) and (pointer: fine), screen and (min-width: 601px) and (max-width: 779px) and (max-height: 520px) and (hover: hover) and (pointer: fine) {
-  .site-music[open] .site-music-controls { position: absolute; top: 26px; right: var(--edge-r); transform: translateY(-50%); }
-  .site-music[open] .site-music-controls a { position: static; transform: none; }
-}
-/* A short phone held sideways (540–600px wide) would give the strip 40% of its
-   height: it takes the two rows instead. Below 540px the title needs two lines. */
-@media screen and (min-width: 540px) and (max-width: 600px) and (max-height: 420px) {
-  .site-music[open] summary { margin-right: 180px; }
-  .site-music[open] .site-music-content { display: flex; align-items: center; padding-bottom: 8px; }
-  .site-music[open] .site-music-frame { flex: 1; min-width: 0; }
-  .site-music[open] .site-music-controls { flex: none; height: auto; }
-  .site-music[open] .site-music-controls [data-music-hint] { margin-inline: 16px 0; }
-  .site-music[open] .site-music-controls a { position: absolute; top: 26px; right: var(--edge-r); margin-top: 0; padding-top: 0; transform: translateY(-50%); }
-  html { --bar-open: 98px; }
+@media screen and (max-height: 420px) {
+  html:has(.site-music-native[data-visible]) { --music-height: calc(116px + env(safe-area-inset-bottom)); }
+  .site-music-native iframe { height: 56px; }
 }
 
 /* ---------- 15. Pointer, motion, contrast -------------------------------------- */
 @media screen and (pointer: coarse) {
   /* restate the 44px targets from styles.css for the links restyled above */
-  .profile-links a, .about-nav a, .demo-links a, .story-links a, .all-research a, .site-footer a, .site-music-controls a { min-height: 44px; }
+  .profile-links a, .about-nav a, .demo-links a, .story-links a, .all-research a, .site-footer a { min-height: 44px; }
   .motion-toggle { min-height: 44px; }
   .publication .paper-context a { padding-block: 13px; }
   .publication > .paper-figure { min-height: 44px; }   /* the wide figure's plate is 43px tall below 358px */
@@ -803,19 +725,8 @@ html:has(.site-music[open]) { scroll-padding-bottom: calc(var(--bar-open) + 16px
   .demo h3 { margin-block: -9px 9px; }
   .story-links, .demo-links { row-gap: 0; }
 }
-/* In a strip the bar must not grow for that 44px link, so the link's box reaches
-   up over the empty band under the player and the label keeps its place: 6px of
-   ticket under the one-line player on phones, 10px under the waveform of the
-   120px player on small upright tablets (its content ends at 108 of 120px). */
-@media screen and (pointer: coarse) and (max-width: 600px) {
-  .site-music-controls a { position: relative; z-index: 1; margin-top: -6px; padding-top: 6px; }
-}
-@media screen and (pointer: coarse) and (min-width: 601px) and (max-width: 699px) and (min-height: 521px) {
-  .site-music-content { padding-bottom: 0; }
-  .site-music-controls a { position: relative; z-index: 1; margin-top: -10px; padding-top: 10px; }
-}
 @media screen and (prefers-reduced-motion: no-preference) {
-  a, .monogram, .motion-toggle, .site-music summary strong, .site-music-icon { transition: color .15s ease, background-color .15s ease, border-color .15s ease, text-decoration-color .15s ease, box-shadow .15s ease; }
+  a, .monogram, .motion-toggle, .site-music-button, .site-music-track { transition: color .15s ease, background-color .15s ease, border-color .15s ease, text-decoration-color .15s ease, box-shadow .15s ease; }
 }
 @media screen and (prefers-contrast: more) {
   :root { --muted: #3f352d; --dot: #5f5446; --line: #b3a58f; --kraft: #a89a82; --margin-rule: #8f4318; --foam-2: #e4d9c6; --bar-line: #7a6857; --bar-tick: #8d7f6d; --bar-tick-2: #b5a792; --bar-dot: #b5a792; }
@@ -850,18 +761,9 @@ html:has(.site-music[open]) { scroll-padding-bottom: calc(var(--bar-open) + 16px
   .career-logo { border: 0; padding: 0; object-position: left center; }
   /* the three labels styles.css still prints at 11px */
   .about-gallery figcaption, .image-credit, .site-visits { font-size: 9pt; }
-  /* styles.css reserves room for the player below 900px; paper needs none */
-  .site-music ~ .wrap, .site-music[open] ~ .wrap { padding-bottom: 0; }
 }
 
-/* ---------- 17. Adjustments after verification ---------------------------------
-   Each block fixes one defect found by the independent checks of the finished
-   sheet. They come last so they win over the sections above without touching
-   them. The fixes to the now-playing bar's layout (A1, A2, H1–H3, H1m, H2m, H3b,
-   K) were folded into section 14 when the page gained the controls box and the
-   status hint, and the compact strip of H1 became the phone layout at every
-   height; the table there names the fix behind each layout. H1m is gone: the
-   compact strip is the same 127px with a mouse. */
+/* ---------- 17. Adjustments after verification ------------------------------- */
 /* B. index strip keeps one row from 601px (660px leaves room for a classic scrollbar and for SF Mono, which is wider than Menlo) */
 @media screen and (min-width: 601px) and (max-width: 660px) {
   .about-nav { letter-spacing: 0; }
@@ -869,18 +771,10 @@ html:has(.site-music[open]) { scroll-padding-bottom: calc(var(--bar-open) + 16px
 }
 /* C. date and wordmark stay 10px apart whatever the row height */
 @media screen { .career dt { align-content: start; } }
-/* E, E2. focused SoundCloud link: the ring sits on espresso, not on the ticket, and clears the first and last letters */
-@media screen { .site-music-controls a:focus-visible { padding-inline: 6px; margin-inline: -6px; background: var(--espresso); outline-offset: -2px; } }
-/* F. hover underline follows the text colour on espresso too */
-@media screen { .site-footer a:hover, .site-music-controls a:hover { text-decoration-color: currentColor; } }
 /* I. registration marks sit 8px from all four edges of the screen (pseudo-elements are content-box by default) */
 @media screen { .demo-preview::after { box-sizing: border-box; } }
 /* J. no single-word last lines in the three directions */
 @media screen { .about-directions li { text-wrap: pretty; } }
-/* L. 320px phones in Safari (SF Mono): 6px more for the track title so it keeps one line and the bar keeps its height */
-@media screen and (max-width: 340px) {
-  .site-music summary { gap: 6px; }
-}
 /* D. no full-bleed flood where clip-path is unsupported */
 @supports not (clip-path: inset(0 -100vmax)) { .site-header, .site-footer { box-shadow: none; } }
 /* G. browsers without clamp(): fixed fallbacks so headings keep their size */

@@ -11,10 +11,11 @@
   <link rel="icon" href="favicon.svg?v=0617cb65e856" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="author" content="Tianjing Zhang">
-  <link rel="stylesheet" href="styles.css?v=e4e8b043dc68">
-  <link rel="stylesheet" href="proposal.css?v=9adfc3a31c8e">
+  <link rel="stylesheet" href="styles.css?v=26068d03e3ba">
+  <link rel="stylesheet" href="proposal.css?v=6412e31a55ef">
   <script src="demo-motion.js?v=71fa95d994c3" defer></script>
-  <script src="site-music.js?v=4e6dd44c7656" defer></script>
+  <script src="site-music.js?v=d8e46b557f2f" defer></script>
+  <script src="site-navigation.js?v=e3b93bf66576" defer></script>
   <script src="site-visits.js?v=063c272cb728" defer></script>
   <meta property="og:type" content="website">
   <meta property="og:title" content="Tianjing Zhang — Digital Biology & AI">
@@ -30,25 +31,30 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <details class="site-music" id="site-music" open>
-    <summary>
-      <span class="site-music-icon" aria-hidden="true"></span>
-      <span>
-        <strong>Luv(sic.) pt3 · Nujabes &amp; Shing02</strong>
+  <aside class="site-music" id="site-music" aria-label="Background music">
+    <div class="site-music-inner">
+      <button class="site-music-button" type="button" data-music-play aria-label="Play background music" hidden>
+        <span class="site-music-icon" aria-hidden="true"></span>
+      </button>
+      <div class="site-music-label">
+        <a class="site-music-track" href="https://soundcloud.com/user-392416503/luv-sic-pt-3-feat-shing02">
+          <strong>Luv(sic.) pt3 · Nujabes &amp; Shing02</strong><span class="sr-only"> — Listen on SoundCloud</span>
+        </a>
         <span class="site-music-caption">A song I keep coming back to.</span>
-      </span>
-    </summary>
-    <div class="site-music-content">
-      <div class="site-music-frame" data-music-embed="289076225"></div>
-      <div class="site-music-controls">
-        <span data-music-hint role="status" hidden>Tap the page or press Play.</span>
-        <a href="https://soundcloud.com/user-392416503/luv-sic-pt-3-feat-shing02">Listen on SoundCloud</a>
+        <span class="site-music-status" data-music-status role="status" hidden></span>
       </div>
+      <button class="site-music-button" type="button" data-music-close aria-label="Close music controls" hidden>
+        <span aria-hidden="true">×</span>
+      </button>
     </div>
-  </details>
+    <div class="site-music-native" data-music-embed="289076225" aria-hidden="true"></div>
+    <button class="site-music-button" type="button" data-music-reopen aria-label="Show music controls" hidden>
+      <span aria-hidden="true">♫</span>
+    </button>
+  </aside>
   <div class="wrap">
-    <header class="site-header">
-      <a class="monogram" href="./" aria-label="Tianjing Zhang — home">TZ</a>
+    <header class="site-header" data-sticky-masthead>
+      <a class="monogram" href="./" aria-label="TZ — Tianjing Zhang home">TZ</a>
       <nav class="site-nav" aria-label="Main navigation">
         <a href="#about">About</a>
         <a href="#demos">Demos</a>
@@ -249,7 +255,7 @@
             </figcaption>
           </figure>
           <figure>
-            <video controls playsinline preload="metadata" width="1280" height="720" aria-label="Vintage Japanese commercials playing on the television at Saturn">
+            <video controls playsinline preload="none" poster="assets/gallery/saturn-poster.jpg" width="1280" height="720" aria-label="Vintage Japanese commercials playing on the television at Saturn">
               <source src="assets/gallery/saturn.mp4" type="video/mp4">
               <a href="assets/gallery/saturn.mp4">Watch the Saturn clip</a>
             </video>
@@ -270,7 +276,7 @@
               <a href="assets/gallery/liede-cafe-table.jpg" aria-label="Open a larger photo of the café table">
                 <img src="assets/gallery/liede-cafe-table.jpg" width="1280" height="960" alt="A laptop and glass coffee server on a table beneath leafy trees" loading="lazy" decoding="async">
               </a>
-              <video controls playsinline preload="metadata" width="1280" height="720" aria-label="A pan across the café terrace in Liede">
+              <video controls playsinline preload="none" poster="assets/gallery/liede-cafe-poster.jpg" width="1280" height="720" aria-label="A pan across the café terrace in Liede">
                 <source src="assets/gallery/liede-cafe.mp4" type="video/mp4">
                 <a href="assets/gallery/liede-cafe.mp4">Watch the Liede café clip</a>
               </video>
