@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="only light">
+  <meta name="theme-color" content="#ebe3d3">
+  <title>What a scan can tell us — Tianjing Zhang</title>
+  <meta name="description" content="Reading notes on Tianjing Zhang’s ten most-cited medical imaging papers, from three views of a carotid plaque to a measure of heart motion linked to survival.">
+  <link rel="canonical" href="https://tianjingsteve123.github.io/research/imaging-notes/">
+  <link rel="icon" href="../../favicon.svg?v=0617cb65e856" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css?v=26068d03e3ba">
+  <link rel="stylesheet" href="../../proposal.css?v=d445473f812b">
+  <link rel="stylesheet" href="reading.css?v=24d78d1fca5c">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="What a scan can tell us">
+  <meta property="og:site_name" content="Tianjing Zhang">
+  <meta property="og:description" content="A closer look at ten medical imaging studies, the patients behind the numbers, and the questions each study leaves open.">
+  <meta property="og:url" content="https://tianjingsteve123.github.io/research/imaging-notes/">
+  <meta property="og:image" content="https://tianjingsteve123.github.io/assets/tianjing-zhang.jpg">
+  <meta property="og:image:alt" content="Portrait of Tianjing Zhang">
+  <meta name="twitter:card" content="summary">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="monogram" href="../../" aria-label="Tianjing Zhang home">TZ</a>
+      <nav class="site-nav" aria-label="Main navigation"><a href="../../#research">Selected research</a></nav>
+    </header>
+    <main id="main" tabindex="-1">
+      <article class="reading-notes" aria-labelledby="review-title">
+        <header class="review-header">
+          <p class="eyebrow">Medical imaging · <time datetime="2026-12-12">December 12, 2026</time></p>
+          <h1 id="review-title">What a scan can tell us</h1>
+          <p class="review-deck">Reading notes on the ten most-cited papers I’ve coauthored.</p>
+          <p>Calcium can hide the open channel in an artery. An irregular heartbeat can change a measurement even when the tissue itself is unchanged. In both cases, understanding how the scanner produced the image helps us decide how much to trust what we see.</p>
+          <p>These papers range from a single chest CT to studies that tested an algorithm across hospitals. They appear in citation order on my Google Scholar profile as of December 12, 2026. The two papers with 50 citations follow their order on the profile. <a href="https://scholar.google.com/citations?user=bsWjq1UAAAAJ&amp;hl=en">Google Scholar profile</a></p>
+        </header>
+        <nav aria-label="Papers in citation order">
+          <details class="paper-index" id="paper-index">
+            <summary>Jump to a paper</summary>
+            <ol>
+              <li><a href="#pneumomediastinum">Air outside the lungs in COVID-19</a></li>
+              <li><a href="#pulmonary-tb">Mapping pulmonary tuberculosis</a></li>
+              <li><a href="#match">Three views of a carotid plaque</a></li>
+              <li><a href="#atrial-fibrillation">T1 mapping in an irregular rhythm</a></li>
+              <li><a href="#amyloidosis">Heart motion and survival</a></li>
+              <li><a href="#mgmt">Predicting MGMT methylation</a></li>
+              <li><a href="#extracellular-volume">Diffuse changes in the diabetic heart</a></li>
+              <li><a href="#qiss">Seeing past arterial calcium</a></li>
+              <li><a href="#aortic-dissection">Flagging aortic dissection</a></li>
+              <li><a href="#pulmonary-artery-sarcoma">When a suspected clot persists</a></li>
+            </ol>
+          </details>
+        </nav>
+        <ol class="ranked-notes">
+          <li id="pneumomediastinum">
+            <h2>Air outside the lungs in COVID-19</h2>
+            <p class="study-meta">Wang et al. · <i>Korean Journal of Radiology</i> · 2020 · 153 citations</p>
+            <p>The CT in this letter shows air between the lungs and extending into the soft tissues of the neck. For clinicians reading scans in the early months of COVID-19, it offered a recognizable sign of pneumomediastinum. The patient had already received noninvasive ventilation, so the scan could not establish when the air leak began. A later UK survey documented cases in patients who had received neither mechanical ventilation nor continuous positive airway pressure.</p>
+            <p class="study-links"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7183829/#F1">Case letter and CT images</a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8832377/">UK follow-up survey</a></p>
+          </li>
+          <li id="pulmonary-tb">
+            <h2>Mapping pulmonary tuberculosis on CT</h2>
+            <p class="study-meta">Yan et al. · <i>European Radiology</i> · 2022 · 92 citations</p>
+            <p>Given a scan from a patient with pulmonary tuberculosis, could software find the lesions and describe how much of each lung lobe was involved? The team tested the system on data from two outside hospitals and the NIH TB Portals. Its best-supported use was characterizing established disease. The development cohort excluded culture-negative cases and scans without typical TB findings, leaving open how the system would fare when another infection or a tumor looked similar.</p>
+            <p class="study-links"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8628489/">CT study and external tests</a></p>
+          </li>
+          <li id="match">
+            <h2>Three views of the same carotid plaque</h2>
+            <p class="study-meta">Fan et al. · <i>Journal of Cardiovascular Magnetic Resonance</i> · 2014 · 74 citations</p>
+            <p>A small movement between MRI scans can shift a plaque just enough to make its features hard to match. MATCH acquired three image contrasts in the same coordinates in <strong>4 minutes 45 seconds</strong>. A reader could look at a speck in one view and find the same spot in the other two. The pilot included six patients with carotid disease. A later study compared the scans with tissue removed during surgery in 13 patients, adding an independent check on what the images showed.</p>
+            <p class="study-links"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4222690/">Original MATCH study</a><a href="https://doi.org/10.1002/jmri.25444">Surgical histology follow-up</a></p>
+          </li>
+          <li id="atrial-fibrillation">
+            <h2>Measuring myocardial T1 in an irregular rhythm</h2>
+            <p class="study-meta">Zhao et al. · <i>Journal of Cardiovascular Magnetic Resonance</i> · 2016 · 70 citations</p>
+            <p>In atrial fibrillation, the interval between heartbeats varies. The study separated two ways this can affect a measurement of myocardial T1, an MRI property of heart muscle. Scanning during contraction reduced motion artifacts. Keeping that phase fixed and adjusting the recovery interval for heart rate raised mean T1 from <strong>1,263 to 1,305 milliseconds</strong>. The same tissue yielded a different value when the scanner changed how long it waited.</p>
+            <p class="study-links"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4793619/#Tab3">Acquisition comparison in Table 3</a></p>
+          </li>
+          <li id="amyloidosis">
+            <h2>Heart motion and survival in light-chain amyloidosis</h2>
+            <p class="study-meta">Wan et al. · <i>Radiology</i> · 2018 · 68 citations</p>
+            <p>A routine cine MRI records the heart in motion. In 78 prospectively enrolled patients, each percentage point less circumferential shortening of the left ventricle was associated with a <strong>16% higher hazard of death from any cause</strong> (hazard ratio 1.16, 95% CI 1.03–1.31). The association persisted after adjustment for the ejection fractions of both ventricles. How well that measure predicts outcomes for a patient at another hospital remains an open question.</p>
+            <p class="study-links"><a href="https://pubmed.ncbi.nlm.nih.gov/29664336/">Published abstract and survival analysis</a></p>
+          </li>
+          <li id="mgmt">
+            <h2>Can brain MRI predict MGMT promoter methylation?</h2>
+            <p class="study-meta">Chen et al. · <i>BioMed Research International</i> · 2020 · 59 citations</p>
+            <p>The aim was to infer a molecular feature of glioblastoma, usually measured in tumor tissue, from an MRI available before surgery. On FLAIR images, the authors reported <strong>82.7% mean classification accuracy</strong> across ten experiments. The FLAIR test set contained only 15 patients, and the split pooled patients from four centers. In a later study, a different model that had won the BraTS challenge achieved an area under the ROC curve of just 0.562 at an outside hospital. The performance of the original model at a new center remains unknown.</p>
+            <p class="study-links"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7530505/#tab4">Original classification results</a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9562637/">Independent BraTS benchmark</a></p>
+          </li>
+          <li id="extracellular-volume">
+            <h2>Diffuse changes in the diabetic heart</h2>
+            <p class="study-meta">Shang et al. · <i>Journal of Diabetes Research</i> · 2017 · 50 citations</p>
+            <p>None of the participants showed a focal abnormality on late gadolinium enhancement imaging. Yet the fraction of heart muscle occupied by extracellular space averaged <strong>30.4% in 38 patients and 27.1% in 32 controls</strong>. Mapping brought a diffuse group difference into view. The patients already had impaired diastolic function when they entered the study, so the result leaves open whether the measurement can detect an earlier stage of disease.</p>
+            <p class="study-links"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5534277/">Extracellular volume study</a></p>
+          </li>
+          <li id="qiss">
+            <h2>Seeing past calcium in a narrowed artery</h2>
+            <p class="study-meta">Wu et al. · <i>Journal of Cardiovascular Magnetic Resonance</i> · 2016 · 50 citations</p>
+            <p>Heavy calcification can obscure the open channel of a leg artery on CT angiography. QISS, a noncontrast MRI technique, uses inflowing blood to show that channel. Against catheter angiography, two readers each correctly classified <strong>39 of 41 heavily calcified segments</strong> with QISS. Using CT, they classified 32 and 33 correctly. The segment counts are the clearest comparison in the paper because the reported sensitivities use different denominators despite a shared reference test.</p>
+            <p class="study-links"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5072342/#Tab3">Segment counts in Table 3</a></p>
+          </li>
+          <li id="aortic-dissection">
+            <h2>Flagging aortic dissection on noncontrast CT</h2>
+            <p class="study-meta">Xiong et al. · <i>IEEE Journal of Biomedical and Health Informatics</i> · 2022 · 46 citations</p>
+            <p>A noncontrast chest CT may already exist when nobody has yet suspected a dissection. This model learned to locate the aorta and outline its true and false channels as part of classifying the scan. It reached <strong>93.8% sensitivity in internal testing</strong>. The external test included just 15 patients with dissection and 15 without. Flagging a scan for closer review is a plausible use. Relying on a negative result to rule out dissection would require stronger evidence.</p>
+            <p class="study-links"><a href="https://pubmed.ncbi.nlm.nih.gov/35820011/">Published abstract</a><a href="https://mdpi-res.com/d_attachment/tomography/tomography-12-00166/article_deploy/tomography-12-00166-s001.zip">External cohort in Table S5 (ZIP)</a></p>
+          </li>
+          <li id="pulmonary-artery-sarcoma">
+            <h2>When a suspected clot persists</h2>
+            <p class="study-meta">Liu et al. · <i>Diagnostic and Interventional Radiology</i> · 2017 · 45 citations</p>
+            <p>Eleven patients had a pulmonary artery filling defect that had failed to improve with treatment for presumed thromboembolism. Surgery or biopsy established what each lesion was. On contrast MRI, <strong>five of the six sarcomas showed enhancement. None of the five chronic thrombi did.</strong> The sixth tumor matters clinically. A lesion that did not enhance could still be malignant.</p>
+            <p class="study-links"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5214071/#t3-dir-23-1-15">MRI findings in Table 3</a></p>
+          </li>
+        </ol>
+        <aside class="source-note" aria-labelledby="sources-heading">
+          <h2 id="sources-heading">A note on sources</h2>
+          <p>Eight entries draw on the full papers. The amyloidosis entry draws on the published abstract. For aortic dissection, the model and its reported performance come from the authors’ abstract and supplement. The external cohort size comes from supplementary Table S5 of a later systematic review. <a href="https://github.com/yXiangXiong/CMTGF">Authors’ code and supplement</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13808477/#app1-tomography-12-00166">Systematic review</a></p>
+        </aside>
+      </article>
+    </main>
+    <footer class="site-footer">
+      <p>Tianjing Zhang</p>
+      <a href="../../#research">Back to selected research <span aria-hidden="true">↑</span></a>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,56 @@
+.reading-notes {
+  max-width: 42rem;
+  margin-inline: auto;
+  padding-block: clamp(2.5rem, 6vw, 5rem);
+  font: 400 1.125rem/1.65 var(--serif);
+}
+
+.review-header h1 {
+  font: 400 clamp(2.4rem, 5.5vw, 4.25rem)/1.06 var(--serif);
+  letter-spacing: -.035em;
+  text-wrap: balance;
+  margin-bottom: .75rem;
+}
+.review-deck {
+  margin: 0 0 1.75rem;
+  color: var(--muted);
+  font-style: italic;
+  font-size: 1.25rem;
+}
+.review-header .eyebrow { margin-bottom: 1rem; }
+.paper-index {
+  margin-block: 1.75rem 2.5rem;
+  border-block: 1px solid var(--line);
+  font: var(--fs-ui)/1.5 var(--sans);
+}
+.paper-index summary {
+  cursor: pointer;
+  padding-block: .85rem;
+  color: var(--accent);
+}
+.paper-index ol { margin: 0 0 1rem; padding-left: 1.75rem; }
+.paper-index li { break-inside: avoid; }
+.paper-index a, .study-links a { display: inline-block; padding-block: .35rem; }
+@media (min-width: 640px) {
+  .paper-index ol { columns: 2; column-gap: 2.5rem; }
+}
+.ranked-notes { margin: 0; padding-left: 2rem; list-style-type: decimal-leading-zero; }
+.ranked-notes > li { padding-left: .35rem; }
+.ranked-notes > li::marker { color: var(--accent); font: var(--fs-ui)/1.4 var(--mono); }
+.ranked-notes > li + li { margin-top: 1.75rem; padding-top: 1.75rem; border-top: 1px dotted var(--dot); }
+.ranked-notes h2, .source-note h2 {
+  margin: 0;
+  font: 400 clamp(1.35rem, 2.8vw, 1.7rem)/1.25 var(--serif);
+  text-wrap: pretty;
+}
+.study-meta, .study-links, .source-note p { font: var(--fs-ui)/1.6 var(--sans); }
+.study-meta { margin: .45rem 0 1rem; color: var(--muted); }
+.study-links { display: flex; flex-wrap: wrap; gap: 0 1.3rem; margin: -.35rem 0 0; }
+.source-note { border-top: 1px solid var(--ink); padding-top: 1.5rem; margin-top: 2.5rem; }
+.source-note h2 { font-size: 1.25rem; }
+.source-note p { margin-bottom: 0; }
+@media print {
+  .paper-index { display: none; }
+  .reading-notes { max-width: none; padding: 0; font-size: 11pt; }
+  .ranked-notes > li { break-inside: avoid; }
+}

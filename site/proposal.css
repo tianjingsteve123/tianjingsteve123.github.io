@@ -389,6 +389,9 @@ a:focus-visible, summary:focus-visible, button:focus-visible { outline: 2px soli
 
 
 /* ---------- 9. Research: a journal contents page ----------------------------- */
+.research-feature { max-width: var(--measure); padding-bottom: 28px; }
+.research-feature h3 { margin: 0 0 12px; font: 400 var(--fs-head)/1.25 var(--serif); }
+.research-feature > p:not(.story-links) { margin: 0; font: 400 var(--fs-prose)/1.65 var(--serif); }
 /* text on the margin line, plate on the right — as in About and Writing */
 .publication { grid-template-columns: minmax(0, 1fr) 136px; gap: 32px; padding-block: 24px; border-top: 1px dotted var(--dot); }
 .publication > .paper-thumb, .publication > .paper-figure { grid-area: 1 / 2; }

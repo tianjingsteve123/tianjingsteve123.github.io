@@ -12,7 +12,7 @@ python3 -m http.server 8862 --directory site --bind 127.0.0.1
 
 Open `http://127.0.0.1:8862/`. Check desktop and mobile before publishing. Commits on `main` deploy the `site/` directory through GitHub Pages.
 
-Local stylesheets, scripts, the favicon, the two demo videos and the two enlargeable paper figures are linked with a `?v=` cache fingerprint: the first 12 hex digits of the file's SHA-256. Recompute it when a file changes, in `site/index.html` and, for `styles.css`, `proposal.css` and `favicon.svg`, also in `site/404.html`:
+Local stylesheets, scripts, the favicon, the two demo videos and the two enlargeable paper figures are linked with a `?v=` cache fingerprint: the first 12 hex digits of the file's SHA-256. Recompute it when a file changes, in `site/index.html` and, for `styles.css`, `proposal.css` and `favicon.svg`, also in `site/404.html` and `site/research/imaging-notes/index.html`. The research notes link to their own fingerprinted `reading.css`:
 
 ```sh
 shasum -a 256 site/proposal.css | cut -c1-12
