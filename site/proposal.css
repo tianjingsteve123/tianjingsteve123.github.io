@@ -375,6 +375,19 @@ a:focus-visible, summary:focus-visible, button:focus-visible { outline: 2px soli
 .gallery-media { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .gallery-portraits img { aspect-ratio: auto; }
 
+.gallery-grid .gallery-recordings video { aspect-ratio: auto; }
+.gallery-recordings details { margin-top: 12px; border-block: 1px solid var(--line); }
+.gallery-recordings summary {
+  min-height: 44px;
+  padding-block: 12px;
+  color: var(--ink);
+  font: var(--fs-ui)/1.4 var(--sans);
+  cursor: pointer;
+}
+.gallery-recordings summary:hover { color: var(--accent); }
+.gallery-recordings details video { margin-bottom: 12px; }
+
+
 /* ---------- 9. Research: a journal contents page ----------------------------- */
 /* text on the margin line, plate on the right — as in About and Writing */
 .publication { grid-template-columns: minmax(0, 1fr) 136px; gap: 32px; padding-block: 24px; border-top: 1px dotted var(--dot); }

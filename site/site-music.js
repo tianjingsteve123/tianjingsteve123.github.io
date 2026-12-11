@@ -4,6 +4,7 @@
   const closeButton = music.querySelector('[data-music-close]');
   const reopenButton = music.querySelector('[data-music-reopen]');
   const status = music.querySelector('[data-music-status]');
+  const recordings = document.querySelectorAll('[data-gallery-recording]');
   const native = music.querySelector('[data-music-embed]');
   const track = `https://api.soundcloud.com/tracks/${native.dataset.musicEmbed}`;
   const preferenceKey = 'background-music';
@@ -242,13 +243,15 @@
     }).catch(() => playerUnavailable(player));
   }
 
-  function pause() {
+  function pause(rememberPreference = true) {
     wantsPlayback = false;
-    savePreference('paused');
-    clearTimeout(instance.startTimer);
-    cancelReplay(instance);
-    instance.playing = false;
-    instance.widget?.pause();
+    if (rememberPreference) savePreference('paused');
+    if (instance) {
+      clearTimeout(instance.startTimer);
+      cancelReplay(instance);
+      instance.playing = false;
+      instance.widget?.pause();
+    }
     showNative(false);
     setPlaying(false);
     setStatus();
@@ -260,6 +263,7 @@
       return;
     }
 
+    recordings.forEach(recording => recording.pause());
     wantsPlayback = true;
     savePreference('enabled');
     if (!instance) {
@@ -274,6 +278,19 @@
     }
     setStatus(instance.ready ? 'Starting music…' : 'Loading music…');
     startPlayer(instance, true);
+  });
+
+  recordings.forEach(recording => {
+    const disclosure = recording.closest('details');
+    disclosure?.addEventListener('toggle', () => {
+      if (!disclosure.open) recording.pause();
+    });
+    recording.addEventListener('play', () => {
+      if (wantsPlayback) pause(false);
+      recordings.forEach(other => {
+        if (other !== recording) other.pause();
+      });
+    });
   });
 
   closeButton.addEventListener('click', () => {
