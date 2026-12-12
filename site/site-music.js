@@ -1,11 +1,14 @@
 (() => {
   const music = document.getElementById('site-music');
+  if (!music) return;
   const playButton = music.querySelector('[data-music-play]');
   const closeButton = music.querySelector('[data-music-close]');
   const reopenButton = music.querySelector('[data-music-reopen]');
   const status = music.querySelector('[data-music-status]');
   const recordings = document.querySelectorAll('[data-gallery-recording]');
   const native = music.querySelector('[data-music-embed]');
+  if (!native || !playButton || !closeButton || !reopenButton || !status) return;
+  const widgetOrigin = 'https://w.soundcloud.com';
   const track = `https://api.soundcloud.com/tracks/${native.dataset.musicEmbed}`;
   const preferenceKey = 'background-music';
   const playerOptions = {
@@ -16,7 +19,7 @@
     color: '#a4482c'
   };
   let instance;
-  let widgetApi;
+  let checkingAutoplay = false;
 
   function getPreference() {
     try {
@@ -57,36 +60,10 @@
     if (frame) frame.tabIndex = visible ? 0 : -1;
   }
 
-  function loadWidgetApi() {
-    if (window.SC?.Widget) return Promise.resolve(window.SC.Widget);
-    if (widgetApi) return widgetApi;
-
-    widgetApi = new Promise((resolve, reject) => {
-      const script = document.createElement('script');
-      const timer = setTimeout(fail, 8000);
-
-      function fail() {
-        clearTimeout(timer);
-        script.remove();
-        reject(new Error('SoundCloud widget API is unavailable'));
-      }
-
-      script.src = 'https://w.soundcloud.com/player/api.js';
-      script.onload = () => {
-        if (!window.SC?.Widget) {
-          fail();
-          return;
-        }
-        clearTimeout(timer);
-        resolve(window.SC.Widget);
-      };
-      script.onerror = fail;
-      document.head.append(script);
-    }).catch(error => {
-      widgetApi = undefined;
-      throw error;
-    });
-    return widgetApi;
+  // SoundCloud's player exchanges JSON messages with its embedding window.
+  // All provider code runs inside its own cross-origin frame.
+  function command(player, method, value = null) {
+    player.frame.contentWindow?.postMessage(JSON.stringify({ method, value }), widgetOrigin);
   }
 
   function cancelReplay(player) {
@@ -102,7 +79,6 @@
     cancelReplay(player);
     showNative(false);
     instance = undefined;
-    player.events?.forEach(event => player.widget.unbind(event));
     native.replaceChildren();
     setPlaying(false);
   }
@@ -119,129 +95,91 @@
       clearTimeout(player.startTimer);
       player.startTimer = setTimeout(() => {
         if (instance !== player || !wantsPlayback) return;
-        player.playing = false;
         setPlaying(false);
         setStatus('Press play in the SoundCloud player.');
         showNative(true);
       }, 1800);
     }
-    player.widget.play();
+    command(player, 'play');
   }
 
   function mountPlayer(explicit = false) {
     const frame = document.createElement('iframe');
     frame.title = 'Luv(sic.) pt3 by Nujabes featuring Shing02';
     frame.allow = 'autoplay';
-    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    frame.referrerPolicy = 'origin';
     frame.tabIndex = -1;
-
-    const player = { frame, explicit, ready: false, playing: false, hasPlayed: false };
+    const url = new URL('/player/', widgetOrigin);
+    url.search = new URLSearchParams({ url: track, ...playerOptions, auto_play: wantsPlayback && !document.hidden });
+    frame.src = url.href;
+    const player = { frame, explicit, ready: false, hasPlayed: false, duration: 0 };
     instance = player;
     showNative(false);
     native.replaceChildren(frame);
     if (explicit) setStatus('Loading music…');
-
-    loadWidgetApi().then(Widget => {
-      if (instance !== player) return;
-      const playerUrl = new URL('https://w.soundcloud.com/player/');
-      playerUrl.search = new URLSearchParams({
-        url: track,
-        ...playerOptions,
-        auto_play: wantsPlayback && !document.hidden
-      });
-
-      const { READY, PLAY, PAUSE, PLAY_PROGRESS, FINISH, ERROR } = Widget.Events;
-      frame.src = playerUrl.href;
-      const widget = Widget(frame);
-      player.widget = widget;
-      player.events = [READY, PLAY, PAUSE, PLAY_PROGRESS, FINISH, ERROR];
-      let duration = 0;
-
-      function canContinue() {
-        return instance === player && wantsPlayback;
-      }
-
-      function recoverReplay() {
-        player.repeatTimer = setTimeout(() => {
-          if (!canContinue() || !player.replayPending) return;
-          player.playing = false;
-          widget.load(track, {
-            ...playerOptions,
-            auto_play: true,
-            callback: () => {
-              if (canContinue() && player.replayPending) widget.play();
-            }
-          });
-          player.repeatTimer = setTimeout(() => {
-            if (!canContinue() || !player.replayPending) return;
-            cancelReplay(player);
-            setPlaying(false);
-            setStatus('Press play to resume.');
-          }, 6000);
-        }, 4000);
-      }
-
-      player.readyTimer = setTimeout(() => playerUnavailable(player), 8000);
-      widget.bind(READY, () => {
-        if (instance !== player || player.ready) return;
-        clearTimeout(player.readyTimer);
-        player.ready = true;
-        widget.getDuration(value => { duration = value; });
-        if (!document.hidden || player.explicit) startPlayer(player, player.explicit);
-      });
-
-      widget.bind(PLAY, () => {
-        if (instance !== player) return;
-        if (!wantsPlayback) {
-          widget.pause();
-          return;
-        }
-        player.playing = true;
-      });
-
-      widget.bind(PLAY_PROGRESS, ({ currentPosition }) => {
-        if (!canContinue() || !player.playing || !(currentPosition > 0)) return;
-        player.hasPlayed = true;
-        clearTimeout(player.startTimer);
-        if (!playButton.hasAttribute('data-playing')) setPlaying(true);
-        if (!status.hidden) setStatus();
-        if (native.hasAttribute('data-visible')) showNative(false);
-
-        // Rewind just before END to keep the already-authorized stream playing.
-        if (duration > 0 && currentPosition >= duration - 450) {
-          if (!player.replayPending) {
-            player.replayPending = true;
-            widget.seekTo(0);
-            recoverReplay();
-          }
-          return;
-        }
-        if (player.replayPending) cancelReplay(player);
-      });
-
-      widget.bind(PAUSE, () => {
-        if (instance !== player) return;
-        player.playing = false;
-        if (!player.replayPending) setPlaying(false);
-      });
-
-      widget.bind(FINISH, () => {
-        if (!canContinue()) return;
-        player.playing = false;
-        player.replayPending = true;
-        clearTimeout(player.repeatTimer);
-        // A throttled progress event can miss the early rewind.
-        player.repeatTimer = setTimeout(() => {
-          if (!canContinue() || !player.replayPending) return;
-          widget.seekTo(0);
-          widget.play();
-          recoverReplay();
-        }, 900);
-      });
-
-      widget.bind(ERROR, () => playerUnavailable(player));
-    }).catch(() => playerUnavailable(player));
+    player.readyTimer = setTimeout(() => playerUnavailable(player), 12000);
   }
+
+  function repeat(player) {
+    if (!wantsPlayback || player.replayPending) return;
+    player.replayPending = true;
+    command(player, 'seekTo', 0);
+    command(player, 'play');
+    // Some streams finish before the seek arrives. Reopen the same track once.
+    player.repeatTimer = setTimeout(() => {
+      if (instance !== player || !wantsPlayback) return;
+      removePlayer();
+      mountPlayer(true);
+    }, 4000);
+  }
+
+  function onProgress(player, position) {
+    if (!wantsPlayback || !Number.isFinite(position) || position <= 0) return;
+    player.hasPlayed = true;
+    clearTimeout(player.startTimer);
+    if (!playButton.hasAttribute('data-playing')) setPlaying(true);
+    if (!status.hidden) setStatus();
+    if (native.hasAttribute('data-visible')) showNative(false);
+    if (player.duration && position >= player.duration - 450) repeat(player);
+    else if (player.replayPending) cancelReplay(player);
+  }
+
+  window.addEventListener('message', event => {
+    const player = instance;
+    if (!player || event.origin !== widgetOrigin || event.source !== player.frame.contentWindow) return;
+    let message;
+    try { message = JSON.parse(event.data); } catch { return; }
+    if (!message || typeof message.method !== 'string') return;
+    const { method, value } = message;
+    switch (method) {
+      case 'ready':
+        if (player.ready) return;
+        player.ready = true;
+        clearTimeout(player.readyTimer);
+        for (const name of ['play', 'pause', 'playProgress', 'finish', 'error']) command(player, 'addEventListener', name);
+        command(player, 'getDuration');
+        if (!document.hidden || player.explicit) startPlayer(player, player.explicit);
+        break;
+      case 'getDuration':
+        if (Number.isFinite(value) && value > 0) player.duration = value;
+        break;
+      case 'play':
+        if (!wantsPlayback) command(player, 'pause');
+        break;
+      case 'playProgress':
+        onProgress(player, value?.currentPosition);
+        break;
+      case 'pause':
+        if (!player.replayPending) setPlaying(false);
+        break;
+      case 'finish':
+        repeat(player);
+        break;
+      case 'error':
+        playerUnavailable(player);
+        break;
+    }
+  });
 
   function pause(rememberPreference = true) {
     wantsPlayback = false;
@@ -249,8 +187,7 @@
     if (instance) {
       clearTimeout(instance.startTimer);
       cancelReplay(instance);
-      instance.playing = false;
-      instance.widget?.pause();
+      command(instance, 'pause');
     }
     showNative(false);
     setPlaying(false);
@@ -308,8 +245,30 @@
     playButton.focus({ preventScroll: true });
   });
 
+  async function tryAutoplay() {
+    if (!wantsPlayback || instance || checkingAutoplay || document.hidden) return;
+    checkingAutoplay = true;
+    try {
+      if (navigator.getAutoplayPolicy) {
+        if (navigator.getAutoplayPolicy('mediaelement') !== 'allowed') return;
+      } else {
+        // Ten milliseconds of local silence, unmuted so the browser applies its
+        // audible autoplay policy before we make a third-party connection.
+        const probe = new Audio('data:audio/wav;base64,UklGRnQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YVAAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==');
+        try { await probe.play(); }
+        catch (error) { if (error.name === 'NotAllowedError') return; }
+        finally { probe.pause(); }
+      }
+      if (wantsPlayback && !instance && !document.hidden) mountPlayer();
+    } finally {
+      checkingAutoplay = false;
+    }
+  }
+
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && instance?.ready && !instance.hasPlayed) startPlayer(instance, instance.explicit);
+    if (document.hidden) return;
+    if (!instance) tryAutoplay();
+    else if (instance.ready && !instance.hasPlayed) startPlayer(instance, instance.explicit);
   });
 
   playButton.hidden = false;
@@ -318,5 +277,5 @@
   music.toggleAttribute('data-closed', preference === 'closed');
   showNative(false);
   setPlaying(false);
-  if (wantsPlayback) mountPlayer();
+  tryAutoplay();
 })();

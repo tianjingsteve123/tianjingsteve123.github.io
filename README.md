@@ -18,6 +18,8 @@ Local stylesheets, scripts, the favicon, the two demo videos and the two enlarge
 shasum -a 256 site/proposal.css | cut -c1-12
 ```
 
+When refreshing the workspace screenshots, export both the desktop and mobile PNGs and their matching AVIFs in `site/assets/demos/`. The AVIFs use the full screenshot dimensions and 4:4:4 chroma to keep small text legible. With an AVIF-enabled Pillow build, use `Image.open(png).save(avif, quality=84, subsampling="4:4:4", speed=6)`. Update all four screenshot fingerprints in the homepage picture and the desktop PNG fingerprint in the workspace sharing metadata.
+
 The two paper figures have `-240` and `-360` variants and the two story images have `-640`, `-960` and `-1280` variants next to the originals; the page picks one through `srcset`. The Kīlauea photo also has a `-1644` variant, which stands in for the 2200px original in its `srcset`; the original stays in the tree as the source of the variants. `site/assets/og-card.jpg` is the 1200×630 link-preview card and `site/apple-touch-icon.png` the home-screen icon; both are drawn from the page's own name, role and palette.
 
 ## Editorial sources
