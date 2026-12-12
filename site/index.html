@@ -12,7 +12,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="author" content="Tianjing Zhang">
   <link rel="stylesheet" href="styles.css?v=26068d03e3ba">
-  <link rel="stylesheet" href="proposal.css?v=d445473f812b">
+  <link rel="stylesheet" href="proposal.css?v=7d84d17f003c">
   <script src="demo-motion.js?v=71fa95d994c3" defer></script>
   <script src="site-music.js?v=51ca889abe2e" defer></script>
   <script src="site-navigation.js?v=e3b93bf66576" defer></script>
@@ -149,7 +149,22 @@
           <h2 id="demos-heading">Digital biology demos</h2>
         </div>
         <div class="section-content">
-          <p class="section-intro">Interactive explorations from my <a href="https://github.com/tianjingsteve123/digital-bio">Digital Biology repository</a>. I track industry updates and benchmark experiments in my <a href="/digital-biology/">Digital Biology workspace</a>.</p>
+          <article class="workspace-feature">
+            <a href="/digital-biology/" hreflang="zh-CN" aria-labelledby="workspace-title workspace-action">
+              <div class="workspace-intro">
+                <div>
+                  <h3 id="workspace-title">Digital Biology workspace</h3>
+                  <p>Where I follow AI drug discovery, keep notes on protein models, and track GPU benchmarks.</p>
+                </div>
+                <span class="workspace-action" id="workspace-action">Open in Chinese <span aria-hidden="true">→</span></span>
+              </div>
+              <picture>
+                <source media="(max-width: 540px)" srcset="assets/demos/digital-biology-mobile-390.webp 390w, assets/demos/digital-biology-mobile-780.webp 780w" sizes="calc(100vw - 42px)" width="390" height="396">
+                <img src="assets/demos/digital-biology-overview-840.webp" srcset="assets/demos/digital-biology-overview-840.webp 840w, assets/demos/digital-biology-overview-1680.webp 1680w" sizes="(max-width: 900px) 92vw, 820px" width="840" height="399" loading="lazy" decoding="async" alt="The workspace overview with panels for industry intelligence and research notes">
+              </picture>
+            </a>
+          </article>
+          <p class="section-intro">Interactive explorations from my <a href="https://github.com/tianjingsteve123/digital-bio">Digital Biology repository</a>.</p>
           <ul class="demo-list" role="list">
             <li class="demo">
               <h3><a href="demos/rfd4/">RFdiffusion4 / RFD4-Proteina</a></h3>
