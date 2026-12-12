@@ -13,7 +13,7 @@ window.CourseBridge = (() => {
   }).format(new Date());
   const current = () => manifest?.lessons.find(row => row.href === selected) || manifest?.current;
   const link = row => new URL(row.href, base).href;
-  const label = row => row.date === today() ? '今日课程' : '最新已发布课程';
+  const label = row => row.date === today() ? 'Today’s lesson' : 'Latest lesson';
   const metadata = row => `${row.date} · ${row.estimated_minutes} min · ${row.pillar}`;
   const valid = row => row && /^\d{4}-\d{2}-\d{2}$/.test(row.date) &&
     /^[a-f0-9]{64}$/.test(row.content_sha256) && row.approval_status === 'approved' &&
@@ -35,26 +35,26 @@ window.CourseBridge = (() => {
           !data.lessons.some(row => row.href === data.current.href)) throw new Error('Invalid course manifest');
       manifest = data;
     } catch (cause) {
-      error = '课程暂未同步，请稍后重试。';
+      error = 'The lesson is temporarily unavailable. Please try again.';
     }
     refresh();
   }
   function summary() {
     const row = manifest?.current;
-    if (!row) return '<section class="course-entry course-entry-pending"><div><span class="course-kicker">DIGITAL BIOLOGY COURSE</span><h2>学习课程</h2><p>' +
-      (error || '正在读取课件…') + '</p></div><a class="btn" href="#lab/今日课程">查看课程</a></section>';
+    if (!row) return '<section class="course-entry course-entry-pending"><div><span class="course-kicker">DIGITAL BIOLOGY COURSE</span><h2>Digital Biology course</h2><p>' +
+      (error || 'Loading the lesson…') + '</p></div><a class="btn" href="#lab/lesson">Browse lessons</a></section>';
     return '<section class="course-entry"><div><span class="course-kicker">' + label(row) + ' · DIGITAL BIOLOGY</span><h2>' +
-      escape(row.title) + '</h2><p>' + escape(metadata(row)) + '</p></div><a class="btn primary" href="#lab/今日课程">阅读课程</a></section>';
+      escape(row.title) + '</h2><p>' + escape(metadata(row)) + '</p></div><a class="btn primary" href="#lab/lesson">Read lesson</a></section>';
   }
   function panel() {
     const row = current();
-    if (!row) return '<section class="course-message" role="status"><h2>Digital Biology 课程</h2><p>' +
-      (error || '正在读取课件…') + '</p>' + (error ? '<button class="btn" data-course-retry>重试</button>' : '') + '</section>';
+    if (!row) return '<section class="course-message" role="status"><h2>Digital Biology course</h2><p>' +
+      (error || 'Loading the lesson…') + '</p>' + (error ? '<button class="btn" data-course-retry>Try again</button>' : '') + '</section>';
     const options = manifest.lessons.map(item => '<option value="' + escape(item.href) + '" ' +
       (item.href === row.href ? 'selected' : '') + '>' + escape(item.date + ' · ' + item.estimated_minutes + ' min') + '</option>').join('');
-    return '<section class="course-reading"><div class="course-toolbar"><label>课件<select id="course-lesson-select">' + options +
-      '</select></label><a class="btn" href="' + escape(link(row)) + '" target="_blank" rel="noopener">独立阅读</a></div>' +
-      '<p class="course-version">' + escape(metadata(row)) + '</p><p id="course-load-status" role="status">正在核验课件…</p>' +
+    return '<section class="course-reading"><div class="course-toolbar"><label>Lesson<select id="course-lesson-select">' + options +
+      '</select></label><a class="btn" href="' + escape(link(row)) + '" target="_blank" rel="noopener">Open lesson</a></div>' +
+      '<p class="course-version">' + escape(metadata(row)) + '</p><p id="course-load-status" role="status">Checking the lesson…</p>' +
       '<iframe id="course-frame" title="' + escape(row.title) + '" data-lesson-href="' + escape(row.href) +
       '" hidden sandbox="allow-scripts allow-same-origin allow-downloads allow-popups allow-popups-to-escape-sandbox"></iframe></section>';
   }
@@ -86,7 +86,7 @@ window.CourseBridge = (() => {
       status.textContent = '';
       frame.dataset.verifiedSha256 = row.content_sha256;
     } catch (cause) {
-      if (frame.isConnected) status.textContent = '课件暂不可用或版本核验失败。未载入其他课程，请稍后重试。';
+      if (frame.isConnected) status.textContent = 'The lesson could not be loaded or verified. Please try again.';
     }
   }
   document.addEventListener('change', event => {
