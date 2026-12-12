@@ -260,6 +260,17 @@ a:focus-visible, summary:focus-visible, button:focus-visible { outline: 2px soli
 .about-directions li::before { content: ""; position: absolute; left: 2px; top: calc(16px + .875em - 3.5px); width: 7px; height: 7px; background: var(--accent); }
 
 /* ---------- 7. Demos: instruments on the bar -------------------------------- */
+.workspace-feature { margin: 0 0 36px; }
+.workspace-feature > a { display: block; border: 1px solid var(--kraft); border-top: 2px solid var(--accent); text-decoration: none; }
+.workspace-intro { display: flex; gap: 12px 24px; align-items: center; justify-content: space-between; padding: 20px 24px; background: var(--oat); color: var(--ink); }
+.workspace-intro h3 { margin: 0; font: 400 var(--fs-head)/1.25 var(--serif); }
+.workspace-intro p { max-width: 48ch; margin: 6px 0 0; color: var(--muted); font: var(--fs-body)/1.5 var(--sans); }
+.workspace-action { flex: none; color: var(--accent); font: 500 var(--fs-ui)/1.5 var(--sans); text-decoration: underline; text-underline-offset: 3px; }
+.workspace-feature a:hover .workspace-action, .workspace-feature a:focus-visible .workspace-action { color: var(--ink); }
+.workspace-feature picture, .workspace-feature img { display: block; width: 100%; height: auto; }
+@media (max-width: 600px) {
+  .workspace-intro { align-items: flex-start; flex-direction: column; padding: 16px; }
+}
 .demo { padding-block: 40px; border-top: 1px dotted var(--dot); }
 .demo h3 { margin: 0 0 18px; font: 400 var(--fs-head)/1.2 var(--serif); letter-spacing: -.012em; }
 .demo > p { max-width: var(--measure); margin: 0 0 14px; }

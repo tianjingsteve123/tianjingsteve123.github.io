@@ -1,0 +1,35 @@
+{
+  "schema_version": "digital-bio-public-course.v1",
+  "current": {
+    "date": "2026-12-12",
+    "object_id": "cuda-x-cuequivariance",
+    "title": "cuEquivariance: how a tensor operation respects rotations",
+    "objective": "Rotating a molecular input should transform an equivariant output in a predictable way. Read how SO(3) representations constrain the tensor products used to implement that property.",
+    "estimated_minutes": 16,
+    "pillar": "Libraries and Tools",
+    "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/library-skills/cuEquivariance",
+    "content_sha256": "345cd00a5a835a2c06f5e5ec21cf272532c91e27254c49a42cbe0fca946884a2",
+    "approval_status": "approved",
+    "href": "lessons/2026-12-12-345cd00a5a835a2c.html",
+    "companions": {
+      "transformer-figure-atlas.html": "3ec267bc75807a1c0763a801931da6d687e33df9309d807414e5d04c1946c136"
+    }
+  },
+  "lessons": [
+    {
+      "date": "2026-12-12",
+      "object_id": "cuda-x-cuequivariance",
+      "title": "cuEquivariance: how a tensor operation respects rotations",
+      "objective": "Rotating a molecular input should transform an equivariant output in a predictable way. Read how SO(3) representations constrain the tensor products used to implement that property.",
+      "estimated_minutes": 16,
+      "pillar": "Libraries and Tools",
+      "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/library-skills/cuEquivariance",
+      "content_sha256": "345cd00a5a835a2c06f5e5ec21cf272532c91e27254c49a42cbe0fca946884a2",
+      "approval_status": "approved",
+      "href": "lessons/2026-12-12-345cd00a5a835a2c.html",
+      "companions": {
+        "transformer-figure-atlas.html": "3ec267bc75807a1c0763a801931da6d687e33df9309d807414e5d04c1946c136"
+      }
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+/* The course remains independently authored and served. Embed approved bytes. */
+window.CourseBridge = (() => {
+  let manifest = null;
+  let error = '';
+  let selected = '';
+  let observer = null;
+  const verified = new Set();
+  const escape = value => String(value ?? '').replace(/[&<>"']/g, c =>
+    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const base = new URL('course/', location.href);
+  const today = () => new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit'
+  }).format(new Date());
+  const current = () => manifest?.lessons.find(row => row.href === selected) || manifest?.current;
+  const link = row => new URL(row.href, base).href;
+  const label = row => row.date === today() ? '今日课程' : '最新已发布课程';
+  const metadata = row => `${row.date} · ${row.estimated_minutes} min · ${row.pillar}`;
+  const valid = row => row && /^\d{4}-\d{2}-\d{2}$/.test(row.date) &&
+    /^[a-f0-9]{64}$/.test(row.content_sha256) && row.approval_status === 'approved' &&
+    row.href === `lessons/${row.date}-${row.content_sha256.slice(0, 16)}.html` &&
+    ['title', 'objective', 'pillar', 'object_id'].every(key => typeof row[key] === 'string') &&
+    Number.isFinite(row.estimated_minutes) && row.estimated_minutes >= 10 && row.estimated_minutes <= 20;
+  const refresh = () => { if (typeof render === 'function') render(); };
+  async function request(url) {
+    const response = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(15000) });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    return response;
+  }
+  async function load() {
+    error = '';
+    try {
+      const data = await (await request(new URL('current.json', base))).json();
+      if (data.schema_version !== 'digital-bio-public-course.v1' || !valid(data.current) ||
+          !Array.isArray(data.lessons) || !data.lessons.every(valid) ||
+          !data.lessons.some(row => row.href === data.current.href)) throw new Error('Invalid course manifest');
+      manifest = data;
+    } catch (cause) {
+      error = '课程暂未同步，请稍后重试。';
+    }
+    refresh();
+  }
+  function summary() {
+    const row = manifest?.current;
+    if (!row) return '<section class="course-entry course-entry-pending"><div><span class="course-kicker">DIGITAL BIOLOGY COURSE</span><h2>学习课程</h2><p>' +
+      (error || '正在读取课件…') + '</p></div><a class="btn" href="#lab/今日课程">查看课程</a></section>';
+    return '<section class="course-entry"><div><span class="course-kicker">' + label(row) + ' · DIGITAL BIOLOGY</span><h2>' +
+      escape(row.title) + '</h2><p>' + escape(metadata(row)) + '</p></div><a class="btn primary" href="#lab/今日课程">阅读课程</a></section>';
+  }
+  function panel() {
+    const row = current();
+    if (!row) return '<section class="course-message" role="status"><h2>Digital Biology 课程</h2><p>' +
+      (error || '正在读取课件…') + '</p>' + (error ? '<button class="btn" data-course-retry>重试</button>' : '') + '</section>';
+    const options = manifest.lessons.map(item => '<option value="' + escape(item.href) + '" ' +
+      (item.href === row.href ? 'selected' : '') + '>' + escape(item.date + ' · ' + item.estimated_minutes + ' min') + '</option>').join('');
+    return '<section class="course-reading"><div class="course-toolbar"><label>课件<select id="course-lesson-select">' + options +
+      '</select></label><a class="btn" href="' + escape(link(row)) + '" target="_blank" rel="noopener">独立阅读</a></div>' +
+      '<p class="course-version">' + escape(metadata(row)) + '</p><p id="course-load-status" role="status">正在核验课件…</p>' +
+      '<iframe id="course-frame" title="' + escape(row.title) + '" data-lesson-href="' + escape(row.href) +
+      '" hidden sandbox="allow-scripts allow-same-origin allow-downloads allow-popups allow-popups-to-escape-sandbox"></iframe></section>';
+  }
+  async function mount() {
+    observer?.disconnect();
+    const frame = document.getElementById('course-frame');
+    if (!frame) return;
+    const row = current();
+    const status = document.getElementById('course-load-status');
+    try {
+      if (!verified.has(row.href)) {
+        const bytes = await (await request(link(row))).arrayBuffer();
+        const hash = [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))]
+          .map(b => b.toString(16).padStart(2, '0')).join('');
+        if (hash !== row.content_sha256) throw new Error('Lesson hash mismatch');
+        verified.add(row.href);
+      }
+      if (!frame.isConnected) return;
+      frame.onload = () => {
+        if (!frame.isConnected) return;
+        const doc = frame.contentDocument;
+        const resize = () => { frame.style.height = Math.ceil(doc.body.getBoundingClientRect().height + 24) + 'px'; };
+        observer = new ResizeObserver(resize);
+        observer.observe(doc.body);
+        resize();
+      };
+      frame.hidden = false;
+      frame.src = link(row);
+      status.textContent = '';
+      frame.dataset.verifiedSha256 = row.content_sha256;
+    } catch (cause) {
+      if (frame.isConnected) status.textContent = '课件暂不可用或版本核验失败。未载入其他课程，请稍后重试。';
+    }
+  }
+  document.addEventListener('change', event => {
+    if (event.target.id === 'course-lesson-select') { selected = event.target.value; refresh(); }
+  });
+  document.addEventListener('click', event => {
+    if (event.target.closest('[data-course-retry]')) load();
+  });
+  return { summary, panel, mount, load };
+})();

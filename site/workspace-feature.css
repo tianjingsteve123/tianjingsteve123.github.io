@@ -1,0 +1,11 @@
+.site-nav .workspace-nav{color:#285b48;font-weight:700;letter-spacing:0}
+.workspace-home{margin:4px 0 48px;padding:28px 0 30px;border-top:2px solid #315f4c;border-bottom:1px solid var(--kraft);scroll-margin-top:90px}
+.workspace-home-heading{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:20px}
+.workspace-home-heading>div{min-width:0}.workspace-home-kicker{font:600 12px/1.5 var(--mono);color:#315f4c;letter-spacing:0;margin:0 0 8px}
+.workspace-home h2{margin:0;font:400 32px/1.2 var(--serif);color:var(--ink);letter-spacing:0;overflow-wrap:anywhere}
+.workspace-home-description{margin:9px 0 0;color:var(--muted);font:16px/1.5 var(--sans);max-width:60ch}
+.workspace-home-cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;flex:none;min-height:46px;padding:11px 18px;border-radius:4px;background:#244f40;color:white!important;font:600 15px/1.4 var(--sans);text-decoration:none!important;letter-spacing:0}
+.workspace-home-cta:hover{background:#163e30}.workspace-home-cta:focus-visible,.workspace-home-image:focus-visible{outline:3px solid #b56a3e;outline-offset:4px}
+.workspace-home-image{display:block;border:1px solid #c5cec1}.workspace-home-image picture,.workspace-home-image img{display:block;width:100%;height:auto}
+.workspace-home-caption{margin:9px 0 0;font:13px/1.5 var(--sans);color:var(--muted)}
+@media(max-width:650px){.workspace-home-heading{align-items:flex-start;flex-direction:column;gap:16px}.workspace-home h2{font-size:27px}.workspace-home{padding-top:22px;margin-bottom:36px}.workspace-home-description{font-size:15px}}

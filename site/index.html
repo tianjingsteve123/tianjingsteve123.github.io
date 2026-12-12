@@ -12,7 +12,8 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="author" content="Tianjing Zhang">
   <link rel="stylesheet" href="styles.css?v=26068d03e3ba">
-  <link rel="stylesheet" href="proposal.css?v=d445473f812b">
+  <link rel="stylesheet" href="proposal.css?v=7d84d17f003c">
+  <link rel="stylesheet" href="workspace-feature.css?v=20261212">
   <script src="demo-motion.js?v=71fa95d994c3" defer></script>
   <script src="site-music.js?v=51ca889abe2e" defer></script>
   <script src="site-navigation.js?v=e3b93bf66576" defer></script>
@@ -57,6 +58,7 @@
       <a class="monogram" href="./" aria-label="TZ — Tianjing Zhang home">TZ</a>
       <nav class="site-nav" aria-label="Main navigation">
         <a href="#about">About</a>
+        <a class="workspace-nav" href="/digital-biology/">Workspace</a>
         <a href="#demos">Demos</a>
         <a href="#writing">Writing</a>
         <a href="#gallery">Gallery</a>
@@ -82,6 +84,24 @@
             <a href="https://github.com/tianjingsteve123">GitHub</a>
           </div>
         </div>
+      </section>
+
+      <section class="workspace-home" id="digital-biology-workspace" aria-labelledby="workspace-title">
+        <div class="workspace-home-heading">
+          <div>
+            <p class="workspace-home-kicker">COURSES · INDUSTRY · BENCHMARKS</p>
+            <h2 id="workspace-title">Digital Biology workspace</h2>
+            <p class="workspace-home-description">Daily technical reading, industry developments, and GPU benchmark notes.</p>
+          </div>
+          <a class="workspace-home-cta" href="/digital-biology/" hreflang="zh-CN">Open workspace <span aria-hidden="true">→</span></a>
+        </div>
+        <a class="workspace-home-image" href="/digital-biology/" hreflang="zh-CN" aria-label="Open the Digital Biology workspace">
+          <picture>
+            <source media="(max-width: 540px)" srcset="assets/demos/digital-biology-course-mobile.png" width="390" height="1000">
+            <img src="assets/demos/digital-biology-course-desktop.png" width="1440" height="1000" loading="lazy" decoding="async" alt="The Digital Biology workspace: today's cuEquivariance course, industry intelligence, research notes, and the Muse briefing">
+          </picture>
+        </a>
+        <p class="workspace-home-caption">Chinese workspace · English course material</p>
       </section>
 
       <section class="section" id="about" aria-labelledby="about-heading">
@@ -149,7 +169,7 @@
           <h2 id="demos-heading">Digital biology demos</h2>
         </div>
         <div class="section-content">
-          <p class="section-intro">Interactive explorations from my <a href="https://github.com/tianjingsteve123/digital-bio">Digital Biology repository</a>. I track industry updates and benchmark experiments in my <a href="/digital-biology/">Digital Biology workspace</a>.</p>
+          <p class="section-intro">Interactive explorations from my <a href="https://github.com/tianjingsteve123/digital-bio">Digital Biology repository</a>.</p>
           <ul class="demo-list" role="list">
             <li class="demo">
               <h3><a href="demos/rfd4/">RFdiffusion4 / RFD4-Proteina</a></h3>
