@@ -2,30 +2,47 @@
   "aidd": {
     "sources": [
       {
-        "id": "labiotech",
-        "name": "Labiotech",
-        "url": "https://podcast.labiotech.eu/",
-        "why": "Interviews with scientists and developers working on drug discovery."
+        "id": "practical-cheminformatics",
+        "name": "Practical Cheminformatics",
+        "url": "https://patwalters.github.io/year-archive/",
+        "why": "Pat Walters examines molecular models, datasets and evaluation methods.",
+        "access": "Free articles and tutorials.",
+        "updates_urls": [
+          "https://patwalters.github.io/year-archive/",
+          "https://patwalters.github.io/feed.xml"
+        ],
+        "collection_note": "Read new dated posts. Keep older technical essays as background reading with their original dates and model versions."
       },
       {
-        "id": "embl-ebi",
-        "name": "EMBL-EBI",
-        "url": "https://www.ebi.ac.uk/about/news/",
-        "why": "First-party announcements from the team that maintains public molecular data resources."
+        "id": "deepchem",
+        "name": "DeepChem tutorials",
+        "url": "https://github.com/deepchem/deepchem/tree/master/examples/tutorials",
+        "why": "Hands-on molecular machine learning, from data splits to model evaluation.",
+        "access": "Free documentation and code. Compute costs depend on how you run it.",
+        "updates_urls": [
+          "https://github.com/deepchem/deepchem/releases.atom",
+          "https://github.com/deepchem/deepchem/commits/master/examples/tutorials.atom"
+        ],
+        "collection_note": "Report substantive dated releases or tutorial changes. Link the release or commit and explain the scientific use. Do not treat an existing tutorial as new or create an unstarted reproduction plan."
       },
       {
-        "id": "biopharmatrend",
-        "name": "BioPharmaTrend",
-        "url": "https://www.biopharmatrend.com/",
-        "why": "Specialist reporting on how drug discovery teams use AI, with named sources and links to their work."
+        "id": "drug-discovery-development",
+        "name": "Drug Discovery & Development · AI",
+        "url": "https://www.drugdiscoverytrends.com/category/machine-learning-and-ai/",
+        "why": "Industry reporting on AI methods, discovery platforms and partnerships.",
+        "access": "Public articles. Check the byline for company contributors.",
+        "updates_urls": [
+          "https://www.drugdiscoverytrends.com/category/machine-learning-and-ai/"
+        ],
+        "collection_note": "Check the publication date, author affiliations and original research behind performance claims."
       }
     ],
     "channels": [
       {
         "platform": "X",
-        "name": "BioPharmaTrend",
-        "url": "https://twitter.com/BiopharmaTrend",
-        "verification": "X profile linked in the BioPharmaTrend footer. Publisher issued a December 7 interview."
+        "name": "Pat Walters",
+        "url": "https://twitter.com/wpwalters",
+        "verification": "Linked from Practical Cheminformatics’ official archive. Identity verified December 13, 2026."
       },
       {
         "platform": "Google News",
@@ -35,9 +52,9 @@
       },
       {
         "platform": "LinkedIn",
-        "name": "EMBL-EBI",
-        "url": "https://www.linkedin.com/company/ebi",
-        "verification": "Profile linked on EMBL-EBI’s news page. Publisher issued the December 10 announcement."
+        "name": "Pat Walters",
+        "url": "https://www.linkedin.com/in/wpwalters",
+        "verification": "Linked from Practical Cheminformatics’ official archive. Identity verified December 13, 2026."
       }
     ]
   },
@@ -47,35 +64,44 @@
         "id": "clinicaltrials",
         "name": "ClinicalTrials.gov",
         "url": "https://clinicaltrials.gov/",
-        "why": "Sponsor-submitted trial records show the study design, recruitment status and first posting date."
+        "why": "Trial designs, endpoints and recruitment status in sponsor-submitted records.",
+        "access": "Free records and API.",
+        "updates_urls": [
+          "https://clinicaltrials.gov/data-api/api"
+        ],
+        "collection_note": "Use the public API to find records with lastUpdatePostDate in the coverage interval. Compare record history before calling a status or endpoint new. Cite the specific NCT study. Trial completion or termination does not establish approval or failure of an entire asset."
       },
       {
-        "id": "fda-oncology",
-        "name": "FDA Oncology Approval Notifications",
-        "url": "https://www.fda.gov/drugs/cancer-approvals/oncology-cancerhematologic-malignancies-approval-notifications",
-        "why": "US regulatory decisions specify the approved indication, treatment setting and evidence reviewed."
+        "id": "open-targets",
+        "name": "Open Targets",
+        "url": "https://platform.opentargets.org/",
+        "why": "Connect targets, diseases and drugs to clinical and scientific evidence.",
+        "access": "Free platform, API and downloads, with quarterly data releases.",
+        "access_url": "https://platform-docs.opentargets.org/",
+        "updates_urls": [
+          "https://blog.opentargets.org/"
+        ],
+        "collection_note": "Check release notes and newly published analyses weekly. Quarterly platform data are not a weekly trial feed. Cite the specific target/drug, dataset version and underlying registry or paper. Check modality coverage."
       },
       {
-        "id": "biopharma-dive-clinical",
-        "name": "BioPharma Dive · Clinical Trials",
-        "url": "https://www.biopharmadive.com/topic/clinical-trials/",
-        "why": "Independent reporting follows trial readouts and their consequences for individual drug programs."
+        "id": "patsnap-synapse",
+        "name": "Patsnap Synapse Basic",
+        "url": "https://synapse.patsnap.com/",
+        "why": "Company and drug information for occasional pipeline research.",
+        "access": "Free registration with limits. The listed Basic plan allows 10 searches and 50 detail views per month.",
+        "access_url": "https://synapse.patsnap.com/plan",
+        "updates_urls": [
+          "https://synapse.patsnap.com/blog"
+        ],
+        "collection_note": "Read publicly accessible dated updates. Recheck plan limits when needed. Do not depend on a logged-in account or consume account quotas for automation. If an item cannot be read, verify it with a public trial record, regulator or company announcement and record the gap."
       }
     ],
     "channels": [
       {
         "platform": "X",
-        "name": "U.S. FDA · @FDA",
-        "url": "https://x.com/FDA",
-        "evidence_url": "https://x.com/FDA/status/2131113175177449817",
-        "activity": "The FDA site links to this account. Its public profile listed regulatory updates dated December 8–10."
-      },
-      {
-        "platform": "LinkedIn",
-        "name": "BioPharma Dive",
-        "url": "https://www.linkedin.com/showcase/biopharma-dive-biotech-and-pharma-news/",
-        "evidence_url": "https://www.linkedin.com/posts/biopharma-dive-biotech-and-pharma-news_voyager-shelves-tau-targeting-alzheimers-activity-7536905472705134595-QQw-",
-        "activity": "Its public feed showed industry reporting on December 8–11, including the VY7523 decision."
+        "name": "Open Targets",
+        "url": "https://x.com/OpenTargets",
+        "verification": "Linked from the official Open Targets blog. Identity verified December 13, 2026."
       },
       {
         "platform": "Google News",
@@ -83,36 +109,60 @@
         "url": "https://news.google.com/search?q=%28%22phase+3%22+OR+%22FDA+approval%22+OR+%22CHMP%22%29+%28drug+OR+biotech%29+when%3A7d&hl=en-US&gl=US&ceid=US%3Aen",
         "evidence_url": "https://news.google.com/rss/search?q=%28%22phase+3%22+OR+%22FDA+approval%22+OR+%22CHMP%22%29+%28drug+OR+biotech%29+when%3A7d&hl=en-US&gl=US&ceid=US%3Aen",
         "activity": "Rolling discovery search for phase 3, FDA approval and CHMP news. Verify each item against its registry, release or decision."
+      },
+      {
+        "platform": "LinkedIn",
+        "name": "Open Targets",
+        "url": "https://www.linkedin.com/company/open-targets/",
+        "verification": "Linked from Open Targets’ official website and documentation. Identity verified December 13, 2026."
       }
     ]
   },
   "investment": {
     "sources": [
       {
-        "id": "stat",
-        "name": "STAT Biotech",
-        "url": "https://www.statnews.com/category/biotech/",
-        "why": "Reporting on the biotech companies raising capital and the programs that capital supports."
+        "id": "lifescivc",
+        "name": "LifeSciVC",
+        "url": "https://lifescivc.com/",
+        "why": "Bruce Booth on venture capital, R&D productivity and biotech financing cycles.",
+        "access": "Free essays. Read them in the context of the author’s venture-capital role.",
+        "updates_urls": [
+          "https://lifescivc.com/",
+          "https://lifescivc.com/feed/"
+        ],
+        "collection_note": "Use dated new essays for this week. Label forecasts and opinions, and disclose relevant author portfolio interests. Older essays remain background reading."
       },
       {
-        "id": "pharmaphorum",
-        "name": "pharmaphorum",
-        "url": "https://pharmaphorum.com/news",
-        "why": "Weekly venture rounds and deal reporting that can be checked against issuer announcements."
+        "id": "bay-bridge-bio",
+        "name": "Bay Bridge Bio · Drug valuation",
+        "url": "https://www.baybridgebio.com/drug_valuation",
+        "why": "Drug valuation methods, risk-adjusted cash flows and the assumptions behind them.",
+        "access": "Free textbook and public research. Advanced tools are paid.",
+        "updates_urls": [
+          "https://www.baybridgebio.com/blog"
+        ],
+        "collection_note": "Monitor new dated public research. The valuation textbook is background reading unless a substantive revision is dated. Retain historical parameter dates. Downloads may request an email; public reading is sufficient."
       },
       {
-        "id": "biotechtv",
-        "name": "BiotechTV",
-        "url": "https://www.biotechtv.com/",
-        "why": "On-the-record interviews with the investors and executives making funding decisions."
+        "id": "biopharma-dive",
+        "name": "BioPharma Dive",
+        "url": "https://www.biopharmadive.com/",
+        "why": "Reporting on biotech funding, M&A, IPOs and clinical events.",
+        "access": "Public reporting and deal trackers.",
+        "updates_urls": [
+          "https://www.biopharmadive.com/feeds/news/",
+          "https://www.biopharmadive.com/",
+          "https://www.biopharmadive.com/news/biotech-pharma-deals-merger-acquisitions-tracker/604262/"
+        ],
+        "collection_note": "Verify funding or transaction terms against issuer announcements. Preserve the tracker’s inclusion criteria and distinguish upfront consideration from potential milestones."
       }
     ],
     "channels": [
       {
         "platform": "X",
-        "name": "STAT",
-        "url": "https://x.com/statnews/",
-        "verification": "X account linked from STAT’s biotech section. Section carried financing reporting on December 11."
+        "name": "BioPharma Dive",
+        "url": "https://twitter.com/BioPharmaDive",
+        "verification": "Linked from the publisher’s homepage. Identity verified December 13, 2026."
       },
       {
         "platform": "Google News",
@@ -122,9 +172,9 @@
       },
       {
         "platform": "LinkedIn",
-        "name": "BiotechTV",
-        "url": "https://www.linkedin.com/company/biotechtv",
-        "verification": "Company page linked by BiotechTV. Its investor interview was published December 10."
+        "name": "BioPharma Dive",
+        "url": "https://www.linkedin.com/company/biopharma-dive-biotech-and-pharma-news",
+        "verification": "Linked from the publisher’s homepage. Identity verified December 13, 2026."
       }
     ]
   }

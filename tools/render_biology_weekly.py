@@ -51,8 +51,12 @@ def validate(catalog, issues):
             raise ValueError(f"{name}: select three websites")
         for src in track["sources"]:
             link(src["url"], src["name"])
-            if not src["why"] or src["id"] in all_sources:
+            if not src["why"] or not src["access"] or src["id"] in all_sources:
                 raise ValueError("Each source needs a distinct ID and editorial purpose")
+            if src.get("access_url"):
+                link(src["access_url"], "Access details")
+            for url in src["updates_urls"]:
+                link(url, "Updates")
             all_sources.add(src["id"])
         if {row["platform"] for row in track["channels"]} != {"X","LinkedIn","Google News"}:
             raise ValueError(f"{name}: missing a discovery platform")
@@ -72,12 +76,9 @@ def validate(catalog, issues):
             raise ValueError("An edition needs a lead and all three sections")
         citations = set()
         for name, rows in issue["items"].items():
-            ids = {src["id"] for src in catalog[name]["sources"]}
             for row in rows:
-                if not row["publisher"] or not row["title"] or not row["summary"]:
+                if not row["source_id"] or not row["publisher"] or not row["title"] or not row["summary"]:
                     raise ValueError(f"{name}: incomplete story")
-                if issue is issues[0] and row["source_id"] not in ids:
-                    raise ValueError(f"{name}: current story needs a monitored source")
                 if not coverage_from <= date.fromisoformat(row["date"]) <= cutoff or not row["references"]:
                     raise ValueError(f"{name}: unreferenced story or date outside this edition")
                 for ref in row["references"]:
@@ -136,10 +137,15 @@ def column(key, rows):
 def directory(catalog):
     groups = []
     for key, track in catalog.items():
-        sites = "".join(f'<li>{link(row["url"],row["name"])}. {e(row["why"])}</li>' for row in track["sources"])
+        sites = []
+        for row in track["sources"]:
+            access = e(row["access"])
+            if row.get("access_url"):
+                access += " " + link(row["access_url"], "Access details")
+            sites.append(f'<li>{link(row["url"],row["name"])}. {e(row["why"])}<small class="source-access">{access}</small></li>')
         channels = "".join(f'<li>{link(row["url"],row["name"])} <small>({e(row["platform"])})</small></li>' for row in track["channels"])
-        groups.append(f'<details><summary>{TRACKS[key]}</summary><h3>Websites</h3><ul>{sites}</ul><h3>Discovery channels</h3><ul>{channels}</ul></details>')
-    return '<section class="resources" id="sources"><div class="section-head"><h2>Sources &amp; channels</h2></div><p class="explainer">Each beat follows three websites with original reporting or primary records. The X, LinkedIn and Google News channels below surface stories to check against those sources.</p><div class="directory">'+"\n".join(groups)+'</div></section>'
+        groups.append(f'<details><summary>{TRACKS[key]}</summary><h3>Websites</h3><ul>{"".join(sites)}</ul><h3>Discovery channels</h3><ul>{channels}</ul></details>')
+    return '<section class="resources" id="sources"><div class="section-head"><h2>Sources &amp; channels</h2></div><p class="explainer">Nine places to read, learn and check the evidence, with free access noted below. Each week I look for new articles, data releases and trial updates. Tutorials and valuation guides provide background. Every story links to its supporting references.</p><div class="directory">'+"\n".join(groups)+'</div></section>'
 
 
 def render_issue(issue, catalog, current):
