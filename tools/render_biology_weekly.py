@@ -49,7 +49,7 @@ def validate(catalog, issues):
     for name, track in catalog.items():
         if len(track["sources"]) != 3:
             raise ValueError(f"{name}: select three websites")
-        for src in track["sources"]:
+        for src in track["sources"] + track.get("watchlist", []):
             link(src["url"], src["name"])
             if not src["why"] or not src["access"] or src["id"] in all_sources:
                 raise ValueError("Each source needs a distinct ID and editorial purpose")
@@ -134,18 +134,26 @@ def column(key, rows):
     return f'<section class="track" id="{key}" aria-labelledby="{key}-title"><h2 id="{key}-title">{TRACKS[key]}</h2>{content}</section>'
 
 
+def source_list(rows):
+    sites = []
+    for row in rows:
+        access = e(row["access"])
+        if row.get("access_url"):
+            access += " " + link(row["access_url"], "Access details")
+        sites.append(f'<li>{link(row["url"],row["name"])}. {e(row["why"])}<small class="source-access">{access}</small></li>')
+    return '<ul>' + "".join(sites) + '</ul>'
+
+
 def directory(catalog):
     groups = []
     for key, track in catalog.items():
-        sites = []
-        for row in track["sources"]:
-            access = e(row["access"])
-            if row.get("access_url"):
-                access += " " + link(row["access_url"], "Access details")
-            sites.append(f'<li>{link(row["url"],row["name"])}. {e(row["why"])}<small class="source-access">{access}</small></li>')
+        sites = source_list(track["sources"])
+        watchlist = ""
+        if track.get("watchlist"):
+            watchlist = f'<h3>{e(track["watch_label"])}</h3>' + source_list(track["watchlist"])
         channels = "".join(f'<li>{link(row["url"],row["name"])} <small>({e(row["platform"])})</small></li>' for row in track["channels"])
-        groups.append(f'<details><summary>{TRACKS[key]}</summary><h3>Websites</h3><ul>{"".join(sites)}</ul><h3>Discovery channels</h3><ul>{channels}</ul></details>')
-    return '<section class="resources" id="sources"><div class="section-head"><h2>Sources &amp; channels</h2></div><p class="explainer">Nine places to read, learn and check the evidence, with free access noted below. Each week I look for new articles, data releases and trial updates. Tutorials and valuation guides provide background. Every story links to its supporting references.</p><div class="directory">'+"\n".join(groups)+'</div></section>'
+        groups.append(f'<details><summary>{TRACKS[key]}</summary><h3>Websites</h3>{sites}{watchlist}<h3>Discovery channels</h3><ul>{channels}</ul></details>')
+    return '<section class="resources" id="sources"><div class="section-head"><h2>Sources &amp; channels</h2></div><p class="explainer">The reading, reference tools and organizations I follow, with free access noted below. Each week I look for new articles, research releases, trial updates and investment news. Every story links to its supporting references.</p><div class="directory">'+"\n".join(groups)+'</div></section>'
 
 
 def render_issue(issue, catalog, current):

@@ -56,6 +56,47 @@
         "url": "https://www.linkedin.com/in/wpwalters",
         "verification": "Linked from Practical Cheminformatics’ official archive. Identity verified December 13, 2026."
       }
+    ],
+    "watch_label": "AI labs",
+    "watchlist": [
+      {
+        "id": "openai",
+        "name": "OpenAI",
+        "url": "https://openai.com/science/",
+        "why": "Scientific reasoning, research agents and life-sciences applications.",
+        "access": "Public research and announcements. Product and API access have separate terms.",
+        "updates_urls": [
+          "https://openai.com/news/science/",
+          "https://openai.com/news/rss.xml"
+        ],
+        "collection_note": "Monitor dated scientific research, agents, healthcare and relevant developer releases. Explain concrete implications for drug-discovery workflows and attribute evaluations to the original authors. Link the specific announcement, paper or release notes; a general model launch alone does not establish improved AIDD outcomes."
+      },
+      {
+        "id": "anthropic",
+        "name": "Anthropic",
+        "url": "https://www.anthropic.com/science",
+        "why": "Claude’s scientific capabilities, biology agents and research partnerships.",
+        "access": "Public research and announcements. Product and API access have separate terms.",
+        "updates_urls": [
+          "https://www.anthropic.com/science",
+          "https://www.anthropic.com/news",
+          "https://www.anthropic.com/research"
+        ],
+        "collection_note": "Check dated science, biology, healthcare, agent and tool-use announcements. Cite the actual publication and supporting evaluation, with model version and tested workflow where material. Keep older reports as background."
+      },
+      {
+        "id": "google-deepmind",
+        "name": "Google DeepMind",
+        "url": "https://deepmind.google/science/",
+        "why": "AlphaFold, molecular models and scientific agents.",
+        "access": "Public research and announcements. Model, dataset and product terms vary.",
+        "updates_urls": [
+          "https://deepmind.google/blog/",
+          "https://deepmind.google/research/",
+          "https://deepmind.google/science/"
+        ],
+        "collection_note": "Monitor dated progress in AlphaFold, molecular and genomic models, scientific agents and related research tools. Obtain the exact publication date from the original article or paper because index pages may show only a month. Attribute benchmark claims and distinguish announced research from released models and tools."
+      }
     ]
   },
   "pipeline": {
@@ -175,6 +216,54 @@
         "name": "BioPharma Dive",
         "url": "https://www.linkedin.com/company/biopharma-dive-biotech-and-pharma-news",
         "verification": "Linked from the publisher’s homepage. Identity verified December 13, 2026."
+      }
+    ],
+    "watch_label": "Investment firms",
+    "watchlist": [
+      {
+        "id": "a16z-bio-health",
+        "name": "a16z Bio + Health",
+        "url": "https://a16z.com/bio-health/",
+        "why": "Investment theses and company developments at the intersection of biology, healthcare and AI.",
+        "access": "Public essays and announcements from the investor.",
+        "updates_urls": [
+          "https://a16z.com/bio-health/",
+          "https://a16z.com/category/bio-health/ai-in-biohealth/"
+        ],
+        "collection_note": "Prioritize dated bio/health investment theses, funding announcements and portfolio developments. Identify the firm’s involvement and verify financial terms against company releases."
+      },
+      {
+        "id": "atlas-venture",
+        "name": "Atlas Venture",
+        "url": "https://atlasventure.com/news/",
+        "why": "Biotech company formation, portfolio financing and clinical milestones.",
+        "access": "Public firm updates. Linked coverage may have its own access limits.",
+        "updates_urls": [
+          "https://atlasventure.com/news/"
+        ],
+        "collection_note": "Use the US biotech investment firm Atlas Venture. Deduplicate overlapping LifeSciVC coverage. The official site can block automated HTTP clients; use a browser or public portfolio-company releases and report unresolved gaps."
+      },
+      {
+        "id": "orbimed",
+        "name": "OrbiMed",
+        "url": "https://www.orbimed.com/news-insights/",
+        "why": "Healthcare investment perspectives, financing and portfolio-company news.",
+        "access": "Public firm updates. Linked coverage may have its own access limits.",
+        "updates_urls": [
+          "https://www.orbimed.com/news-insights/"
+        ],
+        "collection_note": "Monitor dated healthcare and biotech financing and portfolio developments. The official site can block automated HTTP clients; use a browser or original issuer releases. Confirm investment roles and amounts with primary announcements."
+      },
+      {
+        "id": "sequoia-capital",
+        "name": "Sequoia Capital",
+        "url": "https://sequoiacap.com/stories",
+        "why": "Perspectives on company building and investments in healthcare, science and AI.",
+        "access": "Public stories and company announcements.",
+        "updates_urls": [
+          "https://sequoiacap.com/stories"
+        ],
+        "collection_note": "Use Sequoia Capital’s official global site. Select healthcare, life-sciences and relevant scientific AI developments. Name the actual investor entity in each deal and verify financial terms with company releases."
       }
     ]
   }
