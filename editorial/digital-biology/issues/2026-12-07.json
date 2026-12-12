@@ -1,0 +1,163 @@
+{
+  "week": "2026-12-07",
+  "through": "2026-12-13",
+  "dek": "Kinase predictions for AlphaFold DB, new myeloma indications, and the financing behind two clinical programs.",
+  "items": {
+    "aidd": [
+      {
+        "source_id": "embl-ebi",
+        "date": "2026-12-10",
+        "title": "AlphaFold Database to add kinase predictions",
+        "summary": "EMBL-EBI announced plans to link predicted kinase associations across six organisms to UniProtKB identifiers. Confidence scores will accompany the predictions so researchers can assess the computational evidence.",
+        "references": [
+          {
+            "label": "EMBL-EBI announcement",
+            "url": "https://www.ebi.ac.uk/about/news/technology-and-innovation/alphafold-database-to-integrate-kinase-data/"
+          }
+        ],
+        "published_at": "2026-12-10",
+        "evidence_type": "Database announcement",
+        "publisher": "EMBL-EBI"
+      },
+      {
+        "source_id": "labiotech",
+        "date": "2026-12-11",
+        "title": "Where AI helps a drug discovery team",
+        "summary": "Curia medicinal chemist Douglas Kitchen joined Labiotech to discuss how data quality and chemists’ judgment shape the use of AI in small-molecule and antibody design.",
+        "references": [
+          {
+            "label": "Labiotech interview",
+            "url": "https://podcast.labiotech.eu/1995493/episodes/20236101-ai-drug-discovery-what-works-what-doesn-t-and-what-s-next"
+          }
+        ],
+        "published_at": "2026-12-11T06:00:00Z",
+        "evidence_type": "Practitioner interview",
+        "publisher": "Labiotech"
+      },
+      {
+        "source_id": "biopharmatrend",
+        "date": "2026-12-07",
+        "title": "Tracing an AI-generated table back to the evidence",
+        "summary": "GXL’s Christine Lemke described how her team organizes clinical trial evidence so researchers can trace individual values to their sources and judge whether differences between studies support a conclusion.",
+        "references": [
+          {
+            "label": "BioPharmaTrend interview",
+            "url": "https://www.biopharmatrend.com/interviews/is-the-scientific-record-ready-for-ai-agents-an-interview-with-christine-lemke-of-gxl/"
+          }
+        ],
+        "published_at": "2026-12-07T22:47:03Z",
+        "evidence_type": "Developer interview",
+        "publisher": "BioPharmaTrend"
+      }
+    ],
+    "pipeline": [
+      {
+        "source_id": "fda-oncology",
+        "date": "2026-12-10",
+        "title": "FDA expands talquetamab options for multiple myeloma",
+        "summary": "The FDA approved two talquetamab combinations for relapsed or refractory multiple myeloma after at least one qualifying prior line of therapy. It also converted the existing later-line indication to traditional approval.",
+        "references": [
+          {
+            "label": "FDA approval notice",
+            "url": "https://www.fda.gov/drugs/cancer-approvals/fda-approves-two-additional-multiple-myeloma-indications-talquetamab-tgvs"
+          },
+          {
+            "label": "MonumenTAL-3 registration",
+            "url": "https://clinicaltrials.gov/study/NCT05455320"
+          }
+        ],
+        "publisher": "FDA Oncology Approval Notifications"
+      },
+      {
+        "source_id": "biopharma-dive-clinical",
+        "date": "2026-12-10",
+        "title": "Voyager ends development of its anti-tau antibody VY7523",
+        "summary": "Voyager reported that its early Alzheimer’s study met its primary safety endpoint but missed a key secondary endpoint on accumulation of tau measured by PET. The company decided to discontinue the program.",
+        "references": [
+          {
+            "label": "BioPharma Dive reporting",
+            "url": "https://www.biopharmadive.com/news/voyager-discontinue-alzheimers-tau-antibody-gene-therapy/876965/"
+          },
+          {
+            "label": "Voyager’s December 10 release via GlobeNewswire / Yahoo Finance",
+            "url": "https://finance.yahoo.com/healthcare/articles/voyager-reports-topline-data-vy7523-130100235.html"
+          }
+        ],
+        "publisher": "BioPharma Dive · Clinical Trials"
+      },
+      {
+        "source_id": "clinicaltrials",
+        "date": "2026-12-11",
+        "title": "A phase 3 trial is registered for first-line RAS G12D colorectal cancer",
+        "summary": "BeOne’s RASonate 312 plans to compare a zoldonrasib combination with chemotherapy-based care in about 520 adults with metastatic disease. The first registry posting listed the study as not yet recruiting.",
+        "references": [
+          {
+            "label": "ClinicalTrials.gov · NCT07989293",
+            "url": "https://clinicaltrials.gov/study/NCT07989293"
+          },
+          {
+            "label": "Structured trial record",
+            "url": "https://clinicaltrials.gov/api/v2/studies/NCT07989293"
+          }
+        ],
+        "publisher": "ClinicalTrials.gov"
+      }
+    ],
+    "investment": [
+      {
+        "source_id": "stat",
+        "date": "2026-12-11",
+        "title": "Niroda launches with $195 million raised across two rounds",
+        "summary": "Niroda says the $195 million came from its Series A and Series B financings. The proceeds support clinical development of its non-opioid pain medicines.",
+        "references": [
+          {
+            "label": "Niroda financing announcement",
+            "url": "https://nirodatx.com/news/niroda-therapeutics-launches-to-lead-a-new-era-of-non-opioid-pain-medicine/"
+          },
+          {
+            "label": "STAT coverage",
+            "url": "https://www.statnews.com/2026/12/11/niroda-therapeutics-non-opioid-pain-drugs-rival-vertex-journavx/"
+          }
+        ],
+        "published_at": "2026-12-11T11:30:00Z",
+        "evidence_type": "Issuer disclosure",
+        "publisher": "STAT Biotech"
+      },
+      {
+        "source_id": "pharmaphorum",
+        "date": "2026-12-08",
+        "title": "Vivace closes a $140 million Series E",
+        "summary": "pharmaphorum’s weekly financing roundup includes Vivace’s December 8 close. Frazier Life Sciences led the round, which will support Phase 3 development of VT3989 in mesothelioma.",
+        "references": [
+          {
+            "label": "Vivace financing announcement",
+            "url": "https://vivacetherapeutics.com/vivace-therapeutics-closes-oversubscribed-140-million-series-e-financing-to-advance-vt3989-into-phase-3-development-for-mesothelioma-and-to-fund-opportunities-for-indication-expansion/"
+          },
+          {
+            "label": "pharmaphorum weekly roundup",
+            "url": "https://pharmaphorum.com/news/which-biotechs-have-raised-new-vc-financing-week-2"
+          }
+        ],
+        "published_at": "2026-12-08",
+        "evidence_type": "Issuer disclosure and weekly coverage",
+        "publisher": "pharmaphorum"
+      },
+      {
+        "source_id": "biotechtv",
+        "date": "2026-12-10",
+        "title": "OrbiMed on when to lead a round",
+        "summary": "In a BiotechTV interview, OrbiMed’s Carl Gordon discussed the firm’s recent $3 billion raise across two funds and how it decides whether to lead a deal or join a syndicate.",
+        "references": [
+          {
+            "label": "BiotechTV interview",
+            "url": "https://www.biotechtv.com/post/orbimed-carl-gordon-december-10-2026"
+          }
+        ],
+        "published_at": "2026-12-10T05:00:00Z",
+        "evidence_type": "Investor interview",
+        "publisher": "BiotechTV"
+      }
+    ]
+  },
+  "coverage_from": "2026-12-07"
+}

@@ -1,0 +1,188 @@
+"""Build the public weekly briefing from curated, dated editorial records (stdlib only)."""
+from datetime import date
+from hashlib import sha256
+from html import escape
+import json
+from pathlib import Path
+from urllib.parse import urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "editorial/digital-biology"
+SITE = ROOT / "site/digital-biology"
+BASE = "/digital-biology/"
+ORIGIN = "https://tianjingsteve123.github.io"
+TRACKS = {"aidd": "AI drug discovery", "pipeline": "Drug pipelines", "investment": "Biotech investment"}
+
+
+def read(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def e(value):
+    return escape(str(value), quote=True)
+
+
+def link(url, label):
+    parsed = urlsplit(url)
+    if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
+        raise ValueError(f"Expected a public HTTPS link: {url}")
+    return f'<a href="{e(url)}" rel="noreferrer">{e(label)}</a>'
+
+
+def stamp(path):
+    return sha256(path.read_bytes()).hexdigest()[:12]
+
+
+def label(day, year=True):
+    value = date.fromisoformat(day)
+    return f"{value.strftime('%B')} {value.day}" + (f", {value.year}" if year else "")
+
+
+def timetag(day):
+    return f'<time datetime="{day}">{label(day, False)}</time>'
+
+
+def validate(catalog, issues):
+    if list(catalog) != list(TRACKS):
+        raise ValueError("Expected the three editorial tracks in reading order")
+    all_sources = set()
+    for name, track in catalog.items():
+        if len(track["sources"]) != 3:
+            raise ValueError(f"{name}: select three websites")
+        for src in track["sources"]:
+            link(src["url"], src["name"])
+            if not src["why"] or src["id"] in all_sources:
+                raise ValueError("Each source needs a distinct ID and editorial purpose")
+            all_sources.add(src["id"])
+        if {row["platform"] for row in track["channels"]} != {"X","LinkedIn","Google News"}:
+            raise ValueError(f"{name}: missing a discovery platform")
+        for row in track["channels"]:
+            link(row["url"], row["name"])
+    weeks = set()
+    for issue in issues:
+        start = date.fromisoformat(issue["week"])
+        cutoff = date.fromisoformat(issue["through"])
+        coverage_from = date.fromisoformat(issue["coverage_from"])
+        if start.weekday() != 0 or not 0 <= (cutoff-start).days <= 6 or start in weeks:
+            raise ValueError("Invalid or duplicate weekly edition date")
+        if coverage_from > cutoff:
+            raise ValueError("The monitoring interval must end on or after its start date")
+        weeks.add(start)
+        if set(issue["items"]) != set(TRACKS) or not issue["dek"].strip():
+            raise ValueError("An edition needs a lead and all three sections")
+        citations = set()
+        for name, rows in issue["items"].items():
+            ids = {src["id"] for src in catalog[name]["sources"]}
+            for row in rows:
+                if not row["publisher"] or not row["title"] or not row["summary"]:
+                    raise ValueError(f"{name}: incomplete story")
+                if issue is issues[0] and row["source_id"] not in ids:
+                    raise ValueError(f"{name}: current story needs a monitored source")
+                if not coverage_from <= date.fromisoformat(row["date"]) <= cutoff or not row["references"]:
+                    raise ValueError(f"{name}: unreferenced story or date outside this edition")
+                for ref in row["references"]:
+                    link(ref["url"], ref["label"])
+                first = row["references"][0]["url"]
+                if first in citations:
+                    raise ValueError(f"Duplicate lead reference: {first}")
+                citations.add(first)
+
+
+def header():
+    return f'''<a class="skip" href="#main">Skip to content</a><div class="shell">
+<header class="mast"><div class="brand"><a href="/">Tianjing Zhang</a><span class="divider" aria-hidden="true">/</span><a href="{BASE}#home">Digital Biology</a></div>
+<nav class="nav" aria-label="Workspace"><a href="{BASE}#home">This week</a><a href="{BASE}#sources">Sources</a><a href="{BASE}editions/">Archive</a><a data-course-link href="{BASE}course/lessons/current.html">Course</a></nav></header>'''
+
+
+def doc(title, desc, canonical, body, interactive=False):
+    scripts = ""
+    if interactive:
+        scripts = "\n".join(f'<script defer src="{BASE}{name}?v={stamp(SITE/name)}"></script>' for name in ["course-bridge.js", "weekly.js", "local-notes.js"])
+    image = ROOT/"site/assets/demos/digital-biology-course-desktop.png"
+    return f'''<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer">
+<title>{e(title)} · Tianjing Zhang</title><meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{ORIGIN}{canonical}"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:locale" content="en_US">
+<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{ORIGIN}{canonical}">
+<meta property="og:image" content="{ORIGIN}/assets/demos/{image.name}?v={stamp(image)}"><meta property="og:image:alt" content="Desktop edition of Digital Biology Weekly">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="{BASE}course-bridge.css?v={stamp(SITE/'course-bridge.css')}">
+<link rel="stylesheet" href="{BASE}weekly.css?v={stamp(SITE/'weekly.css')}">
+{scripts}</head><body id="home">{header()}
+<main id="main">{body}</main>
+<footer class="foot"><a href="/">Tianjing Zhang’s homepage</a><a href="{BASE}editions/">Browse past editions</a></footer></div></body></html>
+'''
+
+
+def story(row):
+    refs = " ".join(link(ref["url"], ref["label"]) for ref in row["references"])
+    return f'''<article class="story"><div class="byline">{timetag(row["date"])} <span>· {e(row["publisher"])}</span></div><h3>{e(row["title"])}</h3>
+<p>{e(row["summary"])}</p><div class="refs" aria-label="References"><span>References</span>{refs}</div></article>'''
+
+
+def column(key, rows):
+    content = '<p>No verified update for this edition.</p>'
+    if rows:
+        content = story(rows[0])
+        if len(rows) > 1:
+            count = len(rows)-1
+            rest = "\n".join(story(row) for row in rows[1:])
+            content += f'<details class="more"><summary>{count} more {"story" if count==1 else "stories"}</summary>{rest}</details>'
+    return f'<section class="track" id="{key}" aria-labelledby="{key}-title"><h2 id="{key}-title">{TRACKS[key]}</h2>{content}</section>'
+
+
+def directory(catalog):
+    groups = []
+    for key, track in catalog.items():
+        sites = "".join(f'<li>{link(row["url"],row["name"])}. {e(row["why"])}</li>' for row in track["sources"])
+        channels = "".join(f'<li>{link(row["url"],row["name"])} <small>({e(row["platform"])})</small></li>' for row in track["channels"])
+        groups.append(f'<details><summary>{TRACKS[key]}</summary><h3>Websites</h3><ul>{sites}</ul><h3>Discovery channels</h3><ul>{channels}</ul></details>')
+    return '<section class="resources" id="sources"><div class="section-head"><h2>Sources &amp; channels</h2></div><p class="explainer">Each beat follows three websites with original reporting or primary records. The X, LinkedIn and Google News channels below surface stories to check against those sources.</p><div class="directory">'+"\n".join(groups)+'</div></section>'
+
+
+def render_issue(issue, catalog, current):
+    week = issue["week"]
+    first, last = (date.fromisoformat(issue[key]) for key in ("coverage_from", "through"))
+    if (first.year, first.month) == (last.year, last.month):
+        interval = f"{first.strftime('%B')} {first.day}–{last.day}, {last.year}"
+    else:
+        interval = f"{label(issue['coverage_from'], first.year != last.year)} – {label(issue['through'])}"
+    stamp_line = f"Weekly edition · {interval}"
+    title = "Digital Biology Weekly"
+    columns = "\n".join(column(key,issue["items"][key]) for key in TRACKS)
+    jumps = " ".join(f'<a href="#{key}">{name}</a>' for key,name in TRACKS.items())
+    secondary = f'''<section class="lower" id="research" aria-label="Further reading"><div id="current-course"><h2>Digital Biology course</h2><p><a href="{BASE}course/lessons/current.html">Read the current lesson</a></p></div>
+<div><h2>Interactive demos</h2><p><a href="/demos/rfd4/">RFdiffusion4 / RFD4-Proteina</a> · <a href="/demos/cupotential/?lang=en&amp;mode=workbench&amp;autoplay=0">cuPotential × OpenMM</a></p></div></section>'''
+    reader = f'''<section class="reader" id="reader" hidden><p><a href="#home">← This week</a></p><h1 tabindex="-1">Digital Biology course</h1><div id="lesson-panel"></div></section>'''
+    body = f'''<div id="weekly"><header class="edition"><p class="date">{stamp_line}</p><h1>{title}</h1><p class="dek">{e(issue["dek"])}</p><nav class="jump" aria-label="Jump to a beat">{jumps}</nav></header>
+<div class="tracks">{columns}</div>{directory(catalog) if current else '<p><a href="/digital-biology/#sources">Current sources and channels</a></p>'}
+{secondary if current else ''}</div>{reader if current else ''}'''
+    if current:
+        body += '<details id="local-notes" hidden><summary>My saved notes</summary></details>'
+    return doc(title if current else f'{title} · {label(week)}',issue["dek"],BASE if current else BASE+"weeks/"+week+"/",body,current)
+
+
+def save(path, value):
+    path.parent.mkdir(exist_ok=True,parents=True)
+    path.write_text(value, encoding="utf-8")
+
+
+def main():
+    catalog = read(DATA/"sources.json")
+    issues = sorted((read(p) for p in (DATA/"issues").glob("*.json")),key=lambda row:row["week"],reverse=True)
+    if not issues:
+        raise ValueError("Missing weekly edition")
+    validate(catalog, issues)
+    save(SITE/"index.html", render_issue(issues[0],catalog,True))
+    for issue in issues:
+        save(SITE/"weeks"/issue["week"]/"index.html",render_issue(issue,catalog,False))
+    rows = "".join(f'<li><a href="{BASE}weeks/{x["week"]}/">{label(x["week"])}</a> · {e(x["dek"])}</li>' for x in issues)
+    body = f'<header class="edition"><h1>Weekly editions</h1></header><section class="resources"><ul>{rows}</ul><p><a href="{BASE}archive/">Earlier industry briefs</a></p></section>'
+    save(SITE/"editions/index.html",doc("Weekly editions","Weekly AI drug discovery, pipeline and investment coverage.",BASE+"editions/",body))
+    print(f"Built {len(issues)} weekly edition(s) and the archive index.")
+
+
+if __name__=="__main__":
+    main()

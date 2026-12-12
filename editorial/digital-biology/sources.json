@@ -1,0 +1,131 @@
+{
+  "aidd": {
+    "sources": [
+      {
+        "id": "labiotech",
+        "name": "Labiotech",
+        "url": "https://podcast.labiotech.eu/",
+        "why": "Interviews with scientists and developers working on drug discovery."
+      },
+      {
+        "id": "embl-ebi",
+        "name": "EMBL-EBI",
+        "url": "https://www.ebi.ac.uk/about/news/",
+        "why": "First-party announcements from the team that maintains public molecular data resources."
+      },
+      {
+        "id": "biopharmatrend",
+        "name": "BioPharmaTrend",
+        "url": "https://www.biopharmatrend.com/",
+        "why": "Specialist reporting on how drug discovery teams use AI, with named sources and links to their work."
+      }
+    ],
+    "channels": [
+      {
+        "platform": "X",
+        "name": "BioPharmaTrend",
+        "url": "https://twitter.com/BiopharmaTrend",
+        "verification": "X profile linked in the BioPharmaTrend footer. Publisher issued a December 7 interview."
+      },
+      {
+        "platform": "Google News",
+        "name": "AI drug discovery and design",
+        "url": "https://news.google.com/search?q=%28%22AI+drug+discovery%22+OR+%22AI+drug+design%22%29+when%3A7d&hl=en-US&gl=US&ceid=US%3Aen",
+        "verification": "Rolling seven-day discovery search. Validate each underlying article and primary source."
+      },
+      {
+        "platform": "LinkedIn",
+        "name": "EMBL-EBI",
+        "url": "https://www.linkedin.com/company/ebi",
+        "verification": "Profile linked on EMBL-EBI’s news page. Publisher issued the December 10 announcement."
+      }
+    ]
+  },
+  "pipeline": {
+    "sources": [
+      {
+        "id": "clinicaltrials",
+        "name": "ClinicalTrials.gov",
+        "url": "https://clinicaltrials.gov/",
+        "why": "Sponsor-submitted trial records show the study design, recruitment status and first posting date."
+      },
+      {
+        "id": "fda-oncology",
+        "name": "FDA Oncology Approval Notifications",
+        "url": "https://www.fda.gov/drugs/cancer-approvals/oncology-cancerhematologic-malignancies-approval-notifications",
+        "why": "US regulatory decisions specify the approved indication, treatment setting and evidence reviewed."
+      },
+      {
+        "id": "biopharma-dive-clinical",
+        "name": "BioPharma Dive · Clinical Trials",
+        "url": "https://www.biopharmadive.com/topic/clinical-trials/",
+        "why": "Independent reporting follows trial readouts and their consequences for individual drug programs."
+      }
+    ],
+    "channels": [
+      {
+        "platform": "X",
+        "name": "U.S. FDA · @FDA",
+        "url": "https://x.com/FDA",
+        "evidence_url": "https://x.com/FDA/status/2131113175177449817",
+        "activity": "The FDA site links to this account. Its public profile listed regulatory updates dated December 8–10."
+      },
+      {
+        "platform": "LinkedIn",
+        "name": "BioPharma Dive",
+        "url": "https://www.linkedin.com/showcase/biopharma-dive-biotech-and-pharma-news/",
+        "evidence_url": "https://www.linkedin.com/posts/biopharma-dive-biotech-and-pharma-news_voyager-shelves-tau-targeting-alzheimers-activity-7536905472705134595-QQw-",
+        "activity": "Its public feed showed industry reporting on December 8–11, including the VY7523 decision."
+      },
+      {
+        "platform": "Google News",
+        "name": "Trial readouts and regulatory decisions",
+        "url": "https://news.google.com/search?q=%28%22phase+3%22+OR+%22FDA+approval%22+OR+%22CHMP%22%29+%28drug+OR+biotech%29+when%3A7d&hl=en-US&gl=US&ceid=US%3Aen",
+        "evidence_url": "https://news.google.com/rss/search?q=%28%22phase+3%22+OR+%22FDA+approval%22+OR+%22CHMP%22%29+%28drug+OR+biotech%29+when%3A7d&hl=en-US&gl=US&ceid=US%3Aen",
+        "activity": "Rolling discovery search for phase 3, FDA approval and CHMP news. Verify each item against its registry, release or decision."
+      }
+    ]
+  },
+  "investment": {
+    "sources": [
+      {
+        "id": "stat",
+        "name": "STAT Biotech",
+        "url": "https://www.statnews.com/category/biotech/",
+        "why": "Reporting on the biotech companies raising capital and the programs that capital supports."
+      },
+      {
+        "id": "pharmaphorum",
+        "name": "pharmaphorum",
+        "url": "https://pharmaphorum.com/news",
+        "why": "Weekly venture rounds and deal reporting that can be checked against issuer announcements."
+      },
+      {
+        "id": "biotechtv",
+        "name": "BiotechTV",
+        "url": "https://www.biotechtv.com/",
+        "why": "On-the-record interviews with the investors and executives making funding decisions."
+      }
+    ],
+    "channels": [
+      {
+        "platform": "X",
+        "name": "STAT",
+        "url": "https://x.com/statnews/",
+        "verification": "X account linked from STAT’s biotech section. Section carried financing reporting on December 11."
+      },
+      {
+        "platform": "Google News",
+        "name": "Biotech financing and IPOs",
+        "url": "https://news.google.com/search?q=biotech+%28%22financing%22+OR+%22venture+capital%22+OR+%22IPO%22%29+when%3A7d&hl=en-US&gl=US&ceid=US%3Aen",
+        "verification": "Rolling seven-day discovery search. Distinguish proposed, committed and closed amounts."
+      },
+      {
+        "platform": "LinkedIn",
+        "name": "BiotechTV",
+        "url": "https://www.linkedin.com/company/biotechtv",
+        "verification": "Company page linked by BiotechTV. Its investor interview was published December 10."
+      }
+    ]
+  }
+}
