@@ -168,7 +168,7 @@ def render_issue(issue, catalog, current):
     columns = "\n".join(column(key,issue["items"][key]) for key in TRACKS)
     jumps = " ".join(f'<a href="#{key}">{name}</a>' for key,name in TRACKS.items())
     secondary = f'''<section class="lower" id="research" aria-label="Further reading"><div id="current-course"><h2>Digital Biology course</h2><p><a href="{BASE}course/lessons/current.html">Read the current lesson</a></p></div>
-<div><h2>Computational studies</h2><p><a href="/digital-biology/rbfe/">OpenMM × cuPotential · RBFE study design</a></p><p><a href="/demos/cupotential/?lang=en&amp;mode=workbench&amp;autoplay=0">OpenMM comparison demo</a> · <a href="/demos/rfd4/">RFD4-Proteina</a></p></div></section>'''
+<div><h2>Computational studies</h2><p><a href="/digital-biology/workspace/">Digital Biology Workspace</a> · <a href="/digital-biology/rbfe/">OpenMM × cuPotential · RBFE study design</a></p><p><a href="/demos/cupotential/?lang=en&amp;mode=workbench&amp;autoplay=0">OpenMM comparison demo</a> · <a href="/demos/rfd4/">RFD4-Proteina</a></p></div></section>'''
     reader = f'''<section class="reader" id="reader" hidden><p><a href="#home">← This week</a></p><h1 tabindex="-1">Digital Biology course</h1><div id="lesson-panel"></div></section>'''
     body = f'''<div id="weekly"><header class="edition"><p class="date">{stamp_line}</p><h1>{title}</h1><p class="dek">{e(issue["dek"])}</p><nav class="jump" aria-label="Jump to a beat">{jumps}</nav></header>
 <div class="tracks">{columns}</div>{directory(catalog) if current else '<p><a href="/digital-biology/#sources">Current sources and channels</a></p>'}
