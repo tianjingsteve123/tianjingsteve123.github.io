@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Plan matched OpenMM and cuPotential relative binding free energy studies. Calculate window counts and production sampling for paired validation.">
+  <title>OpenMM × cuPotential · RBFE study design</title>
+  <link rel="canonical" href="https://tianjingsteve123.github.io/digital-biology/rbfe/">
+  <style>
+    :root { --ink: #162e2a; --muted: #536965; --line: #dbe4e0; --accent: #006a5b }
+    * { box-sizing: border-box }
+    body { width: min(91%,66rem); margin: 0 auto 3rem; color: var(--ink); background: #fbfcfb; font: 1rem/1.56 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif }
+    header { display:flex; flex-wrap:wrap; gap: .6rem 1.6rem; align-items:center; padding: 1.4rem 0; border-bottom: 1px solid var(--line) }
+    header a { font-weight: 560; color: var(--accent); text-decoration: none; font-size: .94rem }
+    header a:first-child { margin-right:auto; color: var(--ink); font-size:1.15rem }
+    header a:hover { text-decoration: underline; text-underline-offset: .2rem }
+    h1 { margin: clamp(2rem,6vw,4rem) 0 1.3rem; font: 500 clamp(2.1rem,5.8vw,4.1rem)/1.1 "Iowan Old Style", Georgia, serif; letter-spacing: -.045em }
+    h2,h3 { line-height: 1.25 }
+    select { appearance: none; background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%2359655b' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right .8rem center }
+    .rbfe {
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.58;
+  max-width: 66rem;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.rbfe h2, .rbfe h3, .rbfe p, .rbfe dl, .rbfe dd { margin: 0 }
+.rbfe h2 { font-size: 1.42rem; line-height: 1.25; letter-spacing: -.035em }
+.rbfe h3 { font-size: 1rem; letter-spacing: -.015em; margin-block-end: .32rem }
+.rbfe .rbfe-lead {
+  max-width: 59ch;
+  color: var(--ink);
+  font-size: clamp(1.12rem, 1rem + .55vw, 1.45rem);
+  line-height: 1.42;
+  letter-spacing: -.022em;
+}
+.rbfe .rbfe-status, .rbfe .rbfe-caption { font-size: .91rem; color: var(--muted); margin-top: .95rem }
+.rbfe-status strong { color: var(--accent); margin-right: .65rem }
+.rbfe .rbfe-section { margin-block: 2rem; padding: 0; background: transparent }
+.rbfe-section > h2 { margin-bottom: .85rem }
+.rbfe .rbfe-split { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.8rem }
+.rbfe-split p { color: var(--muted) }
+.rbfe code { color: var(--ink); font: .92em ui-monospace, monospace }
+.rbfe .rbfe-planner {
+  padding: clamp(1rem,3vw,1.8rem);
+  border: 1px solid var(--line);
+  background: #f1f7f5;
+  border-radius: .85rem;
+}
+.rbfe-plan-head, .rbfe-plan-head label {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.rbfe .rbfe-plan-head label, .rbfe .rbfe-inputs label { font-size: .89rem; font-weight: 550; color: var(--muted) }
+.rbfe .rbfe-inputs { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .9rem; margin-block: 1.2rem }
+.rbfe .rbfe-inputs input, .rbfe .rbfe-plan-head select {
+  color: var(--ink);
+  font-family: inherit;
+  font-weight: 500;
+  line-height: 1.3;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  background-color: white;
+  border: 1px solid #b9ceca;
+  border-radius: .45rem;
+  min-height: 2.65rem;
+  max-width: 100%;
+}
+.rbfe .rbfe-inputs input { display: block; width: 100%; min-width: 0; padding: .55rem .68rem; margin-top: .3rem }
+.rbfe .rbfe-plan-head select { padding-left: .75rem; padding-right: 2.3rem }
+.rbfe :is(input,select,summary,a):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+.rbfe .rbfe-totals {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: .65rem;
+  border-top: 1px solid #cbded8;
+  padding-top: 1.1rem;
+  font-size: .9rem;
+  color: var(--muted);
+}
+.rbfe-totals > div { display: flex; flex-direction: column; justify-content: space-between }
+.rbfe-totals strong { display: block; color: var(--accent); font-size: clamp(1.55rem,3.5vw,2.3rem); letter-spacing: -.035em; line-height: 1.25; font-weight: 550 }
+.rbfe .rbfe-error { color: #963921; grid-column: 1 / -1 }
+.rbfe details { border-top: 1px solid var(--line); padding: 0; margin: 0; background: transparent }
+.rbfe p + details { margin-top: 1rem }
+.rbfe details[open] { padding-bottom: 1rem }
+.rbfe .rbfe-planner details[open] { padding-bottom: 0 }
+.rbfe summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink);
+  padding-block: .92rem;
+  cursor: pointer;
+  list-style: none;
+}
+.rbfe summary::-webkit-details-marker { display: none }
+.rbfe summary::after { content: '+'; color: var(--accent); font-weight: 450; font-size: 1.35rem; line-height: 1 }
+.rbfe details[open] summary::after { content: '−' }
+.rbfe .rbfe-planner details:not([open]) summary { padding-bottom: 0 }
+.rbfe details p, .rbfe-timing dd { color: var(--muted); max-width: 78ch }
+.rbfe details p + p { margin-top: .72rem }
+.rbfe .rbfe-scroll { overflow-x: auto }
+.rbfe .rbfe-scroll table { border-collapse: collapse; width: 100%; min-width: 36rem; font-size: .91rem }
+.rbfe .rbfe-scroll :is(th,td) { background: transparent; text-align: right; padding: .45rem .35rem; border-bottom: 1px solid var(--line) }
+.rbfe .rbfe-scroll th:first-child { text-align: left }
+.rbfe .rbfe-scroll tbody th { font-weight: 500 }
+.rbfe .rbfe-gates div, .rbfe .rbfe-timing div {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: baseline;
+  gap: 1rem;
+  padding-block: .52rem;
+  font-size: .95rem;
+}
+.rbfe .rbfe-gates div + div { border-top: 1px solid var(--line) }
+.rbfe-gates dd { color: var(--accent); font-weight: 600 }
+.rbfe .rbfe-timing div { grid-template-columns: 9rem minmax(0,1fr) }
+.rbfe-timing dt { font-weight: 600 }
+.rbfe .rbfe-links { display: flex; gap: .65rem 1.4rem; flex-wrap: wrap; border-top: 1px solid var(--line); padding-block: 1rem; margin: 0 }
+.rbfe .rbfe-links a { padding: 0; font-weight: 550; font-size: .92rem; color: var(--accent); text-decoration: underline; text-underline-offset: .2rem }
+@media (max-width: 44rem) {
+  .rbfe .rbfe-split { grid-template-columns: 1fr; gap: 1rem }
+  .rbfe .rbfe-inputs { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .rbfe .rbfe-plan-head label { width: 100% }
+  .rbfe .rbfe-gates div, .rbfe .rbfe-timing div { grid-template-columns: minmax(0,1fr); gap: .05rem }
+  .rbfe .rbfe-section { margin-block: 1.5rem }
+}
+
+  </style>
+</head><body>
+  <header><a href="https://tianjingsteve123.github.io/">Tianjing Zhang</a>
+    <a href="https://tianjingsteve123.github.io/digital-biology/">Digital Biology Weekly</a>
+    <a href="https://github.com/tianjingsteve123/digital-bio/tree/main/projects/26-cupotential-openmm-md/rbfe">Analysis code</a>
+  </header>
+  <main>
+    <h1>OpenMM × cuPotential</h1>
+    <article class="rbfe">
+    <p class="rbfe-lead">How much time does cuPotential save at matched accuracy and convergence in relative binding free energy (RBFE) calculations?</p>
+    <p class="rbfe-status"><strong>Protocol in development</strong>Synthetic CPU checks passed. Multi-edge GPU validation is pending.</p>
+
+    <section class="rbfe-section" aria-labelledby="rbfe-design">
+      <h2 id="rbfe-design">Study design</h2>
+      <div class="rbfe-split">
+        <div><h3>Frozen regression</h3>
+          <p>Keep the TYK2 transformation <code>ejm_31 → ejm_42</code> fixed. Compare stock OpenMM (OFF) with cuPotential (ON) using the same atom map, charges, coordinates and sampling budget.</p></div>
+        <div><h3>Multi-edge extension</h3>
+          <p>Preselect 6–8 charge-preserving TYK2 edges with at least two independent cycles before examining predictions. The next step is to validate the maps and implement a general OpenFE complex builder before expanding to CDK2 and PTP1B.</p></div>
+      </div>
+    </section>
+
+    <section class="rbfe-planner" aria-labelledby="rbfe-plan">
+      <div class="rbfe-plan-head">
+        <h2 id="rbfe-plan">Sampling budget</h2>
+        <label>Stage <select data-rbfe-stage>
+    <option value="0" >Smoke test</option>
+    <option value="1" >Pilot</option>
+    <option value="2" selected>Convergence I</option>
+    <option value="3" >Convergence II</option>
+    <option value="4" >Extended</option>
+    <option value="5" >Cross-target minimum</option>
+    <option value="6" >Cross-target maximum</option><option value="custom" disabled>Custom</option></select></label>
+      </div>
+      <div class="rbfe-inputs">
+    <label>Ligand pairs
+      <input data-quantity="edges" type="number" value="6"
+        min="1"
+        step="1" inputmode="numeric" required>
+    </label>
+    <label>Seeds per pair
+      <input data-quantity="seeds" type="number" value="3"
+        min="1"
+        step="1" inputmode="numeric" required>
+    </label>
+    <label>λ windows
+      <input data-quantity="windows" type="number" value="11"
+        min="2"
+        step="1" inputmode="numeric" required>
+    </label>
+    <label>ns per window
+      <input data-quantity="ns" type="number" value="5"
+        min="0"
+        step="any" inputmode="decimal" required>
+    </label></div>
+      <div class="rbfe-totals" aria-live="polite" aria-atomic="true">
+        <div><span>Window jobs</span><strong data-rbfe-count>792</strong></div>
+        <div><span>Total production sampling</span><strong><span data-rbfe-length>3.96</span> µs</strong></div>
+        <p class="rbfe-error" data-rbfe-error hidden>Use positive integers for pairs and seeds, at least two λ windows, and a positive duration.</p>
+      </div>
+      <p class="rbfe-caption">Each pair, seed and λ window runs in two legs (complex and solvent) and two engines. The total counts production trajectory length only. GPU wall time also depends on throughput, setup, equilibration and retries.</p>
+      <details><summary>All proposed sampling budgets</summary>
+        <div class="rbfe-scroll" tabindex="0" role="region" aria-label="Proposed stage matrix">
+          <table><thead><tr><th scope="col">Stage</th><th scope="col">Pairs</th><th scope="col">Seeds</th>
+            <th scope="col">λ windows</th><th scope="col">ns/window</th><th scope="col">Total µs</th></tr></thead>
+            <tbody>
+    <tr><th scope="row">Smoke test</th><td>1</td><td>1</td>
+    <td>11</td><td>0.1</td><td>0.0044</td></tr>
+    <tr><th scope="row">Pilot</th><td>6</td><td>3</td>
+    <td>11</td><td>1</td><td>0.792</td></tr>
+    <tr><th scope="row">Convergence I</th><td>6</td><td>3</td>
+    <td>11</td><td>5</td><td>3.96</td></tr>
+    <tr><th scope="row">Convergence II</th><td>6</td><td>3</td>
+    <td>11</td><td>10</td><td>7.92</td></tr>
+    <tr><th scope="row">Extended</th><td>6</td><td>5</td>
+    <td>11</td><td>20</td><td>26.4</td></tr>
+    <tr><th scope="row">Cross-target minimum</th><td>24</td><td>5</td>
+    <td>11</td><td>10</td><td>52.8</td></tr>
+    <tr><th scope="row">Cross-target maximum</th><td>24</td><td>5</td>
+    <td>22</td><td>20</td><td>211.2</td></tr></tbody></table>
+        </div>
+        <p class="rbfe-caption">Treat each budget as an independent run. Window checkpoints resume interrupted work. Increasing the duration starts a new run. The cross-target rows bound one proposed stage.</p>
+      </details>
+    </section>
+
+    <section class="rbfe-section" aria-labelledby="rbfe-assess">
+      <h2 id="rbfe-assess">Scientific validation</h2>
+      <p>Estimate each leg with MBAR. For a directed ligand pair A → B, compute <strong>ΔΔG = ΔG<sub>complex</sub> − ΔG<sub>solvent</sub></strong>. Report energies in kcal/mol.</p>
+      <details open><summary>Proposed acceptance criteria</summary>
+        <dl class="rbfe-gates">
+          <div><dt>Hamiltonian comparison on matched configurations</dt><dd>Pass on every edge</dd></div>
+          <div><dt>Adjacent λ overlap</dt><dd>≥ 0.03</dd></div>
+          <div><dt>Effective samples per state</dt><dd>≥ 50</dd></div>
+          <div><dt>Absolute change in ΔΔG between successive budgets</dt><dd>≤ 0.5 kcal/mol</dd></div>
+          <div><dt>Standard error across independent seeds</dt><dd>≤ 0.5 kcal/mol</dd></div>
+          <div><dt>Absolute cycle residual</dt><dd>≤ 1.0 kcal/mol</dd></div>
+          <div><dt>Paired confidence interval for ON − OFF</dt><dd>95% CI inside ±0.5 kcal/mol</dd></div>
+        </dl>
+        <p class="rbfe-caption">These are study-specific thresholds. Predefine energy tolerances, an experimental accuracy target and stopping rules before sampling. A single seed cannot establish a between-seed standard error.</p>
+      </details>
+      <details><summary>Paired accuracy and cycle closure</summary>
+        <p>For the same N eligible edges, use RMSE = √[Σ(ΔΔG<sub>calc</sub> − ΔΔG<sub>exp</sub>)² / N]. Keep the experimental sign convention fixed.</p>
+        <p>In an illustrative network, the cycles A → B → D → A and B → C → D → B share an edge. Their signed sums measure internal consistency. These labels describe a schematic network only.</p>
+        <p>For each target and budget, average complete seed sets per edge. Report the mean, standard deviation and standard error. Exclude simulated and invalid runs. List missing pairs and reasons alongside the number retained.</p>
+        <p>Compare ON and OFF against experiment on identical eligible edges. Report both RMSEs. With at least five seed blocks, the analysis estimates a conditional 95% interval for their difference by resampling matched seed blocks across the fixed network. Test engine equivalence on paired ΔΔG differences. A nonsignificant difference alone leaves equivalence unresolved.</p>
+        <p>Sum signed ΔΔG values around each independent cycle, reversing the sign when traversing an edge backwards. Systematic errors can cancel around a closed loop, so experimental accuracy requires its own check.</p>
+      </details>
+      <details><summary>Time to solution</summary>
+        <dl class="rbfe-timing">
+          <div><dt>Sampling</dt><dd>Include context creation, JIT compilation, warm-up, dynamics and energy re-evaluation.</dd></div>
+          <div><dt>End to end</dt><dd>Start at system preparation. Include equilibration, sampling, MBAR, retries and reporting.</dd></div>
+          <div><dt>To convergence</dt><dd>Count cumulative elapsed time through the first qualifying stage, including earlier independent runs. Mark unmet targets as censored at the maximum budget. Compare engines at matched accuracy and convergence.</dd></div>
+        </dl>
+      </details>
+      <details><summary>What the analysis code covers</summary>
+        <p>The local Python module analyzes normalized edge estimates and screens user-supplied convergence diagnostics. It handles missing seeds, reverse traversal and unmatched edges. Validated maps for new edges, a general complex builder and multi-edge scheduling remain open.</p>
+        <p>Keep measured outputs in a private directory. This calculator uses configuration values only.</p>
+      </details>
+      <details><summary>Implementation and controls</summary>
+        <p>Retain independent windows, shared contexts and the per-window context control. Check GPU interference and fingerprint the dataset, atom map, environment and command for each run.</p>
+        <p>Proposed baseline for Linux x86-64 uses Python 3.12, OpenMM 8.4.x, nv-openmm-plugin 0.3.5, mixed precision, OpenFF Sage 2.2.1 and TIP3P. The CUDA 13.4 build requires R615+ or an eligible forward-compatibility configuration. Confirm OpenFE and PyMBAR compatibility before the pilot.</p>
+        <p>The OpenFE JACS reference spans 566 edges and 194 ligands across eight targets. Evaluate its OpenFF 2.3.0 and OPC3 setup independently to isolate force-field and water-model effects.</p>
+      </details>
+    </section>
+
+    <div class="rbfe-links" role="navigation" aria-label="OpenMM research sources">
+      <a href="https://github.com/tianjingsteve123/digital-bio/tree/main/projects/26-cupotential-openmm-md/rbfe">Analysis code and tests</a>
+      <a href="https://docs.nvidia.com/cuda/cupotential/install">Installation</a>
+      <a href="https://github.com/tianjingsteve123/digital-bio/blob/main/projects/26-cupotential-openmm-md/demo3_fep_on_off.py">Single-edge implementation</a>
+      <a href="https://github.com/OpenFreeEnergy/openfe-benchmarks">OpenFE datasets</a>
+      <a href="https://zenodo.org/records/22753610">JACS reference</a>
+      <a href="https://docs.nvidia.com/cuda/cupotential/changelog/openmm">Plugin changelog</a>
+    </div>
+  </article>
+    <noscript>Enable JavaScript to customize the sampling budget. The table lists every proposed configuration.</noscript>
+  </main>
+  <script>
+// Each preset describes one independent production budget per window in ns.
+const rbfeStages = [
+  { name: 'Smoke test', edges: 1, seeds: 1, windows: 11, ns: 0.1 },
+  { name: 'Pilot', edges: 6, seeds: 3, windows: 11, ns: 1 },
+  { name: 'Convergence I', edges: 6, seeds: 3, windows: 11, ns: 5 },
+  { name: 'Convergence II', edges: 6, seeds: 3, windows: 11, ns: 10 },
+  { name: 'Extended', edges: 6, seeds: 5, windows: 11, ns: 20 },
+  { name: 'Cross-target minimum', edges: 24, seeds: 5, windows: 11, ns: 10 },
+  { name: 'Cross-target maximum', edges: 24, seeds: 5, windows: 22, ns: 20 }
+];
+
+const rbfeFields = [
+  { key: 'edges', label: 'Ligand pairs' },
+  { key: 'seeds', label: 'Seeds per pair' },
+  { key: 'windows', label: 'λ windows' },
+  { key: 'ns', label: 'ns per window' }
+];
+
+const rbfeNumber = new Intl.NumberFormat('en-US', { maximumSignificantDigits: 10 });
+
+function rbfeBudget({ edges, seeds, windows, ns }) {
+  const windowCount = edges * seeds * windows * 2 * 2;
+  const microseconds = windowCount * ns / 1000;
+  const validCounts = [edges, seeds, windows].every(n => Number.isSafeInteger(n) && n > 0);
+  if (!validCounts || windows < 2 || !Number.isSafeInteger(windowCount) ||
+      !Number.isFinite(microseconds) || microseconds <= 0) return null;
+  return { count: rbfeNumber.format(windowCount), length: rbfeNumber.format(microseconds) };
+}
+
+
+function refreshRbfeBudget(planner) {
+  const values = {};
+  for (const input of planner.querySelectorAll('[data-quantity]')) {
+    values[input.dataset.quantity] = input.valueAsNumber;
+  }
+  const estimate = rbfeBudget(values);
+  const selected = rbfeStages.findIndex(stage => rbfeFields.every(({key}) => stage[key] === values[key]));
+  planner.querySelector('[data-rbfe-stage]').value = selected < 0 ? 'custom' : String(selected);
+  planner.querySelector('[data-rbfe-count]').textContent = estimate?.count ?? '—';
+  planner.querySelector('[data-rbfe-length]').textContent = estimate?.length ?? '—';
+  planner.querySelector('[data-rbfe-error]').hidden = Boolean(estimate);
+}
+
+document.addEventListener('input', event => {
+  const planner = event.target.closest?.('.rbfe-planner');
+  if (planner && event.target.matches('[data-quantity]')) refreshRbfeBudget(planner);
+});
+
+document.addEventListener('change', event => {
+  const planner = event.target.closest?.('.rbfe-planner');
+  if (!planner || !event.target.matches('[data-rbfe-stage]')) return;
+  const stage = rbfeStages[event.target.value];
+  if (!stage) return;
+  for (const input of planner.querySelectorAll('[data-quantity]')) {
+    input.value = stage[input.dataset.quantity];
+  }
+  refreshRbfeBudget(planner);
+});
+
+  </script>
+</body></html>
