@@ -16,6 +16,13 @@
     const showCourse = courseRoute();
     desk.hidden = showCourse;
     reader.hidden = !showCourse;
+    const topLink = document.querySelector('.foot a[href="#home"]');
+    if (topLink) topLink.hidden = showCourse;
+    const active = showCourse ? '#lab/lesson' : location.hash === '#sources' ? '#sources' : '#home';
+    for (const item of document.querySelectorAll('.nav a')) {
+      if (item.hash === active) item.setAttribute('aria-current', 'location');
+      else item.removeAttribute('aria-current');
+    }
     const bridge = window.CourseBridge;
     if (showCourse) {
       document.getElementById('lesson-panel').innerHTML = bridge?.panel() || fallback;

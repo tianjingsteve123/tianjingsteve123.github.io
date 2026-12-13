@@ -386,7 +386,8 @@ a:focus-visible, summary:focus-visible, button:focus-visible { outline: 2px soli
 .gallery-media { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .gallery-portraits img { aspect-ratio: auto; }
 
-.gallery-grid .gallery-recordings video { aspect-ratio: auto; }
+.gallery-grid .gallery-recordings video { aspect-ratio: 16 / 9; }
+.gallery-grid video:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .gallery-recordings details { margin-top: 12px; border-block: 1px solid var(--line); }
 .gallery-recordings summary {
   min-height: 44px;
@@ -735,6 +736,22 @@ html:has(.site-music-native[data-visible]) { --music-height: calc(146px + env(sa
 @media screen and (max-height: 420px) {
   html:has(.site-music-native[data-visible]) { --music-height: calc(116px + env(safe-area-inset-bottom)); }
   .site-music-native iframe { height: 56px; }
+}
+
+@media screen {
+  main:has(.workspace-home) .intro { padding-block: clamp(28px, 4vw, 52px); row-gap: 16px; }
+  .intro h1 { margin-bottom: 0; }
+  .intro-copy .role { margin-top: 12px; padding: 0; border: 0; }
+  .profile-links { gap: 0 22px; margin-top: 10px; letter-spacing: 0; text-transform: none; font: 600 14px/1.4 var(--sans); }
+  .profile-links a { padding: 0; border: 0; min-height: 44px; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: var(--kraft); }
+  .profile-links a:hover { background: transparent; color: var(--accent); text-decoration-color: currentColor; }
+  .site-nav a[aria-current] { text-decoration: underline; text-underline-offset: 6px; }
+}
+@media screen and (max-width: 620px) {
+  [data-sticky-masthead] .site-nav { display: grid; flex: 1; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 4px; font: 550 13px/1.25 var(--sans); text-transform: none; letter-spacing: 0; }
+  [data-sticky-masthead] .site-nav a { justify-content: center; border: 0; padding: 4px 0; overflow-wrap: anywhere; }
+  .intro-copy .lead { font-size: 21px; }
+  .profile-links { column-gap: 16px; }
 }
 
 /* ---------- 15. Pointer, motion, contrast -------------------------------------- */

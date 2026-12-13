@@ -71,6 +71,8 @@ def validate(catalog, issues):
             raise ValueError("Invalid or duplicate weekly edition date")
         if coverage_from > cutoff:
             raise ValueError("The monitoring interval must end on or after its start date")
+        if not any(issue["items"].values()):
+            raise ValueError("An edition needs at least one verified story")
         weeks.add(start)
         if set(issue["items"]) != set(TRACKS) or not issue["dek"].strip():
             raise ValueError("An edition needs a lead and all three sections")
@@ -91,7 +93,7 @@ def validate(catalog, issues):
 
 def header():
     return f'''<a class="skip" href="#main">Skip to content</a><div class="shell">
-<header class="mast"><div class="brand"><a href="/">Tianjing Zhang</a><span class="divider" aria-hidden="true">/</span><a href="{BASE}#home">Digital Biology</a></div>
+<header class="mast"><div class="brand"><a href="/"><svg viewBox="0 0 38 22" width="38" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M4 5v12M8 10v2M14 6v10M19 4v14M24 6v10M30 10v2M34 5v12" opacity=".55"/><path d="M1 3c8 0 10 16 18 16S29 3 37 3M1 19c8 0 10-16 18-16s10 16 18 16" stroke-width="2"/></svg>Tianjing Zhang</a></div>
 <nav class="nav" aria-label="Workspace"><a href="{BASE}#home">This week</a><a href="{BASE}#sources">Sources</a><a href="{BASE}editions/">Archive</a><a data-course-link href="{BASE}course/lessons/current.html">Course</a></nav></header>'''
 
 
@@ -112,25 +114,23 @@ def doc(title, desc, canonical, body, interactive=False):
 <link rel="stylesheet" href="{BASE}course-bridge.css?v={stamp(SITE/'course-bridge.css')}">
 <link rel="stylesheet" href="{BASE}weekly.css?v={stamp(SITE/'weekly.css')}">
 {scripts}</head><body id="home">{header()}
-<main id="main">{body}</main>
-<footer class="foot"><a href="/">Tianjing Zhang’s homepage</a><a href="{BASE}editions/">Browse past editions</a></footer></div></body></html>
+<main id="main" tabindex="-1">{body}</main>
+<footer class="foot"><a href="/">← Tianjing Zhang</a><a href="#home">Back to top ↑</a></footer></div></body></html>
 '''
 
 
 def story(row):
     refs = " ".join(link(ref["url"], ref["label"]) for ref in row["references"])
     return f'''<article class="story"><div class="byline">{timetag(row["date"])} <span>· {e(row["publisher"])}</span></div><h3>{e(row["title"])}</h3>
-<p>{e(row["summary"])}</p><div class="refs" aria-label="References"><span>References</span>{refs}</div></article>'''
+<p>{e(row["summary"])}</p><div class="refs" role="group" aria-label="References">{refs}</div></article>'''
 
 
 def column(key, rows):
-    content = '<p>No verified update for this edition.</p>'
-    if rows:
-        content = story(rows[0])
-        if len(rows) > 1:
-            count = len(rows)-1
-            rest = "\n".join(story(row) for row in rows[1:])
-            content += f'<details class="more"><summary>{count} more {"story" if count==1 else "stories"}</summary>{rest}</details>'
+    content = story(rows[0])
+    if len(rows) > 1:
+        count = len(rows)-1
+        rest = "\n".join(story(row) for row in rows[1:])
+        content += f'<details class="more"><summary>{count} more {"story" if count==1 else "stories"}<span class="sr-only"> in {TRACKS[key]}</span></summary>{rest}</details>'
     return f'<section class="track" id="{key}" aria-labelledby="{key}-title"><h2 id="{key}-title">{TRACKS[key]}</h2>{content}</section>'
 
 
@@ -153,7 +153,7 @@ def directory(catalog):
             watchlist = f'<h3>{e(track["watch_label"])}</h3>' + source_list(track["watchlist"])
         channels = "".join(f'<li>{link(row["url"],row["name"])} <small>({e(row["platform"])})</small></li>' for row in track["channels"])
         groups.append(f'<details><summary>{TRACKS[key]}</summary><h3>Websites</h3>{sites}{watchlist}<h3>Discovery channels</h3><ul>{channels}</ul></details>')
-    return '<section class="resources" id="sources"><div class="section-head"><h2>Sources &amp; channels</h2></div><p class="explainer">The reading, reference tools and organizations I follow, with free access noted below. Each week I look for new articles, research releases, trial updates and investment news. Every story links to its supporting references.</p><div class="directory">'+"\n".join(groups)+'</div></section>'
+    return '<section class="resources" id="sources"><h2>Sources &amp; channels</h2><div class="directory">'+"\n".join(groups)+'</div></section>'
 
 
 def render_issue(issue, catalog, current):
@@ -163,14 +163,16 @@ def render_issue(issue, catalog, current):
         interval = f"{first.strftime('%B')} {first.day}–{last.day}, {last.year}"
     else:
         interval = f"{label(issue['coverage_from'], first.year != last.year)} – {label(issue['through'])}"
-    stamp_line = f"Weekly edition · {interval}"
     title = "Digital Biology Weekly"
-    columns = "\n".join(column(key,issue["items"][key]) for key in TRACKS)
-    jumps = " ".join(f'<a href="#{key}">{name}</a>' for key,name in TRACKS.items())
+    beats = [key for key in TRACKS if issue["items"][key]]
+    columns = "\n".join(column(key,issue["items"][key]) for key in beats)
+    short = {"aidd": "AI discovery", "pipeline": "Pipelines", "investment": "Investment"}
+    jumps = " ".join(f'<a href="#{key}">{short[key]}</a>' for key in beats)
+    jump_nav = f'<nav class="jump" aria-label="Jump to a beat">{jumps}</nav>' if len(beats) > 1 else ""
     secondary = f'''<section class="lower" id="research" aria-label="Further reading"><div id="current-course"><h2>Digital Biology course</h2><p><a href="{BASE}course/lessons/current.html">Read the current lesson</a></p></div>
 <div><h2>Computational studies</h2><p><a href="/digital-biology/workspace/">Digital Biology Workspace</a> · <a href="/digital-biology/rbfe/">OpenMM × cuPotential · RBFE study design</a></p><p><a href="/demos/cupotential/?lang=en&amp;mode=workbench&amp;autoplay=0">OpenMM comparison demo</a> · <a href="/demos/rfd4/">RFD4-Proteina</a></p></div></section>'''
     reader = f'''<section class="reader" id="reader" hidden><p><a href="#home">← This week</a></p><h1 tabindex="-1">Digital Biology course</h1><div id="lesson-panel"></div></section>'''
-    body = f'''<div id="weekly"><header class="edition"><p class="date">{stamp_line}</p><h1>{title}</h1><p class="dek">{e(issue["dek"])}</p><nav class="jump" aria-label="Jump to a beat">{jumps}</nav></header>
+    body = f'''<div id="weekly"><header class="edition"><h1>{title}</h1><p class="date">{interval}</p><p class="dek">{e(issue["dek"])}</p>{jump_nav}</header>
 <div class="tracks">{columns}</div>{directory(catalog) if current else '<p><a href="/digital-biology/#sources">Current sources and channels</a></p>'}
 {secondary if current else ''}</div>{reader if current else ''}'''
     if current:
