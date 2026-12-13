@@ -1,21 +1,36 @@
 {
   "schema_version": "digital-bio-public-course.v1",
   "current": {
-    "date": "2026-12-12",
-    "object_id": "cuda-x-cuequivariance",
-    "title": "cuEquivariance: how a tensor operation respects rotations",
-    "objective": "Rotating a molecular input should transform an equivariant output in a predictable way. Read how SO(3) representations constrain the tensor products used to implement that property.",
-    "estimated_minutes": 16,
-    "pillar": "Libraries and Tools",
-    "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/library-skills/cuEquivariance",
-    "content_sha256": "345cd00a5a835a2c06f5e5ec21cf272532c91e27254c49a42cbe0fca946884a2",
+    "date": "2026-12-13",
+    "object_id": "bionemo-tool-boltz-cp",
+    "title": "Fold-CP: one complex, four GPUs",
+    "objective": "A single pair tensor can take 4 GiB. Data parallelism assigns different examples to different workers, so each still needs room for a full tensor. Split both token axes instead, and each GPU can hold just 1 GiB of that tensor.",
+    "estimated_minutes": 15,
+    "pillar": "Training and Customization",
+    "source_url": "https://github.com/NVIDIA-BioNeMo/boltz-cp",
+    "content_sha256": "0eadef6250820c46604cc2317cb667619cda80f49e39064353e4d8e54ecc6c8e",
     "approval_status": "approved",
-    "href": "lessons/2026-12-12-345cd00a5a835a2c.html",
+    "href": "lessons/2026-12-13-0eadef6250820c46.html",
     "companions": {
       "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
     }
   },
   "lessons": [
+    {
+      "date": "2026-12-13",
+      "object_id": "bionemo-tool-boltz-cp",
+      "title": "Fold-CP: one complex, four GPUs",
+      "objective": "A single pair tensor can take 4 GiB. Data parallelism assigns different examples to different workers, so each still needs room for a full tensor. Split both token axes instead, and each GPU can hold just 1 GiB of that tensor.",
+      "estimated_minutes": 15,
+      "pillar": "Training and Customization",
+      "source_url": "https://github.com/NVIDIA-BioNeMo/boltz-cp",
+      "content_sha256": "0eadef6250820c46604cc2317cb667619cda80f49e39064353e4d8e54ecc6c8e",
+      "approval_status": "approved",
+      "href": "lessons/2026-12-13-0eadef6250820c46.html",
+      "companions": {
+        "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
+      }
+    },
     {
       "date": "2026-12-12",
       "object_id": "cuda-x-cuequivariance",
