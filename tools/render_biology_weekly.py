@@ -168,7 +168,7 @@ def render_issue(issue, catalog, current):
     columns = "\n".join(column(key,issue["items"][key]) for key in beats)
     short = {"aidd": "AI discovery", "pipeline": "Pipelines", "investment": "Investment"}
     jumps = " ".join(f'<a href="#{key}">{short[key]}</a>' for key in beats)
-    jump_nav = f'<nav class="jump" aria-label="Jump to a beat">{jumps}</nav>' if len(beats) > 1 else ""
+    jump_nav = f'<nav class="jump" aria-label="Weekly topics">{jumps}</nav>' if len(beats) > 1 else ""
     secondary = f'''<section class="lower" id="research" aria-label="Further reading"><div id="current-course"><h2>Digital Biology course</h2><p><a href="{BASE}course/lessons/current.html">Read the current lesson</a></p></div>
 <div><h2>Computational studies</h2><p><a href="/digital-biology/workspace/">Digital Biology Workspace</a> · <a href="/digital-biology/rbfe/">OpenMM × cuPotential · RBFE study design</a></p><p><a href="/demos/cupotential/?lang=en&amp;mode=workbench&amp;autoplay=0">OpenMM comparison demo</a> · <a href="/demos/rfd4/">RFD4-Proteina</a></p></div></section>'''
     reader = f'''<section class="reader" id="reader" hidden><p><a href="#home">← This week</a></p><h1 tabindex="-1">Digital Biology course</h1><div id="lesson-panel"></div></section>'''
@@ -196,7 +196,7 @@ def main():
         save(SITE/"weeks"/issue["week"]/"index.html",render_issue(issue,catalog,False))
     rows = "".join(f'<li><a href="{BASE}weeks/{x["week"]}/">{label(x["week"])}</a> · {e(x["dek"])}</li>' for x in issues)
     body = f'<header class="edition"><h1>Weekly editions</h1></header><section class="resources"><ul>{rows}</ul><p><a href="{BASE}archive/">Earlier industry briefs</a></p></section>'
-    save(SITE/"editions/index.html",doc("Weekly editions","Weekly AI drug discovery, pipeline and investment coverage.",BASE+"editions/",body))
+    save(SITE/"editions/index.html",doc("Weekly editions","Weekly coverage of AI drug discovery, clinical pipelines, and biotech investment.",BASE+"editions/",body))
     print(f"Built {len(issues)} weekly edition(s) and the archive index.")
 
 

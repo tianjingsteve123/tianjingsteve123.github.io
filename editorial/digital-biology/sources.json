@@ -5,7 +5,7 @@
         "id": "practical-cheminformatics",
         "name": "Practical Cheminformatics",
         "url": "https://patwalters.github.io/year-archive/",
-        "why": "Pat Walters examines molecular models, datasets and evaluation methods.",
+        "why": "Pat Walters on molecular models, datasets, and evaluation methods.",
         "access": "Free articles and tutorials.",
         "updates_urls": [
           "https://patwalters.github.io/year-archive/",
@@ -17,8 +17,8 @@
         "id": "deepchem",
         "name": "DeepChem tutorials",
         "url": "https://github.com/deepchem/deepchem/tree/master/examples/tutorials",
-        "why": "Hands-on molecular machine learning, from data splits to model evaluation.",
-        "access": "Free documentation and code. Compute costs depend on how you run it.",
+        "why": "Molecular machine learning in practice, from data splitting to model evaluation.",
+        "access": "Free code and documentation. Computing costs vary by setup.",
         "updates_urls": [
           "https://github.com/deepchem/deepchem/releases.atom",
           "https://github.com/deepchem/deepchem/commits/master/examples/tutorials.atom"
@@ -29,8 +29,8 @@
         "id": "drug-discovery-development",
         "name": "Drug Discovery & Development · AI",
         "url": "https://www.drugdiscoverytrends.com/category/machine-learning-and-ai/",
-        "why": "Industry reporting on AI methods, discovery platforms and partnerships.",
-        "access": "Public articles. Check the byline for company contributors.",
+        "why": "Reporting on AI methods, discovery platforms, and industry partnerships.",
+        "access": "Public articles. Check bylines for company contributors.",
         "updates_urls": [
           "https://www.drugdiscoverytrends.com/category/machine-learning-and-ai/"
         ],
@@ -63,8 +63,8 @@
         "id": "openai",
         "name": "OpenAI",
         "url": "https://openai.com/science/",
-        "why": "Scientific reasoning, research agents and life-sciences applications.",
-        "access": "Public research and announcements. Product and API access have separate terms.",
+        "why": "Scientific reasoning, research agents, and applications in the life sciences.",
+        "access": "Public research and news. Separate terms apply to products and APIs.",
         "updates_urls": [
           "https://openai.com/news/science/",
           "https://openai.com/news/rss.xml"
@@ -75,8 +75,8 @@
         "id": "anthropic",
         "name": "Anthropic",
         "url": "https://www.anthropic.com/science",
-        "why": "Claude’s scientific capabilities, biology agents and research partnerships.",
-        "access": "Public research and announcements. Product and API access have separate terms.",
+        "why": "Claude’s scientific capabilities, agents for biology, and research partnerships.",
+        "access": "Public research and news. Separate terms apply to products and APIs.",
         "updates_urls": [
           "https://www.anthropic.com/science",
           "https://www.anthropic.com/news",
@@ -88,8 +88,8 @@
         "id": "google-deepmind",
         "name": "Google DeepMind",
         "url": "https://deepmind.google/science/",
-        "why": "AlphaFold, molecular models and scientific agents.",
-        "access": "Public research and announcements. Model, dataset and product terms vary.",
+        "why": "AlphaFold, molecular models, and scientific agents.",
+        "access": "Public research and news. Terms vary by model, dataset, and product.",
         "updates_urls": [
           "https://deepmind.google/blog/",
           "https://deepmind.google/research/",
@@ -105,7 +105,7 @@
         "id": "clinicaltrials",
         "name": "ClinicalTrials.gov",
         "url": "https://clinicaltrials.gov/",
-        "why": "Trial designs, endpoints and recruitment status in sponsor-submitted records.",
+        "why": "Trial designs, endpoints, and recruitment status as reported by sponsors.",
         "access": "Free records and API.",
         "updates_urls": [
           "https://clinicaltrials.gov/data-api/api"
@@ -116,8 +116,8 @@
         "id": "open-targets",
         "name": "Open Targets",
         "url": "https://platform.opentargets.org/",
-        "why": "Connect targets, diseases and drugs to clinical and scientific evidence.",
-        "access": "Free platform, API and downloads, with quarterly data releases.",
+        "why": "Clinical and scientific evidence linking targets, diseases, and drugs.",
+        "access": "Free platform, API, and downloads. Data updated quarterly.",
         "access_url": "https://platform-docs.opentargets.org/",
         "updates_urls": [
           "https://blog.opentargets.org/"
@@ -128,8 +128,8 @@
         "id": "patsnap-synapse",
         "name": "Patsnap Synapse Basic",
         "url": "https://synapse.patsnap.com/",
-        "why": "Company and drug information for occasional pipeline research.",
-        "access": "Free registration with limits. The listed Basic plan allows 10 searches and 50 detail views per month.",
+        "why": "Company and drug profiles for occasional pipeline research.",
+        "access": "Free registration. The Basic plan lists 10 searches and 50 detail views per month.",
         "access_url": "https://synapse.patsnap.com/plan",
         "updates_urls": [
           "https://synapse.patsnap.com/blog"
@@ -165,8 +165,8 @@
         "id": "lifescivc",
         "name": "LifeSciVC",
         "url": "https://lifescivc.com/",
-        "why": "Bruce Booth on venture capital, R&D productivity and biotech financing cycles.",
-        "access": "Free essays. Read them in the context of the author’s venture-capital role.",
+        "why": "Bruce Booth on venture capital, R&D productivity, and biotech financing cycles.",
+        "access": "Free essays from a venture investor’s perspective.",
         "updates_urls": [
           "https://lifescivc.com/",
           "https://lifescivc.com/feed/"
@@ -177,7 +177,7 @@
         "id": "bay-bridge-bio",
         "name": "Bay Bridge Bio · Drug valuation",
         "url": "https://www.baybridgebio.com/drug_valuation",
-        "why": "Drug valuation methods, risk-adjusted cash flows and the assumptions behind them.",
+        "why": "Drug valuation methods, risk-adjusted cash flows, and their underlying assumptions.",
         "access": "Free textbook and public research. Advanced tools are paid.",
         "updates_urls": [
           "https://www.baybridgebio.com/blog"
@@ -188,7 +188,7 @@
         "id": "biopharma-dive",
         "name": "BioPharma Dive",
         "url": "https://www.biopharmadive.com/",
-        "why": "Reporting on biotech funding, M&A, IPOs and clinical events.",
+        "why": "Biotech funding, M&A, IPOs, and clinical developments.",
         "access": "Public reporting and deal trackers.",
         "updates_urls": [
           "https://www.biopharmadive.com/feeds/news/",
@@ -224,8 +224,8 @@
         "id": "a16z-bio-health",
         "name": "a16z Bio + Health",
         "url": "https://a16z.com/bio-health/",
-        "why": "Investment theses and company developments at the intersection of biology, healthcare and AI.",
-        "access": "Public essays and announcements from the investor.",
+        "why": "Investment theses and company news in biology, healthcare, and AI.",
+        "access": "Public essays and announcements from the firm.",
         "updates_urls": [
           "https://a16z.com/bio-health/",
           "https://a16z.com/category/bio-health/ai-in-biohealth/"
@@ -236,8 +236,8 @@
         "id": "atlas-venture",
         "name": "Atlas Venture",
         "url": "https://atlasventure.com/news/",
-        "why": "Biotech company formation, portfolio financing and clinical milestones.",
-        "access": "Public firm updates. Linked coverage may have its own access limits.",
+        "why": "Biotech company formation, portfolio financing, and clinical milestones.",
+        "access": "Public updates. Linked articles may restrict access.",
         "updates_urls": [
           "https://atlasventure.com/news/"
         ],
@@ -247,8 +247,8 @@
         "id": "orbimed",
         "name": "OrbiMed",
         "url": "https://www.orbimed.com/news-insights/",
-        "why": "Healthcare investment perspectives, financing and portfolio-company news.",
-        "access": "Public firm updates. Linked coverage may have its own access limits.",
+        "why": "Healthcare investing, financing, and news from portfolio companies.",
+        "access": "Public updates. Linked articles may restrict access.",
         "updates_urls": [
           "https://www.orbimed.com/news-insights/"
         ],
@@ -258,7 +258,7 @@
         "id": "sequoia-capital",
         "name": "Sequoia Capital",
         "url": "https://sequoiacap.com/stories",
-        "why": "Perspectives on company building and investments in healthcare, science and AI.",
+        "why": "Building and investing in companies in healthcare, science, and AI.",
         "access": "Public stories and company announcements.",
         "updates_urls": [
           "https://sequoiacap.com/stories"

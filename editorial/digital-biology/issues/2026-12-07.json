@@ -1,14 +1,14 @@
 {
   "week": "2026-12-07",
   "through": "2026-12-13",
-  "dek": "Kinase predictions for AlphaFold DB, new myeloma indications, and the financing behind two clinical programs.",
+  "dek": "Kinase predictions for AlphaFold DB, new myeloma indications, and funding for two clinical programs.",
   "items": {
     "aidd": [
       {
         "source_id": "embl-ebi",
         "date": "2026-12-10",
         "title": "AlphaFold Database to add kinase predictions",
-        "summary": "EMBL-EBI announced plans to link predicted kinase associations across six organisms to UniProtKB identifiers. Confidence scores will accompany the predictions so researchers can assess the computational evidence.",
+        "summary": "EMBL-EBI plans to link predicted kinase associations across six organisms to UniProtKB identifiers. Each prediction will carry a confidence score to help researchers weigh the computational evidence.",
         "references": [
           {
             "label": "EMBL-EBI announcement",
@@ -22,8 +22,8 @@
       {
         "source_id": "labiotech",
         "date": "2026-12-11",
-        "title": "Where AI helps a drug discovery team",
-        "summary": "Curia medicinal chemist Douglas Kitchen joined Labiotech to discuss how data quality and chemists’ judgment shape the use of AI in small-molecule and antibody design.",
+        "title": "Where AI helps drug discovery teams",
+        "summary": "Curia medicinal chemist Douglas Kitchen told Labiotech how data quality and chemists’ judgment shape the use of AI in small-molecule and antibody design.",
         "references": [
           {
             "label": "Labiotech interview",
@@ -37,8 +37,8 @@
       {
         "source_id": "biopharmatrend",
         "date": "2026-12-07",
-        "title": "Tracing an AI-generated table back to the evidence",
-        "summary": "GXL’s Christine Lemke described how her team organizes clinical trial evidence so researchers can trace individual values to their sources and judge whether differences between studies support a conclusion.",
+        "title": "Tracing an AI-generated table back to trial data",
+        "summary": "GXL’s Christine Lemke explained how her team organizes clinical trial data so researchers can trace each value to its source and judge whether differences across studies support a conclusion.",
         "references": [
           {
             "label": "BioPharmaTrend interview",
@@ -54,8 +54,8 @@
       {
         "source_id": "fda-oncology",
         "date": "2026-12-10",
-        "title": "FDA expands talquetamab options for multiple myeloma",
-        "summary": "The FDA approved two talquetamab combinations for relapsed or refractory multiple myeloma after at least one qualifying prior line of therapy. It also converted the existing later-line indication to traditional approval.",
+        "title": "FDA broadens use of talquetamab in myeloma",
+        "summary": "The FDA approved two combinations for relapsed or refractory multiple myeloma after at least one qualifying line of therapy. It also granted traditional approval for the existing later-line indication.",
         "references": [
           {
             "label": "FDA approval notice",
@@ -71,8 +71,8 @@
       {
         "source_id": "biopharma-dive-clinical",
         "date": "2026-12-10",
-        "title": "Voyager ends development of its anti-tau antibody VY7523",
-        "summary": "Voyager reported that its early Alzheimer’s study met its primary safety endpoint but missed a key secondary endpoint on accumulation of tau measured by PET. The company decided to discontinue the program.",
+        "title": "Voyager discontinues its anti-tau antibody VY7523",
+        "summary": "Voyager said its early Alzheimer’s study met the primary safety endpoint but missed a key secondary endpoint: tau accumulation measured by PET.",
         "references": [
           {
             "label": "BioPharma Dive reporting",
@@ -88,8 +88,8 @@
       {
         "source_id": "clinicaltrials",
         "date": "2026-12-11",
-        "title": "A phase 3 trial is registered for first-line RAS G12D colorectal cancer",
-        "summary": "BeOne’s RASonate 312 plans to compare a zoldonrasib combination with chemotherapy-based care in about 520 adults with metastatic disease. The first registry posting listed the study as not yet recruiting.",
+        "title": "RASonate 312: a new phase 3 trial in RAS G12D colorectal cancer",
+        "summary": "BeOne plans to compare a first-line zoldonrasib combination with chemotherapy-based care in about 520 adults with metastatic disease. The initial registry entry listed the trial as not yet recruiting.",
         "references": [
           {
             "label": "ClinicalTrials.gov · NCT07989293",
@@ -107,8 +107,8 @@
       {
         "source_id": "stat",
         "date": "2026-12-11",
-        "title": "Niroda launches with $195 million raised across two rounds",
-        "summary": "Niroda says the $195 million came from its Series A and Series B financings. The proceeds support clinical development of its non-opioid pain medicines.",
+        "title": "Niroda launches with $195 million in funding",
+        "summary": "Niroda says it raised the funds in two rounds, Series A and Series B, to support clinical development of its non-opioid pain medicines.",
         "references": [
           {
             "label": "Niroda financing announcement",
@@ -127,7 +127,7 @@
         "source_id": "pharmaphorum",
         "date": "2026-12-08",
         "title": "Vivace closes a $140 million Series E",
-        "summary": "pharmaphorum’s weekly financing roundup includes Vivace’s December 8 close. Frazier Life Sciences led the round, which will support Phase 3 development of VT3989 in mesothelioma.",
+        "summary": "Frazier Life Sciences led the round, which closed December 8, according to pharmaphorum’s weekly roundup. The funding will support phase 3 development of VT3989 for mesothelioma.",
         "references": [
           {
             "label": "Vivace financing announcement",
@@ -145,8 +145,8 @@
       {
         "source_id": "biotechtv",
         "date": "2026-12-10",
-        "title": "OrbiMed on when to lead a round",
-        "summary": "In a BiotechTV interview, OrbiMed’s Carl Gordon discussed the firm’s recent $3 billion raise across two funds and how it decides whether to lead a deal or join a syndicate.",
+        "title": "When does OrbiMed lead a round?",
+        "summary": "OrbiMed’s Carl Gordon told BiotechTV how the firm decides whether to lead a deal or join a syndicate. He also discussed its recent $3 billion raise across two funds.",
         "references": [
           {
             "label": "BiotechTV interview",
