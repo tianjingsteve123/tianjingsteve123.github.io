@@ -120,7 +120,8 @@
         "access": "Free platform, API, and downloads. Data updated quarterly.",
         "access_url": "https://platform-docs.opentargets.org/",
         "updates_urls": [
-          "https://blog.opentargets.org/"
+          "https://blog.opentargets.org/",
+          "https://community.opentargets.org/latest.json"
         ],
         "collection_note": "Check release notes and newly published analyses weekly. Quarterly platform data are not a weekly trial feed. Cite the specific target/drug, dataset version and underlying registry or paper. Check modality coverage."
       },
@@ -132,6 +133,7 @@
         "access": "Free registration. The Basic plan lists 10 searches and 50 detail views per month.",
         "access_url": "https://synapse.patsnap.com/plan",
         "updates_urls": [
+          "https://synapse.patsnap.com/news",
           "https://synapse.patsnap.com/blog"
         ],
         "collection_note": "Read publicly accessible dated updates. Recheck plan limits when needed. Do not depend on a logged-in account or consume account quotas for automation. If an item cannot be read, verify it with a public trial record, regulator or company announcement and record the gap."

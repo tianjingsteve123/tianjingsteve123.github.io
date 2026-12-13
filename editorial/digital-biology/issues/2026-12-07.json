@@ -1,13 +1,13 @@
 {
   "week": "2026-12-07",
   "through": "2026-12-13",
-  "dek": "Kinase predictions for AlphaFold DB, new myeloma indications, and funding for two clinical programs.",
+  "dek": "Two ways to measure progress in AI, three milestones in drug development, and a closer look at who can go public.",
   "items": {
     "aidd": [
       {
         "source_id": "embl-ebi",
         "date": "2026-12-10",
-        "title": "AlphaFold Database to add kinase predictions",
+        "title": "What the AlphaFold Database will show",
         "summary": "EMBL-EBI plans to link predicted kinase associations across six organisms to UniProtKB identifiers. Each prediction will carry a confidence score to help researchers weigh the computational evidence.",
         "references": [
           {
@@ -47,7 +47,7 @@
         ],
         "published_at": "2026-12-07T22:47:03Z",
         "evidence_type": "Developer interview",
-        "publisher": "BioPharmaTrend"
+        "publisher": "BioPharmaTrend · Sponsored by GXL"
       }
     ],
     "pipeline": [
@@ -88,8 +88,8 @@
       {
         "source_id": "clinicaltrials",
         "date": "2026-12-11",
-        "title": "RASonate 312: a new phase 3 trial in RAS G12D colorectal cancer",
-        "summary": "BeOne plans to compare a first-line zoldonrasib combination with chemotherapy-based care in about 520 adults with metastatic disease. The initial registry entry listed the trial as not yet recruiting.",
+        "title": "What RASonate 312 will measure",
+        "summary": "BeOne plans to compare a first-line zoldonrasib combination with chemotherapy-based care in about 520 adults with metastatic RAS G12D colorectal cancer. The registry lists progression-free survival and objective response rate as primary endpoints.",
         "references": [
           {
             "label": "ClinicalTrials.gov · NCT07989293",
@@ -105,7 +105,7 @@
     ],
     "investment": [
       {
-        "source_id": "stat",
+        "source_id": "biopharma-dive",
         "date": "2026-12-11",
         "title": "Niroda launches with $195 million in funding",
         "summary": "Niroda says it raised the funds in two rounds, Series A and Series B, to support clinical development of its non-opioid pain medicines.",
@@ -115,13 +115,17 @@
             "url": "https://nirodatx.com/news/niroda-therapeutics-launches-to-lead-a-new-era-of-non-opioid-pain-medicine/"
           },
           {
+            "label": "BioPharma Dive",
+            "url": "https://www.biopharmadive.com/news/niroda-pain-sodium-ion-channels-clive-meanwell/876987/"
+          },
+          {
             "label": "STAT coverage",
             "url": "https://www.statnews.com/2026/12/11/niroda-therapeutics-non-opioid-pain-drugs-rival-vertex-journavx/"
           }
         ],
         "published_at": "2026-12-11T11:30:00Z",
         "evidence_type": "Issuer disclosure",
-        "publisher": "STAT Biotech"
+        "publisher": "BioPharma Dive"
       },
       {
         "source_id": "pharmaphorum",
@@ -146,11 +150,15 @@
         "source_id": "biotechtv",
         "date": "2026-12-10",
         "title": "When does OrbiMed lead a round?",
-        "summary": "OrbiMed’s Carl Gordon told BiotechTV how the firm decides whether to lead a deal or join a syndicate. He also discussed its recent $3 billion raise across two funds.",
+        "summary": "In a December 10 interview, Carl Gordon explained how OrbiMed decides whether to lead a deal or join a syndicate. The $3 billion in commitments he discussed came from two funds announced in October.",
         "references": [
           {
             "label": "BiotechTV interview",
             "url": "https://www.biotechtv.com/post/orbimed-carl-gordon-december-10-2026"
+          },
+          {
+            "label": "OrbiMed · October 15",
+            "url": "https://www.orbimed.com/orbimed-raises-3-billion-across-global-and-asia-private-equity-funds/"
           }
         ],
         "published_at": "2026-12-10T05:00:00Z",
@@ -159,5 +167,63 @@
       }
     ]
   },
-  "coverage_from": "2026-12-07"
+  "coverage_from": "2026-12-07",
+  "highlights": {
+    "aidd": {
+      "title": "What did the models get right?",
+      "summary": "In Google DeepMind’s tests, AlphaFold Kinome typically ranked a known kinase among the top 12 candidates, compared with the top 33 in peptide screens. OpenAI and Ligo Biosciences tested a different skill: on three standard cryo-EM specimens, GPT‑6.2 Astra came within 0.1 Å of the deposited map resolution.",
+      "takeaway": "The ranking could narrow the search for a kinase. A close match in resolution still leaves room for errors in individual atom positions.",
+      "references": [
+        {
+          "date": "2026-12-10",
+          "label": "Google DeepMind",
+          "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/"
+        },
+        {
+          "date": "2026-12-10",
+          "label": "OpenAI & Ligo",
+          "url": "https://openai.com/index/reconstructing-molecular-structures-with-ai/"
+        }
+      ]
+    },
+    "pipeline": {
+      "title": "A trial, a filing, and an approval",
+      "summary": "BeOne registered a phase 3 colorectal cancer trial before enrollment began. Alumis submitted its psoriasis drug envudeucitinib for FDA review. The FDA expanded the use of talquetamab in multiple myeloma.",
+      "takeaway": "Only the third changed an approved indication. Both talquetamab combinations improved progression-free survival, but it was too early to tell whether patients lived longer.",
+      "references": [
+        {
+          "date": "2026-12-11",
+          "label": "Trial registry",
+          "url": "https://clinicaltrials.gov/study/NCT07989293"
+        },
+        {
+          "date": "2026-12-09",
+          "label": "Alumis",
+          "url": "https://www.biospace.com/press-releases/alumis-announces-u-s-nda-submission-for-envudeucitinib-in-moderate-to-severe-plaque-psoriasis-and-strategic-reorganization"
+        },
+        {
+          "date": "2026-12-10",
+          "label": "FDA",
+          "url": "https://www.fda.gov/drugs/cancer-approvals/fda-approves-two-additional-multiple-myeloma-indications-talquetamab-tgvs"
+        }
+      ]
+    },
+    "investment": {
+      "title": "Who benefited from the IPO rebound?",
+      "summary": "BioPharma Dive counted 30 biotech IPOs raising $8.2 billion this year through December 11, the most listings since 2021. In a separate review through December 4, Atlas Venture’s Aimee Raleigh found that all 30 companies in her tally had reached clinical trials.",
+      "takeaway": "An open IPO market for clinical-stage companies says little about how easily a startup can raise money before its first human study.",
+      "references": [
+        {
+          "date": "2026-12-11",
+          "label": "BioPharma Dive",
+          "url": "https://www.biopharmadive.com/news/biotech-charts-2026-deals-ipos-mergers-acquisitions/876598/"
+        },
+        {
+          "date": "2026-12-08",
+          "label": "LifeSciVC",
+          "url": "https://lifescivc.com/2026/12/2026-predictions-recap-what-a-time-to-be-alive/"
+        }
+      ]
+    }
+  }
 }
