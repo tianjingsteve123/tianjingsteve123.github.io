@@ -94,7 +94,7 @@ def validate(catalog, issues):
 def header():
     return f'''<a class="skip" href="#main">Skip to content</a><div class="shell">
 <header class="mast"><div class="brand"><a href="/"><svg viewBox="0 0 38 22" width="38" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M4 5v12M8 10v2M14 6v10M19 4v14M24 6v10M30 10v2M34 5v12" opacity=".55"/><path d="M1 3c8 0 10 16 18 16S29 3 37 3M1 19c8 0 10-16 18-16s10 16 18 16" stroke-width="2"/></svg>Tianjing Zhang</a></div>
-<nav class="nav" aria-label="Workspace"><a href="{BASE}#home">This week</a><a href="{BASE}#sources">Sources</a><a href="{BASE}editions/">Archive</a><a data-course-link href="{BASE}course/lessons/current.html">Course</a></nav></header>'''
+<nav class="nav" aria-label="Workspace"><a href="{BASE}#home">This week</a><a href="{BASE}#sources">Sources</a><a href="{BASE}#research">Workspace</a><a href="{BASE}editions/">Archive</a><a data-course-link href="{BASE}course/lessons/current.html">Course</a></nav></header>'''
 
 
 def doc(title, desc, canonical, body, interactive=False):
@@ -143,11 +143,16 @@ def source_list(rows):
         access = e(row["access"])
         if row.get("access_url"):
             access += " " + link(row["access_url"], "Access details")
-        sites.append(f'<li>{link(row["url"],row["name"])}. {e(row["why"])}<small class="source-access">{access}</small></li>')
+        sites.append(f'<li>{link(row["url"],row["name"])} <span>{e(row["why"])}</span> <small class="source-access">{access}</small></li>')
     return '<ul>' + "".join(sites) + '</ul>'
 
 
 def directory(catalog):
+    summaries = {
+        "aidd": "Compare molecular models, evaluation methods, and research from AI labs.",
+        "pipeline": "Track trial endpoints, recruitment, and the targets each drug acts on.",
+        "investment": "Follow funding rounds, venture portfolios, and how investors value new drugs.",
+    }
     groups = []
     for key, track in catalog.items():
         sites = source_list(track["sources"])
@@ -156,7 +161,10 @@ def directory(catalog):
             watchlist = f'<h3>{e(track["watch_label"])}</h3>' + source_list(track["watchlist"])
         channels = "".join(f'<li>{link(row["url"],row["name"])} <small>({e(row["platform"])})</small></li>' for row in track["channels"])
         preview = " · ".join(e(row["name"]) for row in track["sources"])
-        groups.append(f'<details><summary><span>{TRACKS[key]}<span class="source-preview">{preview}</span></span></summary><h3>Websites</h3>{sites}{watchlist}<h3>Discovery channels</h3><ul>{channels}</ul></details>')
+        groups.append(f'''<details><summary><span>{TRACKS[key]}
+<span class="source-focus">{e(summaries[key])}</span>
+<span class="source-preview">{preview}</span></span></summary>
+<h3>Websites</h3>{sites}{watchlist}<h3>Discovery channels</h3><ul>{channels}</ul></details>''')
     return '<section class="resources" id="sources"><h2>Sources &amp; channels</h2><div class="directory">'+"\n".join(groups)+'</div></section>'
 
 
@@ -173,8 +181,17 @@ def render_issue(issue, catalog, current):
     short = {"aidd": "AI discovery", "pipeline": "Pipelines", "investment": "Investment"}
     jumps = " ".join(f'<a href="#{key}">{short[key]}</a>' for key in beats)
     jump_nav = f'<nav class="jump" aria-label="Weekly topics">{jumps}</nav>' if len(beats) > 1 else ""
-    secondary = f'''<section class="lower" id="research" aria-label="Further reading"><div id="current-course"><h2>Digital Biology course</h2><p><a href="{BASE}course/lessons/current.html">Read the current lesson</a></p></div>
-<div><h2>Computational studies</h2><p><a href="/digital-biology/workspace/">Digital Biology Workspace</a> · <a href="/digital-biology/rbfe/">OpenMM × cuPotential · RBFE study design</a></p><p><a href="/demos/cupotential/?lang=en&amp;mode=workbench&amp;autoplay=0">OpenMM comparison demo</a> · <a href="/demos/rfd4/">RFD4-Proteina</a></p></div></section>'''
+    secondary = f'''<section class="lower" aria-label="Lessons and studies">
+<div id="current-course"><h2>Digital Biology course</h2><p><a href="{BASE}course/lessons/current.html">Read the current lesson</a></p></div>
+<section class="studies" id="research" aria-labelledby="workspace-heading" tabindex="-1">
+<span class="course-kicker">Computational studies</span>
+<h2 id="workspace-heading"><a href="{BASE}workspace/">Digital Biology Workspace <span aria-hidden="true">→</span></a></h2>
+<p>The official 435M-parameter <a href="{BASE}workspace/#rfd4">RFD4-Proteina model</a> completed all 10 runs on a single 16 GB laptop GPU.</p>
+<p>The <a href="{BASE}rbfe/">OpenMM × cuPotential study</a> tests whether cuPotential can speed up relative binding free energy (RBFE) calculations at matched accuracy and convergence. Synthetic CPU checks passed. GPU validation across multiple ligand pairs is pending.</p>
+<div class="study-demos"><h3>Interactive demos</h3>
+<p><a href="/demos/cupotential/?lang=en&amp;mode=workbench&amp;autoplay=0">OpenMM comparison</a> · Explore synthetic data.</p>
+<p><a href="/demos/rfd4/">RFD4-Proteina replay</a> · See six designs from a smaller model.</p></div>
+</section></section>'''
     reader = f'''<section class="reader" id="reader" hidden><p><a href="#home">← This week</a></p><h1 tabindex="-1">Digital Biology course</h1><div id="lesson-panel"></div></section>'''
     body = f'''<div id="weekly"><header class="edition"><h1>{title}</h1><p class="date">{interval}</p><p class="dek">{e(issue["dek"])}</p>{jump_nav}</header>
 <div class="tracks">{columns}</div>{directory(catalog) if current else '<p><a href="/digital-biology/#sources">Current sources and channels</a></p>'}

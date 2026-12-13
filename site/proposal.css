@@ -388,17 +388,24 @@ a:focus-visible, summary:focus-visible, button:focus-visible { outline: 2px soli
 
 .gallery-grid .gallery-recordings video { aspect-ratio: 16 / 9; }
 .gallery-grid video:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
-.gallery-recordings details { margin-top: 12px; border-block: 1px solid var(--line); }
-.gallery-recordings summary {
-  min-height: 44px;
-  padding-block: 12px;
-  color: var(--ink);
-  font: var(--fs-ui)/1.4 var(--sans);
-  cursor: pointer;
+.recording-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px clamp(16px, 2.2vw, 24px);
 }
-.gallery-recordings summary:hover { color: var(--accent); }
-.gallery-recordings details video { margin-bottom: 12px; }
-
+.recording-pair p {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 8px 0 0;
+  color: var(--ink);
+  font: var(--fs-ui)/1.45 var(--sans);
+}
+.recording-pair time { color: var(--muted); font: var(--fs-meta)/1.45 var(--mono); }
+@media (max-width: 640px) {
+  .recording-pair { grid-template-columns: minmax(0, 1fr); max-width: 420px; margin-inline: auto; }
+}
 
 /* ---------- 9. Research: a journal contents page ----------------------------- */
 .research-feature { max-width: var(--measure); padding-bottom: 28px; }

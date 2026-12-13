@@ -44,7 +44,8 @@ window.CourseBridge = (() => {
     if (!row) return '<section class="course-entry course-entry-pending"><div><h2>Digital Biology course</h2><p>' +
       (error || 'Loading the lesson…') + '</p></div><a class="btn" href="#lab/lesson">Browse lessons</a></section>';
     return '<section class="course-entry"><div><span class="course-kicker">' + label(row) + '</span><h2>' +
-      escape(row.title) + '</h2><p>' + escape(metadata(row)) + '</p></div><a class="btn primary" href="#lab/lesson">Read lesson</a></section>';
+      escape(row.title) + '</h2><p>' + escape(metadata(row)) + '</p><p class="lesson-objective">' +
+      escape(row.objective) + '</p></div><a class="btn primary" href="#lab/lesson">Read lesson</a></section>';
   }
   function panel() {
     const row = current();

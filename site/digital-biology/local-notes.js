@@ -3,10 +3,15 @@
   if (!container) return;
 
   const storageKey = 'helix-digital-biology-records-v1';
+  const recordTypes = new Map([
+    ['event', 'Industry notes'], ['topic', 'Projects'], ['task', 'Tasks'],
+    ['report', 'Runs'], ['review', 'Reviews'], ['issue', 'Briefs']
+  ]);
   const noteFields = [
     ['note', 'Note'], ['summary', 'Summary'], ['snapshot', 'Saved review'],
     ['fact', 'Finding'], ['impact', 'Implications'], ['action', 'Action'],
-    ['next', 'Next step'], ['error', 'Recorded error']
+    ['next', 'Next step'], ['result', 'Result'], ['assumptions', 'Assumptions'],
+    ['error', 'Recorded error']
   ];
 
   function readRecords() {
@@ -49,8 +54,16 @@
     if (!records.length) return;
 
     const label = records.length === 1 ? 'record' : 'records';
-    addText(container, 'summary', 'My saved notes (' + records.length + ' ' + label + ')');
-    addText(container, 'p', 'These records from the earlier workspace are stored in this browser.');
+    const summary = addText(container, 'summary', '');
+    const heading = addText(summary, 'span', 'My saved notes (' + records.length + ' ' + label + ')');
+    const counts = new Map();
+    for (const record of records) {
+      const type = recordTypes.get(record.kind) || 'Other';
+      counts.set(type, (counts.get(type) || 0) + 1);
+    }
+    const breakdown = Array.from(counts, ([type, count]) => type + ':\u00a0' + count);
+    addText(heading, 'small', 'Only in this browser · ' + breakdown.join(' · '));
+    addText(container, 'p', 'These records come from the earlier workspace.');
     const button = addText(container, 'button', 'Download my records (JSON)');
     button.type = 'button';
     button.addEventListener('click', () => exportRecords(records));
@@ -62,19 +75,24 @@
       list.append(item);
       const details = document.createElement('details');
       item.append(details);
-      const date = typeof record.date === 'string' ? record.date + ' · ' : '';
-      addText(details, 'summary', date + record.title);
+      const date = typeof record.date === 'string' && record.date.trim() ? record.date + ' · ' : '';
+      const row = addText(details, 'summary', '');
+      const title = addText(row, 'span', date + (record.title.trim() || 'Untitled record'));
+      let preview = '';
       for (const [key, description] of noteFields) {
         if (typeof record[key] === 'string' && record[key].trim()) {
+          if (!preview) preview = record[key].trim().replace(/\s+/g, ' ');
           const paragraph = document.createElement('p');
           addText(paragraph, 'strong', description + ' ');
           paragraph.append(document.createTextNode(record[key]));
           details.append(paragraph);
         }
       }
-      if (details.children.length === 1) {
+      if (!preview) {
+        preview = 'No text summary saved.';
         addText(details, 'p', 'The JSON download includes the complete record.');
       }
+      addText(title, 'small', preview.length > 120 ? preview.slice(0, 120) + '…' : preview);
     }
     container.open = wasOpen;
   }

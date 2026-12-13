@@ -18,7 +18,8 @@
     reader.hidden = !showCourse;
     const topLink = document.querySelector('.foot a[href="#home"]');
     if (topLink) topLink.hidden = showCourse;
-    const active = showCourse ? '#lab/lesson' : location.hash === '#sources' ? '#sources' : '#home';
+    const active = showCourse ? '#lab/lesson' : location.hash === '#research' ? '#research' :
+      /^#sources(?:-|$)/.test(location.hash) ? '#sources' : '#home';
     for (const item of document.querySelectorAll('.nav a')) {
       if (item.hash === active) item.setAttribute('aria-current', 'location');
       else item.removeAttribute('aria-current');

@@ -938,13 +938,13 @@ function searchResults(s){const res=[...records.values()].filter(r=>[r.title,r.o
 const studies = {
   openmm: {
     label: 'Molecular simulation',
-    description: 'A paired study of RBFE accuracy, convergence and time to solution.',
+    description: 'Can cuPotential speed up binding free energy calculations without sacrificing accuracy or convergence?',
     link: 'Explore the protocol',
-    status: 'CPU tests passed'
+    status: 'CPU checks passed · GPU validation pending'
   },
   rfd4: {
     label: 'Protein design',
-    description: 'Single-GPU feasibility for the official 435M checkpoint.',
+    description: 'Compare run times and memory use for the official 435M-parameter model on one 16 GB laptop GPU.',
     link: 'Inspect the runs',
     status: '10 runs completed'
   }
@@ -989,7 +989,9 @@ function home() {
     : all('task').filter(t => t.area === 'Research' && !t.done);
   const emptyState = homeTask === 'Industry' ? 'All priority actions are complete.' : 'No open experiment tasks.';
   return `<div class="topline overview">
-      <h1>Research workspace</h1>
+      <div><h1>Research workspace</h1>
+        <p>Two studies in molecular simulation and protein design, with run logs, industry notes, and next steps.</p>
+      </div>
       <a class="weekly-link" href="${WEEKLY}">${icon('book')} Digital Biology Weekly</a>
     </div>
     <div class="cards">${studyCard('openmm')}${studyCard('rfd4')}</div>
