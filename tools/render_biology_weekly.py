@@ -119,18 +119,21 @@ def doc(title, desc, canonical, body, interactive=False):
 '''
 
 
-def story(row):
+def story(row, *, compact=False):
     refs = " ".join(link(ref["url"], ref["label"]) for ref in row["references"])
-    return f'''<article class="story"><div class="byline">{timetag(row["date"])} <span>· {e(row["publisher"])}</span></div><h3>{e(row["title"])}</h3>
-<p>{e(row["summary"])}</p><div class="refs" role="group" aria-label="References">{refs}</div></article>'''
+    byline = f'''<div class="byline">{timetag(row["date"])} <span>· {e(row["publisher"])}</span></div>'''
+    title = e(row["title"])
+    body = f'''<p>{e(row["summary"])}</p><div class="refs" role="group" aria-label="References">{refs}</div>'''
+    if compact:
+        return f'<article class="story"><details><summary><h3>{title}</h3></summary>{byline}{body}</details></article>'
+    return f'<article class="story">{byline}<h3>{title}</h3>{body}</article>'
 
 
 def column(key, rows):
     content = story(rows[0])
     if len(rows) > 1:
-        count = len(rows)-1
-        rest = "\n".join(story(row) for row in rows[1:])
-        content += f'<details class="more"><summary>{count} more {"story" if count==1 else "stories"}<span class="sr-only"> in {TRACKS[key]}</span></summary>{rest}</details>'
+        rest = "\n".join(story(row, compact=True) for row in rows[1:])
+        content += f'<div class="more">{rest}</div>'
     return f'<section class="track" id="{key}" aria-labelledby="{key}-title"><h2 id="{key}-title">{TRACKS[key]}</h2>{content}</section>'
 
 
@@ -152,7 +155,8 @@ def directory(catalog):
         if track.get("watchlist"):
             watchlist = f'<h3>{e(track["watch_label"])}</h3>' + source_list(track["watchlist"])
         channels = "".join(f'<li>{link(row["url"],row["name"])} <small>({e(row["platform"])})</small></li>' for row in track["channels"])
-        groups.append(f'<details><summary>{TRACKS[key]}</summary><h3>Websites</h3>{sites}{watchlist}<h3>Discovery channels</h3><ul>{channels}</ul></details>')
+        preview = " · ".join(e(row["name"]) for row in track["sources"])
+        groups.append(f'<details><summary><span>{TRACKS[key]}<span class="source-preview">{preview}</span></span></summary><h3>Websites</h3>{sites}{watchlist}<h3>Discovery channels</h3><ul>{channels}</ul></details>')
     return '<section class="resources" id="sources"><h2>Sources &amp; channels</h2><div class="directory">'+"\n".join(groups)+'</div></section>'
 
 

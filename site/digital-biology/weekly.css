@@ -53,9 +53,11 @@ h1 {font:normal clamp(38px,5.3vw,72px)/1.08 var(--serif);letter-spacing:-.048em}
 .refs {display:flex;flex-wrap:wrap;gap:1px 14px;align-items:start;padding:9px 0 14px;font-size:13px;line-height:1.55}
 .refs a {padding:3px 0;overflow-wrap:anywhere}
 .more {border-top:1px solid var(--rule)}
-.more .story {padding-top:12px}
+.more .byline {padding-bottom:0}
 .more .story+.story {border-top:1px solid var(--rule)}
-.more h3 {font-size:23px}
+.more h3 {font:600 15px/1.4 var(--sans);letter-spacing:0;text-wrap:pretty}
+.source-preview {display:block;font:400 13px/1.5 var(--sans);color:var(--sub);margin-top:4px}
+.directory details[open] .source-preview {display:none}
 summary {display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--leaf);cursor:pointer;font:600 15px/1.45 var(--sans);padding:11px 0;list-style:none}
 summary::-webkit-details-marker {display:none}
 summary:hover {text-decoration:underline;text-underline-offset:3px}
