@@ -1,0 +1,126 @@
+{
+  "date": "2026-12-15",
+  "start": "2026-12-14 09:15",
+  "cutoff": "2026-12-15 09:15",
+  "scope": "上次截止 12 月 14 日 09:44。两期重叠 29 分钟，按实质披露去重。另补录两条更早的公告。",
+  "lead": "Oracle 披露 Abilene 吉瓦级园区已交付，DeepSeek 确认两类加速器共同参与模型训练。采购端出现了新的选择，但现有数据还无法比较两种芯片的单位训练成本。",
+  "lesson": {
+    "id": "kv",
+    "title": "8,192 个 token，为什么恰好占 1 GiB？",
+    "body": "32 层、8 个 KV 头、每头 128 维、BF16。每个 token 存储 K 和 V，合计 2 × 32 × 8 × 128 × 2 = 131,072 字节。乘以 8,192，得到 1 GiB。",
+    "task": "保留 32 个查询头，把 KV 头从 8 改成 32。核对单请求占用与跨机传输时间各增至几倍。",
+    "episode": 3,
+    "refs": [
+      [
+        "GQA 论文",
+        "https://arxiv.org/abs/2305.13245"
+      ]
+    ]
+  },
+  "events": [
+    {
+      "kind": "当日新增",
+      "tag": "云部署",
+      "company": "Oracle",
+      "title": "Abilene 交付，OCI 将通电时间与收入挂钩",
+      "date": "2026-12-14",
+      "fact": "已确认 · Oracle 2027 财年第二季度 IaaS 收入 100 亿美元，同比增长 146%。公司披露 Abilene 吉瓦级园区已完成交付，旗下数据中心从通电到产生收入平均不到 35 天。",
+      "impact": "交付周期缩短能减少设备等待上架期间的资金占用。这个平均数覆盖多个园区，不能直接推算单个 GPU 集群的利用率。下一季核对同口径天数与实际资本支出。",
+      "refs": [
+        [
+          "Oracle 季报",
+          "https://www.oracle.com/news/announcement/q2fy27-earnings-release-2026-12-14/"
+        ],
+        [
+          "业绩材料",
+          "https://s23.q4cdn.com/440135859/files/content_files/Q2-FY27-Oracle-Earnings-Slides.pdf"
+        ]
+      ]
+    },
+    {
+      "kind": "当日新增",
+      "tag": "GPU / ASIC",
+      "company": "DeepSeek / Huawei / NVIDIA",
+      "title": "DeepSeek 披露 V4.1 Flash 的异构训练路径",
+      "date": "2026-12-14",
+      "fact": "已确认 · 12 月 14 日发布的版本采用 NVIDIA GPU 和华为昇腾 950DT 共同训练，服务已上线。未公布两者的训练阶段分工、卡时占比或集群拓扑。",
+      "impact": "模型团队可将另一种加速器纳入训练采购评估。要判断替代成本，还要比较相同收敛目标下的有效训练吞吐、通信开销与工程投入。上线本身无法说明推理硬件份额。",
+      "refs": [
+        [
+          "DeepSeek 发布说明",
+          "https://api-docs.deepseek.com/zh-cn/news/news261214/"
+        ]
+      ]
+    },
+    {
+      "kind": "当日新增",
+      "tag": "推理集群",
+      "company": "Cloudflare",
+      "title": "Cloudflare 披露七年期 AI 基础设施合同",
+      "date": "2026-12-14",
+      "fact": "已确认 · 合同金额逾 86 亿美元，其中约 79 亿美元对应 CPU 基础设施。公司指引 · 预计新增资本支出约 23 亿美元，到 2027 财年第二季度末将交付约 45% 的 CPU 容量。",
+      "impact": "AI 服务的采购还包括主机侧资源。用合同总额倒算 GPU 需求会高估加速器采购。下一步按 CPU 容量交付和收入确认的节奏核对资本占用。",
+      "refs": [
+        [
+          "SEC 8-K 附件",
+          "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000063/net8k12142026exhibit991.htm"
+        ]
+      ]
+    },
+    {
+      "kind": "较早补录",
+      "tag": "云部署",
+      "company": "NVIDIA",
+      "title": "NVIDIA 提出区域云商使用 Vera Rubin 的所有权安排",
+      "date": "2026-12-10",
+      "fact": "公司方案 · 12 月 10 日的书面陈述提出由 NVIDIA 在生命周期内持有相关整机。未点名具体区域云商，也未披露租金。",
+      "impact": "如果采用，云商前期购置与残值风险可能降低。需取得租期、最低用量和定价后才能估算单位 GPU 小时成本。",
+      "refs": [
+        [
+          "听证书面陈述",
+          "https://www.courthousenews.com/wp-content/uploads/2026/12/jensen-huang-house-intel-cmte-opening-statement.pdf"
+        ]
+      ]
+    },
+    {
+      "kind": "较早补录",
+      "tag": "光互连",
+      "company": "Black Box",
+      "title": "Black Box 披露美国超大规模客户光纤互连订单",
+      "date": "2026-12-14",
+      "fact": "已确认 · 北京时间 12 月 14 日 05:26 披露，合同总额逾 5 亿美元，其中新增部分逾 3 亿美元。公司预计将在 24 至 36 个月内执行。",
+      "impact": "布线和集成交付影响网络开通节奏。口径包含工程服务，不能按合同额推算 800G 或 1.6T 模块数量。",
+      "refs": [
+        [
+          "NSE 公司公告",
+          "https://nsearchives.nseindia.in/corporate/BBOX_14122026025559_PR_Disclosure.pdf"
+        ]
+      ]
+    }
+  ],
+  "watch": [
+    {
+      "text": "HBM · 三星 HBM4E 次年 3 月量产日期仅见供应链报道。等客户认证与批量出货披露，暂不增加供给假设。",
+      "refs": [
+        [
+          "12 月 14 日报道",
+          "https://en.sedaily.com/business/2026/12/14/samsung-to-begin-worlds-first-hbm4e-mass-production-in-march"
+        ]
+      ]
+    },
+    {
+      "text": "先进封装 · SK 海力士回应宫城项目尚无投资决定。下一节点为正式资本开支及设备进场公告。",
+      "refs": [
+        [
+          "12 月 15 日报道",
+          "https://en.fnnews.com/news/202612150848017246"
+        ]
+      ]
+    },
+    {
+      "text": "云采购 · 下次财报对照 Oracle 通电至收入的天数、Cloudflare CPU 实际交付比例，以及博通新增 XPU 客户是否进入量产。",
+      "refs": []
+    }
+  ],
+  "gap": "两家训练芯片的卡时与成本未披露。HBM4E 量产时间和宫城封装投资均缺少公司确认。"
+}
