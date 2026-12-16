@@ -1,0 +1,175 @@
+{
+  "date": "2026-12-16",
+  "start": "2026-12-15 09:18",
+  "cutoff": "2026-12-16 09:18",
+  "scope": "实际核查于北京时间 12 月 16 日 09:18 开始，09:22 完成产业核对。向前补查上期截止 12 月 15 日 09:15 至 09:18 的 3 分钟，未发现遗漏。另补录一项上期已公开的融资披露。",
+  "lead": "SWI Compute 确认欧洲正在部署逾 500 台 HGX 系统，源杰科技收到约 17.80 亿元激光器芯片订单。中国市场多款 GPU 的交付安排出现变数，暂停范围和时长仍待厂商确认。",
+  "lesson": {
+    "id": "hbm",
+    "title": "同样读 128 B，为什么一个 warp 要访问 4 个或 5 个扇区？",
+    "body": "《从零手搓 SGLang》第 3 集，配套第一部分第 3 章。昨天的 1 GiB 是 KV 存量。今天固定步长为 1，让一个 warp 的 32 个线程各读一个 FP32。按 32 B 对齐，字节 0–127 覆盖 4 个扇区。起点偏移 4 B 后，字节 4–131 跨 5 个扇区，有效字节占比降到 80%。地址模拟显示两个相邻 warp 共请求 10 个扇区，去重后只有 9 个。L1 和 L2 可复用重叠数据，HBM 读量未必增加 25%。在 SGLang 的 NHD 布局中，128 维 BF16 每头占 256 B，核对内核实际读取的起点和步长，才能判断连续解码时的带宽损失。",
+    "task": "先在访存实验室固定 32 线程，把偏移从 0 改为 4 B。再将工程精读的 sectors.py 改为 x 分配 n+1 个 FP32，y 分配 n 个 FP32，令 src = i + transpose，校验 y 等于 x[mode:mode+n]。运行 ncu --kernel-name regex:copy_sector --section MemoryWorkloadAnalysis_Tables python sectors.py。对照 L1 全局加载 Sectors/Req 是否接近 4 和 5，再看 L2 命中率及 DRAM 读字节。GPU 待实测。",
+    "episode": 2,
+    "refs": [
+      [
+        "Warp 实验室",
+        "https://tianjingsteve123.github.io/computer-science/#lab/warp"
+      ],
+      [
+        "教材 · GPU 入门",
+        "https://zero-to-sglang.datawhale.cc/ch/part1/第3章_GPU入门.html"
+      ],
+      [
+        "CUDA 合并访存",
+        "https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html#effects-of-misaligned-accesses"
+      ],
+      [
+        "Nsight Compute",
+        "https://docs.nvidia.com/nsight-compute/ProfilingGuide/"
+      ],
+      [
+        "SGLang v1.0.0 · KV 布局",
+        "https://github.com/sgl-project/sglang/blob/v1.0.0/python/sglang/srt/mem_cache/memory_pool.py#L2666-L2677"
+      ],
+      [
+        "SGLang 论文",
+        "https://arxiv.org/abs/2312.07104"
+      ]
+    ]
+  },
+  "events": [
+    {
+      "kind": "当日新增",
+      "tag": "GPU 交付",
+      "company": "NVIDIA",
+      "title": "路透称多款对华 GPU 暂停发货，持续时间未明",
+      "date": "2026-12-15",
+      "fact": "媒体报道，待公司确认 · 12 月 15 日，路透援引两名知情人士称，NVIDIA 已通知中国客户暂停供应多款 GPU，包括 L20、RTX PRO 5000 和 RTX PRO 6000D，并取消原定 12 月小批量交付的 RTX PRO 5500。具体通知日期未披露。",
+      "impact": "若暂停持续，近期受影响较大的是新增推理节点和小模型训练集群。采购方应先核对已下单设备的承诺到货日，再按相同模型、精度和延迟门槛比较替代加速器的每千次达标请求成本。尚无法估算转单规模。",
+      "refs": [
+        [
+          "路透原稿 · Investing 转载",
+          "https://www.investing.com/news/stock-market-news/exclusivenvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-export-rules-sources-say-5086400"
+        ],
+        [
+          "The Information 同日报道",
+          "https://www.theinformation.com/briefings/nvidia-halts-china-shipment-export-compliant-ai-chips/"
+        ]
+      ]
+    },
+    {
+      "kind": "当日新增",
+      "tag": "欧洲云部署",
+      "company": "SWI Compute / GIGABYTE",
+      "title": "SWI 选定技嘉，欧洲逾 500 台 HGX 系统进入部署",
+      "date": "2026-12-15",
+      "fact": "已确认 · 12 月 15 日，SWI 公布欧洲主要整机供应商为技嘉，正在多地部署超过 500 台 HGX 系统，含 B200 和 B300。公司计划覆盖近 9,000 张 GPU，马德里 GB300 NVL72 集群预计将于 2027 年 4 月上线。",
+      "impact": "10 月 26 日公司已披露逾 8,000 张 GPU 的交付计划，两次统计范围可能重叠。新增信息是供应商、在装规模和上线节点。客户能租用的连续训练资源仍取决于机架散热、互连验收和实例开放。Rubin 数量和交期未单列。",
+      "refs": [
+        [
+          "SWI 本期公告",
+          "https://www.swi-compute.com/news/swi-compute-selects-gigabyte"
+        ],
+        [
+          "10 月 26 日基线",
+          "https://www.swi-compute.com/news/swi-compute-emerges-from-stealth"
+        ]
+      ]
+    },
+    {
+      "kind": "当日新增",
+      "tag": "光互连上游",
+      "company": "源杰科技",
+      "title": "收到约 17.80 亿元大功率激光器芯片订单",
+      "date": "2026-12-16",
+      "fact": "已确认 · 公司近日收到 A 客户采购单，约 17.80 亿元人民币，不含税。收单日未披露。12 月 15 日 22:19 已有公开报道，公告 2026-070 落款 12 月 16 日。公司提示部分型号可能调整，履约节奏取决于产能爬坡。",
+      "impact": "光器件厂能取得多少合格光源，取决于分型号良率与交付进度。客户身份、速率、具体应用与完工日期均未披露，无法据此推算 AI 数据中心 1.6T 端口或共封装光学出货量。",
+      "refs": [
+        [
+          "公司公告全文",
+          "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?CompanyCode=81249507&gather=1&id=12763048"
+        ],
+        [
+          "证券时报 · 12 月 15 日 22:19",
+          "https://egs.stcn.com/news/detail/2374104.html"
+        ]
+      ]
+    },
+    {
+      "kind": "当日新增",
+      "tag": "GPU 与 ASIC 采购",
+      "company": "NVIDIA / Amazon / Meta",
+      "title": "客户账期成为 GPU 与自研芯片成本比较的一个变量",
+      "date": "2026-12-15",
+      "fact": "已确认 · NVIDIA 12 月 9 日提交的 10-Q 披露，部分投资级客户可获 90 天至一年的付款期。媒体新增 · 金融时报 12 月 15 日援引知情人士称，Amazon 今年早些时候签约的部分 GPU 可延后 364 天付款，Meta 另有 90 天安排。双方合同未公开。",
+      "impact": "更长账期能减少云商在设备交付与首次收款之间垫付的资金。比较 GPU 与自研 ASIC 时，要把付款时点、利用率和软件迁移成本计入同口径现金流。现有证据无法推出芯片降价或 GPU 采购份额上升。",
+      "refs": [
+        [
+          "金融时报 · 可能需订阅",
+          "https://www.ft.com/content/a825f06a-ebb9-42d8-9cae-433dc71b181d"
+        ],
+        [
+          "NVIDIA 10-Q · 12 月 9 日",
+          "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm"
+        ]
+      ]
+    },
+    {
+      "kind": "较早补录",
+      "tag": "融资与集群交付",
+      "company": "CoreWeave / Meta",
+      "title": "43.47 亿美元融资对应 59,688 张 GB300，最后一批还需 75 MW",
+      "date": "2026-12-14",
+      "fact": "已确认 · CoreWeave 12 月 11 日签约，14 日披露延迟提款贷款额度 43.47 亿美元。惠誉于北京时间 15 日 04:13 披露，佐治亚州 Dalton 项目将分三批为 Meta 部署 59,688 张 GB300。此前已公开，本期补录。",
+      "impact": "据惠誉，现有 145 MW 可支撑前两批，最后一批还需 75 MW，预计将于 2027 年 1 月 1 日到位。服务按批次开放后开始计费。贷款还覆盖配套设施，不能用融资额除以卡数来估算 GPU 单价。",
+      "refs": [
+        [
+          "CoreWeave 8-K",
+          "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000496/crwv-20261211.htm"
+        ],
+        [
+          "惠誉项目评级",
+          "https://www.fitchratings.com/research/infrastructure-project-finance/fitch-rates-coreweave-financing-ddtl-iv-v-llc-senior-secured-term-loan-at-a-stable-outlook-14-12-2026"
+        ]
+      ]
+    }
+  ],
+  "watch": [
+    {
+      "text": "HBM · 上期三星 HBM4E 排期仍缺批量交付证据。SK 海力士 12 月 15 日披露的 I/O 速度改进属技术结果。北京时间 12 月 18 日 05:30，关注美光财报会是否披露 HBM4 量产出货及客户认证。",
+      "refs": [
+        [
+          "美光财报会",
+          "https://investors.micron.com/events-and-presentations/event-details/2026/Microns-First-Quarter-2027-Financial-Call/default.aspx"
+        ],
+        [
+          "SK 海力士 IEDM",
+          "https://news.skhynix.com/en/keynote-speech-in-iedm-2026/"
+        ]
+      ]
+    },
+    {
+      "text": "先进封装 · 一诠 12 月 15 日法说会预计，三件式可拆卸散热盖首条自动线将于 2027 年 1 月底前建成，GPU 客户有望先导入。跟踪下一次法说会的产线验收与客户认证，暂不计入可交付产能。",
+      "refs": [
+        [
+          "经济日报 · 12 月 15 日",
+          "https://udn.com/news/story/7239/9941719"
+        ]
+      ]
+    },
+    {
+      "text": "可交付算力 · 先核对 Dalton 末批电力，再查马德里 2027 年 4 月可租实例。对华供货则以厂商书面交期和客户实际验收为准。",
+      "refs": [
+        [
+          "SWI 部署公告",
+          "https://www.swi-compute.com/news/swi-compute-selects-gigabyte"
+        ],
+        [
+          "Dalton 评级资料",
+          "https://www.fitchratings.com/research/infrastructure-project-finance/fitch-rates-coreweave-financing-ddtl-iv-v-llc-senior-secured-term-loan-at-a-stable-outlook-14-12-2026"
+        ]
+      ]
+    }
+  ],
+  "gap": "未找到对华暂停供货的厂商公告、具名客户账期合同或源杰订单最终用途。HBM4E 新增量产与先进封装良率缺乏可核实数字。"
+}
