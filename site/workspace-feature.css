@@ -18,7 +18,7 @@
 .workspace-home-cta:hover { background: #163e30; color: white; }
 .workspace-home-image { display: block; border: 1px solid #bcc5b8; }
 .workspace-home-image:hover { border-color: #244f40; }
-.workspace-home-image picture, .workspace-home-image img { display: block; width: 100%; height: auto; }
+.workspace-home-image picture, .workspace-home-image svg, .workspace-home-image img { display: block; width: 100%; height: auto; }
 .workspace-home-image img { aspect-ratio: 2.12; object-fit: cover; object-position: top; }
 @media (max-width: 740px) {
   .workspace-home { grid-template-columns: 1fr; gap: 20px; }

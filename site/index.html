@@ -14,8 +14,8 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="author" content="Tianjing Zhang">
   <link rel="stylesheet" href="styles.css?v=26068d03e3ba">
-  <link rel="stylesheet" href="proposal.css?v=528b28bee07a">
-  <link rel="stylesheet" href="workspace-feature.css?v=a8d2b4c4f9c5">
+  <link rel="stylesheet" href="proposal.css?v=3bd27c7848fc">
+  <link rel="stylesheet" href="workspace-feature.css?v=25c4a93597ac">
   <script src="demo-motion.js?v=71fa95d994c3" defer></script>
   <script src="site-music.js?v=e4abe060f899" defer></script>
   <script src="site-navigation.js?v=9032ca8f71b0" defer></script>
@@ -94,16 +94,16 @@
             <h2 id="cs-title">Computer Science</h2>
             <p class="workspace-home-description">Daily reporting on AI infrastructure, hands-on SGLang lessons, and interactive labs for GPU memory and inference. Written in Chinese.</p>
           </div>
-          <a class="workspace-home-cta" href="/computer-science/" hreflang="zh-CN">Open workspace <span aria-hidden="true">→</span></a>
+          <a class="workspace-home-cta" href="/computer-science/" aria-label="Open workspace — Computer Science" hreflang="zh-CN">Open workspace <span aria-hidden="true">→</span></a>
         </div>
-        <a class="workspace-home-image" href="/computer-science/#lab/kv" aria-label="Explore KV cache memory in the Computer Science lab" hreflang="zh-CN">
+        <a class="workspace-home-image" href="/computer-science/#lab/kv" aria-describedby="cs-values cs-settings" hreflang="zh-CN">
           <svg width="100%" viewBox="0 0 680 310" role="img" aria-labelledby="cs-graphic" xmlns="http://www.w3.org/2000/svg">
             <title id="cs-graphic">KV cache per request at 8,192 tokens for three attention configurations</title>
             <rect width="680" height="310" fill="#10244a"/>
             <g font-family="monospace" font-size="18" fill="#bfd4ff">
               <text x="32" y="43">INFERENCE LAB</text>
               <text x="649" y="43" text-anchor="end">8,192 TOKENS</text>
-              <text x="32" y="277" font-size="17">32 layers · 128 dim · BF16 · 32 query heads</text>
+              <text id="cs-settings" x="32" y="277" font-size="17">32 layers · 128 dim · BF16 · 32 query heads</text>
             </g>
             <g font-family="sans-serif" fill="white" font-size="29" font-weight="600">
               <text x="32" y="88">KV cache per request</text>
@@ -118,7 +118,7 @@
               <rect x="172" y="158" width="88" height="22" rx="3"/>
               <rect x="172" y="202" width="11" height="22" rx="3"/>
             </g>
-            <g fill="#fff" font-family="monospace" font-size="20">
+            <g id="cs-values" fill="#fff" font-family="monospace" font-size="20">
               <text x="32" y="132">MHA · 32</text><text x="648" y="132" text-anchor="end">4 GiB</text>
               <text x="32" y="176">GQA · 8</text><text x="648" y="176" text-anchor="end">1 GiB</text>
               <text x="32" y="220">MQA · 1</text><text x="648" y="220" text-anchor="end">128 MiB</text>
@@ -133,7 +133,7 @@
             <h2 id="workspace-title">Digital Biology workspace</h2>
             <p class="workspace-home-description">Weekly coverage of AI drug discovery, clinical pipelines, and biotech investing, plus short lessons and computational studies.</p>
           </div>
-          <a class="workspace-home-cta" href="/digital-biology/#home" hreflang="en">Open workspace <span aria-hidden="true">→</span></a>
+          <a class="workspace-home-cta" href="/digital-biology/#home" aria-label="Open workspace — Digital Biology" hreflang="en">Open workspace <span aria-hidden="true">→</span></a>
         </div>
         <a class="workspace-home-image" href="/digital-biology/#home" hreflang="en" aria-label="Open the Digital Biology workspace">
           <picture>
@@ -164,15 +164,18 @@
             <p>After preschool she comes looking for me to play. Blocks and LEGO are favorites. When she loses her temper with me, I remind myself she’s still learning to handle those feelings. I want to give her time to build things, develop an ear for music, and learn to care for the places around her.</p>
           </div>
           <figure class="about-gallery">
-            <picture><source type="image/avif" srcset="assets/about/coffee-tennis.avif"><img src="assets/about/coffee-tennis.jpg" width="570" height="378" alt="Illustrated still life of a coffee cup, tennis racquet, and ball" loading="lazy" decoding="async"></picture>
-            <picture><source type="image/avif" srcset="assets/about/markets-history.avif"><img src="assets/about/markets-history.jpg" width="570" height="378" alt="Illustrated still life of history books and a market chart" loading="lazy" decoding="async"></picture>
-            <picture><source type="image/avif" srcset="assets/about/drug-discovery.avif"><img src="assets/about/drug-discovery.jpg" width="570" height="378" alt="Illustration of molecular modeling for drug discovery" loading="lazy" decoding="async"></picture>
+            <picture><source type="image/avif" srcset="assets/about/coffee-tennis-285.avif 285w, assets/about/coffee-tennis.avif 570w" sizes="auto, (max-width: 470px) 30vw, 265px"><img src="assets/about/coffee-tennis.jpg" width="570" height="378" alt="Illustrated still life of a coffee cup, tennis racquet, and ball" loading="lazy" decoding="async"></picture>
+            <picture><source type="image/avif" srcset="assets/about/markets-history-285.avif 285w, assets/about/markets-history.avif 570w" sizes="auto, (max-width: 470px) 30vw, 265px"><img src="assets/about/markets-history.jpg" width="570" height="378" alt="Illustrated still life of history books and a market chart" loading="lazy" decoding="async"></picture>
+            <picture><source type="image/avif" srcset="assets/about/drug-discovery-285.avif 285w, assets/about/drug-discovery.avif 570w" sizes="auto, (max-width: 470px) 30vw, 265px"><img src="assets/about/drug-discovery.jpg" width="570" height="378" alt="Illustration of molecular modeling for drug discovery" loading="lazy" decoding="async"></picture>
             <figcaption>Illustrations</figcaption>
           </figure>
           <div class="about-topic about-topic-illustrated" id="sport-and-music">
             <h3>Sport and music</h3>
             <p>I used to play point guard and still play occasionally. I followed Chris Webber and Peja Stojaković’s Kings, then Steve Nash’s Suns and Stephen Curry’s Warriors. Nash is still my favorite. These days I watch Victor Wembanyama’s Spurs and the new-look Philadelphia 76ers. In football, my favorite is Dennis Bergkamp, the Dutch forward I remember from the 1990s.</p>
-            <img class="about-topic-image" src="assets/about/sport-music.jpg" width="570" height="378" alt="Illustration of a basketball and headphones on a sunlit court" loading="lazy" decoding="async">
+            <picture>
+              <source type="image/avif" srcset="assets/about/sport-music.avif">
+              <img class="about-topic-image" src="assets/about/sport-music.jpg" width="570" height="378" alt="Illustration of a basketball and headphones on a sunlit court" loading="lazy" decoding="async">
+            </picture>
             <div>
               <p>A severe asthma attack landed me in the hospital in March 2025. I quit smoking, started exercising regularly, and lost more than five kilos in just over a year. I feel much better day to day. A Tencent Sports subscription got me watching Formula 1 and tennis. Tennis is now the sport I play most, and my wife and I are learning together.</p>
               <p>I have a soft spot for Taiwanese pop, especially the early albums by Nan Quan Mama, F.I.R., and Shin Band. I listen to Jay Chou and Eason Chan, along with Pets Tseng, Chang Chen-yue, TANK, Chen Jinglin, and puppiebelly. I enjoy orchestral music too.</p>
@@ -182,7 +185,10 @@
           <div class="about-topic about-topic-illustrated" id="markets-and-engineering">
             <h3>Markets and engineering</h3>
             <p>I’ve followed Chinese A-shares and U.S. stocks in my spare time since 2019. As markets rose and fell, I kept seeing familiar patterns. Comparing notes with friends who know these markets well led me to macroeconomics and history. I follow tech stocks most closely, especially semiconductors, and keep an eye on pharmaceuticals.</p>
-            <img class="about-topic-image" src="assets/about/markets-engineering.jpg" width="570" height="378" alt="Illustrated still life of an MRI workstation, an open book, and a market chart" loading="lazy" decoding="async">
+            <picture>
+              <source type="image/avif" srcset="assets/about/markets-engineering.avif">
+              <img class="about-topic-image" src="assets/about/markets-engineering.jpg" width="570" height="378" alt="Illustrated still life of an MRI workstation, an open book, and a market chart" loading="lazy" decoding="async">
+            </picture>
             <div>
               <p id="early-projects">I got into machine learning by building a brain-computer interface for my undergraduate capstone at Northeastern University in China. At Northwestern University, classmates volunteered for my graduate MRI project. Scanning them and reconstructing the images showed me how much I enjoyed bringing engineering into medicine. I’m grateful to both schools for those opportunities.</p>
               <p>In 2018 I left healthcare investing to work full-time on AI for medical imaging, drawing on both projects.</p>
@@ -192,7 +198,10 @@
           <div class="about-topic about-topic-illustrated" id="digital-biology">
             <h3>Where I’m headed in digital biology</h3>
             <p>I joined NVIDIA in 2021 after about a decade in medical devices, healthcare venture capital, deep learning research, and AI systems architecture. For five years I led our work with healthcare startups across Asia-Pacific, building developer partnerships in medical devices, digital health, pharmaceuticals, and hospital IT.</p>
-            <img class="about-topic-image" src="assets/about/digital-biology-workbench.jpg" width="720" height="480" alt="Illustrated lab workbench with a protein model on a monitor and an automated liquid-handling robot" loading="lazy" decoding="async">
+            <picture>
+              <source type="image/avif" srcset="assets/about/digital-biology-workbench.avif">
+              <img class="about-topic-image" src="assets/about/digital-biology-workbench.jpg" width="720" height="480" alt="Illustrated lab workbench with a protein model on a monitor and an automated liquid-handling robot" loading="lazy" decoding="async">
+            </picture>
             <p>I spent much of those five years working on protein structure prediction, de novo design, and molecular dynamics simulations. I also collaborated with some of China’s most promising techbio companies on research and engineering for AI-driven drug discovery. Many of those teams now influence the field well beyond China.</p>
             <p>Digital biology excites me more than any other field in healthcare. Generative AI could change which drug programs we pursue as well as how quickly they advance. Researchers have long relied on experience and experimental evidence to make those choices. I think AI agents could help them weigh the evidence, identify new targets, explore treatments, and decide what to test in animal studies and clinical trials. Since the second half of 2026, that prospect has guided my work in global developer relations for digital biology at NVIDIA.</p>
             <p>Over the next five to ten years, I want to work with researchers and engineers to build demos others can try, publish our findings, and bring more developers into digital biology.</p>

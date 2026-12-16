@@ -248,6 +248,7 @@ a:focus-visible, summary:focus-visible, button:focus-visible { outline: 2px soli
 /* each topic opens with the rail's copper dash, so four topics read as four parts of one essay */
 .about-topic h3::before { content: ""; display: block; width: 28px; height: 1px; margin-bottom: 16px; background: var(--accent); }
 /* illustrations are plates in oat trays */
+.about-topic-illustrated > picture { display: contents; }
 .about-topic-image { padding: 8px; border-radius: 0; background: var(--oat); }
 .about-gallery { gap: 10px; margin: 40px 0 0; padding: 10px; background: var(--oat); }
 .about-gallery img { border-radius: 0; }
@@ -759,6 +760,15 @@ html:has(.site-music-native[data-visible]) { --music-height: calc(146px + env(sa
   [data-sticky-masthead] .site-nav a { justify-content: center; border: 0; padding: 4px 0; overflow-wrap: anywhere; }
   .intro-copy .lead { font-size: 21px; }
   .profile-links { column-gap: 16px; }
+}
+
+@media screen and (max-width: 430px) {
+  .intro .profile-links {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    justify-items: start;
+    column-gap: 28px;
+  }
 }
 
 /* ---------- 15. Pointer, motion, contrast -------------------------------------- */
