@@ -1,0 +1,204 @@
+{
+  "date": "2026-12-17",
+  "start": "2026-12-16 09:53",
+  "cutoff": "2026-12-17 09:53",
+  "scope": "北京时间 12 月 17 日 09:53 至 09:57 核对本期产业资料。补查上次截止 12 月 16 日 09:18 至 09:53 的 35 分钟，未发现独立新增事件。中国移动候选人已于 15 日公示，16 日见报的内容单列补录。",
+  "lead": "纽约 Lake Mariner 新增 168 MW 机房已全部交付计租，园区计租容量从 102 MW 增至 270 MW。AWS 与意法半导体则把 AI 集群光互连的采购承诺延伸到上游激光器，实际交付量仍要看量产进度。",
+  "lesson": {
+    "id": "warp",
+    "episode": 2,
+    "title": "同样搬 192 个 FP32，为什么 48 线程的 block 要多用两个 warp？",
+    "body": "《从零手搓 SGLang》第 3 集，教材第一部分第 3 章 §3.2。一个 grid 分成多个 block，每个 block 在一个 SM 上按连续线程号分成 32 线程的 warp，余下的线程不能和别的 block 拼组。CPU 地址模拟显示，4 个 48 线程块需 8 个 warp，3 个 64 线程块只需 6 个。对齐连续读取时两组都触及 24 个 32 B 扇区。前者每次加载平均只有 3 个扇区，因为每个块的末尾只有 16 个有效线程。这个比值更小，不能据此判定更快。",
+    "task": "将工程精读示例存为 warp.py，执行 python warp.py。第二个 warp 的偶数线程投票应从 0x5555 变为 0x55555555。用 ncu --kernel-name regex:probe --section LaunchStats --section Occupancy python warp.py 检查块大小、每线程寄存器数及理论驻留限制。用 4 × 48 和 3 × 64 手算总 warp 数。SGLang v1.0.0 的一个解码内核按批次、头数和 KV 分片组织 grid。对实际解码还要看可发射 warp 数、生成间隔和达标吞吐。GPU 待实测。",
+    "refs": [
+      [
+        "第 3 章 §3.2",
+        "https://zero-to-sglang.datawhale.cc/ch/part1/第3章_GPU入门.html"
+      ],
+      [
+        "CUDA 调度",
+        "https://docs.nvidia.com/cuda/cuda-programming-guide/03-advanced/advanced-kernel-programming.html"
+      ],
+      [
+        "投票函数",
+        "https://docs.nvidia.com/cuda/cuda-programming-guide/05-appendices/cpp-language-extensions.html"
+      ],
+      [
+        "Nsight Compute",
+        "https://docs.nvidia.com/nsight-compute/ProfilingGuide/"
+      ],
+      [
+        "SGLang v1.0.0 源码",
+        "https://github.com/sgl-project/sglang/blob/v1.0.0/python/sglang/kernels/ops/attention/decode_attention.py#L444-L505"
+      ],
+      [
+        "SGLang 论文",
+        "https://arxiv.org/abs/2312.07104"
+      ]
+    ]
+  },
+  "events": [
+    {
+      "kind": "当日新增",
+      "tag": "商用交付",
+      "company": "TeraWulf / Fluidstack / Anthropic",
+      "title": "Lake Mariner 四个机房全部开始计租，新增 168 MW",
+      "date": "2026-12-16",
+      "fact": "已确认 · TeraWulf 12 月 16 日披露，纽约 CB-4 的四个 42 MW 机房均已商用并开始计租，由 Fluidstack 承租，支持 Anthropic。园区计租关键 IT 容量从三季度披露的 102 MW 增至 270 MW。公司预计，若 CB-5 按期交付，2027 年一季度末将达到 438 MW。",
+      "impact": "供电与机房建设这一环已完成交付。承租方开始承担租金，后续设备到位和集群验收越快，每个有效 GPU 小时分摊的空置成本越低。公司未披露在跑的加速卡数量、训练与推理分配或利用率。",
+      "refs": [
+        [
+          "TeraWulf 交付公告",
+          "https://investors.terawulf.com/news-events/press-releases/detail/151/terawulf-delivers-168-mw-ai-data-center-at-lake-mariner-increasing-average-annual-run-rate-lease-revenue-to-approximately-500-million"
+        ],
+        [
+          "三季度基线",
+          "https://www.sec.gov/Archives/edgar/data/1083301/000162828026071306/terawulfq32026investorpr.htm"
+        ]
+      ]
+    },
+    {
+      "kind": "当日新增",
+      "tag": "数据中心光互连",
+      "company": "AWS / STMicroelectronics",
+      "title": "AWS 将磷化铟连续波激光器纳入多年供应协议",
+      "date": "2026-12-16",
+      "fact": "已确认 · 意法半导体 12 月 16 日公布与 AWS 的第二项多年、数十亿美元级商业合作，覆盖 AI 数据中心光互连用磷化铟连续波激光器。12 月 15 日签发的认股权证最多对应 1,360 万股，分批归属主要取决于采购付款。公司另与 Almae 就技术许可、研发人员及已有产能达成协议，计划在法国图尔扩大制造规模。",
+      "impact": "AWS 提前安排光引擎上游光源供应，有助于减少集群扩建时等待关键器件的风险。确定每端口成本还需要激光器合格率、交付量和模块方案。采购付款门槛在披露文件中已隐去，无法从权证股数推算订单量。",
+      "refs": [
+        [
+          "意法半导体 6-K",
+          "https://www.sec.gov/Archives/edgar/data/932787/000094787126001106/ss7174419_6k-2.htm"
+        ],
+        [
+          "权证协议",
+          "https://www.sec.gov/Archives/edgar/data/932787/000094787126001106/ss7174419_ex0401.htm"
+        ],
+        [
+          "Almae 与扩产计划",
+          "https://www.globenewswire.com/news-release/2026/12/16/3422336/0/en/stmicroelectronics-acquires-laser-capabilities-from-almae-and-unveils-st-lumiere-the-industry-s-most-comprehensive-semiconductor-technology-platform-to-tackle-the-ai-infrastructure.html"
+        ]
+      ]
+    },
+    {
+      "kind": "当日新增",
+      "tag": "先进制程",
+      "company": "TSMC",
+      "title": "台积电得州 2 nm 厂已启动设备采购，项目估计支出 226 亿美元",
+      "date": "2026-12-17",
+      "fact": "已确认 · 台积电 12 月 17 日公告，已启动美国得州布拉佐斯县购地程序，并向多家供应商订购定制设备和交期较长的厂务零部件。公司估算该项目总资本支出约 226 亿美元，未给出量产日期和月产能。",
+      "impact": "本次可确认的增量是设备和厂务采购启动。设备商将先面对交货需求，GPU 和定制 ASIC 设计方还要等待产线爬坡、良率及客户验证。项目总投资不能直接计作当年设备订单或已锁定的 AI 晶圆产能。",
+      "refs": [
+        [
+          "台积电原文",
+          "https://pr.tsmc.com/english/news/3364"
+        ],
+        [
+          "中央社 08:14 报道",
+          "https://www.cna.com.tw/news/afe/202612170022.aspx"
+        ]
+      ]
+    },
+    {
+      "kind": "当日新增",
+      "tag": "HBM 与先进封装",
+      "company": "Samsung Electronics",
+      "title": "三星拟在得州增建三厂，规划覆盖 HBM 逻辑底座与先进封装",
+      "date": "2026-12-16",
+      "fact": "公司计划 · 据 12 月 16 日美东公开报道，三星将得州半导体总投资计划从此前超过 370 亿美元提高至最高 1,330 亿美元。其中约 750 亿美元拟用于泰勒三座新增晶圆厂，涵盖 2 nm 及更先进的逻辑制程、HBM 逻辑底座及先进封装支持。公司网页未标首发时刻，路透称声明落款为 15 日。",
+      "impact": "底座芯片是 HBM 堆栈的组成部分。完整 HBM 供应还取决于存储裸片、堆叠良率和客户认证。2027 年量产目标对应现有第一厂，不能套用到新增三厂，也没有足够依据调高近期 HBM 出货预期。",
+      "refs": [
+        [
+          "三星官方说明",
+          "https://semiconductor.samsung.com/sas/local-news/samsung-electronics-to-expand-advanced-semiconductor-manufacturing-investment-in-texas-to-us133-billion/"
+        ],
+        [
+          "韩联社公开时间",
+          "https://en.yna.co.kr/view/AEN20261217000351315"
+        ],
+        [
+          "路透 12 月 16 日报道",
+          "https://www.investing.com/news/stock-market-news/samsung-to-increase-chips-investment-in-texas-to-133-billion-5090564"
+        ]
+      ]
+    },
+    {
+      "kind": "较早补录",
+      "tag": "国产 AI 加速器",
+      "company": "中国移动",
+      "title": "第二批超节点集采公示 7 家候选人，涉及 52,160 卡",
+      "date": "2026-12-15",
+      "fact": "公示进展 · 12 月 14 日开标，15 日公示候选人。第二批计划采购 52,160 卡，首批为 20,480 卡。财新报道七家候选人均为昇腾整机合作伙伴。证券时报按报价与拟中标份额测算，第二批合计约 266.56 亿元人民币，不含税，最终合同金额待定。",
+      "impact": "按测算总额除以卡数，第二批约 51.10 万元每卡，首批约 56.93 万元每卡。两批配套范围可能有差异，系统均摊值无法证明裸卡降价。运营商实际可售算力还要看正式下单、整机与网络验收、模型适配。没有证据表明本批直接承接了上期提及的 GPU 转单。",
+      "refs": [
+        [
+          "公示转载",
+          "https://m.bidcenter.com.cn/news-4-460144269.html"
+        ],
+        [
+          "证券时报 12 月 15 日测算",
+          "https://www.stcn.com/article/detail/4382635.html"
+        ],
+        [
+          "财新 12 月 16 日交叉核对",
+          "https://companies.caixin.com/2026-12-16/102516073.html"
+        ]
+      ]
+    }
+  ],
+  "watch": [
+    {
+      "text": "机房与资金成本 · 12 月 17 日 21:00 关注 TeraWulf 更新电话会的 CB-5 交付进度。另一园区肯塔基 Justified 的 52.5 亿美元票据已定价，预计 12 月 28 日有条件交割。按全额本金和每年 1.6875% 的分担比例估算，Anthropic 每年将承担约 8,859 万美元利息，需核对实际交割。",
+      "refs": [
+        [
+          "电话会",
+          "https://www.globenewswire.com/news-release/2026/12/16/3423166/0/en/terawulf-schedules-update-conference-call.html"
+        ],
+        [
+          "肯塔基项目票据",
+          "https://www.globenewswire.com/news-release/2026/12/16/3423162/0/en/terawulf-inc-announces-pricing-of-5-25-billion-of-senior-secured-notes-to-finance-justified-data-campus.html"
+        ]
+      ]
+    },
+    {
+      "text": "HBM 与封装 · 北京时间 12 月 18 日 05:30 关注美光财报会的 HBM4 批量出货与客户认证。联电和 Silicon Box 于 12 月 16 日公布面板级整合验证，后续看首批客户量产与良率。",
+      "refs": [
+        [
+          "美光财报会",
+          "https://investors.micron.com/events-and-presentations/event-details/2026/Microns-First-Quarter-2027-Financial-Call/default.aspx"
+        ],
+        [
+          "联电技术公告",
+          "https://www.umc.com/en/News/press_release/Content/technology_related/20261216"
+        ]
+      ]
+    },
+    {
+      "text": "中国采购 · 12 月 19 日 00:00 候选人公示预计截止。跟踪中标份额、实际采购数量和验收。上期对华 GPU 暂停交付报道尚无厂商恢复日期。",
+      "refs": [
+        [
+          "公示期限",
+          "https://m.bidcenter.com.cn/news-4-460144269.html"
+        ],
+        [
+          "财新跟进",
+          "https://companies.caixin.com/2026-12-16/102516223.html"
+        ]
+      ]
+    },
+    {
+      "text": "GPU 与定制 ASIC · 路透 12 月 16 日称 SpaceX 与博通正在开发地面数据中心芯片，未获双方确认。SpaceX 已于 12 月 1 日签署设备租赁总协议，相关 GPU 集群及设备采购上限约 513 亿美元。下一步看设计定案、流片及后续监管文件是否调整既有 GPU 租赁承诺。",
+      "refs": [
+        [
+          "路透报道",
+          "https://www.investing.com/news/stock-market-news/exclusivespacex-developing-inhouse-ai-chip-with-broadcom-sources-say-5090932"
+        ],
+        [
+          "SpaceX 12 月 4 日 8-K",
+          "https://www.sec.gov/Archives/edgar/data/1181412/000162828026077444/spcx-20261201.htm"
+        ]
+      ]
+    }
+  ],
+  "gap": "中国移动原采购平台的完整报价未取得，按公示转载与两家媒体核对。三星声明落款和报道时间有差异，按可核实的美东公开报道日归类。未核到新增 HBM 成品认证、封装量产良率或 SpaceX 芯片训练和推理分工。"
+}
