@@ -30,9 +30,17 @@ The Kīlauea essay remains in its separate repository. Its existing English and 
 
 ## Computer Science workspace
 
-Publish English briefs in `site/computer-science/daily/YYYY-MM-DD.json` and prepend each date to `issues.json`. Follow the existing issue schema. Use `New today` or `Earlier reports` for each event’s `kind`, keep Beijing time for reporting windows, and preserve publisher dates and primary source URLs. Match a lesson’s `id` to a systems note and its zero-based `episode` to the course. Use `null` if there is no lesson. Check that every event and its sources appear at `/computer-science/#daily/YYYY-MM-DD` before publishing.
+Write each English issue in `site/computer-science/daily/YYYY-MM-DD.json` and add its date to `site/computer-science/issues.json` once, newest first. The [December 17 issue](site/computer-science/daily/2026-12-17.json) is the first developer brief. Earlier issues keep their original `events` format.
 
-Refresh asset fingerprints in `site/computer-science/index.html` when scripts or styles change. Preserve note IDs, episode order, and the existing browser progress key so saved links and course progress survive updates.
+- Set `date` to the filename date, `cutoff` to Beijing time in `YYYY-MM-DD HH:MM`, and `lead` to a short summary.
+- Include at least one entry in `communities`. Each entry names one `project` (`vLLM`, `SGLang` or `Strata`) and lists its `articles`. On a quiet day, use an empty array for each project checked and explain the result in the lead.
+- Give each article a stable lowercase `id` using letters, digits and hyphens. Keep IDs unique within the issue and distinct from project names. Use `status` to distinguish releases, merges, proposals and user reports. State the change in `title` and `body`, then explain the practical consequence in `implication`.
+- Supply `refs` as `[label, HTTPS URL]` pairs. Include a primary source from the project repository or its official documentation. Verify dates, benchmark conditions and release status at the source.
+- An optional `chart` names a `label`, a `unit` and `rows` of `[label, value]` pairs. Use finite nonnegative numbers with at least one positive value.
+
+Run `python3 tools/check_computer_science.py` from the repository root for an offline check of the index, issue fields, identifiers, references and chart data. Open `/computer-science/#daily/YYYY-MM-DD` in the browser to review the issue and follow its links. The offline check does not fetch sources.
+
+Refresh asset fingerprints in `site/computer-science/index.html` when scripts or styles change. Preserve note IDs, episode order and browser progress keys so saved links and course progress survive updates.
 
 ## Digital biology demos
 

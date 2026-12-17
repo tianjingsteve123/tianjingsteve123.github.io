@@ -11,9 +11,9 @@ const chapters = 'https://zero-to-sglang.datawhale.cc/eng/';
 const series = [
   ['0.1','Nov 2','03:08','Ethics in open source','part0/Part0-Coding-Ethics-and-Open-Source-Spirit','Document a performance claim with its source, software version, measurement scope, and limitations.',['profile']],
   ['0.2','Nov 6','06:25','Deploy your first SGLang server','part0/Part0-Deploy-Your-First-SGLang-Server','Bind the server to localhost, send one request, and run a reproducible serving benchmark.',['serve']],
-  ['I','Nov 10','16:34','How language models run inference','part1/Chapter2_Introduction%20to%20Inference','Trace a batch through prefill and decode. Identify the matrix shapes at each stage and the units of work an SM schedules.',['warp','hbm','tensor']],
+  ['I','Nov 10','16:34','How language models run inference','part1/Chapter2_Introduction%20to%20Inference','For two 128-token prompts of width 4,096, compare the hidden-state shapes before and after prefill. How many warps does a 48-thread block need?',['warp','hbm','tensor']],
   ['II','Nov 13','36:29','KV caching, continuous batching, RadixAttention, and speculative decoding','part2/Chapter1_mini-sglang-What-an-Inference-Engine-Looks-Like','Test physical paging and logical prefix matching separately. Compare time to first token with the interval between subsequent tokens.',['kv','paged','radix','batch','speculate']],
-  ['III','Nov 18','20:57','Advanced inference techniques','part3/Chapter1_Attention-Backends','For a single request, compare the bytes moved by tiled attention, cache retrieval across memory tiers, and transfers between servers.',['flash','pd','tier']],
+  ['III','Nov 18','20:57','Advanced inference techniques','part3/Chapter1_Attention-Backends','Estimate the ideal transfer time for 1 GiB of KV data over a 50 GB/s link. Compare the result with recomputing the prompt or restoring its cache locally.',['flash','pd','tier']],
   ['IV','Nov 19','12:07','Contributing to SGLang','part4/Chapter3_SGLang-PR-Workflow','Give reviewers a minimal example, a correctness test, and a performance comparison. Explain what changed and why.',['profile']]
 ];
 const lessonMap = new Map([...gpuLessons,...inferenceLessons].map(l => [l.id,l]));
@@ -23,7 +23,6 @@ const groups = [
   ['Scheduling and performance',['batch','pd','tier','speculate','profile']]
 ];
 const order = groups.flatMap(g => g[1]);
-const labLink = id => ['warp','hbm','tensor'].includes(id) ? '#lab/warp' : '#lab/kv';
 const chapterLink = id => `<a href="#notes/${id}">${esc(lessonMap.get(id).title)}&nbsp;→</a>`;
 const key = 'tz.cs.sglang.v1';
 let done = [];
@@ -32,7 +31,7 @@ try {
   if(Array.isArray(saved)) done = series.map((_,i)=>i).filter(i=>saved.includes(i));
 } catch {}
 function updateProgress() {
-  $('progress').textContent = `${done.length} of ${series.length} complete`;
+  $('progress').textContent = `${done.length} of ${series.length} episodes complete`;
 }
 function renderCourse() {
   updateProgress();
@@ -40,7 +39,7 @@ function renderCourse() {
     <article class="episode" id="episode${i}">
       <div><span class="kicker">PART ${part}</span><div class="stamp">${date} · ${time}</div></div>
       <div><h2>${title}</h2><p>${task}</p>
-        <div class="sources"><a href="${chapters}${path}.html">Read chapter ↗</a>${ids.map(chapterLink).join('')}</div>
+        <div class="sources"><a href="${chapters}${path}.html">${i===3?'Mini-SGLang overview':i===4?'Attention backends':'Read chapter'} ↗</a>${practiceLink('cp-'+i,title)}${ids.map(chapterLink).join('')}</div>
       </div>
       <label class="check"><input type="checkbox" value="${i}" aria-label="Done · ${esc(title)}" ${done.includes(i)?'checked':''}> Done</label>
     </article>`).join('');
@@ -56,127 +55,370 @@ $('episodes').addEventListener('change', e => {
 function renderLesson(id) {
   if(!lessonMap.has(id)) id = order[0];
   const lesson = lessonMap.get(id), i = order.indexOf(id);
-  const links = groups.map(([g,ids]) => `<h3>${g}</h3>`+ids.map(k =>
+  const links = groups.map(([g,ids]) => `<h2>${g}</h2>`+ids.map(k =>
     `<a href="#notes/${k}" ${k===id?'aria-current="page"':''}><span>${pad(order.indexOf(k)+1)}</span>${esc(lessonMap.get(k).title)}</a>`).join('')).join('');
   $('toc').innerHTML = `<div class="contents">${links}</div><label class="smallToc">Choose a lesson<select id="choose">${order.map((k,j)=>`<option value="${k}" ${k===id?'selected':''}>${pad(j+1)} · ${esc(lessonMap.get(k).title)}</option>`).join('')}</select></label>`;
   $('choose').onchange = e => { location.hash = 'notes/'+e.target.value; };
-  $('chapter').innerHTML = `<div class="kicker">LESSON ${pad(i+1)} / ${order.length}</div>
-    <h2>${esc(lesson.title)}</h2><p class="lead">${esc(lesson.subtitle)}</p>
-    <h3>How it works</h3><p>${esc(lesson.concept)}</p>
-    <h3>Try it yourself</h3><p>${esc(lesson.procedure)}</p>
-    <div class="code"><div class="row"><span>Example to run locally</span><button id="copyCode">Copy code</button></div>
-      <pre tabindex="0"><code id="sample">${esc(lesson.code)}</code></pre></div>
-    <h3>What to look for</h3><p>${esc(lesson.check)}</p>
-    <div class="sources">${src(lesson.refs)}<a href="${labLink(id)}">Open lab →</a></div>
-    <div class="turn row"><a href="${i?'#notes/'+order[i-1]:'#course'}">← ${i?'Previous':'Course'}</a><a href="${i+1<order.length?'#notes/'+order[i+1]:'#course'}">${i+1<order.length?'Next':'Course'} →</a></div>`;
-  $('copyCode').onclick = async e => {
-    const b = e.currentTarget;
-    try { await navigator.clipboard.writeText(lesson.code); b.textContent='Copied'; }
-    catch { const r=document.createRange(); r.selectNodeContents($('sample')); const s=getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent='Selected. Copy manually.'; }
+  $('chapter').innerHTML = `<div class="kicker">Note ${pad(i+1)} / ${order.length}</div>
+    <h1>${esc(lesson.title)}</h1><p class="lead">${esc(lesson.subtitle)}</p>
+    <p>${esc(lesson.concept)}</p>
+    <div class="sources">${src(lesson.refs)}</div>
+    <a class="practice button" href="#lab/note-${id}">Practice in Labs →</a>
+    <div class="turn row"><a href="#notes/${order[i-1]||'guides'}">← ${i?'Previous note':'All notes'}</a>
+      <a href="#notes/${order[i+1]||'guides'}">${i+1<order.length?'Next note':'All notes'} →</a></div>`;
+}
+
+const paths={
+  engine:{page:'vllm',title:'vLLM Engine',version:'v0.35.0',intro:'Follow one request through the V1 source code, then investigate a slowdown that only shows up at the 99th percentile.'},
+  ray:{page:'vllm',title:'Ray',version:'v2.61.0',intro:'Take the same model from one GPU worker to a distributed service. Follow the Anyscale talks alongside each case.'},
+  advanced:{page:'course',title:'SGLang in production',version:'v1.0.0',intro:'Read four changes from the 1.0 release and check the assumptions behind each one.'}
+};
+const units=Object.entries(inferenceCourses).flatMap(([group,items])=>items.map((x,i)=>{
+  const id=group+'-'+pad(i+1);
+  return {...x,i,id,group,url:'#'+paths[group].page+'/'+id};
+}));
+const unitMap=new Map(units.map(x=>[x.id,x]));
+const readingKey='tz.cs.reading.v1';
+let read=new Set();
+try {
+  const saved=JSON.parse(localStorage.getItem(readingKey));
+  if(Array.isArray(saved)) read=new Set(saved.filter(id=>unitMap.has(id)));
+} catch {}
+const trackItems=group=>units.filter(u=>u.group===group);
+function trackList(group){
+  const path=paths[group], list=trackItems(group);
+  const count=list.filter(l=>read.has(l.id)).length;
+  return `<section class="track" id="path-${group}">
+    <div class="track-intro"><div class="kicker">${path.version}</div>
+      <h2>${path.title}</h2><p>${path.intro}</p>
+      <span class="counter">${count} of ${list.length} complete</span>
+      <progress max="${list.length}" value="${count}" aria-label="${path.title} progress"></progress>
+    </div>
+    <div>${list.map(x=>`<div class="unit">
+      <span class="stamp">${read.has(x.id)?'<span class="visually-hidden">Read</span>✓':pad(x.i+1)}</span>
+      <div><h3><a href="${x.url}">${esc(x.title)}</a></h3><p>${esc(x.lead)}</p></div>
+      ${practiceLink(x.id,x.title)}</div>`).join('')}</div>
+  </section>`;
+}
+function renderPaths(){
+  $('vllm').innerHTML=`<div class="heading">
+    <div><div class="kicker">Inference systems · ${inferenceCourses.engine.length+inferenceCourses.ray.length} lessons</div><h1>vLLM &amp; Ray</h1></div>
+    <nav class="jump" aria-label="Course tracks"><a href="#vllm/engine">vLLM Engine</a><a href="#vllm/ray">Ray</a></nav>
+    </div>
+    <div class="road">
+      <div><h2>From a single token to a cluster</h2>
+      <p>Trace the code behind a chat response. Then see how Ray routes requests across replicas. The Python exercises run on a CPU.</p>
+      <a class="button" href="${(units.find(x=>x.group!=='advanced'&&!read.has(x.id))||units[0]).url}">${units.every(x=>x.group==='advanced'||read.has(x.id))?'Review the course':units.some(x=>x.group!=='advanced'&&read.has(x.id))?'Continue reading':'Start the course'} →</a>
+      </div>
+      <figure class="flowchart">
+        <svg viewBox="0 0 404 174" role="img" aria-label="Ray Serve routes requests to vLLM replicas. Each replica schedules work on its own GPUs.">
+          <g fill="none" stroke="#8ab8df" stroke-width="1.4">
+            <path d="M16 87H154V42H197M154 87V132H197M304 42H328M304 132H328"/>
+            <rect x="15" y="63" width="111" height="48" rx="5" fill="#223f61"/>
+            <rect x="197" y="18" width="107" height="48" rx="5" fill="#204675"/>
+            <rect x="197" y="108" width="107" height="48" rx="5" fill="#204675"/>
+          </g>
+          <g font-family="monospace" fill="#fff" font-size="15" text-anchor="middle">
+            <text x="71" y="92">Ray Serve</text><text x="250" y="47">vLLM</text><text x="250" y="137">vLLM</text>
+          </g>
+          <g fill="#79e1cb">
+            <circle cx="154" cy="87" r="4"/><path d="M187 37l10 5-10 5zm0 90l10 5-10 5z"/>
+            <rect x="328" y="18" width="26" height="22" rx="2"/><rect x="358" y="18" width="26" height="22" rx="2"/>
+            <rect x="328" y="44" width="26" height="22" rx="2"/><rect x="358" y="44" width="26" height="22" rx="2"/>
+            <rect x="328" y="108" width="26" height="22" rx="2"/><rect x="358" y="108" width="26" height="22" rx="2"/>
+            <rect x="328" y="134" width="26" height="22" rx="2"/><rect x="358" y="134" width="26" height="22" rx="2"/>
+          </g>
+        </svg>
+        <figcaption>Two replicas · Four GPUs each</figcaption>
+      </figure>
+    </div>${trackList('engine')}${trackList('ray')}`;
+}
+function renderUnit(el,x){
+  const path=paths[x.group], list=trackItems(x.group);
+  const prev=list[x.i-1], next=list[x.i+1];
+  const back='#'+path.page+'/'+x.group;
+  const readings=x.refs.filter(([,url])=>!url.startsWith('https://www.youtube.com/'));
+  const films=x.refs.filter(([,url])=>url.startsWith('https://www.youtube.com/'));
+  el.innerHTML=`<div class="lesson">
+    <div class="row"><a class="back" href="${back}">← ${path.title}</a><span class="stamp">${x.i+1} / ${list.length}</span></div>
+    <h1>${esc(x.title)}</h1><p class="lead">${esc(x.lead)}</p>
+    <div class="trace"><div class="kicker">${path.title} · ${path.version}</div>${esc(x.trace)}</div>
+    ${x.body.map(p=>`<p>${esc(p)}</p>`).join('')}
+    <h2>Read the source</h2><div class="sources">${src(readings)}</div>
+    ${films.length?`<h2>Anyscale</h2><div class="sources">${src(films)}</div>`:''}
+    ${x.id==='advanced-01'?'<a class="back" href="#vllm/ray-04">Deploy SGLang with Ray Serve →</a>':''}
+    <div class="step row">
+      <a class="button practice" href="#lab/${x.id}">Practice · ${esc(x.tasktitle)} →</a>
+      <label class="check"><input type="checkbox" id="unitDone" ${read.has(x.id)?'checked':''}>Lesson complete</label>
+    </div><small id="readStatus" role="status">Progress stays in this browser.</small>
+    <div class="row turn"><a href="${prev?.url||back}">← ${prev?'Previous lesson':'All lessons'}</a>
+      <a href="${next?.url||(x.group==='engine'?'#vllm/ray':back)}">${next?'Next lesson':x.group==='engine'?'Continue to Ray':'All lessons'} →</a></div>
+    </div>`;
+  $('unitDone').onchange=e=>{
+    if(e.target.checked) read.add(x.id);
+    else read.delete(x.id);
+    try {localStorage.setItem(readingKey,JSON.stringify([...read]));}
+    catch {$('readStatus').textContent='Saved for this session only.';}
   };
 }
-let dates=[];
-const archive=new Map();
-let requestId=0;
-function lessonCard(l) {
-  if(!l||!lessonMap.has(l.id)) return '';
-  const episode = series[l.episode];
-  const useWarp = ['hbm','tensor','warp','profile'].includes(l.id);
-  return `<aside class="dailyLesson">
-    <div class="lessonCopy">
-      <div class="kicker">DAILY LESSON · ${episode?'SGLang '+episode[0]:'SYSTEMS'}</div>
-      <h2>${esc(l.title)}</h2><p>${esc(l.body)}</p>
-      <details class="task"><summary>Try it yourself</summary><p>${esc(l.task)}</p></details>
-      <div class="sources"><a class="button" href="#notes/${l.id}">Lesson and code →</a>${episode?`<a href="#course/${l.episode}">Course episode →</a>`:''}${src(l.refs)}</div>
-    </div>
-    ${useWarp?`<div class="mini">
-      <div class="row"><strong>WARP LOAD</strong><span>32 lanes · FP32</span></div>
-      <div id="miniBytes"></div><div id="miniCells" aria-hidden="true"></div>
-      <label>Stride (elements)<select id="miniStride"><option>1</option><option>2</option><option>4</option><option>8</option></select></label>
-      <a href="#lab/warp" id="openWarp">View lane addresses →</a>
-    </div>`:`<div class="mini">
-      <div class="row"><strong>KV CACHE</strong><span>32 layers · BF16 · 8K</span></div>
-      <div id="miniBytes"></div>
-      <div id="miniCells" aria-hidden="true"></div>
-      <label>KV heads<select id="miniHeads" aria-label="KV heads"><option value="1">MQA · 1</option><option selected value="8">GQA · 8</option><option value="32">MHA · 32</option></select></label>
-      <a href="#lab/kv" id="openScenario">Open the KV cache lab →</a>
-    </div>`}
-  </aside>`;
+// Each dated URL points to the same project and story even when tomorrow's issue lands.
+const archive = new Map();
+let dates = [];
+let issueError = false;
+const slug = value => value.toLowerCase().replace(/[^a-z0-9-]/g, '');
+const dateLabel = day => new Date(day+'T12:00Z').toLocaleDateString('en-US',{
+  timeZone:'UTC', month:'short', day:'numeric', year:'numeric'
+});
+const issueReady = fetch('issues.json',{cache:'no-cache'}).then(async r=>{
+  if (!r.ok) throw new Error();
+  dates = (await r.json()).filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d) && Number.isFinite(Date.parse(d)));
+  if (!dates.length) throw new Error();
+  $('issueDate').innerHTML=dates.map((d,i)=>`<option value="${d}">${dateLabel(d)}${i?'':' · Latest'}</option>`).join('');
+  $('issueDate').disabled=false;
+}).catch(()=>{
+  issueError=true;
+  $('issueDate').innerHTML='<option>Unavailable</option>';
+});
+function readIssue(day) {
+  if(!archive.has(day)){
+    const promise=fetch('daily/'+day+'.json',{cache:'no-cache'}).then(async response=>{
+      if(!response.ok) throw new Error();
+      const issue=await response.json();
+      if(issue.date!==day || !(issue.communities?.length || issue.events?.length)) throw new Error();
+      return issue;
+    }).catch(error=>{archive.delete(day);throw error;});
+    archive.set(day,promise);
+  }
+  return archive.get(day);
 }
-function updateMini() {
-  const h=Number($('miniHeads').value);
-  $('miniBytes').innerHTML=`<b>${num(h/8,3)}</b> GiB <small>per request</small>`;
-  $('miniCells').innerHTML=Array.from({length:32},(_,i)=>`<i class="${i<h?'on':''}"></i>`).join('');
+
+function comparison(chart) {
+  if(!chart?.rows?.length) return '';
+  const max=Math.max(...chart.rows.map(r=>r[1]));
+  if(!(max>0) || chart.rows.some(r=>!Number.isFinite(r[1]) || r[1]<0)) return '';
+  return `<figure class="comparison"><figcaption>${esc(chart.label)}</figcaption>
+    ${chart.rows.map(([label,n])=>`<div><span>${esc(label)}</span>
+      <svg viewBox="0 0 120 7" preserveAspectRatio="none" aria-hidden="true">
+        <rect width="120" height="7" fill="#36506e"/><rect width="${120*n/max}" height="7" fill="currentColor"/>
+      </svg><b>${num(n,3)} ${esc(chart.unit)}</b></div>`).join('')}
+    </figure>`;
 }
-function renderItem(e,i) {
-  return `<details class="event" ${i===0?'open':''}><summary>
-    <span class="number">${pad(i+1)}</span>
-    <span class="eventTitle"><span class="meta">${esc(e.tag)} · ${esc(e.company)}</span><strong>${esc(e.title)}</strong></span>
-    <span class="stamp">${esc(e.date)}</span>
-    </summary><div class="inside">
-      <p>${esc(e.fact)}</p><p><b>Why it matters.</b> ${esc(e.impact)}</p>
-      <div class="sources">Published ${esc(e.date)} ${src(e.refs)}</div>
-    </div></details>`;
+function news(day, item) {
+  const id=slug(item.id);
+  return `<article id="story-${id}" class="event">
+    <div class="byline"><span>${esc(item.status)}</span>
+      <a href="#daily/${day}/${id}" rel="bookmark" aria-label="Permanent link to ${esc(item.title)}"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2m3 6a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"/></svg></a></div>
+    <h3>${esc(item.title)}</h3>
+    ${comparison(item.chart)}
+    <p>${esc(item.body)}</p><p class="interpretation">${esc(item.implication)}</p>
+    <div class="sources">${src(item.refs)}</div>
+  </article>`;
 }
-async function renderIssue(date) {
-  if(!dates.length) return;
-  const day = dates.includes(date) ? date : dates[0];
-  const ticket = ++requestId;
-  $('issueDate').value=day;
-  if(!archive.has(day)) {
-    $('report').textContent='Loading the brief for '+day+'…';
-    try {
-      const result=await fetch('daily/'+day+'.json',{cache:'no-cache'});
-      if(!result.ok) throw new Error('Missing issue');
-      const data=await result.json();
-      if(data.date!==day || !Array.isArray(data.events)||!Array.isArray(data.watch)) throw new Error('Invalid issue');
-      archive.set(day,data);
-    } catch {
-      if(ticket===requestId) $('report').innerHTML='<p>This issue is unavailable. Choose another date or <a href="daily/'+day+'.json">check the source file</a>.</p>';
+function dailyHTML(data) {
+  const day=data.date;
+  const practice=dailyExercises.find(d=>d.date===day);
+  let html=`<p class="lead">${esc(data.lead)}</p>`;
+  if(data.communities){
+    const groups=data.communities.filter(g=>g.articles?.length);
+    if(groups.length) html+=`<nav class="jump projects" aria-label="Jump to a project">${groups.map(g=>
+      `<a href="#daily/${day}/${slug(g.project)}">${esc(g.project)}</a>`).join('')}</nav>
+      <div class="columns">${groups.map(g=>`<section class="project" id="story-${slug(g.project)}">
+      <h2>${esc(g.project)}</h2>${g.articles.map(a=>news(day,a)).join('')}</section>`).join('')}</div>`;
+  }else{
+    // Existing bookmarks for industry issues before the community brief.
+    html+=`<div class="legacy">${data.events.map(e=>`<article class="event">
+      <div class="meta">${esc(e.company)} · ${esc(e.date)}</div><h2>${esc(e.title)}</h2>
+      <p>${esc(e.fact)}</p><p>${esc(e.impact)}</p><div class="sources">${src(e.refs)}</div></article>`).join('')}</div>`;
+  }
+  if (practice) html+=`<div class="practice-strip"><span class="kicker">Practice</span>
+    <a href="#lab/daily-${day}">${esc(practice.title)} →</a></div>`;
+  return html;
+}
+$('issueDate').addEventListener('change',e=>{location.hash='daily/'+e.target.value;});
+async function renderIssue(day,story,ticket) {
+  await issueReady;
+  if(ticket!==routeNumber) return;
+  try {
+    if(issueError) throw new Error();
+    if(day && !dates.includes(day)){
+      delete $('report').dataset.day;
+      $('issueDate').selectedIndex=-1;
+      $('report').innerHTML='<p>This issue is unavailable. <a href="#daily">Read the latest issue →</a></p>';
       return;
     }
-  }
-  if(ticket!==requestId) return;
-  const d=archive.get(day);
-  $('issueDate').value=d.date;
-  // Keep records visible even if a future issue introduces another category.
-  const byKind = new Map([['New today', []], ['Earlier reports', []], ['Other reports', []]]);
-  for (const event of d.events) (byKind.get(event.kind) || byKind.get('Other reports')).push(event);
-  let index = 0;
-  const sections = Array.from(byKind).map(([group,entries])=>{
-    if(!entries.length) return group==='New today' ? '<p class="meta">No new reports in this issue. See the coverage notes for details.</p>' : '';
-    return `<h2 class="sectionTitle">${group}<span>${pad(entries.length)}</span></h2>`+entries.map(e=>renderItem(e,index++)).join('');
-  }).join('');
-  $('report').innerHTML=`<p class="lead">${esc(d.lead)}</p>
-    <div class="meta">Reporting period · ${esc(d.start)} to ${esc(d.cutoff)} · Beijing time</div>
-    ${lessonCard(d.lesson)}
-    <div class="digest"><div>${sections}</div>
-    <aside class="watch"><h2 class="sectionTitle">What to watch</h2>${d.watch.map(x=>`<div><p>${esc(x.text)}</p><div class="sources">${src(x.refs)}</div></div>`).join('')}
-    <details open><summary>Coverage and limitations</summary><p>${esc(d.scope)} ${esc(d.gap)}</p><p>Publication dates follow each source’s local time. Event dates are noted separately. The next review starts at ${esc(d.cutoff)} Beijing time.</p></details></aside></div>`;
-  if($('miniStride')) {
-    const update=()=>{
-      const count=warpModel({stride:Number($('miniStride').value),offset:0,active:32}).count;
-      $('miniBytes').innerHTML=`<b>${count}</b> sectors <small>per warp</small>`;
-      $('miniCells').innerHTML=Array.from({length:32},(_,i)=>`<i class="${i<count?'on':''}"></i>`).join('');
-    };
-    $('miniStride').onchange=update;
-    update();
-    $('openWarp').onclick=()=>{
-      const f=$('warpForm'); f.reset(); f.elements.stride.value=$('miniStride').value;
-      drawWarp();
-    };
-  }
-  if($('miniHeads')) {
-    $('miniHeads').onchange=updateMini;
-    updateMini();
-    $('openScenario').onclick=()=>{
-      const f=$('kvForm'); f.reset(); f.elements.heads.value=$('miniHeads').value;
-      drawKV();
-    };
+    day=day || dates[0];
+    $('issueDate').value=day;
+    if($('report').dataset.day!==day){
+      $('report').textContent='Loading the brief…';
+      delete $('report').dataset.day;
+      const data=await readIssue(day);
+      if(ticket!==routeNumber) return;
+      $('dailyLabel').textContent=data.communities?'Developer communities':'Industry archive';
+      $('issueTitle').textContent=data.communities?'Inference Daily':'AI Infrastructure Daily';
+      $('report').innerHTML=dailyHTML(data);
+      $('report').dataset.day=day;
+    }
+    document.title=$('issueTitle').textContent+' · '+dateLabel(day)+' | Tianjing Zhang';
+    if(story) goTo($('story-'+story));
+  } catch {
+    if(ticket!==routeNumber) return;
+    $('report').innerHTML='<p>This issue could not load. <button type="button" id="retryIssue">Retry</button></p>';
+    $('retryIssue').onclick=()=>location.reload();
   }
 }
-$('issueDate').onchange=e=>{location.hash='daily/'+e.target.value;};
+const parts=[
+  ['Understanding the GPU','Trace the work of a warp and follow a tile through memory.'],
+  ['TIRx','Describe a layout and map coordinates to physical storage.'],
+  ['GEMM','Build a tiled kernel, overlap loads and compute, then split the work across warps.'],
+  ['FlashAttention 4','Combine two matrix products with an online softmax.']
+];
+const mlc='https://mlc.ai/modern-gpu-programming-for-mlsys/';
+const slides='https://mlsyscourse.org/slides/';
+const faCode='https://github.com/mlc-ai/TIRx-kernels/blob/main/tirx_kernels/ported/flashattention/flash_attention4_tileop.py';
+const chapterId=i=>'gpu-'+pad(i+1);
+function practiceLink(id, name) {
+  return `<a class="practice" href="#lab/${id}" aria-label="Practice ${esc(name)}">Practice →</a>`;
+}
+function renderLibrary(){
+  $('syllabus').innerHTML=parts.map(([part,summary],i)=>`
+    <section class="part">
+      <div><div class="kicker">Part ${i+1}</div><h3>${part}</h3><p>${summary}</p></div>
+      <div>${gpuChapters.map((ch,j)=>ch.part===i+1?`
+        <div class="chapter-link" id="unit-${chapterId(j)}">
+          <span>${pad(j+1)}</span><a href="${esc(ch.url)}">${esc(ch.title)} ↗</a>
+          ${practiceLink(chapterId(j),ch.title)}
+        </div>`:'').join('')}</div>
+    </section>`).join('')+`
+    <div class="reading-links">
+      <h3>Kernel references</h3>
+      <div class="sources">${src([['TIRx reference',mlc+'tirx_guide/language_reference/index.html'],
+        ['Profiling',mlc+'appendix/benchmarking_gpu_kernels.html'],['Compiler internals',mlc+'tirx_guide/arch/index.html'],
+        ['Warp debugging',mlc+'appendix/debugging_warp_specialized.html'],['FlashAttention code',faCode]])}</div>
+      <h3>CMU lectures</h3>
+      <div class="sources">${src([['Data layout',slides+'data_layout/'],['Modern GEMM',slides+'modern-gpu-gemm/'],
+        ['Blackwell and TIRx',slides+'tirx-gemm/'],['Course schedule','https://mlsyscourse.org/schedule']])}</div>
+    </div>`;
+  $('shelf').innerHTML=books.map((b,i)=>`<article class="book" id="unit-book-${b.id}">
+    <div class="book-index"><span>${pad(i+1)}</span>${esc(b.subject)}</div>
+    <div><h3><a href="${esc(b.original)}">${esc(b.title)} ↗</a></h3>
+    <p class="meta">${esc(b.author)}</p><p>${esc(b.intro)}</p>
+    <div class="sources">${src(b.refs)}</div></div>
+    ${practiceLink('book-'+b.id,b.title)}</article>`).join('');
+  $('noteIndex').innerHTML=groups.map(([title,ids])=>`<section>
+    <h3>${title}</h3>${ids.map(id=>`<div class="chapter-link">
+      <span>${pad(order.indexOf(id)+1)}</span>${chapterLink(id)}
+      ${practiceLink('note-'+id,lessonMap.get(id).title)}</div>`).join('')}</section>`).join('');
+}
 
+const tracks={engine:'vLLM Engine',ray:'Ray',sglang:'SGLang',advanced:'SGLang 1.0',systems:'Systems notes',mlc:'MLC GPU',books:'Books',daily:'Daily practice'};
+const examples = [
+  ...units.map(x=>({id:x.id,track:x.group,extra:x.extra,title:x.tasktitle,task:x.task,check:x.check,code:x.code,
+    refs:x.refs.filter(([,url])=>!url.startsWith('https://www.youtube.com/')),
+    source:paths[x.group].title+' · '+x.title, origin:x.url,tool:['engine-03','engine-04','advanced-03'].includes(x.id)?'kv':null})),
+  ...series.map(([part,date,time,title,path,task,ids],i)=>({
+    id:'cp-'+i,track:'sglang',title,task,check:courseChecks[i],
+    origin:'#course/'+i,source:'SGLang course · '+part,
+    refs:[['Read chapter',chapters+path+'.html']],notes:ids
+  })),
+  ...order.map(id=>{
+    const l=lessonMap.get(id);
+    return {id:'note-'+id,track:'systems',title:l.title,task:l.procedure,
+      check:l.check,code:l.code,origin:'#notes/'+id,source:'Read the note',refs:l.refs,
+      tool:['warp','hbm'].includes(id)?'warp':['kv','paged','pd','radix'].includes(id)?'kv':null};
+  }),
+  ...gpuChapters.map((ch,i)=>({...ch,id:chapterId(i),track:'mlc',origin:'#notes/'+chapterId(i),
+    source:'Computer Systems · Chapter '+pad(i+1),refs:[['MLC chapter',ch.url]],
+    tool:i===0?'warp':null})),
+  ...books.map(b=>({id:'book-'+b.id,track:'books',title:b.tasktitle,context:b.title,code:b.code,
+    task:b.task,check:b.check,refs:b.refs,origin:'#notes/book-'+b.id,source:'Book and reading guide'})),
+  ...dailyExercises.map(d=>({id:'daily-'+d.date,track:'daily',context:d.body,title:d.title,task:d.task,
+    check:d.id==='kv'?'Four times as many KV heads take four times as much memory and four times as long to transfer at a fixed bandwidth.':lessonMap.get(d.id).check,code:lessonMap.get(d.id).code,
+    refs:d.refs,notes:[d.id],source:'Brief · '+dateLabel(d.date),origin:'#daily/'+d.date,
+    tool:d.id==='kv'?'kv':'warp'}))
+];
+const exerciseMap=new Map(examples.map(x=>[x.id,x]));
+const progressKey='tz.cs.labs.v1';
+let labDone=new Set();
+try {
+  const saved=JSON.parse(localStorage.getItem(progressKey));
+  if(Array.isArray(saved)) labDone=new Set(saved.filter(id=>exerciseMap.has(id)));
+} catch {}
+function labIndex(track){
+  const list=examples.filter(x=>!track || x.track===track);
+  const links=[['','All'],...Object.entries(tracks)];
+  $('labIndex').innerHTML=`<div class="heading"><h1>Labs</h1>
+    <span class="counter">${labDone.size} of ${examples.length} exercises complete</span></div>
+    ${track?'':`<div class="tools">
+      <a href="#lab/kv"><span>KV cache calculator →</span>Estimate GPU memory, prefix savings and transfer time.</a>
+      <a href="#lab/warp"><span>Warp access simulator →</span>Trace 32 lanes through memory as you vary stride and alignment.</a>
+    </div>`}
+    <nav class="jump filters" aria-label="Filter exercises">${links.map(([id,label])=>
+      `<a href="#lab${id?'/'+id:''}" ${id===track?'aria-current="page"':''}>${label}</a>`).join('')}</nav>
+    ${Object.keys(tracks).filter(k=>!track||k===track).map(k=>`<section class="exercise-group"><h2>${tracks[k]}</h2>
+      <div>${list.filter(x=>x.track===k).map((x,i)=>`<a class="exercise-row" href="#lab/${x.id}">
+        <span>${k==='daily'?x.id.slice(-5):pad(i+1)}</span>${esc(x.title)}
+        ${labDone.has(x.id)?'<b aria-label="Completed">✓</b>':'<span aria-hidden="true">→</span>'}</a>`).join('')}</div>
+    </section>`).join('')}`;
+}
+function renderExercise(x){
+  const siblings=examples.filter(y=>y.track===x.track);
+  const i=siblings.indexOf(x);
+  const previous=siblings[i-1], next=siblings[i+1];
+  const tool=x.tool?`<a href="#lab/${x.tool}">${x.tool==='warp'?'Warp access simulator':'KV cache calculator'} →</a>`:'';
+  $('exercise').innerHTML=`
+    <div class="row"><a class="back" href="#lab/${x.track}">← Labs · ${tracks[x.track]}</a>
+      <span class="stamp">${i+1} / ${siblings.length}</span></div>
+    <h1>${esc(x.title)}</h1>
+    <div class="sources"><a href="${x.origin}">${esc(x.source)} →</a>${tool}${(x.notes||[]).map(chapterLink).join('')}</div>
+    ${x.context?`<p class="context">${esc(x.context)}</p>`:''}
+    <h2>${x.track==='mlc'?'Self-check · no GPU needed':'Try it yourself'}</h2>
+    <p>${esc(x.task)}</p>
+    ${x.code?`<div class="code"><div class="row"><span>${paths[x.track]?'Python 3 · CPU only':'Run locally'}</span><button id="copyCode" aria-label="Copy code for the exercise">Copy code</button></div>
+      <pre tabindex="0" aria-label="Example code"><code id="sample">${esc(x.code)}</code></pre></div>`:''}
+    <button type="button" id="answer" aria-expanded="false" aria-controls="check">Show answer</button>
+    <div id="check" hidden><p>${esc(x.check)}</p></div>
+    ${x.extra?`<section class="extension">
+      <h2>${esc(x.extra.title)}</h2><p>${esc(x.extra.text)}</p>
+      <div class="code"><div class="row"><span>${esc(x.extra.label)}</span><button id="copyExtra" aria-label="Copy code for the optional example">Copy code</button></div>
+        <pre tabindex="0" aria-label="Optional example"><code id="extraCode">${esc(x.extra.code)}</code></pre></div>
+      <p>${esc(x.extra.result)}</p>
+    </section>`:''}
+    ${x.problems?`<section class="problems"><h2>MLC exercises</h2>
+      <ol>${x.problems.map(p=>`<li>${esc(p)}</li>`).join('')}</ol>
+      <a href="${x.exercise}">Open all ${x.problems.length} original questions ↗</a></section>`:''}
+    <div class="sources">${src(x.refs)}</div>
+    <label class="check"><input id="complete" type="checkbox" ${labDone.has(x.id)?'checked':''}>Exercise complete</label>
+    <small id="storage" role="status">Progress stays in this browser.</small>
+    <div class="row turn">
+      ${previous?`<a href="#lab/${previous.id}">← Previous exercise</a>`:'<a href="#lab">← All labs</a>'}
+      ${next?`<a href="#lab/${next.id}">Next exercise →</a>`:'<a href="#lab">All labs →</a>'}
+    </div>`;
+  $('answer').onclick=()=>{
+    const show=$('check').hidden;
+    $('check').hidden=!show;
+    $('answer').setAttribute('aria-expanded',String(show));
+    $('answer').textContent=show?'Hide answer':'Show answer';
+  };
+  $('complete').onchange=e=>{
+    if(e.target.checked) labDone.add(x.id);
+    else labDone.delete(x.id);
+    try {localStorage.setItem(progressKey,JSON.stringify([...labDone]));}
+    catch {$('storage').textContent='Saved for this session only.';}
+  };
+  function enableCopy(button,sample){
+    $(button).onclick=async e=>{
+      const b=e.currentTarget;
+      const el=$(sample);b.removeAttribute('aria-label');
+      try {await navigator.clipboard.writeText(el.textContent);b.textContent='Copied';}
+      catch {
+        const r=document.createRange();r.selectNodeContents(el);
+        const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected. Copy manually.';
+      }
+    };
+  }
+  if(x.code) enableCopy('copyCode','sample');
+  if(x.extra) enableCopy('copyExtra','extraCode');
+}
 const GiB=2**30;
 function kvModel({layers,heads,dim,bytes,seq,page,prefix,batch,budget,link}) {
   const unit=2*layers*heads*dim*bytes;
@@ -242,47 +484,151 @@ for(const [name,fn] of [['kvForm',drawKV],['warpForm',drawWarp]]) {
   $(name).addEventListener('reset',()=>setTimeout(fn,0));
   $(name).addEventListener('submit',e=>e.preventDefault());
 }
-function route() {
-  let [page,id]=location.hash.slice(1).split('/');
-  if(!['daily','course','notes','lab'].includes(page)) page='daily';
-  for(const p of ['daily','course','notes','lab']) $(p).hidden=p!==page;
+// Keep route fragments stable so saved notes, labs and dated briefs can be shared.
+let routeNumber=0;
+function goTo(el){
+  if(!el) return;
+  el.setAttribute('tabindex','-1');
+  el.focus({preventScroll:true});
+  el.scrollIntoView({block:'start'});
+}
+function startPage(){
+  $('content').focus({preventScroll:true});
+  window.scrollTo(0,0);
+}
+const pages={daily:'Inference Daily',course:'SGLang',vllm:'vLLM & Ray',notes:'Computer Systems',lab:'Labs'};
+function route(){
+  const ticket=++routeNumber;
+  let [page,id='',story]=location.hash.slice(1).split('/');
+  if(!Object.hasOwn(pages,page)) page='daily';
+  for(const k of Object.keys(pages)) $(k).hidden=k!==page;
   document.querySelectorAll('.top nav a').forEach(a=>{
     if(a.hash==='#'+page) a.setAttribute('aria-current','page');
     else a.removeAttribute('aria-current');
   });
-  if(page==='daily') renderIssue(id);
-  if(page==='notes') renderLesson(id);
-  if(page==='lab') {
-    const warp=id==='warp';
-    $('kvLab').hidden=warp; $('warpLab').hidden=!warp;
-    $('kvTab').setAttribute('aria-current',warp?'false':'page');
-    $('warpTab').setAttribute('aria-current',warp?'page':'false');
-    warp?drawWarp():drawKV();
+  const unit=unitMap.get(id);
+  let target=null,title=pages[page];
+  $('sgDetail').replaceChildren();
+  $('vllm').replaceChildren();
+  if(page==='daily'){
+    $('report').setAttribute('aria-busy','true');
+    renderIssue(id,story,ticket).finally(()=>{
+      if(ticket===routeNumber) $('report').setAttribute('aria-busy','false');
+    });
   }
-  const target = page==='course' && /^[0-5]$/.test(id) ? $('episode'+id) : null;
-  document.querySelectorAll('.episode').forEach(el=>el.classList.toggle('focus',el===target));
-  if(target) target.scrollIntoView({block:'center'});
-  else window.scrollTo(0,0);
+  if(page==='vllm'){
+    if(unit&&paths[unit.group].page===page){
+      renderUnit($('vllm'),unit);
+      title=unit.title;
+    } else {
+      renderPaths();
+      if(['ray','engine'].includes(id)) target=$('path-'+id);
+    }
+  }
+  if(page==='course'){
+    const lesson=unit?.group==='advanced';
+    $('sglang').hidden=lesson;
+    $('sgDetail').hidden=!lesson;
+    if(lesson){
+      renderUnit($('sgDetail'),unit);
+      title=unit.title;
+    }else{
+      $('advanced').innerHTML=trackList('advanced');
+      target=id==='advanced'?$('path-advanced'):/^[0-5]$/.test(id)?$('episode'+id):null;
+      document.querySelectorAll('.episode').forEach(el=>el.classList.toggle('focus',el===target));
+    }
+  }
+  if(page==='notes'){
+    const note=lessonMap.get(id);
+    $('library').hidden=!!note;
+    $('reader').hidden=!note;
+    if(note){renderLesson(id);title=note.title;}
+    else target=['books','gpu','guides'].includes(id)?$(id):$('unit-'+id);
+  }
+  if(page==='lab'){
+    const calc=['kv','warp'].includes(id), exercise=exerciseMap.get(id);
+    $('labIndex').hidden=calc||!!exercise;
+    $('exercise').hidden=!exercise;
+    $('calculators').hidden=!calc;
+    if(calc){
+      const warp=id==='warp';
+      $('kvLab').hidden=warp; $('warpLab').hidden=!warp;
+      $('kvTab').setAttribute('aria-current',warp?'false':'page');
+      $('warpTab').setAttribute('aria-current',warp?'page':'false');
+      warp?drawWarp():drawKV();
+      title=warp?'Warp access simulator':'KV cache calculator';
+    }else if(exercise){renderExercise(exercise);title=exercise.title;}
+    else labIndex(Object.hasOwn(tracks,id)?id:'');
+  }
+  document.title=title+' | Tianjing Zhang';
+  if(target) goTo(target);
+  else startPage();
 }
-// Keep deep links intact when keyboard users skip the navigation.
-document.querySelector('.skip').addEventListener('click', event => {
-  event.preventDefault();
-  $('content').focus({preventScroll:true});
-  $('content').scrollIntoView({block:'start'});
+const dialog=$('search'),query=$('query');
+const catalog=[];
+function entry(label,title,url,terms=''){
+  catalog.push({label,title,url,text:[title,label,terms].join(' ').toLowerCase()});
+}
+entry('Labs','KV cache calculator','#lab/kv','prefill memory transfer');
+entry('Labs','Warp access simulator','#lab/warp','memory stride sectors');
+entry('Computer Systems','Modern GPU Programming for ML Systems','#notes/gpu','mlc');
+entry('Courses','Ray on vLLM','#vllm/ray','Anyscale');
+entry('Courses','Building SGLang from Scratch','#course');
+for(const u of units) entry(paths[u.group].title,u.title,u.url,[u.lead,...u.body,u.trace,...u.refs.map(r=>r[0])].join(' '));
+series.forEach((s,i)=>entry('SGLang',s[3],'#course/'+i,s[5]));
+for(const n of lessonMap.values()) entry('Systems note',n.title,'#notes/'+n.id,n.concept);
+gpuChapters.forEach((c,i)=>entry('MLC',c.title,'#notes/'+chapterId(i),parts[c.part-1][0]));
+for(const b of books) entry('Book',b.title,'#notes/book-'+b.id,b.author+' '+b.subject);
+for(const x of examples) entry('Lab · '+tracks[x.track],x.title,'#lab/'+x.id,[x.task,x.context,...(x.problems||[])].join(' '));
+function match(){
+  const terms=query.value.trim().toLowerCase().split(/\s+/);
+  const list=catalog.filter(c=>terms.every(t=>c.text.includes(t)));
+  const rank=c=>terms.filter(t=>c.title.toLowerCase().includes(t)).length;
+  if(terms[0]) list.sort((a,b)=>rank(b)-rank(a));
+  dialog.querySelector('[role=status]').textContent=terms[0]?list.length+' result'+(list.length===1?'':'s'):'Quick links';
+  $('matches').scrollTop=0;
+  $('matches').innerHTML=list.slice(0,terms[0]?list.length:5).map(c=>
+    `<a href="${esc(c.url)}"><small>${esc(c.label)}</small>${esc(c.title)}</a>`).join('');
+}
+let indexedDay;
+function indexIssue(issue){
+  if(!issue?.communities||indexedDay===issue.date) return;
+  indexedDay=issue.date;
+  for(const g of issue.communities) for(const a of g.articles)
+    entry(g.project+' · '+dateLabel(issue.date),a.title,'#daily/'+issue.date+'/'+slug(a.id),
+      a.body+' '+a.implication+' '+a.refs.map(([name])=>name).join(' '));
+  if(dialog.open) match();
+}
+if(dialog.showModal){
+  $('find').hidden=false;
+  $('find').onclick=async()=>{
+    query.value=''; match(); dialog.showModal(); query.focus();
+    await issueReady;
+    if(!issueError && !indexedDay) readIssue(dates[0]).then(indexIssue).catch(()=>{});
+  };
+  dialog.querySelector('button').onclick=()=>dialog.close();
+  query.oninput=match;
+  query.onkeydown=e=>{
+    const first=$('matches').querySelector('a');
+    if(e.key==='Escape'&&!e.isComposing){e.preventDefault();dialog.close();return;}
+    if(e.key==='Enter'&&!e.isComposing){e.preventDefault();first?.click();}
+    if(e.key==='ArrowDown' && first){e.preventDefault();first.focus();}
+  };
+  dialog.onclick=e=>{
+    if(e.target.closest('a')&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey) dialog.close();
+    if(e.target===dialog){
+      const r=dialog.getBoundingClientRect();
+      if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) dialog.close();
+    }
+  };
+}
+document.addEventListener('click',e=>{
+  const link=e.target.closest('a[href^="#"]');
+  if(!link||e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey) return;
+  if(link.hash==='#content'){e.preventDefault();startPage();}
+  else if(link.hash===location.hash){e.preventDefault();route();}
 });
 renderCourse();
+renderLibrary();
 route();
-window.addEventListener('hashchange',route);
-fetch('issues.json',{cache:'no-cache'}).then(r=>{
-  if(!r.ok) throw new Error('No archive');
-  return r.json();
-}).then(data=>{
-  if(!Array.isArray(data)||!data.length) throw new Error('Empty archive');
-  dates=data.filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d));
-  if(!dates.length) throw new Error('No valid dates');
-  $('issueDate').innerHTML=dates.map((d,i)=>`<option value="${esc(d)}">${esc(d)}${i?'':' · Latest'}</option>`).join('');
-  renderIssue(location.hash.split('/')[1]);
-}).catch(()=>{
-  $('issueDate').innerHTML='<option>Unavailable</option>';
-  $('report').innerHTML='<p>The daily brief could not load. Refresh the page or check the <a href="issues.json">issue index</a>. The course, notes, and labs are still available.</p>';
-});
+window.addEventListener('hashchange',()=>{if(dialog.open) dialog.close();route();});

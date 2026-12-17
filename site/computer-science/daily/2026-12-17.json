@@ -1,204 +1,154 @@
 {
   "date": "2026-12-17",
-  "start": "2026-12-16 09:53",
-  "cutoff": "2026-12-17 09:53",
-  "scope": "We reviewed industry disclosures from 09:53 to 09:57 Beijing time on December 17. A check of the 35 minutes after the previous cutoff, from 09:18 to 09:53 on December 16, found no separate new events. China Mobile published its shortlist on December 15. We cover the December 16 reporting under earlier reports.",
-  "lead": "All 168 MW of new data halls at Lake Mariner in New York are now generating rent, bringing the campus total from 102 MW to 270 MW. AWS and STMicroelectronics have extended procurement commitments for AI cluster interconnects to the lasers that power them. Deliveries will depend on how quickly production scales.",
-  "lesson": {
-    "id": "warp",
-    "episode": 2,
-    "title": "Why do 48-thread blocks need two extra warps to move 192 FP32 values?",
-    "body": "Building SGLang from Scratch, episode 3, part I, chapter 3, §3.2. A grid consists of blocks. On a streaming multiprocessor (SM), consecutive thread IDs within each block form warps of 32. Threads left over in one block cannot join a warp in another. A CPU simulation of memory addresses shows that four 48-thread blocks need eight warps, while three 64-thread blocks need six. With aligned, contiguous reads, both configurations touch 24 sectors of 32 B each. The first averages just three sectors per load because the last warp of each block has only 16 active threads. A lower ratio alone does not establish a speedup.",
-    "task": "Save the example as warp.py and run python warp.py. The second warp’s ballot mask for even-numbered threads should change from 0x5555 to 0x55555555. Run ncu --kernel-name regex:probe --section LaunchStats --section Occupancy python warp.py to inspect block size, registers per thread and theoretical residency limits. Calculate the warp counts for 4 × 48 and 3 × 64 by hand. One SGLang v1.0.0 decode kernel organizes its grid by batch, head and KV split. For actual decoding, also check warps eligible to issue, inter-token latency and throughput at the target service level. GPU measurements are pending.",
-    "refs": [
-      [
-        "Chapter 3, §3.2",
-        "https://zero-to-sglang.datawhale.cc/eng/part1/Chapter3_Introduction_to_GPU.html"
-      ],
-      [
-        "CUDA scheduling",
-        "https://docs.nvidia.com/cuda/cuda-programming-guide/03-advanced/advanced-kernel-programming.html"
-      ],
-      [
-        "Warp vote functions",
-        "https://docs.nvidia.com/cuda/cuda-programming-guide/05-appendices/cpp-language-extensions.html"
-      ],
-      [
-        "Nsight Compute",
-        "https://docs.nvidia.com/nsight-compute/ProfilingGuide/"
-      ],
-      [
-        "SGLang v1.0.0 source",
-        "https://github.com/sgl-project/sglang/blob/v1.0.0/python/sglang/kernels/ops/attention/decode_attention.py#L444-L505"
-      ],
-      [
-        "SGLang paper",
-        "https://arxiv.org/abs/2312.07104"
-      ]
-    ]
-  },
-  "events": [
+  "cutoff": "2026-12-17 21:00",
+  "lead": "A smaller cache in vLLM, a prefill memory trade-off in SGLang and a Strata experiment on DGX Spark.",
+  "communities": [
     {
-      "kind": "New today",
-      "tag": "Commercial deployment",
-      "company": "TeraWulf / Fluidstack / Anthropic",
-      "title": "Lake Mariner starts billing for 168 MW across four new halls",
-      "date": "2026-12-16",
-      "fact": "Confirmed · On December 16, TeraWulf said all four 42 MW halls at CB-4 in New York were operational and generating rent. Fluidstack leases the halls to support Anthropic. Rent-bearing critical IT capacity at the campus rose from 102 MW in the third quarter to 270 MW. TeraWulf expects 438 MW by the end of the first quarter of 2027 if CB-5 opens on schedule.",
-      "impact": "The power and data halls are ready, and the tenant is paying rent. The sooner equipment arrives and the cluster passes acceptance tests, the less idle capacity costs per productive GPU-hour. TeraWulf did not disclose the number of active accelerators, the training and inference split or utilization.",
-      "refs": [
-        [
-          "TeraWulf delivery announcement",
-          "https://investors.terawulf.com/news-events/press-releases/detail/151/terawulf-delivers-168-mw-ai-data-center-at-lake-mariner-increasing-average-annual-run-rate-lease-revenue-to-approximately-500-million"
-        ],
-        [
-          "Third-quarter results",
-          "https://www.sec.gov/Archives/edgar/data/1083301/000162828026071306/terawulfq32026investorpr.htm"
-        ]
+      "project": "vLLM",
+      "articles": [
+        {
+          "id": "dense-mla",
+          "status": "Merged",
+          "title": "A smaller KV cache for dense MLA",
+          "body": "On supported Blackwell GPUs, the new FlashInfer path packs the latent vector into NVFP4 and keeps the rotary components in FP8. Each layer saves 224 bytes per token.",
+          "implication": "Check for CUDA 13.4 or later, FlashInfer 0.7.4 or later and the Cake kernel sources. The standard wheel omits those sources.",
+          "refs": [
+            [
+              "PR #63203",
+              "https://github.com/vllm-project/vllm/pull/63203"
+            ],
+            [
+              "Setup guide",
+              "https://github.com/vllm-project/vllm/blob/124544149d2b97548cbac09ded95dbe51da9255f/docs/features/quantization/quantized_kvcache.md#nvfp4-kv-cache-for-dense-mla"
+            ]
+          ],
+          "chart": {
+            "label": "KV per token per layer",
+            "unit": "B",
+            "rows": [
+              [
+                "FP8",
+                576
+              ],
+              [
+                "NVFP4",
+                352
+              ]
+            ]
+          }
+        },
+        {
+          "id": "lora",
+          "status": "Merged",
+          "title": "LoRA gains depend on batch size",
+          "body": "For batches of up to 128 tokens, vLLM now overlaps LoRA work with the base matrix multiplication by default. On four GB200 GPUs, the contributor measured an 11.3% throughput gain at one request and 0.8% at 256 concurrent requests.",
+          "implication": "Test at your usual concurrency. The 128-token limit counts tokens across the batch.",
+          "refs": [
+            [
+              "PR #74600",
+              "https://github.com/vllm-project/vllm/pull/74600"
+            ]
+          ]
+        }
       ]
     },
     {
-      "kind": "New today",
-      "tag": "Data center optics",
-      "company": "AWS / STMicroelectronics",
-      "title": "AWS secures a multiyear supply agreement for continuous-wave lasers",
-      "date": "2026-12-16",
-      "fact": "Confirmed · On December 16, STMicroelectronics announced a second multiyear, multibillion-dollar agreement with AWS. It covers indium phosphide continuous-wave lasers for optical links in AI data centers. A warrant issued on December 15 covers up to 13.6 million shares and vests in stages, largely as AWS pays for purchases. ST also reached an agreement with Almae covering technology licenses, R&D staff and existing capacity. It plans to expand manufacturing in Tours, France.",
-      "impact": "Securing light sources for optical engines in advance may reduce delays as AWS expands clusters. Estimating cost per port still requires laser yields, delivery volumes and module designs. The filing redacts the purchase payment thresholds, so the warrant share count cannot establish order volume.",
-      "refs": [
-        [
-          "STMicroelectronics Form 6-K",
-          "https://www.sec.gov/Archives/edgar/data/932787/000094787126001106/ss7174419_6k-2.htm"
-        ],
-        [
-          "Warrant agreement",
-          "https://www.sec.gov/Archives/edgar/data/932787/000094787126001106/ss7174419_ex0401.htm"
-        ],
-        [
-          "Almae and expansion plans",
-          "https://www.globenewswire.com/news-release/2026/12/16/3422336/0/en/stmicroelectronics-acquires-laser-capabilities-from-almae-and-unveils-st-lumiere-the-industry-s-most-comprehensive-semiconductor-technology-platform-to-tackle-the-ai-infrastructure.html"
-        ]
+      "project": "SGLang",
+      "articles": [
+        {
+          "id": "prefill",
+          "status": "Merged",
+          "title": "Reusing a buffer cuts peak memory",
+          "body": "The DeepSeek V4.1 prefill indexer now reuses the score buffer in its PyTorch fallback. In the largest synthetic H200 test, scores matched exactly. The operation took 2.63 ms, up from 2.47 ms.",
+          "implication": "Measure both peak memory and time to first token on long prompts. The test isolates one operation.",
+          "refs": [
+            [
+              "PR #56180",
+              "https://github.com/sgl-project/sglang/pull/56180"
+            ]
+          ],
+          "chart": {
+            "label": "Peak allocation on H200",
+            "unit": "MiB",
+            "rows": [
+              [
+                "Before",
+                3072
+              ],
+              [
+                "After",
+                1072
+              ]
+            ]
+          }
+        },
+        {
+          "id": "dspine",
+          "status": "Merged",
+          "title": "Similar scores, different token sequences",
+          "body": "SGLang added DSpine speculative decoding. In a two-GPU test of a backport, greedy decoding on GSM8K ran 2.37× as fast. The model answered one fewer question correctly, yet 697 of 1,319 output sequences changed.",
+          "implication": "If exact output matters, compare the tokens as well as the task score.",
+          "refs": [
+            [
+              "PR #47359",
+              "https://github.com/sgl-project/sglang/pull/47359"
+            ]
+          ]
+        }
       ]
     },
     {
-      "kind": "New today",
-      "tag": "Advanced process nodes",
-      "company": "TSMC",
-      "title": "TSMC orders equipment for a $22.6 billion Texas 2 nm fab",
-      "date": "2026-12-17",
-      "fact": "Confirmed · On December 17, TSMC said it had begun the process of acquiring land in Brazos County, Texas. It has ordered custom equipment and long-lead facility components from several suppliers. TSMC estimates total capital spending at about $22.6 billion. It gave no volume production date or monthly capacity figure.",
-      "impact": "Equipment and facility procurement has begun. Suppliers will face delivery requirements first. GPU and custom ASIC designers still depend on the production ramp, yields and customer qualification. The total project budget cannot be counted as equipment orders for this year or as committed AI wafer capacity.",
-      "refs": [
-        [
-          "TSMC announcement",
-          "https://pr.tsmc.com/english/news/3364"
-        ],
-        [
-          "Central News Agency, 08:14",
-          "https://www.cna.com.tw/news/afe/202612170022.aspx"
-        ]
-      ]
-    },
-    {
-      "kind": "New today",
-      "tag": "HBM and advanced packaging",
-      "company": "Samsung Electronics",
-      "title": "Samsung plans three Texas fabs for advanced logic and HBM base dies",
-      "date": "2026-12-16",
-      "fact": "Company plans · Public reports on December 16, US Eastern time, put Samsung’s revised Texas semiconductor investment plan at up to $133 billion, up from over $37 billion. Roughly $75 billion would go to three new fabs in Taylor for 2 nm and more advanced logic processes, HBM logic base dies and advanced packaging support. Samsung’s website gives no initial publication time. Reuters says the statement was dated December 15.",
-      "impact": "The base die is one component of an HBM stack. Finished HBM supply also depends on memory dies, stacking yields and customer qualification. The 2027 volume production target applies to the existing first fab. That target does not extend to the three proposed fabs. There is little reason yet to raise near-term HBM shipment estimates.",
-      "refs": [
-        [
-          "Samsung statement",
-          "https://semiconductor.samsung.com/sas/local-news/samsung-electronics-to-expand-advanced-semiconductor-manufacturing-investment-in-texas-to-us133-billion/"
-        ],
-        [
-          "Yonhap publication time",
-          "https://en.yna.co.kr/view/AEN20261217000351315"
-        ],
-        [
-          "Reuters, Dec 16",
-          "https://www.investing.com/news/stock-market-news/samsung-to-increase-chips-investment-in-texas-to-133-billion-5090564"
-        ]
-      ]
-    },
-    {
-      "kind": "Earlier reports",
-      "tag": "Chinese AI accelerators",
-      "company": "China Mobile",
-      "title": "China Mobile shortlists seven bidders for 52,160 accelerators",
-      "date": "2026-12-15",
-      "fact": "Tender update · Bids opened on December 14, and China Mobile published its shortlist on December 15. Its second round of supernode procurement calls for 52,160 accelerator cards, up from 20,480 in the first. Caixin reported that all seven shortlisted suppliers are Ascend systems partners. Using bid prices and proposed award shares, Securities Times estimated the second round at about RMB 26.656 billion before tax. The final contract value is still pending.",
-      "impact": "Dividing estimated system cost by card count yields about RMB 511,000 per card in the second round and RMB 569,300 in the first. Bundled equipment may differ, so these averages cannot establish a price cut on individual cards. Actual capacity for sale depends on firm orders, systems and network acceptance, and model compatibility. No evidence directly links this round to the possible diversion of GPU orders discussed in the previous issue.",
-      "refs": [
-        [
-          "Copy of tender notice",
-          "https://m.bidcenter.com.cn/news-4-460144269.html"
-        ],
-        [
-          "Securities Times estimate, Dec 15",
-          "https://www.stcn.com/article/detail/4382635.html"
-        ],
-        [
-          "Caixin, Dec 16",
-          "https://companies.caixin.com/2026-12-16/102516073.html"
-        ]
+      "project": "Strata",
+      "articles": [
+        {
+          "id": "qwen4",
+          "status": "Proposal",
+          "title": "A smaller draft vocabulary on GB10",
+          "body": "A contributor tested a smaller first-pass vocabulary and a kernel scheduling change for Qwen4 on one DGX Spark. Median decode speed rose 5.5% on a coding prompt and 5.4% on a travel prompt.",
+          "implication": "Both prompts were short. Test longer inputs and concurrent requests before changing defaults.",
+          "refs": [
+            [
+              "Issue #10072",
+              "https://github.com/Niko1221/Strata/issues/10072"
+            ],
+            [
+              "Test patch",
+              "https://github.com/InB4DevOps/Strata/commit/a197d84edfa47b2efae9672566fab018b4378fa4"
+            ]
+          ],
+          "chart": {
+            "label": "Decode on the coding prompt",
+            "unit": "tok/s",
+            "rows": [
+              [
+                "Stock",
+                102.44
+              ],
+              [
+                "Patch",
+                108.11
+              ]
+            ]
+          }
+        },
+        {
+          "id": "amd",
+          "status": "User report",
+          "title": "Prefill and decode tell different stories",
+          "body": "On an RX 7900 XT, Strata 0.2.33 reports twice the prefill throughput of 0.2.32 for a 16K prompt. A user comparing 0.2.33 with 0.2.31 at roughly 80K tokens saw decoding fall from 158.3 to 46.4 tokens per second.",
+          "implication": "Match the versions and context lengths, then time prefill and decode separately.",
+          "refs": [
+            [
+              "v0.2.33",
+              "https://github.com/Niko1221/Strata/releases/tag/v0.2.33"
+            ],
+            [
+              "Issue #10080",
+              "https://github.com/Niko1221/Strata/issues/10080"
+            ]
+          ]
+        }
       ]
     }
-  ],
-  "watch": [
-    {
-      "text": "Data halls and financing · Watch for a CB-5 delivery update on TeraWulf’s December 17 call at 21:00 Beijing time. The company has priced $5.25 billion in notes for a separate campus, Justified in Kentucky. Closing is expected on December 28, subject to conditions. At the full principal amount and an annual contribution rate of 1.6875%, Anthropic’s estimated share of interest would be $88.59 million a year. Check the final closing terms.",
-      "refs": [
-        [
-          "Conference call",
-          "https://www.globenewswire.com/news-release/2026/12/16/3423166/0/en/terawulf-schedules-update-conference-call.html"
-        ],
-        [
-          "Kentucky project notes",
-          "https://www.globenewswire.com/news-release/2026/12/16/3423162/0/en/terawulf-inc-announces-pricing-of-5-25-billion-of-senior-secured-notes-to-finance-justified-data-campus.html"
-        ]
-      ]
-    },
-    {
-      "text": "HBM and packaging · Listen for HBM4 volume shipments and customer qualifications on Micron’s earnings call at 05:30 Beijing time on December 18. UMC and Silicon Box announced validation of panel-level integration on December 16. Watch for the first customers to enter volume production and report yields.",
-      "refs": [
-        [
-          "Micron earnings call",
-          "https://investors.micron.com/events-and-presentations/event-details/2026/Microns-First-Quarter-2027-Financial-Call/default.aspx"
-        ],
-        [
-          "UMC technology announcement",
-          "https://www.umc.com/en/News/press_release/Content/technology_related/20261216"
-        ]
-      ]
-    },
-    {
-      "text": "Procurement in China · The public notice period for the shortlist is expected to end at 00:00 on December 19. Track final award shares, order quantities and customer acceptance. Manufacturers have yet to give a restart date for the reported pause in GPU shipments to China covered in the previous issue.",
-      "refs": [
-        [
-          "Notice period",
-          "https://m.bidcenter.com.cn/news-4-460144269.html"
-        ],
-        [
-          "Caixin follow-up",
-          "https://companies.caixin.com/2026-12-16/102516223.html"
-        ]
-      ]
-    },
-    {
-      "text": "GPUs and custom ASICs · Reuters reported on December 16 that SpaceX and Broadcom were developing a chip for terrestrial data centers. Neither company has confirmed the report. SpaceX signed a master equipment lease on December 1 covering up to about $51.3 billion in GPU cluster and equipment purchases. Watch for design sign-off, tape-out and any changes to existing GPU lease commitments in subsequent filings.",
-      "refs": [
-        [
-          "Reuters report",
-          "https://www.investing.com/news/stock-market-news/exclusivespacex-developing-inhouse-ai-chip-with-broadcom-sources-say-5090932"
-        ],
-        [
-          "SpaceX Form 8-K, Dec 4",
-          "https://www.sec.gov/Archives/edgar/data/1181412/000162828026077444/spcx-20261201.htm"
-        ]
-      ]
-    }
-  ],
-  "gap": "We could not obtain the full bids from China Mobile’s procurement platform. We checked a copy of the public notice against two news reports. Samsung’s statement and the news coverage carry different dates, so we used the verifiable US Eastern publication date. We found no new evidence of finished HBM qualification, packaging yields in volume production or how SpaceX would divide chip workloads between training and inference."
+  ]
 }

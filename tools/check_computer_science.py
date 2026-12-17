@@ -1,0 +1,140 @@
+"""Check the Computer Science issue index and daily JSON files offline."""
+import json
+import math
+import re
+import sys
+from datetime import date, datetime
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+
+ROOT = Path(__file__).resolve().parents[1] / "site" / "computer-science"
+PROJECTS = {
+    "vLLM": ("vllm-project/vllm", "vllm.ai"),
+    "SGLang": ("sgl-project/sglang", "sglang.io"),
+    "Strata": ("niko1221/strata", None),
+}
+SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def fields(obj, names, where):
+    require(isinstance(obj, dict), f"{where} must be an object")
+    for name in names.split():
+        value = obj.get(name)
+        require(isinstance(value, str) and value.strip(), f"{where}.{name} needs text")
+
+
+def day(value):
+    require(isinstance(value, str) and date.fromisoformat(value).isoformat() == value,
+            f"Expected a YYYY-MM-DD date, got {value!r}")
+    return value
+
+
+def references(obj, where, project=None):
+    require(isinstance(obj, dict), f"{where} must be an object")
+    refs = obj.get("refs")
+    require(isinstance(refs, list), f"{where}.refs must be an array")
+    primary = False
+    for pair in refs:
+        require(isinstance(pair, list) and len(pair) == 2 and
+                all(isinstance(s, str) and s.strip() for s in pair),
+                f"{where}.refs needs [label, URL] pairs")
+        url = pair[1]
+        parts = urlsplit(url)
+        require(url.startswith("https://") and parts.hostname and parts.username is None
+                and parts.port != 0
+                and not re.search(r"[\s\\\x00-\x1f\x7f]", url), f"{where} has unsafe URL {url!r}")
+        if project:
+            repo, domain = PROJECTS[project]
+            host, path = parts.hostname, unquote(parts.path).lower().strip("/")
+            if parts.port in (None, 443) and ".." not in path.split("/"):
+                primary |= (host == "github.com" and (path == repo or path.startswith(repo + "/")))
+                primary |= bool(domain and (host == domain or host.endswith("." + domain)))
+    if project:
+        require(primary, f"{where} needs a primary {project} reference")
+
+
+def community_issue(data):
+    groups = data.get("communities")
+    require(isinstance(groups, list) and groups, "Include at least one project")
+    seen = set()
+    ids = {p.lower() for p in PROJECTS}
+    for group in groups:
+        fields(group, "project", "community")
+        project = group["project"]
+        require(project in PROJECTS and project not in seen, f"Unknown or repeated project {project}")
+        seen.add(project)
+        articles = group.get("articles")
+        require(isinstance(articles, list), f"{project}.articles must be an array")
+        for i, item in enumerate(articles):
+            where = f"{project}.articles[{i}]"
+            fields(item, "id status title body implication", where)
+            slug = item["id"]
+            require(SLUG.fullmatch(slug) and slug not in ids, f"{where} has invalid or repeated ID {slug!r}")
+            ids.add(slug)
+            references(item, where, project)
+            if "chart" in item:
+                chart = item["chart"]
+                fields(chart, "label unit", where + ".chart")
+                rows = chart.get("rows")
+                require(isinstance(rows, list) and rows, f"{where}.chart needs rows")
+                for row in rows:
+                    require(isinstance(row, list) and len(row) == 2 and
+                            isinstance(row[0], str) and row[0].strip() and
+                            type(row[1]) in (int, float) and math.isfinite(row[1]) and row[1] >= 0,
+                            f"{where}.chart needs [label, nonnegative number] rows")
+                require(any(value for _, value in rows), f"{where}.chart needs a positive scale")
+
+
+def legacy_issue(data):
+    events = data.get("events")
+    require(isinstance(events, list) and events, "Missing archived events")
+    for i, event in enumerate(events):
+        where = f"events[{i}]"
+        fields(event, "company date title fact impact", where)
+        day(event["date"])
+        references(event, where)
+        require(event["refs"], f"{where} needs a source")
+    watch = data.get("watch", [])
+    require(isinstance(watch, list), "watch must be an array")
+    for i, entry in enumerate(watch):
+        references(entry, f"watch[{i}]")
+    if data.get("lesson") is not None:
+        lesson = data["lesson"]
+        fields(lesson, "id", "lesson")
+        require(SLUG.fullmatch(lesson["id"]), "Invalid lesson ID")
+        references(lesson, "lesson")
+
+
+def check(root=ROOT):
+    path = root / "issues.json"
+    try:
+        dates = json.loads(path.read_text(encoding="utf-8"))
+        require(isinstance(dates, list) and dates, "Expected a nonempty date array")
+        require(dates == sorted({day(d) for d in dates}, reverse=True), "Dates must be unique and newest first")
+        files = {p.stem for p in (root / "daily").glob("*.json")}
+        require(set(dates) == files, f"Index and daily files differ at {sorted(set(dates) ^ files)}")
+        for stamp in dates:
+            path = root / "daily" / f"{stamp}.json"
+            data = json.loads(path.read_text(encoding="utf-8"))
+            fields(data, "date cutoff lead", "issue")
+            require(data["date"] == stamp, "Issue date must match its filename")
+            datetime.strptime(data["cutoff"], "%Y-%m-%d %H:%M")
+            if stamp < "2026-12-17":
+                legacy_issue(data)
+            else:
+                community_issue(data)
+        return len(dates)
+    except (OSError, ValueError, OverflowError) as error:
+        raise ValueError(f"{path}: {error}") from error
+
+
+if __name__ == "__main__":
+    try:
+        print(f"Checked {check()} Computer Science issues.")
+    except ValueError as error:
+        sys.exit(str(error))
