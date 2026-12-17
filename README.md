@@ -24,6 +24,8 @@ Run `node tools/homepage-previews.cjs` with Sharp 0.35.5 available to regenerate
 
 The two paper figures have `-240` and `-360` variants and the two story images have `-640`, `-960` and `-1280` variants next to the originals; the page picks one through `srcset`. The Kīlauea photo also has a `-1644` variant, which stands in for the 2200px original in its `srcset`; the original stays in the tree as the source of the variants. `site/assets/og-card.jpg` is the 1200×630 link-preview card and `site/apple-touch-icon.png` the home-screen icon; both are drawn from the page's own name, role and palette.
 
+Gallery video players use a 960×540 H.264 file (`-inline.mp4`) and link to the original HD file. When replacing a clip, update both sources, the HD and fallback links, the poster, and their fingerprints together. Preserve the AAC stream, chapter markers and original timestamps. Keep the MP4 index at the front for progressive playback and verify that the inline and original files have the same duration and audio stream checksum. Keep Gallery players at `preload="none"` so visiting the page or viewing a poster does not download the recording.
+
 ## Editorial sources
 
 See [sources and image provenance](docs/sources.md). Career information came from the user's supplied LinkedIn profile text; publication authorship and metadata were checked against primary records. Preprints remain labeled as preprints. The profile photo came from the matching public Google Scholar account. Private account analytics and personal email addresses are excluded.

@@ -15,7 +15,7 @@
   <meta name="author" content="Tianjing Zhang">
   <link rel="stylesheet" href="styles.css?v=26068d03e3ba">
   <link rel="stylesheet" href="proposal.css?v=5cd11093100b">
-  <link rel="stylesheet" href="workspace-feature.css?v=63937d12a4b8">
+  <link rel="stylesheet" href="workspace-feature.css?v=355bd48874b8">
   <script src="demo-motion.js?v=d5e5db2a8eb6" defer></script>
   <script src="site-music.js?v=e4abe060f899" defer></script>
   <script src="site-navigation.js?v=1c71858d0c22" defer></script>
@@ -338,17 +338,19 @@
             <div class="recording-pair">
               <div>
                 <video controls playsinline preload="none" loading="lazy" poster="assets/gallery/a-few-songs-i-sang-poster.webp?v=137c8bcb4c14" width="1920" height="1080" aria-label="Three-song selection of vocal recordings" data-gallery-recording>
+                  <source src="assets/gallery/a-few-songs-i-sang-inline.mp4?v=5b6bc008c37c" type="video/mp4">
                   <source src="assets/gallery/a-few-songs-i-sang.mp4?v=74242aa3674b" type="video/mp4">
                   <a href="assets/gallery/a-few-songs-i-sang.mp4?v=74242aa3674b">Watch the first selection</a>
                 </video>
-                <p><span>Three songs</span> <time datetime="PT2M47S">2:47</time></p>
+                <p><span>Three songs</span> <span class="recording-info"><time datetime="PT2M47S">2:47</time> <a class="original-video" href="assets/gallery/a-few-songs-i-sang.mp4?v=74242aa3674b" aria-label="Watch three songs in 1080p">1080p</a></span></p>
               </div>
               <div>
                 <video controls playsinline preload="none" loading="lazy" poster="assets/gallery/a-few-songs-i-sang-more-poster.webp?v=a373a461a0ca" width="1920" height="1080" aria-label="Seven-song selection of vocal recordings" data-gallery-recording>
+                  <source src="assets/gallery/a-few-songs-i-sang-more-inline.mp4?v=9ab8c2d9f650" type="video/mp4">
                   <source src="assets/gallery/a-few-songs-i-sang-more.mp4?v=698491388193" type="video/mp4">
                   <a href="assets/gallery/a-few-songs-i-sang-more.mp4?v=698491388193">Watch the second selection</a>
                 </video>
-                <p><span>Seven songs · Original music videos</span> <time datetime="PT4M58S">4:58</time></p>
+                <p><span>Seven songs · Original music videos</span> <span class="recording-info"><time datetime="PT4M58S">4:58</time> <a class="original-video" href="assets/gallery/a-few-songs-i-sang-more.mp4?v=698491388193" aria-label="Watch seven songs in 1080p">1080p</a></span></p>
               </div>
             </div>
           </figure>
@@ -396,17 +398,18 @@
           </figure>
           <figure id="saturn">
             <video controls playsinline preload="none" loading="lazy" poster="assets/gallery/saturn-poster.webp?v=a7a711fc80fc" width="1280" height="720" aria-label="Vintage Japanese commercials playing on the television at Saturn">
+              <source src="assets/gallery/saturn-inline.mp4?v=007ede450908" type="video/mp4">
               <source src="assets/gallery/saturn.mp4" type="video/mp4">
               <a href="assets/gallery/saturn.mp4">Watch the Saturn clip</a>
             </video>
             <figcaption>
-              <strong>The sofa at Saturn</strong>
+              <div class="clip-title"><strong>The sofa at Saturn</strong> <a class="original-video" href="assets/gallery/saturn.mp4" aria-label="Watch Saturn in 720p">720p</a></div>
               <p>My friend Water Zhou from NVIDIA and I love Saturn (三吨), a café by day and a bar after dark. The sofa at its new location faces a TV that plays old commercials from Japan’s boom years every day. It’s a good spot to let your mind wander.</p>
             </figcaption>
           </figure>
           <figure class="gallery-feature" id="liede">
             <figcaption>
-              <strong>A coffee stop in Liede</strong>
+              <div class="clip-title"><strong>A coffee stop in Liede</strong> <a class="original-video" href="assets/gallery/liede-cafe.mp4" aria-label="Watch Liede in 720p">720p</a></div>
               <p>Yu Xiaoka (与小咖) has banyan trees overhead and a view of the Liede waterfront. I often walk over to sit for a while, or ask a friend to join me for a coffee and a catch-up.</p>
             </figcaption>
             <div class="gallery-media">
@@ -425,6 +428,7 @@
                 </picture>
               </a>
               <video controls playsinline preload="none" loading="lazy" poster="assets/gallery/liede-cafe-poster.webp?v=a26dc7858979" width="1280" height="720" aria-label="A pan across the café terrace in Liede">
+                <source src="assets/gallery/liede-cafe-inline.mp4?v=42a2afd3a0ca" type="video/mp4">
                 <source src="assets/gallery/liede-cafe.mp4" type="video/mp4">
                 <a href="assets/gallery/liede-cafe.mp4">Watch the Liede café clip</a>
               </video>

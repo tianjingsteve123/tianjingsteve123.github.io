@@ -173,6 +173,30 @@
   .story-summary .story-image { grid-row: 1; }
 }
 
+/* sizes="auto" applies size containment. Reserve the full portrait frame. */
+.gallery-portraits img { aspect-ratio: 3 / 4; }
+
+/* Keep the original file within reach without covering the video controls. */
+.clip-title, .recording-info {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.recording-info { flex: none; }
+.recording-pair p { text-wrap: pretty; }
+.gallery-grid .original-video {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  margin-block: -8px;
+  color: var(--accent);
+  font: 600 var(--fs-meta)/1.45 var(--mono);
+  text-underline-offset: 3px;
+}
+
 /* A native dialog keeps focus inside the search while it is open. */
 html:has(#search[open]) { overflow: hidden; }
 #search {
