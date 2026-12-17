@@ -222,11 +222,10 @@ def render_issue(issue, current, previous=None):
 
 
 def courses():
-    catalog = (f'<a class="btn" href="{BASE}course/">Browse all lessons →</a>'
-               if (SITE/"course/index.html").is_file() else "")
-    body = f'''<div id="courses"><header class="course-heading"><h1>Digital Biology Open Course</h1><p>Created by Tianjing Zhang</p>{catalog}</header>
-<div id="current-course"><section class="course-entry"><div><h2>Digital Biology course</h2></div>
-<a class="btn" href="{BASE}course/lessons/current.html">Read the current lesson</a></section></div>
+    body = f'''<div id="courses"><header class="course-heading">
+<div><h1>Digital Biology Open Course</h1><p>Created by Tianjing Zhang</p></div>
+<a class="btn" href="{BASE}course/">Browse all lessons →</a></header>
+<div id="current-course"></div>
 <section class="studies" id="research" aria-labelledby="workspace-heading" tabindex="-1">
 <h2 id="workspace-heading">Computational studies</h2>
 <div class="study-list">

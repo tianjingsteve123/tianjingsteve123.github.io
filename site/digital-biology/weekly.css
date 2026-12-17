@@ -49,7 +49,7 @@ h1 {font:500 clamp(2.4rem,4vw,3.6rem)/1.05 var(--serif);letter-spacing:-.046em}
 a.date {display:inline-flex;min-height:1.6rem;text-decoration-color:#adc3ba}
 a.date:hover {text-decoration-color:currentColor}
 .page-courses:has(#reader:not([hidden])) .foot {display:none}
-.date,.cover h2,.course-kicker,.past-lessons h3 {font:600 .78rem/1.5 var(--mono);letter-spacing:.072em;text-transform:uppercase;color:var(--leaf)}
+.date,.cover h2,.course-kicker {font:600 .78rem/1.5 var(--mono);letter-spacing:.072em;text-transform:uppercase;color:var(--leaf)}
 .edition,.track {display:grid;grid-template-columns:minmax(0, .95fr) minmax(0,1.05fr);gap:var(--gap)}
 .edition {align-items:end;margin-bottom:1.6rem}
 .edition h1 {margin-top:.4rem}
@@ -59,9 +59,13 @@ a.date:hover {text-decoration-color:currentColor}
 .jump a[aria-current],.jump a:hover {color:var(--leaf);border-bottom-color:currentColor}
 .jump span {font:500 .76rem var(--mono);letter-spacing:.04em}
 .jump .jump-top {margin-left:auto;font-size:.86rem}
-@media (min-height:34rem) {
+@media (min-height:20rem) and (min-width:19rem) {
   .jump {position:sticky;top:0}
   html:has(.jump) {scroll-padding-top:4.1rem}
+}
+@media(max-height:34rem) {
+  .jump a {padding-block:.35rem}
+  html:has(.jump) {scroll-padding-top:3rem}
 }
 .track {padding:2rem 0 2.5rem;align-items:start}
 .track+.track {border-top:1px solid #91aaa0;padding-top:2.5rem}
@@ -106,17 +110,14 @@ a.date:hover {text-decoration-color:currentColor}
 .course-entry h2 {font:500 clamp(1.75rem,2.8vw,2.35rem)/1.14 var(--serif);letter-spacing:-.028em;margin:.6rem 0}
 .course-entry .lesson-objective {margin-top:1rem;max-width:64ch;color:var(--ink);font-size:1.025rem}
 .lesson-actions {display:grid;text-align:center;gap:.58rem}
-.past-lessons small {font-size:.9rem;padding:.32rem 0}
-.past-lessons {margin-top:1.35rem}
-.past-lessons a {display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem 1rem;justify-content:space-between}
-.past-lessons a {padding:.45rem 0;font-weight:540}
-.past-lessons small {font-weight:400;color:var(--sub)}
+.course-heading {display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.course-heading .btn {flex-shrink:0}
+.lesson-actions a {font-weight:600;display:inline-flex;min-height:2.75rem;align-items:center}
 .studies {border-top:1px solid #a5bbb3;margin-top:1.8rem;padding-top:1.65rem;overflow-wrap:anywhere}
 .studies h2 {font:500 clamp(1.65rem,2.4vw,2rem)/1.18 var(--serif);letter-spacing:-.03em}
 .study-list {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.3rem 2.4rem;margin-top:1.1rem}
 .study-list article {display:flex;flex-direction:column}
 .study-list article>a {margin-top:auto;padding-top:1rem}
-.course-heading .btn {margin-top:1rem}
 .study-list h3,.study-list article>a {font:610 1.08rem/1.4 var(--sans);letter-spacing:-.01em}
 .study-list p {margin-top:.55rem}
 .study-list img {width:100%;height:auto;display:block;margin-bottom:.8rem;border-radius:var(--radius);border:1px solid var(--rule)}
@@ -170,7 +171,7 @@ html:has(#search[open]) {overflow:hidden}
   .date,.cover h2 {font-size:.72rem}
   .dek {font-size:.975rem}
   .jump span {display:none}
-  .jump .jump-top {margin:0;min-width:1.6rem;justify-content:center;font-size:1.05rem;line-height:1}
+  .jump .jump-top {margin:0;min-width:2.5rem;justify-content:center;font-size:1.05rem;line-height:1}
   .jump {justify-content:space-between;gap:.38rem;flex-wrap:wrap}
   .jump a {font-size:clamp(.8rem,3.75vw,.94rem);padding:.75rem 0}
   .cover {padding:1.1rem 1.2rem;min-height:8.9rem;gap:1.15rem}
@@ -185,6 +186,7 @@ html:has(#search[open]) {overflow:hidden}
   .refs {gap:.12rem .7rem}
   .nav a {font-size:.84rem}
   .jump a {font-size:.78rem}
+  .jump .jump-top {min-width:2rem}
 }
 @media(forced-colors:active) {
   .cover,.track,#find {border:1px solid CanvasText}

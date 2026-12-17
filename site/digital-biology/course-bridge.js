@@ -41,16 +41,10 @@ window.CourseBridge = (() => {
   }
   function summary() {
     const row = manifest?.current;
-    if (!row) return '<section class="course-entry course-entry-pending"><div><h2>Digital Biology course</h2><p>' +
-      (error || 'Loading the lesson…') + '</p></div><a class="btn" href="/digital-biology/course/lessons/current.html">Open full lesson</a></section>';
-    const earlier = manifest.lessons.filter(item => item.href !== row.href);
-    const list = earlier.length && !document.querySelector('.course-heading a[href="/digital-biology/course/"]') ? '<nav class="past-lessons" aria-label="Earlier lessons"><h3>Earlier lessons</h3>' +
-      earlier.map(item => '<a href="' + escape(link(item)) + '">' + escape(item.title) +
-        '<small>' + escape(item.date + ' · ' + item.estimated_minutes + ' min') + '</small></a>').join('') + '</nav>' : '';
+    if (!row) return error ? '<p role="status">The latest lesson is unavailable. Browse the course library above.</p>' : '';
     return '<section class="course-entry"><div><span class="course-kicker">' + label(row) + '</span><h2>' +
       escape(row.title) + '</h2><p>' + escape(metadata(row)) + '</p><p class="lesson-objective">' +
-      escape(row.objective) + '</p></div><div class="lesson-actions"><a class="btn primary" href="#lab/lesson">Read lesson</a>' +
-      '</div></section>' + list;
+      escape(row.objective) + '</p></div><div class="lesson-actions"><a href="#lab/lesson">Read this lesson →</a></div></section>';
   }
   function panel() {
     const row = current();
@@ -59,7 +53,7 @@ window.CourseBridge = (() => {
     const options = manifest.lessons.map(item => '<option value="' + escape(item.href) + '" ' +
       (item.href === row.href ? 'selected' : '') + '>' + escape(item.date + ' · ' + item.title) + '</option>').join('');
     return '<section class="course-reading"><div class="course-toolbar"><label>Lesson<select id="course-lesson-select">' + options +
-      '</select></label><a class="btn" href="' + escape(row.href === manifest.current.href ? '/digital-biology/course/lessons/current.html' : link(row)) + '" target="_blank" rel="noopener">Open full lesson ↗</a></div>' +
+      '</select></label><a class="btn" href="' + escape(link(row)) + '" target="_blank" rel="noopener">Open full lesson ↗</a></div>' +
       '<p class="course-version">' + escape(metadata(row)) + '</p><p id="course-load-status" role="status">Checking the lesson…</p>' +
       '<iframe id="course-frame" title="' + escape(row.title) + '" data-lesson-href="' + escape(row.href) +
       '" hidden sandbox="allow-scripts allow-same-origin allow-downloads allow-popups allow-popups-to-escape-sandbox"></iframe></section>';
