@@ -2,81 +2,81 @@
   "date": "2026-12-14",
   "start": "2026-12-07 09:44",
   "cutoff": "2026-12-14 09:44",
-  "scope": "首次核查，回溯 7 日。过去 24 小时的起点为 12 月 13 日 09:44。",
-  "lead": "博通三款 XPU 已向三家客户批量交付。部分园区施工仍取决于融资进度，计算芯片出货与集群可用时间可能相差数月。",
+  "scope": "This first issue covers seven days. The 24-hour window began at 09:44 on December 13.",
+  "lead": "Broadcom is shipping three XPUs in volume to three customers. Some data center projects still depend on financing, so months can pass between chip delivery and the day a cluster comes online.",
   "lesson": null,
   "events": [
     {
-      "kind": "当日新增",
-      "tag": "融资",
+      "kind": "New today",
+      "tag": "Financing",
       "company": "Financial Times",
-      "title": "芯片抵押融资累计规模达 2,320 亿美元",
+      "title": "Chip-backed financing reaches $232 billion",
       "date": "2026-12-13",
-      "fact": "媒体统计 · 英国《金融时报》汇总以芯片为抵押的累计融资，北京时间 12 月 14 日 05:00 刊发。",
-      "impact": "累计融资包含跨期交易。观察新集群交付应跟踪贷款实际提款和设备验收，不能将总额当成本周采购。",
+      "fact": "Media tally · The Financial Times added up financing deals secured by chips. It published its findings at 05:00 Beijing time on December 14.",
+      "impact": "The total spans multiple reporting periods. To gauge when new clusters will come online, track loan drawdowns and equipment acceptance. The cumulative figure says little about purchases this week.",
       "refs": [
         [
-          "FT 原文（可能需订阅）",
+          "Financial Times (subscription may be required)",
           "https://www.ft.com/content/f8922b91-410c-4b73-beb6-da307d53bbb7"
         ]
       ]
     },
     {
-      "kind": "较早补录",
+      "kind": "Earlier reports",
       "tag": "GPU / ASIC",
       "company": "Broadcom",
-      "title": "博通三款 XPU 已批量交付",
+      "title": "Broadcom ships three XPUs in volume",
       "date": "2026-12-09",
-      "fact": "已确认 · 2026 财年第四季度 AI 半导体收入 223 亿美元，三款 XPU 向三家客户批量交付。公司指引 · 预计 2027 财年 AI 半导体收入将达 1,250 亿美元，前值 1,150 亿美元。",
-      "impact": "客户定制芯片已通过部分规模化部署门槛。AI 半导体收入也含网络器件。下一季关注第四家客户交付进度。",
+      "fact": "Reported results · Broadcom posted $22.3 billion in AI semiconductor revenue for the fourth quarter of fiscal 2026 and shipped three XPUs in volume to three customers. Guidance · The company raised its fiscal 2027 AI semiconductor revenue forecast from $115 billion to $125 billion.",
+      "impact": "Custom chips have cleared some of the hurdles to deployment at scale. The revenue figure also includes networking components. Next quarter, watch for shipments to a fourth customer.",
       "refs": [
         [
-          "SEC 业绩公告",
+          "Earnings release filed with the SEC",
           "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089/avgo-11012026x8kxex99.htm"
         ]
       ]
     },
     {
-      "kind": "较早补录",
-      "tag": "云部署",
+      "kind": "Earlier reports",
+      "tag": "Cloud deployment",
       "company": "Nscale",
-      "title": "Nscale Monarch 园区部分施工暂停",
+      "title": "Nscale pauses parts of its Monarch buildout",
       "date": "2026-12-09",
-      "fact": "公司回应 · 融资尚未全部落实，公司预计 2027 年第一季度融资完成后将恢复相关工作。",
-      "impact": "签约到计算资源可用仍需融资、上电及验收。需以实际复工时间更新交付假设。",
+      "fact": "Company statement · Nscale has yet to secure all the financing it needs. It expects work to resume once financing closes in the first quarter of 2027.",
+      "impact": "Even after a contract is signed, financing, power and acceptance testing all affect when customers can use the compute capacity. Revisit delivery estimates when construction resumes.",
       "refs": [
         [
-          "当地媒体转述公司声明",
+          "WSAZ on Nscale’s statement",
           "https://www.wsaz.com/2026/12/09/work-temporarily-pausing-stages-data-center-site/"
         ]
       ]
     },
     {
-      "kind": "较早补录",
-      "tag": "光互连",
+      "kind": "Earlier reports",
+      "tag": "Optical interconnects",
       "company": "Ciena",
-      "title": "Ciena 新签两份上游供应协议",
+      "title": "Ciena signs two new supply agreements",
       "date": "2026-12-10",
-      "fact": "已确认 · 公司披露 109 亿美元在手订单，并为两份新增供应协议投入 3.6 亿美元。",
-      "impact": "上游锁量可能缓解交付约束，同时占用现金。下一季度跟踪在手订单转收入，不能全部归为 AI 光互连。",
+      "fact": "Reported results · Ciena disclosed a $10.9 billion order backlog and committed $360 million to two new supplier agreements.",
+      "impact": "Reserving supply may ease delivery constraints, but it ties up cash. Next quarter, track how much of the backlog converts to revenue. Only part of it may relate to optical links for AI.",
       "refs": [
         [
-          "Ciena 财报电话会",
+          "Ciena earnings call",
           "https://s25.q4cdn.com/550667411/files/doc_financials/2026/q4/Ciena-Fiscal-Q4-2026-and-Year-End-Financial-Results-Call.pdf"
         ]
       ]
     },
     {
-      "kind": "较早补录",
+      "kind": "Earlier reports",
       "tag": "HBM",
       "company": "Counterpoint Research",
-      "title": "三季度 HBM 收入份额有了新估算",
+      "title": "New estimates of third-quarter HBM revenue share",
       "date": "2026-12-10",
-      "fact": "市场估算 · Counterpoint 估计 2026 年第三季度 SK 海力士、三星和美光分别占 HBM 收入的 44%、35% 和 21%。",
-      "impact": "收入份额还受代际与售价影响。需按客户认证、出货位元和实际售价区分供应量与产品组合变化。",
+      "fact": "Market estimate · Counterpoint puts SK hynix, Samsung and Micron at 44%, 35% and 21% of HBM revenue, respectively, in the third quarter of 2026.",
+      "impact": "Chip generation and selling price both affect revenue share. Customer qualifications, bits shipped and realized prices can help distinguish changes in supply from shifts in product mix.",
       "refs": [
         [
-          "Counterpoint 原始统计",
+          "Counterpoint Research data",
           "https://counterpointresearch.com/en/insights/global-dram-and-hbm-market-share"
         ]
       ]
@@ -84,14 +84,14 @@
   ],
   "watch": [
     {
-      "text": "先进封装 · TOPPAN 已决定新加坡 AST 的 FC-BGA 二期扩线。公司目标为一期 2026 年底量产、二期 2028 财年投产，后续核对客户认证与量产公告。",
+      "text": "Advanced packaging · TOPPAN has approved a second phase of FC-BGA expansion at AST in Singapore. It aims to start volume production in phase one by the end of 2026 and bring phase two online in fiscal 2028. Watch for customer qualification and production announcements.",
       "refs": [
         [
-          "12 月 8 日公司公告",
+          "TOPPAN announcement, Dec 8",
           "https://www.holdings.toppan.com/ja/news/2026/12/newsrelease261208_1.html"
         ]
       ]
     }
   ],
-  "gap": "Nscale 融资交割时间未确认。HBM 收入份额采用研究机构估算。"
+  "gap": "Nscale has yet to confirm when financing will close. The HBM revenue shares are research estimates."
 }

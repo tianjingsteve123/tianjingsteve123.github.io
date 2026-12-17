@@ -1,110 +1,110 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#f6f7f9">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
-  <title>Computer Science · 算力与推理 | Tianjing Zhang</title>
-  <meta name="description" content="全球 AI 算力产业日报与 SGLang 推理课程。模拟 KV 缓存、显存分配、Warp 合并访存与 PD 分离的传输成本。">
+  <title>Computer Science · AI Infrastructure and Inference | Tianjing Zhang</title>
+  <meta name="description" content="Follow the AI infrastructure industry, learn how SGLang serves models, and explore KV cache memory, prefill and decode transfers, and warp memory access in interactive labs.">
   <link rel="canonical" href="https://tianjingsteve123.github.io/computer-science/">
   <link rel="icon" href="../favicon.svg?v=0617cb65e856">
-  <link rel="stylesheet" href="style.css?v=3b42df9f8b2e">
-  <script defer src="lessons-gpu.js?v=d809dde25372"></script>
-  <script defer src="lessons-infer.js?v=ccc1f89853f2"></script>
-  <script defer src="app.js?v=3b8a31792ddd"></script>
+  <link rel="stylesheet" href="style.css?v=9f729040d1f2">
+  <script defer src="lessons-gpu.js?v=332bdfe9d22c"></script>
+  <script defer src="lessons-infer.js?v=7bde169711c3"></script>
+  <script defer src="app.js?v=7d16bf586e09"></script>
 </head>
 <body>
-  <a class="skip" href="#content">跳至主要内容</a>
+  <a class="skip" href="#content">Skip to content</a>
   <header class="mast">
     <div class="wrap top">
       <a class="brand" href="#daily"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="6" fill="#154bca"/><path d="M6 9h9M6 16h20M6 23h9M19 9h7M19 23h7" stroke="white" stroke-width="3"/></svg>Computer Science</a>
-      <nav aria-label="工作台">
-        <a href="#daily">算力日报</a><a href="#course">SGLang 课程</a><a href="#notes">工程精读</a><a href="#lab">实验室</a>
+      <nav aria-label="Workspace">
+        <a href="#daily">Daily brief</a><a href="#course">SGLang</a><a href="#notes">Notes</a><a href="#lab">Labs</a>
       </nav>
-      <a class="parent" href="/" lang="en">Tianjing Zhang ↗</a>
+      <a class="parent" href="/">Tianjing Zhang ↗</a>
     </div>
   </header>
   <main class="wrap" id="content" tabindex="-1">
-    <noscript>请启用 JavaScript 以阅读日报和使用计算器。也可直接打开<a href="issues.json">日报日期目录</a>与<a href="https://zero-to-sglang.datawhale.cc/ch/">SGLang 教材</a>。</noscript>
+    <noscript>Enable JavaScript to read the daily brief and use the labs. You can also browse the <a href="issues.json">issue index</a> or the <a href="https://zero-to-sglang.datawhale.cc/eng/">SGLang textbook</a>.</noscript>
     <section id="daily">
       <div class="heading">
-        <div><div class="kicker">01 / INDUSTRY BRIEF</div><h1>全球 AI 算力日报</h1></div>
-        <label class="archive">往期日报 <select id="issueDate" aria-label="切换日报日期"><option>正在读取</option></select></label>
+        <div><div class="kicker">01 / INDUSTRY BRIEF</div><h1>AI Infrastructure Daily</h1></div>
+        <label class="archive">Issue <select id="issueDate" aria-label="Issue date"><option>Loading…</option></select></label>
       </div>
-      <div id="report" aria-live="polite">正在载入公开资料…</div>
+      <div id="report" aria-live="polite">Loading the daily brief…</div>
     </section>
     <section id="course" hidden>
       <div class="heading">
-        <div><div class="kicker">02 / ZERO TO SGLANG</div><h1>从零手搓 SGLang</h1></div>
-        <div class="counter" id="progress"></div>
+        <div><div class="kicker">02 / ZERO TO SGLANG</div><h1>Building SGLang from Scratch</h1></div>
+        <div class="counter" id="progress" role="status"></div>
       </div>
-      <p class="lead">跟着 SGLang_Official 的六集课程搭起推理服务，把同一条请求从分词追到 GPU，再从性能数据定位问题。</p>
+      <p class="lead">Set up an inference server, trace a request from the tokenizer to the GPU, and use performance data to find bottlenecks.</p>
       <div class="sources">
-        <a href="https://www.bilibili.com/video/BV1Dg4w6tExD/">B 站视频入口 ↗</a>
-        <a href="https://space.bilibili.com/3707049376484212">官方频道 ↗</a>
-        <a href="https://zero-to-sglang.datawhale.cc/ch/">Datawhale × RadixArk 教材 ↗</a>
-        <a href="https://github.com/datawhalechina/zero-to-sglang/blob/main/README_zh.md">课程仓库 ↗</a>
+        <a href="https://www.bilibili.com/video/BV1Dg4w6tExD/">Bilibili videos (in Chinese) ↗</a>
+        <a href="https://space.bilibili.com/3707049376484212">SGLang_Official ↗</a>
+        <a href="https://zero-to-sglang.datawhale.cc/eng/">Datawhale × RadixArk textbook ↗</a>
+        <a href="https://github.com/datawhalechina/zero-to-sglang">Course repository ↗</a>
       </div>
-      <p class="meta">共 1 小时 35 分 40 秒 · 按官方投稿列表排序，每集链接到配套教材。勾选仅保存在当前浏览器。</p>
+      <p class="meta">Six episodes · 1 hr 35 min 40 sec · English readings follow the original video sequence. Progress is saved in this browser only.</p>
       <div id="episodes"></div>
     </section>
     <section id="notes" hidden>
-      <div class="heading"><div><div class="kicker">03 / SYSTEMS NOTEBOOK</div><h1>工程精读</h1></div><a class="link" href="#lab">打开实验室 →</a></div>
-      <div class="reader"><aside id="toc" aria-label="章节目录"></aside><article id="chapter"></article></div>
+      <div class="heading"><div><div class="kicker">03 / SYSTEMS NOTEBOOK</div><h1>Systems notes</h1></div><a class="link" href="#lab">Open labs →</a></div>
+      <div class="reader"><aside id="toc" aria-label="Table of contents"></aside><article id="chapter"></article></div>
     </section>
     <section id="lab" hidden>
-      <div class="heading"><div><div class="kicker">04 / INTERACTIVE LAB</div><h1>从字节到算力</h1></div>
-        <div class="switch"><a href="#lab/kv" id="kvTab">KV 与 PD</a><a href="#lab/warp" id="warpTab">Warp 访存</a></div>
+      <div class="heading"><div><div class="kicker">04 / INTERACTIVE LAB</div><h1>GPU memory and inference</h1></div>
+        <div class="switch"><a href="#lab/kv" id="kvTab">KV cache</a><a href="#lab/warp" id="warpTab">Warp access</a></div>
       </div>
       <section id="kvLab" aria-labelledby="kvTitle">
-        <h2 id="kvTitle">一段上下文，要占多少显存？</h2>
-        <p class="lead">切换 KV 头数，比较 MHA、GQA 与 MQA。再改变公共前缀，观察物理页、剩余显存与跨机传输的变化。</p>
+        <h2 id="kvTitle">How much GPU memory does a prompt need?</h2>
+        <p class="lead">Compare MHA, GQA, and MQA by changing the number of KV heads. Adjust the shared prefix to see which pages can be reused and how much data still has to move between servers.</p>
         <div class="two">
           <form id="kvForm" class="panel">
-            <div class="row"><h3>模型与负载</h3><button type="reset">恢复示例</button></div>
+            <div class="row"><h3>Model and workload</h3><button type="reset">Reset</button></div>
             <div class="controls">
-              <label>注意力形式<select name="heads"><option value="32">MHA · 32 头</option><option value="8" selected>GQA · 8 头</option><option value="1">MQA · 1 头</option></select></label>
-              <label>KV 元素精度<select name="bytes"><option value="2">BF16 / FP16</option><option value="1">FP8</option></select></label>
-              <label>层数<input name="layers" type="number" min="1" max="512" value="32" required></label>
-              <label>每头维度<input name="dim" type="number" min="1" max="1024" value="128" required></label>
-              <label>每请求 token 数<input name="seq" type="number" min="1" max="4194304" value="8192" required></label>
-              <label>并发请求数<input name="batch" type="number" min="1" max="1024" value="8" required></label>
-              <label>每页 token 数<select name="page"><option>1</option><option selected>16</option><option>32</option><option>64</option><option>128</option></select></label>
-              <label>公共前缀 token 数<input name="prefix" type="number" min="0" max="8192" value="0" required></label>
-              <label>可用 KV 预算 (GiB)<input name="budget" type="number" min="0.1" max="32768" step="any" value="32" required></label>
-              <label>有效带宽 (GB/s)<input name="link" type="number" min="0.01" max="10000" step="any" value="50" required></label>
+              <label>Attention · KV heads<select name="heads"><option value="32">MHA · 32</option><option value="8" selected>GQA · 8</option><option value="1">MQA · 1</option></select></label>
+              <label>KV precision<select name="bytes"><option value="2">BF16 / FP16</option><option value="1">FP8</option></select></label>
+              <label>Layers<input name="layers" type="number" min="1" max="512" value="32" required></label>
+              <label>Head dimension<input name="dim" type="number" min="1" max="1024" value="128" required></label>
+              <label>Tokens per request<input name="seq" type="number" min="1" max="4194304" value="8192" required></label>
+              <label>Concurrent requests<input name="batch" type="number" min="1" max="1024" value="8" required></label>
+              <label>Tokens per page<select name="page"><option>1</option><option selected>16</option><option>32</option><option>64</option><option>128</option></select></label>
+              <label>Shared prefix (tokens)<input name="prefix" type="number" min="0" max="8192" value="0" required></label>
+              <label>KV budget (GiB)<input name="budget" type="number" min="0.1" max="32768" step="any" value="32" required></label>
+              <label>Link bandwidth (GB/s)<input name="link" type="number" min="0.01" max="10000" step="any" value="50" required></label>
             </div>
           </form>
           <div id="kvOut" aria-live="polite"></div>
         </div>
         <div class="explain">
-          <h3>计算边界</h3>
-          <p>按稠密自注意力、32 个查询头、各层相同配置估算整模型 KV。每 token 的字节数为 2 × 层数 × KV 头数 × 头维度 × 元素字节数，系数 2 表示 K 和 V。预算已扣除权重和工作区。未计块表、量化参数、张量并行复制或分片、滑动窗口及 MLA。</p>
-          <p>仅共享完整且一致的前缀页，分叉后的尾页由各请求独占。PD 模型假设目的端无缓存，传输单请求全部有效 KV。1 GiB = 2³⁰ B，1 GB/s = 10⁹ B/s。链路带宽与 HBM 带宽要分别测量。实际首 token 延迟还受排队、握手、计算重叠及首 token 发送时机影响。</p>
-          <div class="sources"><a href="#notes/kv">KV 推导 →</a><a href="#notes/paged">页表 →</a><a href="#notes/radix">前缀复用 →</a><a href="#notes/pd">PD 验证 →</a></div>
+          <h3>How the estimate works</h3>
+          <p>The model assumes dense self-attention, 32 query heads, and the same configuration in every layer. Each token uses 2 × layers × KV heads × head dimension × bytes per element. The factor of two accounts for keys and values. Enter the memory left after weights and workspace allocations. The estimate excludes block tables, quantization metadata, tensor parallel replication or sharding, sliding windows, and multi-head latent attention (MLA).</p>
+          <p>Requests share only full, identical prefix pages. Each request owns its remaining pages. With prefill and decode on separate servers, the estimate assumes an empty destination cache and transfers all valid KV data for one request. Measure link and HBM bandwidth separately. Here 1 GiB = 2³⁰ B and 1 GB/s = 10⁹ B/s. Queuing, handshakes, overlap with computation, and when the server sends the first token all affect time to first token.</p>
+          <div class="sources"><a href="#notes/kv">KV math →</a><a href="#notes/paged">Page tables →</a><a href="#notes/radix">Prefix reuse →</a><a href="#notes/pd">Prefill and decode →</a></div>
         </div>
       </section>
       <section id="warpLab" aria-labelledby="warpTitle" hidden>
-        <h2 id="warpTitle">一个 warp 的 32 次读取，覆盖几个扇区？</h2>
-        <p class="lead">每个活跃线程读一个 FP32。改变步长与起点，观察同一条全局加载指令怎样分布到 32 B 扇区。</p>
+        <h2 id="warpTitle">How many sectors does one warp touch?</h2>
+        <p class="lead">Each active lane reads one FP32 value. Change the stride or starting address to see how a single global load spans 32-byte sectors.</p>
         <form id="warpForm" class="panel row">
-          <label>步长 (FP32)<select name="stride"><option>1</option><option>2</option><option>4</option><option>8</option><option>16</option></select></label>
-          <label>首地址偏移 (B)<select name="offset"><option>0</option><option>4</option><option>8</option><option>16</option><option>28</option></select></label>
-          <label>活跃线程数 <output id="activeN">32</output><input name="active" type="range" min="1" max="32" value="32"></label>
-          <button type="reset">恢复示例</button>
+          <label>Stride (FP32 elements)<select name="stride"><option>1</option><option>2</option><option>4</option><option>8</option><option>16</option></select></label>
+          <label>Start offset (bytes)<select name="offset"><option>0</option><option>4</option><option>8</option><option>16</option><option>28</option></select></label>
+          <label>Active lanes <span id="activeN" aria-hidden="true">32</span><input name="active" type="range" min="1" max="32" value="32"></label>
+          <button type="reset">Reset</button>
         </form>
         <div id="warpOut" aria-live="polite"></div>
         <div class="explain">
-          <h3>继续向下追踪</h3>
-          <p>对齐基地址加上 4 × 步长 × lane 编号，再加上偏移，得到每个线程的字节地址。将地址除以 32 向下取整，相同编号只计一次。模型适用于计算能力 6.0 及以上的常见合并访存规则，忽略编译器向量化与重放。</p>
-          <p>这里数的是指令请求触及的扇区。L1、L2 命中和相邻 warp 的重复读取都会影响 HBM 实际流量。用 Nsight Compute 对照全局加载 sectors/request、L2 命中率和 DRAM 读字节，再决定是否调整数据布局。</p>
-          <div class="sources"><a href="#notes/warp">调度 →</a><a href="#notes/hbm">访存实验 →</a><a href="#notes/tensor">矩阵计算 →</a><a href="#notes/profile">性能归因 →</a></div>
+          <h3>From addresses to memory traffic</h3>
+          <p>Each lane reads at the aligned base address + offset + 4 × stride × lane ID. Divide each byte address by 32, round down, and count distinct sector IDs. This model uses the usual coalescing rules for compute capability 6.0 and later. It ignores compiler vectorization and instruction replay.</p>
+          <p>The count measures sectors touched by the instruction. L1 and L2 hits and reuse across neighboring warps affect actual HBM traffic. Before changing the data layout, compare global load sectors per request, L2 hit rate, and DRAM bytes read in Nsight Compute.</p>
+          <div class="sources"><a href="#notes/warp">Scheduling →</a><a href="#notes/hbm">Memory access →</a><a href="#notes/tensor">Matrix operations →</a><a href="#notes/profile">Profiling →</a></div>
         </div>
       </section>
     </section>
   </main>
-  <footer class="wrap row"><span>© Tianjing Zhang · Computer Science</span><a href="/">返回个人主页 ↗</a></footer>
+  <footer class="wrap row"><span>© Tianjing Zhang · Computer Science</span><a href="/">Back to my homepage ↗</a></footer>
 </body>
 </html>

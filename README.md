@@ -28,6 +28,12 @@ See [sources and image provenance](docs/sources.md). Career information came fro
 
 The Kīlauea essay remains in its separate repository. Its existing English and Chinese URLs are linked from the homepage.
 
+## Computer Science workspace
+
+Publish English briefs in `site/computer-science/daily/YYYY-MM-DD.json` and prepend each date to `issues.json`. Follow the existing issue schema. Use `New today` or `Earlier reports` for each event’s `kind`, keep Beijing time for reporting windows, and preserve publisher dates and primary source URLs. Match a lesson’s `id` to a systems note and its zero-based `episode` to the course. Use `null` if there is no lesson. Check that every event and its sources appear at `/computer-science/#daily/YYYY-MM-DD` before publishing.
+
+Refresh asset fingerprints in `site/computer-science/index.html` when scripts or styles change. Preserve note IDs, episode order, and the existing browser progress key so saved links and course progress survive updates.
+
 ## Digital biology demos
 
 - [RFdiffusion4 / RFD4-Proteina](https://tianjingsteve123.github.io/demos/rfd4/): an interactive replay of six backbone designs from a scaled-down reference model trained on synthetic geometry. The original Chinese viewer is copied from the public `digital-bio` project with its MIT licence.

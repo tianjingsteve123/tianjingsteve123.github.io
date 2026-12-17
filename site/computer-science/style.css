@@ -2,7 +2,7 @@
 :root {
   --blue:#194dc6; --deep:#10244a; --ink:#12203b; --sub:#56667d; --line:#d5dee9;
   --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
-  font:16px/1.76 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  font:16px/1.76 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   color:var(--ink); background:#f6f7f9; -webkit-text-size-adjust:100%;
 }
 body,h1,h2,h3,p,dl,dd,pre { margin:0 }
@@ -31,7 +31,7 @@ input[type=range] { min-height:40px; width:100% }
 .brand { gap:11px; color:var(--ink); font-weight:730; font-size:22px; letter-spacing:-.035em; white-space:nowrap }
 .top nav { gap:clamp(18px,2.8vw,36px); align-self:stretch }
 .top nav a,.parent { color:var(--sub); font-size:15px; font-weight:540; display:flex; align-items:center; white-space:nowrap }
-.top nav a { border-block:3px solid transparent }
+.top nav a { min-height:44px; border-block:3px solid transparent }
 .top nav a[aria-current=page] { color:var(--blue); border-bottom-color:var(--blue); font-weight:700 }
 .top a:hover { color:var(--blue); text-decoration:none }
 .parent { margin-left:auto; min-height:44px }
@@ -41,15 +41,16 @@ main.wrap { padding:clamp(28px,4vw,54px) 0 70px; min-height:80vh; outline:none; 
 .kicker,.counter,.number,.stamp,.sectionTitle span { font:600 13px/1.5 var(--mono); letter-spacing:.06em; color:var(--blue); font-variant-numeric:tabular-nums }
 .kicker { margin-bottom:8px; letter-spacing:.12em }
 .archive { gap:12px; padding-bottom:4px }
-.archive select { font:600 15px var(--mono); color:var(--deep) }
+.archive select { font:600 16px var(--mono); color:var(--deep) }
 .lead { color:#324663; font-size:clamp(17px,1.8vw,20px); line-height:1.75; max-width:54em; margin-bottom:12px }
 .meta,.stamp { color:var(--sub); font-size:14px }
 .stamp { letter-spacing:0; font-weight:400; white-space:nowrap }
 .dailyLesson { border-radius:14px; background:white; margin:30px 0 16px; display:grid; grid-template-columns:1.8fr 1fr; border:1px solid var(--line); overflow:hidden }
 .lessonCopy { padding:clamp(24px,3.2vw,40px); align-self:center }
 .lessonCopy p { margin-top:12px }
-.task { color:#354b66 }
-.task b { color:var(--blue) }
+.task { margin-top:12px; color:#354b66 }
+.task summary { color:var(--blue); font-weight:600; padding:5px 0 }
+.task p { margin-top:4px }
 .sources { flex-wrap:wrap; gap:8px 20px; margin:16px 0; font-size:14px; color:var(--sub) }
 .sources a { display:inline-block; font-weight:600; padding:4px 0 }
 .sources:last-child { margin-bottom:0 }
@@ -66,7 +67,15 @@ main.wrap { padding:clamp(28px,4vw,54px) 0 70px; min-height:80vh; outline:none; 
 #miniCells i { border-radius:2px; background:#385587; height:22px }
 #miniCells i.on { background:#6de9d2 }
 .mini label { color:#e2ebff; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap }
-.mini select { background:#193b76; border-color:#6f8cbe; color:white; font-size:15px }
+.mini select { background-color:#193b76; border-color:#6f8cbe; color:white; font-size:16px }
+@media (forced-colors: none) {
+  select {
+    appearance:none; -webkit-appearance:none; padding-right:32px;
+    background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);
+    background-position:right 16px center,right 11px center;
+    background-repeat:no-repeat; background-size:5px 5px;
+  }
+}
 .mini a { color:#8af0dc; font-size:14px; font-weight:600 }
 .digest { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:clamp(26px,4vw,60px) }
 .sectionTitle { margin:34px 0 0; gap:12px; padding-bottom:17px; border-bottom:2px solid var(--ink); font-size:23px }
@@ -88,7 +97,7 @@ main.wrap { padding:clamp(28px,4vw,54px) 0 70px; min-height:80vh; outline:none; 
 .watch summary { font-weight:700 }
 .watch details p { color:var(--sub); margin-top:10px; font-size:14px }
 #episodes { margin-top:30px; border-top:2px solid var(--ink) }
-.episode { display:grid; align-items:start; grid-template-columns:135px 1fr 74px; gap:22px; padding:28px 12px; border-bottom:1px solid var(--line) }
+.episode { display:grid; align-items:start; grid-template-columns:135px minmax(0,1fr) auto; gap:22px; padding:28px 12px; border-bottom:1px solid var(--line) }
 .episode.focus { background:#e7f0ff }
 .episode h2 { font-size:22px }
 .episode p { margin:8px 0; color:var(--sub) }
@@ -103,6 +112,7 @@ main.wrap { padding:clamp(28px,4vw,54px) 0 70px; min-height:80vh; outline:none; 
 .contents span { font-family:var(--mono); color:var(--blue) }
 .contents a[aria-current=page],.contents a:hover { background:#e4edff; color:#143fa2; text-decoration:none }
 .smallToc { display:none }
+.smallToc select { width:100%; text-overflow:ellipsis }
 #chapter,.panel,.explain { background:#fff; padding:clamp(22px,3vw,40px); border:1px solid var(--line); border-radius:12px; min-width:0 }
 #chapter p { margin-top:10px; line-height:1.95 }
 #chapter h3 { margin:25px 0 10px }
@@ -111,6 +121,7 @@ main.wrap { padding:clamp(28px,4vw,54px) 0 70px; min-height:80vh; outline:none; 
 .code { border-radius:9px; margin-top:20px; overflow:hidden }
 .code .row { padding:10px 16px; border-bottom:1px solid #30538c; font-size:13px; color:#bcd1fb }
 .code button { color:white; background:none; border-color:#6486bd; font-size:14px; padding:6px 12px; min-height:36px }
+.switch a:focus-visible, pre:focus-visible { outline-offset:-3px }
 pre { overflow:auto; max-height:38em; padding:18px; tab-size:4 }
 code { font:14px/1.7 var(--mono) }
 .switch { border:1px solid var(--line); border-radius:8px; overflow:hidden; background:white }
@@ -119,7 +130,7 @@ code { font:14px/1.7 var(--mono) }
 #lab h2 { margin:28px 0 10px }
 .two,#warpOut { display:grid; grid-template-columns:1fr 1fr; gap:20px; align-items:start; margin-top:24px }
 .controls,.result dl { display:grid; gap:18px; grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:20px }
-.controls label { min-width:0 }
+.controls label { min-width:0; align-content:end }
 .panel button { font-size:14px }
 .explain { margin-top:20px }
 .explain p,.flow p { margin-top:10px; color:#3d4e68 }
@@ -175,7 +186,7 @@ footer.wrap { padding:24px 0 42px; font-size:14px; color:var(--sub) }
   .lessonCopy,.mini,.panel,#chapter,.explain,.result { padding:20px }
   .sector { font-size:12px; grid-template-columns:30px repeat(8,1fr); gap:3px }
   .controls,.result dl { gap:14px 10px }
-  .controls input,.controls select { width:100%; padding-inline:7px }
+  .controls input,.controls select { width:100%; padding-left:7px }
   .sources { gap:6px 15px }
   .archive { padding-bottom:0 }
   #warpForm label { flex:1 1 40% }

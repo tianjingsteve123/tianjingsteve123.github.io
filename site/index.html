@@ -14,7 +14,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="author" content="Tianjing Zhang">
   <link rel="stylesheet" href="styles.css?v=26068d03e3ba">
-  <link rel="stylesheet" href="proposal.css?v=3bd27c7848fc">
+  <link rel="stylesheet" href="proposal.css?v=5cd11093100b">
   <link rel="stylesheet" href="workspace-feature.css?v=25c4a93597ac">
   <script src="demo-motion.js?v=71fa95d994c3" defer></script>
   <script src="site-music.js?v=e4abe060f899" defer></script>
@@ -83,7 +83,7 @@
             <a href="https://www.linkedin.com/in/tianjing-z-steve/">LinkedIn</a>
             <a href="https://scholar.google.com/citations?user=bsWjq1UAAAAJ&amp;hl=en">Google Scholar</a>
             <a href="https://github.com/tianjingsteve123">GitHub</a>
-            <a href="/computer-science/" hreflang="zh-CN">Computer Science</a>
+            <a href="/computer-science/" hreflang="en">Computer Science</a>
           </div>
         </div>
       </section>
@@ -92,11 +92,11 @@
         <div class="workspace-home-heading">
           <div>
             <h2 id="cs-title">Computer Science</h2>
-            <p class="workspace-home-description">Daily reporting on AI infrastructure, hands-on SGLang lessons, and interactive labs for GPU memory and inference. Written in Chinese.</p>
+            <p class="workspace-home-description">Daily reporting on AI infrastructure, hands-on SGLang lessons, and interactive labs for GPU memory and inference.</p>
           </div>
-          <a class="workspace-home-cta" href="/computer-science/" aria-label="Open workspace — Computer Science" hreflang="zh-CN">Open workspace <span aria-hidden="true">→</span></a>
+          <a class="workspace-home-cta" href="/computer-science/" aria-label="Open workspace — Computer Science" hreflang="en">Open workspace <span aria-hidden="true">→</span></a>
         </div>
-        <a class="workspace-home-image" href="/computer-science/#lab/kv" aria-describedby="cs-values cs-settings" hreflang="zh-CN">
+        <a class="workspace-home-image" href="/computer-science/#lab/kv" aria-describedby="cs-values cs-settings" hreflang="en">
           <svg width="100%" viewBox="0 0 680 310" role="img" aria-labelledby="cs-graphic" xmlns="http://www.w3.org/2000/svg">
             <title id="cs-graphic">KV cache per request at 8,192 tokens for three attention configurations</title>
             <rect width="680" height="310" fill="#10244a"/>
@@ -392,7 +392,11 @@
         <div class="section-content">
           <div class="research-feature">
             <h3>What medical technology can reveal</h3>
-            <p>In the MATCH study, which I helped coordinate, we used three aligned MRI views to examine the same spot in a carotid plaque. In light-chain amyloidosis, we found an association between the degree of heart muscle shortening with each beat and patient survival. In an early COVID-19 case, chest CT revealed air between the lungs, an easily missed complication.</p>
+            <p>How much can a clinician infer from an image? In an early <a href="research/imaging-notes/#pneumomediastinum">COVID-19 case</a>, CT images showed air between the lungs and up into the neck. They couldn’t tell us when the leak began.</p>
+            <p>How we acquire an image shapes what we see. In <a href="research/imaging-notes/#match">MATCH</a>, which I helped coordinate, three aligned MRI contrasts let us compare the same spot in a carotid plaque. In <a href="research/imaging-notes/#qiss">calcified leg arteries</a>, noncontrast MRI revealed an open channel that calcium obscured on CT. Even the scanner’s timing mattered. In <a href="research/imaging-notes/#atrial-fibrillation">atrial fibrillation</a>, adjusting the recovery interval shifted mean myocardial T1 by 42 milliseconds.</p>
+            <p>Cardiac MRI also picked up subtler changes. <a href="research/imaging-notes/#extracellular-volume">People with diabetes</a> had a higher average extracellular volume fraction in heart muscle than controls, even when no focal lesion was visible. In <a href="research/imaging-notes/#amyloidosis">light-chain amyloidosis</a>, less circumferential shortening of the left ventricle was associated with higher mortality.</p>
+            <p>We used software to map the extent of <a href="research/imaging-notes/#pulmonary-tb">tuberculosis</a> in each lung lobe and to flag possible <a href="research/imaging-notes/#aortic-dissection">aortic dissection</a> on noncontrast CT. A separate model predicted <a href="research/imaging-notes/#mgmt">MGMT promoter methylation in glioblastoma</a> from preoperative MRI with 82.7% mean accuracy, but the FLAIR test set included just 15 patients.</p>
+            <p>The clearest lesson came from six <a href="research/imaging-notes/#pulmonary-artery-sarcoma">pulmonary artery sarcomas</a>. Five showed contrast enhancement on MRI. None of the five chronic clots did. By that measure alone, the sixth tumor looked like a clot.</p>
             <p class="story-links"><a href="research/imaging-notes/">Read the notes on my ten most-cited papers <span aria-hidden="true">→</span></a></p>
           </div>
           <p class="section-intro">I coauthored the papers below. The clinical thumbnails are AI-generated illustrations. The two preprint thumbnails come from the biomolecular modeling papers themselves.</p>
