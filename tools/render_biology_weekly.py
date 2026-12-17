@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 from urllib.parse import urlsplit
 
+import biology_deals
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "editorial/digital-biology"
 SITE = ROOT / "site/digital-biology"
@@ -110,22 +112,30 @@ def validate(catalog, issues):
                 citations.add(first)
 
 
-def header(current):
+def header(section):
+    links = [("weekly", BASE+"#home", "Weekly"), ("deals", BASE+"deals/", "Deals"),
+             ("workspace", BASE+"workspace/", "Workspace"), ("courses", BASE+"courses/", "Courses")]
     active = ' aria-current="page"'
+    nav = "".join(f'<a href="{path}"{active if section == key else ""}>{name}</a>'
+                  for key, path, name in links)
     search = '''<button type="button" id="find" hidden aria-label="Search this issue" aria-haspopup="dialog">
-<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg></button>''' if current else ""
+<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg></button>''' if section == "weekly" else ""
     return f'''<a class="skip" href="#main">Skip to content</a>
 <header class="mast"><div class="shell bar">
-<a class="brand" href="{BASE}#home"><svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true">
-<path d="M4 3c10 1 6 17 16 18M20 3C10 4 14 20 4 21M7 5h10M9 8h6M9 16h6M7 19h10"/></svg>Digital Biology</a>
-<nav class="nav" aria-label="Workspace"><a href="{BASE}#home"{active if current else ""}>This week</a><a href="{BASE}#research">Workspace</a><a href="{BASE}editions/"{"" if current else active}>Archive</a><a data-course-link href="{BASE}course/lessons/current.html">Course</a></nav>{search}</div></header>
+<a class="brand" href="{BASE}"><svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true">
+<path d="M4 3c10 1 6 17 16 18M20 3C10 4 14 20 4 21M7 5h10M9 8h6M9 16h6M7 19h10"/></svg>Digital Biology</a><a class="author" href="/" aria-label="Tianjing Zhang’s homepage"><span>Tianjing Zhang</span><b aria-hidden="true">TZ</b></a>
+<nav class="nav" aria-label="Digital Biology">{nav}</nav>{search}</div></header>
 <div class="shell">'''
 
 
-def doc(title, desc, canonical, body, interactive=False):
-    scripts = ""
-    if interactive:
-        scripts = "\n".join(f'<script defer src="{BASE}{name}?v={stamp(SITE/name)}"></script>' for name in ["course-bridge.js", "weekly.js", "local-notes.js"])
+def doc(title, desc, canonical, body, section="weekly"):
+    css = {"courses": ["course-bridge.css", "weekly.css"], "weekly": ["weekly.css"],
+           "deals": ["weekly.css", "deals.css"]}[section]
+    js = {"courses": ["course-bridge.js", "courses.js"],
+          "weekly": ["weekly.js"], "deals": []}[section]
+    assets = "\n".join([f'<link rel="stylesheet" href="{BASE}{name}?v={stamp(SITE/name)}">' for name in css]
+                       + [f'<script defer src="{BASE}{name}?v={stamp(SITE/name)}"></script>' for name in js])
+    footer = '' if section == "weekly" else '<footer class="foot"><a href="/">← Tianjing Zhang</a><a href="#home">Back to top ↑</a></footer>'
     image = ROOT/"site/assets/demos/digital-biology-course-desktop.png"
     return f'''<!doctype html>
 <html lang="en"><head>
@@ -136,19 +146,17 @@ def doc(title, desc, canonical, body, interactive=False):
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{ORIGIN}{canonical}">
 <meta property="og:image" content="{ORIGIN}/assets/demos/{image.name}?v={stamp(image)}"><meta property="og:image:alt" content="Desktop edition of Digital Biology Weekly">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="{BASE}course-bridge.css?v={stamp(SITE/'course-bridge.css')}">
-<link rel="stylesheet" href="{BASE}weekly.css?v={stamp(SITE/'weekly.css')}">
-{scripts}</head><body id="home">{header(interactive)}
+{assets}</head><body id="home" class="page-{section}">{header(section)}
 <main id="main" tabindex="-1">{body}</main>
-<footer class="foot"><a href="/">← Tianjing Zhang</a><a href="#home">Back to top ↑</a></footer></div></body></html>
+{footer}</div></body></html>
 '''
 
 
 def story(row):
     refs = " ".join(link(ref["url"], ref["label"]) for ref in row["references"])
-    return f'''<article class="story"><details><summary><h3>{e(row["title"])}</h3></summary>
+    return f'''<article class="story"><h3>{e(row["title"])}</h3>
 <div class="byline">{timetag(row["date"])} <span>· {e(row["publisher"])}</span></div>
-<p>{e(row["summary"])}</p><div class="refs" role="group" aria-label="References">{refs}</div></details></article>'''
+<p>{e(row["summary"])}</p><div class="refs" role="group" aria-label="References">{refs}</div></article>'''
 
 
 def network():
@@ -180,7 +188,7 @@ def column(key, lead, rows):
 <div class="more">{stories}</div></section>'''
 
 
-def render_issue(issue, current):
+def render_issue(issue, current, previous=None):
     week = issue["week"]
     first, last = (date.fromisoformat(issue[key]) for key in ("coverage_from", "through"))
     if (first.year, first.month) == (last.year, last.month):
@@ -191,30 +199,49 @@ def render_issue(issue, current):
     beats = [key for key in TRACKS if issue["items"][key]]
     columns = "\n".join(column(key, issue["highlights"][key], issue["items"][key]) for key in beats)
     short = {"aidd": "AI discovery", "pipeline": "Pipelines", "investment": "Investment"}
-    jumps = " ".join(f'<a href="#{key}">{short[key]}</a>' for key in beats)
-    jump_nav = f'<nav class="jump" aria-label="Weekly topics">{jumps}</nav>' if len(beats) > 1 else ""
-    secondary = f'''<section class="lower" aria-label="Lessons and studies">
-<div id="current-course"><h2>Digital Biology course</h2><p><a href="{BASE}course/lessons/current.html">Read the current lesson</a></p></div>
-<section class="studies" id="research" aria-labelledby="workspace-heading" tabindex="-1">
-<span class="course-kicker">Computational studies</span>
-<h2 id="workspace-heading"><a href="{BASE}workspace/">Digital Biology Workspace <span aria-hidden="true">→</span></a></h2>
-<p>The official 435M-parameter <a href="{BASE}workspace/#rfd4">RFD4-Proteina model</a> completed all 10 runs on a single 16 GB laptop GPU.</p>
-<p>The <a href="{BASE}rbfe/">OpenMM × cuPotential study</a> tests whether cuPotential can speed up relative binding free energy (RBFE) calculations at matched accuracy and convergence. Synthetic CPU checks passed. GPU validation across multiple ligand pairs is pending.</p>
-<div class="study-demos"><h3>Interactive demos</h3>
-<p><a href="/demos/cupotential/?lang=en&amp;mode=workbench&amp;autoplay=0">OpenMM comparison</a> · Explore synthetic data.</p>
-<p><a href="/demos/rfd4/">RFD4-Proteina replay</a> · See six designs from a smaller model.</p></div>
-</section></section>'''
-    reader = f'''<section class="reader" id="reader" hidden><p><a href="#home">← This week</a></p><h1 tabindex="-1">Digital Biology course</h1><div id="lesson-panel"></div></section>'''
-    body = f'''<div id="weekly"><header class="edition"><h1>{title}</h1><p class="date"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg>{interval}</p><p class="dek">{e(issue["dek"])}</p>{jump_nav}</header>
-<section class="tracks" id="sources" aria-label="Weekly highlights">{columns}</section>
-{secondary if current else ''}</div>{reader if current else ''}'''
-    if current:
-        body += '''<details id="local-notes" hidden><summary>My saved notes</summary></details>
+    jumps = "".join(f'<a href="#{key}"><span aria-hidden="true">{n:02d}</span>{short[key]}</a>'
+                    for n,key in enumerate(beats,1))
+    jump_nav = f'<nav class="jump" aria-label="Weekly topics">{jumps}<a class="jump-top" href="#home" aria-label="Back to top"><span>Top</span>↑</a></nav>' if len(beats)>1 else ""
+    permalink = BASE+"weeks/"+week+"/"
+    older = (f'<a class="older" href="{BASE}weeks/{previous["week"]}/">Previous week · {label(previous["week"])}</a>'
+             if previous else "")
+    date_text = (f'<a class="date" href="{permalink}" rel="bookmark" aria-label="Permanent link for {interval}">{interval}</a>'
+                 if current else f'<span class="date">{interval}</span>')
+    body = f'''<div id="weekly">
+<header class="edition">
+<div>{date_text}<h1>Weekly briefing</h1></div>
+<p class="dek">{e(issue["dek"])}</p></header>
+{jump_nav}
+<div class="tracks" id="sources">{columns}</div>
+{older}</div>
 <dialog id="search" aria-labelledby="search-title">
 <form method="dialog"><label id="search-title" for="query">Search this issue</label><button aria-label="Close search">×</button></form>
 <input type="search" id="query" autocomplete="off" autofocus>
 <p role="status"></p><div class="matches"></div></dialog>'''
-    return doc(title if current else f'{title} · {label(week)}',issue["dek"],BASE if current else BASE+"weeks/"+week+"/",body,current)
+    return doc(title if current else f'{title} · {label(week)}',issue["dek"],permalink,body)
+
+
+def courses():
+    catalog = (f'<a class="btn" href="{BASE}course/">Browse all lessons →</a>'
+               if (SITE/"course/index.html").is_file() else "")
+    body = f'''<div id="courses"><header class="course-heading"><h1>Digital Biology Open Course</h1><p>Created by Tianjing Zhang</p>{catalog}</header>
+<div id="current-course"><section class="course-entry"><div><h2>Digital Biology course</h2></div>
+<a class="btn" href="{BASE}course/lessons/current.html">Read the current lesson</a></section></div>
+<section class="studies" id="research" aria-labelledby="workspace-heading" tabindex="-1">
+<h2 id="workspace-heading">Computational studies</h2>
+<div class="study-list">
+<article><h3><a href="{BASE}rbfe/">OpenMM × cuPotential</a></h3>
+<p>Can cuPotential speed up relative binding free energy calculations at matched accuracy and convergence? Synthetic CPU checks passed. GPU validation is pending.</p>
+<a href="/demos/cupotential/?lang=en&amp;mode=workbench&amp;autoplay=0"><img src="/assets/demos/cupotential-poster-preview.jpg" alt="" loading="lazy" width="960" height="600">Compare synthetic results →</a></article>
+<article><h3><a href="{BASE}workspace/#rfd4">RFD4-Proteina</a></h3>
+<p>The official 435M-parameter model completed 10 runs on a single 16 GB laptop GPU. The demo shows six designs from a smaller model.</p>
+<a href="/demos/rfd4/"><img src="/assets/demos/rfd4-poster-preview.jpg" alt="" loading="lazy" width="960" height="600">Replay the six designs →</a></article>
+</div></section>
+</div>
+<section class="reader" id="reader" hidden><p><a href="#home">← Courses &amp; studies</a></p><h1 tabindex="-1">Digital Biology course</h1><div id="lesson-panel"></div></section>'''
+    return doc("Digital Biology courses and studies",
+               "Read the latest lesson and explore RFD4-Proteina and OpenMM × cuPotential studies and interactive demos.",
+               BASE+"courses/", body, section="courses")
 
 
 def save(path, value):
@@ -228,13 +255,15 @@ def main():
     if not issues:
         raise ValueError("Missing weekly edition")
     validate(catalog, issues)
-    save(SITE/"index.html", render_issue(issues[0], True))
-    for issue in issues:
-        save(SITE/"weeks"/issue["week"]/"index.html",render_issue(issue, False))
-    rows = "".join(f'<li><a href="{BASE}weeks/{x["week"]}/">{label(x["week"])}</a> · {e(x["dek"])}</li>' for x in issues)
-    body = f'<header class="edition"><h1>Weekly editions</h1></header><section class="resources"><ul>{rows}</ul><p><a href="{BASE}archive/">Earlier industry briefs</a></p></section>'
-    save(SITE/"editions/index.html",doc("Weekly editions","Weekly coverage of AI drug discovery, clinical pipelines, and biotech investment.",BASE+"editions/",body))
-    print(f"Built {len(issues)} weekly edition(s) and the archive index.")
+    daily = biology_deals.load_deals(DATA / "deals")
+    biology_deals.publish(daily, SITE, doc, save)
+    save(SITE/"courses/index.html", courses())
+    for i, issue in enumerate(issues):
+        previous = issues[i+1] if i+1 < len(issues) else None
+        if i == 0:
+            save(SITE/"index.html", render_issue(issue, True, previous))
+        save(SITE/"weeks"/issue["week"]/"index.html", render_issue(issue, False, previous))
+    print(f"Built {len(issues)} weekly and {len(daily)} daily edition(s) plus courses.")
 
 
 if __name__=="__main__":

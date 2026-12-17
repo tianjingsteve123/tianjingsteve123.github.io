@@ -7,7 +7,7 @@ window.CourseBridge = (() => {
   const verified = new Set();
   const escape = value => String(value ?? '').replace(/[&<>"']/g, c =>
     ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-  const base = new URL('course/', location.href);
+  const base = new URL('/digital-biology/course/', location.href);
   const today = () => new Intl.DateTimeFormat('en-CA', {
     timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit'
   }).format(new Date());
@@ -42,19 +42,24 @@ window.CourseBridge = (() => {
   function summary() {
     const row = manifest?.current;
     if (!row) return '<section class="course-entry course-entry-pending"><div><h2>Digital Biology course</h2><p>' +
-      (error || 'Loading the lesson…') + '</p></div><a class="btn" href="#lab/lesson">Browse lessons</a></section>';
+      (error || 'Loading the lesson…') + '</p></div><a class="btn" href="/digital-biology/course/lessons/current.html">Open full lesson</a></section>';
+    const earlier = manifest.lessons.filter(item => item.href !== row.href);
+    const list = earlier.length && !document.querySelector('.course-heading a[href="/digital-biology/course/"]') ? '<nav class="past-lessons" aria-label="Earlier lessons"><h3>Earlier lessons</h3>' +
+      earlier.map(item => '<a href="' + escape(link(item)) + '">' + escape(item.title) +
+        '<small>' + escape(item.date + ' · ' + item.estimated_minutes + ' min') + '</small></a>').join('') + '</nav>' : '';
     return '<section class="course-entry"><div><span class="course-kicker">' + label(row) + '</span><h2>' +
       escape(row.title) + '</h2><p>' + escape(metadata(row)) + '</p><p class="lesson-objective">' +
-      escape(row.objective) + '</p></div><a class="btn primary" href="#lab/lesson">Read lesson</a></section>';
+      escape(row.objective) + '</p></div><div class="lesson-actions"><a class="btn primary" href="#lab/lesson">Read lesson</a>' +
+      '</div></section>' + list;
   }
   function panel() {
     const row = current();
     if (!row) return '<section class="course-message" role="status"><h2>Digital Biology course</h2><p>' +
       (error || 'Loading the lesson…') + '</p>' + (error ? '<button class="btn" data-course-retry>Try again</button>' : '') + '</section>';
     const options = manifest.lessons.map(item => '<option value="' + escape(item.href) + '" ' +
-      (item.href === row.href ? 'selected' : '') + '>' + escape(item.date + ' · ' + item.estimated_minutes + ' min') + '</option>').join('');
+      (item.href === row.href ? 'selected' : '') + '>' + escape(item.date + ' · ' + item.title) + '</option>').join('');
     return '<section class="course-reading"><div class="course-toolbar"><label>Lesson<select id="course-lesson-select">' + options +
-      '</select></label><a class="btn" href="' + escape(link(row)) + '" target="_blank" rel="noopener">Open lesson</a></div>' +
+      '</select></label><a class="btn" href="' + escape(row.href === manifest.current.href ? '/digital-biology/course/lessons/current.html' : link(row)) + '" target="_blank" rel="noopener">Open full lesson ↗</a></div>' +
       '<p class="course-version">' + escape(metadata(row)) + '</p><p id="course-load-status" role="status">Checking the lesson…</p>' +
       '<iframe id="course-frame" title="' + escape(row.title) + '" data-lesson-href="' + escape(row.href) +
       '" hidden sandbox="allow-scripts allow-same-origin allow-downloads allow-popups allow-popups-to-escape-sandbox"></iframe></section>';

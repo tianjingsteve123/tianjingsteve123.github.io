@@ -1,16 +1,14 @@
 // All stories and references are available without JavaScript.
 (() => {
   const desk = document.getElementById('weekly');
-  const reader = document.getElementById('reader');
-  if (!desk || !reader) return;
-  document.querySelectorAll('[data-course-link]').forEach(link => { link.href = '#lab/lesson'; });
-  const fallback = '<a href="/digital-biology/course/lessons/current.html">Open the current lesson</a>';
+  if (!desk) return;
   const clean = value => { try { return decodeURIComponent(value); } catch { return ''; } };
   const search = document.getElementById('search');
   const find = document.getElementById('find');
 
   // Keep queries on this device and search only the published edition.
   if (find && search?.showModal) {
+    find.hidden = false;
     const field = document.getElementById('query');
     const results = search.querySelector('.matches');
     const status = search.querySelector('[role="status"]');
@@ -30,10 +28,8 @@
         button.append(caption, title);
         button.addEventListener('click', () => {
           search.close();
-          const detail = story.querySelector('details');
-          if (detail) detail.open = true;
-          const target = story.querySelector(detail ? 'summary' : 'h3');
-          if (!detail) target.tabIndex = -1;
+          const target = story.querySelector('h3');
+          target.tabIndex = -1;
           target.focus({preventScroll:true});
           target.scrollIntoView({block:'center'});
         });
@@ -54,47 +50,26 @@
     field.addEventListener('input', updateResults);
     field.addEventListener('keydown', event => {
       if (event.key !== 'Enter' || event.isComposing) return;
-      // The focused summary would otherwise receive a second Enter action.
       event.preventDefault();
       results.firstElementChild?.click();
     });
   }
 
-  function courseRoute() {
-    return ['lab/lesson', 'lab/今日课程', 'course', 'lesson'].includes(clean(location.hash.slice(1)));
-  }
-
-  function render() {
-    const showCourse = courseRoute();
-    desk.hidden = showCourse;
-    reader.hidden = !showCourse;
-    if (find && search?.showModal) {
-      find.hidden = showCourse;
-      if (showCourse && search.open) search.close();
-    }
-    const topLink = document.querySelector('.foot a[href="#home"]');
-    if (topLink) topLink.hidden = showCourse;
-    const active = showCourse ? '#lab/lesson' : location.hash === '#research' ? '#research' : '#home';
-    for (const item of document.querySelectorAll('.nav a')) {
-      if (item.hash === active) item.setAttribute('aria-current', 'location');
-      else item.removeAttribute('aria-current');
-    }
-    const bridge = window.CourseBridge;
-    if (showCourse) {
-      document.getElementById('lesson-panel').innerHTML = bridge?.panel() || fallback;
-      // Disconnect previous resize observers even if the visible lesson changed.
-      bridge?.mount();
-    } else {
-      document.getElementById('lesson-panel').replaceChildren();
-      const summary = document.getElementById('current-course');
-      if (summary && bridge) summary.innerHTML = bridge.summary();
-      bridge?.mount();
-    }
-  }
-  // CourseBridge calls this hook after validating a manifest or changing lesson.
-  window.render = render;
+  // Keep bookmarks from the single-page workspace working.
   function route() {
-    let hash = clean(location.hash.slice(1));
+    const hash = clean(location.hash.slice(1));
+    if (['lab/lesson', 'lab/今日课程', 'course', 'lesson'].includes(hash)) {
+      location.replace('/digital-biology/courses/#lab/lesson');
+      return;
+    }
+    if (['research', 'workspace', 'local-notes'].includes(hash) || /^lab(?:\/|$)/.test(hash)) {
+      location.replace('/digital-biology/workspace/' + (hash === 'local-notes' ? '#local-notes' : ''));
+      return;
+    }
+    if (['current-course', 'courses'].includes(hash)) {
+      location.replace('/digital-biology/courses/#' + hash);
+      return;
+    }
     if (/^(review|muse)\/\d{4}-\d{2}-\d{2}$/.test(hash)) {
       const date = new Date(hash.split('/')[1] + 'T12:00:00Z');
       if (Number.isFinite(date.getTime())) {
@@ -107,19 +82,29 @@
       location.replace('/digital-biology/archive/');
       return;
     }
-    if (/^(lab|intel)(?:\/|$)/.test(hash) && !courseRoute()) {
-      hash = hash.startsWith('intel') ? 'aidd' : 'research';
-      history.replaceState(null, '', '#' + hash);
-    }
-    render();
-    if (courseRoute()) {
-      reader.querySelector('h1').focus({preventScroll:true});
-      window.scrollTo(0, 0);
-    } else if (hash) {
-      document.getElementById(hash)?.scrollIntoView();
+    if (/^intel(?:\/|$)/.test(hash)) {
+      location.replace('#aidd');
     }
   }
   window.addEventListener('hashchange', route);
   route();
-  window.CourseBridge?.load();
+
+  // Mark the section currently being read without changing the URL on scroll.
+  const links = Array.from(desk.querySelectorAll('.jump a:not(.jump-top)'));
+  if (links.length) {
+    const sections = links.map(a => document.getElementById(a.hash.slice(1)));
+    function markTopic() {
+      const edge = Math.min(180, innerHeight * .32);
+      let index = 0;
+      sections.forEach((node, i) => { if (node.getBoundingClientRect().top <= edge) index = i; });
+      if (Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight) index = links.length-1;
+      links.forEach((a,i) => {
+        if (i === index) a.setAttribute('aria-current', 'location');
+        else a.removeAttribute('aria-current');
+      });
+    }
+    markTopic();
+    window.addEventListener('scroll', markTopic, {passive:true});
+    window.addEventListener('resize', markTopic);
+  }
 })();

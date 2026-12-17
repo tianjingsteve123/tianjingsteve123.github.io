@@ -1,0 +1,70 @@
+/* A separate reading column and a short index for the daily analysis. */
+.deal-dateline {display:flex;align-items:center;flex-wrap:wrap}
+.deal-label,#deal-index h2,.deal-dateline span,.deal-refs h3 {
+  display:block;color:var(--leaf);font:600 .77rem/1.55 var(--mono);letter-spacing:.07em;text-transform:uppercase
+}
+.deal-mast .scope {color:var(--sub);font-size:.94rem;max-width:84ch;margin-top:.7rem}
+.deal-mast {border-bottom:1px solid var(--ink);padding-bottom:1.7rem}
+.deal-mast h1 {max-width:30ch;text-wrap:balance;margin:.6rem 0 1rem}
+.deal-mast p {max-width:72ch;color:#3c544f;font-size:clamp(1rem,1.4vw,1.16rem)}
+.deal-dateline {font-size:.89rem;gap:.25rem .38rem;color:var(--sub)}
+.deal-dateline span {margin-right:.65rem}
+.deal-layout {display:grid;grid-template-columns:minmax(13rem,1fr) minmax(0,3fr);gap:clamp(2rem,5vw,5rem);padding-top:2rem}
+#deal-index {align-self:start;min-width:0;font-size:.9rem;color:var(--sub)}
+#deal-index ol {list-style:none;padding:0;margin:.65rem 0 1rem}
+#deal-index li {border-bottom:1px solid var(--rule)}
+#deal-index li a {display:flex;align-items:baseline;gap:.65rem;padding:.9rem 0;text-decoration:none}
+#deal-index li a:hover strong {text-decoration:underline}
+#deal-index strong {color:var(--ink);font-size:1rem;font-weight:620;line-height:1.35}
+#deal-index small {display:block;color:var(--sub);font-size:.85rem;margin-top:.16rem}
+#deal-index li span {font:500 .78rem var(--mono)}
+#deal-index>a {display:block;padding:.4rem 0}
+.deal-copy {max-width:48rem;min-width:0}
+.deal-copy h2 {font:500 clamp(1.65rem,2.65vw,2.35rem)/1.16 var(--serif);letter-spacing:-.03em;text-wrap:balance}
+.deal h2 {margin:.45rem 0 .65rem}
+.deal-meta {display:block;color:var(--sub);font-size:.94rem;font-variant-numeric:tabular-nums}
+.deal-copy p {margin-top:.62rem;line-height:1.65}
+.deal-copy article>p:first-of-type {font-size:1.055rem;margin-top:1.2rem}
+.deal {padding-bottom:2rem;scroll-margin-top:.65rem}
+.deal + .deal,.methods {border-top:1px solid var(--ink);padding-top:2rem}
+.deal h3:not(.deal-refs h3) {font:630 1.07rem/1.35 var(--sans);letter-spacing:-.018em;margin:1.3rem 0 .25rem}
+.deal h3 + p {margin-top:.25rem}
+.anatomy {margin-top:1.35rem;border:1px solid #c9dbd4;border-radius:.65rem;background:white;padding:0 1.1rem}
+.deal .anatomy h3 {margin:.95rem 0 .7rem;color:var(--leaf)}
+.deal dl {margin:.42rem 0 0;font-size:.975rem}
+.deal dl>div {display:grid;grid-template-columns:minmax(7.5rem,23%) minmax(0,1fr);gap:.85rem;border-top:1px solid var(--rule);padding:.84rem 0}
+.deal dt {color:#20594e;font-weight:610;line-height:1.42}
+.deal dd {margin:0;color:#354f49}
+.deal dt,.deal dd,#deal-index,.deal-meta {overflow-wrap:anywhere}
+.anatomy dl {margin:0}
+.decision {padding:.9rem 1.15rem;background:#eaf3ee;border-left:3px solid #277560;margin:.6rem 0 1.3rem}
+.decision p {font-size:.98rem}
+.decision p:first-child {margin-top:0}
+.decision strong {margin-right:.3rem}
+.deal-refs .refs {padding:.25rem 0 .9rem;font-size:.89rem}
+.case-actions {display:flex;gap:1rem;flex-wrap:wrap;justify-content:space-between}
+.case-actions a {display:inline-block;font-size:.9rem;padding:.65rem 0}
+.methods h2 {font-size:1.7rem}
+.methods p {color:#38544c;font-size:.98rem;margin-block:.85rem}
+@media(min-width:60.01rem) and (min-height:45rem) {
+  #deal-index {position:sticky;top:1.25rem;max-height:calc(100vh - 2.5rem);overflow:auto;padding:5px;margin:-5px}
+}
+@media(max-width:60rem) {
+  .deal-layout {grid-template-columns:minmax(0,1fr);gap:1.5rem;padding-top:1.3rem}
+  #deal-index li a div {flex:1;display:flex;align-items:baseline;justify-content:space-between;gap:.1rem .5rem;flex-wrap:wrap}
+  #deal-index ol {margin:.25rem 0 .1rem}
+  #deal-index>a {display:inline-block;margin-right:1.2rem}
+  #deal-index small {font-size:.8rem}
+  #deal-index li a {padding:.42rem 0}
+}
+@media(max-width:45rem) {
+  .deal dl>div {grid-template-columns:minmax(0,1fr);gap:.25rem}
+  .deal-mast {padding-bottom:1rem}
+  .deal-mast h1 {font-size:1.95rem}
+  .deal-copy article>p:first-of-type {font-size:1rem}
+  .deal-dateline {font-size:.81rem}
+  .deal-layout {gap:1rem;padding-top:1rem}
+  .deal-copy h2 {text-wrap:pretty}
+  #deal-index small {display:none}
+  .deal-mast .scope {font-size:.9rem}
+}

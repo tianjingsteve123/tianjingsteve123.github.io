@@ -1,14 +1,14 @@
 {
   "week": "2026-12-07",
   "through": "2026-12-13",
-  "dek": "Two ways to measure progress in AI, three milestones in drug development, and a closer look at who can go public.",
+  "dek": "What two AI benchmarks measure, which drug decisions changed care, and who benefited from the biotech IPO rebound.",
   "items": {
     "aidd": [
       {
         "source_id": "embl-ebi",
         "date": "2026-12-10",
         "title": "What the AlphaFold Database will show",
-        "summary": "EMBL-EBI plans to link predicted kinase associations across six organisms to UniProtKB identifiers. Each prediction will carry a confidence score to help researchers weigh the computational evidence.",
+        "summary": "EMBL-EBI plans to link predicted kinase associations across six organisms to UniProtKB identifiers. The data distinguish a score for each kinase–substrate pair from a confidence estimate for the substrate.",
         "references": [
           {
             "label": "EMBL-EBI announcement",
@@ -79,8 +79,8 @@
             "url": "https://www.biopharmadive.com/news/voyager-discontinue-alzheimers-tau-antibody-gene-therapy/876965/"
           },
           {
-            "label": "Voyager’s December 10 release via GlobeNewswire / Yahoo Finance",
-            "url": "https://finance.yahoo.com/healthcare/articles/voyager-reports-topline-data-vy7523-130100235.html"
+            "label": "Voyager · SEC filing",
+            "url": "https://www.sec.gov/Archives/edgar/data/1640266/000119312526492671/d70198d8k.htm"
           }
         ],
         "publisher": "BioPharma Dive · Clinical Trials"
@@ -131,7 +131,7 @@
         "source_id": "pharmaphorum",
         "date": "2026-12-08",
         "title": "Vivace closes a $140 million Series E",
-        "summary": "Frazier Life Sciences led the round, which closed December 8, according to pharmaphorum’s weekly roundup. The funding will support phase 3 development of VT3989 for mesothelioma.",
+        "summary": "On December 8, Vivace announced the close of a $140 million Series E led by Frazier Life Sciences. The funding will support phase 3 development of VT3989 for mesothelioma.",
         "references": [
           {
             "label": "Vivace financing announcement",

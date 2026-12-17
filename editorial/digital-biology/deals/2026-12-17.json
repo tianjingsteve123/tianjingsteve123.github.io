@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-17",
+  "cutoff": "2026-12-17T19:55:00+08:00",
+  "headline": "One antibody and two ways to invest in peptides",
+  "summary": "GSK agreed to buy a company with one clinical candidate. In peptide discovery, argenx bought a team and Lilly extended a license. Each deal leaves a different question open.",
+  "cases": [
+    {
+      "id": "gsk-clement",
+      "parties": "GSK × Clement",
+      "event_date": "2026-12-16",
+      "status": "Acquisition signed",
+      "amount": "≈$1.4B potential",
+      "title": "Can two airway targets do more than one?",
+      "terms": "GSK agreed to acquire Clement Therapeutics and worldwide rights to CMT-133. The roughly $1.4 billion includes an undisclosed upfront payment and contingent development, regulatory and commercial milestones. Sales-related payments could come on top. The split remains private.",
+      "rationale": "GSK says its own research pointed to a possible benefit from blocking TSLP and IL-33 together. Clement brings that idea into human testing with one long-acting antibody for chronic obstructive pulmonary disease (COPD) and asthma. The Phase 1 study plans to enroll 64 healthy adults to assess safety, tolerability, drug exposure and biological effects.",
+      "competition": "Roche listed RG6981, aimed at the same two signals, in Phase 1 in April. The single-target evidence in COPD is mixed. Tozorakimab, which targets IL-33, reduced moderate or severe flare-ups versus placebo in two Phase 3 trials. Tezepelumab, which targets TSLP, missed the primary endpoint in the Phase 2a COURSE trial. Those studies cannot tell us how the combination compares.",
+      "risk": "Both signals may drive much of the same inflammation. Blocking the second could add little for patients, even if laboratory tests show strong activity against both.",
+      "watch": "First, look for how long a dose lasts in humans. The decisive evidence would be fewer flare-ups in patients, particularly against an effective single-target treatment.",
+      "anatomy": {
+        "target": "Cells lining the airways release TSLP and IL-33 as alarm signals. Both can activate immune cells that drive type 2 inflammation in asthma. How much each signal contributes to COPD flare-ups remains an open question.",
+        "epitope": "An epitope is the patch an antibody recognizes. The cited disclosures do not map either patch. They cannot establish receptor-site coverage, overlap with competing antibodies or patent clearance.",
+        "scaffold": "The 2026 European Respiratory Society abstract describes an IgG-like bispecific. It carries two binding functions on one antibody framework designed to stay in circulation longer.",
+        "binder": "Each binding unit recognizes one of the signals. The abstract reports high affinity and stronger inhibition of TSLP signaling in a laboratory assay. That assay does not establish selectivity in patients. The origins of the individual binders were not disclosed.",
+        "format": "Clement aims for infrequent injections under the skin. The longer half-life was observed in animals. A more compact format is a hypothetical alternative with different clearance, stability and manufacturing questions. No maintenance dosing interval has been established for patients."
+      },
+      "tools": {
+        "rfd4": "A protein design model can illustrate alternative shapes for a binding protein. It cannot recover Clement’s undisclosed binding sites or tell us whether blocking both signals helps patients.",
+        "md": "Given a credible structure, molecular dynamics could explore whether the two arms interfere as the antibody moves. Motion in a simulation cannot establish blood half-life or dosing frequency.",
+        "rosalind": "A research agent could flag a date mismatch. The November 16 registry entry said recruitment had yet to start. On December 16 the seller reported dosing underway. Neither source reports patient efficacy."
+      },
+      "references": [
+        ["TCG Labs Soleil · terms and dosing", "https://www.tcglsoleil.com/news/tcg-labs-soleil-enters-agreement-with-gsk-for-acquisition-of-respiratory-disease-focused-portfolio-company-clement-therapeutics/"],
+        ["Phase 1 · NCT07926737", "https://clinicaltrials.gov/study/NCT07926737"],
+        ["ERS · PA372", "https://publications.ersnet.org/content/erj/68/suppl70/pa372"],
+        ["Airway signaling", "https://pubmed.ncbi.nlm.nih.gov/39457624/"],
+        ["Roche · p. 110 (PDF)", "https://assets.roche.com/f/176343/x/75c58a5152/irp260423.pdf#page=110"],
+        ["OBERON and TITANIA", "https://pubmed.ncbi.nlm.nih.gov/42708515/"],
+        ["COURSE", "https://pubmed.ncbi.nlm.nih.gov/39653044/"]
+      ]
+    },
+    {
+      "id": "argenx-unp",
+      "parties": "argenx × Unnatural Products",
+      "event_date": "2026-12-16",
+      "status": "Acquisition closed",
+      "amount": "$550M upfront",
+      "title": "What does owning a peptide platform buy?",
+      "terms": "After more than two years of collaboration, argenx acquired the remaining shares of Unnatural Products (UNP). The November agreement provided for $550 million in cash upfront and up to $595 million in development and regulatory milestones. The December announcement confirms closing.",
+      "rationale": "The Santa Cruz team combines machine learning and laboratory data to discover ring-shaped peptides. The buyer wants to explore targets that are hard to reach with antibodies and develop oral or longer-acting treatments for immune diseases.",
+      "competition": "Lilly’s agreement with PeptiDream offers a useful comparison. With UNP, argenx acquired the discovery platform and retained its team. Lilly pays for access to another platform. The announcements give no basis for comparing success rates.",
+      "risk": "A peptide can bind well in the lab and still reach too little of its intended target in the body. The deal leaves the delivery question open.",
+      "watch": "A named program, the disease it addresses and evidence that enough drug reaches the relevant tissue would make the platform claim easier to evaluate.",
+      "anatomy": {
+        "target": "The buyer named immune diseases broadly. It did not tie the acquisition to one target, signaling pathway or clinical indication.",
+        "epitope": "No binding site was disclosed. A competitive overlap or patent comparison would require evidence for a specific molecule.",
+        "scaffold": "Macrocyclic peptides are short chains joined into rings. The ring limits the shapes they can adopt and gives the company a different option alongside antibodies.",
+        "binder": "UNP combines experimental data and machine learning to discover candidates. The transaction announcement supplies no binding strength or selectivity data for an individual candidate.",
+        "format": "Oral delivery and longer action are stated goals. Absorption, half-life and reliable production are separate hurdles. The buyer disclosed no dosing schedule."
+      },
+      "tools": {
+        "rfd4": "RFD4 can frame a comparison with protein-based binders. Its performance on proteins says little about UNP’s proprietary ring chemistry or the fraction of its candidates that become drugs.",
+        "md": "A simulation could help explain why a ring adopts several shapes in solution. Even a convincing model of the bound shape leaves oral absorption unresolved.",
+        "rosalind": "An agent could connect the November terms to the December closing and keep both in one record. Later, it could check which named programs actually trace back to UNP."
+      },
+      "references": [
+        ["argenx · closing notice", "https://argenx.com/news/2026/press-release-3423108"],
+        ["argenx · November terms", "https://argenx.com/news/2026/press-release-3398049"],
+        ["PeptiDream · comparable license (PDF)", "https://contents.xj-storage.jp/xcontents/45870/b8ab9717/b757/4778/bf72/bda25a9b1268/20261217083303678s.pdf"]
+      ]
+    },
+    {
+      "id": "lilly-peptidream",
+      "parties": "Lilly × PeptiDream",
+      "event_date": "2026-12-17",
+      "status": "License expanded",
+      "amount": "$65M upfront",
+      "title": "Lilly extends a decade of access to peptide discovery",
+      "terms": "Lilly expanded its technology transfer agreement with PeptiDream, which began with a nonexclusive license in 2016. PeptiDream will receive $65 million upfront and could earn development payments and royalties on certain future products. The companies did not disclose a total value.",
+      "rationale": "The agreement gives Lilly continued access to PeptiDream’s Peptide Discovery Platform System (PDPS) and additional know-how. It preserves a familiar route into macrocyclic peptide discovery without requiring Lilly to acquire the company.",
+      "competition": "The alternative illustrated by argenx is to bring an entire team in-house. The two upfront amounts cover different rights, so dividing one by the other would tell us little about the relative cost of finding a drug.",
+      "risk": "The technology transfer can succeed without producing a medicine. A ten-year relationship alone says little about how many candidates will reach patients.",
+      "watch": "Look for the first candidate explicitly linked to this expansion and any resulting development payment. Older Lilly programs need separate attribution.",
+      "anatomy": {
+        "target": "PDPS applies across discovery programs. The announcement names no new disease, target, pathway or trial for this agreement.",
+        "epitope": "No specific binding site is public. Rights to use technology do not establish exclusivity over a site or molecule.",
+        "scaffold": "PeptiDream highlights macrocyclic peptides. A ring can hold a short peptide in fewer shapes, but the final medicine could take several forms.",
+        "binder": "The license gives Lilly a means to discover binding molecules. There is no named lead with a reported affinity or selectivity profile.",
+        "format": "A stand-alone peptide and a peptide linked to another molecule would raise different questions about stability, clearance and batch consistency. These are possibilities only. No product format or dosing interval was announced."
+      },
+      "tools": {
+        "rfd4": "Protein generation is an adjacent approach. A fair comparison would need a common target and a common definition of success, neither of which the release supplies.",
+        "md": "Molecular dynamics can illuminate the flexibility of a specific peptide. Without a disclosed candidate, it cannot put a value on this license or forecast a clinical dose.",
+        "rosalind": "A workbench could track which rights date to 2016 and which changed this December, then link later assets to the correct agreement. That distinction matters when counting pipeline additions."
+      },
+      "references": [
+        ["PeptiDream · expanded partnership (PDF)", "https://contents.xj-storage.jp/xcontents/45870/b8ab9717/b757/4778/bf72/bda25a9b1268/20261217083303678s.pdf"],
+        ["PeptiDream · investor filing (PDF)", "https://contents.xj-storage.jp/xcontents/45870/1eaf8e83/bd96/4547/a697/fbd1415141e1/140120261217597871.pdf"],
+        ["argenx · acquisition comparison", "https://argenx.com/news/2026/press-release-3423108"]
+      ]
+    }
+  ]
+}

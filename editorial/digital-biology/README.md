@@ -1,4 +1,14 @@
-# Digital Biology Weekly
+# Digital Biology editorial guide
+
+## Daily deals
+
+1. Review acquisitions, licenses and partnerships since the last published `cutoff` through the actual review time in Shanghai. For the first brief, cover the previous 24 hours. Recheck the previous 48 hours for late disclosures. Keep the issuer’s local announcement date in `event_date`. Compare parties, asset, rights, transaction stage and primary URL with previous briefs. Merge syndicated copies. A later closing merits an update with its own announcement and the original terms.
+2. Use public evidence only. Start each case’s `references` with the issuer announcement or filing as a labeled HTTPS link. Check clinical claims against dated registry records and original studies. Attribute conflicting updates with their dates. Distinguish signing from closing, cash upfront from contingent milestones and royalties, and disclosed facts from your interpretation. Leave undisclosed figures unknown.
+3. Write the English issue in `deals/YYYY-MM-DD.json`. Use the December 17, 2026 issue as a template. Set `date` to the Shanghai cutoff date and include the `+08:00` offset in `cutoff`. Keep stable case IDs. For a same-day update, merge verified changes into that day’s file. If no new event is verifiable, retain the previous brief and its date.
+4. Explain the buyer’s rationale, indication, competitors, failure risk and next observable evidence. In `anatomy`, explain the target and pathway, epitope, scaffold, binder and format choices in plain English. Identify gaps, particularly for platform deals. Label hypothetical formats clearly. Never infer patent clearance, binding sites or clinical efficacy from a deal announcement.
+5. In `tools`, explain where RFD4 protein design, molecular dynamics and a Rosalind-style evidence review could help, and what each leaves unresolved. Say when a tool has little bearing on the deal. Attribute actual tool use only when documented. Keep analysis distinct from simulations and patient outcomes.
+
+## Weekly coverage
 
 The workspace publishes one English issue per week. The source directory in `sources.json` lists three core resources and a selection of discovery channels for each beat. The nine resources follow Tianjing’s December 13, 2026 reading list, selected for useful free content. X, Google News and LinkedIn lead to stories. Cite the dated publication or primary record that supports each claim.
 
@@ -14,6 +24,10 @@ Each Monday-based issue in `issues/YYYY-MM-DD.json` has a `week` key and a monit
 
 Each nonempty section in `items` has a matching entry under `highlights` with a short `title`, a factual `summary`, a separate `takeaway` and an array of `references`. Give each reference a `label`, a specific public HTTPS `url` and a `date` within the monitoring interval. Keep the title short enough to read next to the illustration on a narrow screen. Omit the highlight for an empty section.
 
-Run `python3 tools/render_biology_weekly.py` from the repository root. It validates dates and references and builds the public homepage, dated editions and edition index. Keep past issue files. A story’s stored publisher and source ID record its original attribution even when the catalog changes. The independently maintained course is under `site/digital-biology/course/`. The issue search reads only published articles in the current page. Check result selection by mouse and Enter, focus after Escape and the no-script edition.
+## Build and verify
+
+Run `python3 tools/render_biology_weekly.py` from the repository root. It validates dates and references and builds the workspace, dated weekly pages, daily briefs and the Courses page. Keep past issue files and their dated URLs. A story’s stored publisher and source ID record its original attribution even when the catalog changes. Leave the independently maintained course under `site/digital-biology/course/` intact.
+
+Check the four top-level destinations, `/digital-biology/deals/`, the latest dated case links and `/digital-biology/courses/` on desktop and mobile. All weekly stories and all molecular anatomy entries must be fully visible without expanding anything. Verify references. Keep Weekly focused on the three news topics. Deals owns transaction analysis, Workspace owns experiments and browser-only records, and Courses owns lessons and the related demos. Keep their links direct. Do not recreate the editions index. Check the original lesson link and the embedded reader on Courses. Previous issues are linked directly by date. Check weekly search by mouse and Enter, focus after Escape and the no-script edition.
 
 After updating the feature screenshots on the personal homepage, regenerate their AVIF companions, refresh the four homepage image fingerprints, and run the renderer again to refresh the sharing image URL. Verify the normal public URLs after Pages deploys.
