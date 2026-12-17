@@ -382,3 +382,12 @@ footer a { display:inline-flex; align-items:center; min-height:44px }
   .mast { position:static }
   :root { --offset:12px }
 }
+
+.systems-course {
+  display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;padding:18px 0;
+  margin:0 0 22px;border-block:1px solid var(--line);
+}
+.systems-course h2 {font-size:21px;letter-spacing:.01em}
+.systems-course p {font-size:15px;color:var(--sub);margin:3px 0 0}
+.systems-course .sources {margin:0 0 0 auto}
+@media(max-width:780px) { .systems-course .sources {margin-left:0} }
