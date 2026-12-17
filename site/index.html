@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="styles.css?v=26068d03e3ba">
   <link rel="stylesheet" href="proposal.css?v=5cd11093100b">
   <link rel="stylesheet" href="workspace-feature.css?v=63937d12a4b8">
-  <script src="demo-motion.js?v=71fa95d994c3" defer></script>
+  <script src="demo-motion.js?v=d5e5db2a8eb6" defer></script>
   <script src="site-music.js?v=e4abe060f899" defer></script>
   <script src="site-navigation.js?v=1c71858d0c22" defer></script>
   <script src="site-visits.js?v=2876a27964b4" defer></script>
@@ -158,9 +158,9 @@
           </nav>
           <a class="workspace-home-image" href="/digital-biology/" hreflang="en" aria-label="Read Digital Biology Weekly">
             <picture>
-              <source media="(max-width: 540px)" type="image/avif" srcset="assets/demos/digital-biology-course-mobile.avif?v=bd41e1053026" width="390" height="1000">
+              <source media="(max-width: 540px)" type="image/avif" srcset="assets/demos/digital-biology-course-390.avif?v=f9b1bfe9755d" width="390" height="340">
               <source media="(max-width: 540px)" srcset="assets/demos/digital-biology-course-mobile.png?v=4a0a3d28353c" width="390" height="1000">
-              <source type="image/avif" srcset="assets/demos/digital-biology-course-desktop.avif?v=44020b26c763" width="1440" height="1000">
+              <source type="image/avif" srcset="assets/demos/digital-biology-course-680.avif?v=1597ad981021 680w, assets/demos/digital-biology-course-1440.avif?v=5bb5f8591a1f 1440w" sizes="(max-width: 740px) 100vw, (max-width: 1200px) 47vw, 550px" width="1440" height="657">
               <img src="assets/demos/digital-biology-course-desktop.png?v=f7f1740bef77" width="1440" height="1000" fetchpriority="high" decoding="async" alt="Digital Biology Weekly with AI drug discovery, pipeline and investment reporting">
             </picture>
           </a>
@@ -247,7 +247,7 @@
             <li class="demo" id="rfd4">
               <h3>RFdiffusion4 / RFD4-Proteina</h3>
               <figure class="demo-preview" aria-label="Animated preview of a recorded backbone design">
-                <video width="960" height="600" controls muted loop playsinline preload="none" loading="lazy" poster="assets/demos/rfd4-poster-preview.jpg?v=cdc1a9db1391" aria-label="A recorded protein backbone denoising trajectory" aria-describedby="rfd4-motion-description" data-demo-video>
+                <video width="960" height="600" controls muted loop playsinline preload="none" loading="lazy" poster="assets/demos/rfd4-poster-preview.webp?v=dffd03d1b4bd" aria-label="A recorded protein backbone denoising trajectory" aria-describedby="rfd4-motion-description" data-demo-video>
                   <source src="assets/demos/rfd4-loop.mp4?v=02c9bc3c951f" type="video/mp4">
                 </video>
                 <figcaption class="preview-label">Backbone design <span>Recorded trajectory</span></figcaption>
@@ -265,7 +265,7 @@
             <li class="demo" id="cupotential">
               <h3>cuPotential × OpenMM</h3>
               <figure class="demo-preview" aria-label="Animated preview of the cuPotential complex view">
-                <video width="960" height="600" controls muted loop playsinline preload="none" loading="lazy" poster="assets/demos/cupotential-poster-preview.jpg?v=be9936e55076" aria-label="A synthetic molecular complex with an illustrative ligand transformation" aria-describedby="cupotential-motion-description" data-demo-video>
+                <video width="960" height="600" controls muted loop playsinline preload="none" loading="lazy" poster="assets/demos/cupotential-poster-preview.webp?v=b2c15b0d9e15" aria-label="A synthetic molecular complex with an illustrative ligand transformation" aria-describedby="cupotential-motion-description" data-demo-video>
                   <source src="assets/demos/cupotential-loop.mp4?v=61c9d860f93c" type="video/mp4">
                 </video>
                 <figcaption class="preview-label">Molecular complex <span>Synthetic sample</span></figcaption>
@@ -292,9 +292,10 @@
         <div class="section-content">
           <article class="story coffee-story" id="coffee">
             <div class="story-summary">
-              <span class="story-image">
+              <picture class="story-image">
+                <source type="image/avif" srcset="coffee/coffee-setup-480.avif?v=96cb18b6dcfa 480w, coffee/coffee-setup-800.avif?v=29cd0785e405 800w, coffee/coffee-setup-1080.avif?v=87effc771fec 1080w" sizes="auto, (max-width: 649px) calc(100vw - 40px), 330px">
                 <img src="coffee/coffee-setup-960.jpg" srcset="coffee/coffee-setup-640.jpg 640w, coffee/coffee-setup-960.jpg 960w, coffee/coffee-setup-1280.jpg 1280w, coffee/coffee-setup.jpg 1702w" sizes="(max-width: 649px) calc(100vw - 40px), 330px" width="1702" height="1276" alt="Hand grinder and paper filter with coffee grounds on a wooden counter" loading="lazy" decoding="async">
-              </span>
+              </picture>
               <div>
                 <p class="eyebrow">Coffee · <time datetime="2026-11-30">November 2026</time></p>
                 <h3><a class="story-entry" href="coffee/">The Weekend Pour-Over <span class="arrow" aria-hidden="true">→</span></a></h3>
@@ -304,9 +305,10 @@
           </article>
           <article class="story" id="kilauea">
             <div class="story-summary">
-              <span class="story-image">
+              <picture class="story-image">
+                <source type="image/avif" srcset="assets/kilauea-480.avif?v=ae7215bafb05 480w, assets/kilauea-800.avif?v=fa9226c2c4e3 800w, assets/kilauea-1080.avif?v=5b7aec2c8f23 1080w" sizes="auto, (max-width: 649px) calc(100vw - 40px), 330px">
                 <img src="assets/kilauea-960.jpg" srcset="assets/kilauea-640.jpg 640w, assets/kilauea-960.jpg 960w, assets/kilauea-1280.jpg 1280w, assets/kilauea-1644.jpg 1644w" sizes="(max-width: 649px) calc(100vw - 40px), 330px" width="2200" height="1650" alt="Lava rising above Kīlauea’s summit crater during an eruption" loading="lazy" decoding="async">
-              </span>
+              </picture>
               <div>
                 <p class="eyebrow">Geology · October 2026</p>
                 <h3><a class="story-entry" href="https://tianjingsteve123.github.io/kilauea/en/">Kīlauea <span class="arrow" aria-hidden="true">→</span></a></h3>
@@ -335,14 +337,14 @@
             </figcaption>
             <div class="recording-pair">
               <div>
-                <video controls playsinline preload="none" loading="lazy" poster="assets/gallery/a-few-songs-i-sang-poster.jpg?v=95b4c9e7b2f2" width="1920" height="1080" aria-label="Three-song selection of vocal recordings" data-gallery-recording>
+                <video controls playsinline preload="none" loading="lazy" poster="assets/gallery/a-few-songs-i-sang-poster.webp?v=137c8bcb4c14" width="1920" height="1080" aria-label="Three-song selection of vocal recordings" data-gallery-recording>
                   <source src="assets/gallery/a-few-songs-i-sang.mp4?v=74242aa3674b" type="video/mp4">
                   <a href="assets/gallery/a-few-songs-i-sang.mp4?v=74242aa3674b">Watch the first selection</a>
                 </video>
                 <p><span>Three songs</span> <time datetime="PT2M47S">2:47</time></p>
               </div>
               <div>
-                <video controls playsinline preload="none" loading="lazy" poster="assets/gallery/a-few-songs-i-sang-more-poster.jpg?v=8de774463060" width="1920" height="1080" aria-label="Seven-song selection of vocal recordings" data-gallery-recording>
+                <video controls playsinline preload="none" loading="lazy" poster="assets/gallery/a-few-songs-i-sang-more-poster.webp?v=a373a461a0ca" width="1920" height="1080" aria-label="Seven-song selection of vocal recordings" data-gallery-recording>
                   <source src="assets/gallery/a-few-songs-i-sang-more.mp4?v=698491388193" type="video/mp4">
                   <a href="assets/gallery/a-few-songs-i-sang-more.mp4?v=698491388193">Watch the second selection</a>
                 </video>
@@ -357,23 +359,35 @@
             </figcaption>
             <div class="gallery-media gallery-portraits">
               <a href="assets/gallery/guangzhou-drones-welcome.jpg" aria-label="Enlarge the welcome formation">
-                <img src="assets/gallery/guangzhou-drones-welcome.jpg"
-                     srcset="assets/gallery/guangzhou-drones-welcome-360.jpg 360w, assets/gallery/guangzhou-drones-welcome-600.jpg 600w, assets/gallery/guangzhou-drones-welcome.jpg 960w" sizes="auto, (min-width: 901px) 270px, 30vw" width="960" height="1280" alt="A welcome message and a scattering of stars in drone lights above Guangzhou’s waterfront" loading="lazy" decoding="async">
+                <picture>
+                  <source type="image/avif" srcset="assets/gallery/guangzhou-drones-welcome-360.avif?v=9f2ff696e378 360w, assets/gallery/guangzhou-drones-welcome-600.avif?v=0199e20d1997 600w, assets/gallery/guangzhou-drones-welcome-840.avif?v=f40e7be4f624 840w" sizes="auto, (min-width: 901px) 270px, 30vw">
+                  <img src="assets/gallery/guangzhou-drones-welcome.jpg"
+                       srcset="assets/gallery/guangzhou-drones-welcome-360.jpg 360w, assets/gallery/guangzhou-drones-welcome-600.jpg 600w, assets/gallery/guangzhou-drones-welcome.jpg 960w" sizes="auto, (min-width: 901px) 270px, 30vw" width="960" height="1280" alt="A welcome message and a scattering of stars in drone lights above Guangzhou’s waterfront" loading="lazy" decoding="async">
+                </picture>
               </a>
               <a href="assets/gallery/guangzhou-drones-guitarist.jpg" aria-label="Enlarge the guitarist formation">
-                <img src="assets/gallery/guangzhou-drones-guitarist.jpg"
-                     srcset="assets/gallery/guangzhou-drones-guitarist-360.jpg 360w, assets/gallery/guangzhou-drones-guitarist-600.jpg 600w, assets/gallery/guangzhou-drones-guitarist.jpg 960w" sizes="auto, (min-width: 901px) 270px, 30vw" width="960" height="1280" alt="Red and green drone lights forming a guitarist beside the illuminated Canton Tower" loading="lazy" decoding="async">
+                <picture>
+                  <source type="image/avif" srcset="assets/gallery/guangzhou-drones-guitarist-360.avif?v=57838b63982a 360w, assets/gallery/guangzhou-drones-guitarist-600.avif?v=465afe3a22f4 600w, assets/gallery/guangzhou-drones-guitarist-840.avif?v=4cfccd8b0889 840w" sizes="auto, (min-width: 901px) 270px, 30vw">
+                  <img src="assets/gallery/guangzhou-drones-guitarist.jpg"
+                       srcset="assets/gallery/guangzhou-drones-guitarist-360.jpg 360w, assets/gallery/guangzhou-drones-guitarist-600.jpg 600w, assets/gallery/guangzhou-drones-guitarist.jpg 960w" sizes="auto, (min-width: 901px) 270px, 30vw" width="960" height="1280" alt="Red and green drone lights forming a guitarist beside the illuminated Canton Tower" loading="lazy" decoding="async">
+                </picture>
               </a>
               <a href="assets/gallery/guangzhou-drones-characters.jpg" aria-label="Enlarge the cartoon formation">
-                <img src="assets/gallery/guangzhou-drones-characters.jpg"
-                     srcset="assets/gallery/guangzhou-drones-characters-360.jpg 360w, assets/gallery/guangzhou-drones-characters-600.jpg 600w, assets/gallery/guangzhou-drones-characters.jpg 960w" sizes="auto, (min-width: 901px) 270px, 30vw" width="960" height="1280" alt="Three smiling cartoon characters traced in colored lights above the Guangzhou skyline" loading="lazy" decoding="async">
+                <picture>
+                  <source type="image/avif" srcset="assets/gallery/guangzhou-drones-characters-360.avif?v=b76138627696 360w, assets/gallery/guangzhou-drones-characters-600.avif?v=0578b4d9b543 600w, assets/gallery/guangzhou-drones-characters-840.avif?v=68d5cd05f545 840w" sizes="auto, (min-width: 901px) 270px, 30vw">
+                  <img src="assets/gallery/guangzhou-drones-characters.jpg"
+                       srcset="assets/gallery/guangzhou-drones-characters-360.jpg 360w, assets/gallery/guangzhou-drones-characters-600.jpg 600w, assets/gallery/guangzhou-drones-characters.jpg 960w" sizes="auto, (min-width: 901px) 270px, 30vw" width="960" height="1280" alt="Three smiling cartoon characters traced in colored lights above the Guangzhou skyline" loading="lazy" decoding="async">
+                </picture>
               </a>
             </div>
           </figure>
           <figure id="tennis">
             <a href="assets/gallery/tennis-practice.jpg" aria-label="Open a larger photo of the tennis court">
-              <img src="assets/gallery/tennis-practice.jpg"
-                     srcset="assets/gallery/tennis-practice-480.jpg 480w, assets/gallery/tennis-practice-800.jpg 800w, assets/gallery/tennis-practice.jpg 1280w" sizes="auto, (min-width: 901px) 400px, (min-width: 541px) 45vw, calc(100vw - 40px)" width="1280" height="960" alt="Purple outdoor tennis courts with apartment towers beyond the fence" loading="lazy" decoding="async">
+              <picture>
+                <source type="image/avif" srcset="assets/gallery/tennis-practice-480.avif?v=4434d09e6879 480w, assets/gallery/tennis-practice-800.avif?v=49c8ca7ba41b 800w, assets/gallery/tennis-practice-1080.avif?v=043cc2bcd44c 1080w" sizes="auto, (min-width: 901px) 400px, (min-width: 541px) 45vw, calc(100vw - 40px)">
+                <img src="assets/gallery/tennis-practice.jpg"
+                       srcset="assets/gallery/tennis-practice-480.jpg 480w, assets/gallery/tennis-practice-800.jpg 800w, assets/gallery/tennis-practice.jpg 1280w" sizes="auto, (min-width: 901px) 400px, (min-width: 541px) 45vw, calc(100vw - 40px)" width="1280" height="960" alt="Purple outdoor tennis courts with apartment towers beyond the fence" loading="lazy" decoding="async">
+              </picture>
             </a>
             <figcaption>
               <strong>An easy day on court</strong>
@@ -381,7 +395,7 @@
             </figcaption>
           </figure>
           <figure id="saturn">
-            <video controls playsinline preload="none" loading="lazy" poster="assets/gallery/saturn-poster.jpg" width="1280" height="720" aria-label="Vintage Japanese commercials playing on the television at Saturn">
+            <video controls playsinline preload="none" loading="lazy" poster="assets/gallery/saturn-poster.webp?v=a7a711fc80fc" width="1280" height="720" aria-label="Vintage Japanese commercials playing on the television at Saturn">
               <source src="assets/gallery/saturn.mp4" type="video/mp4">
               <a href="assets/gallery/saturn.mp4">Watch the Saturn clip</a>
             </video>
@@ -397,14 +411,20 @@
             </figcaption>
             <div class="gallery-media">
               <a href="assets/gallery/liede-cafe-exterior.jpg" aria-label="Open a larger photo of the café terrace">
-                <img src="assets/gallery/liede-cafe-exterior.jpg"
-                     srcset="assets/gallery/liede-cafe-exterior-560.jpg 560w, assets/gallery/liede-cafe-exterior-800.jpg 800w, assets/gallery/liede-cafe-exterior.jpg 1280w" sizes="auto, (min-width: 901px) 270px, (min-width: 761px) 30vw, 45vw" width="1280" height="720" alt="Outdoor café seating beneath large trees beside a brick building in Liede" loading="lazy" decoding="async">
+                <picture>
+                  <source type="image/avif" srcset="assets/gallery/liede-cafe-exterior-320.avif?v=59ed3aa95758 320w, assets/gallery/liede-cafe-exterior-560.avif?v=c42f763bc965 560w, assets/gallery/liede-cafe-exterior-800.avif?v=189d5b42f67d 800w" sizes="auto, (min-width: 901px) 270px, (min-width: 761px) 30vw, 45vw">
+                  <img src="assets/gallery/liede-cafe-exterior.jpg"
+                       srcset="assets/gallery/liede-cafe-exterior-560.jpg 560w, assets/gallery/liede-cafe-exterior-800.jpg 800w, assets/gallery/liede-cafe-exterior.jpg 1280w" sizes="auto, (min-width: 901px) 270px, (min-width: 761px) 30vw, 45vw" width="1280" height="720" alt="Outdoor café seating beneath large trees beside a brick building in Liede" loading="lazy" decoding="async">
+                </picture>
               </a>
               <a href="assets/gallery/liede-cafe-table.jpg" aria-label="Open a larger photo of the café table">
-                <img src="assets/gallery/liede-cafe-table.jpg"
-                     srcset="assets/gallery/liede-cafe-table-560.jpg 560w, assets/gallery/liede-cafe-table-800.jpg 800w, assets/gallery/liede-cafe-table.jpg 1280w" sizes="auto, (min-width: 901px) 270px, (min-width: 761px) 30vw, 45vw" width="1280" height="960" alt="A laptop and glass coffee server on a table beneath leafy trees" loading="lazy" decoding="async">
+                <picture>
+                  <source type="image/avif" srcset="assets/gallery/liede-cafe-table-320.avif?v=6f3733e06449 320w, assets/gallery/liede-cafe-table-560.avif?v=2548597ab020 560w, assets/gallery/liede-cafe-table-800.avif?v=8141248414b0 800w" sizes="auto, (min-width: 901px) 270px, (min-width: 761px) 30vw, 45vw">
+                  <img src="assets/gallery/liede-cafe-table.jpg"
+                       srcset="assets/gallery/liede-cafe-table-560.jpg 560w, assets/gallery/liede-cafe-table-800.jpg 800w, assets/gallery/liede-cafe-table.jpg 1280w" sizes="auto, (min-width: 901px) 270px, (min-width: 761px) 30vw, 45vw" width="1280" height="960" alt="A laptop and glass coffee server on a table beneath leafy trees" loading="lazy" decoding="async">
+                </picture>
               </a>
-              <video controls playsinline preload="none" loading="lazy" poster="assets/gallery/liede-cafe-poster.jpg" width="1280" height="720" aria-label="A pan across the café terrace in Liede">
+              <video controls playsinline preload="none" loading="lazy" poster="assets/gallery/liede-cafe-poster.webp?v=a26dc7858979" width="1280" height="720" aria-label="A pan across the café terrace in Liede">
                 <source src="assets/gallery/liede-cafe.mp4" type="video/mp4">
                 <a href="assets/gallery/liede-cafe.mp4">Watch the Liede café clip</a>
               </video>
@@ -520,7 +540,7 @@
             </div>
             <div class="career-row" id="philips">
               <dt>
-                <img class="career-logo" src="assets/career/philips-wordmark.png" width="160" height="64" alt="" loading="lazy" decoding="async">
+                <img class="career-logo" src="assets/career/philips-wordmark.webp?v=e985acc12272" width="160" height="64" alt="" loading="lazy" decoding="async">
                 <span>2018–2021</span>
               </dt>
               <dd>
@@ -542,7 +562,7 @@
             </div>
             <div class="career-row" id="gtja">
               <dt>
-                <img class="career-logo" src="assets/career/gtja-investment-group-wordmark.jpg" width="160" height="64" alt="" loading="lazy" decoding="async">
+                <img class="career-logo" src="assets/career/gtja-investment-group-wordmark.webp?v=97a15f30bc3a" width="160" height="64" alt="" loading="lazy" decoding="async">
                 <span>2016–2017</span>
               </dt>
               <dd>
@@ -575,7 +595,7 @@
             </div>
             <div class="career-row" id="neusoft">
               <dt>
-                <img class="career-logo" src="assets/career/neusoft-medical.png" width="160" height="64" alt="" loading="lazy" decoding="async">
+                <img class="career-logo" src="assets/career/neusoft-medical.webp?v=7b9ef7b2ad95" width="160" height="64" alt="" loading="lazy" decoding="async">
                 <span>2009</span>
               </dt>
               <dd>

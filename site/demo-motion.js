@@ -5,6 +5,35 @@
 
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const states = new Map();
+  const connection = navigator.connection;
+  const conserve = connection?.saveData || /^(slow-)?2g$/.test(connection?.effectiveType)
+    || matchMedia('(prefers-reduced-data: reduce)').matches;
+
+  // A direct jump to CV or Gallery can outrun native lazy loading. Give only
+  // small images a head start once the above-the-fold resources are ready.
+  // Gallery videos retain preload="none", including when their poster loads.
+  if (!conserve) {
+    window.addEventListener('load', () => {
+      if (document.hidden || location.hash && location.hash !== '#top' || window.scrollY > innerHeight) return;
+      document.querySelectorAll('.career-logo').forEach(img => {
+        img.fetchPriority = 'low';
+        img.loading = 'eager';
+      });
+      document.querySelectorAll('[data-demo-video], [data-gallery-recording]').forEach(video => {
+        video.removeAttribute('loading');
+      });
+    }, { once: true });
+  }
+
+  // Only the two short, silent loops can buffer on approach. The playback
+  // observer below still owns visibility, reduced motion and manual pauses.
+  const nearby = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting || document.hidden || !states.get(target).wantsPlay) continue;
+      nearby.unobserve(target);
+      target.preload = 'auto';
+    }
+  }, { rootMargin: '700px 0px' });
 
   function sync(state) {
     const { video, button } = state;
@@ -40,7 +69,7 @@
     const state = {
       video, button,
       name: video.closest('.demo').querySelector('h3').textContent.startsWith('cuPotential') ? 'cuPotential' : 'RFD4',
-      visible: false, wantsPlay: !motion.matches
+      visible: false, wantsPlay: !motion.matches && !conserve
     };
     states.set(video, state);
     video.controls = false;
@@ -52,6 +81,7 @@
       update(state);
     });
     observer.observe(video);
+    if (!conserve && !motion.matches) nearby.observe(video);
   });
 
   document.addEventListener('visibilitychange', () => states.forEach(update));
