@@ -4,7 +4,7 @@ An English personal homepage for [tianjingsteve123.github.io](https://tianjingst
 
 ## Edit and preview
 
-The complete site is in `site/`. Edit `site/index.html` for biography, demos, research, and writing; edit `site/styles.css` for the base layout and `site/proposal.css`, which loads after it, for the presentation layer (palette, type scale, masthead, demo frames, and the now-playing bar). The homepage requires no build step or JavaScript dependency. A small `demo-motion.js` controls the two local animation previews. The full interactive demos are self-contained HTML artifacts served from `site/demos/`.
+The complete site is in `site/`. Edit `site/index.html` for biography, demos, research, and writing; edit `site/styles.css` for the base layout and `site/proposal.css`, which loads after it, for the presentation layer. The homepage loads `site/workspace-feature.css` last for its typography, masthead, section layout, search, and music bar. The homepage requires no build step or JavaScript dependency. A small `demo-motion.js` controls the two local animation previews. The full interactive demos are self-contained HTML artifacts served from `site/demos/`.
 
 ```sh
 python3 -m http.server 8862 --directory site --bind 127.0.0.1
@@ -24,7 +24,7 @@ Run `node tools/homepage-previews.cjs` with Sharp 0.35.5 available to regenerate
 
 The two paper figures have `-240` and `-360` variants and the two story images have `-640`, `-960` and `-1280` variants next to the originals; the page picks one through `srcset`. The Kīlauea photo also has a `-1644` variant, which stands in for the 2200px original in its `srcset`; the original stays in the tree as the source of the variants. `site/assets/og-card.jpg` is the 1200×630 link-preview card and `site/apple-touch-icon.png` the home-screen icon; both are drawn from the page's own name, role and palette.
 
-Gallery players use native HLS where available, a 960×540 H.264 file (`-inline.mp4`) as fallback, and a link to the original HD file. Run `python3 tools/gallery-streams.py` with FFmpeg and ffprobe available to package a new inline file and generate chapter cues. The folder name includes the first 12 digits of the inline file's SHA-256. Update the playlist source, any chapter track, both MP4 sources, the HD and fallback links, the poster, and their fingerprints together. Preserve the AAC stream, chapter markers and original timestamps. Keep the MP4 index at the front for progressive playback and verify that the inline and original files have the same duration and audio stream checksum. Keep Gallery players at `preload="none"` so visiting the page or viewing a poster does not download the recording.
+Gallery players open `master.m3u8` on browsers with native HLS support. The browser chooses between 960×540 with the original AAC stream and a synchronized 416×234 rendition with stereo AAC at 80 kbit/s. Browsers may start with the smaller rendition. Each video also has a 960×540 H.264 fallback (`-inline.mp4`) and a link to the original HD file. Run `python3 tools/gallery-streams.py` with FFmpeg and ffprobe available to package a new inline file and generate chapter cues. The folder name includes the first 12 digits of the inline file's SHA-256. Update the playlist source, any chapter track, both MP4 sources, the HD and fallback links, the poster, and their fingerprints together. Preserve the AAC stream, chapter markers and original timestamps. Keep the MP4 index at the front for progressive playback and verify that the inline and original files have the same duration and audio stream checksum. Keep Gallery players at `preload="none"` so visiting the page or viewing a poster does not download the recording.
 
 ## Editorial sources
 
@@ -55,7 +55,7 @@ Both source projects live in [digital-bio](https://github.com/tianjingsteve123/d
 
 ## Homepage animations
 
-The homepage uses silent H.264 loops with JPEG posters in `site/assets/demos/`.
+The homepage uses silent H.264 loops with WebP posters in `site/assets/demos/`.
 They load and play when visible, pause offscreen or in a hidden tab, and respect
 manual Pause. Reduced-motion users can choose Play. The videos also provide
 native controls when JavaScript is unavailable. Full interactive links remain

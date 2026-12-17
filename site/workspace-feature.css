@@ -268,9 +268,8 @@
   overflow: hidden;
 }
 .workspace-home-image:hover { outline: 2px solid var(--field); outline-offset: 3px; }
-.lab-preview { position: relative; container-type: inline-size; }
-.lab-preview a { position: absolute; inset: 0; }
-.kv-chart {
+.lab-preview { container-type: inline-size; }
+.workspace-home-image.kv-chart {
   border-radius: 9px;
   width: 100%; min-height: min-content;
   display: flex;
@@ -303,12 +302,12 @@
 #cs-values i:nth-of-type(3)::before { width: 3.125%; }
 #cs-settings { text-wrap: balance; }
 @container (max-width: 409px) {
-  .kv-chart { padding: 12px 14px; gap: 4px; }
+  .workspace-home-image.kv-chart { padding: 12px 14px; gap: 4px; }
   #cs-values { margin-block: 1px; }
   #cs-settings { letter-spacing: -.035em; }
 }
 @container (max-width: 328px) {
-  .kv-chart { aspect-ratio: auto; min-height: 150px; }
+  .workspace-home-image.kv-chart { aspect-ratio: auto; min-height: 150px; }
 }
 .workspace-home-image :is(picture,img) { display: block; width: 100%; height: auto; border-radius: 9px; }
 .workspace-home-image img { aspect-ratio: 680 / 286; object-fit: cover; }

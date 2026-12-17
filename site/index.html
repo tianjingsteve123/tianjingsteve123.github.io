@@ -15,7 +15,7 @@
   <meta name="author" content="Tianjing Zhang">
   <link rel="stylesheet" href="styles.css?v=26068d03e3ba">
   <link rel="stylesheet" href="proposal.css?v=5cd11093100b">
-  <link rel="stylesheet" href="workspace-feature.css?v=d970b68b51d7">
+  <link rel="stylesheet" href="workspace-feature.css?v=de3c21faef73">
   <script src="demo-motion.js?v=a0174f9e917c" defer></script>
   <script src="site-music.js?v=e4abe060f899" defer></script>
   <script src="site-navigation.js?v=1c71858d0c22" defer></script>
@@ -147,9 +147,8 @@
             <a href="/computer-science/#lab">Labs</a>
           </nav>
           <div class="lab-preview">
-            <a class="workspace-home-image" href="/computer-science/#lab/kv" aria-describedby="cs-graphic cs-values cs-settings"><span class="sr-only">Open the KV cache lab</span></a>
-            <div class="kv-chart" role="img" aria-labelledby="cs-graphic cs-values cs-settings">
-              <span class="lab-meta">KV cache lab ↗ <span>8,192 tokens</span></span>
+            <a class="workspace-home-image kv-chart" href="/computer-science/#lab/kv">
+              <span class="lab-meta"><span><span class="sr-only">Open the </span>KV cache lab <span aria-hidden="true">↗</span></span> <span>8,192 tokens</span></span>
               <span id="cs-graphic">KV cache per request<span class="sr-only"> at 8,192 tokens for three attention configurations</span></span>
               <span id="cs-values">
                 <span>MHA · 32</span><i aria-hidden="true"></i><span>4 GiB</span>
@@ -157,7 +156,7 @@
                 <span>MQA · 1</span><i aria-hidden="true"></i><span>128 MiB</span>
               </span>
               <span id="cs-settings">32 layers · 128 dim · BF16 · 32 query heads</span>
-            </div>
+            </a>
           </div>
         </section>
 
@@ -353,7 +352,7 @@
             <div class="recording-pair">
               <div>
                 <video controls playsinline preload="none" loading="lazy" poster="assets/gallery/a-few-songs-i-sang-poster.webp?v=137c8bcb4c14" width="1920" height="1080" aria-label="Three-song selection of vocal recordings" data-gallery-recording>
-                  <source src="assets/gallery/hls/a-few-songs-i-sang-5b6bc008c37c/index.m3u8" type="application/vnd.apple.mpegurl">
+                  <source src="assets/gallery/hls/a-few-songs-i-sang-5b6bc008c37c/master.m3u8" type="application/vnd.apple.mpegurl">
                   <source src="assets/gallery/a-few-songs-i-sang-inline.mp4?v=5b6bc008c37c" type="video/mp4">
                   <source src="assets/gallery/a-few-songs-i-sang.mp4?v=74242aa3674b" type="video/mp4">
                   <track kind="chapters" src="assets/gallery/hls/a-few-songs-i-sang-5b6bc008c37c/chapters.vtt" srclang="zh" label="Songs">
@@ -363,7 +362,7 @@
               </div>
               <div>
                 <video controls playsinline preload="none" loading="lazy" poster="assets/gallery/a-few-songs-i-sang-more-poster.webp?v=a373a461a0ca" width="1920" height="1080" aria-label="Seven-song selection of vocal recordings" data-gallery-recording>
-                  <source src="assets/gallery/hls/a-few-songs-i-sang-more-9ab8c2d9f650/index.m3u8" type="application/vnd.apple.mpegurl">
+                  <source src="assets/gallery/hls/a-few-songs-i-sang-more-9ab8c2d9f650/master.m3u8" type="application/vnd.apple.mpegurl">
                   <source src="assets/gallery/a-few-songs-i-sang-more-inline.mp4?v=9ab8c2d9f650" type="video/mp4">
                   <source src="assets/gallery/a-few-songs-i-sang-more.mp4?v=698491388193" type="video/mp4">
                   <track kind="chapters" src="assets/gallery/hls/a-few-songs-i-sang-more-9ab8c2d9f650/chapters.vtt" srclang="zh" label="Songs">
@@ -417,7 +416,7 @@
           </figure>
           <figure id="saturn">
             <video controls playsinline preload="none" loading="lazy" poster="assets/gallery/saturn-poster.webp?v=a7a711fc80fc" width="1280" height="720" aria-label="Vintage Japanese commercials playing on the television at Saturn">
-              <source src="assets/gallery/hls/saturn-007ede450908/index.m3u8" type="application/vnd.apple.mpegurl">
+              <source src="assets/gallery/hls/saturn-007ede450908/master.m3u8" type="application/vnd.apple.mpegurl">
               <source src="assets/gallery/saturn-inline.mp4?v=007ede450908" type="video/mp4">
               <source src="assets/gallery/saturn.mp4" type="video/mp4">
               <a href="assets/gallery/saturn.mp4">Watch the Saturn clip</a>
@@ -448,7 +447,7 @@
                 </picture>
               </a>
               <video controls playsinline preload="none" loading="lazy" poster="assets/gallery/liede-cafe-poster.webp?v=a26dc7858979" width="1280" height="720" aria-label="A pan across the café terrace in Liede">
-                <source src="assets/gallery/hls/liede-cafe-42a2afd3a0ca/index.m3u8" type="application/vnd.apple.mpegurl">
+                <source src="assets/gallery/hls/liede-cafe-42a2afd3a0ca/master.m3u8" type="application/vnd.apple.mpegurl">
                 <source src="assets/gallery/liede-cafe-inline.mp4?v=42a2afd3a0ca" type="video/mp4">
                 <source src="assets/gallery/liede-cafe.mp4" type="video/mp4">
                 <a href="assets/gallery/liede-cafe.mp4">Watch the Liede café clip</a>
