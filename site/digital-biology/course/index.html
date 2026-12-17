@@ -28,14 +28,14 @@ svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 nav{gap:27px;color:var(--muted);font-weight:550;font-size:15px}
 nav a{line-height:64px;border-bottom:2px solid transparent}
 nav a:hover,nav a[aria-current]{color:var(--leaf);border-color:currentColor}
-.hero{padding:25px 0 22px;gap:22px}
+.hero{padding:22px 0;gap:22px}
 .eyebrow,.headings,.count{font:550 12px/1.6 var(--mono)}
 .eyebrow{color:var(--leaf);display:flex;gap:8px;align-items:center}
-h1{font:500 52px/1.13 var(--serif);margin:10px 0 12px;text-wrap:balance}
+h1{font:500 46px/1.13 var(--serif);margin:6px 0;text-wrap:balance}
 .author{color:var(--muted);font-size:15px}
 .author a{color:var(--leaf);font-weight:550}
 .author span{margin-left:15px;border-left:1px solid var(--rule);padding-left:15px;display:inline-block}
-.hero img{height:178px;width:208px;object-fit:contain;margin-right:36px;transform:rotate(12deg)}
+.hero img{height:125px;width:142px;object-fit:contain;margin-right:24px}
 .tools{gap:14px;flex-wrap:wrap;padding:18px 0;border-block:1px solid var(--rule)}
 .filters{gap:5px;flex-wrap:wrap}
 .filters button{padding:9px 12px;font-size:14px;font-weight:550;border-radius:5px;display:flex;align-items:center;gap:7px;min-height:41px}
@@ -47,7 +47,7 @@ h1{font:500 52px/1.13 var(--serif);margin:10px 0 12px;text-wrap:balance}
 .search input{height:41px;flex:1;font-size:15px;outline:none;color:var(--ink)}
 .results{padding:14px 0 12px;color:var(--muted);font-size:14px;gap:10px}
 select{font-size:14px;padding:5px 2px;color:var(--ink);font-weight:550}
-.lesson,.headings{display:grid;grid-template-columns:176px minmax(0,1fr) 132px 91px 24px;gap:12px;align-items:center}
+.lesson,.headings{display:grid;grid-template-columns:168px minmax(0,1fr) 121px 81px 100px 24px;gap:12px;align-items:center}
 .headings{padding:9px 12px;background:#f1f5f3;color:var(--muted)}
 .lesson{padding:19px 12px;min-height:82px}
 article{border-bottom:1px solid var(--rule)}
@@ -64,7 +64,7 @@ article{border-bottom:1px solid var(--rule)}
 time,.duration{color:var(--muted);font:13px/1.5 var(--mono)}
 .lesson svg{color:var(--leaf);transition:transform .15s}
 .lesson:hover svg{transform:translate(2px,-2px)}
-details{margin:0 12px 14px 200px;font-size:13px}
+details{margin:0 12px 14px 192px;font-size:13px}
 summary{width:fit-content;color:var(--leaf);font-weight:550;padding:4px 0}
 article:has(details) .lesson{padding-bottom:3px;min-height:65px}
 ul{list-style:none;padding:0}
@@ -73,10 +73,9 @@ li time{flex:none}
 #empty{padding:42px 0;text-align:center}
 #empty button{color:var(--leaf);text-decoration:underline;padding:12px}
 footer.shell{margin:24px auto 40px;font-size:14px;color:var(--leaf)}
-@media(max-width:1060px){.search{width:100%}.hero img{margin-right:0}.lesson,.headings{grid-template-columns:156px minmax(0,1fr) 110px 76px 20px}details{margin-left:180px}}
+@media(max-width:1060px){.search{width:100%}}
 @media(max-width:780px){
-  h1{font-size:39px}.hero img{height:126px;width:122px}
-  .hero{gap:8px;padding:22px 0}.author span{display:block;margin:5px 0 0;padding:0;border:0}
+  .hero{gap:8px}.author span{display:block;margin:5px 0 0;padding:0;border:0}
   .filters button{padding:7px 9px;font-size:13px}.filters{gap:3px}
   .tools{padding:12px 0}.search input{font-size:16px}
   .headings{display:none}
@@ -91,17 +90,248 @@ footer.shell{margin:24px auto 40px;font-size:14px;color:var(--leaf)}
 }
 @media(max-width:550px){
   .bar{padding-top:12px}nav{width:100%;gap:24px}nav a{line-height:40px}
-  .hero img{width:85px;height:112px}.hero{position:relative;align-items:start}
-  h1{font-size:34px;max-width:11em;margin-right:80px}.hero img{position:absolute;right:0;top:21px}
+  .hero{position:relative;align-items:start}
+  h1{max-width:11em;margin-right:80px}.hero img{position:absolute;right:0;top:21px}
   .author{font-size:13px}.eyebrow{font-size:11px}
   .results,.results select{font-size:13px}.count{font-size:11px}
   .filters button{font-size:13px}.filters button svg{width:15px}
 }
-@media(max-width:370px){h1{font-size:30px}.hero img{width:67px}footer.shell{font-size:12px}}
+@media(max-width:370px){footer.shell{font-size:12px}}
+
+.pair-lab {
+  margin: 20px 0; padding: 24px 28px 17px; display: grid; align-items: center;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.14fr); gap: 18px 6%;
+  background: #f3f7f5; border-radius: 5px;
+}
+.pair-picture { display: grid; grid-template-columns: 24px 1fr; grid-template-rows: 24px 1fr; width: 100%; max-width: 240px; justify-self: center; }
+.chain-labels { display: flex; grid-column: 2; text-align: center; color: #405956; font-size: .79rem; font-weight: 600; }
+.chain-labels span { flex: 1; }
+.chain-rows { grid-column: 1; grid-row: 2; writing-mode: vertical-rl; }
+.chain-rows span { transform: rotate(180deg); }
+.pair-matrix { position: relative; aspect-ratio: 1; display: grid; grid-template-columns: 1fr 1fr; color: white; }
+.pair-matrix span { display: grid; place-items: center; background: #148474; font: 600 .89rem ui-monospace, monospace; }
+.pair-matrix span:nth-child(2), .pair-matrix span:nth-child(3) { color: #153e67; background: #9dcef1; }
+.pair-mesh { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(var(--side, 2), 1fr); }
+.pair-mesh i { border: 1px solid white; }
+.pair-matrix.dense-grid span { color:transparent; }
+.pair-mesh i:first-child { box-shadow: inset 0 0 0 3px #ffcc64, inset 0 0 0 5px #303631; }
+.pair-controls output { display: block; color: #334c47; font-size: .87rem; font-variant-numeric: tabular-nums; }
+.pair-controls output strong { display: block; margin: 3px 0; color: #173e34; font: 500 2.5rem/1.15 Georgia, serif; }
+.pair-controls fieldset { min-width: 0; padding: 0; margin: 16px 0 0; border: 0; display: flex; }
+.pair-controls legend { padding: 0; margin-bottom: 5px; font-size: .8rem; font-weight: 650; color: #293d38; }
+.pair-controls label { position: relative; flex: 1; }
+.pair-controls input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.pair-controls label span { display: block; text-align: center; box-sizing: border-box; background: white; border: 1px solid #bdcec7; line-height: 38px; font-size: .86rem; }
+.pair-controls input:checked + span { background: #1b5949; color: white; border-color: #1b5949; }
+.pair-controls input:focus-visible + span { outline: 3px solid #a45620; outline-offset: -3px; }
+.pair-lab figcaption { grid-column: 1/-1; padding-top: 12px; border-top: 1px solid #d4dfd9; color: #415854; font-size: .86rem; }
+.pair-label { font-size: 13px; font-weight: 650; color: #1b544b; }
+.pair-meter { margin: 9px 0; background: #c9dee0; height: 6px; }
+.pair-meter i { display: block; width: 25%; height: 100%; background: #177e6c; }
+.pair-lab a { text-decoration: underline; text-underline-offset: 3px; }
+.pair-controls label:first-of-type span { border-radius: 4px 0 0 4px; }
+.pair-controls label:last-of-type span { border-radius: 0 4px 4px 0; }
+.pair-controls label + label span { border-left: 0; }
+@media(max-width:640px) {
+  .pair-lab { grid-template-columns: 1fr; padding: 14px; gap: 16px; }
+  .pair-picture { max-width: 214px; }
+  .pair-controls output strong { font-size: 1.95rem; }
+  .pair-controls fieldset { margin-top: 10px; }
+  .pair-controls label span { line-height: 42px; }
+}
+
+/* Leave the original lesson navigable in print and without scripting. */
+@media screen {
+  .architecture-diagram.with-flow > :is(.architecture-track,.architecture-overview) { display:none; }
+}
+@media print { .flow-map { display:none; } }
+.flow-map {
+  container-type:inline-size;
+  background:#fff; color:#173733; font:15px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  overflow-wrap:anywhere; letter-spacing:0;
+}
+.architecture-diagram .flow-map { margin:14px; }
+.flow-route { display:flex; gap:20px; align-items:stretch; }
+.flow-stage {
+  --accent:#137867; --light:#ebf7f3;
+  position:relative; flex:1; min-width:0; padding:12px 10px; margin:0;
+  cursor:pointer; text-align:left; background:white; color:#193933;
+  font:inherit; box-shadow:none; border:1px solid #cfddd8; border-radius:5px;
+  display:flex; flex-direction:column; align-items:flex-start; gap:9px;
+}
+.flow-stage:first-child { --accent:#3065a5; --light:#edf5ff; }
+.flow-stage:last-child { --accent:#9f4b20; --light:#fff4e8; }
+.flow-stage:hover { background:var(--light); }
+.flow-stage:focus-visible { outline:2px solid #a05a21; outline-offset:3px; }
+.flow-stage[aria-pressed=true] {
+  background:var(--light); border-color:var(--accent); box-shadow:inset 0 -3px var(--accent);
+}
+.flow-stage:not(:last-child)::after {
+  content:"\2192"; position:absolute; top:45%; right:-21px; width:20px;
+  color:#557269; text-align:center; font:18px/1 ui-monospace,monospace;
+}
+.flow-rank,.flow-current { font:600 12px/1.45 ui-monospace,monospace; color:var(--accent,#136d60); }
+.flow-heading { font-weight:550; font-size:14px; line-height:1.42; }
+.flow-mark { display:grid; height:38px; color:var(--accent); align-content:center; gap:2px; }
+.flow-mark i { display:block; background:currentColor; border-radius:1px; }
+.flow-matrix { grid-template-columns:repeat(6,8px); }
+.flow-matrix i { height:7px; }
+.flow-sequence { grid-template-columns:repeat(7,8px); }
+.flow-sequence i { height:17px; }
+.flow-file { width:44px; padding:5px; border:1px solid; border-radius:3px; gap:4px; }
+.flow-file i { height:3px; }
+.flow-file i:last-child { width:60%; }
+.flow-stack i { width:40px; height:6px; transform:skew(-27deg); margin-left:3px; }
+.flow-panel { margin-top:12px; padding:14px 16px; border-left:3px solid #187566; background:#f2f7f6; }
+.flow-body { display:grid; gap:8px; margin-top:5px; }
+.flow-body .flow-shape { color:#164f69; font:600 14px/1.6 ui-monospace,monospace; white-space:normal; background:none; padding:0; }
+.flow-stats { display:flex; flex-wrap:wrap; gap:8px 24px; font-size:14px; }
+.flow-stats span { color:#516864; margin-right:8px; }
+.flow-stats b { font-weight:600; }
+.flow-sub { display:grid; grid-template-columns:1fr 1.5fr auto; gap:8px; border-top:1px solid #d4e1de; padding:9px 0 1px; font-size:14px; }
+.flow-sub strong { color:#116052; }
+.flow-width { max-width:610px; font:13px/1.65 ui-monospace,monospace; }
+.flow-width div { display:grid; grid-template-columns:82px 1fr 58px; align-items:center; }
+.flow-width b { text-align:right; }
+.flow-width i { height:12px; background:#3269a7; }
+.flow-width div + div i { background:#158474; }
+.flow-reads { display:grid; grid-template-columns:repeat(12,1fr); gap:4px; position:relative; margin:7px 0; max-width:520px; }
+.flow-reads i { height:8px; background:#3675a3; border-radius:2px; }
+.flow-reads:after { content:""; position:absolute; inset:-5px 46% -5px 48%; border:1px solid #a85d00; background:#efad4bba; }
+.flow-note { font-size:13px; color:#415754; }
+.flow-paths { display:grid; gap:8px; }
+.flow-paths div { display:grid; grid-template-columns:86px 1fr; padding-left:12px; border-left:3px solid #3474a5; }
+.flow-paths div + div { border-color:#b56826; }
+@container (max-width:760px) {
+  .flow-route:has(> :nth-child(5)) { display:grid; }
+}
+@container (max-width:575px) {
+  .flow-route { display:grid; }
+  .flow-sub { grid-template-columns:1fr; gap:2px; }
+}
+@container (max-width:760px) {
+  .flow-route:has(> :nth-child(5)) .flow-stage {
+    display:grid; grid-template-columns:68px minmax(0,1fr); gap:3px; align-items:center;
+  }
+  .flow-route:has(> :nth-child(5)) .flow-mark { grid-column:1; grid-row:1/3; }
+  .flow-route:has(> :nth-child(5)) .flow-stage:not(:last-child)::after { top:100%; right:50%; transform:rotate(90deg); }
+}
+@container (max-width:575px) {
+  .flow-stage { display:grid; grid-template-columns:68px minmax(0,1fr); gap:3px; align-items:center; }
+  .flow-mark { grid-column:1; grid-row:1/3; }
+  .flow-stage:not(:last-child)::after { top:100%; right:50%; transform:rotate(90deg); }
+}
+
+.study{border-top:1px solid var(--rule);margin-bottom:24px}
+.views{display:flex;gap:26px;align-items:center}
+.views button{display:flex;gap:7px;align-items:center;border-bottom:2px solid transparent;min-height:51px;font-size:14px;font-weight:600;color:var(--muted);padding:4px}
+.views button[aria-pressed=true],.views button:hover{border-color:var(--leaf);color:var(--leaf)}
+.views button svg{width:17px}
+.views>a{display:flex;align-items:center;gap:5px;color:var(--leaf);margin-left:auto;font-size:14px;font-weight:600}
+.views>a:hover{text-decoration:underline}
+.pair-lab{margin:0;grid-template-columns:1fr 248px 1.05fr;gap:24px 4%;padding:24px 34px;position:relative;background:#f1f7f5;border-radius:0}
+.pair-lab .intro{align-self:center}
+.intro h2{font:500 32px/1.13 var(--serif);margin:10px 0 14px;text-wrap:balance}
+.intro p{color:#365950;font-size:15px;max-width:38ch}
+.intro .equation{font:500 14px/1.5 var(--mono);margin-top:16px;color:#145948}
+.pair-lab figcaption{font-size:13px;padding-top:10px}
+.pair-lab .pair-controls fieldset{margin-top:10px}
+.pair-lab .pair-controls output strong{font-size:34px}
+.pair-lab .pair-controls legend{font-size:13px}
+.pair-lab .pair-controls label span{font-size:14px}
+.pair-lab .pair-picture{max-width:236px}
+#feature-map{padding:20px 0 0;border-top:1px solid var(--rule)}
+.author .jump{font-weight:600;color:var(--leaf);text-decoration:underline;text-underline-offset:3px}
+#controls{scroll-margin-top:12px}
+.preview{color:var(--leaf);font-size:13px;font-weight:600;padding:9px 8px;display:inline-flex;align-items:center;gap:6px;border-radius:4px}
+.preview svg{width:17px;height:17px}
+.preview:hover{background:#deeee9}
+article{position:relative}
+article>.preview{position:absolute;top:19px;right:42px}
+article>details li{display:flex;align-items:center;border-top:1px solid var(--rule);gap:14px}
+article>details li a{flex:1;border:0}
+.lesson>svg{grid-column:6}
+dialog{color:var(--ink);width:min(952px,95%);max-height:90dvh;border:0;padding:0;border-radius:8px;box-shadow:0 10px 80px #0c282c33;overscroll-behavior:contain}
+dialog::backdrop{background:#091b23a8}
+body:has(dialog[open]){overflow:hidden}
+.dialog-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 25px;background:#f2f7f6;border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:2}
+.dialog-bar button{width:40px;flex-shrink:0;height:40px;display:grid;place-items:center}
+.dialog-bar button:hover{background:#deeee9}
+.dialog-bar a{display:flex;gap:6px;align-items:center;color:var(--leaf);font-size:14px;font-weight:600}
+.dialog-main{padding:23px 28px 28px}
+.dialog-main h2{font:500 31px/1.15 var(--serif);margin:4px 0 20px}
+.plate{margin:18px 0 0;padding:14px 0 0;font-size:15px;border-top:1px solid var(--rule)}
+.plate summary{font-size:15px;list-style:revert}
+.plate figure{margin:14px 0}
+.plate img{display:block;width:auto;height:auto;max-width:100%;max-height:55vh;object-fit:contain;margin:0 auto}
+.plate a{text-decoration:underline;color:var(--leaf)}
+.plate p{margin:10px 0}
+.dialog-main{overflow-wrap:anywhere}
+.plate figcaption{max-width:80ch;margin:auto}
+.zoom{display:block;border:0;width:100%;padding:0;cursor:zoom-in;overflow:auto;background:white}
+.zoom[aria-pressed=true]{cursor:zoom-out}
+.zoom[aria-pressed=true] img{max-width:none;max-height:none}
+@media(max-width:1040px){
+ .pair-lab{grid-template-columns:1fr 216px 1.1fr;gap:16px 3%;padding:22px}
+ .intro h2{font-size:26px}
+ .intro p{font-size:14px}
+ .intro .equation{font-size:12px}
+ .views{gap:14px}
+}
+@media(min-width:781px) and (max-width:1040px){
+ .lesson,.headings{grid-template-columns:140px minmax(0,1fr) 102px 66px 90px 20px}
+ details{margin-left:164px}
+}
+@media(max-width:850px){
+ .views{gap:8px;flex-wrap:wrap}
+ .views button{font-size:13px}
+ .views button svg{display:none}
+ .pair-lab{grid-template-columns:1fr 1.2fr;gap:14px 24px}
+ .intro{grid-column:1/-1}
+ .intro h2{margin:0 0 7px}
+ .intro p{max-width:none}
+ .intro .equation,.intro .eyebrow{display:none}
+ .hero img{width:110px;height:116px;margin:0}
+ h1{font-size:36px}
+}
+@media(max-width:780px){
+ .lesson>svg{grid-column:3}
+ article>.preview{top:7px;right:31px}
+ article>details{margin-left:0}
+ .dialog-main{padding:18px 14px 22px}
+ .dialog-main h2{font-size:25px}
+ .dialog-bar{padding:5px 12px}
+}
+@media(max-width:640px){
+ .views{display:grid;grid-template-columns:1fr 1fr;gap:0}
+ .views button{justify-content:center;min-height:42px}
+ .views button svg{display:block}
+ .views>a{grid-column:1/-1;justify-self:start;margin:8px auto 12px 0;font-size:13px}
+ .hero{padding:14px 0}
+ h1{font-size:30px}
+ .hero img{height:94px;width:74px}
+ .pair-lab{padding:16px;grid-template-columns:minmax(0,1fr);gap:13px}
+ .pair-lab .pair-picture{max-width:185px}
+ .pair-lab .pair-controls output strong{font-size:26px}
+ .pair-lab .pair-controls fieldset{margin-top:6px}
+ .pair-lab .pair-controls label span{line-height:40px}
+ .pair-lab .pair-controls output{font-size:13px}
+ .intro h2{font-size:24px}
+ .study{margin-bottom:14px}
+ .views button{font-size:13px}
+ article>details li{gap:4px}
+ .dialog-main .flow-stage{padding:9px}
+}
+@media(max-width:360px){
+ .views button svg{display:none}
+ h1{font-size:26px}
+ .author{font-size:12px}
+}
 </style>
 </head>
 <body>
 <svg style="display:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="X" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
 <symbol id="Search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol>
 <symbol id="Dna" viewBox="0 0 24 24"><path d="m10 16 1.5 1.5"/><path d="m14 8-1.5-1.5"/><path d="M15 2c-1.798 1.998-2.518 3.995-2.807 5.993"/><path d="m16.5 10.5 1 1"/><path d="m17 6-2.891-2.891"/><path d="M2 15c6.667-6 13.333 0 20-6"/><path d="m20 9 .891.891"/><path d="M3.109 14.109 4 15"/><path d="m6.5 12.5 1 1"/><path d="m7 18 2.891 2.891"/><path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993"/></symbol>
@@ -165,9 +395,90 @@ SOFTWARE.
 <header class="hero">
 <div><p class="eyebrow"><svg aria-hidden="true"><use href="#BookOpen"/></svg> COURSE LIBRARY</p>
 <h1>Digital Biology Open Course</h1>
-<p class="author">By <a href="/">Tianjing Zhang</a><span>50 topics &middot; 102 lessons</span></p></div>
+<p class="author">By <a href="/">Tianjing Zhang</a><span><a class="jump" href="#list">50 topics &middot; 102 lessons &darr;</a></span></p></div>
 <img src="/assets/research/fold-cp-360.jpg" width="208" height="178" alt="A multichain protein complex from the Fold-CP study">
 </header>
+<section class="study" aria-label="Illustrated lessons" hidden>
+<div class="views" role="group" aria-label="Featured diagrams">
+<button data-view="fold-cp" data-id="bionemo-tool-boltz-cp"><svg aria-hidden="true"><use href="#Cpu"/></svg>Fold-CP</button>
+<button data-view="esm2" data-id="bionemo-recipes-esm2-650m"><svg aria-hidden="true"><use href="#Layers"/></svg>ESM-2</button>
+<button data-view="deepvariant" data-id="parabricks-deepvariant"><svg aria-hidden="true"><use href="#Dna"/></svg>DeepVariant</button>
+<button data-view="recipes" data-id="bionemo-repo-recipes-platform"><svg aria-hidden="true"><use href="#Boxes"/></svg>BioNeMo Recipes</button>
+<a id="read-feature">Read lesson <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+</div>
+<figure class="pair-lab" aria-label="Illustrative pair tensor storage">
+  <div class="pair-picture" aria-hidden="true">
+    <div class="chain-labels"><span>Chain A</span><span>Chain B</span></div>
+    <div class="chain-labels chain-rows"><span>Chain A</span><span>Chain B</span></div>
+    <div class="pair-matrix">
+      <span>A : A</span><span>A : B</span><span>B : A</span><span>B : B</span>
+      <div class="pair-mesh"><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+  <div class="pair-controls">
+    <span class="pair-label">Pair state per GPU</span>
+    <output aria-live="polite" aria-atomic="true">
+      <strong>1 GiB</strong>
+      <span>2,048 × 2,048 × 128 values · 4 GiB total</span>
+    </output>
+    <div class="pair-meter" aria-hidden="true"><i></i></div>
+    <fieldset>
+      <legend>Tokens in this complex</legend>
+      <label><input type="radio" name="tokens" value="2048"><span>2,048</span></label>
+      <label><input type="radio" name="tokens" value="4096" checked><span>4,096</span></label>
+      <label><input type="radio" name="tokens" value="8192"><span>8,192</span></label>
+    </fieldset>
+    <fieldset>
+      <legend>Context-parallel GPUs</legend>
+      <label><input type="radio" name="ranks" value="1"><span>1</span></label>
+      <label><input type="radio" name="ranks" value="4" checked><span>4</span></label>
+      <label><input type="radio" name="ranks" value="16"><span>16</span></label>
+    </fieldset>
+  </div>
+  <figcaption>
+    Two equal chains. Blue marks cross-chain pairs; the outline marks one GPU's tile.
+    Each pair holds 128 BF16 values at two bytes each. Tensor storage only, not measured peak memory.
+    <a href="https://research.nvidia.com/labs/dbr/assets/data/manuscripts/fold_cp.pdf#page=7" target="_blank" rel="noopener">Fold-CP, Fig. 2</a>
+  </figcaption>
+</figure>
+<script>
+(() => {
+  const lab = document.currentScript.previousElementSibling;
+  const mesh = lab.querySelector('.pair-mesh');
+  const format = n => n.toLocaleString('en-US', {maximumFractionDigits: 5});
+  function draw() {
+    const n = Number(lab.querySelector('[name=tokens]:checked').value);
+    const ranks = Number(lab.querySelector('[name=ranks]:checked').value);
+    const side = Math.sqrt(ranks);
+    const width = format(n / side);
+    const total = n ** 2 * 128 * 2 / 2 ** 30;
+    lab.querySelector('output strong').textContent = format(total / ranks) + ' GiB';
+    lab.querySelector('output span').textContent = width + ' × ' + width + ' × 128 values · ' + format(total) + ' GiB total';
+    lab.querySelector('.pair-meter i').style.width = (100 / ranks) + '%';
+    mesh.style.setProperty('--side', side);
+    // At 4 x 4, grid boundaries pass through the quadrant centers.
+    mesh.parentElement.classList.toggle('dense-grid', side === 4);
+    mesh.replaceChildren(...Array.from({length: ranks}, () => document.createElement('i')));
+  }
+  lab.addEventListener('change', draw);
+  window.addEventListener('pageshow', draw);
+  draw();
+})();
+</script>
+
+<div id="feature-map" hidden></div>
+</section>
+<dialog aria-labelledby="preview-title">
+<div class="dialog-bar">
+<time></time>
+<a id="read-edition">Read lesson <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+<button aria-label="Close diagram" autofocus><svg aria-hidden="true"><use href="#X"/></svg></button>
+</div>
+<div class="dialog-main">
+<h2 id="preview-title"></h2>
+<div id="diagram-content"></div>
+</div>
+</dialog>
 <div id="controls" hidden>
 <div class="tools">
 <div class="filters" role="group" aria-label="Subject">
@@ -184,56 +495,56 @@ SOFTWARE.
 </div>
 <div aria-hidden="true" class="headings"><span>Subject</span><span>Lesson</span><span>Published</span><span>Duration</span></div>
 <div id="list">
-<article data-track="BioNeMo" data-topic="bionemo-repo-recipes-platform" data-date="2026-12-17" data-count="2"><a class="lesson" href="lessons/2026-12-17-c3695fd194d1510e.html"><span class="label">BioNeMo</span><span class="name"><strong>BioNeMo Recipes</strong><span>where does the model end?</span></span><time>2026-12-17</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><details><summary>2 editions</summary><ul><li><a href="lessons/2026-09-11-64496526ba268313.html"><time>2026-09-11</time>BioNeMo Recipes repository architecture: read the real technical contract</a></li></ul></details></article>
-<article data-track="Agents &amp; NIM" data-topic="bionemo-repo-agent-toolkit" data-date="2026-12-16" data-count="2"><a class="lesson" href="lessons/2026-12-16-9646c793849b806a.html"><span class="label">Agents &amp; NIM</span><span class="name"><strong>BioNeMo Agent Toolkit</strong><span>what a skill can promise</span></span><time>2026-12-16</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><details><summary>2 editions</summary><ul><li><a href="lessons/2026-09-10-0e773828c8dde365.html"><time>2026-09-10</time>BioNeMo Agent Toolkit repository: read the real technical contract</a></li></ul></details></article>
-<article data-track="GPU computing" data-topic="bionemo-tool-boltz-cp" data-date="2026-12-13" data-count="2"><a class="lesson" href="lessons/2026-12-13-0eadef6250820c46.html"><span class="label">GPU computing</span><span class="name"><strong>Fold-CP</strong><span>one complex, four GPUs</span></span><time>2026-12-13</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><details><summary>2 editions</summary><ul><li><a href="lessons/2026-09-07-c76ae92b9e754c09.html"><time>2026-09-07</time>Fold-CP / boltz-cp: read the real technical contract</a></li></ul></details></article>
-<article data-track="GPU computing" data-topic="cuda-x-cuequivariance" data-date="2026-12-12" data-count="8"><a class="lesson" href="lessons/2026-12-12-345cd00a5a835a2c.html"><span class="label">GPU computing</span><span class="name"><strong>cuEquivariance</strong><span>how a tensor operation respects rotations</span></span><time>2026-12-12</time><span class="duration">16 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><details><summary>8 editions</summary><ul><li><a href="lessons/2026-11-18-ac3501388e5dfbdb.html"><time>2026-11-18</time>cuEquivariance: how a tensor operation respects rotations</a></li><li><a href="lessons/2026-09-20-feb8d58211db7601.html"><time>2026-09-20</time>cuEquivariance: make rotation symmetry executable</a></li><li><a href="lessons/2026-09-18-22e0a80616c13d8c.html"><time>2026-09-18</time>cuEquivariance: make rotation symmetry executable</a></li><li><a href="lessons/2026-09-16-a9ff2fd580d36e4e.html"><time>2026-09-16</time>cuEquivariance: make rotation symmetry executable</a></li><li><a href="lessons/2026-09-14-0962493937813567.html"><time>2026-09-14</time>cuEquivariance: make rotation symmetry executable</a></li><li><a href="lessons/2026-09-08-e8b8a4fda6c8226b.html"><time>2026-09-08</time>cuEquivariance: make rotation symmetry executable</a></li><li><a href="lessons/2026-09-06-453af24dde57b196.html"><time>2026-09-06</time>cuEquivariance: make rotation symmetry executable</a></li></ul></details></article>
-<article data-track="Agents &amp; NIM" data-topic="agent-toolkit-openfold3-nim" data-date="2026-12-10" data-count="8"><a class="lesson" href="lessons/2026-12-10-2149fc0daa02d2a8.html"><span class="label">Agents &amp; NIM</span><span class="name"><strong>OpenFold3 NIM</strong><span>describe the molecules before predicting a complex</span></span><time>2026-12-10</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><details><summary>8 editions</summary><ul><li><a href="lessons/2026-12-01-544e75406e805fe6.html"><time>2026-12-01</time>OpenFold3 NIM: describe the molecules before predicting a complex</a></li><li><a href="lessons/2026-11-15-2fe2560722f47854.html"><time>2026-11-15</time>OpenFold3 NIM: describe the molecules before predicting a complex</a></li><li><a href="lessons/2026-10-01-519947c45adc6290.html"><time>2026-10-01</time>OpenFold3 NIM: describe the molecules before predicting a complex</a></li><li><a href="lessons/2026-09-22-7bd352d793dd1c41.html"><time>2026-09-22</time>OpenFold3 NIM skill: all-atom inputs as a service contract</a></li><li><a href="lessons/2026-09-04-4f07f30c8a4d43a0.html"><time>2026-09-04</time>OpenFold3 NIM skill: all-atom inputs as a service contract</a></li><li><a href="lessons/2026-08-26-6d6b62d6a1a40de1.html"><time>2026-08-26</time>OpenFold3 NIM skill: all-atom inputs as a service contract</a></li><li><a href="lessons/2026-08-17-7e80550c53a4c4f4.html"><time>2026-08-17</time>OpenFold3 NIM skill: all-atom inputs as a service contract</a></li></ul></details></article>
-<article data-track="Agents &amp; NIM" data-topic="agent-toolkit-boltz2-nim" data-date="2026-12-09" data-count="7"><a class="lesson" href="lessons/2026-12-09-3da9ec6341c220c6.html"><span class="label">Agents &amp; NIM</span><span class="name"><strong>Boltz2 NIM</strong><span>read the structure and affinity outputs</span></span><time>2026-12-09</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><details><summary>7 editions</summary><ul><li><a href="lessons/2026-11-30-73305e78614502ba.html"><time>2026-11-30</time>Boltz2 NIM: read the structure and affinity outputs</a></li><li><a href="lessons/2026-11-13-e3c5761ad61ba1b6.html"><time>2026-11-13</time>Boltz2 NIM: read the structure and affinity outputs</a></li><li><a href="lessons/2026-09-30-e42ddace7bcf47e3.html"><time>2026-09-30</time>Boltz2 NIM: read the structure and affinity outputs</a></li><li><a href="lessons/2026-09-03-ccea27400a0f82eb.html"><time>2026-09-03</time>Boltz2 NIM skill: structure and affinity are two outputs</a></li><li><a href="lessons/2026-08-25-07e8da5c135a4440.html"><time>2026-08-25</time>Boltz2 NIM skill: structure and affinity are two outputs</a></li><li><a href="lessons/2026-08-16-ed55930937139034.html"><time>2026-08-16</time>Boltz2 NIM skill: structure and affinity are two outputs</a></li></ul></details></article>
-<article data-track="BioNeMo" data-topic="bionemo-recipes-geneformer-106m" data-date="2026-12-08" data-count="6"><a class="lesson" href="lessons/2026-12-08-5ea878fec2c728e6.html"><span class="label">BioNeMo</span><span class="name"><strong>Geneformer 106M</strong><span>cells as ranked gene-token sequences</span></span><time>2026-12-08</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><details><summary>6 editions</summary><ul><li><a href="lessons/2026-11-29-f99a0a4db6f5621c.html"><time>2026-11-29</time>Geneformer 106M: cells as ranked gene-token sequences</a></li><li><a href="lessons/2026-11-20-a044035cabaa6d9d.html"><time>2026-11-20</time>Geneformer 106M: cells as ranked gene-token sequences</a></li><li><a href="lessons/2026-11-14-18f0b5fb44640571.html"><time>2026-11-14</time>Geneformer 106M: cells as ranked gene-token sequences</a></li><li><a href="lessons/2026-09-02-81326d44e7b4d63f.html"><time>2026-09-02</time>Geneformer 106M: cells as ranked gene-token sequences</a></li><li><a href="lessons/2026-08-24-96d6075182e0575c.html"><time>2026-08-24</time>Geneformer 106M: cells as ranked gene-token sequences</a></li></ul></details></article>
-<article data-track="BioNeMo" data-topic="bionemo-recipes-codonfm-1b" data-date="2026-12-07" data-count="5"><a class="lesson" href="lessons/2026-12-07-e75767c602f0df63.html"><span class="label">BioNeMo</span><span class="name"><strong>CodonFM 1B</strong><span>learn DNA at codon resolution</span></span><time>2026-12-07</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><details><summary>5 editions</summary><ul><li><a href="lessons/2026-11-12-b910f5191db2c51a.html"><time>2026-11-12</time>CodonFM 1B: learn DNA at codon resolution</a></li><li><a href="lessons/2026-09-28-1db36d275bdb0f02.html"><time>2026-09-28</time>CodonFM 1B: learn DNA at codon resolution</a></li><li><a href="lessons/2026-09-01-8074b52b2b3294dd.html"><time>2026-09-01</time>CodonFM 1B: learn DNA at codon resolution</a></li><li><a href="lessons/2026-08-23-58e88ecdb27fd567.html"><time>2026-08-23</time>CodonFM 1B: learn DNA at codon resolution</a></li></ul></details></article>
-<article data-track="Parabricks" data-topic="parabricks-deepvariant" data-date="2026-12-04" data-count="4"><a class="lesson" href="lessons/2026-12-04-d369b0aa25fb6490.html"><span class="label">Parabricks</span><span class="name"><strong>Parabricks DeepVariant</strong><span>pileup evidence to germline VCF</span></span><time>2026-12-04</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><details><summary>4 editions</summary><ul><li><a href="lessons/2026-11-11-112c81ac199349bf.html"><time>2026-11-11</time>Parabricks DeepVariant: pileup evidence to germline VCF</a></li><li><a href="lessons/2026-10-04-9abe1d7ec9eba81b.html"><time>2026-10-04</time>Parabricks DeepVariant: pileup evidence to germline VCF</a></li><li><a href="lessons/2026-09-25-b1660d1752c23ef9.html"><time>2026-09-25</time>Parabricks DeepVariant: pileup evidence to germline VCF</a></li></ul></details></article>
-<article data-track="Agents &amp; NIM" data-topic="agent-toolkit-complexa-binder-design" data-date="2026-12-03" data-count="4"><a class="lesson" href="lessons/2026-12-03-27199013ed365693.html"><span class="label">Agents &amp; NIM</span><span class="name"><strong>Proteina-Complexa</strong><span>design sequence and geometry together</span></span><time>2026-12-03</time><span class="duration">18 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><details><summary>4 editions</summary><ul><li><a href="lessons/2026-11-17-ebf7515062663801.html"><time>2026-11-17</time>Proteina-Complexa: design sequence and geometry together</a></li><li><a href="lessons/2026-10-03-b6ae6924cb5ec23c.html"><time>2026-10-03</time>Proteina-Complexa: design sequence and geometry together</a></li><li><a href="lessons/2026-08-28-1574b46d5f35a38c.html"><time>2026-08-28</time>Proteina-Complexa: latent co-design before agent ranking</a></li></ul></details></article>
-<article data-track="BioNeMo" data-topic="bionemo-recipe-vit" data-date="2026-11-27" data-count="2"><a class="lesson" href="lessons/2026-11-27-61ca7b265cda4182.html"><span class="label">BioNeMo</span><span class="name"><strong>Vision Transformer mFSDP recipe</strong><span></span></span><time>2026-11-27</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><details><summary>2 editions</summary><ul><li><a href="lessons/2026-08-22-948410f1c04d103e.html"><time>2026-08-22</time>Vision Transformer mFSDP recipe: read the real technical contract</a></li></ul></details></article>
-<article data-track="BioNeMo" data-topic="bionemo-recipe-codonfm-ptl" data-date="2026-11-26" data-count="2"><a class="lesson" href="lessons/2026-11-26-033e641a5237e671.html"><span class="label">BioNeMo</span><span class="name"><strong>CodonFM PyTorch Lightning recipe</strong><span></span></span><time>2026-11-26</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><details><summary>2 editions</summary><ul><li><a href="lessons/2026-08-21-92fe36ae9ee4be2a.html"><time>2026-08-21</time>CodonFM PyTorch Lightning recipe: read the real technical contract</a></li></ul></details></article>
-<article data-track="BioNeMo" data-topic="bionemo-recipe-esm2-accelerate" data-date="2026-11-25" data-count="2"><a class="lesson" href="lessons/2026-11-25-c987d44de90dae26.html"><span class="label">BioNeMo</span><span class="name"><strong>ESM-2 Hugging Face Accelerate recipe</strong><span></span></span><time>2026-11-25</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><details><summary>2 editions</summary><ul><li><a href="lessons/2026-08-20-aa4dfc3fd00ce174.html"><time>2026-08-20</time>ESM-2 Hugging Face Accelerate recipe: read the real technical contract</a></li></ul></details></article>
-<article data-track="BioNeMo" data-topic="bionemo-recipe-opengenome2" data-date="2026-11-24" data-count="2"><a class="lesson" href="lessons/2026-11-24-bd1fca725358c363.html"><span class="label">BioNeMo</span><span class="name"><strong>OpenGenome2 Llama recipe</strong><span></span></span><time>2026-11-24</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><details><summary>2 editions</summary><ul><li><a href="lessons/2026-08-19-f3b1718b37ee79b2.html"><time>2026-08-19</time>OpenGenome2 Llama recipe: read the real technical contract</a></li></ul></details></article>
-<article data-track="BioNeMo" data-topic="bionemo-recipe-llama3-native-te" data-date="2026-11-23" data-count="2"><a class="lesson" href="lessons/2026-11-23-17afaab6638564e6.html"><span class="label">BioNeMo</span><span class="name"><strong>Llama 3 native PyTorch recipe</strong><span></span></span><time>2026-11-23</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><details><summary>2 editions</summary><ul><li><a href="lessons/2026-08-18-8fe268454b63497d.html"><time>2026-08-18</time>Llama 3 native PyTorch recipe: read the real technical contract</a></li></ul></details></article>
-<article data-track="GPU computing" data-topic="cuda-x-nvmolkit" data-date="2026-11-19" data-count="7"><a class="lesson" href="lessons/2026-11-19-6416656e6da17267.html"><span class="label">GPU computing</span><span class="name"><strong>nvMolKit</strong><span>batch chemistry without leaving the GPU</span></span><time>2026-11-19</time><span class="duration">14 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><details><summary>7 editions</summary><ul><li><a href="lessons/2026-09-21-f652097c2b351570.html"><time>2026-09-21</time>nvMolKit: batch chemistry without leaving the GPU</a></li><li><a href="lessons/2026-09-19-34f1a30e028b130a.html"><time>2026-09-19</time>nvMolKit: batch chemistry without leaving the GPU</a></li><li><a href="lessons/2026-09-17-0a5ea494ef2d94a0.html"><time>2026-09-17</time>nvMolKit: batch chemistry without leaving the GPU</a></li><li><a href="lessons/2026-09-15-d0541f78d3189d2c.html"><time>2026-09-15</time>nvMolKit: batch chemistry without leaving the GPU</a></li><li><a href="lessons/2026-09-13-0b77dcd545e2f44b.html"><time>2026-09-13</time>nvMolKit: batch chemistry without leaving the GPU</a></li><li><a href="lessons/2026-09-09-ae9a6eaa244bf1d0.html"><time>2026-09-09</time>nvMolKit: batch chemistry without leaving the GPU</a></li></ul></details></article>
-<article data-track="BioNeMo" data-topic="bionemo-recipes-amplify-350m" data-date="2026-11-10" data-count="3"><a class="lesson" href="lessons/2026-11-10-ff78f34c9f9d6812.html"><span class="label">BioNeMo</span><span class="name"><strong>AMPLIFY 350M</strong><span>reading the BioNeMo recipe</span></span><time>2026-11-10</time><span class="duration">14 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><details><summary>3 editions</summary><ul><li><a href="lessons/2026-09-27-23c75998078e5747.html"><time>2026-09-27</time>AMPLIFY 350M: reading the BioNeMo recipe</a></li><li><a href="lessons/2026-08-31-958a84a247eeb91d.html"><time>2026-08-31</time>AMPLIFY 350M: a compact protein language model recipe</a></li></ul></details></article>
-<article data-track="Parabricks" data-topic="parabricks-fq2bam" data-date="2026-11-09" data-count="1"><a class="lesson" href="lessons/2026-11-09-7dd0ab010e8bef09.html"><span class="label">Parabricks</span><span class="name"><strong>Parabricks fq2bam</strong><span>four preprocessing stages in one GPU pipeline</span></span><time>2026-11-09</time><span class="duration">14 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></article>
-<article data-track="BioNeMo" data-topic="bionemo-recipes-esm2-650m" data-date="2026-11-08" data-count="2"><a class="lesson" href="lessons/2026-11-08-4ea580e4f03f1962.html"><span class="label">BioNeMo</span><span class="name"><strong>ESM-2 650M</strong><span>from a sequence to residue representations</span></span><time>2026-11-08</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><details><summary>2 editions</summary><ul><li><a href="lessons/2026-08-30-0f61acabc4fac5ce.html"><time>2026-08-30</time>ESM-2 650M through a real BioNeMo recipe</a></li></ul></details></article>
-<article data-track="Parabricks" data-topic="parabricks-starfusion" data-date="2026-11-07" data-count="1"><a class="lesson" href="lessons/2026-11-07-4056df4575c3840b.html"><span class="label">Parabricks</span><span class="name"><strong>Parabricks starfusion</strong><span></span></span><time>2026-11-07</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></article>
-<article data-track="Parabricks" data-topic="parabricks-somatic" data-date="2026-11-06" data-count="1"><a class="lesson" href="lessons/2026-11-06-51aeb07b3d44b021.html"><span class="label">Parabricks</span><span class="name"><strong>Parabricks somatic</strong><span></span></span><time>2026-11-06</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></article>
-<article data-track="Parabricks" data-topic="parabricks-rna-fq2bam" data-date="2026-11-05" data-count="1"><a class="lesson" href="lessons/2026-11-05-9d7e9bc5b9dba1b0.html"><span class="label">Parabricks</span><span class="name"><strong>Parabricks rna_fq2bam</strong><span></span></span><time>2026-11-05</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></article>
-<article data-track="Parabricks" data-topic="parabricks-prepon" data-date="2026-11-04" data-count="1"><a class="lesson" href="lessons/2026-11-04-d2e755f0340a3888.html"><span class="label">Parabricks</span><span class="name"><strong>Parabricks prepon</strong><span></span></span><time>2026-11-04</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></article>
-<article data-track="Parabricks" data-topic="parabricks-postpon" data-date="2026-11-03" data-count="1"><a class="lesson" href="lessons/2026-11-03-b7ebb3d288c22375.html"><span class="label">Parabricks</span><span class="name"><strong>Parabricks postpon</strong><span></span></span><time>2026-11-03</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></article>
-<article data-track="Parabricks" data-topic="parabricks-pangenome-germline" data-date="2026-11-02" data-count="1"><a class="lesson" href="lessons/2026-11-02-2b5418aeb74a5702.html"><span class="label">Parabricks</span><span class="name"><strong>Parabricks pangenome_germline</strong><span></span></span><time>2026-11-02</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></article>
-<article data-track="Parabricks" data-topic="parabricks-pacbio-germline" data-date="2026-10-31" data-count="1"><a class="lesson" href="lessons/2026-10-31-9160864538729b38.html"><span class="label">Parabricks</span><span class="name"><strong>Parabricks pacbio_germline</strong><span></span></span><time>2026-10-31</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></article>
-<article data-track="Parabricks" data-topic="parabricks-ont-germline" data-date="2026-10-30" data-count="1"><a class="lesson" href="lessons/2026-10-30-03a3241791dd7ef0.html"><span class="label">Parabricks</span><span class="name"><strong>Parabricks ont_germline</strong><span></span></span><time>2026-10-30</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></article>
-<article data-track="Parabricks" data-topic="parabricks-mutectcaller" data-date="2026-10-29" data-count="1"><a class="lesson" href="lessons/2026-10-29-8acee462e072811e.html"><span class="label">Parabricks</span><span class="name"><strong>Parabricks mutectcaller</strong><span></span></span><time>2026-10-29</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></article>
-<article data-track="Parabricks" data-topic="parabricks-minimap2" data-date="2026-10-28" data-count="1"><a class="lesson" href="lessons/2026-10-28-d4d98436cc039b60.html"><span class="label">Parabricks</span><span class="name"><strong>Parabricks minimap2</strong><span></span></span><time>2026-10-28</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></article>
-<article data-track="Parabricks" data-topic="parabricks-markdup" data-date="2026-10-27" data-count="1"><a class="lesson" href="lessons/2026-10-27-ad321afd2ecf12f9.html"><span class="label">Parabricks</span><span class="name"><strong>Parabricks markdup</strong><span></span></span><time>2026-10-27</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></article>
-<article data-track="Parabricks" data-topic="parabricks-indexgvcf" data-date="2026-10-26" data-count="1"><a class="lesson" href="lessons/2026-10-26-aef923df07ebe10d.html"><span class="label">Parabricks</span><span class="name"><strong>Parabricks indexgvcf</strong><span></span></span><time>2026-10-26</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></article>
-<article data-track="Parabricks" data-topic="parabricks-haplotypecaller" data-date="2026-10-25" data-count="1"><a class="lesson" href="lessons/2026-10-25-e54084f291467322.html"><span class="label">Parabricks</span><span class="name"><strong>Parabricks haplotypecaller</strong><span></span></span><time>2026-10-25</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></article>
-<article data-track="Parabricks" data-topic="parabricks-giraffe" data-date="2026-10-24" data-count="1"><a class="lesson" href="lessons/2026-10-24-cc5ff46a21c499e6.html"><span class="label">Parabricks</span><span class="name"><strong>Parabricks giraffe</strong><span></span></span><time>2026-10-24</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></article>
-<article data-track="Parabricks" data-topic="parabricks-germline" data-date="2026-10-23" data-count="1"><a class="lesson" href="lessons/2026-10-23-7c240cb592c481b1.html"><span class="label">Parabricks</span><span class="name"><strong>Parabricks germline</strong><span></span></span><time>2026-10-23</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></article>
-<article data-track="Parabricks" data-topic="parabricks-genotypegvcf" data-date="2026-10-22" data-count="1"><a class="lesson" href="lessons/2026-10-22-0cb20a2ca41c1d81.html"><span class="label">Parabricks</span><span class="name"><strong>Parabricks genotypegvcf</strong><span></span></span><time>2026-10-22</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></article>
-<article data-track="Parabricks" data-topic="parabricks-fq2bam-meth" data-date="2026-10-21" data-count="1"><a class="lesson" href="lessons/2026-10-21-9d5eb3168b28c5e9.html"><span class="label">Parabricks</span><span class="name"><strong>Parabricks fq2bam_meth</strong><span></span></span><time>2026-10-21</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></article>
-<article data-track="Parabricks" data-topic="parabricks-deepsomatic" data-date="2026-10-19" data-count="1"><a class="lesson" href="lessons/2026-10-19-2c2d93ecfc216170.html"><span class="label">Parabricks</span><span class="name"><strong>Parabricks deepsomatic</strong><span></span></span><time>2026-10-19</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></article>
-<article data-track="Parabricks" data-topic="parabricks-dbsnp" data-date="2026-10-18" data-count="1"><a class="lesson" href="lessons/2026-10-18-502095da0092e1eb.html"><span class="label">Parabricks</span><span class="name"><strong>Parabricks dbsnp</strong><span></span></span><time>2026-10-18</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></article>
-<article data-track="Parabricks" data-topic="parabricks-bqsr" data-date="2026-10-16" data-count="1"><a class="lesson" href="lessons/2026-10-16-9f6cacc20f90bc74.html"><span class="label">Parabricks</span><span class="name"><strong>Parabricks bqsr</strong><span></span></span><time>2026-10-16</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></article>
-<article data-track="Parabricks" data-topic="parabricks-bamsort" data-date="2026-10-15" data-count="1"><a class="lesson" href="lessons/2026-10-15-0f59a3408c5592cc.html"><span class="label">Parabricks</span><span class="name"><strong>Parabricks bamsort</strong><span></span></span><time>2026-10-15</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></article>
-<article data-track="Parabricks" data-topic="parabricks-bammetrics" data-date="2026-10-14" data-count="1"><a class="lesson" href="lessons/2026-10-14-d99c948a93c6d64c.html"><span class="label">Parabricks</span><span class="name"><strong>Parabricks bammetrics</strong><span></span></span><time>2026-10-14</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></article>
-<article data-track="Parabricks" data-topic="parabricks-bam2fq" data-date="2026-10-13" data-count="1"><a class="lesson" href="lessons/2026-10-13-d785de08997fee8a.html"><span class="label">Parabricks</span><span class="name"><strong>Parabricks bam2fq</strong><span></span></span><time>2026-10-13</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></article>
-<article data-track="Parabricks" data-topic="parabricks-applybqsr" data-date="2026-10-12" data-count="1"><a class="lesson" href="lessons/2026-10-12-7eaa4670b22ddac1.html"><span class="label">Parabricks</span><span class="name"><strong>Parabricks applybqsr</strong><span></span></span><time>2026-10-12</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></article>
-<article data-track="Agents &amp; NIM" data-topic="blueprint-generative-virtual-screening" data-date="2026-10-10" data-count="1"><a class="lesson" href="lessons/2026-10-10-04e422b273ddb89a.html"><span class="label">Agents &amp; NIM</span><span class="name"><strong>Generative Virtual Screening Blueprint</strong><span></span></span><time>2026-10-10</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></article>
-<article data-track="Agents &amp; NIM" data-topic="blueprint-generative-protein-binder" data-date="2026-10-09" data-count="1"><a class="lesson" href="lessons/2026-10-09-0de2f0c1f512bf88.html"><span class="label">Agents &amp; NIM</span><span class="name"><strong>Generative Protein Binder Design Blueprint</strong><span></span></span><time>2026-10-09</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></article>
-<article data-track="Agents &amp; NIM" data-topic="blueprint-evo2-protein-design" data-date="2026-10-08" data-count="1"><a class="lesson" href="lessons/2026-10-08-a3221bef20386ddf.html"><span class="label">Agents &amp; NIM</span><span class="name"><strong>Evo 2 Protein Design Blueprint</strong><span></span></span><time>2026-10-08</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></article>
-<article data-track="Agents &amp; NIM" data-topic="agent-toolkit-drug-discovery-pipeline" data-date="2026-10-05" data-count="1"><a class="lesson" href="lessons/2026-10-05-51d140f54ffb4ac3.html"><span class="label">Agents &amp; NIM</span><span class="name"><strong>Generative virtual-screening workflow</strong><span></span></span><time>2026-10-05</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></article>
-<article data-track="Agents &amp; NIM" data-topic="nim-esm2-650m" data-date="2026-09-29" data-count="1"><a class="lesson" href="lessons/2026-09-29-97c44a7ea3e0bbf6.html"><span class="label">Agents &amp; NIM</span><span class="name"><strong>ESM-2 650M NIM</strong><span></span></span><time>2026-09-29</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></article>
-<article data-track="Agents &amp; NIM" data-topic="nim-msa-search" data-date="2026-09-24" data-count="1"><a class="lesson" href="lessons/2026-09-24-3dd9138295676da1.html"><span class="label">Agents &amp; NIM</span><span class="name"><strong>MSA Search NIM</strong><span></span></span><time>2026-09-24</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></article>
-<article data-track="BioNeMo" data-topic="bionemo-repo-digital-biology-examples" data-date="2026-09-12" data-count="1"><a class="lesson" href="lessons/2026-09-12-7232de71fa9a4fea.html"><span class="label">BioNeMo</span><span class="name"><strong>NVIDIA digital-biology-examples</strong><span></span></span><time>2026-09-12</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></article>
+<article data-track="BioNeMo" data-topic="bionemo-repo-recipes-platform" data-date="2026-12-17" data-count="2"><a class="lesson" href="lessons/2026-12-17-c3695fd194d1510e.html"><span class="label">BioNeMo</span><span class="name"><strong>BioNeMo Recipes</strong><span>where does the model end?</span></span><time>2026-12-17</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><button hidden class="preview" data-sha="c3695fd194d1510ede8779a60cc8745c27d2489d36d6842d6d6ad631ba3a5980" aria-haspopup="dialog" aria-label="Diagram: BioNeMo Recipes: where does the model end?, 2026-12-17"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button><details><summary>2 editions</summary><ul><li><a href="lessons/2026-09-11-64496526ba268313.html"><time>2026-09-11</time>BioNeMo Recipes repository architecture: read the real technical contract</a><button hidden class="preview" data-sha="64496526ba2683131ae1e679613da539d3a34cdaee8634b1db30c42f531a2ef7" aria-haspopup="dialog" aria-label="Diagram: BioNeMo Recipes repository architecture: read the real technical contract, 2026-09-11"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></li></ul></details></article>
+<article data-track="Agents &amp; NIM" data-topic="bionemo-repo-agent-toolkit" data-date="2026-12-16" data-count="2"><a class="lesson" href="lessons/2026-12-16-9646c793849b806a.html"><span class="label">Agents &amp; NIM</span><span class="name"><strong>BioNeMo Agent Toolkit</strong><span>what a skill can promise</span></span><time>2026-12-16</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><button hidden class="preview" data-sha="9646c793849b806a82410dacfe3bbb0cf2e19c2925aed9118daa5f68933383f0" aria-haspopup="dialog" aria-label="Diagram: BioNeMo Agent Toolkit: what a skill can promise, 2026-12-16"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button><details><summary>2 editions</summary><ul><li><a href="lessons/2026-09-10-0e773828c8dde365.html"><time>2026-09-10</time>BioNeMo Agent Toolkit repository: read the real technical contract</a><button hidden class="preview" data-sha="0e773828c8dde36593aeeea6afddddb9d888cc05c85c1d37d311ae04654d2c2c" aria-haspopup="dialog" aria-label="Diagram: BioNeMo Agent Toolkit repository: read the real technical contract, 2026-09-10"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></li></ul></details></article>
+<article data-track="GPU computing" data-topic="bionemo-tool-boltz-cp" data-date="2026-12-13" data-count="2"><a class="lesson" href="lessons/2026-12-13-0eadef6250820c46.html"><span class="label">GPU computing</span><span class="name"><strong>Fold-CP</strong><span>one complex, four GPUs</span></span><time>2026-12-13</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><button hidden class="preview" data-sha="0eadef6250820c46604cc2317cb667619cda80f49e39064353e4d8e54ecc6c8e" aria-haspopup="dialog" aria-label="Diagram: Fold-CP: one complex, four GPUs, 2026-12-13"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button><details><summary>2 editions</summary><ul><li><a href="lessons/2026-09-07-c76ae92b9e754c09.html"><time>2026-09-07</time>Fold-CP / boltz-cp: read the real technical contract</a><button hidden class="preview" data-sha="c76ae92b9e754c0908b8fea8d8ce23da5897348e078158c2ac05e53073a57e61" aria-haspopup="dialog" aria-label="Diagram: Fold-CP / boltz-cp: read the real technical contract, 2026-09-07"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></li></ul></details></article>
+<article data-track="GPU computing" data-topic="cuda-x-cuequivariance" data-date="2026-12-12" data-count="8"><a class="lesson" href="lessons/2026-12-12-345cd00a5a835a2c.html"><span class="label">GPU computing</span><span class="name"><strong>cuEquivariance</strong><span>how a tensor operation respects rotations</span></span><time>2026-12-12</time><span class="duration">16 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><button hidden class="preview" data-sha="345cd00a5a835a2c06f5e5ec21cf272532c91e27254c49a42cbe0fca946884a2" aria-haspopup="dialog" aria-label="Diagram: cuEquivariance: how a tensor operation respects rotations, 2026-12-12"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button><details><summary>8 editions</summary><ul><li><a href="lessons/2026-11-18-ac3501388e5dfbdb.html"><time>2026-11-18</time>cuEquivariance: how a tensor operation respects rotations</a><button hidden class="preview" data-sha="ac3501388e5dfbdb924e30f354f2219ac481a7bf83af5ff90b3215846125b5a7" aria-haspopup="dialog" aria-label="Diagram: cuEquivariance: how a tensor operation respects rotations, 2026-11-18"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></li><li><a href="lessons/2026-09-20-feb8d58211db7601.html"><time>2026-09-20</time>cuEquivariance: make rotation symmetry executable</a><button hidden class="preview" data-sha="feb8d58211db7601920485bb0482ce159e6bb458b5c495f7b56d23f0f0756c6b" aria-haspopup="dialog" aria-label="Diagram: cuEquivariance: make rotation symmetry executable, 2026-09-20"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></li><li><a href="lessons/2026-09-18-22e0a80616c13d8c.html"><time>2026-09-18</time>cuEquivariance: make rotation symmetry executable</a><button hidden class="preview" data-sha="22e0a80616c13d8c7256b2c7df3653dafb084d3b6522ad2768e3ef6a1bb86377" aria-haspopup="dialog" aria-label="Diagram: cuEquivariance: make rotation symmetry executable, 2026-09-18"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></li><li><a href="lessons/2026-09-16-a9ff2fd580d36e4e.html"><time>2026-09-16</time>cuEquivariance: make rotation symmetry executable</a><button hidden class="preview" data-sha="a9ff2fd580d36e4e329595a303af79759a4e8a86d24c4548fca5db300b4126c7" aria-haspopup="dialog" aria-label="Diagram: cuEquivariance: make rotation symmetry executable, 2026-09-16"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></li><li><a href="lessons/2026-09-14-0962493937813567.html"><time>2026-09-14</time>cuEquivariance: make rotation symmetry executable</a><button hidden class="preview" data-sha="09624939378135679ed04f3504ee4ed76d4e26c840135d69f10d5f91ddac8a7f" aria-haspopup="dialog" aria-label="Diagram: cuEquivariance: make rotation symmetry executable, 2026-09-14"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></li><li><a href="lessons/2026-09-08-e8b8a4fda6c8226b.html"><time>2026-09-08</time>cuEquivariance: make rotation symmetry executable</a><button hidden class="preview" data-sha="e8b8a4fda6c8226bf731df7b8fdda199c320d728cdacb8469dfb0257015f72cb" aria-haspopup="dialog" aria-label="Diagram: cuEquivariance: make rotation symmetry executable, 2026-09-08"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></li><li><a href="lessons/2026-09-06-453af24dde57b196.html"><time>2026-09-06</time>cuEquivariance: make rotation symmetry executable</a><button hidden class="preview" data-sha="453af24dde57b1962612c34539e1157f15c95e3175644b0d16456bfe225fdc17" aria-haspopup="dialog" aria-label="Diagram: cuEquivariance: make rotation symmetry executable, 2026-09-06"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></li></ul></details></article>
+<article data-track="Agents &amp; NIM" data-topic="agent-toolkit-openfold3-nim" data-date="2026-12-10" data-count="8"><a class="lesson" href="lessons/2026-12-10-2149fc0daa02d2a8.html"><span class="label">Agents &amp; NIM</span><span class="name"><strong>OpenFold3 NIM</strong><span>describe the molecules before predicting a complex</span></span><time>2026-12-10</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><button hidden class="preview" data-sha="2149fc0daa02d2a8e57f6510c3e3125c587caae7b81eb3c9e2323de4b44b580f" aria-haspopup="dialog" aria-label="Diagram: OpenFold3 NIM: describe the molecules before predicting a complex, 2026-12-10"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button><details><summary>8 editions</summary><ul><li><a href="lessons/2026-12-01-544e75406e805fe6.html"><time>2026-12-01</time>OpenFold3 NIM: describe the molecules before predicting a complex</a><button hidden class="preview" data-sha="544e75406e805fe6de92c6d9f9d80173c6525bccac1301417d4c48b7aa3807b6" aria-haspopup="dialog" aria-label="Diagram: OpenFold3 NIM: describe the molecules before predicting a complex, 2026-12-01"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></li><li><a href="lessons/2026-11-15-2fe2560722f47854.html"><time>2026-11-15</time>OpenFold3 NIM: describe the molecules before predicting a complex</a><button hidden class="preview" data-sha="2fe2560722f47854ef8d04175201721ad07ab2338451a66fbe3ad35cc51da668" aria-haspopup="dialog" aria-label="Diagram: OpenFold3 NIM: describe the molecules before predicting a complex, 2026-11-15"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></li><li><a href="lessons/2026-10-01-519947c45adc6290.html"><time>2026-10-01</time>OpenFold3 NIM: describe the molecules before predicting a complex</a><button hidden class="preview" data-sha="519947c45adc6290892ce8b0cd97a31b0ed7c6ee0a36565467a27e7233c328bf" aria-haspopup="dialog" aria-label="Diagram: OpenFold3 NIM: describe the molecules before predicting a complex, 2026-10-01"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></li><li><a href="lessons/2026-09-22-7bd352d793dd1c41.html"><time>2026-09-22</time>OpenFold3 NIM skill: all-atom inputs as a service contract</a><button hidden class="preview" data-sha="7bd352d793dd1c41ee3fc0d80b2a8fe4efa467620b45c19c989beeeb489fe767" aria-haspopup="dialog" aria-label="Diagram: OpenFold3 NIM skill: all-atom inputs as a service contract, 2026-09-22"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></li><li><a href="lessons/2026-09-04-4f07f30c8a4d43a0.html"><time>2026-09-04</time>OpenFold3 NIM skill: all-atom inputs as a service contract</a><button hidden class="preview" data-sha="4f07f30c8a4d43a05be6a30b27fbd98aa4cc157f0f1a51656cb9b375ef8ed788" aria-haspopup="dialog" aria-label="Diagram: OpenFold3 NIM skill: all-atom inputs as a service contract, 2026-09-04"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></li><li><a href="lessons/2026-08-26-6d6b62d6a1a40de1.html"><time>2026-08-26</time>OpenFold3 NIM skill: all-atom inputs as a service contract</a><button hidden class="preview" data-sha="6d6b62d6a1a40de103c2d5ff268dc60e34af7f49b74399c0d918d464b043f14c" aria-haspopup="dialog" aria-label="Diagram: OpenFold3 NIM skill: all-atom inputs as a service contract, 2026-08-26"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></li><li><a href="lessons/2026-08-17-7e80550c53a4c4f4.html"><time>2026-08-17</time>OpenFold3 NIM skill: all-atom inputs as a service contract</a><button hidden class="preview" data-sha="7e80550c53a4c4f4067e363d56aeef258da73a80e1c26b2f0707cc05f19729ff" aria-haspopup="dialog" aria-label="Diagram: OpenFold3 NIM skill: all-atom inputs as a service contract, 2026-08-17"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></li></ul></details></article>
+<article data-track="Agents &amp; NIM" data-topic="agent-toolkit-boltz2-nim" data-date="2026-12-09" data-count="7"><a class="lesson" href="lessons/2026-12-09-3da9ec6341c220c6.html"><span class="label">Agents &amp; NIM</span><span class="name"><strong>Boltz2 NIM</strong><span>read the structure and affinity outputs</span></span><time>2026-12-09</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><button hidden class="preview" data-sha="3da9ec6341c220c6acc90904963cc5ac925e953d8cf0485293d5ef0a40fbb301" aria-haspopup="dialog" aria-label="Diagram: Boltz2 NIM: read the structure and affinity outputs, 2026-12-09"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button><details><summary>7 editions</summary><ul><li><a href="lessons/2026-11-30-73305e78614502ba.html"><time>2026-11-30</time>Boltz2 NIM: read the structure and affinity outputs</a><button hidden class="preview" data-sha="73305e78614502baeb1122233cf8d6ac87fc31d89a4c202944ef6f1c8ee62454" aria-haspopup="dialog" aria-label="Diagram: Boltz2 NIM: read the structure and affinity outputs, 2026-11-30"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></li><li><a href="lessons/2026-11-13-e3c5761ad61ba1b6.html"><time>2026-11-13</time>Boltz2 NIM: read the structure and affinity outputs</a><button hidden class="preview" data-sha="e3c5761ad61ba1b606603d63aa414bc712eb67b1355b3d964e4dc28b6861da7e" aria-haspopup="dialog" aria-label="Diagram: Boltz2 NIM: read the structure and affinity outputs, 2026-11-13"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></li><li><a href="lessons/2026-09-30-e42ddace7bcf47e3.html"><time>2026-09-30</time>Boltz2 NIM: read the structure and affinity outputs</a><button hidden class="preview" data-sha="e42ddace7bcf47e3036a0046603f0197ebbdf3ac8db9c7c620d65e09e0a93f0a" aria-haspopup="dialog" aria-label="Diagram: Boltz2 NIM: read the structure and affinity outputs, 2026-09-30"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></li><li><a href="lessons/2026-09-03-ccea27400a0f82eb.html"><time>2026-09-03</time>Boltz2 NIM skill: structure and affinity are two outputs</a><button hidden class="preview" data-sha="ccea27400a0f82eb5084e07595aaf2c7b8adbb55c7dcb4f40a9f977d3f2ee561" aria-haspopup="dialog" aria-label="Diagram: Boltz2 NIM skill: structure and affinity are two outputs, 2026-09-03"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></li><li><a href="lessons/2026-08-25-07e8da5c135a4440.html"><time>2026-08-25</time>Boltz2 NIM skill: structure and affinity are two outputs</a><button hidden class="preview" data-sha="07e8da5c135a4440bc7e01a7c276977fc9e5c47a7615129aff5d5ca491599e95" aria-haspopup="dialog" aria-label="Diagram: Boltz2 NIM skill: structure and affinity are two outputs, 2026-08-25"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></li><li><a href="lessons/2026-08-16-ed55930937139034.html"><time>2026-08-16</time>Boltz2 NIM skill: structure and affinity are two outputs</a><button hidden class="preview" data-sha="ed55930937139034e44a1806f334b57c379ba9fe128d9c0fba892d38b9087e29" aria-haspopup="dialog" aria-label="Diagram: Boltz2 NIM skill: structure and affinity are two outputs, 2026-08-16"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></li></ul></details></article>
+<article data-track="BioNeMo" data-topic="bionemo-recipes-geneformer-106m" data-date="2026-12-08" data-count="6"><a class="lesson" href="lessons/2026-12-08-5ea878fec2c728e6.html"><span class="label">BioNeMo</span><span class="name"><strong>Geneformer 106M</strong><span>cells as ranked gene-token sequences</span></span><time>2026-12-08</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><button hidden class="preview" data-sha="5ea878fec2c728e6c90113b8d538f5b516a37e7e0325483b0150f5673bcb1456" aria-haspopup="dialog" aria-label="Diagram: Geneformer 106M: cells as ranked gene-token sequences, 2026-12-08"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button><details><summary>6 editions</summary><ul><li><a href="lessons/2026-11-29-f99a0a4db6f5621c.html"><time>2026-11-29</time>Geneformer 106M: cells as ranked gene-token sequences</a><button hidden class="preview" data-sha="f99a0a4db6f5621cbd8012489893781eb4efaa2657a7aad28bdcaf812b6cf138" aria-haspopup="dialog" aria-label="Diagram: Geneformer 106M: cells as ranked gene-token sequences, 2026-11-29"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></li><li><a href="lessons/2026-11-20-a044035cabaa6d9d.html"><time>2026-11-20</time>Geneformer 106M: cells as ranked gene-token sequences</a><button hidden class="preview" data-sha="a044035cabaa6d9d70407835e5130859d9acd51d40a5f238f3c4305cfe4e4baf" aria-haspopup="dialog" aria-label="Diagram: Geneformer 106M: cells as ranked gene-token sequences, 2026-11-20"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></li><li><a href="lessons/2026-11-14-18f0b5fb44640571.html"><time>2026-11-14</time>Geneformer 106M: cells as ranked gene-token sequences</a><button hidden class="preview" data-sha="18f0b5fb44640571419251c9de968f9c6e8322e17f65bc6107ceb375522472b5" aria-haspopup="dialog" aria-label="Diagram: Geneformer 106M: cells as ranked gene-token sequences, 2026-11-14"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></li><li><a href="lessons/2026-09-02-81326d44e7b4d63f.html"><time>2026-09-02</time>Geneformer 106M: cells as ranked gene-token sequences</a><button hidden class="preview" data-sha="81326d44e7b4d63fdef8664feef6eec2ab7e400539b36f397e498216fdf0f520" aria-haspopup="dialog" aria-label="Diagram: Geneformer 106M: cells as ranked gene-token sequences, 2026-09-02"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></li><li><a href="lessons/2026-08-24-96d6075182e0575c.html"><time>2026-08-24</time>Geneformer 106M: cells as ranked gene-token sequences</a><button hidden class="preview" data-sha="96d6075182e0575cf134789695b8326837f20503bc50463ce3d0b0238c17260d" aria-haspopup="dialog" aria-label="Diagram: Geneformer 106M: cells as ranked gene-token sequences, 2026-08-24"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></li></ul></details></article>
+<article data-track="BioNeMo" data-topic="bionemo-recipes-codonfm-1b" data-date="2026-12-07" data-count="5"><a class="lesson" href="lessons/2026-12-07-e75767c602f0df63.html"><span class="label">BioNeMo</span><span class="name"><strong>CodonFM 1B</strong><span>learn DNA at codon resolution</span></span><time>2026-12-07</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><button hidden class="preview" data-sha="e75767c602f0df6307dea299a6045a63f72a423fc9fec1ade2a67b360ae2962f" aria-haspopup="dialog" aria-label="Diagram: CodonFM 1B: learn DNA at codon resolution, 2026-12-07"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button><details><summary>5 editions</summary><ul><li><a href="lessons/2026-11-12-b910f5191db2c51a.html"><time>2026-11-12</time>CodonFM 1B: learn DNA at codon resolution</a><button hidden class="preview" data-sha="b910f5191db2c51ab6592e83cc3b3936544d6938a62ec6c1403aa9dd627e9ebe" aria-haspopup="dialog" aria-label="Diagram: CodonFM 1B: learn DNA at codon resolution, 2026-11-12"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></li><li><a href="lessons/2026-09-28-1db36d275bdb0f02.html"><time>2026-09-28</time>CodonFM 1B: learn DNA at codon resolution</a><button hidden class="preview" data-sha="1db36d275bdb0f029a36a3ad584072b55bb98dcc7a8842e6de037fff28926c80" aria-haspopup="dialog" aria-label="Diagram: CodonFM 1B: learn DNA at codon resolution, 2026-09-28"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></li><li><a href="lessons/2026-09-01-8074b52b2b3294dd.html"><time>2026-09-01</time>CodonFM 1B: learn DNA at codon resolution</a><button hidden class="preview" data-sha="8074b52b2b3294ddc8b43b1aa7644edb2af34ee410367fd24b6460552b4acb30" aria-haspopup="dialog" aria-label="Diagram: CodonFM 1B: learn DNA at codon resolution, 2026-09-01"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></li><li><a href="lessons/2026-08-23-58e88ecdb27fd567.html"><time>2026-08-23</time>CodonFM 1B: learn DNA at codon resolution</a><button hidden class="preview" data-sha="58e88ecdb27fd5677390de109367dd14004c1128f031d0e44a79f67888a9deac" aria-haspopup="dialog" aria-label="Diagram: CodonFM 1B: learn DNA at codon resolution, 2026-08-23"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></li></ul></details></article>
+<article data-track="Parabricks" data-topic="parabricks-deepvariant" data-date="2026-12-04" data-count="4"><a class="lesson" href="lessons/2026-12-04-d369b0aa25fb6490.html"><span class="label">Parabricks</span><span class="name"><strong>Parabricks DeepVariant</strong><span>pileup evidence to germline VCF</span></span><time>2026-12-04</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><button hidden class="preview" data-sha="d369b0aa25fb6490638ffd3dae9c90a10f4fe810c3a8aa4f9e51af5b5414e197" aria-haspopup="dialog" aria-label="Diagram: Parabricks DeepVariant: pileup evidence to germline VCF, 2026-12-04"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button><details><summary>4 editions</summary><ul><li><a href="lessons/2026-11-11-112c81ac199349bf.html"><time>2026-11-11</time>Parabricks DeepVariant: pileup evidence to germline VCF</a><button hidden class="preview" data-sha="112c81ac199349bf555e7444ebd673dd6ffa16aa0b62bd403d910b2cd6d9b6db" aria-haspopup="dialog" aria-label="Diagram: Parabricks DeepVariant: pileup evidence to germline VCF, 2026-11-11"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></li><li><a href="lessons/2026-10-04-9abe1d7ec9eba81b.html"><time>2026-10-04</time>Parabricks DeepVariant: pileup evidence to germline VCF</a><button hidden class="preview" data-sha="9abe1d7ec9eba81bfdc6d634f9359ce70dff3e852a2d40095d58de7d8e80f0cb" aria-haspopup="dialog" aria-label="Diagram: Parabricks DeepVariant: pileup evidence to germline VCF, 2026-10-04"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></li><li><a href="lessons/2026-09-25-b1660d1752c23ef9.html"><time>2026-09-25</time>Parabricks DeepVariant: pileup evidence to germline VCF</a><button hidden class="preview" data-sha="b1660d1752c23ef994b1942ceb205e85965a266bfd8bf2e3cf085d3a28539f97" aria-haspopup="dialog" aria-label="Diagram: Parabricks DeepVariant: pileup evidence to germline VCF, 2026-09-25"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></li></ul></details></article>
+<article data-track="Agents &amp; NIM" data-topic="agent-toolkit-complexa-binder-design" data-date="2026-12-03" data-count="4"><a class="lesson" href="lessons/2026-12-03-27199013ed365693.html"><span class="label">Agents &amp; NIM</span><span class="name"><strong>Proteina-Complexa</strong><span>design sequence and geometry together</span></span><time>2026-12-03</time><span class="duration">18 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><button hidden class="preview" data-sha="27199013ed3656930b62bc76c3347f0d39d79bf779d0512c63243336534c1c30" aria-haspopup="dialog" aria-label="Diagram: Proteina-Complexa: design sequence and geometry together, 2026-12-03"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button><details><summary>4 editions</summary><ul><li><a href="lessons/2026-11-17-ebf7515062663801.html"><time>2026-11-17</time>Proteina-Complexa: design sequence and geometry together</a><button hidden class="preview" data-sha="ebf7515062663801991f1bc51f82d8ad8b8521b8d743b1b8eb62189816f22faf" aria-haspopup="dialog" aria-label="Diagram: Proteina-Complexa: design sequence and geometry together, 2026-11-17"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></li><li><a href="lessons/2026-10-03-b6ae6924cb5ec23c.html"><time>2026-10-03</time>Proteina-Complexa: design sequence and geometry together</a><button hidden class="preview" data-sha="b6ae6924cb5ec23cff92a4da38e3e7a188548f911108f3e25a774479ecec0ec7" aria-haspopup="dialog" aria-label="Diagram: Proteina-Complexa: design sequence and geometry together, 2026-10-03"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></li><li><a href="lessons/2026-08-28-1574b46d5f35a38c.html"><time>2026-08-28</time>Proteina-Complexa: latent co-design before agent ranking</a><button hidden class="preview" data-sha="1574b46d5f35a38ca5ea6031ea5fa100a6d8144d32b0a4d5ad99568af1b8b94e" aria-haspopup="dialog" aria-label="Diagram: Proteina-Complexa: latent co-design before agent ranking, 2026-08-28"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></li></ul></details></article>
+<article data-track="BioNeMo" data-topic="bionemo-recipe-vit" data-date="2026-11-27" data-count="2"><a class="lesson" href="lessons/2026-11-27-61ca7b265cda4182.html"><span class="label">BioNeMo</span><span class="name"><strong>Vision Transformer mFSDP recipe</strong><span></span></span><time>2026-11-27</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><button hidden class="preview" data-sha="61ca7b265cda4182d370d1a593700467eb25d7c562335234b374de5bfebca6eb" aria-haspopup="dialog" aria-label="Diagram: Vision Transformer mFSDP recipe: implementation notes, 2026-11-27"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button><details><summary>2 editions</summary><ul><li><a href="lessons/2026-08-22-948410f1c04d103e.html"><time>2026-08-22</time>Vision Transformer mFSDP recipe: read the real technical contract</a><button hidden class="preview" data-sha="948410f1c04d103e8b0368a6bf9ab116dc01f00913e1b8f3e59de502225197b0" aria-haspopup="dialog" aria-label="Diagram: Vision Transformer mFSDP recipe: read the real technical contract, 2026-08-22"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></li></ul></details></article>
+<article data-track="BioNeMo" data-topic="bionemo-recipe-codonfm-ptl" data-date="2026-11-26" data-count="2"><a class="lesson" href="lessons/2026-11-26-033e641a5237e671.html"><span class="label">BioNeMo</span><span class="name"><strong>CodonFM PyTorch Lightning recipe</strong><span></span></span><time>2026-11-26</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><button hidden class="preview" data-sha="033e641a5237e671b6c938eef1374881b0af7cc531c1d667047c7998d5975743" aria-haspopup="dialog" aria-label="Diagram: CodonFM PyTorch Lightning recipe: implementation notes, 2026-11-26"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button><details><summary>2 editions</summary><ul><li><a href="lessons/2026-08-21-92fe36ae9ee4be2a.html"><time>2026-08-21</time>CodonFM PyTorch Lightning recipe: read the real technical contract</a><button hidden class="preview" data-sha="92fe36ae9ee4be2a3cf60ae6718e401ec5f16892975a617b998be43a222d2969" aria-haspopup="dialog" aria-label="Diagram: CodonFM PyTorch Lightning recipe: read the real technical contract, 2026-08-21"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></li></ul></details></article>
+<article data-track="BioNeMo" data-topic="bionemo-recipe-esm2-accelerate" data-date="2026-11-25" data-count="2"><a class="lesson" href="lessons/2026-11-25-c987d44de90dae26.html"><span class="label">BioNeMo</span><span class="name"><strong>ESM-2 Hugging Face Accelerate recipe</strong><span></span></span><time>2026-11-25</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><button hidden class="preview" data-sha="c987d44de90dae2687961659364013e86a3d1d58fde02840a6d4710403115ebd" aria-haspopup="dialog" aria-label="Diagram: ESM-2 Hugging Face Accelerate recipe: implementation notes, 2026-11-25"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button><details><summary>2 editions</summary><ul><li><a href="lessons/2026-08-20-aa4dfc3fd00ce174.html"><time>2026-08-20</time>ESM-2 Hugging Face Accelerate recipe: read the real technical contract</a><button hidden class="preview" data-sha="aa4dfc3fd00ce174d778ec6fcf4bbe9e71448a03a1d34ac0d380f9c47be14365" aria-haspopup="dialog" aria-label="Diagram: ESM-2 Hugging Face Accelerate recipe: read the real technical contract, 2026-08-20"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></li></ul></details></article>
+<article data-track="BioNeMo" data-topic="bionemo-recipe-opengenome2" data-date="2026-11-24" data-count="2"><a class="lesson" href="lessons/2026-11-24-bd1fca725358c363.html"><span class="label">BioNeMo</span><span class="name"><strong>OpenGenome2 Llama recipe</strong><span></span></span><time>2026-11-24</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><button hidden class="preview" data-sha="bd1fca725358c3630a1305dc38644a4dc015d83514f64baf026520d98a2001a8" aria-haspopup="dialog" aria-label="Diagram: OpenGenome2 Llama recipe: implementation notes, 2026-11-24"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button><details><summary>2 editions</summary><ul><li><a href="lessons/2026-08-19-f3b1718b37ee79b2.html"><time>2026-08-19</time>OpenGenome2 Llama recipe: read the real technical contract</a><button hidden class="preview" data-sha="f3b1718b37ee79b209cbc1b074a4cedeefbfc9cc6d1a91ced9608d61feeb175c" aria-haspopup="dialog" aria-label="Diagram: OpenGenome2 Llama recipe: read the real technical contract, 2026-08-19"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></li></ul></details></article>
+<article data-track="BioNeMo" data-topic="bionemo-recipe-llama3-native-te" data-date="2026-11-23" data-count="2"><a class="lesson" href="lessons/2026-11-23-17afaab6638564e6.html"><span class="label">BioNeMo</span><span class="name"><strong>Llama 3 native PyTorch recipe</strong><span></span></span><time>2026-11-23</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><button hidden class="preview" data-sha="17afaab6638564e6332e59396244658172a629626b2dda9bf8ec3486978c68b8" aria-haspopup="dialog" aria-label="Diagram: Llama 3 native PyTorch recipe: implementation notes, 2026-11-23"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button><details><summary>2 editions</summary><ul><li><a href="lessons/2026-08-18-8fe268454b63497d.html"><time>2026-08-18</time>Llama 3 native PyTorch recipe: read the real technical contract</a><button hidden class="preview" data-sha="8fe268454b63497d66b7dfc8bab0a4ede203a504098b2bd043097643bfa5d10c" aria-haspopup="dialog" aria-label="Diagram: Llama 3 native PyTorch recipe: read the real technical contract, 2026-08-18"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></li></ul></details></article>
+<article data-track="GPU computing" data-topic="cuda-x-nvmolkit" data-date="2026-11-19" data-count="7"><a class="lesson" href="lessons/2026-11-19-6416656e6da17267.html"><span class="label">GPU computing</span><span class="name"><strong>nvMolKit</strong><span>batch chemistry without leaving the GPU</span></span><time>2026-11-19</time><span class="duration">14 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><button hidden class="preview" data-sha="6416656e6da1726721e71270d6160d0feaff05072a78e858b61482ec8e845a2b" aria-haspopup="dialog" aria-label="Diagram: nvMolKit: batch chemistry without leaving the GPU, 2026-11-19"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button><details><summary>7 editions</summary><ul><li><a href="lessons/2026-09-21-f652097c2b351570.html"><time>2026-09-21</time>nvMolKit: batch chemistry without leaving the GPU</a><button hidden class="preview" data-sha="f652097c2b351570b4de3616938bd1ae0d8b439dcfafffec115aa4c18a33dac1" aria-haspopup="dialog" aria-label="Diagram: nvMolKit: batch chemistry without leaving the GPU, 2026-09-21"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></li><li><a href="lessons/2026-09-19-34f1a30e028b130a.html"><time>2026-09-19</time>nvMolKit: batch chemistry without leaving the GPU</a><button hidden class="preview" data-sha="34f1a30e028b130af0ff63a91796f6531502605f520925126af2205a649cc05b" aria-haspopup="dialog" aria-label="Diagram: nvMolKit: batch chemistry without leaving the GPU, 2026-09-19"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></li><li><a href="lessons/2026-09-17-0a5ea494ef2d94a0.html"><time>2026-09-17</time>nvMolKit: batch chemistry without leaving the GPU</a><button hidden class="preview" data-sha="0a5ea494ef2d94a020cb343705eff77a77100d65c553c9f1e0e7fe4e20a0798b" aria-haspopup="dialog" aria-label="Diagram: nvMolKit: batch chemistry without leaving the GPU, 2026-09-17"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></li><li><a href="lessons/2026-09-15-d0541f78d3189d2c.html"><time>2026-09-15</time>nvMolKit: batch chemistry without leaving the GPU</a><button hidden class="preview" data-sha="d0541f78d3189d2c66a7f46a3906fc33b820883433273af5c01dc3c2126f9214" aria-haspopup="dialog" aria-label="Diagram: nvMolKit: batch chemistry without leaving the GPU, 2026-09-15"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></li><li><a href="lessons/2026-09-13-0b77dcd545e2f44b.html"><time>2026-09-13</time>nvMolKit: batch chemistry without leaving the GPU</a><button hidden class="preview" data-sha="0b77dcd545e2f44b952f200f0ff0c92e62ccbee9f12223802820509508653b1a" aria-haspopup="dialog" aria-label="Diagram: nvMolKit: batch chemistry without leaving the GPU, 2026-09-13"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></li><li><a href="lessons/2026-09-09-ae9a6eaa244bf1d0.html"><time>2026-09-09</time>nvMolKit: batch chemistry without leaving the GPU</a><button hidden class="preview" data-sha="ae9a6eaa244bf1d07524a01af9f1761fe1be2c970ea91cf55a572f47dbcd245d" aria-haspopup="dialog" aria-label="Diagram: nvMolKit: batch chemistry without leaving the GPU, 2026-09-09"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></li></ul></details></article>
+<article data-track="BioNeMo" data-topic="bionemo-recipes-amplify-350m" data-date="2026-11-10" data-count="3"><a class="lesson" href="lessons/2026-11-10-ff78f34c9f9d6812.html"><span class="label">BioNeMo</span><span class="name"><strong>AMPLIFY 350M</strong><span>reading the BioNeMo recipe</span></span><time>2026-11-10</time><span class="duration">14 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><button hidden class="preview" data-sha="ff78f34c9f9d6812eebc6b52603e6bd00ae7a8ab6a480c3d35bf2ddd778ddaa7" aria-haspopup="dialog" aria-label="Diagram: AMPLIFY 350M: reading the BioNeMo recipe, 2026-11-10"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button><details><summary>3 editions</summary><ul><li><a href="lessons/2026-09-27-23c75998078e5747.html"><time>2026-09-27</time>AMPLIFY 350M: reading the BioNeMo recipe</a><button hidden class="preview" data-sha="23c75998078e5747f9aa094e1a734af64d7c1c19870212e702d5f683411128b9" aria-haspopup="dialog" aria-label="Diagram: AMPLIFY 350M: reading the BioNeMo recipe, 2026-09-27"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></li><li><a href="lessons/2026-08-31-958a84a247eeb91d.html"><time>2026-08-31</time>AMPLIFY 350M: a compact protein language model recipe</a><button hidden class="preview" data-sha="958a84a247eeb91daa06015cf924fb7f4eea9cfb50836b6c36333f8f2a371746" aria-haspopup="dialog" aria-label="Diagram: AMPLIFY 350M: a compact protein language model recipe, 2026-08-31"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></li></ul></details></article>
+<article data-track="Parabricks" data-topic="parabricks-fq2bam" data-date="2026-11-09" data-count="1"><a class="lesson" href="lessons/2026-11-09-7dd0ab010e8bef09.html"><span class="label">Parabricks</span><span class="name"><strong>Parabricks fq2bam</strong><span>four preprocessing stages in one GPU pipeline</span></span><time>2026-11-09</time><span class="duration">14 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><button hidden class="preview" data-sha="7dd0ab010e8bef096d466d638adddd3e081fdef850f776a37cc243746b0c6e33" aria-haspopup="dialog" aria-label="Diagram: Parabricks fq2bam: four preprocessing stages in one GPU pipeline, 2026-11-09"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></article>
+<article data-track="BioNeMo" data-topic="bionemo-recipes-esm2-650m" data-date="2026-11-08" data-count="2"><a class="lesson" href="lessons/2026-11-08-4ea580e4f03f1962.html"><span class="label">BioNeMo</span><span class="name"><strong>ESM-2 650M</strong><span>from a sequence to residue representations</span></span><time>2026-11-08</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><button hidden class="preview" data-sha="4ea580e4f03f19627af313928b495b4338f30f8cee2b4a63964f1036daf984e0" aria-haspopup="dialog" aria-label="Diagram: ESM-2 650M: from a sequence to residue representations, 2026-11-08"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button><details><summary>2 editions</summary><ul><li><a href="lessons/2026-08-30-0f61acabc4fac5ce.html"><time>2026-08-30</time>ESM-2 650M through a real BioNeMo recipe</a><button hidden class="preview" data-sha="0f61acabc4fac5cebb0636ec4208a5bb816bddd95fe848621a28c92bbee63716" aria-haspopup="dialog" aria-label="Diagram: ESM-2 650M through a real BioNeMo recipe, 2026-08-30"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></li></ul></details></article>
+<article data-track="Parabricks" data-topic="parabricks-starfusion" data-date="2026-11-07" data-count="1"><a class="lesson" href="lessons/2026-11-07-4056df4575c3840b.html"><span class="label">Parabricks</span><span class="name"><strong>Parabricks starfusion</strong><span></span></span><time>2026-11-07</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><button hidden class="preview" data-sha="4056df4575c3840b1f05dde7dedc014d00bcd016571463acc61f1417f6536390" aria-haspopup="dialog" aria-label="Diagram: Parabricks starfusion: implementation notes, 2026-11-07"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></article>
+<article data-track="Parabricks" data-topic="parabricks-somatic" data-date="2026-11-06" data-count="1"><a class="lesson" href="lessons/2026-11-06-51aeb07b3d44b021.html"><span class="label">Parabricks</span><span class="name"><strong>Parabricks somatic</strong><span></span></span><time>2026-11-06</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><button hidden class="preview" data-sha="51aeb07b3d44b02123b164d2d74d77f2d2a395db62db124cf176557894c65448" aria-haspopup="dialog" aria-label="Diagram: Parabricks somatic: implementation notes, 2026-11-06"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></article>
+<article data-track="Parabricks" data-topic="parabricks-rna-fq2bam" data-date="2026-11-05" data-count="1"><a class="lesson" href="lessons/2026-11-05-9d7e9bc5b9dba1b0.html"><span class="label">Parabricks</span><span class="name"><strong>Parabricks rna_fq2bam</strong><span></span></span><time>2026-11-05</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><button hidden class="preview" data-sha="9d7e9bc5b9dba1b07a86b4435d13350b0cb25b8b66a2d05e4415eeae64cf574f" aria-haspopup="dialog" aria-label="Diagram: Parabricks rna_fq2bam: implementation notes, 2026-11-05"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></article>
+<article data-track="Parabricks" data-topic="parabricks-prepon" data-date="2026-11-04" data-count="1"><a class="lesson" href="lessons/2026-11-04-d2e755f0340a3888.html"><span class="label">Parabricks</span><span class="name"><strong>Parabricks prepon</strong><span></span></span><time>2026-11-04</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><button hidden class="preview" data-sha="d2e755f0340a388809aca256d5a140c24753c8e2a6dd610fe22dc6ee2108dd8c" aria-haspopup="dialog" aria-label="Diagram: Parabricks prepon: implementation notes, 2026-11-04"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></article>
+<article data-track="Parabricks" data-topic="parabricks-postpon" data-date="2026-11-03" data-count="1"><a class="lesson" href="lessons/2026-11-03-b7ebb3d288c22375.html"><span class="label">Parabricks</span><span class="name"><strong>Parabricks postpon</strong><span></span></span><time>2026-11-03</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><button hidden class="preview" data-sha="b7ebb3d288c223752555112df15d48c137411933d471ab73667b24b11d15e8ae" aria-haspopup="dialog" aria-label="Diagram: Parabricks postpon: implementation notes, 2026-11-03"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></article>
+<article data-track="Parabricks" data-topic="parabricks-pangenome-germline" data-date="2026-11-02" data-count="1"><a class="lesson" href="lessons/2026-11-02-2b5418aeb74a5702.html"><span class="label">Parabricks</span><span class="name"><strong>Parabricks pangenome_germline</strong><span></span></span><time>2026-11-02</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><button hidden class="preview" data-sha="2b5418aeb74a57020afe851b82b6b99a7bd8e086992b4fd7ea17087eedc42e1f" aria-haspopup="dialog" aria-label="Diagram: Parabricks pangenome_germline: implementation notes, 2026-11-02"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></article>
+<article data-track="Parabricks" data-topic="parabricks-pacbio-germline" data-date="2026-10-31" data-count="1"><a class="lesson" href="lessons/2026-10-31-9160864538729b38.html"><span class="label">Parabricks</span><span class="name"><strong>Parabricks pacbio_germline</strong><span></span></span><time>2026-10-31</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><button hidden class="preview" data-sha="9160864538729b38ef86573593cdef9c7f68ef88f0bf2cfa2c3e4910567d5117" aria-haspopup="dialog" aria-label="Diagram: Parabricks pacbio_germline: implementation notes, 2026-10-31"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></article>
+<article data-track="Parabricks" data-topic="parabricks-ont-germline" data-date="2026-10-30" data-count="1"><a class="lesson" href="lessons/2026-10-30-03a3241791dd7ef0.html"><span class="label">Parabricks</span><span class="name"><strong>Parabricks ont_germline</strong><span></span></span><time>2026-10-30</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><button hidden class="preview" data-sha="03a3241791dd7ef0df763b28908d2b64a5b3fa898472709576d128d2379136ad" aria-haspopup="dialog" aria-label="Diagram: Parabricks ont_germline: implementation notes, 2026-10-30"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></article>
+<article data-track="Parabricks" data-topic="parabricks-mutectcaller" data-date="2026-10-29" data-count="1"><a class="lesson" href="lessons/2026-10-29-8acee462e072811e.html"><span class="label">Parabricks</span><span class="name"><strong>Parabricks mutectcaller</strong><span></span></span><time>2026-10-29</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><button hidden class="preview" data-sha="8acee462e072811e3c6abdbb1b4e26e2a87a8b1de3828ad42cb5ac2f853620e0" aria-haspopup="dialog" aria-label="Diagram: Parabricks mutectcaller: implementation notes, 2026-10-29"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></article>
+<article data-track="Parabricks" data-topic="parabricks-minimap2" data-date="2026-10-28" data-count="1"><a class="lesson" href="lessons/2026-10-28-d4d98436cc039b60.html"><span class="label">Parabricks</span><span class="name"><strong>Parabricks minimap2</strong><span></span></span><time>2026-10-28</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><button hidden class="preview" data-sha="d4d98436cc039b605a24f93571d9c720ab8245eaa8cbc66ba945342fd8145b05" aria-haspopup="dialog" aria-label="Diagram: Parabricks minimap2: implementation notes, 2026-10-28"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></article>
+<article data-track="Parabricks" data-topic="parabricks-markdup" data-date="2026-10-27" data-count="1"><a class="lesson" href="lessons/2026-10-27-ad321afd2ecf12f9.html"><span class="label">Parabricks</span><span class="name"><strong>Parabricks markdup</strong><span></span></span><time>2026-10-27</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><button hidden class="preview" data-sha="ad321afd2ecf12f96086614f204394c6aea62f746c45ccbfc6215fef0ccdddfe" aria-haspopup="dialog" aria-label="Diagram: Parabricks markdup: implementation notes, 2026-10-27"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></article>
+<article data-track="Parabricks" data-topic="parabricks-indexgvcf" data-date="2026-10-26" data-count="1"><a class="lesson" href="lessons/2026-10-26-aef923df07ebe10d.html"><span class="label">Parabricks</span><span class="name"><strong>Parabricks indexgvcf</strong><span></span></span><time>2026-10-26</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><button hidden class="preview" data-sha="aef923df07ebe10da4539dc19af996fed3e78f1ad42827c69a220c27ceff0578" aria-haspopup="dialog" aria-label="Diagram: Parabricks indexgvcf: implementation notes, 2026-10-26"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></article>
+<article data-track="Parabricks" data-topic="parabricks-haplotypecaller" data-date="2026-10-25" data-count="1"><a class="lesson" href="lessons/2026-10-25-e54084f291467322.html"><span class="label">Parabricks</span><span class="name"><strong>Parabricks haplotypecaller</strong><span></span></span><time>2026-10-25</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><button hidden class="preview" data-sha="e54084f29146732272f770ad173b900c8ae925c3f88ee13ee3e604f986d2e931" aria-haspopup="dialog" aria-label="Diagram: Parabricks haplotypecaller: implementation notes, 2026-10-25"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></article>
+<article data-track="Parabricks" data-topic="parabricks-giraffe" data-date="2026-10-24" data-count="1"><a class="lesson" href="lessons/2026-10-24-cc5ff46a21c499e6.html"><span class="label">Parabricks</span><span class="name"><strong>Parabricks giraffe</strong><span></span></span><time>2026-10-24</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><button hidden class="preview" data-sha="cc5ff46a21c499e67c0d373fa3b137c76ee6c8cde831f299fce932744f9ef567" aria-haspopup="dialog" aria-label="Diagram: Parabricks giraffe: implementation notes, 2026-10-24"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></article>
+<article data-track="Parabricks" data-topic="parabricks-germline" data-date="2026-10-23" data-count="1"><a class="lesson" href="lessons/2026-10-23-7c240cb592c481b1.html"><span class="label">Parabricks</span><span class="name"><strong>Parabricks germline</strong><span></span></span><time>2026-10-23</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><button hidden class="preview" data-sha="7c240cb592c481b156cebd9a30a5b01799f95082c84e18b069621e931ead380c" aria-haspopup="dialog" aria-label="Diagram: Parabricks germline: implementation notes, 2026-10-23"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></article>
+<article data-track="Parabricks" data-topic="parabricks-genotypegvcf" data-date="2026-10-22" data-count="1"><a class="lesson" href="lessons/2026-10-22-0cb20a2ca41c1d81.html"><span class="label">Parabricks</span><span class="name"><strong>Parabricks genotypegvcf</strong><span></span></span><time>2026-10-22</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><button hidden class="preview" data-sha="0cb20a2ca41c1d81b43b10b35b2ae3381b227904f0f208749aca7214f64dd457" aria-haspopup="dialog" aria-label="Diagram: Parabricks genotypegvcf: implementation notes, 2026-10-22"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></article>
+<article data-track="Parabricks" data-topic="parabricks-fq2bam-meth" data-date="2026-10-21" data-count="1"><a class="lesson" href="lessons/2026-10-21-9d5eb3168b28c5e9.html"><span class="label">Parabricks</span><span class="name"><strong>Parabricks fq2bam_meth</strong><span></span></span><time>2026-10-21</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><button hidden class="preview" data-sha="9d5eb3168b28c5e94470e749c75d6a588cefa0c8a4bdc1ae704513e314d5b2e3" aria-haspopup="dialog" aria-label="Diagram: Parabricks fq2bam_meth: implementation notes, 2026-10-21"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></article>
+<article data-track="Parabricks" data-topic="parabricks-deepsomatic" data-date="2026-10-19" data-count="1"><a class="lesson" href="lessons/2026-10-19-2c2d93ecfc216170.html"><span class="label">Parabricks</span><span class="name"><strong>Parabricks deepsomatic</strong><span></span></span><time>2026-10-19</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><button hidden class="preview" data-sha="2c2d93ecfc2161706e02eef16e0ff2a529fd56c77652a80abcbf60c57d8c59bc" aria-haspopup="dialog" aria-label="Diagram: Parabricks deepsomatic: implementation notes, 2026-10-19"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></article>
+<article data-track="Parabricks" data-topic="parabricks-dbsnp" data-date="2026-10-18" data-count="1"><a class="lesson" href="lessons/2026-10-18-502095da0092e1eb.html"><span class="label">Parabricks</span><span class="name"><strong>Parabricks dbsnp</strong><span></span></span><time>2026-10-18</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><button hidden class="preview" data-sha="502095da0092e1ebeb9e31dafef789119a73d26769fcb040241a559ebd0461a2" aria-haspopup="dialog" aria-label="Diagram: Parabricks dbsnp: implementation notes, 2026-10-18"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></article>
+<article data-track="Parabricks" data-topic="parabricks-bqsr" data-date="2026-10-16" data-count="1"><a class="lesson" href="lessons/2026-10-16-9f6cacc20f90bc74.html"><span class="label">Parabricks</span><span class="name"><strong>Parabricks bqsr</strong><span></span></span><time>2026-10-16</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><button hidden class="preview" data-sha="9f6cacc20f90bc748228d1f1a51cf7a7764d831eb7bf31613317d129f2af2d49" aria-haspopup="dialog" aria-label="Diagram: Parabricks bqsr: implementation notes, 2026-10-16"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></article>
+<article data-track="Parabricks" data-topic="parabricks-bamsort" data-date="2026-10-15" data-count="1"><a class="lesson" href="lessons/2026-10-15-0f59a3408c5592cc.html"><span class="label">Parabricks</span><span class="name"><strong>Parabricks bamsort</strong><span></span></span><time>2026-10-15</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><button hidden class="preview" data-sha="0f59a3408c5592cc794f35ac1366c47ac28df9416d88fa372ea313c852d7b978" aria-haspopup="dialog" aria-label="Diagram: Parabricks bamsort: implementation notes, 2026-10-15"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></article>
+<article data-track="Parabricks" data-topic="parabricks-bammetrics" data-date="2026-10-14" data-count="1"><a class="lesson" href="lessons/2026-10-14-d99c948a93c6d64c.html"><span class="label">Parabricks</span><span class="name"><strong>Parabricks bammetrics</strong><span></span></span><time>2026-10-14</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><button hidden class="preview" data-sha="d99c948a93c6d64c538a7ede4d8bafb3f362795ffa79321f25ee34aea0ff61db" aria-haspopup="dialog" aria-label="Diagram: Parabricks bammetrics: implementation notes, 2026-10-14"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></article>
+<article data-track="Parabricks" data-topic="parabricks-bam2fq" data-date="2026-10-13" data-count="1"><a class="lesson" href="lessons/2026-10-13-d785de08997fee8a.html"><span class="label">Parabricks</span><span class="name"><strong>Parabricks bam2fq</strong><span></span></span><time>2026-10-13</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><button hidden class="preview" data-sha="d785de08997fee8a49f2533a65850a2dc0db37f0d79fb5d93eca956210cfb094" aria-haspopup="dialog" aria-label="Diagram: Parabricks bam2fq: implementation notes, 2026-10-13"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></article>
+<article data-track="Parabricks" data-topic="parabricks-applybqsr" data-date="2026-10-12" data-count="1"><a class="lesson" href="lessons/2026-10-12-7eaa4670b22ddac1.html"><span class="label">Parabricks</span><span class="name"><strong>Parabricks applybqsr</strong><span></span></span><time>2026-10-12</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><button hidden class="preview" data-sha="7eaa4670b22ddac14db0e1ab681c770ad18e6c0981aed79fcc983379061168fd" aria-haspopup="dialog" aria-label="Diagram: Parabricks applybqsr: implementation notes, 2026-10-12"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></article>
+<article data-track="Agents &amp; NIM" data-topic="blueprint-generative-virtual-screening" data-date="2026-10-10" data-count="1"><a class="lesson" href="lessons/2026-10-10-04e422b273ddb89a.html"><span class="label">Agents &amp; NIM</span><span class="name"><strong>Generative Virtual Screening Blueprint</strong><span></span></span><time>2026-10-10</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><button hidden class="preview" data-sha="04e422b273ddb89a82d37e6ca334d0b26f079953bcb0ef18b1c14ddfabf69896" aria-haspopup="dialog" aria-label="Diagram: Generative Virtual Screening Blueprint: implementation notes, 2026-10-10"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></article>
+<article data-track="Agents &amp; NIM" data-topic="blueprint-generative-protein-binder" data-date="2026-10-09" data-count="1"><a class="lesson" href="lessons/2026-10-09-0de2f0c1f512bf88.html"><span class="label">Agents &amp; NIM</span><span class="name"><strong>Generative Protein Binder Design Blueprint</strong><span></span></span><time>2026-10-09</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><button hidden class="preview" data-sha="0de2f0c1f512bf88e4ca9acea3d21ea2a4f5f7c938f064cc3e4eac632631d107" aria-haspopup="dialog" aria-label="Diagram: Generative Protein Binder Design Blueprint: implementation notes, 2026-10-09"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></article>
+<article data-track="Agents &amp; NIM" data-topic="blueprint-evo2-protein-design" data-date="2026-10-08" data-count="1"><a class="lesson" href="lessons/2026-10-08-a3221bef20386ddf.html"><span class="label">Agents &amp; NIM</span><span class="name"><strong>Evo 2 Protein Design Blueprint</strong><span></span></span><time>2026-10-08</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><button hidden class="preview" data-sha="a3221bef20386ddf7c3a60535930c7659eaa30c456a27076af554f2bab1c7941" aria-haspopup="dialog" aria-label="Diagram: Evo 2 Protein Design Blueprint: implementation notes, 2026-10-08"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></article>
+<article data-track="Agents &amp; NIM" data-topic="agent-toolkit-drug-discovery-pipeline" data-date="2026-10-05" data-count="1"><a class="lesson" href="lessons/2026-10-05-51d140f54ffb4ac3.html"><span class="label">Agents &amp; NIM</span><span class="name"><strong>Generative virtual-screening workflow</strong><span></span></span><time>2026-10-05</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><button hidden class="preview" data-sha="51d140f54ffb4ac3a5c78d8924c8ab178dc4681d99f3337d9a93b2c9b7080d45" aria-haspopup="dialog" aria-label="Diagram: Generative virtual-screening workflow: implementation notes, 2026-10-05"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></article>
+<article data-track="Agents &amp; NIM" data-topic="nim-esm2-650m" data-date="2026-09-29" data-count="1"><a class="lesson" href="lessons/2026-09-29-97c44a7ea3e0bbf6.html"><span class="label">Agents &amp; NIM</span><span class="name"><strong>ESM-2 650M NIM</strong><span></span></span><time>2026-09-29</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><button hidden class="preview" data-sha="97c44a7ea3e0bbf63293c4d8ed409fac7c0bfca9f7689386ad6db87520286123" aria-haspopup="dialog" aria-label="Diagram: ESM-2 650M NIM: implementation notes, 2026-09-29"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></article>
+<article data-track="Agents &amp; NIM" data-topic="nim-msa-search" data-date="2026-09-24" data-count="1"><a class="lesson" href="lessons/2026-09-24-3dd9138295676da1.html"><span class="label">Agents &amp; NIM</span><span class="name"><strong>MSA Search NIM</strong><span></span></span><time>2026-09-24</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><button hidden class="preview" data-sha="3dd9138295676da1a217778cc961e56e562c1b1b18125795fb304c6adf11e57b" aria-haspopup="dialog" aria-label="Diagram: MSA Search NIM: read the real technical contract, 2026-09-24"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></article>
+<article data-track="BioNeMo" data-topic="bionemo-repo-digital-biology-examples" data-date="2026-09-12" data-count="1"><a class="lesson" href="lessons/2026-09-12-7232de71fa9a4fea.html"><span class="label">BioNeMo</span><span class="name"><strong>NVIDIA digital-biology-examples</strong><span></span></span><time>2026-09-12</time><span class="duration">15 min</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><button hidden class="preview" data-sha="7232de71fa9a4feaae39d6dba8648b91a6fd5d322a735b6048c6fe76e0edc3cf" aria-haspopup="dialog" aria-label="Diagram: NVIDIA digital-biology-examples: read the real technical contract, 2026-09-12"><svg aria-hidden="true"><use href="#Network"/></svg>Diagram</button></article>
 </div>
 <div id="empty" hidden><p>No matching courses.</p><button>Clear filters</button></div>
 </main>
@@ -242,10 +553,14 @@ SOFTWARE.
 const list = document.querySelector('#list');
 const cards = Array.from(list.children);
 const topics = Array.from(document.querySelectorAll('.filters button'));
-const search = document.querySelector('input');
+const search = document.querySelector('input[type=search]');
 const sort = document.querySelector('select');
 const params = new URLSearchParams(location.search);
 const empty = document.querySelector('#empty');
+for (const card of cards) {
+  const names = Array.from(card.querySelectorAll('a'), el=>el.textContent);
+  card.dataset.search = [card.dataset.topic,card.dataset.date,...names].join(' ').toLowerCase();
+}
 let track = topics.find(t => t.textContent === params.get('track')) || topics[0];
 search.value = params.get('q') || '';
 sort.value = ['recent','oldest','title'].includes(params.get('sort')) ? params.get('sort') : 'recent';
@@ -255,7 +570,7 @@ function filter() {
   for (const button of topics) button.setAttribute('aria-pressed', button === track);
   for (const card of cards) {
     const match = track === topics[0] || card.dataset.track === track.textContent;
-    const text = [card.dataset.topic,card.textContent,card.dataset.date].join(' ').toLowerCase();
+    const text = card.dataset.search;
     card.hidden = !match || !query.split(/\s+/).every(word => text.includes(word));
     const older = card.querySelector('details');
     if (older && query) older.open = older.textContent.toLowerCase().includes(query);
@@ -287,7 +602,297 @@ empty.querySelector('button').onclick = () => {
   search.focus();
 };
 document.querySelector('#controls').hidden = false;
+document.querySelector('.jump').href = '#controls';
 order();
+// Shared by the standalone lesson and by the catalog's inert, digest-checked copy.
+function mountLessonMap(source, host) {
+  const fig = source.matches?.('.architecture-diagram') ? source : source.querySelector('.architecture-diagram');
+  if (!fig) return false;
+  const lesson = fig.closest('.daily-model-deep-dive') || source;
+  const nodes = Array.from(fig.querySelectorAll('.architecture-node'));
+  const read = (el, sel) => el.querySelector(sel)?.textContent.trim().replace(/\s+/g, ' ') || '';
+  if (!nodes.length || nodes.some(n => !read(n, ':scope > strong'))) return false;
+  const make = (tag, cls, value) => {
+    const el = document.createElement(tag);
+    el.className = cls;
+    if (value) el.textContent = value;
+    return el;
+  };
+  const map = make('div', 'flow-map');
+  const route = make('div', 'flow-route');
+  route.setAttribute('role', 'group');
+  route.setAttribute('aria-label', 'Processing stages');
+  const panel = make('div', 'flow-panel');
+  panel.setAttribute('aria-live', 'polite');
+  panel.setAttribute('aria-atomic', 'true');
+  const io = lesson.querySelectorAll('.focus-io-grid section p');
+  const name = read(fig, 'figcaption strong').split(' · ')[0];
+  const stages = nodes.map((node, index) => {
+    const first = index === 0, last = index === nodes.length - 1;
+    const raw = read(node, ':scope > strong');
+    const structure = read(node, '.architecture-node-structure');
+    const handoff = first ? io[0] : last ? io[1] : null;
+    const contract = handoff?.textContent.trim();
+    const label = raw.match(/^\x60(pbrun [^\x60]+)\x60/)?.[1] ||
+      (/^Model (input|output) contract$/.test(raw) ? contract || structure : '') ||
+      (raw === 'Core model or execution module' ? name : raw);
+    const button = make('button', 'flow-stage');
+    button.type = 'button';
+    const rank = String(index + 1).padStart(2, '0');
+    const role = read(node, '.architecture-node-role') || (first ? 'Input' : last ? 'Output' : 'Module');
+    button.append(make('span', 'flow-rank', rank + ' / ' + role));
+    const mark = make('span', 'flow-mark');
+    mark.setAttribute('aria-hidden', 'true');
+    // These marks denote data types, never a measured distribution or parameter count.
+    const convention = read(node, '.architecture-tensor code') + ' ' + raw;
+    const kind = /matrix|tensor|pair state|hidden|attention|encoder|pileup|\[batch, tokens,/i.test(convention) ? 'matrix'
+      : /tokens|sequence|reads|BAM|FASTQ/i.test(convention) ? 'sequence'
+      : first || last ? 'file' : 'stack';
+    mark.classList.add('flow-' + kind);
+    const cells = {matrix: 24, sequence: 7, file: 3, stack: 4};
+    for (let i=0; i<cells[kind]; ++i) mark.append(make('i', ''));
+    button.append(mark, make('span', 'flow-heading', label));
+    route.append(button);
+    return {node, button, structure, contract, role, label};
+  });
+
+  // Only compare widths given for the same block. Neither length is a FLOP count.
+  function widths(node, body) {
+    const params = Array.from(node.querySelectorAll('.architecture-module-parameters div'));
+    const hidden = params.find(p => read(p,'dt') === 'hidden width');
+    const expansion = read(node,'.architecture-submodules li:last-child b').match(/^inner width (\d+)$/);
+    if (!hidden || !expansion) return;
+    const h = Number(read(hidden,'dd')), f = Number(expansion[1]);
+    if (!Number.isSafeInteger(h) || !Number.isSafeInteger(f) || h < 1 || f < 1) return;
+    const chart = make('div','flow-width');
+    for (const [label,n] of [['Hidden', h],['FFN inner', f]]) {
+      const row = make('div','');
+      const bar = make('i','');
+      bar.style.width = (n / Math.max(h,f) * 100) + '%';
+      row.append(make('span','',label),bar,make('b','',n.toLocaleString('en-US')));
+      chart.append(row);
+    }
+    body.append(chart);
+  }
+
+  function illustration(node, body) {
+    widths(node, body);
+    const topic = lesson.dataset?.objectId;
+    if (topic === 'parabricks-deepvariant' && node.dataset.moduleId === 'candidate_examples') {
+      const grid = make('div','flow-reads');
+      grid.setAttribute('aria-hidden','true');
+      for (const [start, end] of [[1,10],[2,12],[1,9],[3,13],[4,12]]) {
+        const line = make('i','');
+        line.style.gridColumn = start + ' / ' + end;
+        grid.append(line);
+      }
+      body.append(grid,make('div','flow-note','Aligned reads overlap at the highlighted candidate. Schematic, not a sample or a genotype call.'));
+    }
+    if (topic === 'bionemo-repo-recipes-platform' && node === nodes[1] &&
+        ['models/','recipes/'].every(path=>read(lesson,'.focus-entrypoints').includes(path))) {
+      const paths = make('div','flow-paths');
+      for (const [path, text] of [['models/', 'Reusable model code'],['recipes/', 'Launch settings: precision and sharding']]) {
+        const pathLabel = make('div','');
+        pathLabel.append(make('code','flow-shape',path), make('span','',text));
+        paths.append(pathLabel);
+      }
+      body.append(paths);
+    }
+  }
+
+  function select(index) {
+    const {node, structure, contract, label, role} = stages[index];
+    stages.forEach(({button}, i) => button.setAttribute('aria-pressed', String(i === index)));
+    const body = make('div','flow-body');
+    const tensor = read(node, '.architecture-tensor code');
+    const parts = [...new Set([structure, contract].filter(v => v && v !== label))];
+    if (tensor) body.append(make('code', 'flow-shape', tensor));
+    for (const value of parts) body.append(make('div','flow-explain', value));
+    illustration(node, body);
+    const attrs = Array.from(node.querySelectorAll('.architecture-module-parameters div'));
+    if (!attrs.length && !body.childElementCount && index > 0 && index < stages.length - 1 && stages.length === 3) {
+      for (const pair of lesson.querySelectorAll('.focus-parameters div')) {
+        if (read(pair,'dt').toLowerCase() === 'runtime controls') attrs.push(pair);
+      }
+    }
+    const detail = make('div','flow-stats');
+    for (const attr of attrs) {
+      const stat = make('div','');
+      stat.append(make('span','',read(attr,'dt')), make('b','', read(attr,'dd')));
+      detail.append(stat);
+    }
+    if (attrs.length) body.append(detail);
+    for (const sub of node.querySelectorAll('.architecture-submodules li')) {
+      const row = make('div','flow-sub');
+      row.append(make('b','',read(sub,'span')), make('span','',read(sub,'small')), make('strong','',read(sub,'b')));
+      body.append(row);
+    }
+    if (!body.childElementCount) {
+      const boundary = read(lesson, '.micro-boundary').replace(/^Limitation\s*/, '');
+      const use = read(fig,'.architecture-applications li');
+      const extra = index === stages.length-1 ? use : index === 0 ? boundary : '';
+      const adjacent = index === stages.length-1 ? 'From: ' + stages[index-1].label : 'Next: ' + stages[index+1].label;
+      body.append(make('div','flow-explain', extra ? (index ? 'Application: ' : 'Limit: ') + extra : adjacent));
+    }
+    panel.replaceChildren(make('span','flow-current',role), body);
+  }
+  stages.forEach(({button}, i) => {
+    button.onclick = () => select(i);
+    button.onkeydown = event => {
+      const direction = {ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[event.key];
+      if (!direction) return;
+      event.preventDefault();
+      const next = (i + direction + stages.length) % stages.length;
+      stages[next].button.focus();
+      select(next);
+    };
+  });
+  const pileup = nodes.findIndex(n=>n.dataset.moduleId === 'candidate_examples');
+  select(pileup < 0 ? Math.floor(stages.length / 2) : pileup);
+  map.append(route,panel);
+  if (source === host) {
+    fig.querySelector('figcaption').after(map);
+    fig.classList.add('with-flow');
+  } else {
+    host.append(map);
+  }
+  return true;
+}
+
+const study = document.querySelector('.study');
+const lab = study.querySelector('.pair-lab');
+const featured = study.querySelector('#feature-map');
+const dialog = document.querySelector('dialog');
+const preview = dialog.querySelector('#diagram-content');
+const intro = document.createElement('div');
+intro.className = 'intro';
+intro.innerHTML = '<span class="eyebrow">FOLD-CP / PAIR MEMORY</span>' +
+  '<h2>Twice the tokens, four times the storage</h2>' +
+  '<p>Each token gets a row and a column. Splitting the grid across GPUs changes the size of each tile, but the full grid still contains every pair.</p>' +
+  '<p class="equation">N² × 128 × 2 bytes ÷ GPUs</p>';
+lab.prepend(intro);
+
+// Only re-create text and embedded raster figures. Never mount a lesson document,
+// run its scripts, or let previews change the learner's progress.
+function addPlates(source, dest) {
+  for (const plate of source.querySelectorAll('.paper-evidence-figure')) {
+    const img = plate.querySelector('.paper-evidence-image');
+    const src = img?.getAttribute('src');
+    if (!/^data:image\/(png|jpeg|webp);base64,/.test(src)) continue;
+    const fold = document.createElement('details');
+    fold.className = 'plate';
+    const summary = document.createElement('summary');
+    const title = plate.querySelector('h4')?.textContent || '';
+    const label = plate.querySelector('.paper-evidence-label-row span')?.textContent || 'Paper figure';
+    summary.textContent = label + ' / ' + title;
+    const fig = document.createElement('figure');
+    const zoom = document.createElement('button');
+    zoom.className = 'zoom';
+    zoom.setAttribute('aria-label','Full size: ' + img.alt);
+    zoom.setAttribute('aria-pressed','false');
+    zoom.onclick = () => zoom.setAttribute('aria-pressed', String(zoom.getAttribute('aria-pressed') !== 'true'));
+    const copy = new Image();
+    copy.src = src;
+    copy.alt = img.alt;
+    zoom.append(copy);
+    const caption = document.createElement('figcaption');
+    for (const p of plate.querySelectorAll('figcaption p')) {
+      const text = document.createElement('p');
+      text.textContent = p.textContent.trim();
+      caption.append(text);
+    }
+    const link = plate.querySelector('figcaption a[href^="https://"]');
+    if (link) {
+      const sourceLink = document.createElement('a');
+      sourceLink.href = link.getAttribute('href');
+      sourceLink.textContent = link.textContent;
+      sourceLink.target = '_blank';
+      sourceLink.rel = 'noopener noreferrer';
+      caption.append(sourceLink);
+    }
+    fig.append(zoom, caption);
+    fold.append(summary,fig);
+    dest.append(fold);
+  }
+}
+const pending = new WeakMap();
+function cancel(dest) {
+  pending.get(dest)?.abort();
+  pending.delete(dest);
+  dest.replaceChildren();
+}
+async function drawPreview(button, dest) {
+  cancel(dest);
+  const controller = new AbortController();
+  pending.set(dest,controller);
+  const message = document.createElement('p');
+  message.setAttribute('role','status');
+  message.textContent = 'Loading diagram…';
+  dest.append(message);
+  const timer = setTimeout(() => controller.abort(), 15000);
+  try {
+    const href = button.previousElementSibling.getAttribute('href');
+    if (!/^lessons\/\d{4}-\d{2}-\d{2}-[a-f0-9]{16}\.html$/.test(href)) throw Error();
+    const response = await fetch(href,{signal:controller.signal, redirect:'error',credentials:'omit'});
+    if (!response.ok) throw Error();
+    const bytes = await response.arrayBuffer();
+    const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+    const digest = Array.from(hash, n=>n.toString(16).padStart(2,'0')).join('');
+    if (pending.get(dest) !== controller) return;
+    if (digest !== button.dataset.sha) throw Error();
+    const inert = document.createElement('template');
+    inert.innerHTML = new TextDecoder().decode(bytes);
+    if (!mountLessonMap(inert.content,dest)) throw Error();
+    addPlates(inert.content,dest);
+    message.remove();
+  } catch {
+    if (pending.get(dest) === controller) {
+      message.textContent = 'Diagram unavailable. Open the original lesson to read this edition.';
+    }
+  } finally {
+    clearTimeout(timer);
+    if (pending.get(dest) === controller) pending.delete(dest);
+  }
+}
+for (const button of list.querySelectorAll('.preview')) {
+  button.hidden = false;
+  button.onclick = () => {
+    const link = button.previousElementSibling;
+    dialog.querySelector('time').textContent = link.querySelector('time').textContent;
+    dialog.querySelector('h2').textContent = link.querySelector('strong')?.textContent ||
+        link.lastChild.textContent.trim();
+    dialog.querySelector('a').href = link.href;
+    dialog.showModal();
+    dialog.scrollTop = 0;
+    drawPreview(button,preview);
+  };
+}
+dialog.querySelector('button').onclick = () => dialog.close();
+dialog.onclose = () => cancel(preview);
+const views = Array.from(study.querySelectorAll('.views button'));
+for (const view of views) {
+  const row = cards.find(c => c.dataset.topic === view.dataset.id);
+  view.hidden = !row;
+  if (!row) continue;
+  view.onclick = () => {
+    for (const v of views) v.setAttribute('aria-pressed',String(v===view));
+    const pair = view.dataset.id === 'bionemo-tool-boltz-cp';
+    const url = new URL(location.href);
+    if (pair) url.searchParams.delete('view');
+    else url.searchParams.set('view',view.dataset.view);
+    history.replaceState(null,'',url);
+    lab.hidden = !pair;
+    featured.hidden = pair;
+    study.querySelector('#read-feature').href = row.querySelector('.lesson').href;
+    if (pair) cancel(featured);
+    else drawPreview(row.querySelector('.preview'),featured);
+  };
+}
+const firstView = views.find(v=>!v.hidden && v.dataset.view===params.get('view')) || views.find(v=>!v.hidden);
+if (firstView) {
+  study.hidden = false;
+  firstView.click();
+}
 </script>
 </body>
 </html>
