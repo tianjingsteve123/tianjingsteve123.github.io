@@ -222,6 +222,18 @@ footer.shell{margin:24px auto 40px;font-size:14px;color:var(--leaf)}
   .flow-stage:not(:last-child)::after { top:100%; right:50%; transform:rotate(90deg); }
 }
 
+.phase-plot{max-width:740px;margin:18px 0;padding:14px 0;border-block:1px solid #d2e2da;color:#193931;font-size:15px}
+.phase-plot>div{display:grid;grid-template-columns:174px minmax(0,1fr) 81px;gap:8px;align-items:center;margin:12px 0;font-size:14px}
+.phase-plot i{display:block;height:12px;background:#217869}
+.phase-plot>div:nth-of-type(even) i{background:#4266a0}
+.phase-plot b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.phase-plot figcaption{color:#4e655e;font-size:14px;line-height:1.55}
+@media(max-width:630px){
+ .phase-plot>div{grid-template-columns:minmax(0,1fr) 80px;gap:3px}
+ .phase-plot b{grid-area:1/2}
+ .phase-plot i{grid-column:1/-1;height:9px}
+}
+
 .study{border-top:1px solid var(--rule);margin-bottom:24px}
 .views{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .views button{display:flex;gap:7px;align-items:center;border-bottom:2px solid transparent;min-height:51px;font-size:14px;font-weight:600;color:var(--muted);padding:4px}
@@ -327,6 +339,38 @@ body:has(dialog[open]){overflow:hidden}
  h1{font-size:26px}
  .author{font-size:12px}
 }
+#research{margin:0 0 16px;scroll-margin-top:16px;font-size:16px;border-top:1px solid var(--rule)}
+#research>summary{font:500 25px/1.25 var(--serif);padding:16px 0 3px;color:var(--ink)}
+#research>summary::marker,.paper>summary::marker{color:var(--leaf)}
+#research h3{margin:22px 0 6px;color:var(--leaf);font:600 14px/1.6 var(--mono)}
+#research .paper{margin:0;border-top:1px solid var(--rule);font-size:16px;scroll-margin-top:14px}
+.paper>summary{padding:14px 0;color:var(--ink);width:100%}
+.paper>summary strong{display:inline-block;width:28%;vertical-align:top}
+.paper>summary span{display:inline-block;width:68%;font-weight:450}
+.paper[open]>summary{color:var(--leaf)}
+.reading-copy{max-width:770px;margin:0 0 22px 20px;line-height:1.6}
+.reading-copy p{margin:10px 0}
+.reading-copy small,.arena-panel>p{color:var(--muted)}
+.reading-links{display:flex;flex-wrap:wrap;gap:8px 18px}
+.reading-links a{color:var(--leaf);text-decoration:underline;text-underline-offset:4px;font-size:15px}
+.arena-panel{margin:14px 0;font-size:14px}
+.arena-panel table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.arena-panel th,.arena-panel td{padding:6px;text-align:right;border-bottom:1px solid var(--rule)}
+.arena-panel :is(th,td):first-child{text-align:left;overflow-wrap:anywhere}
+#paper-cofold-arena .arena-panel tbody tr:first-child{background:#e6f5ef}
+@media(max-width:720px){
+ .paper>summary strong{width:auto}
+ .paper>summary span{display:block;margin:4px 0 0 18px;width:auto}
+ .reading-copy{margin-left:0}
+ .arena-panel :is(th,td){padding:6px 3px;font-size:12px}
+ #paper-cofold-arena .arena-panel :is(th,td):nth-child(2){display:none}
+ #paper-cofold-arena .arena-panel :is(th,td):not(:first-child){width:18%}
+ #paper-foldbench :is(table,tbody,tr){display:block}
+ #paper-foldbench thead{position:absolute;clip-path:inset(50%);width:1px;overflow:hidden}
+ #paper-foldbench td{display:flex;justify-content:space-between;font-size:14px;padding:5px}
+ #paper-foldbench td:first-child{font-weight:600;margin-top:12px;background:#f1f5f3}
+ #paper-foldbench td:not(:first-child)::before{content:attr(data-field);color:var(--muted)}
+}
 </style>
 </head>
 <body>
@@ -395,7 +439,7 @@ SOFTWARE.
 <header class="hero">
 <div><p class="eyebrow"><svg aria-hidden="true"><use href="#BookOpen"/></svg> COURSE LIBRARY</p>
 <h1>Digital Biology Open Course</h1>
-<p class="author">By <a href="/">Tianjing Zhang</a><span><a class="jump" href="#list">50 topics &middot; 102 lessons &darr;</a></span></p></div>
+<p class="author">By <a href="/">Tianjing Zhang</a><span><a class="jump" href="#list">50 topics &middot; 102 lessons &darr;</a></span><span><a href="#research">Research notes &darr;</a></span></p></div>
 <img src="/assets/research/fold-cp-360.jpg" width="208" height="178" alt="A multichain protein complex from the Fold-CP study">
 </header>
 <section class="study" aria-label="Illustrated lessons" hidden>
@@ -4933,6 +4977,100 @@ document.querySelectorAll('.v-runtime').forEach(el => setupBioIR(el,{"version":"
 
 <div id="feature-map" hidden></div>
 </section>
+<details id="research">
+<summary>Research notes: models and benchmarks</summary>
+<h3>Structure and motion</h3>
+        <details id="paper-idpfold2" class="paper">
+          <summary><strong>IDPFold2</strong><span>Why can two well-folded domains give a poor fit in solution?</span></summary>
+          <div class="reading-copy"><small>Nature, 16 Dec 2026 · Fig. 3</small>
+            <p>A flexible linker changes how far apart the domains sit. IDPFold2 routes residues to different experts and uses flow matching to learn a path from noise to conformations. It can handle both ordered and flexible regions without a hand-drawn boundary.</p><p>Zhu and colleagues compared scattering from 439 systems and NMR chemical shifts from 659. These panels probe different scales. After fitting the weights to one observable, the useful check is agreement with measurements kept out of that fit. Neither curve selects a unique ensemble.</p><div class="reading-links"><a href="https://www.nature.com/articles/s41586-026-11440-4" target="_blank" rel="noopener noreferrer">Nature paper</a></div>
+          </div>
+        </details>
+        <details id="paper-afsample3" class="paper">
+          <summary><strong>AFsample3</strong><span>Did the model ever visit the second state?</span></summary>
+          <div class="reading-copy"><small>Communications Biology, 25 Nov 2026</small>
+            <p>In a benchmark of 238 proteins, the authors report that the number with an alternative conformation recovered at near-experimental accuracy rose from 57 with AlphaFold 3 to 96 with AFsample3. The intervention changed sampling and selection without retraining the network.</p><p>That is 39 more proteins with a recovered state. It says nothing about how often that state occurs in solution. A comparison of samplers also needs their inference budgets.</p><div class="reading-links"><a href="https://www.nature.com/articles/s42003-026-11284-8" target="_blank" rel="noopener noreferrer">Primary paper</a></div>
+          </div>
+        </details>
+        <details id="paper-bioemu" class="paper">
+          <summary><strong>BioEmu</strong><span>Can you read time off a stack of structures?</span></summary>
+          <div class="reading-copy"><small>Science, July 2025</small>
+            <p>BioEmu learns from static structures, molecular dynamics and experimental stability data. Its samples approximate an equilibrium distribution. Shuffling independent draws leaves the estimated fraction of open states unchanged.</p><p>Shuffle a time-ordered trajectory and the transition counts can change. A population estimate alone cannot tell you the waiting time between transitions.</p><div class="reading-links"><a href="https://www.microsoft.com/en-us/research/publication/scalable-emulation-of-protein-equilibrium-ensembles-with-generative-deep-learning/" target="_blank" rel="noopener noreferrer">Paper and supplementary material</a><a href="https://github.com/microsoft/bioemu" target="_blank" rel="noopener noreferrer">Model</a></div>
+          </div>
+        </details><h3>Prediction and evaluation</h3>
+        <details id="paper-ofold" class="paper">
+          <summary><strong>OFold</strong><span>Where do 2.46 billion parameters go?</span></summary>
+          <div class="reading-copy"><small>Valhalla Technology · technical report, pp. 7, 10, 20–21</small>
+            <p>Each OFormer layer uses one shared expert and routes each position to seven of 64 others. The report counts 536 million active parameters per position. Different positions can use different experts. All weights still need storage. The pair state keeps 512 channels; a triangular contraction narrows them to 128 before projecting back.</p><p>At 512 tokens on an 80 GB A100, increasing the unchunked diffusion batch from 1 to 8 left the trunk peak at 26.91 GiB. The coordinate backward pass rose from 47.77 to 66.92 GiB. Table 2b reports separate phase peaks, excluding loss and optimizer state. Adding them would overstate memory use.</p><figure class="phase-plot"><strong>Peak allocated memory by phase · A100 80 GB, 512 tokens</strong><div><span>Trunk, batch 1</span><i style="width:33.64%"></i><b>26.91 GiB</b></div><div><span>Trunk, batch 8</span><i style="width:33.64%"></i><b>26.91 GiB</b></div><div><span>Coordinate VJP, batch 1</span><i style="width:59.71%"></i><b>47.77 GiB</b></div><div><span>Coordinate VJP, batch 8</span><i style="width:83.65%"></i><b>66.92 GiB</b></div><figcaption>Table 2b. VJP is the backward calculation that propagates gradients through the coordinates. The extra 19.15 GiB appears in that phase.</figcaption></figure><div class="reading-links"><a href="https://github.com/OTeam-AI4S/OFold/blob/main/report/OFold-Technical-Report.pdf" target="_blank" rel="noopener noreferrer">Report</a><a href="https://github.com/OTeam-AI4S/OFold" target="_blank" rel="noopener noreferrer">Repository</a><a href="https://github.com/OTeam-AI4S/OFold/tree/main/report/results" target="_blank" rel="noopener noreferrer">Tables</a></div>
+          </div>
+        </details>
+        <details id="paper-ofold-rank" class="paper">
+          <summary><strong>OFold-High</strong><span>Why does the first choice miss 12.1 percentage points?</span></summary>
+          <div class="reading-copy"><small>FoldBench re-evaluation · report, §5.1–5.2</small>
+            <p>For 1,203 shared interfaces out of 1,237, the authors evaluated 25 structures per case. The model selected a successful first choice for 70.4% of interfaces. Looking at the reference first and picking the best candidate raised the reported rate to 82.5%.</p><p>The gap measures selection headroom in that particular pool. It is neither an improvement available at prediction time nor the gain from increasing the number of samples. Excluded cases still matter in deployment.</p><figure class="phase-plot"><strong>OFold-High · FoldBench shared interfaces</strong><div><span>Top-1 by confidence</span><i style="width:70.40%"></i><b>70.4 %</b></div><div><span>Oracle, best of 25</span><i style="width:82.50%"></i><b>82.5 %</b></div><figcaption>Same predictions, different selection rule. Only the second rule sees the answer.</figcaption></figure><div class="reading-links"><a href="https://github.com/OTeam-AI4S/OFold#core-results" target="_blank" rel="noopener noreferrer">Reported results</a><a href="https://github.com/BEAM-Labs/FoldBench" target="_blank" rel="noopener noreferrer">FoldBench protocol</a></div>
+          </div>
+        </details>
+        <details id="paper-ocdde" class="paper">
+          <summary><strong>OCDDE v0.1</strong><span>Who produces a structure, and who ranks it?</span></summary>
+          <div class="reading-copy"><small>OpenComplex Team · code and technical report</small>
+            <p>OpenComplex2 v2.5 generates structural samples. OCDDE prepares each task, filters the samples and reports a task-specific result. Pocket discovery, target deconvolution, pose validation and affinity ranking ask four different questions of the same underlying model.</p><p>The analysis package can inspect saved predictions without loading the checkpoint. That separates scoring time from sampling time. A rank is not a measured dissociation constant. Aureka’s OpenDDE is a separate project.</p><div class="reading-links"><a href="https://github.com/ocx-lab/ocdde" target="_blank" rel="noopener noreferrer">Harness</a><a href="https://github.com/ocx-lab/ocdde/blob/main/docs/ocdde-technical-report.pdf" target="_blank" rel="noopener noreferrer">Report</a><a href="https://github.com/ocx-lab/OpenComplex2" target="_blank" rel="noopener noreferrer">Model</a><a href="https://huggingface.co/ocxlabs/OpenComplex2" target="_blank" rel="noopener noreferrer">Weights and access</a></div>
+          </div>
+        </details>
+        <details id="paper-cofold-arena" class="paper">
+          <summary><strong>CoFold Arena</strong><span>Which model leads on unseen interfaces?</span></summary>
+          <div class="reading-copy"><small>Antibody–antigen · panel ending 4 Dec 2026</small>
+            <p>In the 270-structure panel with antibody MSA, Fab and VHH, the highest mean DockQ was OpenDDE-v2 at 0.393. Mol-1 scored 0.352. With lineage ranking on, IntelliFold-2 and ESMFold2 followed at 0.261 and 0.258. DockQ scores agreement with an observed interface.</p><p>Only 22.2% of OpenDDE-v2 predictions and 15.2% of Mol-1 predictions reach DockQ ≥ 0.80. OpenDDE-v2 still leads without antibody alignments. These scores measure geometric agreement, not binding. Use the paired bootstrap before interpreting small differences.</p><div class="reading-links"><a href="https://cofoldarena.ai/" target="_blank" rel="noopener noreferrer">Live panel</a><a href="https://cofoldarena.ai/methodology" target="_blank" rel="noopener noreferrer">Methodology</a><a href="https://github.com/aurekaresearch/OpenDDE" target="_blank" rel="noopener noreferrer">OpenDDE</a><a href="https://github.com/molence/Mol-1" target="_blank" rel="noopener noreferrer">Mol-1</a></div><p>One seed, ten trunk passes. AF3-style models select one of five samples by confidence. AF-Multimer returns one structure. Rows include variants within a lineage.</p><details class="arena-panel"><summary>With antibody MSA (18)</summary>
+      <p>Unseen · 1 Jul 2025 to 4 Dec 2026 · 270 structures · antibody MSA · Fab and VHH</p>
+      <table aria-label="With antibody MSA"><thead><tr><th scope="col">Model</th><th scope="col">Training cutoff</th><th scope="col">Mean DockQ</th><th scope="col">≥ 0.23</th><th scope="col">≥ 0.80</th></tr></thead><tbody><tr><td data-field="Model">OpenDDE-v2</td><td data-field="Training cutoff">2025-06-30</td><td data-field="Mean DockQ">0.393</td><td data-field="≥ 0.23">53.3%</td><td data-field="≥ 0.80">22.2%</td></tr><tr><td data-field="Model">Mol-1</td><td data-field="Training cutoff">2021-09-30</td><td data-field="Mean DockQ">0.352</td><td data-field="≥ 0.23">48.5%</td><td data-field="≥ 0.80">15.2%</td></tr><tr><td data-field="Model">OpenDDE</td><td data-field="Training cutoff">2021-09-30</td><td data-field="Mean DockQ">0.345</td><td data-field="≥ 0.23">43.7%</td><td data-field="≥ 0.80">17.0%</td></tr><tr><td data-field="Model">OpenDDE-AbAg</td><td data-field="Training cutoff">2021-09-30</td><td data-field="Mean DockQ">0.338</td><td data-field="≥ 0.23">44.4%</td><td data-field="≥ 0.80">16.3%</td></tr><tr><td data-field="Model">IntelliFold-2</td><td data-field="Training cutoff">2021-09-30</td><td data-field="Mean DockQ">0.261</td><td data-field="≥ 0.23">34.8%</td><td data-field="≥ 0.80">10.0%</td></tr><tr><td data-field="Model">ESMFold2</td><td data-field="Training cutoff">2021-09-30</td><td data-field="Mean DockQ">0.258</td><td data-field="≥ 0.23">33.7%</td><td data-field="≥ 0.80">9.3%</td></tr><tr><td data-field="Model">Protenix-v1-20250630</td><td data-field="Training cutoff">2025-06-30</td><td data-field="Mean DockQ">0.231</td><td data-field="≥ 0.23">32.2%</td><td data-field="≥ 0.80">6.7%</td></tr><tr><td data-field="Model">Protenix-v1</td><td data-field="Training cutoff">2021-09-30</td><td data-field="Mean DockQ">0.220</td><td data-field="≥ 0.23">30.7%</td><td data-field="≥ 0.80">7.0%</td></tr><tr><td data-field="Model">RosettaFold3-01/24</td><td data-field="Training cutoff">2024-01-31</td><td data-field="Mean DockQ">0.206</td><td data-field="≥ 0.23">29.3%</td><td data-field="≥ 0.80">4.4%</td></tr><tr><td data-field="Model">Promera</td><td data-field="Training cutoff">2023-12-31</td><td data-field="Mean DockQ">0.201</td><td data-field="≥ 0.23">30.0%</td><td data-field="≥ 0.80">3.7%</td></tr><tr><td data-field="Model">Chai-1</td><td data-field="Training cutoff">2021-01-12</td><td data-field="Mean DockQ">0.197</td><td data-field="≥ 0.23">26.3%</td><td data-field="≥ 0.80">5.2%</td></tr><tr><td data-field="Model">Protenix-v0.5</td><td data-field="Training cutoff">2021-09-30</td><td data-field="Mean DockQ">0.177</td><td data-field="≥ 0.23">23.7%</td><td data-field="≥ 0.80">4.1%</td></tr><tr><td data-field="Model">IntelliFold-2-Flash</td><td data-field="Training cutoff">2021-09-30</td><td data-field="Mean DockQ">0.175</td><td data-field="≥ 0.23">25.2%</td><td data-field="≥ 0.80">1.9%</td></tr><tr><td data-field="Model">RosettaFold3-09/21</td><td data-field="Training cutoff">2021-09-30</td><td data-field="Mean DockQ">0.173</td><td data-field="≥ 0.23">24.8%</td><td data-field="≥ 0.80">3.0%</td></tr><tr><td data-field="Model">Boltz-2</td><td data-field="Training cutoff">2023-06-01</td><td data-field="Mean DockQ">0.168</td><td data-field="≥ 0.23">23.3%</td><td data-field="≥ 0.80">3.7%</td></tr><tr><td data-field="Model">Boltz-1</td><td data-field="Training cutoff">2021-09-30</td><td data-field="Mean DockQ">0.147</td><td data-field="≥ 0.23">21.5%</td><td data-field="≥ 0.80">3.0%</td></tr><tr><td data-field="Model">OpenFold3-p2</td><td data-field="Training cutoff">2021-09-30</td><td data-field="Mean DockQ">0.143</td><td data-field="≥ 0.23">19.6%</td><td data-field="≥ 0.80">1.9%</td></tr><tr><td data-field="Model">AF-Multimer</td><td data-field="Training cutoff">2021-09-30</td><td data-field="Mean DockQ">0.113</td><td data-field="≥ 0.23">14.4%</td><td data-field="≥ 0.80">0.7%</td></tr></tbody></table></details><details class="arena-panel"><summary>Without antibody MSA (19)</summary>
+      <p>Unseen · 1 Jul 2025 to 4 Dec 2026 · 270 structures · no antibody MSA · Fab and VHH</p>
+      <table aria-label="Without antibody MSA"><thead><tr><th scope="col">Model</th><th scope="col">Training cutoff</th><th scope="col">Mean DockQ</th><th scope="col">≥ 0.23</th><th scope="col">≥ 0.80</th></tr></thead><tbody><tr><td data-field="Model">OpenDDE-v2</td><td data-field="Training cutoff">2025-06-30</td><td data-field="Mean DockQ">0.402</td><td data-field="≥ 0.23">54.4%</td><td data-field="≥ 0.80">21.9%</td></tr><tr><td data-field="Model">OpenDDE</td><td data-field="Training cutoff">2021-09-30</td><td data-field="Mean DockQ">0.343</td><td data-field="≥ 0.23">44.4%</td><td data-field="≥ 0.80">17.4%</td></tr><tr><td data-field="Model">Mol-1</td><td data-field="Training cutoff">2021-09-30</td><td data-field="Mean DockQ">0.310</td><td data-field="≥ 0.23">40.7%</td><td data-field="≥ 0.80">13.7%</td></tr><tr><td data-field="Model">OpenDDE-AbAg</td><td data-field="Training cutoff">2021-09-30</td><td data-field="Mean DockQ">0.306</td><td data-field="≥ 0.23">40.7%</td><td data-field="≥ 0.80">15.6%</td></tr><tr><td data-field="Model">ESMFold2</td><td data-field="Training cutoff">2021-09-30</td><td data-field="Mean DockQ">0.262</td><td data-field="≥ 0.23">36.3%</td><td data-field="≥ 0.80">10.0%</td></tr><tr><td data-field="Model">ESMFold2-Fast</td><td data-field="Training cutoff">2021-09-30</td><td data-field="Mean DockQ">0.218</td><td data-field="≥ 0.23">30.0%</td><td data-field="≥ 0.80">7.4%</td></tr><tr><td data-field="Model">IntelliFold-2</td><td data-field="Training cutoff">2021-09-30</td><td data-field="Mean DockQ">0.185</td><td data-field="≥ 0.23">26.3%</td><td data-field="≥ 0.80">5.6%</td></tr><tr><td data-field="Model">Chai-1</td><td data-field="Training cutoff">2021-01-12</td><td data-field="Mean DockQ">0.182</td><td data-field="≥ 0.23">25.6%</td><td data-field="≥ 0.80">4.1%</td></tr><tr><td data-field="Model">Promera</td><td data-field="Training cutoff">2023-12-31</td><td data-field="Mean DockQ">0.174</td><td data-field="≥ 0.23">25.6%</td><td data-field="≥ 0.80">1.5%</td></tr><tr><td data-field="Model">Boltz-2</td><td data-field="Training cutoff">2023-06-01</td><td data-field="Mean DockQ">0.173</td><td data-field="≥ 0.23">24.4%</td><td data-field="≥ 0.80">3.3%</td></tr><tr><td data-field="Model">Boltz-1</td><td data-field="Training cutoff">2021-09-30</td><td data-field="Mean DockQ">0.142</td><td data-field="≥ 0.23">19.6%</td><td data-field="≥ 0.80">1.9%</td></tr><tr><td data-field="Model">RosettaFold3-01/24</td><td data-field="Training cutoff">2024-01-31</td><td data-field="Mean DockQ">0.103</td><td data-field="≥ 0.23">12.6%</td><td data-field="≥ 0.80">1.5%</td></tr><tr><td data-field="Model">IntelliFold-2-Flash</td><td data-field="Training cutoff">2021-09-30</td><td data-field="Mean DockQ">0.075</td><td data-field="≥ 0.23">7.0%</td><td data-field="≥ 0.80">1.5%</td></tr><tr><td data-field="Model">RosettaFold3-09/21</td><td data-field="Training cutoff">2021-09-30</td><td data-field="Mean DockQ">0.064</td><td data-field="≥ 0.23">6.3%</td><td data-field="≥ 0.80">0.4%</td></tr><tr><td data-field="Model">Protenix-v1-20250630</td><td data-field="Training cutoff">2025-06-30</td><td data-field="Mean DockQ">0.053</td><td data-field="≥ 0.23">5.9%</td><td data-field="≥ 0.80">0.0%</td></tr><tr><td data-field="Model">OpenFold3-p2</td><td data-field="Training cutoff">2021-09-30</td><td data-field="Mean DockQ">0.042</td><td data-field="≥ 0.23">3.3%</td><td data-field="≥ 0.80">0.0%</td></tr><tr><td data-field="Model">Protenix-v0.5</td><td data-field="Training cutoff">2021-09-30</td><td data-field="Mean DockQ">0.038</td><td data-field="≥ 0.23">3.0%</td><td data-field="≥ 0.80">0.4%</td></tr><tr><td data-field="Model">Protenix-v1</td><td data-field="Training cutoff">2021-09-30</td><td data-field="Mean DockQ">0.033</td><td data-field="≥ 0.23">0.7%</td><td data-field="≥ 0.80">0.0%</td></tr><tr><td data-field="Model">AF-Multimer</td><td data-field="Training cutoff">2021-09-30</td><td data-field="Mean DockQ">0.030</td><td data-field="≥ 0.23">0.4%</td><td data-field="≥ 0.80">0.0%</td></tr></tbody></table></details>
+          </div>
+        </details>
+        <details id="paper-msa-ablation" class="paper">
+          <summary><strong>ESMFold2 and IntelliFold-2</strong><span>What changes when the antibody alignment is removed?</span></summary>
+          <div class="reading-copy"><small>CoFold Arena · 270 structures · 4 Dec 2026</small>
+            <p>On the same panel, IntelliFold-2 scored 0.261 mean DockQ with antibody alignments and 0.185 without them. ESMFold2 scored 0.258 and 0.262. Biohub describes ESMFold2 as built on the ESMC 6B language model. The small difference here cannot establish which component explains it.</p><p>The switch concerns the antibody chains. It does not turn off all evolutionary information. ESMFold2-Fast is a separate model, present only in the second table. Neither a change in rank nor a rounded mean is a test of significance.</p><div class="reading-links"><a href="https://cofoldarena.ai/" target="_blank" rel="noopener noreferrer">Compare panels</a><a href="https://github.com/Biohub/esm" target="_blank" rel="noopener noreferrer">Biohub</a><a href="https://github.com/IntelliGen-AI/IntelliFold" target="_blank" rel="noopener noreferrer">IntelliFold</a></div>
+          </div>
+        </details>
+        <details id="paper-foldbench" class="paper">
+          <summary><strong>FoldBench</strong><span>Why does the leader change with the column?</span></summary>
+          <div class="reading-copy"><small>BEAM Labs · official tables, checked 17 Dec 2026</small>
+            <p>On the official post-January-2023 table, AlphaFold 3 leads all five interface columns. OpenFold 3 preview leads RNA monomers at 0.63 lDDT. In the post-January-2024 table, RosettaFold3 leads protein pairs (72.44%) and Boltz-2 leads protein–RNA (76.92%). AlphaFold 3 leads antibody–antigen, protein–ligand and protein–DNA there.</p><p>The authors flag later training cutoffs for RosettaFold3 and Boltz-2. Moving the test date leaves the original homology filter in place. A newer result reported by another team on a shared subset belongs in a separate table.</p><div class="reading-links"><a href="https://github.com/BEAM-Labs/FoldBench" target="_blank" rel="noopener noreferrer">Original tables</a><a href="https://github.com/google-deepmind/alphafold3" target="_blank" rel="noopener noreferrer">AlphaFold 3</a><a href="https://github.com/aqlaboratory/openfold-3" target="_blank" rel="noopener noreferrer">OpenFold 3</a><a href="https://github.com/jwohlwend/boltz" target="_blank" rel="noopener noreferrer">Boltz</a><a href="https://github.com/RosettaCommons/foundry" target="_blank" rel="noopener noreferrer">RosettaFold3</a></div><details class="arena-panel"><summary>Success rates by task (8)</summary>
+      <p>Targets released after January 2024. Each column is a different protein interface task. * Later training cutoff; the original low-homology guarantee may no longer hold. A dash means insufficient data, not zero.</p>
+      <table aria-label="Success rates by task"><thead><tr><th scope="col">Model</th><th scope="col">Protein</th><th scope="col">Antibody–antigen</th><th scope="col">Ligand</th><th scope="col">RNA</th><th scope="col">DNA</th></tr></thead><tbody><tr><td data-field="Model">AlphaFold 3</td><td data-field="Protein">70.87%</td><td data-field="Antibody–antigen">47.95%</td><td data-field="Ligand">67.59%</td><td data-field="RNA">72.50%</td><td data-field="DNA">80.45%</td></tr><tr><td data-field="Model">Boltz-1</td><td data-field="Protein">64.10%</td><td data-field="Antibody–antigen">31.43%</td><td data-field="Ligand">51.33%</td><td data-field="RNA">70.00%</td><td data-field="DNA">69.77%</td></tr><tr><td data-field="Model">Chai-1</td><td data-field="Protein">66.95%</td><td data-field="Antibody–antigen">18.31%</td><td data-field="Ligand">49.28%</td><td data-field="RNA">55.56%</td><td data-field="DNA">69.14%</td></tr><tr><td data-field="Model">HelixFold 3</td><td data-field="Protein">66.67%</td><td data-field="Antibody–antigen">28.17%</td><td data-field="Ligand">50.68%</td><td data-field="RNA">54.29%</td><td data-field="DNA">61.18%</td></tr><tr><td data-field="Model">Protenix</td><td data-field="Protein">64.80%</td><td data-field="Antibody–antigen">38.36%</td><td data-field="Ligand">53.25%</td><td data-field="RNA">56.41%</td><td data-field="DNA">67.63%</td></tr><tr><td data-field="Model">OpenFold 3 (preview)</td><td data-field="Protein">68.22%</td><td data-field="Antibody–antigen">34.29%</td><td data-field="Ligand">40.85%</td><td data-field="RNA">25.00%</td><td data-field="DNA">5.81%</td></tr><tr><td data-field="Model">Boltz-2*</td><td data-field="Protein">70.54%</td><td data-field="Antibody–antigen">25.00%</td><td data-field="Ligand">53.90%</td><td data-field="RNA">76.92%</td><td data-field="DNA">73.84%</td></tr><tr><td data-field="Model">RosettaFold3*</td><td data-field="Protein">72.44%</td><td data-field="Antibody–antigen">37.50%</td><td data-field="Ligand">57.28%</td><td data-field="RNA">-</td><td data-field="DNA">66.07%</td></tr></tbody></table></details>
+          </div>
+        </details>
+        <details id="paper-opendde-kernels" class="paper">
+          <summary><strong>OpenDDE-v2 and Mol-1</strong><span>Does a faster second run mean a faster network?</span></summary>
+          <div class="reading-copy"><small>Aureka and Molence · implementation notes</small>
+            <p>OpenDDE-v2 separates triangle attention from triangle multiplication. Both can select cuEquivariance automatically or fall back to PyTorch. The requested backend alone does not establish which kernels ran. Mol-1 also builds a fused LayerNorm extension on first CUDA use.</p><p>The Mol-1 README describes one example on a 95 GiB Blackwell GPU: about two minutes, roughly half spent loading, plus the initial CUDA build. Comparing that total with a warm model-forward timer would attribute startup to the network. Keep timings separate from DockQ.</p><div class="reading-links"><a href="https://github.com/aurekaresearch/OpenDDE/blob/main/docs/kernels.md" target="_blank" rel="noopener noreferrer">OpenDDE kernels</a><a href="https://github.com/molence/Mol-1" target="_blank" rel="noopener noreferrer">Mol-1 README</a><a href="https://cofoldarena.ai/methodology" target="_blank" rel="noopener noreferrer">Arena methods</a></div>
+          </div>
+        </details>
+        <details id="paper-rf3-comparison" class="paper">
+          <summary><strong>RosettaFold3 and Boltz-2</strong><span>Does a dash in a benchmark mean a failed prediction?</span></summary>
+          <div class="reading-copy"><small>FoldBench · post-January-2024 interface results</small>
+            <p>The RosettaFold3 row has the highest reported protein–protein percentage in this table, but no protein–RNA value. The maintainers say too few targets remained after inference or evaluation errors. Treating that cell as zero would invent a measurement.</p><p>Boltz-2 reports 76.92% in that RNA column. This score tests interface geometry, even though the model also has an affinity output. It cannot establish affinity accuracy. RosettaFold3 predicts structures; RFdiffusion3 is a different, generative model.</p><div class="reading-links"><a href="https://github.com/BEAM-Labs/FoldBench" target="_blank" rel="noopener noreferrer">FoldBench tables</a><a href="https://github.com/RosettaCommons/foundry" target="_blank" rel="noopener noreferrer">Foundry</a><a href="https://github.com/jwohlwend/boltz" target="_blank" rel="noopener noreferrer">Boltz</a></div>
+          </div>
+        </details>
+        <details id="paper-af3-comparison" class="paper">
+          <summary><strong>AlphaFold 3 and OpenFold 3</strong><span>Which part of the structure got better?</span></summary>
+          <div class="reading-copy"><small>FoldBench · post-January-2023 table</small>
+            <p>OpenFold 3 preview has an RNA monomer lDDT of 0.63 versus 0.61 for AlphaFold 3. In the protein–RNA column, the same rows report interface success of 18.84% and 62.32%. Local nucleotide geometry can be accurate while the relative placement of the molecules is wrong.</p><p>The monomer and interface sets differ. This is a warning about task choice, not a paired experiment on the same RNA molecules. The preview entry is not the OpenFold3-p2 version listed by CoFold Arena.</p><div class="reading-links"><a href="https://github.com/BEAM-Labs/FoldBench" target="_blank" rel="noopener noreferrer">Original evaluation</a><a href="https://github.com/google-deepmind/alphafold3" target="_blank" rel="noopener noreferrer">AlphaFold 3</a><a href="https://github.com/aqlaboratory/openfold-3" target="_blank" rel="noopener noreferrer">OpenFold 3</a></div>
+          </div>
+        </details><h3>Generation and search</h3>
+        <details id="paper-rfd4-proteina" class="paper">
+          <summary><strong>RFD4-Proteina</strong><span>What got faster in the comparison with RFD3?</span></summary>
+          <div class="reading-copy"><small>NVIDIA technical article, 21 Oct 2026</small>
+            <p>RFD3 works with explicit atoms. RFD4-Proteina carries backbone coordinates and a learned residue representation, then decodes sequence and atom geometry together. The representation changes the cost of a step; the sampling schedule also changes how many steps run.</p><p>NVIDIA reports 3.8× faster generation and 84% lower peak memory at 200 residues. These are the authors’ generation measurements. They do not quantify search overhead, validation cost or experimental performance.</p><div class="reading-links"><a href="https://developer.nvidia.com/blog/design-proteins-with-rfd4-proteina-using-reward-guided-inference-time-search/" target="_blank" rel="noopener noreferrer">Performance study</a><a href="https://docs.nvidia.com/nim/bionemo/rfd4-proteina/overview" target="_blank" rel="noopener noreferrer">Documentation</a><a href="https://github.com/RosettaCommons/foundry/tree/production/models/rfd3" target="_blank" rel="noopener noreferrer">RFD3</a></div>
+          </div>
+        </details>
+        <details id="paper-complexa" class="paper">
+          <summary><strong>Proteina-Complexa and BoltzGen</strong><span>What belongs to the generator’s score?</span></summary>
+          <div class="reading-copy"><small>Model repositories · comparison of outputs</small>
+            <p>Proteina-Complexa pairs a flow-based model with a separate search procedure. BoltzGen uses all-atom diffusion inside a broader design pipeline. Comparing the final lists mixes the effects of generation, evaluation and selection.</p><p>When reading a paper, mark the size of the original pool and the fraction reported after selection. A selected fraction and a success rate over all samples have different denominators. Neither substitutes for a measured outcome.</p><div class="reading-links"><a href="https://github.com/NVIDIA-BioNeMo/Proteina-Complexa" target="_blank" rel="noopener noreferrer">Proteina-Complexa</a><a href="https://github.com/NVIDIA-BioNeMo/la-proteina" target="_blank" rel="noopener noreferrer">La-Proteina</a><a href="https://github.com/HannesStark/boltzgen" target="_blank" rel="noopener noreferrer">BoltzGen</a></div>
+          </div>
+        </details>
+</details>
 <dialog aria-labelledby="preview-title">
 <div class="dialog-bar">
 <time></time>
@@ -5016,6 +5154,17 @@ document.querySelectorAll('.v-runtime').forEach(el => setupBioIR(el,{"version":"
 <footer class="shell"><a href="/digital-biology/">Digital Biology Weekly</a><a href="#top">Back to top &uarr;</a></footer>
 <script>
 const list = document.querySelector('#list');
+const research = document.querySelector('#research');
+function revealReading(){
+  const target = document.getElementById(location.hash.slice(1));
+  if (!target || !research.contains(target)) return;
+  research.open = true;
+  if (target.matches('.paper')) target.open = true;
+  requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+}
+window.addEventListener('hashchange', revealReading);
+window.addEventListener('load', revealReading);
+document.querySelector('a[href="#research"]').addEventListener('click',()=>{research.open=true});
 const cards = Array.from(list.children);
 const topics = Array.from(document.querySelectorAll('.filters button'));
 const search = document.querySelector('input[type=search]');
