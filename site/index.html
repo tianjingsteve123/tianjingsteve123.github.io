@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self' data:; frame-src https://w.soundcloud.com; connect-src 'self' https://abacus.jasoncameron.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="color-scheme" content="only light">
-  <meta name="theme-color" content="#ebe3d3">
+  <meta name="theme-color" content="#fbf8f1">
   <title>Tianjing Zhang — Digital Biology & AI</title>
   <meta name="description" content="Tianjing Zhang works on developer ecosystems across accelerated AI infrastructure, generative AI, and digital biology at NVIDIA. Explore RFdiffusion4 and cuPotential demos, selected research, and writing.">
   <link rel="canonical" href="https://tianjingsteve123.github.io/">
@@ -15,8 +15,8 @@
   <meta name="author" content="Tianjing Zhang">
   <link rel="stylesheet" href="styles.css?v=26068d03e3ba">
   <link rel="stylesheet" href="proposal.css?v=5cd11093100b">
-  <link rel="stylesheet" href="workspace-feature.css?v=355bd48874b8">
-  <script src="demo-motion.js?v=d5e5db2a8eb6" defer></script>
+  <link rel="stylesheet" href="workspace-feature.css?v=d970b68b51d7">
+  <script src="demo-motion.js?v=a0174f9e917c" defer></script>
   <script src="site-music.js?v=e4abe060f899" defer></script>
   <script src="site-navigation.js?v=1c71858d0c22" defer></script>
   <script src="site-visits.js?v=2876a27964b4" defer></script>
@@ -58,6 +58,7 @@
   <div class="wrap">
     <header class="site-header" data-sticky-masthead>
       <a class="monogram" href="#top" aria-label="TZ — Back to the top">TZ</a>
+      <a class="computing-link" href="/computer-science/">Computer Science <span aria-hidden="true">↗</span></a>
       <a class="biology-link" href="/digital-biology/">Digital Biology <span aria-hidden="true">↗</span></a>
       <nav class="site-nav" aria-label="Main navigation">
         <a href="#about">About</a>
@@ -86,18 +87,49 @@
     <main id="main" tabindex="-1">
       <section class="intro" id="profile" aria-labelledby="name">
         <div class="intro-name">
-          <h1 id="name">Tianjing Zhang</h1>
+          <h1 id="name">Tianjing <span>Zhang</span></h1>
         </div>
         <figure class="portrait">
+          <svg class="contours" viewBox="0 0 504 288" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="copper-ink">
+                <stop stop-color="currentColor" stop-opacity="0"/>
+                <stop offset=".34" stop-color="currentColor" stop-opacity=".62"/>
+                <stop offset=".78" stop-color="currentColor" stop-opacity=".45"/>
+                <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <g fill="none" stroke="url(#copper-ink)" stroke-width=".85">
+              <path d="M0 150C78 184 114 12 205 78C296 144 283 268 386 176C432 135 462 96 504 109"/>
+              <path d="M0 152C78 177 114 23 205 85C296 147 283 260 386 172C432 132 462 97 504 111"/>
+              <path d="M0 155C78 171 114 35 205 92C296 150 283 252 386 168C432 128 462 98 504 114"/>
+              <path d="M0 158C78 164 114 46 205 99C296 152 283 244 386 164C432 125 462 100 504 116"/>
+              <path d="M0 160C78 157 114 58 205 106C296 155 283 236 386 160C432 122 462 101 504 119"/>
+              <path d="M0 162C78 151 114 69 205 114C296 158 283 228 386 156C432 118 462 102 504 121"/>
+              <path d="M0 165C78 144 114 80 205 121C296 161 283 220 386 152C432 115 462 103 504 123"/>
+              <path d="M0 168C78 137 114 92 205 128C296 164 283 212 386 148C432 112 462 105 504 126"/>
+              <path d="M0 170C78 131 114 103 205 135C296 167 283 204 386 144C432 108 462 106 504 128"/>
+              <path d="M0 172C78 124 114 114 205 142C296 170 283 196 386 140C432 105 462 107 504 130"/>
+              <path d="M0 175C78 117 114 126 205 149C296 172 283 188 386 135C432 102 462 108 504 133"/>
+              <path d="M0 178C78 111 114 137 205 156C296 175 283 180 386 131C432 98 462 109 504 135"/>
+              <path d="M0 180C78 104 114 149 205 163C296 178 283 172 386 127C432 95 462 111 504 138"/>
+              <path d="M0 182C78 97 114 160 205 170C296 181 283 164 386 123C432 92 462 112 504 140"/>
+              <path d="M0 185C78 91 114 171 205 178C296 184 283 156 386 119C432 88 462 113 504 142"/>
+              <path d="M0 188C78 84 114 183 205 185C296 186 283 148 386 115C432 85 462 114 504 145"/>
+              <path d="M0 190C78 77 114 194 205 192C296 189 283 140 386 111C432 82 462 116 504 147"/>
+              <path d="M0 192C78 71 114 206 205 199C296 192 283 132 386 107C432 78 462 117 504 150"/>
+              <path d="M0 195C78 64 114 217 205 206C296 195 283 124 386 103C432 75 462 118 504 152"/>
+            </g>
+          </svg>
           <img src="assets/tianjing-zhang.jpg" width="256" height="256" alt="Tianjing Zhang" fetchpriority="high" decoding="async">
         </figure>
         <div class="intro-copy">
           <p class="lead">I work with developers who use accelerated computing and generative AI to model proteins and explore potential therapies.</p>
           <p class="role">Senior Global Developer Relations Manager, Digital Biology at NVIDIA.</p>
           <div class="profile-links" role="group" aria-label="Public profiles">
-            <a href="https://www.linkedin.com/in/tianjing-z-steve/">LinkedIn</a>
-            <a href="https://scholar.google.com/citations?user=bsWjq1UAAAAJ&amp;hl=en">Google Scholar</a>
-            <a href="https://github.com/tianjingsteve123">GitHub</a>
+            <a href="https://www.linkedin.com/in/tianjing-z-steve/"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="3"/><path d="M7 10v7m4-7v7m0-4a3 3 0 0 1 6 0v4"/><circle cx="7" cy="7" r=".6"/></svg>LinkedIn</a>
+            <a href="https://scholar.google.com/citations?user=bsWjq1UAAAAJ&amp;hl=en"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="m1 9 11-6 11 6-11 6zM5 11.5V17q7 6 14 0v-5.5M22 10v7"/></svg>Google Scholar</a>
+            <a href="https://github.com/tianjingsteve123"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M9 21v-3c-4 1.4-4-2-5-2.5M15 21v-3.4c0-1-.2-1.5-.7-2 3.2-.4 6.2-1.6 6.2-6.1a4.6 4.6 0 0 0-1.3-3.3 4.3 4.3 0 0 0-.2-3.6s-1.2-.3-3.9 1.3a14.7 14.7 0 0 0-6.2 0C6.2 2.3 5 2.6 5 2.6a4.3 4.3 0 0 0-.2 3.6 4.6 4.6 0 0 0-1.3 3.3c0 4.5 3 5.7 6.2 6.1-.5.5-.7 1-.7 2"/></svg>GitHub</a>
           </div>
         </div>
       </section>
@@ -116,33 +148,16 @@
           </nav>
           <div class="lab-preview">
             <a class="workspace-home-image" href="/computer-science/#lab/kv" aria-describedby="cs-graphic cs-values cs-settings"><span class="sr-only">Open the KV cache lab</span></a>
-            <svg width="100%" viewBox="0 0 680 310" role="img" aria-labelledby="cs-graphic" xmlns="http://www.w3.org/2000/svg">
-              <title id="cs-graphic">KV cache per request at 8,192 tokens for three attention configurations</title>
-              <rect width="680" height="310" fill="#10244a"/>
-              <g font-family="monospace" font-size="18" fill="#bfd4ff">
-                <text x="32" y="43">KV CACHE LAB ↗</text>
-                <text x="649" y="43" text-anchor="end">8,192 TOKENS</text>
-                <text id="cs-settings" x="32" y="277" font-size="17">32 layers · 128 dim · BF16 · 32 query heads</text>
-              </g>
-              <g font-family="sans-serif" fill="white" font-size="29" font-weight="600">
-                <text x="32" y="88">KV cache per request</text>
-              </g>
-              <g fill="#324d7a">
-                <rect x="172" y="114" width="352" height="22" rx="3"/>
-                <rect x="172" y="158" width="352" height="22" rx="3"/>
-                <rect x="172" y="202" width="352" height="22" rx="3"/>
-              </g>
-              <g fill="#6de9d2">
-                <rect x="172" y="114" width="352" height="22" rx="3"/>
-                <rect x="172" y="158" width="88" height="22" rx="3"/>
-                <rect x="172" y="202" width="11" height="22" rx="3"/>
-              </g>
-              <g id="cs-values" fill="#fff" font-family="monospace" font-size="20">
-                <text x="32" y="132">MHA · 32</text><text x="648" y="132" text-anchor="end">4 GiB</text>
-                <text x="32" y="176">GQA · 8</text><text x="648" y="176" text-anchor="end">1 GiB</text>
-                <text x="32" y="220">MQA · 1</text><text x="648" y="220" text-anchor="end">128 MiB</text>
-              </g>
-            </svg>
+            <div class="kv-chart" role="img" aria-labelledby="cs-graphic cs-values cs-settings">
+              <span class="lab-meta">KV cache lab ↗ <span>8,192 tokens</span></span>
+              <span id="cs-graphic">KV cache per request<span class="sr-only"> at 8,192 tokens for three attention configurations</span></span>
+              <span id="cs-values">
+                <span>MHA · 32</span><i aria-hidden="true"></i><span>4 GiB</span>
+                <span>GQA · 8</span><i aria-hidden="true"></i><span>1 GiB</span>
+                <span>MQA · 1</span><i aria-hidden="true"></i><span>128 MiB</span>
+              </span>
+              <span id="cs-settings">32 layers · 128 dim · BF16 · 32 query heads</span>
+            </div>
           </div>
         </section>
 
@@ -158,10 +173,8 @@
           </nav>
           <a class="workspace-home-image" href="/digital-biology/" hreflang="en" aria-label="Read Digital Biology Weekly">
             <picture>
-              <source media="(max-width: 540px)" type="image/avif" srcset="assets/demos/digital-biology-course-390.avif?v=f9b1bfe9755d" width="390" height="340">
-              <source media="(max-width: 540px)" srcset="assets/demos/digital-biology-course-mobile.png?v=4a0a3d28353c" width="390" height="1000">
-              <source type="image/avif" srcset="assets/demos/digital-biology-course-680.avif?v=1597ad981021 680w, assets/demos/digital-biology-course-1440.avif?v=5bb5f8591a1f 1440w" sizes="(max-width: 740px) 100vw, (max-width: 1200px) 47vw, 550px" width="1440" height="657">
-              <img src="assets/demos/digital-biology-course-desktop.png?v=f7f1740bef77" width="1440" height="1000" fetchpriority="high" decoding="async" alt="Digital Biology Weekly with AI drug discovery, pipeline and investment reporting">
+              <source type="image/avif" srcset="assets/demos/weekly-cover-620.avif?v=e9976f3deb0a 620w, assets/demos/weekly-cover-1032.avif?v=6d0f7b6323d9 1032w" sizes="(max-width: 760px) 94vw, (max-width: 1200px) 46vw, 510px">
+              <img src="assets/demos/weekly-cover.webp?v=e3022f619687" width="1032" height="434" decoding="async" alt="Digital Biology Weekly cover. AI drug discovery — What did the models get right?">
             </picture>
           </a>
         </section>
@@ -248,6 +261,7 @@
               <h3>RFdiffusion4 / RFD4-Proteina</h3>
               <figure class="demo-preview" aria-label="Animated preview of a recorded backbone design">
                 <video width="960" height="600" controls muted loop playsinline preload="none" loading="lazy" poster="assets/demos/rfd4-poster-preview.webp?v=dffd03d1b4bd" aria-label="A recorded protein backbone denoising trajectory" aria-describedby="rfd4-motion-description" data-demo-video>
+                  <source media="(max-width: 600px)" src="assets/demos/rfd4-640.mp4?v=2f331e480847" type="video/mp4">
                   <source src="assets/demos/rfd4-loop.mp4?v=02c9bc3c951f" type="video/mp4">
                 </video>
                 <figcaption class="preview-label">Backbone design <span>Recorded trajectory</span></figcaption>
@@ -266,6 +280,7 @@
               <h3>cuPotential × OpenMM</h3>
               <figure class="demo-preview" aria-label="Animated preview of the cuPotential complex view">
                 <video width="960" height="600" controls muted loop playsinline preload="none" loading="lazy" poster="assets/demos/cupotential-poster-preview.webp?v=b2c15b0d9e15" aria-label="A synthetic molecular complex with an illustrative ligand transformation" aria-describedby="cupotential-motion-description" data-demo-video>
+                  <source media="(max-width: 600px)" src="assets/demos/cupotential-640.mp4?v=fd57d6a899a2" type="video/mp4">
                   <source src="assets/demos/cupotential-loop.mp4?v=61c9d860f93c" type="video/mp4">
                 </video>
                 <figcaption class="preview-label">Molecular complex <span>Synthetic sample</span></figcaption>
@@ -338,16 +353,20 @@
             <div class="recording-pair">
               <div>
                 <video controls playsinline preload="none" loading="lazy" poster="assets/gallery/a-few-songs-i-sang-poster.webp?v=137c8bcb4c14" width="1920" height="1080" aria-label="Three-song selection of vocal recordings" data-gallery-recording>
+                  <source src="assets/gallery/hls/a-few-songs-i-sang-5b6bc008c37c/index.m3u8" type="application/vnd.apple.mpegurl">
                   <source src="assets/gallery/a-few-songs-i-sang-inline.mp4?v=5b6bc008c37c" type="video/mp4">
                   <source src="assets/gallery/a-few-songs-i-sang.mp4?v=74242aa3674b" type="video/mp4">
+                  <track kind="chapters" src="assets/gallery/hls/a-few-songs-i-sang-5b6bc008c37c/chapters.vtt" srclang="zh" label="Songs">
                   <a href="assets/gallery/a-few-songs-i-sang.mp4?v=74242aa3674b">Watch the first selection</a>
                 </video>
                 <p><span>Three songs</span> <span class="recording-info"><time datetime="PT2M47S">2:47</time> <a class="original-video" href="assets/gallery/a-few-songs-i-sang.mp4?v=74242aa3674b" aria-label="Watch three songs in 1080p">1080p</a></span></p>
               </div>
               <div>
                 <video controls playsinline preload="none" loading="lazy" poster="assets/gallery/a-few-songs-i-sang-more-poster.webp?v=a373a461a0ca" width="1920" height="1080" aria-label="Seven-song selection of vocal recordings" data-gallery-recording>
+                  <source src="assets/gallery/hls/a-few-songs-i-sang-more-9ab8c2d9f650/index.m3u8" type="application/vnd.apple.mpegurl">
                   <source src="assets/gallery/a-few-songs-i-sang-more-inline.mp4?v=9ab8c2d9f650" type="video/mp4">
                   <source src="assets/gallery/a-few-songs-i-sang-more.mp4?v=698491388193" type="video/mp4">
+                  <track kind="chapters" src="assets/gallery/hls/a-few-songs-i-sang-more-9ab8c2d9f650/chapters.vtt" srclang="zh" label="Songs">
                   <a href="assets/gallery/a-few-songs-i-sang-more.mp4?v=698491388193">Watch the second selection</a>
                 </video>
                 <p><span>Seven songs · Original music videos</span> <span class="recording-info"><time datetime="PT4M58S">4:58</time> <a class="original-video" href="assets/gallery/a-few-songs-i-sang-more.mp4?v=698491388193" aria-label="Watch seven songs in 1080p">1080p</a></span></p>
@@ -398,6 +417,7 @@
           </figure>
           <figure id="saturn">
             <video controls playsinline preload="none" loading="lazy" poster="assets/gallery/saturn-poster.webp?v=a7a711fc80fc" width="1280" height="720" aria-label="Vintage Japanese commercials playing on the television at Saturn">
+              <source src="assets/gallery/hls/saturn-007ede450908/index.m3u8" type="application/vnd.apple.mpegurl">
               <source src="assets/gallery/saturn-inline.mp4?v=007ede450908" type="video/mp4">
               <source src="assets/gallery/saturn.mp4" type="video/mp4">
               <a href="assets/gallery/saturn.mp4">Watch the Saturn clip</a>
@@ -428,6 +448,7 @@
                 </picture>
               </a>
               <video controls playsinline preload="none" loading="lazy" poster="assets/gallery/liede-cafe-poster.webp?v=a26dc7858979" width="1280" height="720" aria-label="A pan across the café terrace in Liede">
+                <source src="assets/gallery/hls/liede-cafe-42a2afd3a0ca/index.m3u8" type="application/vnd.apple.mpegurl">
                 <source src="assets/gallery/liede-cafe-inline.mp4?v=42a2afd3a0ca" type="video/mp4">
                 <source src="assets/gallery/liede-cafe.mp4" type="video/mp4">
                 <a href="assets/gallery/liede-cafe.mp4">Watch the Liede café clip</a>

@@ -15,20 +15,13 @@ async function save(image, dest) {
 }
 
 async function previews() {
-  // Only the top of each screenshot fits the homepage frame. Keep the full PNGs
-  // for sharing and for browsers that select the fallback.
-  const demo = 'assets/demos/digital-biology-course-';
-  for (const [layout, ratio, widths] of [
-    ['desktop', 680 / 310, [680, 1440]], ['mobile', 1.15, [390]]
-  ]) {
-    const image = open(demo + layout + '.png');
-    const { width } = await image.metadata();
-    const crop = { left: 0, top: 0, width, height: Math.ceil(width / ratio) };
-    for (const w of widths) {
-      await save(image.clone().extract(crop).resize(w)
-        .avif({ quality: 82, chromaSubsampling: '4:4:4' }), demo + w + '.avif');
-    }
+  // Screenshot of the weekly feature at 2x pixel density.
+  const cover = 'assets/demos/weekly-cover';
+  for (const width of [620, 1032]) {
+    await save(open(cover + '.png').resize(width)
+      .avif({ quality: 80, chromaSubsampling: '4:4:4' }), cover + '-' + width + '.avif');
   }
+  await save(open(cover + '.png').webp({ quality: 90 }), cover + '.webp');
 
   for (const [base, widths] of [
     ['coffee/coffee-setup', [480, 800, 1080]],

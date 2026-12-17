@@ -14,7 +14,7 @@
   // Gallery videos retain preload="none", including when their poster loads.
   if (!conserve) {
     window.addEventListener('load', () => {
-      if (document.hidden || location.hash && location.hash !== '#top' || window.scrollY > innerHeight) return;
+      if (document.hidden || (location.hash && location.hash !== '#top') || window.scrollY > innerHeight) return;
       document.querySelectorAll('.career-logo').forEach(img => {
         img.fetchPriority = 'low';
         img.loading = 'eager';
@@ -33,7 +33,7 @@
       nearby.unobserve(target);
       target.preload = 'auto';
     }
-  }, { rootMargin: '700px 0px' });
+  }, { rootMargin: '120px 0px' });
 
   function sync(state) {
     const { video, button } = state;
