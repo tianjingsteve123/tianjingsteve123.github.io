@@ -15,10 +15,10 @@
   <meta name="author" content="Tianjing Zhang">
   <link rel="stylesheet" href="styles.css?v=26068d03e3ba">
   <link rel="stylesheet" href="proposal.css?v=5cd11093100b">
-  <link rel="stylesheet" href="workspace-feature.css?v=25c4a93597ac">
+  <link rel="stylesheet" href="workspace-feature.css?v=63937d12a4b8">
   <script src="demo-motion.js?v=71fa95d994c3" defer></script>
   <script src="site-music.js?v=e4abe060f899" defer></script>
-  <script src="site-navigation.js?v=9032ca8f71b0" defer></script>
+  <script src="site-navigation.js?v=1c71858d0c22" defer></script>
   <script src="site-visits.js?v=2876a27964b4" defer></script>
   <meta property="og:type" content="website">
   <meta property="og:title" content="Tianjing Zhang — Digital Biology & AI">
@@ -32,7 +32,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://tianjingsteve123.github.io/#website","url":"https://tianjingsteve123.github.io/","name":"Tianjing Zhang","inLanguage":"en","publisher":{"@id":"https://tianjingsteve123.github.io/#person"}},{"@type":"ProfilePage","@id":"https://tianjingsteve123.github.io/#profilepage","url":"https://tianjingsteve123.github.io/","name":"Tianjing Zhang — Digital Biology & AI","isPartOf":{"@id":"https://tianjingsteve123.github.io/#website"},"mainEntity":{"@id":"https://tianjingsteve123.github.io/#person"}},{"@type":"Person","@id":"https://tianjingsteve123.github.io/#person","name":"Tianjing Zhang","url":"https://tianjingsteve123.github.io/","image":"https://tianjingsteve123.github.io/assets/tianjing-zhang.jpg","jobTitle":"Senior Global Developer Relations Manager, Digital Biology","worksFor":{"@type":"Organization","name":"NVIDIA"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Northwestern University"},{"@type":"CollegeOrUniversity","name":"Northeastern University (China)"}],"sameAs":["https://www.linkedin.com/in/tianjing-z-steve/","https://scholar.google.com/citations?user=bsWjq1UAAAAJ&hl=en","https://github.com/tianjingsteve123"]}]}</script>
 </head>
-<body>
+<body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
   <aside class="site-music" id="site-music" aria-label="Background music">
     <div class="site-music-inner">
@@ -57,19 +57,34 @@
   </aside>
   <div class="wrap">
     <header class="site-header" data-sticky-masthead>
-      <a class="monogram" href="./" aria-label="TZ — Tianjing Zhang home">TZ</a>
+      <a class="monogram" href="#top" aria-label="TZ — Back to the top">TZ</a>
+      <a class="biology-link" href="/digital-biology/">Digital Biology <span aria-hidden="true">↗</span></a>
       <nav class="site-nav" aria-label="Main navigation">
         <a href="#about">About</a>
-        <a class="workspace-nav" href="/digital-biology/workspace/">Workspace</a>
         <a href="#demos">Demos</a>
         <a href="#writing">Writing</a>
         <a href="#gallery">Gallery</a>
         <a href="#research">Research</a>
+        <a href="#background"><span class="nav-full">Background</span><span class="nav-short">CV<span class="sr-only"> — Career and education</span></span></a>
       </nav>
+      <button id="find" type="button" aria-label="Search this homepage" aria-haspopup="dialog" hidden>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/>
+        </svg>
+      </button>
     </header>
+    <dialog id="search" aria-labelledby="search-heading">
+      <header>
+        <h2 id="search-heading">Search this homepage</h2>
+        <button type="button" aria-label="Close search">×</button>
+      </header>
+      <input type="search" aria-label="Search this homepage" placeholder="Try Fold-CP or coffee" autocomplete="off" spellcheck="false">
+      <p role="status"></p>
+      <div class="matches"></div>
+    </dialog>
 
     <main id="main" tabindex="-1">
-      <section class="intro" aria-labelledby="name">
+      <section class="intro" id="profile" aria-labelledby="name">
         <div class="intro-name">
           <h1 id="name">Tianjing Zhang</h1>
         </div>
@@ -83,67 +98,73 @@
             <a href="https://www.linkedin.com/in/tianjing-z-steve/">LinkedIn</a>
             <a href="https://scholar.google.com/citations?user=bsWjq1UAAAAJ&amp;hl=en">Google Scholar</a>
             <a href="https://github.com/tianjingsteve123">GitHub</a>
-            <a href="/computer-science/" hreflang="en">Computer Science</a>
           </div>
         </div>
       </section>
 
-      <section class="workspace-home" id="computer-science-workspace" aria-labelledby="cs-title">
-        <div class="workspace-home-heading">
+      <div class="features">
+        <section class="workspace-home" id="computer-science-workspace" aria-labelledby="cs-title">
           <div>
-            <h2 id="cs-title">Computer Science</h2>
-            <p class="workspace-home-description">Daily reporting on AI infrastructure, hands-on SGLang lessons, and interactive labs for GPU memory and inference.</p>
+            <h2 id="cs-title"><a href="/computer-science/" class="workspace-home-cta">Computer Science<span aria-hidden="true">↗</span></a></h2>
+            <p class="workspace-home-description">My daily brief covers AI infrastructure. The SGLang lessons and interactive labs explore GPU memory and inference.</p>
           </div>
-          <a class="workspace-home-cta" href="/computer-science/" aria-label="Open workspace — Computer Science" hreflang="en">Open workspace <span aria-hidden="true">→</span></a>
-        </div>
-        <a class="workspace-home-image" href="/computer-science/#lab/kv" aria-describedby="cs-values cs-settings" hreflang="en">
-          <svg width="100%" viewBox="0 0 680 310" role="img" aria-labelledby="cs-graphic" xmlns="http://www.w3.org/2000/svg">
-            <title id="cs-graphic">KV cache per request at 8,192 tokens for three attention configurations</title>
-            <rect width="680" height="310" fill="#10244a"/>
-            <g font-family="monospace" font-size="18" fill="#bfd4ff">
-              <text x="32" y="43">INFERENCE LAB</text>
-              <text x="649" y="43" text-anchor="end">8,192 TOKENS</text>
-              <text id="cs-settings" x="32" y="277" font-size="17">32 layers · 128 dim · BF16 · 32 query heads</text>
-            </g>
-            <g font-family="sans-serif" fill="white" font-size="29" font-weight="600">
-              <text x="32" y="88">KV cache per request</text>
-            </g>
-            <g fill="#324d7a">
-              <rect x="172" y="114" width="352" height="22" rx="3"/>
-              <rect x="172" y="158" width="352" height="22" rx="3"/>
-              <rect x="172" y="202" width="352" height="22" rx="3"/>
-            </g>
-            <g fill="#6de9d2">
-              <rect x="172" y="114" width="352" height="22" rx="3"/>
-              <rect x="172" y="158" width="88" height="22" rx="3"/>
-              <rect x="172" y="202" width="11" height="22" rx="3"/>
-            </g>
-            <g id="cs-values" fill="#fff" font-family="monospace" font-size="20">
-              <text x="32" y="132">MHA · 32</text><text x="648" y="132" text-anchor="end">4 GiB</text>
-              <text x="32" y="176">GQA · 8</text><text x="648" y="176" text-anchor="end">1 GiB</text>
-              <text x="32" y="220">MQA · 1</text><text x="648" y="220" text-anchor="end">128 MiB</text>
-            </g>
-          </svg>
-        </a>
-      </section>
+          <nav class="feature-links" aria-labelledby="cs-title">
+            <a href="/computer-science/#course">SGLang course</a>
+            <a href="/computer-science/#notes">Notes</a>
+            <a href="/computer-science/#lab/warp">Warp lab</a>
+          </nav>
+          <div class="lab-preview">
+            <a class="workspace-home-image" href="/computer-science/#lab/kv" aria-describedby="cs-graphic cs-values cs-settings"><span class="sr-only">Open the KV cache lab</span></a>
+            <svg width="100%" viewBox="0 0 680 310" role="img" aria-labelledby="cs-graphic" xmlns="http://www.w3.org/2000/svg">
+              <title id="cs-graphic">KV cache per request at 8,192 tokens for three attention configurations</title>
+              <rect width="680" height="310" fill="#10244a"/>
+              <g font-family="monospace" font-size="18" fill="#bfd4ff">
+                <text x="32" y="43">KV CACHE LAB ↗</text>
+                <text x="649" y="43" text-anchor="end">8,192 TOKENS</text>
+                <text id="cs-settings" x="32" y="277" font-size="17">32 layers · 128 dim · BF16 · 32 query heads</text>
+              </g>
+              <g font-family="sans-serif" fill="white" font-size="29" font-weight="600">
+                <text x="32" y="88">KV cache per request</text>
+              </g>
+              <g fill="#324d7a">
+                <rect x="172" y="114" width="352" height="22" rx="3"/>
+                <rect x="172" y="158" width="352" height="22" rx="3"/>
+                <rect x="172" y="202" width="352" height="22" rx="3"/>
+              </g>
+              <g fill="#6de9d2">
+                <rect x="172" y="114" width="352" height="22" rx="3"/>
+                <rect x="172" y="158" width="88" height="22" rx="3"/>
+                <rect x="172" y="202" width="11" height="22" rx="3"/>
+              </g>
+              <g id="cs-values" fill="#fff" font-family="monospace" font-size="20">
+                <text x="32" y="132">MHA · 32</text><text x="648" y="132" text-anchor="end">4 GiB</text>
+                <text x="32" y="176">GQA · 8</text><text x="648" y="176" text-anchor="end">1 GiB</text>
+                <text x="32" y="220">MQA · 1</text><text x="648" y="220" text-anchor="end">128 MiB</text>
+              </g>
+            </svg>
+          </div>
+        </section>
 
-      <section class="workspace-home" id="digital-biology-workspace" aria-labelledby="workspace-title">
-        <div class="workspace-home-heading">
+        <section class="workspace-home" id="digital-biology-workspace" aria-labelledby="workspace-title">
           <div>
-            <h2 id="workspace-title">Digital Biology workspace</h2>
-            <p class="workspace-home-description">Explore protein design and molecular simulation studies. Read the <a href="/digital-biology/">weekly briefing</a>, follow <a href="/digital-biology/deals/">daily deals</a> or browse my <a href="/digital-biology/courses/">open course</a>.</p>
+            <h2 id="workspace-title"><a href="/digital-biology/" class="workspace-home-cta">Digital Biology<span aria-hidden="true">↗</span></a></h2>
+            <p class="workspace-home-description">My weekly briefing covers AI drug discovery, drug pipelines and biotech investment. I also share studies on protein design and simulation.</p>
           </div>
-          <a class="workspace-home-cta" href="/digital-biology/workspace/" aria-label="Open workspace — Digital Biology" hreflang="en">Open workspace <span aria-hidden="true">→</span></a>
-        </div>
-        <a class="workspace-home-image" href="/digital-biology/" hreflang="en" aria-label="Read Digital Biology Weekly">
-          <picture>
-            <source media="(max-width: 540px)" type="image/avif" srcset="assets/demos/digital-biology-course-mobile.avif?v=bd41e1053026" width="390" height="1000">
-            <source media="(max-width: 540px)" srcset="assets/demos/digital-biology-course-mobile.png?v=4a0a3d28353c" width="390" height="1000">
-            <source type="image/avif" srcset="assets/demos/digital-biology-course-desktop.avif?v=44020b26c763" width="1440" height="1000">
-            <img src="assets/demos/digital-biology-course-desktop.png?v=f7f1740bef77" width="1440" height="1000" fetchpriority="high" decoding="async" alt="Digital Biology Weekly with AI drug discovery, pipeline and investment reporting">
-          </picture>
-        </a>
-      </section>
+          <nav class="feature-links" aria-labelledby="workspace-title">
+            <a href="/digital-biology/deals/">Deals</a>
+            <a href="/digital-biology/workspace/">Workspace</a>
+            <a href="/digital-biology/courses/">Courses</a>
+          </nav>
+          <a class="workspace-home-image" href="/digital-biology/" hreflang="en" aria-label="Read Digital Biology Weekly">
+            <picture>
+              <source media="(max-width: 540px)" type="image/avif" srcset="assets/demos/digital-biology-course-mobile.avif?v=bd41e1053026" width="390" height="1000">
+              <source media="(max-width: 540px)" srcset="assets/demos/digital-biology-course-mobile.png?v=4a0a3d28353c" width="390" height="1000">
+              <source type="image/avif" srcset="assets/demos/digital-biology-course-desktop.avif?v=44020b26c763" width="1440" height="1000">
+              <img src="assets/demos/digital-biology-course-desktop.png?v=f7f1740bef77" width="1440" height="1000" fetchpriority="high" decoding="async" alt="Digital Biology Weekly with AI drug discovery, pipeline and investment reporting">
+            </picture>
+          </a>
+        </section>
+      </div>
 
       <section class="section" id="about" aria-labelledby="about-heading">
         <div class="section-heading">
@@ -154,7 +175,7 @@
             <a href="#family">Family</a>
             <a href="#sport-and-music">Sport and music</a>
             <a href="#markets-and-engineering">Markets and engineering</a>
-            <a href="#digital-biology">Digital biology</a>
+            <a href="#digital-biology">My path in digital biology</a>
           </nav>
           <div class="about-topic" id="family">
             <h3>Family</h3>
@@ -222,8 +243,8 @@
         <div class="section-content">
           <p class="section-intro">The code and project notes are in my <a href="https://github.com/tianjingsteve123/digital-bio">Digital Biology repository</a>.</p>
           <ul class="demo-list" role="list">
-            <li class="demo">
-              <h3><a href="demos/rfd4/">RFdiffusion4 / RFD4-Proteina</a></h3>
+            <li class="demo" id="rfd4">
+              <h3>RFdiffusion4 / RFD4-Proteina</h3>
               <figure class="demo-preview" aria-label="Animated preview of a recorded backbone design">
                 <video width="960" height="600" controls muted loop playsinline preload="none" loading="lazy" poster="assets/demos/rfd4-poster-preview.jpg?v=cdc1a9db1391" aria-label="A recorded protein backbone denoising trajectory" aria-describedby="rfd4-motion-description" data-demo-video>
                   <source src="assets/demos/rfd4-loop.mp4?v=02c9bc3c951f" type="video/mp4">
@@ -235,12 +256,13 @@
               <p>Replay the denoising steps for six protein backbones and rotate each final design. A scaled-down reference model trained on synthetic geometry generated the designs on a GPU.</p>
               <p class="demo-note">Recorded run · Interpolated replay, not a physical folding simulation</p>
               <div class="demo-links">
-                <a href="demos/rfd4/">Explore all six designs (desktop)</a>
+                <a href="demos/rfd4/?embed=1&amp;autoplay=0">Replay six designs</a>
+                <a href="demos/rfd4/" hreflang="zh-CN">Full 3D viewer (desktop, Chinese)</a>
                 <a href="https://github.com/tianjingsteve123/digital-bio/tree/main/projects/26-rfd4-proteina">Code &amp; reproduction notes</a>
               </div>
             </li>
-            <li class="demo">
-              <h3><a href="demos/cupotential/?lang=en&amp;mode=workbench&amp;sel=edge%3Acomplex&amp;autoplay=0">cuPotential × OpenMM</a></h3>
+            <li class="demo" id="cupotential">
+              <h3>cuPotential × OpenMM</h3>
               <figure class="demo-preview" aria-label="Animated preview of the cuPotential complex view">
                 <video width="960" height="600" controls muted loop playsinline preload="none" loading="lazy" poster="assets/demos/cupotential-poster-preview.jpg?v=be9936e55076" aria-label="A synthetic molecular complex with an illustrative ligand transformation" aria-describedby="cupotential-motion-description" data-demo-video>
                   <source src="assets/demos/cupotential-loop.mp4?v=61c9d860f93c" type="video/mp4">
@@ -267,24 +289,30 @@
           <h2 id="writing-heading">Writing &amp; exploration</h2>
         </div>
         <div class="section-content">
-          <article class="story coffee-story">
-            <a class="story-image" href="coffee/" aria-label="Read The Weekend Pour-Over">
-              <img src="coffee/coffee-setup-960.jpg" srcset="coffee/coffee-setup-640.jpg 640w, coffee/coffee-setup-960.jpg 960w, coffee/coffee-setup-1280.jpg 1280w, coffee/coffee-setup.jpg 1702w" sizes="(max-width: 649px) calc(100vw - 40px), 330px" width="1702" height="1276" alt="Hand grinder and paper filter with coffee grounds on a wooden counter" loading="lazy" decoding="async">
-            </a>
-            <p class="eyebrow">Coffee · <time datetime="2026-11-30">November 2026</time></p>
-            <h3><a href="coffee/">The Weekend Pour-Over</a></h3>
-            <p>On weekends I fill the hand grinder I brought home from a PharmCube workshop. Sometimes my daughter turns the crank. The guide includes a short kitchen video and a one-cup recipe from GPT-6.2 Sol.</p>
-            <div class="story-links"><a href="coffee/">Read the coffee guide</a></div>
+          <article class="story coffee-story" id="coffee">
+            <div class="story-summary">
+              <span class="story-image">
+                <img src="coffee/coffee-setup-960.jpg" srcset="coffee/coffee-setup-640.jpg 640w, coffee/coffee-setup-960.jpg 960w, coffee/coffee-setup-1280.jpg 1280w, coffee/coffee-setup.jpg 1702w" sizes="(max-width: 649px) calc(100vw - 40px), 330px" width="1702" height="1276" alt="Hand grinder and paper filter with coffee grounds on a wooden counter" loading="lazy" decoding="async">
+              </span>
+              <div>
+                <p class="eyebrow">Coffee · <time datetime="2026-11-30">November 2026</time></p>
+                <h3><a class="story-entry" href="coffee/">The Weekend Pour-Over <span class="arrow" aria-hidden="true">→</span></a></h3>
+                <p>On weekends I fill the hand grinder I brought home from a PharmCube workshop. Sometimes my daughter turns the crank. The guide includes a short kitchen video and a one-cup recipe from GPT-6.2 Sol.</p>
+              </div>
+            </div>
           </article>
-          <article class="story">
-            <a class="story-image" href="https://tianjingsteve123.github.io/kilauea/en/" aria-label="Read Kīlauea: A volcano that keeps rewriting itself">
-              <img src="assets/kilauea-960.jpg" srcset="assets/kilauea-640.jpg 640w, assets/kilauea-960.jpg 960w, assets/kilauea-1280.jpg 1280w, assets/kilauea-1644.jpg 1644w" sizes="(max-width: 649px) calc(100vw - 40px), 330px" width="2200" height="1650" alt="Lava rising above Kīlauea’s summit crater during an eruption" loading="lazy" decoding="async">
-            </a>
-            <p class="eyebrow">Geology · October 2026</p>
-            <h3><a href="https://tianjingsteve123.github.io/kilauea/en/">Kīlauea <span class="arrow" aria-hidden="true">↗</span></a></h3>
-            <p>In October my wife and I watched a white plume rise over Kīlauea but didn’t see an eruption. I trace the history of the caldera and share our film of an evening above the clouds on Maunakea.</p>
+          <article class="story" id="kilauea">
+            <div class="story-summary">
+              <span class="story-image">
+                <img src="assets/kilauea-960.jpg" srcset="assets/kilauea-640.jpg 640w, assets/kilauea-960.jpg 960w, assets/kilauea-1280.jpg 1280w, assets/kilauea-1644.jpg 1644w" sizes="(max-width: 649px) calc(100vw - 40px), 330px" width="2200" height="1650" alt="Lava rising above Kīlauea’s summit crater during an eruption" loading="lazy" decoding="async">
+              </span>
+              <div>
+                <p class="eyebrow">Geology · October 2026</p>
+                <h3><a class="story-entry" href="https://tianjingsteve123.github.io/kilauea/en/">Kīlauea <span class="arrow" aria-hidden="true">→</span></a></h3>
+                <p>In October my wife and I watched a white plume rise over Kīlauea but didn’t see an eruption. I trace the history of the caldera and share our film of an evening above the clouds on Maunakea.</p>
+              </div>
+            </div>
             <div class="story-links">
-              <a href="https://tianjingsteve123.github.io/kilauea/en/">Read the essay</a>
               <a href="https://tianjingsteve123.github.io/kilauea/en/#maunakea-film">Watch the Maunakea film</a>
               <a href="https://tianjingsteve123.github.io/kilauea/" hreflang="zh-CN">Chinese edition</a>
             </div>
@@ -341,7 +369,7 @@
               </a>
             </div>
           </figure>
-          <figure>
+          <figure id="tennis">
             <a href="assets/gallery/tennis-practice.jpg" aria-label="Open a larger photo of the tennis court">
               <img src="assets/gallery/tennis-practice.jpg"
                      srcset="assets/gallery/tennis-practice-480.jpg 480w, assets/gallery/tennis-practice-800.jpg 800w, assets/gallery/tennis-practice.jpg 1280w" sizes="auto, (min-width: 901px) 400px, (min-width: 541px) 45vw, calc(100vw - 40px)" width="1280" height="960" alt="Purple outdoor tennis courts with apartment towers beyond the fence" loading="lazy" decoding="async">
@@ -351,7 +379,7 @@
               <p>I practice at Gold Slam Tennis Club near Tianhe Racecourse. I was getting over a cold that day, so I kept it light with forehand and backhand rallies, a few volleys at the net, and some serves.</p>
             </figcaption>
           </figure>
-          <figure>
+          <figure id="saturn">
             <video controls playsinline preload="none" loading="lazy" poster="assets/gallery/saturn-poster.jpg" width="1280" height="720" aria-label="Vintage Japanese commercials playing on the television at Saturn">
               <source src="assets/gallery/saturn.mp4" type="video/mp4">
               <a href="assets/gallery/saturn.mp4">Watch the Saturn clip</a>
@@ -361,7 +389,7 @@
               <p>My friend Water Zhou from NVIDIA and I love Saturn (三吨), a café by day and a bar after dark. The sofa at its new location faces a TV that plays old commercials from Japan’s boom years every day. It’s a good spot to let your mind wander.</p>
             </figcaption>
           </figure>
-          <figure class="gallery-feature">
+          <figure class="gallery-feature" id="liede">
             <figcaption>
               <strong>A coffee stop in Liede</strong>
               <p>Yu Xiaoka (与小咖) has banyan trees overhead and a view of the Liede waterfront. I often walk over to sit for a while, or ask a friend to join me for a coffee and a catch-up.</p>
@@ -390,17 +418,17 @@
           <h2 id="research-heading">Selected research</h2>
         </div>
         <div class="section-content">
-          <div class="research-feature">
+          <div class="research-feature" id="protein-design">
             <h3>Protein structure and design</h3>
             <p><a href="https://arxiv.org/html/2603.14806v1#S5.F6">Fold-CP</a> uses context parallelism to distribute a single structure prediction across GPUs. On four NVIDIA H100s, we modeled all 3,605 residues of a PI4KA complex in one pass. Boltz-2 predicted that the tail of EFR3A fits into a pocket between two other subunits.</p>
             <p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13596280/#F3">Proteína-Complexa</a> designs a protein’s sequence and structure together. In an experimental screen, combining the model with reward-guided search yielded specific binders for 92 of 127 targets. In a <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13596280/#F6">separate experiment</a>, one design distinguished type A₂ red blood cells from type B cells.</p>
           </div>
-          <div class="research-feature">
+          <div class="research-feature" id="imaging-ai">
             <h3>AI in medical imaging</h3>
             <p>Can MRI reveal signs of heart muscle fibrosis without contrast? As co-first author of a <a href="https://doi.org/10.1007/s00330-021-08228-7">study on hypertrophic cardiomyopathy</a>, I helped test whether native T1 maps could predict late gadolinium enhancement. Our best model correctly classified 79% of patients in the test set.</p>
             <p>We used AI to map <a href="research/imaging-notes/#pulmonary-tb">tuberculosis</a> by lung lobe and flag possible <a href="research/imaging-notes/#aortic-dissection">aortic dissection</a> on noncontrast CT. Predicting <a href="research/imaging-notes/#mgmt">MGMT promoter methylation in glioblastoma</a> from preoperative MRI yielded 82.7% mean accuracy, but the FLAIR test set included just 15 patients.</p>
           </div>
-          <div class="research-feature">
+          <div class="research-feature" id="medical-technology">
             <h3>What medical technology can reveal</h3>
             <p>In <a href="research/imaging-notes/#match">MATCH</a>, which I helped coordinate, three aligned MRI contrasts let us examine the same spot in a carotid plaque. Noncontrast MRI revealed an open channel in <a href="research/imaging-notes/#qiss">leg arteries</a> where calcium obscured it on CT. In <a href="research/imaging-notes/#atrial-fibrillation">atrial fibrillation</a>, scan timing alone shifted mean myocardial T1 by 42 milliseconds.</p>
             <p>Patients with <a href="research/imaging-notes/#extracellular-volume">diabetes</a> had a higher average myocardial extracellular volume fraction than controls, even without visible focal lesions. In <a href="research/imaging-notes/#amyloidosis">light-chain amyloidosis</a>, less circumferential shortening of the left ventricle was associated with higher mortality.</p>
@@ -409,7 +437,7 @@
           </div>
           <p class="section-intro">I coauthored the papers below. The clinical thumbnails are AI-generated illustrations. The two preprint thumbnails come from the biomolecular modeling papers themselves.</p>
           <ol class="publications" role="list">
-            <li class="publication">
+            <li class="publication" id="paper-t1">
               <img class="paper-thumb" src="assets/research/cardiac-t1-mapping.jpg" width="300" height="198" loading="lazy" decoding="async" alt="Short-axis cardiac MRI illustration with a color T1 map around the left ventricle">
               <div class="paper-copy">
                 <p class="paper-note">Co-first author</p>
@@ -417,7 +445,7 @@
                 <p>Wan-Lin Peng, Tian-Jing Zhang, et al. · 2022 · <i>European Radiology</i>, 32, 1044–1053</p>
               </div>
             </li>
-            <li class="publication">
+            <li class="publication" id="paper-covid">
               <img class="paper-thumb" src="assets/research/pneumomediastinum-ct.jpg" width="300" height="198" loading="lazy" decoding="async" alt="Axial chest CT illustration with the mediastinum outlined">
               <div class="paper-copy">
                 <p class="paper-note">Most cited on Google Scholar · 153 citations on <time datetime="2026-12-12">December 12, 2026</time></p>
@@ -425,28 +453,28 @@
                 <p>Jing Wang et al. · 2020 · <i>Korean Journal of Radiology</i>, 21, 627–628 · Letter</p>
               </div>
             </li>
-            <li class="publication">
+            <li class="publication" id="paper-amyloidosis">
               <img class="paper-thumb" src="assets/research/cine-cardiac-mri.jpg" width="300" height="198" loading="lazy" decoding="async" alt="Cine cardiac MRI illustration with two colored left ventricular contours">
               <div class="paper-copy">
                 <h3><a href="https://doi.org/10.1148/radiol.2018172435">Left Ventricular Myocardial Deformation on Cine MR Images: Relationship to Severity of Disease and Prognosis in Light-Chain Amyloidosis</a></h3>
                 <p>Ke Wan et al. · 2018 · <i>Radiology</i>, 288, 73–80</p>
               </div>
             </li>
-            <li class="publication">
+            <li class="publication" id="paper-dissection">
               <img class="paper-thumb" src="assets/research/aortic-dissection-ct.jpg" width="300" height="198" loading="lazy" decoding="async" alt="Axial chest CT illustration with a schematic inset of an aortic dissection">
               <div class="paper-copy">
                 <h3><a href="https://doi.org/10.1109/JBHI.2022.3190293">A Cascaded Multi-Task Generative Framework for Detecting Aortic Dissection on 3-D Non-Contrast-Enhanced Computed Tomography</a></h3>
                 <p>Xiangyu Xiong et al. · 2022 · <i>IEEE Journal of Biomedical and Health Informatics</i>, 26, 5177–5188</p>
               </div>
             </li>
-            <li class="publication">
+            <li class="publication" id="paper-tb">
               <img class="paper-thumb" src="assets/research/pulmonary-tuberculosis-ct.jpg" width="300" height="198" loading="lazy" decoding="async" alt="Lung CT illustration with highlighted regions representing automated segmentation">
               <div class="paper-copy">
                 <h3><a href="https://doi.org/10.1007/s00330-021-08365-z">A fully automatic artificial intelligence–based CT image analysis system for accurate detection, diagnosis, and quantitative severity evaluation of pulmonary tuberculosis</a></h3>
                 <p>Chenggong Yan et al. · 2022 · <i>European Radiology</i>, 32, 2188–2199</p>
               </div>
             </li>
-            <li class="publication">
+            <li class="publication" id="paper-fold-cp">
               <a class="paper-figure" href="assets/research/fold-cp.jpg?v=69dc2b06d1f1" aria-label="Enlarge Fold-CP Figure 6">
                 <img class="paper-thumb paper-thumb-original" src="assets/research/fold-cp-240.jpg" srcset="assets/research/fold-cp-240.jpg 240w, assets/research/fold-cp-360.jpg 360w" sizes="(max-width: 600px) 112px, 136px" width="900" height="900" loading="lazy" decoding="async" alt="Predicted PI4KA protein complex with four color-coded components">
               </a>
@@ -456,7 +484,7 @@
                 <p class="paper-context"><a href="https://arxiv.org/html/2603.14806v1#S5.F6">Figure 6</a> · Predicted PI4KA complex</p>
               </div>
             </li>
-            <li class="publication">
+            <li class="publication" id="paper-proteina">
               <a class="paper-figure" href="assets/research/biomolecular-interactions.jpg?v=57ea652f5878" aria-label="Enlarge the cropped Figure 2f from Latent generative search">
                 <img class="paper-thumb paper-thumb-original" src="assets/research/biomolecular-interactions-240.jpg" srcset="assets/research/biomolecular-interactions-240.jpg 240w, assets/research/biomolecular-interactions-360.jpg 360w" sizes="(max-width: 600px) 112px, 136px" width="1152" height="573" loading="lazy" decoding="async" alt="Two views of a crystal structure in purple overlaid with its computational design in wheat">
               </a>
@@ -478,7 +506,7 @@
         </div>
         <div class="section-content">
           <dl class="career" aria-label="Career timeline">
-            <div class="career-row">
+            <div class="career-row" id="nvidia">
               <dt>
                 <img class="career-logo" src="assets/career/nvidia-wordmark.svg" width="160" height="64" alt="" loading="lazy" decoding="async">
                 <span>2021–present</span>
@@ -489,7 +517,7 @@
                 <span class="position">Senior Global Developer Relations Manager, Digital Biology · June 2026–present<br>Healthcare AI Startups Lead, APAC · July 2021–June 2026</span>
               </dd>
             </div>
-            <div class="career-row">
+            <div class="career-row" id="philips">
               <dt>
                 <img class="career-logo" src="assets/career/philips-wordmark.png" width="160" height="64" alt="" loading="lazy" decoding="async">
                 <span>2018–2021</span>
@@ -500,7 +528,7 @@
                 <span class="position">Staff Architect · August 2018–July 2021</span>
               </dd>
             </div>
-            <div class="career-row">
+            <div class="career-row" id="idg">
               <dt>
                 <img class="career-logo" src="assets/career/idg-capital-wordmark.svg" width="160" height="64" alt="" loading="lazy" decoding="async">
                 <span>2017–2018</span>
@@ -511,7 +539,7 @@
                 <span class="position">Senior Investment Manager · May 2017–July 2018</span>
               </dd>
             </div>
-            <div class="career-row">
+            <div class="career-row" id="gtja">
               <dt>
                 <img class="career-logo" src="assets/career/gtja-investment-group-wordmark.jpg" width="160" height="64" alt="" loading="lazy" decoding="async">
                 <span>2016–2017</span>
@@ -522,7 +550,7 @@
                 <span class="position">Investment Researcher · 2016–April 2017</span>
               </dd>
             </div>
-            <div class="career-row">
+            <div class="career-row" id="siemens">
               <dt>
                 <img class="career-logo" src="assets/career/siemens-healthineers-wordmark.svg" width="160" height="64" alt="" loading="lazy" decoding="async">
                 <span>2013–2016</span>
@@ -533,7 +561,7 @@
                 <span class="position">Collaboration Scientist · 2013–2016</span>
               </dd>
             </div>
-            <div class="career-row">
+            <div class="career-row" id="cedars-sinai">
               <dt>
                 <img class="career-logo" src="assets/career/cedars-sinai-wordmark.svg" width="160" height="64" alt="" loading="lazy" decoding="async">
                 <span>2012–2013</span>
@@ -544,7 +572,7 @@
                 <span class="position">Research Associate II · 2012–2013<br>Preclinical MR imaging research</span>
               </dd>
             </div>
-            <div class="career-row">
+            <div class="career-row" id="neusoft">
               <dt>
                 <img class="career-logo" src="assets/career/neusoft-medical.png" width="160" height="64" alt="" loading="lazy" decoding="async">
                 <span>2009</span>
@@ -586,6 +614,7 @@
     <footer class="site-footer">
       <p>Tianjing Zhang · Personal website</p>
       <p><a href="https://www.linkedin.com/in/tianjing-z-steve/">Connect on LinkedIn <span aria-hidden="true">↗</span></a></p>
+      <p><a href="#top">Back to top <span aria-hidden="true">↑</span></a></p>
       <p class="site-visits">
         Total visits <span data-total-visits>—</span>
         <span aria-hidden="true"> · </span>
