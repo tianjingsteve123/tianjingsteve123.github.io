@@ -108,7 +108,9 @@ function renderPaths(){
     <div class="road">
       <div><h2>From a single token to a cluster</h2>
       <p>Trace the code behind a chat response. Then see how Ray routes requests across replicas. The Python exercises run on a CPU.</p>
-      <a class="button" href="${(units.find(x=>x.group!=='advanced'&&!read.has(x.id))||units[0]).url}">${units.every(x=>x.group==='advanced'||read.has(x.id))?'Review the course':units.some(x=>x.group!=='advanced'&&read.has(x.id))?'Continue reading':'Start the course'} →</a>
+      <div class="actions"><a class="button" href="${(units.find(x=>x.group!=='advanced'&&!read.has(x.id))||units[0]).url}">${units.every(x=>x.group==='advanced'||read.has(x.id))?'Review the course':units.some(x=>x.group!=='advanced'&&read.has(x.id))?'Continue reading':'Start the course'} →</a>
+        <button type="button" id="notebook">Download notebook ↓</button>
+      </div>
       </div>
       <figure class="flowchart">
         <svg viewBox="0 0 404 174" role="img" aria-label="Ray Serve routes requests to vLLM replicas. Each replica schedules work on its own GPUs.">
@@ -132,6 +134,7 @@ function renderPaths(){
         <figcaption>Two replicas · Four GPUs each</figcaption>
       </figure>
     </div>${trackList('engine')}${trackList('ray')}`;
+  $('notebook').onclick=downloadNotebook;
 }
 function renderUnit(el,x){
   const path=paths[x.group], list=trackItems(x.group);
@@ -160,6 +163,28 @@ function renderUnit(el,x){
     try {localStorage.setItem(readingKey,JSON.stringify([...read]));}
     catch {$('readStatus').textContent='Saved for this session only.';}
   };
+}
+// Build a portable notebook from the same public lessons. Optional server setup
+// stays on the web so Run All needs only Python's standard library.
+function downloadNotebook(){
+  const cells=[];
+  const markdown=(id,source)=>cells.push({id,cell_type:'markdown',metadata:{},source});
+  const root='https://tianjingsteve123.github.io/computer-science/';
+  markdown('start',`# vLLM & Ray\n\n[Tianjing Zhang](${root}#vllm) · vLLM V1 (0.35.0) · Ray 2.61.0\n\nRun these examples in a Python 3 kernel. They use the standard library and small illustrative inputs. Each example runs independently. Predict the result, run the cell and compare it with the explanation. For optional experiments with a server or a local Ray runtime, open the linked labs.`);
+  for(const x of units.filter(u=>u.group==='engine'||u.group==='ray')){
+    const links=x.refs.map(([name,url])=>`[${name}](${url})`).join(' · ');
+    markdown(x.id,`## ${paths[x.group].title} ${pad(x.i+1)} · ${x.title}\n\n*${x.lead}*\n\n> ${x.trace}\n\n${x.body.join('\n\n')}\n\n${links}\n\n### ${x.tasktitle}\n\n${x.task}`);
+    cells.push({id:x.id+'-code',cell_type:'code',execution_count:null,outputs:[],metadata:{},source:x.code});
+    markdown(x.id+'-check',`**Check your result**\n\n${x.check}\n\n[Lesson](${root}${x.url}) · [Lab](${root}#lab/${x.id})`);
+  }
+  const notebook={nbformat:4,nbformat_minor:5,metadata:{
+    kernelspec:{display_name:'Python 3',language:'python',name:'python3'}
+  },cells};
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([JSON.stringify(notebook,null,2)],{type:'application/x-ipynb+json'}));
+  link.download='vllm-and-ray.ipynb';
+  document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(link.href),30000);
 }
 // Each dated URL points to the same project and story even when tomorrow's issue lands.
 const archive = new Map();
@@ -508,6 +533,7 @@ function route(){
   });
   const unit=unitMap.get(id);
   let target=null,title=pages[page];
+  $('exercise').replaceChildren();
   $('sgDetail').replaceChildren();
   $('vllm').replaceChildren();
   if(page==='daily'){
