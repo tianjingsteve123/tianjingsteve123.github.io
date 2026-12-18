@@ -1,0 +1,185 @@
+{
+  "week": "2026-12-14",
+  "coverage_from": "2026-12-13",
+  "through": "2026-12-18",
+  "dek": "How a better sequence alignment changed AlphaFold’s answer, what two trials actually showed, and where Terray and Airfield plan to spend their new capital.",
+  "items": {
+    "aidd": [
+      {
+        "source_id": "google-deepmind",
+        "publisher": "Google DeepMind",
+        "date": "2026-12-15",
+        "evidence_type": "Developer benchmark",
+        "title": "Five more predictions cleared 0.90",
+        "summary": "For 15 CASP17 targets with experimental structures public by November 29, the number scoring at least 0.90 on TM-score rose from five to ten. On target T1331, Pengfei Tian and colleagues added more than 500 distant relatives to the sequence alignment. The score rose from 0.40 to 0.98 without adding their structures as templates.",
+        "references": [
+          {
+            "label": "Tian, Singh & Colwell · Fig. 1",
+            "url": "https://antigravity.google/blog/gemini-extends-protein-structure-prediction/"
+          },
+          {
+            "label": "DeepMind Science team",
+            "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/"
+          }
+        ]
+      },
+      {
+        "source_id": "nature",
+        "publisher": "Nature",
+        "date": "2026-12-16",
+        "evidence_type": "Peer-reviewed research",
+        "title": "A good fit can hide a wrong interface",
+        "summary": "Junjie Zhu and colleagues tested IDPFold2 against X-ray scattering data for 439 proteins and NMR chemical shifts for 659. In a separate test of complexes, one example (SASDTZ8) reproduced the scattering curve even though few sampled structures recovered the contacts between the two proteins.",
+        "references": [
+          {
+            "label": "Zhu et al. · Figs. 3 and 4",
+            "url": "https://www.nature.com/articles/s41586-026-11440-4"
+          }
+        ]
+      },
+      {
+        "source_id": "anthropic",
+        "publisher": "Anthropic",
+        "date": "2026-12-17",
+        "evidence_type": "Research announcement",
+        "title": "Which leads deserve lab time?",
+        "summary": "Anthropic scientists selected several hundred ideas from tens of thousands of candidates that Claude agents proposed while examining public biological data. They published the evidence for each claim and reported preliminary lab support for four. Without a representative test set, those four tell us little about the catalog’s overall success rate.",
+        "references": [
+          {
+            "label": "Claude Conjectures",
+            "url": "https://www.anthropic.com/conjectures"
+          }
+        ]
+      }
+    ],
+    "pipeline": [
+      {
+        "source_id": "merck",
+        "publisher": "Merck",
+        "date": "2026-12-15",
+        "evidence_type": "Sponsor-reported phase 3 results",
+        "title": "A 16.8-point difference in remission",
+        "summary": "In ATLAS-UC Study 1, 24.9% of the high-dose tulisokibart group (373 participants) met the clinical remission criteria at week 12, versus 8.1% of 186 on placebo. The registry lists a separate week 52 assessment. Merck’s correction to the December 15 release concerns Study 2, the induction-only trial.",
+        "references": [
+          {
+            "label": "Merck · revised table",
+            "url": "https://www.merck.com/news/mercks-tulisokibart-met-primary-and-ranked-secondary-endpoints-in-phase-3-atlas-uc-induction-and-maintenance-study-in-patients-with-moderately-to-severely-active-ulcerative-colitis-uc/"
+          },
+          {
+            "label": "Study 2 correction",
+            "url": "https://www.merck.com/investor-relations/investor-resources/"
+          },
+          {
+            "label": "NCT06052059",
+            "url": "https://clinicaltrials.gov/study/NCT06052059"
+          }
+        ]
+      },
+      {
+        "source_id": "merck-moderna",
+        "publisher": "Merck & Moderna",
+        "date": "2026-12-17",
+        "evidence_type": "Sponsor-reported interim decision",
+        "title": "Why INTerpath-005 continues",
+        "summary": "After surgery for high-risk muscle-invasive urothelial cancer, investigators randomly assigned 210 patients to pembrolizumab with either intismeran or placebo. The companies disclosed no estimate of how much the combination changed the risk of recurrence or death. The trial continues to its final analysis.",
+        "references": [
+          {
+            "label": "Joint announcement",
+            "url": "https://www.merck.com/news/merck-and-moderna-announce-phase-2-interpath-005-trial-evaluating-intismeran-autogene-plus-keytruda-pembrolizumab-in-patients-with-radically-resected-high-risk-muscle-invasive-urothelial-cance/"
+          },
+          {
+            "label": "NCT06305767",
+            "url": "https://clinicaltrials.gov/study/NCT06305767"
+          }
+        ]
+      }
+    ],
+    "investment": [
+      {
+        "source_id": "terray-therapeutics",
+        "publisher": "Terray Therapeutics",
+        "date": "2026-12-16",
+        "evidence_type": "Closed financing",
+        "title": "Terray puts its chemistry data to work",
+        "summary": "Apandion led the Series C, with NVIDIA among the investors. Terray says its automated experiments have produced more than 25 billion measurements of interactions between molecules and targets. That figure counts measurements, not distinct compounds or medicines in trials.",
+        "references": [
+          {
+            "label": "Financing announcement",
+            "url": "https://www.terraytx.ai/news/terray-series-c-157million/"
+          }
+        ]
+      },
+      {
+        "source_id": "biopharma-dive",
+        "publisher": "BioPharma Dive",
+        "date": "2026-12-17",
+        "evidence_type": "Issuer disclosure and reporting",
+        "title": "Airfield’s first readout is still ahead",
+        "summary": "RA Capital Management and Forbion co-led the Series A. Airfield’s lead antibody, AB-6725, targets two inflammatory signals, TSLP and IL-33. The company expects results from a phase 1 study in healthy volunteers in 2027 and plans a phase 2b study in chronic obstructive pulmonary disease.",
+        "references": [
+          {
+            "label": "Airfield Bio · Business Wire",
+            "url": "https://via.ritzau.dk/pressemeddelelse/15358118/airfield-bio-launches-with-dollar285-million-series-a-to-advance-novel-best-in-class-biologic-therapies-in-immunology-and-inflammation?lang=en&publisherId=90456"
+          },
+          {
+            "label": "BioPharma Dive · reporting",
+            "url": "https://www.biopharmadive.com/news/airfield-bio-copd-drug-china-il33-tslp/886150/"
+          }
+        ]
+      }
+    ]
+  },
+  "highlights": {
+    "aidd": {
+      "title": "One fold or many?",
+      "summary": "Google DeepMind reports that changing the sequence alignments supplied to AlphaFold 3 raised the mean TM-score from 0.66 to 0.84 on 15 CASP17 targets. That score measures how closely a prediction matches one reference structure. A new Nature paper asks which other shapes the same protein can adopt.",
+      "takeaway": "In comparisons with molecular simulations, IDPFold2 often found the right shapes but missed how frequently they occurred. That matters when a drug can bind only one of them.",
+      "references": [
+        {
+          "date": "2026-12-15",
+          "label": "DeepMind",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/"
+        },
+        {
+          "date": "2026-12-16",
+          "label": "Nature",
+          "url": "https://www.nature.com/articles/s41586-026-11440-4"
+        }
+      ]
+    },
+    "pipeline": {
+      "title": "Two different bars for success",
+      "summary": "Merck reported that tulisokibart met the week 12 and week 52 remission endpoints in a phase 3 ulcerative colitis study. In a separate cancer trial, Merck and Moderna said an interim look at disease-free survival cleared their threshold for expanding the program.",
+      "takeaway": "The cancer study’s interim review involved no formal statistical test. It tells us why the sponsors will keep investing, not whether patients live longer without recurrence.",
+      "references": [
+        {
+          "date": "2026-12-15",
+          "label": "ATLAS-UC",
+          "url": "https://www.merck.com/news/mercks-tulisokibart-met-primary-and-ranked-secondary-endpoints-in-phase-3-atlas-uc-induction-and-maintenance-study-in-patients-with-moderately-to-severely-active-ulcerative-colitis-uc/"
+        },
+        {
+          "date": "2026-12-17",
+          "label": "INTerpath-005",
+          "url": "https://www.merck.com/news/merck-and-moderna-announce-phase-2-interpath-005-trial-evaluating-intismeran-autogene-plus-keytruda-pembrolizumab-in-patients-with-radically-resected-high-risk-muscle-invasive-urothelial-cance/"
+        }
+      ]
+    },
+    "investment": {
+      "title": "What the rounds will pay for",
+      "summary": "Terray closed a $157 million Series C to expand its drug discovery platform and advance its own small molecules. Airfield Bio launched with a $285 million Series A to take an antibody through studies in lung disease.",
+      "takeaway": "Terray’s investors are backing a way to find molecules across many targets. Airfield’s bet depends much more directly on how one antibody performs in patients.",
+      "references": [
+        {
+          "date": "2026-12-16",
+          "label": "Terray",
+          "url": "https://www.terraytx.ai/news/terray-series-c-157million/"
+        },
+        {
+          "date": "2026-12-17",
+          "label": "Airfield Bio",
+          "url": "https://via.ritzau.dk/pressemeddelelse/15358118/airfield-bio-launches-with-dollar285-million-series-a-to-advance-novel-best-in-class-biologic-therapies-in-immunology-and-inflammation?lang=en&publisherId=90456"
+        }
+      ]
+    }
+  }
+}
