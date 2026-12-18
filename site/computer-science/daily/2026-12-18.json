@@ -1,9 +1,153 @@
 {
   "date": "2026-12-18",
-  "start": "2026-12-17 09:36",
-  "cutoff": "2026-12-18 09:36",
-  "scope": "北京时间 12 月 17 日 09:36 至 18 日 09:36。18 日 09:36 至 09:40 核查产业资料。上期截止 17 日 09:53，重叠 17 分钟已核对去重。3 条当日新增，2 条较早补录。",
-  "lead": "美光称 2027 年 HBM 供货已售罄，临时追加 GPU 或定制芯片的买家需要先核对内存配额。印度第二批 B200 集群已投运，韩国约 1.76 万路视频已接入专用 NPU，两者分别服务多种模型和相对固定的推理任务。",
+  "start": "2026-12-17 21:00",
+  "cutoff": "2026-12-18 09:48",
+  "lead": "In a vLLM test on DGX Spark, the first token arrived sooner but the rest came more slowly. SGLang raised the threshold for rerouting cached prompts. A Strata contributor tested prefetching at 256K.",
+  "communities": [
+    {
+      "project": "vLLM",
+      "articles": [
+        {
+          "id": "pinned-kv",
+          "status": "Merged",
+          "title": "Faster first tokens, slower streaming",
+          "body": "On two DGX Spark systems running Qwen3.8-27B-NVFP4, pinning the KV cache in host memory sped up transfers from prefill to decode over NIXL. At 32 concurrent requests with 2K input and 256 output tokens each, the mean gap between tokens grew from 62.0 to 123.1 ms.",
+          "implication": "The new --kv-cache-host-pinned flag requires an integrated GPU and a KV connector. Test at your usual output length. The transfer saving comes once per request, while the extra wait adds up with each token.",
+          "refs": [
+            [
+              "PR #60843",
+              "https://github.com/vllm-project/vllm/pull/60843"
+            ]
+          ],
+          "chart": {
+            "label": "Mean time to first token",
+            "unit": "s",
+            "rows": [
+              [
+                "Device",
+                44.3
+              ],
+              [
+                "Pinned",
+                3.26
+              ]
+            ]
+          }
+        },
+        {
+          "id": "draft-length",
+          "status": "Merged",
+          "title": "How many tokens did the drafter propose?",
+          "body": "The Python and Rust frontends now log mean draft length. In a Qwen3.5-4B test with MTP on one H100 at concurrency one, enabling early exit cut the average draft from 7 to 3.95 tokens. The share accepted rose from 43% to 70%.",
+          "implication": "Early exit skips unlikely tokens. Check draft length before attributing a higher acceptance rate to better predictions. The author ran each setting just once to check the metrics.",
+          "refs": [
+            [
+              "PR #75330",
+              "https://github.com/vllm-project/vllm/pull/75330"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "SGLang",
+      "articles": [
+        {
+          "id": "balanced-routing",
+          "status": "Merged",
+          "title": "When should a request leave its cached prefix?",
+          "body": "In balanced mode, sgl-router now keeps more requests on the worker holding their cached prefix. To reroute for load balancing, that worker’s projected load must exceed four times the alternative’s and clear a minimum gap. The default prefer mode and explicit settings are unchanged.",
+          "implication": "A move can force the new worker to process the whole prompt again. If cache misses and prefill work climb at a steady request rate, check how often the router moves long prompts.",
+          "refs": [
+            [
+              "PR #59195",
+              "https://github.com/sgl-project/sglang/pull/59195"
+            ],
+            [
+              "Tuning guide",
+              "https://github.com/sgl-project/sglang/blob/b7b7727686cbabff55741a970831ab6f140542b9/docs/docs/advanced_features/dp_dpa_router_guide.mdx#tuning-balanced-affinity"
+            ]
+          ],
+          "chart": {
+            "label": "Balanced mode · default load factor",
+            "unit": "×",
+            "rows": [
+              [
+                "Before",
+                2
+              ],
+              [
+                "After",
+                4
+              ]
+            ]
+          }
+        },
+        {
+          "id": "target-only",
+          "status": "Merged",
+          "title": "Which rounds count toward acceptance?",
+          "body": "SGLang now excludes rounds marked as having no draft proposals from the acceptance rate. In the developers’ example, only one of six rounds proposed tokens. The model accepted three of seven. The old calculation reported 3/42.",
+          "implication": "Check spec_target_only_ct before comparing acceptance rates. The calculation for tokens per target forward still includes all six rounds. If every round proposes tokens, the figures stay the same.",
+          "refs": [
+            [
+              "PR #58884",
+              "https://github.com/sgl-project/sglang/pull/58884"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "Strata",
+      "articles": [
+        {
+          "id": "attention-prefetch",
+          "status": "Proposal",
+          "title": "Prefetching trims attention time at 256K",
+          "body": "A draft patch fetches the next block of keys and values while the GPU processes the current one. On one RTX 3090 running Inkling-2-Mini, the author timed three samples per setting with the same binary. Median time spent on decode attention fell 28%.",
+          "implication": "The proposed path applies only to global attention with FP8 keys and values on the GPU. Keep prompt order fixed and time the full request separately. The 28% saving covers just one part of decoding.",
+          "refs": [
+            [
+              "Draft PR #10110",
+              "https://github.com/Niko1221/Strata/pull/10110"
+            ]
+          ],
+          "chart": {
+            "label": "Median decode attention per step",
+            "unit": "ms",
+            "rows": [
+              [
+                "Off",
+                23.02
+              ],
+              [
+                "On",
+                16.5
+              ]
+            ]
+          }
+        },
+        {
+          "id": "prefill-length",
+          "status": "User report",
+          "title": "A gain at 4K turns into a loss at 16K",
+          "body": "On an RTX 5000 Ada laptop GPU, a user tested Qwen3.8-Flash-Next with the swift-IQ3_S pack. Moving from engine 0.1.65 to 0.1.81 raised prefill throughput by 37% on fresh 4K prompts and cut it by 25% at 16K.",
+          "implication": "The combine timer can include a wait for CPU work and a copy to the GPU. Separate those costs before attributing the slowdown to the GPU kernel.",
+          "refs": [
+            [
+              "Issue #10112",
+              "https://github.com/Niko1221/Strata/issues/10112"
+            ],
+            [
+              "Timing discussion",
+              "https://github.com/Niko1221/Strata/issues/10112#issuecomment-7814193648"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
   "lesson": {
     "id": "tensor",
     "title": "同一笔 FP32 矩阵乘法，怎样确认 Tensor Core 真的执行了？",
@@ -49,453 +193,93 @@
       ]
     ]
   },
-  "events": [
+  "lessonArticles": [
     {
-      "kind": "当日新增",
-      "tag": "HBM 与先进封装",
-      "company": "Micron / Wolfspeed",
-      "title": "美光锁定 2027 年 HBM 量价，HBM4E 已送样",
-      "date": "2026-12-17",
-      "fact": "已确认披露｜美光在 12 月 17 日财报会上称，2027 自然年 HBM 供货已售罄，价格与数量均已敲定。HBM4E 已向多家客户送样，单颗 DRAM 裸片容量由 HBM4 的 24 Gb 增至 32 Gb。12 月 16 日，美光与 Wolfspeed 签署纽约州马西厂房转租及联合开发协议。",
-      "impact": "公司指引｜预计 2027 年初 HBM4 出货比特数将超过 HBM3E。马西规划投资 250 亿美元，计划到 2028 年建成小批量试验线，2031 年起支持 HBM 生产。分析｜训练 GPU 与推理 ASIC 临时追加订单都要核对已分配的堆栈和封装档期。单裸片多 33% 容量，整卡显存仍取决于层数和堆栈数。送样后还有客户认证和良率爬坡。",
+      "id": "tensor",
+      "status": "第 3 集 · GPU 入门",
+      "title": "同一笔 FP32 矩阵乘法，怎样确认 Tensor Core 真的执行了？",
+      "body": "《从零手搓 SGLang》第 3 集，教材第一部分第 3 章 §2.2.4–2.2.5。昨天数 warp，今天看 SM 给它们发什么指令。以 A100 为例，输入从 HBM 或缓存进入 SM，典型分块内核经共享内存装入寄存器。CUDA Core 可按线程做标量乘加，Tensor Core 由 warp 协作做矩阵乘加，再将累加结果写回。",
+      "implication": "坚持使用同样的矩阵和相同的乘法。单纯比较逐元素乘法与矩阵乘法的运行时间，会把运算量的差别混进硬件效率。",
       "refs": [
         [
-          "美光 12/17 财报演示第 10 页",
-          "https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1-27-Earnings-Deck.pdf#page=10"
+          "工作台 · 第 3 集",
+          "https://tianjingsteve123.github.io/computer-science/#course/2"
         ],
         [
-          "管理层发言稿",
-          "https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1FY27-Prepared-Remarks.pdf#page=3"
+          "工程精读 · CUDA 与 Tensor Core",
+          "https://tianjingsteve123.github.io/computer-science/#notes/tensor"
         ],
         [
-          "马西封装公告",
-          "https://investors.micron.com/news/press-release/2026/Micron-to-Invest-25-Billion-in-Marcy-New-York-for-its-First-U-S--Advanced-Packaging-Site-for-High-Bandwidth-Memory/default.aspx"
-        ],
-        [
-          "Wolfspeed 12/17 8-K",
-          "https://www.sec.gov/Archives/edgar/data/895419/000119312526500457/d77365d8k.htm"
+          "教材 · GPU 入门",
+          "https://zero-to-sglang.datawhale.cc/ch/part1/第3章_GPU入门.html"
         ]
       ]
     },
     {
-      "kind": "当日新增",
-      "tag": "训练与推理 GPU",
-      "company": "E2E Networks",
-      "title": "印度第二批 B200 集群投运，新增逾 1,000 张 GPU",
-      "date": "2026-12-17",
-      "fact": "已确认｜E2E 于 12 月 17 日向印度国家证券交易所披露，第二批 HGX B200 配套 InfiniBand，已完成多节点训练验证并上线。11 月 26 日材料列示当时已有 1,024 张 B200 在运行。",
-      "impact": "分析｜TIR 集群训练、Jarvislabs.ai 实例和 BlazeInfer 按 token 收费的推理服务使用同一批新增设备，三处不能累加。若推理能填补大训练作业之间的空档，每个计费 GPU 小时分摊的固定成本会下降。尚缺实际空闲率、租价和延迟达标吞吐。",
+      "id": "rounding",
+      "status": "CPU 模拟 · GPU 待实测",
+      "title": "只改输入乘法精度，结果会相差 0.5 吗？",
+      "body": "固定两个 2048 阶 FP32 方阵，按 2MNK 计约 171.80 亿 FLOP，输入加输出共 48 MiB。允许 TF32 时，存储仍用 FP32。若 A 全为 1+2⁻¹²，B 全为 1，完整 FP32 点积为 2048.5。按一次 TF32 舍入，A 变为 1，FP32 累加后为 2048。CPU 数值模拟已核对，GPU 待实测。",
+      "implication": "1 附近 TF32 相邻值间距为 2⁻¹⁰。输入只比 1 大四分之一个间距，所以舍入到 1。0.5 是这组构造数据的误差，不能外推为模型精度损失。48 MiB 是矩阵占用，实际 HBM 流量由分块和缓存复用决定。",
       "refs": [
         [
-          "12/17 交易所公告第 2 页",
-          "https://nsearchives.nseindia.in/corporate/E2E_17122026153059_Press_Release_B200.pdf#page=2"
+          "NVIDIA TF32",
+          "https://developer.nvidia.com/blog/accelerating-ai-training-with-tf32-tensor-cores/"
         ],
         [
-          "11/26 投资者材料",
-          "https://nsearchives.nseindia.in/corporate/E2E_26112026184132_Signed_Kotak_Investor_Presentation.pdf#page=4"
+          "CUDA 矩阵乘加",
+          "https://docs.nvidia.com/cuda/cuda-programming-guide/05-appendices/cpp-language-extensions.html"
         ]
       ]
     },
     {
-      "kind": "较早补录",
-      "tag": "集群采购",
-      "company": "鸿海 / 亚湾超算 / Dell",
-      "title": "亚湾超算获批采购约 273.26 亿新台币的算力集群及设备",
-      "date": "2026-12-16",
-      "fact": "已确认披露｜12 月 16 日董事会通过交易，鸿海代亚湾超算向戴尔台湾分公司采购一批集群及配套设备，总额 27,326,129,976 新台币，付款条件为发票日起 60 天。当晚已公告，本期补录。",
-      "impact": "分析｜这笔交易明确了整机采购规模。设备商交货后，还需完成供电、网络联调和租户验收才能形成可售 GPU 小时。公告未列加速卡型号、数量或交期，不能用此前园区的 B300 配置推算本批卡数。",
+      "id": "probe",
+      "status": "A100 · PyTorch 2.10",
+      "title": "在终端运行一次，再将 ieee 改为 tf32",
+      "body": "ncu --section InstructionStats --section ComputeWorkloadAnalysis python -c \"import torch as t; t.backends.cuda.matmul.fp32_precision='ieee'; a=t.full((2048,2048),1+2**-12,device='cuda',dtype=t.float32); b=t.ones_like(a); print((a@b)[0,0].item())\"",
+      "implication": "在 Nsight Compute 中选 GEMM，跳过初始化。核对 FFMA、HMMA 的执行计数和 Tensor 管线活动。允许 TF32 只给了库选择权。若仅见 2048 的数值变化而没有矩阵指令证据，记录为待确认。",
       "refs": [
         [
-          "12/16 重大讯息全文转载",
-          "https://m.moneydj.com/f1a.aspx?a=96147a51-8aab-4036-85c1-c6dbe85c9494&c=MB070100"
+          "PyTorch 2.10",
+          "https://docs.pytorch.org/docs/2.10/notes/cuda.html"
         ],
         [
-          "中央社 12/16",
-          "https://www.cna.com.tw/news/afe/202612160312.aspx"
+          "Nsight Compute",
+          "https://docs.nvidia.com/nsight-compute/ProfilingGuide/"
+        ],
+        [
+          "指令表",
+          "https://docs.nvidia.com/cuda/cuda-binary-utilities/index.html"
+        ],
+        [
+          "命令行",
+          "https://docs.nvidia.com/nsight-compute/NsightComputeCli/"
         ]
       ]
     },
     {
-      "kind": "当日新增",
-      "tag": "专用推理 ASIC",
-      "company": "韩国科学技术信息通信部 / Rebellions / DEEPX / Mobilint",
-      "title": "韩国约 1.76 万路公共视频接入本土 NPU 推理",
-      "date": "2026-12-17",
-      "fact": "已确认｜韩国科学技术信息通信部 12 月 17 日公布，庆尚南道、蔚山和韩国道路公社的控制中心已安装三家公司的 NPU 服务器及视频分析系统。《电子新闻》同期报道使用 336 颗 NPU，包含视觉语言模型推理。",
-      "impact": "分析｜按覆盖数粗算约 52 路摄像头对应一颗 NPU，不能当成单芯片同时处理 52 路全帧视频的实测值。对长期运行的固定任务，采购方应在相同采样率、召回率与告警时延下比较每路每月电费和折旧。该部署没有给出通用 GPU 对照或训练替代证据。",
+      "id": "decode",
+      "status": "SGLang v1.0.0",
+      "title": "回到解码内核，找出 Q 与 K 在哪里相乘",
+      "body": "decode_attention.py 第 342 行用乘法再归约，分组头路径的第 689 行使用 tl.dot。两者展示了不同的计算组织方式。实际指令由后端、形状、数据类型和编译结果决定。",
+      "implication": "固定模型、批量、上下文和输出长度，检查精度，再比较逐 token 间隔的第 95 百分位数与满足延迟目标的每秒请求数。若读取 KV 已占主要时间，矩阵运算提速带来的每 token 成本改善可能很小。",
       "refs": [
         [
-          "韩政府 12/17 公告",
-          "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794260"
+          "SGLang 论文",
+          "https://arxiv.org/abs/2312.07104"
         ],
         [
-          "通稿全文",
-          "https://ksgc.co.kr/press/156794260"
+          "v1.0.0 乘后归约",
+          "https://github.com/sgl-project/sglang/blob/v1.0.0/python/sglang/kernels/ops/attention/decode_attention.py#L334-L344"
         ],
         [
-          "电子新闻 12/17",
-          "https://www.etnews.com/20261217000257"
+          "v1.0.0 分组头点积",
+          "https://github.com/sgl-project/sglang/blob/v1.0.0/python/sglang/kernels/ops/attention/decode_attention.py#L680-L689"
+        ],
+        [
+          "Triton 点积",
+          "https://triton-lang.org/main/python-api/generated/triton.language.dot.html"
         ]
-      ]
-    },
-    {
-      "kind": "较早补录",
-      "tag": "数据中心光互连",
-      "company": "GeNopsys",
-      "title": "800G 动态光交换系统完成首笔商业交付",
-      "date": "2026-12-16",
-      "fact": "公司披露｜12 月 16 日，GeNopsys 宣布首次商业交付 800G 光虚电路交换系统。公司此前在日本完成三次客户现场试验，未公布这笔交付的日期、终端客户或端口数。",
-      "impact": "分析｜训练作业切换时，若重配光路能减少拥塞且切换代价低，可能缩短 GPU 等待集合通信的时间。采购前应核对相同拓扑下的 AllReduce 尾延迟、重配时间与每端口功耗。800G 是系统标称速率，不能直接换算为集群吞吐。",
-      "refs": [
-        [
-          "GeNopsys 12/16 原文",
-          "https://www.prnewswire.com/news-releases/genopsys-technologies-announces-commercial-delivery-of-the-worlds-first-800g-dynamic-optical-switching-system-for-ai-networking-302969131.html"
-        ]
-      ]
-    }
-  ],
-  "watch": [
-    {
-      "text": "美光预计，同等比特产出所需晶圆相对普通 DRAM 的倍数，会从 HBM3E 约 3 倍上升到 HBM4E 接近 4 倍。下次财报检查 HBM4 与 HBM3E 出货比特数是否交叉、HBM4E 是否通过客户认证。",
-      "refs": [
-        [
-          "12/17 美光发言稿",
-          "https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1FY27-Prepared-Remarks.pdf#page=3"
-        ]
-      ]
-    },
-    {
-      "text": "12 月 17 日美国商务部长谈到约 12.7 万颗 H200 的许可和销售，同时表示实际入境仍待核实。英伟达 12 月 9 日 10-Q 只确认部分获准数量已发运。后续以客户验收和 10-K 为准，继续单独核查 L20 等型号的交期。",
-      "refs": [
-        [
-          "参议院听证会",
-          "https://www.banking.senate.gov/hearings/oversight-of-u-s-export-controls/"
-        ],
-        [
-          "12/17 问答记录",
-          "https://www.techpolicy.press/transcript-of-commerce-secretary-howard-lutnicks-testimony-to-the-senate-banking-committee/"
-        ],
-        [
-          "英伟达 10-Q",
-          "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm"
-        ]
-      ]
-    },
-    {
-      "text": "上期提及的 SpaceX 与博通地面 AI 芯片合作报道已遭马斯克否认，未说明争议细节。暂不计入 ASIC 流片或 GPU 替代量，下一份监管文件核对 GPU 设备租赁承诺是否变化。",
-      "refs": [
-        [
-          "12/17 含原帖链接的报道",
-          "https://stockanalysis.com/news/musk-denies-spacex-broadcom-chip-report/"
-        ],
-        [
-          "交叉核对",
-          "https://www.techspot.com/news/115008-spacex-reportedly-designing-own-ai-chip-broadcom-but.html"
-        ],
-        [
-          "SpaceX 12/4 8-K",
-          "https://www.sec.gov/Archives/edgar/data/1181412/000162828026077444/spcx-20261201.htm"
-        ]
-      ]
-    },
-    {
-      "text": "TeraWulf 12 月 17 日会上称肯塔基项目工程合同约 43 亿美元，按约 401 MW 关键 IT 负载折合每 MW 约 1,072 万美元，另列 10% 预备费。早先监管文件称最高保证价未定，后续核对 8-K 与 12 月 28 日融资交割。纽约 CB-5 仍计划 2027 年一季度交付。",
-      "refs": [
-        [
-          "12/17 公司电话会",
-          "https://investors.terawulf.com/news-events/ir-calendar/detail/20261217-update-conference-call"
-        ],
-        [
-          "发言记录",
-          "https://stockanalysis.com/stocks/wulf/transcripts/839674-investor-update/"
-        ],
-        [
-          "项目风险披露",
-          "https://www.sec.gov/Archives/edgar/data/1083301/000162828026078720/tectonic-exx992riskfactors.htm"
-        ]
-      ]
-    }
-  ],
-  "gap": "鸿海交易按公告转载与中央社核对。韩国通稿分项合计与媒体总数相差 3 路，采用约数。SpaceX 回应按两家报道交叉核对，未直接读取社交平台原帖。暂无美光 HBM4E 客户认证结果、各家成品良率或 800G 客户验收数据。",
-  "communities": [
-    {
-      "project": "AI 算力",
-      "articles": [
-        {
-          "id": "micron",
-          "status": "当日新增 · HBM 与先进封装 · 2026-12-17",
-          "title": "美光锁定 2027 年 HBM 量价，HBM4E 已送样",
-          "body": "已确认披露｜美光在 12 月 17 日财报会上称，2027 自然年 HBM 供货已售罄，价格与数量均已敲定。HBM4E 已向多家客户送样，单颗 DRAM 裸片容量由 HBM4 的 24 Gb 增至 32 Gb。12 月 16 日，美光与 Wolfspeed 签署纽约州马西厂房转租及联合开发协议。",
-          "implication": "公司指引｜预计 2027 年初 HBM4 出货比特数将超过 HBM3E。马西规划投资 250 亿美元，计划到 2028 年建成小批量试验线，2031 年起支持 HBM 生产。分析｜训练 GPU 与推理 ASIC 临时追加订单都要核对已分配的堆栈和封装档期。单裸片多 33% 容量，整卡显存仍取决于层数和堆栈数。送样后还有客户认证和良率爬坡。",
-          "refs": [
-            [
-              "美光 12/17 财报演示第 10 页",
-              "https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1-27-Earnings-Deck.pdf#page=10"
-            ],
-            [
-              "管理层发言稿",
-              "https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1FY27-Prepared-Remarks.pdf#page=3"
-            ],
-            [
-              "马西封装公告",
-              "https://investors.micron.com/news/press-release/2026/Micron-to-Invest-25-Billion-in-Marcy-New-York-for-its-First-U-S--Advanced-Packaging-Site-for-High-Bandwidth-Memory/default.aspx"
-            ],
-            [
-              "Wolfspeed 12/17 8-K",
-              "https://www.sec.gov/Archives/edgar/data/895419/000119312526500457/d77365d8k.htm"
-            ]
-          ]
-        },
-        {
-          "id": "e2e",
-          "status": "当日新增 · 训练与推理 GPU · 2026-12-17",
-          "title": "印度第二批 B200 集群投运，新增逾 1,000 张 GPU",
-          "body": "已确认｜E2E 于 12 月 17 日向印度国家证券交易所披露，第二批 HGX B200 配套 InfiniBand，已完成多节点训练验证并上线。11 月 26 日材料列示当时已有 1,024 张 B200 在运行。",
-          "implication": "分析｜TIR 集群训练、Jarvislabs.ai 实例和 BlazeInfer 按 token 收费的推理服务使用同一批新增设备，三处不能累加。若推理能填补大训练作业之间的空档，每个计费 GPU 小时分摊的固定成本会下降。尚缺实际空闲率、租价和延迟达标吞吐。",
-          "refs": [
-            [
-              "12/17 交易所公告第 2 页",
-              "https://nsearchives.nseindia.in/corporate/E2E_17122026153059_Press_Release_B200.pdf#page=2"
-            ],
-            [
-              "11/26 投资者材料",
-              "https://nsearchives.nseindia.in/corporate/E2E_26112026184132_Signed_Kotak_Investor_Presentation.pdf#page=4"
-            ]
-          ]
-        },
-        {
-          "id": "foxconn",
-          "status": "较早补录 · 集群采购 · 2026-12-16",
-          "title": "亚湾超算获批采购约 273.26 亿新台币的算力集群及设备",
-          "body": "已确认披露｜12 月 16 日董事会通过交易，鸿海代亚湾超算向戴尔台湾分公司采购一批集群及配套设备，总额 27,326,129,976 新台币，付款条件为发票日起 60 天。当晚已公告，本期补录。",
-          "implication": "分析｜这笔交易明确了整机采购规模。设备商交货后，还需完成供电、网络联调和租户验收才能形成可售 GPU 小时。公告未列加速卡型号、数量或交期，不能用此前园区的 B300 配置推算本批卡数。",
-          "refs": [
-            [
-              "12/16 重大讯息全文转载",
-              "https://m.moneydj.com/f1a.aspx?a=96147a51-8aab-4036-85c1-c6dbe85c9494&c=MB070100"
-            ],
-            [
-              "中央社 12/16",
-              "https://www.cna.com.tw/news/afe/202612160312.aspx"
-            ]
-          ]
-        },
-        {
-          "id": "npu",
-          "status": "当日新增 · 专用推理 ASIC · 2026-12-17",
-          "title": "韩国约 1.76 万路公共视频接入本土 NPU 推理",
-          "body": "已确认｜韩国科学技术信息通信部 12 月 17 日公布，庆尚南道、蔚山和韩国道路公社的控制中心已安装三家公司的 NPU 服务器及视频分析系统。《电子新闻》同期报道使用 336 颗 NPU，包含视觉语言模型推理。",
-          "implication": "分析｜按覆盖数粗算约 52 路摄像头对应一颗 NPU，不能当成单芯片同时处理 52 路全帧视频的实测值。对长期运行的固定任务，采购方应在相同采样率、召回率与告警时延下比较每路每月电费和折旧。该部署没有给出通用 GPU 对照或训练替代证据。",
-          "refs": [
-            [
-              "韩政府 12/17 公告",
-              "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794260"
-            ],
-            [
-              "通稿全文",
-              "https://ksgc.co.kr/press/156794260"
-            ],
-            [
-              "电子新闻 12/17",
-              "https://www.etnews.com/20261217000257"
-            ]
-          ]
-        },
-        {
-          "id": "ovcs",
-          "status": "较早补录 · 数据中心光互连 · 2026-12-16",
-          "title": "800G 动态光交换系统完成首笔商业交付",
-          "body": "公司披露｜12 月 16 日，GeNopsys 宣布首次商业交付 800G 光虚电路交换系统。公司此前在日本完成三次客户现场试验，未公布这笔交付的日期、终端客户或端口数。",
-          "implication": "分析｜训练作业切换时，若重配光路能减少拥塞且切换代价低，可能缩短 GPU 等待集合通信的时间。采购前应核对相同拓扑下的 AllReduce 尾延迟、重配时间与每端口功耗。800G 是系统标称速率，不能直接换算为集群吞吐。",
-          "refs": [
-            [
-              "GeNopsys 12/16 原文",
-              "https://www.prnewswire.com/news-releases/genopsys-technologies-announces-commercial-delivery-of-the-worlds-first-800g-dynamic-optical-switching-system-for-ai-networking-302969131.html"
-            ]
-          ]
-        }
-      ]
-    },
-    {
-      "project": "GPU 每日一课",
-      "articles": [
-        {
-          "id": "tensor",
-          "status": "第 3 集 · GPU 入门",
-          "title": "同一笔 FP32 矩阵乘法，怎样确认 Tensor Core 真的执行了？",
-          "body": "《从零手搓 SGLang》第 3 集，教材第一部分第 3 章 §2.2.4–2.2.5。昨天数 warp，今天看 SM 给它们发什么指令。以 A100 为例，输入从 HBM 或缓存进入 SM，典型分块内核经共享内存装入寄存器。CUDA Core 可按线程做标量乘加，Tensor Core 由 warp 协作做矩阵乘加，再将累加结果写回。",
-          "implication": "坚持使用同样的矩阵和相同的乘法。单纯比较逐元素乘法与矩阵乘法的运行时间，会把运算量的差别混进硬件效率。",
-          "refs": [
-            [
-              "工作台 · 第 3 集",
-              "https://tianjingsteve123.github.io/computer-science/#course/2"
-            ],
-            [
-              "工程精读 · CUDA 与 Tensor Core",
-              "https://tianjingsteve123.github.io/computer-science/#notes/tensor"
-            ],
-            [
-              "教材 · GPU 入门",
-              "https://zero-to-sglang.datawhale.cc/ch/part1/第3章_GPU入门.html"
-            ]
-          ]
-        },
-        {
-          "id": "rounding",
-          "status": "CPU 模拟 · GPU 待实测",
-          "title": "只改输入乘法精度，结果会相差 0.5 吗？",
-          "body": "固定两个 2048 阶 FP32 方阵，按 2MNK 计约 171.80 亿 FLOP，输入加输出共 48 MiB。允许 TF32 时，存储仍用 FP32。若 A 全为 1+2⁻¹²，B 全为 1，完整 FP32 点积为 2048.5。按一次 TF32 舍入，A 变为 1，FP32 累加后为 2048。CPU 数值模拟已核对，GPU 待实测。",
-          "implication": "1 附近 TF32 相邻值间距为 2⁻¹⁰。输入只比 1 大四分之一个间距，所以舍入到 1。0.5 是这组构造数据的误差，不能外推为模型精度损失。48 MiB 是矩阵占用，实际 HBM 流量由分块和缓存复用决定。",
-          "refs": [
-            [
-              "NVIDIA TF32",
-              "https://developer.nvidia.com/blog/accelerating-ai-training-with-tf32-tensor-cores/"
-            ],
-            [
-              "CUDA 矩阵乘加",
-              "https://docs.nvidia.com/cuda/cuda-programming-guide/05-appendices/cpp-language-extensions.html"
-            ]
-          ]
-        },
-        {
-          "id": "probe",
-          "status": "A100 · PyTorch 2.10",
-          "title": "在终端运行一次，再将 ieee 改为 tf32",
-          "body": "ncu --section InstructionStats --section ComputeWorkloadAnalysis python -c \"import torch as t; t.backends.cuda.matmul.fp32_precision='ieee'; a=t.full((2048,2048),1+2**-12,device='cuda',dtype=t.float32); b=t.ones_like(a); print((a@b)[0,0].item())\"",
-          "implication": "在 Nsight Compute 中选 GEMM，跳过初始化。核对 FFMA、HMMA 的执行计数和 Tensor 管线活动。允许 TF32 只给了库选择权。若仅见 2048 的数值变化而没有矩阵指令证据，记录为待确认。",
-          "refs": [
-            [
-              "PyTorch 2.10",
-              "https://docs.pytorch.org/docs/2.10/notes/cuda.html"
-            ],
-            [
-              "Nsight Compute",
-              "https://docs.nvidia.com/nsight-compute/ProfilingGuide/"
-            ],
-            [
-              "指令表",
-              "https://docs.nvidia.com/cuda/cuda-binary-utilities/index.html"
-            ],
-            [
-              "命令行",
-              "https://docs.nvidia.com/nsight-compute/NsightComputeCli/"
-            ]
-          ]
-        },
-        {
-          "id": "decode",
-          "status": "SGLang v1.0.0",
-          "title": "回到解码内核，找出 Q 与 K 在哪里相乘",
-          "body": "decode_attention.py 第 342 行用乘法再归约，分组头路径的第 689 行使用 tl.dot。两者展示了不同的计算组织方式。实际指令由后端、形状、数据类型和编译结果决定。",
-          "implication": "固定模型、批量、上下文和输出长度，检查精度，再比较逐 token 间隔的第 95 百分位数与满足延迟目标的每秒请求数。若读取 KV 已占主要时间，矩阵运算提速带来的每 token 成本改善可能很小。",
-          "refs": [
-            [
-              "SGLang 论文",
-              "https://arxiv.org/abs/2312.07104"
-            ],
-            [
-              "v1.0.0 乘后归约",
-              "https://github.com/sgl-project/sglang/blob/v1.0.0/python/sglang/kernels/ops/attention/decode_attention.py#L334-L344"
-            ],
-            [
-              "v1.0.0 分组头点积",
-              "https://github.com/sgl-project/sglang/blob/v1.0.0/python/sglang/kernels/ops/attention/decode_attention.py#L680-L689"
-            ],
-            [
-              "Triton 点积",
-              "https://triton-lang.org/main/python-api/generated/triton.language.dot.html"
-            ]
-          ]
-        }
-      ]
-    },
-    {
-      "project": "跟踪 Watch",
-      "articles": [
-        {
-          "id": "hbm4",
-          "status": "供需",
-          "title": "HBM4 出货何时超过 HBM3E？",
-          "body": "美光预计，同等比特产出所需晶圆相对普通 DRAM 的倍数，会从 HBM3E 约 3 倍上升到 HBM4E 接近 4 倍。",
-          "implication": "下次财报检查 HBM4 与 HBM3E 出货比特数是否交叉、HBM4E 是否通过客户认证。",
-          "refs": [
-            [
-              "12/17 美光发言稿",
-              "https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1FY27-Prepared-Remarks.pdf#page=3"
-            ]
-          ]
-        },
-        {
-          "id": "h200",
-          "status": "交付",
-          "title": "H200 许可和销售数量尚不能计入到货",
-          "body": "12 月 17 日美国商务部长谈到约 12.7 万颗 H200 的许可和销售，同时表示实际入境仍待核实。",
-          "implication": "英伟达 12 月 9 日 10-Q 只确认部分获准数量已发运。后续以客户验收和 10-K 为准，继续单独核查 L20 等型号的交期。",
-          "refs": [
-            [
-              "参议院听证会",
-              "https://www.banking.senate.gov/hearings/oversight-of-u-s-export-controls/"
-            ],
-            [
-              "12/17 问答记录",
-              "https://www.techpolicy.press/transcript-of-commerce-secretary-howard-lutnicks-testimony-to-the-senate-banking-committee/"
-            ],
-            [
-              "英伟达 10-Q",
-              "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm"
-            ]
-          ]
-        },
-        {
-          "id": "spacex",
-          "status": "GPU 与 ASIC",
-          "title": "SpaceX 自研芯片报道遭否认",
-          "body": "上期提及的 SpaceX 与博通地面 AI 芯片合作报道已遭马斯克否认，未说明争议细节。",
-          "implication": "暂不计入 ASIC 流片或 GPU 替代量，下一份监管文件核对 GPU 设备租赁承诺是否变化。",
-          "refs": [
-            [
-              "12/17 含原帖链接的报道",
-              "https://stockanalysis.com/news/musk-denies-spacex-broadcom-chip-report/"
-            ],
-            [
-              "交叉核对",
-              "https://www.techspot.com/news/115008-spacex-reportedly-designing-own-ai-chip-broadcom-but.html"
-            ],
-            [
-              "SpaceX 12/4 8-K",
-              "https://www.sec.gov/Archives/edgar/data/1181412/000162828026077444/spcx-20261201.htm"
-            ]
-          ]
-        },
-        {
-          "id": "terawulf",
-          "status": "数据中心",
-          "title": "核对机房造价与融资金额",
-          "body": "TeraWulf 12 月 17 日会上称肯塔基项目工程合同约 43 亿美元，按约 401 MW 关键 IT 负载折合每 MW 约 1,072 万美元，另列 10% 预备费。",
-          "implication": "早先监管文件称最高保证价未定，后续核对 8-K 与 12 月 28 日融资交割。纽约 CB-5 仍计划 2027 年一季度交付。",
-          "refs": [
-            [
-              "12/17 公司电话会",
-              "https://investors.terawulf.com/news-events/ir-calendar/detail/20261217-update-conference-call"
-            ],
-            [
-              "发言记录",
-              "https://stockanalysis.com/stocks/wulf/transcripts/839674-investor-update/"
-            ],
-            [
-              "项目风险披露",
-              "https://www.sec.gov/Archives/edgar/data/1083301/000162828026078720/tectonic-exx992riskfactors.htm"
-            ]
-          ]
-        },
-        {
-          "id": "coverage",
-          "status": "北京时间",
-          "title": "覆盖区间与来源缺口",
-          "body": "北京时间 12 月 17 日 09:36 至 18 日 09:36。18 日 09:36 至 09:40 核查产业资料。上期截止 17 日 09:53，重叠 17 分钟已核对去重。3 条当日新增，2 条较早补录。",
-          "implication": "鸿海交易按公告转载与中央社核对。韩国通稿分项合计与媒体总数相差 3 路，采用约数。SpaceX 回应按两家报道交叉核对，未直接读取社交平台原帖。暂无美光 HBM4E 客户认证结果、各家成品良率或 800G 客户验收数据。",
-          "refs": []
-        }
       ]
     }
   ]
