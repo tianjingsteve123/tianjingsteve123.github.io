@@ -1,0 +1,325 @@
+{
+  "date": "2026-12-18",
+  "cutoff": "2026-12-18T10:07:00+08:00",
+  "headline": "What changes hands in a €3 billion drug deal?",
+  "summary": "Sanofi agreed to transfer 20 medicines and three factories. Rosemont closed its purchase of Aytu. Iambic hit a $4 million research milestone. Six new developments lead this brief, followed by four deals from the previous 48 hours.",
+  "cases": [
+    {
+      "id": "sanofi-cheplapharm",
+      "parties": "Sanofi × Cheplapharm",
+      "event_date": "2026-12-17",
+      "status": "Asset transfer signed",
+      "amount": "€3B total value",
+      "title": "Why the factories matter to Cheplapharm",
+      "terms": "Sanofi agreed to transfer 20 established medicines and three manufacturing sites to Cheplapharm. The €3 billion valuation includes inventory. Sanofi will receive a 26.4% stake in Cheplapharm and payments over five years. The parties did not disclose the split. Regulatory approvals are pending.",
+      "rationale": "Cheplapharm singled out Lovenox, also sold as Clexane. It wants to retain the manufacturing expertise behind this anticoagulant. The equity stake gives Sanofi a continuing interest in the business.",
+      "competition": "The EU already has a biosimilar, Inhixa. The European Medicines Agency compared its structure, purity and activity with Clexane. Reliable supply matters alongside price.",
+      "risk": "Commercial rights could move ahead of site approvals, leaving two companies responsible for different parts of the supply chain.",
+      "watch": "The partners expect the commercial transfer to start in early 2027 and the sites in Hungary, Singapore and France to follow by the third quarter.",
+      "anatomy": {
+        "target": "Enoxaparin helps antithrombin slow blood clotting, in part by inhibiting factor Xa. This example covers one medicine in the portfolio.",
+        "epitope": "The relevant contact is between a sugar chain and antithrombin. No antibody is involved.",
+        "scaffold": "Enoxaparin is a mixture of short heparin chains of different lengths.",
+        "binder": "Some chains bind antithrombin more tightly than others. A single affinity value would obscure that variation.",
+        "format": "The injectable product has an established clinical use. Keeping batches consistent through a change of ownership is the immediate challenge."
+      },
+      "tools": {
+        "rfd4": "A protein model can represent the protein side of the interaction. It cannot describe the distribution of sugar chains in a batch.",
+        "md": "A simulation could illustrate a single chain’s contact with antithrombin. That would leave the consistency of the whole mixture unresolved.",
+        "rosalind": "A workbench could track the transfer of each medicine and site separately. Regulatory records alone cannot confirm pharmacy stocks."
+      },
+      "references": [
+        ["Sanofi · signed terms", "https://www.sanofi.com/en/media-room/press-releases/2026/2026-12-17-17-00-00-3423931"],
+        ["Cheplapharm · September proposal", "https://www.cheplapharm.com/en/press-news/news-detail/sanofi-and-cheplapharm-to-create-new-strategic-partnership-in-mature-medicines/"],
+        ["EMA · Inhixa and Clexane", "https://www.ema.europa.eu/en/medicines/human/EPAR/inhixa"],
+        ["Antithrombin binding study", "https://pubmed.ncbi.nlm.nih.gov/11287128/"]
+      ]
+    },
+    {
+      "id": "rosemont-aytu",
+      "parties": "Rosemont × Aytu",
+      "event_date": "2026-12-17",
+      "status": "Acquisition closed",
+      "amount": "$2.70 per share",
+      "title": "Rosemont expands its US sales force with Aytu",
+      "terms": "Rosemont completed its acquisition of Aytu BioPharma for $2.70 per share in cash. The November 16 agreement, December 16 tender deadline and December 17 merger mark three steps in one purchase. Aytu is now a wholly owned subsidiary.",
+      "rationale": "Aytu brings established medicines for attention deficit hyperactivity disorder (ADHD) and a US commercial team. Exxua, an extended-release antidepressant for adults with major depressive disorder, gives that team another market to reach.",
+      "competition": "One eight-week study favored extended-release gepirone, the active ingredient in Exxua, over placebo. In the FDA review, trials against fluoxetine or paroxetine showed no consistent advantage for gepirone.",
+      "risk": "Clinicians may be reluctant to switch treatments. Exxua’s US label calls for heart rhythm monitoring, which adds a practical hurdle.",
+      "watch": "Look for prescription or sales figures that separate Exxua from the established ADHD business.",
+      "anatomy": {
+        "target": "Gepirone activates the serotonin receptor 5-HT1A. Researchers are still working out how that activity relieves depression.",
+        "epitope": "The drug binds a receptor pocket. The merger disclosed no new binding site.",
+        "scaffold": "The active ingredient is a small molecule in an extended-release tablet.",
+        "binder": "Gepirone and one of its metabolites activate 5-HT1A. Their receptor activity alone cannot predict an individual’s response.",
+        "format": "The tablet controls how fast the drug reaches the body. That property is distinct from how tightly it binds."
+      },
+      "tools": {
+        "rfd4": "Protein design has little bearing on an approved small molecule or the reach of a sales team.",
+        "md": "Receptor motion may help explain binding. Simulating that motion cannot predict symptom relief or prescribing decisions.",
+        "rosalind": "A review could separate placebo comparisons from trials against other antidepressants. The results cannot predict which patients will switch."
+      },
+      "references": [
+        ["Aytu · SEC closing notice", "https://www.sec.gov/Archives/edgar/data/1385818/000143774926040098/ex_1059802.htm"],
+        ["Rosemont · US expansion", "https://www.globenewswire.com/news-release/2026/12/17/3423598/0/en/rosemont-pharmaceuticals-completes-acquisition-of-aytu-biopharma-to-accelerate-us-expansion.html"],
+        ["FDA · Exxua label (PDF)", "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/021164s000lbl.pdf"],
+        ["Randomized trial", "https://pubmed.ncbi.nlm.nih.gov/18373383/"],
+        ["FDA · active comparators (PDF)", "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2023/021164Orig1s000StatR.pdf"]
+      ]
+    },
+    {
+      "id": "climb-crh",
+      "parties": "Climb Bio × CRH",
+      "event_date": "2026-12-17",
+      "status": "License amended",
+      "amount": "£53.6M milestone cap",
+      "title": "Climb halves the milestone ceiling on a kidney drug",
+      "terms": "On December 17, Climb disclosed a December 14 amendment to its budoprutug license with Cancer Research Technology (CRH). Climb agreed to pay £100,000 upfront. The milestone cap fell from £106.8 million to £53.6 million. Royalties remain in the mid to high single digits, with new deductions. The £53.2 million reduction applies only to potential future payments.",
+      "rationale": "Climb already held worldwide rights outside oncology, with exceptions to exclusivity. The new terms lower the cost of success. In Phase 2, Climb is testing whether the antibody can help people with primary membranous nephropathy, an autoimmune kidney disease.",
+      "competition": "In MAJESTY, the complete remission rate at week 104 was about 31 percentage points higher with Roche’s anti-CD20 drug obinutuzumab than with tacrolimus. Climb’s 12-week results track changes in the immune system, a much earlier signal.",
+      "risk": "Autoantibodies could fall while the kidneys continue to leak protein. The PrisMN registry lists safety as its primary outcome.",
+      "watch": "Climb expects more data in 2027. Follow urinary protein loss and kidney function alongside the antibody measurements.",
+      "anatomy": {
+        "target": "CD19 marks B cells, including cells that can produce harmful antibodies. Budoprutug aims to reduce that cell population.",
+        "epitope": "The cited clinical reports identify CD19 but leave the precise surface patch unspecified. Obinutuzumab binds a different protein.",
+        "scaffold": "A monoclonal antibody carries a binding region and a tail that can recruit immune cells.",
+        "binder": "Climb licensed the existing CD19 binder. How long the drug stays in circulation may matter as much as its reported tight binding.",
+        "format": "PrisMN uses intravenous treatment. Climb is also developing a version for injection under the skin. Its clinical performance remains open."
+      },
+      "tools": {
+        "rfd4": "RFD4 could illustrate what an antibody contact might look like. It cannot identify the actual contact from a financial filing.",
+        "md": "Motion at a modeled interface could explain local flexibility. It would say little about drug clearance in patients losing protein in their urine.",
+        "rosalind": "A review could flag any comparison that equates an immune response at week 12 with kidney remission at week 104. It cannot replace follow-up."
+      },
+      "references": [
+        ["SEC · December amendment", "https://www.sec.gov/Archives/edgar/data/1768446/000119312526500304/clym-20261214.htm"],
+        ["SEC · prior license", "https://www.sec.gov/Archives/edgar/data/1768446/000119312526336774/R14.htm"],
+        ["PrisMN · trial registry", "https://clinicaltrials.gov/study/NCT07096843"],
+        ["Climb · week 12 data", "https://ir.climbbio.com/news-releases/news-release-details/climb-bio-presents-initial-prismn-phase-2-data-budoprutug-pmn"],
+        ["MAJESTY · trial registry", "https://clinicaltrials.gov/study/NCT04629248"],
+        ["Roche · US approval", "https://www.roche.com/media/releases/med-cor-2026-11-16"],
+        ["MAJESTY · randomized trial", "https://pubmed.ncbi.nlm.nih.gov/42246654/"]
+      ]
+    },
+    {
+      "id": "iambic-takeda",
+      "parties": "Iambic × Takeda",
+      "event_date": "2026-12-17",
+      "status": "Preclinical milestone",
+      "amount": "$4M triggered",
+      "title": "What triggered Iambic’s $4 million payment?",
+      "terms": "Iambic reported a $4 million milestone under its February agreement, following a $1 million trigger last quarter. Takeda paid $27 million upfront. Potential milestones across all targets could exceed $1.7 billion, with royalties on qualifying sales. Iambic did not confirm receipt of the latest payment.",
+      "rationale": "Takeda gets exclusive worldwide rights to qualifying compounds and access to Iambic’s molecular modeling technology. The collaboration began with three targets for small molecules in oncology and immunology. The announcement leaves the target and the precise research milestone undisclosed.",
+      "competition": "In October, Sanofi exercised an option on a specific development candidate from Recursion. Iambic disclosed a preclinical milestone without naming a candidate. The dollar amounts cannot tell us which program is further along.",
+      "risk": "A partner can accept a research result even if the program never produces a compound suitable for clinical trials.",
+      "watch": "Look for Takeda to name a development candidate or sponsor a trial that explicitly credits the collaboration.",
+      "anatomy": {
+        "target": "The disease areas are public. The protein, pathway and specific indication behind this payment remain private.",
+        "epitope": "A small molecule typically binds in a pocket. No particular pocket was disclosed.",
+        "scaffold": "The release identifies the drug class but leaves the chemical structure open.",
+        "binder": "The platform helps discover small molecules. The payment carries no public measure of binding strength or selectivity.",
+        "format": "Whether a future drug could be taken by mouth, and how long it might act, remain unknown."
+      },
+      "tools": {
+        "rfd4": "RFD4 generates proteins. The reported milestone concerns small molecules and offers no benchmark for protein generation.",
+        "md": "A simulation might reveal how a known pocket moves. The undisclosed target makes that interpretation speculative here.",
+        "rosalind": "A review could reconcile the $1 million and $4 million triggers with the original agreement. It cannot infer the confidential criteria or the date cash arrived."
+      },
+      "references": [
+        ["Iambic · milestone announcement", "https://www.globenewswire.com/news-release/2026/12/17/3423456/0/en/iambic-achieves-second-preclinical-milestone-in-ai-driven-collaboration-with-takeda-triggering-4-million-payment.html"],
+        ["SEC · Takeda agreement, p. 162", "https://www.sec.gov/Archives/edgar/data/1997038/000119312526422865/iambic_inception_424b4.htm"],
+        ["SEC · first milestone", "https://www.sec.gov/Archives/edgar/data/1997038/000119312526462184/iam-ex99_1.htm"],
+        ["Recursion · Sanofi option", "https://ir.recursion.com/news-releases/news-release-details/recursion-announces-sanofi-options-potential-first-class"]
+      ]
+    },
+    {
+      "id": "werewolf-ambros",
+      "parties": "Werewolf × Ambros",
+      "event_date": "2026-12-17",
+      "status": "Shareholder vote passed",
+      "amount": "All-stock merger",
+      "title": "Shareholders back a merger to fund a Phase 3 pain trial",
+      "terms": "Werewolf shareholders backed the proposed all-stock merger with Ambros. Closing is expected around December 28, subject to remaining conditions. The separate $150 million private placement would fund the combined company. Werewolf shareholders could also receive proceeds from its older assets.",
+      "rationale": "The proposed merger gives Ambros a public listing and financing for neridronate in complex regional pain syndrome type 1. A small randomized study reported pain relief, but two later Phase 3 trials stopped early for futility.",
+      "competition": "Patients in the US often receive off-label pain medicines such as gabapentin. The new Phase 3 trial compares neridronate with placebo, so it will leave direct comparisons with those treatments open.",
+      "risk": "A subgroup that looked promising in hindsight may show no advantage in a prospective trial.",
+      "watch": "First look for the merger and financing to close. The clinical question is how pain scores change at week 12 in CRPS-RISE.",
+      "anatomy": {
+        "target": "Ambros is testing the idea that abnormal bone turnover and inflammation contribute to pain in the warm phase of this condition.",
+        "epitope": "The drug concentrates at sites of bone turnover. There is no antibody recognition site to map.",
+        "scaffold": "Neridronate is a small molecule in the bisphosphonate family.",
+        "binder": "Neridronate itself binds bone mineral. Accumulation at a painful site does not establish pain relief.",
+        "format": "Intravenous delivery requires clinic visits. That burden matters when oral treatments are available."
+      },
+      "tools": {
+        "rfd4": "Protein design has little relevance to a drug whose distribution depends on bone mineral.",
+        "md": "A model could explore mineral binding. It cannot tell whether a positive bone scan predicts a clinical response.",
+        "rosalind": "A review could compare eligibility criteria across the stopped trials and CRPS-RISE. Only prospective results can test the subgroup hypothesis."
+      },
+      "references": [
+        ["Werewolf · vote", "https://www.sec.gov/Archives/edgar/data/1785530/000119312526501361/d160993dex991.htm"],
+        ["Merger and financing terms", "https://www.sec.gov/Archives/edgar/data/1785530/000119312526360059/d102535dex991.htm"],
+        ["SEC · prior trials and risks", "https://www.sec.gov/Archives/edgar/data/1785530/000114036126043455/ny20081588x7_424b3.htm"],
+        ["CRPS-RISE · registry", "https://clinicaltrials.gov/study/NCT07210515"],
+        ["Earlier randomized study", "https://pubmed.ncbi.nlm.nih.gov/23204550/"]
+      ]
+    },
+    {
+      "id": "tanner-us-worldmeds",
+      "parties": "Tanner × US WorldMeds",
+      "event_date": "2026-12-17",
+      "status": "Regional license",
+      "amount": "Terms undisclosed",
+      "title": "One license, three routes to access",
+      "terms": "US WorldMeds granted Tanner exclusive rights to register, import, distribute and sell Ifinwil in Australia, New Zealand and Switzerland. The companies did not disclose financial terms.",
+      "rationale": "Tanner will manage access to eflornithine after an initial response to treatment for high-risk neuroblastoma. Australia’s indication includes adults and children. The partners describe a narrower pediatric label in Switzerland and say New Zealand has yet to authorize the medicine.",
+      "competition": "Memorial Sloan Kettering is studying a vaccine approach to relapse prevention. The evidence for eflornithine comes from a separate study with an external control group. It cannot rank the two approaches.",
+      "risk": "Local reimbursement or supply could lag approval. Differences between the historical and treated groups also complicate estimates of clinical benefit.",
+      "watch": "Check for a New Zealand regulatory decision and evidence of local availability in the two approved markets.",
+      "anatomy": {
+        "target": "An enzyme called ornithine decarboxylase helps cells make polyamines, molecules involved in cell growth. Eflornithine blocks that enzyme.",
+        "epitope": "The drug acts directly on an enzyme. No antibody is involved.",
+        "scaffold": "The active ingredient is a small molecule related to the amino acid ornithine.",
+        "binder": "The molecule itself inactivates the enzyme irreversibly. That property alone cannot quantify relapse risk.",
+        "format": "Oral tablets allow treatment outside an infusion center. The approved populations still vary by country."
+      },
+      "tools": {
+        "rfd4": "A protein generator offers little insight into regional rights for an existing enzyme inhibitor.",
+        "md": "Modeling enzyme motion could clarify a binding interaction. It would leave long-term outcomes and treatment burden unresolved.",
+        "rosalind": "A workbench could match the US name Iwilfin to Ifinwil and flag different local labels. A license announcement cannot establish a launch date."
+      },
+      "references": [
+        ["Joint license announcement", "https://www.businesswire.com/news/home/20261217222663/en/US-WorldMeds-and-Tanner-Pharma-Enter-Exclusive-License-and-Supply-Agreement-for-IFINWIL-eflornithine-in-Australia-New-Zealand-and-Switzerland"],
+        ["Australia · approved indication", "https://www.tga.gov.au/resources/prescription-medicines-registrations/ifinwil-norgine-pty-ltd"],
+        ["FDA · pharmacology (PDF)", "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/215500s001lbl.pdf"],
+        ["FDA · external control", "https://www.fda.gov/drugs/cancer-approvals/fda-approves-eflornithine-adult-and-pediatric-patients-high-risk-neuroblastoma"],
+        ["Study 3b · registry", "https://clinicaltrials.gov/study/NCT02395666"],
+        ["Published comparison", "https://pubmed.ncbi.nlm.nih.gov/37883734/"],
+        ["MSK · vaccine trial", "https://www.mskcc.org/cancer-care/clinical-trials/23-198"]
+      ]
+    },
+    {
+      "id": "menarini-hk-innon",
+      "parties": "Menarini × HK inno.N",
+      "event_date": "2026-12-17",
+      "status": "Exclusive regional license",
+      "amount": "Up to €529.5M",
+      "title": "What the €530 million headline leaves out",
+      "terms": "Menarini secured registration and commercial rights to tegoprazan in 47 countries across Europe, Türkiye and selected CIS markets. HK inno.N’s Korean filing puts the entire €529.5 million ceiling in milestone payments. Net sales royalties are separate. The agreement took effect December 16, a day before the Korean announcement.",
+      "rationale": "HK inno.N already sells this reflux medicine in South Korea. Menarini says it still needs local approvals across its territory. Its rights run for 20 years from the first launch in each country.",
+      "competition": "In a Korean Phase 3 trial, eight-week healing rates for erosive esophagitis reached 98.9% in all three groups. Tegoprazan met the study’s noninferiority criterion against esomeprazole. Superiority remains unproven.",
+      "risk": "High healing rates on existing therapy leave little room to demonstrate additional benefit on that measure.",
+      "watch": "Watch for a filing in a named market and the indication regulators agree to review. A license covering 47 countries tells us little about rollout speed.",
+      "anatomy": {
+        "target": "The stomach’s acid pump exchanges hydrogen and potassium ions. Blocking the pump reduces acid secretion.",
+        "epitope": "Tegoprazan competes with potassium at the pump. This is a small-molecule interaction.",
+        "scaffold": "The drug is a small organic molecule. The agreement covers an existing medicine.",
+        "binder": "Tegoprazan itself binds reversibly. The pharmacology study describes that interaction independently of the clinical trial.",
+        "format": "Both drugs were taken orally in the trial. A different mechanism may matter more for some outcomes than for eight-week healing."
+      },
+      "tools": {
+        "rfd4": "RFD4 offers little insight into the comparative value of two marketed small molecules.",
+        "md": "A model could explore how pump movements affect binding. It could not predict a patient’s symptom improvement.",
+        "rosalind": "A review could reconcile the rounded press figure with the Korean filing and track each country’s launch. The individual payment triggers remain confidential."
+      },
+      "references": [
+        ["Menarini · rights by territory", "https://www.menarini.com/en-us/news/news-detail/hk-inno-n-and-menarini-group-sign-licensing-agreement-for-tegoprazan.html"],
+        ["Korean DART · payment terms", "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261217900104&dcmNo=11710530&eleId=0&offset=0&length=0&dtd=HTML"],
+        ["Phase 3 · healing at eight weeks", "https://pubmed.ncbi.nlm.nih.gov/30843245/"],
+        ["Pharmacology study", "https://pubmed.ncbi.nlm.nih.gov/29180359/"]
+      ]
+    },
+    {
+      "id": "boehringer-myrio",
+      "parties": "Boehringer × Myrio",
+      "event_date": "2026-12-17",
+      "status": "Discovery collaboration",
+      "amount": "Up to five programs",
+      "title": "How a tumor cell puts its internal proteins on display",
+      "terms": "Boehringer Ingelheim and Myrio Therapeutics announced up to five solid-tumor discovery programs. Myrio will receive an upfront payment and could earn development, regulatory and commercial milestones plus sales royalties. The companies withheld amounts and named no clinical candidate.",
+      "rationale": "Most antibodies cannot reach proteins inside a cell. Cells display fragments of some of those proteins on their surface. Boehringer wants to use Myrio’s human antibody platform to recognize those fragments.",
+      "competition": "Kimmtrak illustrates the principle in a subset of patients with uveal melanoma. It uses a T-cell receptor to recognize a displayed fragment. Myrio is pursuing antibodies, and the partners have disclosed no shared target.",
+      "risk": "The same fragment could appear on healthy cells. The relevant display protein can also differ from patient to patient.",
+      "watch": "A named target, eligible patient population and evidence on healthy tissues would clarify the opportunity.",
+      "anatomy": {
+        "target": "Human leukocyte antigen (HLA) molecules carry short protein fragments to the cell surface. Each displayed pair can act as a signal to the immune system.",
+        "epitope": "The exposed surface includes the fragment and its HLA carrier. The release gives no map of where an antibody would bind.",
+        "scaffold": "The partners describe human antibodies. They leave the final drug architecture open.",
+        "binder": "Myrio will contribute its ReD discovery platform. No individual binder or selectivity data accompanied the announcement.",
+        "format": "An antibody that recruits T cells would raise different safety questions from one acting alone. Neither format has been confirmed."
+      },
+      "tools": {
+        "rfd4": "RFD4 can illustrate possible protein shapes. A generated structure cannot establish which fragments a patient’s tumor displays.",
+        "md": "A simulation could illustrate movement of a displayed fragment. It cannot establish safety across healthy tissues.",
+        "rosalind": "A review could distinguish a precedent like Kimmtrak from evidence for a Myrio product. No registry can identify an undisclosed program with confidence."
+      },
+      "references": [
+        ["Myrio · collaboration terms", "https://www.myriotx.com/myrio-therapeutics-and-boehringer-ingelheim-collaborate/"],
+        ["EMA · Kimmtrak mechanism (PDF)", "https://www.ema.europa.eu/en/documents/product-information/kimmtrak-epar-product-information_en.pdf"]
+      ]
+    },
+    {
+      "id": "bayer-ribo",
+      "parties": "Bayer × Ribo",
+      "event_date": "2026-12-16",
+      "status": "Research license",
+      "amount": "€34M upfront and near term",
+      "title": "Two heart programs today, six more at Bayer’s option",
+      "terms": "Bayer and Ribo signed a global research and license agreement on December 15. The two initial programs carry €34 million in combined upfront and near-term payments, up to €1 billion in milestones and tiered royalties from single digits to low double digits. Bayer can opt into six more programs on similar terms.",
+      "rationale": "Small interfering RNA, or siRNA, can reduce production of a protein. Bayer wants that effect in heart muscle. Ribo’s experience delivering RNA to the liver leaves the heart delivery question open.",
+      "competition": "Bayer also teamed with Soufflé Therapeutics in January on a form of dilated cardiomyopathy. The partners here have named no specific disease or gene. There is no basis to assume the programs overlap.",
+      "risk": "An RNA drug may circulate in blood yet reach too few heart muscle cells to affect the disease.",
+      "watch": "Look for a named program and evidence of an effect in heart tissue. Exercising another option would answer a separate business question.",
+      "anatomy": {
+        "target": "siRNA recognizes a messenger RNA, the instruction a cell uses to make a protein. The target messages and disease pathways remain undisclosed.",
+        "epitope": "Recognition depends on matching RNA sequences. The partners describe no antibody epitope.",
+        "scaffold": "The partners describe RNA linked to a delivery component. Its precise structure remains private.",
+        "binder": "The RNA recognizes the message once inside a cell. What directs the drug to heart muscle is a separate question.",
+        "format": "The linked format aims to deliver a lasting effect. No duration of action or patient dosing interval has been established for these programs."
+      },
+      "tools": {
+        "rfd4": "RFD4 addresses protein design. The companies have given no reason to assume a protein carrier.",
+        "md": "A simulation might explain the motion of a disclosed conjugate. It cannot establish delivery throughout a human heart.",
+        "rosalind": "A workbench could keep the two active programs separate from the six options. Public records cannot divide the €34 million between upfront and later payments."
+      },
+      "references": [
+        ["Bayer · global agreement", "https://www.bayer.com/media/en-us/bayer-strengthens-cardiovascular-pipeline-through-collaboration-with-ribo/"],
+        ["Ribo · HKEX filing (PDF)", "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1216/2026121600037.pdf"],
+        ["Bayer · January collaboration", "https://www.bayer.com/media/en-us/bayer-and-souffle-therapeutics-announce-strategic-collaboration-to-advance-cell-specific-heart-targeted-sirna-therapy/"]
+      ]
+    },
+    {
+      "id": "harmony-neurelis",
+      "parties": "Harmony × Neurelis",
+      "event_date": "2026-12-16",
+      "status": "Acquisition signed",
+      "amount": "$585M at closing",
+      "title": "Harmony agrees to buy an epilepsy business",
+      "terms": "Harmony agreed to acquire Neurelis for $585 million in cash at closing, subject to adjustments. Up to $550 million more depends on milestones. A separate payment tied to sales after generic entry could take the total above $1.135 billion. The companies expect to close in the first quarter of 2027.",
+      "rationale": "Valtoco, a nasal diazepam spray for seizure clusters, would give Harmony a second commercial product alongside Wakix. Valtoco generated $311 million in net sales in 2025.",
+      "competition": "US labeling covers ages two and up for Valtoco and twelve and up for Nayzilam, a nasal midazolam spray. Age coverage alone cannot establish which works better where the labels overlap.",
+      "risk": "Generic competition could shorten the period in which sales count toward one of the largest payments.",
+      "watch": "If the deal closes, track cumulative sales and royalties. One $175 million milestone requires more than $3.7 billion in qualifying receipts before a third-party generic enters under the agreement’s terms.",
+      "anatomy": {
+        "target": "Diazepam enhances the inhibitory effect of GABA, a chemical signal that helps quiet nerve activity.",
+        "epitope": "It binds the benzodiazepine site on the GABA-A receptor, separate from where GABA binds.",
+        "scaffold": "The active drug is a small molecule delivered by a nasal spray device.",
+        "binder": "Diazepam supplies the receptor activity. The delivery device changes how someone can give it during a cluster.",
+        "format": "The nasal route is central to the product’s use as a rescue medicine. The published long-term study assessed safety without an active comparator."
+      },
+      "tools": {
+        "rfd4": "Protein generation is peripheral to a deal centered on a marketed formulation and distribution.",
+        "md": "Receptor motion may help explain diazepam’s effect. It says little about how reliably a caregiver can use the device.",
+        "rosalind": "A review could separate sales milestones from the post-generic payment. It cannot establish when a qualifying generic will enter."
+      },
+      "references": [
+        ["Harmony · agreement", "https://www.sec.gov/Archives/edgar/data/1802665/000110465926137591/hrmy-ex99d1.htm"],
+        ["SEC · payment conditions", "https://www.sec.gov/Archives/edgar/data/1802665/000110465926137591/hrmy-20261215x8k.htm"],
+        ["FDA · Valtoco (PDF)", "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/211635Orig1s012corrected_lbl.pdf"],
+        ["FDA · Nayzilam (PDF)", "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/211321s008lbl.pdf"],
+        ["Safety study · registry", "https://clinicaltrials.gov/study/NCT02721069"],
+        ["Published safety results", "https://pubmed.ncbi.nlm.nih.gov/34418086/"]
+      ]
+    }
+  ]
+}
