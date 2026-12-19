@@ -15,7 +15,7 @@
   <meta name="author" content="Tianjing Zhang">
   <link rel="stylesheet" href="styles.css?v=26068d03e3ba">
   <link rel="stylesheet" href="proposal.css?v=5cd11093100b">
-  <link rel="stylesheet" href="workspace-feature.css?v=f2dc537182d4">
+  <link rel="stylesheet" href="workspace-feature.css?v=66c1a1bf0d98">
   <script src="demo-motion.js?v=7bc2e5704e35" defer></script>
   <script src="site-music.js?v=e4abe060f899" defer></script>
   <script src="site-navigation.js?v=003acaef4bb0" defer></script>
@@ -136,50 +136,53 @@
       </section>
 
       <div class="features">
-        <section class="workspace-home" id="computer-science-workspace" aria-labelledby="cs-title">
-          <div>
-            <h2 id="cs-title"><a href="/computer-science/" class="workspace-home-cta">Computer Science<span aria-hidden="true">↗</span></a></h2>
-            <p class="workspace-home-description">I follow the vLLM, SGLang and Strata communities. My courses and labs trace a request from a GPU kernel to a Ray cluster.</p>
+        <section aria-labelledby="cs-title">
+          <header class="workspace-home" id="computer-science-workspace">
+            <div>
+              <h2 id="cs-title"><a href="/computer-science/" class="workspace-home-cta">Computer Science<span aria-hidden="true">↗</span></a></h2>
+              <p class="workspace-home-description">I follow the vLLM, SGLang and Strata communities. My courses and labs trace a request from a GPU kernel to a Ray cluster.</p>
+            </div>
+            <nav class="feature-links" aria-labelledby="cs-title">
+              <a href="/computer-science/#vllm">vLLM</a>
+              <a href="/computer-science/#course">SGLang</a>
+              <a href="/computer-science/#notes" aria-label="Computer Systems"><span class="nav-full">Computer&nbsp;</span>Systems</a>
+              <a href="/computer-science/#lab">Labs</a>
+            </nav>
+          </header>
+          <div class="lab-preview" id="kv-cache-lab">
+            <a class="workspace-home-image kv-chart" href="/computer-science/#lab/kv">
+              <span class="lab-meta"><span><span class="sr-only">Open the </span>KV cache lab <span aria-hidden="true">↗</span></span> <span>8,192 tokens</span></span>
+              <span id="cs-graphic">KV cache per request<span class="sr-only"> at 8,192 tokens for three attention configurations</span></span>
+              <span id="cs-values">
+                <span>MHA · 32</span><i aria-hidden="true"></i><span>4 GiB</span>
+                <span>GQA · 8</span><i aria-hidden="true"></i><span>1 GiB</span>
+                <span>MQA · 1</span><i aria-hidden="true"></i><span>128 MiB</span>
+              </span>
+              <span id="cs-settings">32 layers · 128 dim · BF16 · 32 query heads</span>
+            </a>
           </div>
-          <nav class="feature-links" aria-labelledby="cs-title">
-            <a href="/computer-science/#vllm">vLLM</a>
-            <a href="/computer-science/#course">SGLang</a>
-            <a href="/computer-science/#notes" aria-label="Computer Systems"><span class="nav-full">Computer&nbsp;</span>Systems</a>
-            <a href="/computer-science/#lab">Labs</a>
-          </nav>
         </section>
 
-        <section class="workspace-home" id="digital-biology-workspace" aria-labelledby="workspace-title">
-          <div>
-            <h2 id="workspace-title"><a href="/digital-biology/" class="workspace-home-cta">Digital Biology<span aria-hidden="true">↗</span></a></h2>
-            <p class="workspace-home-description">My weekly briefing covers AI drug discovery, drug pipelines and biotech investment. I also share studies on protein design and simulation.</p>
-          </div>
-          <nav class="feature-links" aria-labelledby="workspace-title">
-            <a href="/digital-biology/deals/">Deals</a>
-            <a class="workspace-link" href="/digital-biology/workspace/" aria-label="Open workspace"><span>Open&nbsp;</span>workspace</a>
-            <a href="/digital-biology/courses/">Courses</a>
-          </nav>
-        </section>
-
-        <div class="lab-preview" id="kv-cache-lab">
-          <a class="workspace-home-image kv-chart" href="/computer-science/#lab/kv">
-            <span class="lab-meta"><span><span class="sr-only">Open the </span>KV cache lab <span aria-hidden="true">↗</span></span> <span>8,192 tokens</span></span>
-            <span id="cs-graphic">KV cache per request<span class="sr-only"> at 8,192 tokens for three attention configurations</span></span>
-            <span id="cs-values">
-              <span>MHA · 32</span><i aria-hidden="true"></i><span>4 GiB</span>
-              <span>GQA · 8</span><i aria-hidden="true"></i><span>1 GiB</span>
-              <span>MQA · 1</span><i aria-hidden="true"></i><span>128 MiB</span>
-            </span>
-            <span id="cs-settings">32 layers · 128 dim · BF16 · 32 query heads</span>
+        <section aria-labelledby="workspace-title">
+          <header class="workspace-home" id="digital-biology-workspace">
+            <div>
+              <h2 id="workspace-title"><a href="/digital-biology/" class="workspace-home-cta">Digital Biology<span aria-hidden="true">↗</span></a></h2>
+              <p class="workspace-home-description">My weekly briefing covers AI drug discovery, drug pipelines and biotech investment. I also share studies on protein design and simulation.</p>
+            </div>
+            <nav class="feature-links" aria-labelledby="workspace-title">
+              <a href="/digital-biology/deals/">Deals</a>
+              <a class="workspace-link" href="/digital-biology/workspace/" aria-label="Open workspace"><span>Open&nbsp;</span>workspace</a>
+              <a href="/digital-biology/courses/">Courses</a>
+            </nav>
+          </header>
+          <a class="workspace-home-image" id="biology-weekly" href="/digital-biology/" hreflang="en" aria-label="Read Digital Biology Weekly">
+            <picture>
+              <source type="image/avif" srcset="assets/demos/weekly-cover-620.avif?v=bc15c5119c22 620w, assets/demos/weekly-cover-1032.avif?v=c0319303f915 1032w" sizes="(max-width: 760px) 94vw, (max-width: 1200px) 46vw, 510px">
+              <source type="image/webp" srcset="assets/demos/weekly-cover.webp?v=5dd827a03c7c">
+              <img src="assets/demos/weekly-cover.png?v=3023089f02f3" width="1032" height="434" decoding="async" alt="Digital Biology Weekly: One fold or many?">
+            </picture>
           </a>
-        </div>
-        <a class="workspace-home-image" id="biology-weekly" href="/digital-biology/" hreflang="en" aria-label="Read Digital Biology Weekly">
-          <picture>
-            <source type="image/avif" srcset="assets/demos/weekly-cover-620.avif?v=bc15c5119c22 620w, assets/demos/weekly-cover-1032.avif?v=c0319303f915 1032w" sizes="(max-width: 760px) 94vw, (max-width: 1200px) 46vw, 510px">
-            <source type="image/webp" srcset="assets/demos/weekly-cover.webp?v=5dd827a03c7c">
-            <img src="assets/demos/weekly-cover.png?v=3023089f02f3" width="1032" height="434" decoding="async" alt="Digital Biology Weekly: One fold or many?">
-          </picture>
-        </a>
+        </section>
       </div>
 
       <section class="section" id="about" aria-labelledby="about-heading">
