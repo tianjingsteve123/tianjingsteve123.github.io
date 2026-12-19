@@ -18,9 +18,9 @@ const series = [
 ];
 const lessonMap = new Map([...gpuLessons,...inferenceLessons].map(l => [l.id,l]));
 const groups = [
-  ['Deployment and GPU basics',['serve','warp','hbm','tensor']],
-  ['KV cache and attention',['kv','paged','radix','flash']],
-  ['Scheduling and performance',['batch','pd','tier','speculate','profile']]
+  ['GPU execution',['warp','hbm','tensor','flash','profile']],
+  ['KV memory',['kv','paged','radix','tier']],
+  ['Inference',['serve','batch','pd','speculate']]
 ];
 const order = groups.flatMap(g => g[1]);
 const chapterLink = id => `<a href="#notes/${id}">${esc(lessonMap.get(id).title)}&nbsp;→</a>`;
@@ -62,11 +62,15 @@ function renderLesson(id) {
   $('chapter').innerHTML = `<div class="kicker">Note ${pad(i+1)} / ${order.length}</div>
     <h1>${esc(lesson.title)}</h1><p class="lead">${esc(lesson.subtitle)}</p>
     ${id==='kv'?'<div class="sources"><a class="button" href="kv-cache/">Work through 128 KiB per token →</a></div>':''}
-    <p>${esc(lesson.concept)}</p>
+    <p class="reasoning">${esc(lesson.concept)}</p>
+    ${id==='profile'?'<div class="sources"><a href="#notes/map/3-0">Read a real Nsight timeline →</a><a href="#notes/map/3-1">Inspect STREAM results →</a></div>':''}
     <div class="sources">${src(lesson.refs)}</div>
     <a class="practice button" href="#lab/note-${id}">Practice in Labs →</a>
     <div class="turn row"><a href="#notes/${order[i-1]||'guides'}">← ${i?'Previous note':'All notes'}</a>
       <a href="#notes/${order[i+1]||'guides'}">${i+1<order.length?'Next note':'All notes'} →</a></div>`;
+  $('reader').querySelector('.back').href=locationOfStage('notes',id);
+  $('reader').querySelector('.back').textContent='← Computer Systems';
+  lessonExperiment($('chapter').querySelector('.lead'),id);
 }
 
 const paths={
@@ -101,53 +105,33 @@ function trackList(group){
       ${practiceLink(x.id,x.title)}</div>`).join('')}</div>
   </section>`;
 }
-function renderPaths(){
+let stopWorkflow=()=>{};
+function renderPaths(position){
   $('vllm').innerHTML=`<div class="heading">
     <div><div class="kicker">Inference systems · ${inferenceCourses.engine.length+inferenceCourses.ray.length} lessons</div><h1>vLLM &amp; Ray</h1></div>
-    <nav class="jump" aria-label="Course tracks"><a href="#vllm/engine">vLLM Engine</a><a href="#vllm/ray">Ray</a></nav>
+    <div class="counter" role="status">${units.filter(x=>x.group!=='advanced'&&read.has(x.id)).length} of 17 lessons complete</div>
     </div>
-    <div class="road">
-      <div><h2>From a single token to a cluster</h2>
-      <p>Trace the code behind a chat response. Then see how Ray routes requests across replicas. The Python exercises run on a CPU.</p>
-      <div class="actions"><a class="button" href="${(units.find(x=>x.group!=='advanced'&&!read.has(x.id))||units[0]).url}">${units.every(x=>x.group==='advanced'||read.has(x.id))?'Review the course':units.some(x=>x.group!=='advanced'&&read.has(x.id))?'Continue reading':'Start the course'} →</a>
-        <button type="button" id="notebook">Download notebook ↓</button>
-      </div>
-      </div>
-      <figure class="flowchart">
-        <svg viewBox="0 0 404 174" role="img" aria-label="Ray Serve routes requests to vLLM replicas. Each replica schedules work on its own GPUs.">
-          <g fill="none" stroke="#8ab8df" stroke-width="1.4">
-            <path d="M16 87H154V42H197M154 87V132H197M304 42H328M304 132H328"/>
-            <rect x="15" y="63" width="111" height="48" rx="5" fill="#223f61"/>
-            <rect x="197" y="18" width="107" height="48" rx="5" fill="#204675"/>
-            <rect x="197" y="108" width="107" height="48" rx="5" fill="#204675"/>
-          </g>
-          <g font-family="monospace" fill="#fff" font-size="15" text-anchor="middle">
-            <text x="71" y="92">Ray Serve</text><text x="250" y="47">vLLM</text><text x="250" y="137">vLLM</text>
-          </g>
-          <g fill="#79e1cb">
-            <circle cx="154" cy="87" r="4"/><path d="M187 37l10 5-10 5zm0 90l10 5-10 5z"/>
-            <rect x="328" y="18" width="26" height="22" rx="2"/><rect x="358" y="18" width="26" height="22" rx="2"/>
-            <rect x="328" y="44" width="26" height="22" rx="2"/><rect x="358" y="44" width="26" height="22" rx="2"/>
-            <rect x="328" y="108" width="26" height="22" rx="2"/><rect x="358" y="108" width="26" height="22" rx="2"/>
-            <rect x="328" y="134" width="26" height="22" rx="2"/><rect x="358" y="134" width="26" height="22" rx="2"/>
-          </g>
-        </svg>
-        <figcaption>Two replicas · Four GPUs each</figcaption>
-      </figure>
-    </div>${trackList('engine')}${trackList('ray')}`;
+    <div id="engineMap"></div>
+    <div class="flow-footer">
+      <a href="${(units.find(x=>x.group!=='advanced'&&!read.has(x.id))||units[0]).url}">${units.every(x=>x.group==='advanced'||read.has(x.id))?'Review the course':units.some(x=>x.group!=='advanced'&&read.has(x.id))?'Continue reading':'Start the course'} →</a>
+      <button type="button" id="notebook">Download Python notebook ↓</button>
+    </div>
+    <details class="course-index"><summary>All 10 vLLM lessons</summary>${trackList('engine')}</details>
+    <details class="course-index"><summary>All 7 Ray lessons</summary>${trackList('ray')}</details>`;
+  stopWorkflow=mountMap('vllm',$('engineMap'),position);
   $('notebook').onclick=downloadNotebook;
 }
 function renderUnit(el,x){
   const path=paths[x.group], list=trackItems(x.group);
   const prev=list[x.i-1], next=list[x.i+1];
-  const back='#'+path.page+'/'+x.group;
+  const back=locationOfStage(path.page,x.id);
   const readings=x.refs.filter(([,url])=>!url.startsWith('https://www.youtube.com/'));
   const films=x.refs.filter(([,url])=>url.startsWith('https://www.youtube.com/'));
   el.innerHTML=`<div class="lesson">
     <div class="row"><a class="back" href="${back}">← ${path.title}</a><span class="stamp">${x.i+1} / ${list.length}</span></div>
     <h1>${esc(x.title)}</h1><p class="lead">${esc(x.lead)}</p>
-    <div class="trace"><div class="kicker">${path.title} · ${path.version}</div>${esc(x.trace)}</div>
     ${x.body.map(p=>`<p>${esc(p)}</p>`).join('')}
+    <div class="trace"><div class="kicker">${path.title} · ${path.version}</div>${esc(x.trace)}</div>
     <h2>Read the source</h2><div class="sources">${src(readings)}</div>
     ${films.length?`<h2>Anyscale</h2><div class="sources">${src(films)}</div>`:''}
     ${x.id==='advanced-01'?'<a class="back" href="#vllm/ray-04">Deploy SGLang with Ray Serve →</a>':''}
@@ -156,8 +140,9 @@ function renderUnit(el,x){
       <label class="check"><input type="checkbox" id="unitDone" ${read.has(x.id)?'checked':''}>Lesson complete</label>
     </div><small id="readStatus" role="status">Progress stays in this browser.</small>
     <div class="row turn"><a href="${prev?.url||back}">← ${prev?'Previous lesson':'All lessons'}</a>
-      <a href="${next?.url||(x.group==='engine'?'#vllm/ray':back)}">${next?'Next lesson':x.group==='engine'?'Continue to Ray':'All lessons'} →</a></div>
+      <a href="${next?.url||(x.group==='engine'?'#vllm/map/2-0':back)}">${next?'Next lesson':x.group==='engine'?'Continue to Ray':'All lessons'} →</a></div>
     </div>`;
+  lessonExperiment(el.querySelector('.lead'),x.id);
   $('unitDone').onchange=e=>{
     if(e.target.checked) read.add(x.id);
     else read.delete(x.id);
@@ -563,6 +548,8 @@ for(const [name,fn] of [['kvForm',drawKV],['warpForm',drawWarp]]) {
 let routeNumber=0;
 function goTo(el){
   if(!el) return;
+  const folder=el.closest('details.course-index');
+  if(folder) folder.open=true;
   el.setAttribute('tabindex','-1');
   el.focus({preventScroll:true});
   el.scrollIntoView({block:'start'});
@@ -573,6 +560,7 @@ function startPage(){
 }
 const pages={daily:'Inference Daily',course:'SGLang',vllm:'vLLM & Ray',notes:'Computer Systems',lab:'Labs'};
 function route(){
+  stopWorkflow();
   const ticket=++routeNumber;
   let [page,id='',story]=location.hash.slice(1).split('/');
   if(!Object.hasOwn(pages,page)) page='daily';
@@ -597,7 +585,7 @@ function route(){
       renderUnit($('vllm'),unit);
       title=unit.title;
     } else {
-      renderPaths();
+      renderPaths(id==='map'?story:undefined);
       if(['ray','engine'].includes(id)) target=$('path-'+id);
     }
   }
@@ -610,6 +598,7 @@ function route(){
       title=unit.title;
     }else{
       $('advanced').innerHTML=trackList('advanced');
+      stopWorkflow=mountMap('course',$('sgMap'),id==='map'?story:undefined);
       target=id==='advanced'?$('path-advanced'):/^[0-5]$/.test(id)?$('episode'+id):null;
       document.querySelectorAll('.episode').forEach(el=>el.classList.toggle('focus',el===target));
     }
@@ -619,7 +608,10 @@ function route(){
     $('library').hidden=!!note;
     $('reader').hidden=!note;
     if(note){renderLesson(id);title=note.title;}
-    else target=['books','gpu','guides'].includes(id)?$(id):$('unit-'+id);
+    else {
+      stopWorkflow=mountMap('notes',$('notesMap'),id==='map'?story:undefined);
+      target=['books','gpu','guides'].includes(id)?$(id):$('unit-'+id);
+    }
   }
   if(page==='lab'){
     const calc=['kv','warp'].includes(id), exercise=exerciseMap.get(id);
@@ -636,6 +628,15 @@ function route(){
     }else if(exercise){renderExercise(exercise);title=exercise.title;}
     else labIndex(Object.hasOwn(tracks,id)?id:'');
   }
+  const from=returnToMap(story,page,id);
+  if(from){
+    const article=$(({lab:'exercise',notes:'reader',course:'sgDetail',vllm:'vllm'})[page]);
+    const back=article.querySelector('.back');
+    back.href=from.url;
+    back.textContent='← '+from.label;
+    const practice=article.querySelector('a.practice[href^="#lab/"]');
+    if(practice)practice.setAttribute('href',practice.hash+'/'+story);
+  }
   document.title=title+' | Tianjing Zhang';
   if(target) goTo(target);
   else startPage();
@@ -651,6 +652,7 @@ entry('Labs','KV cache calculator','#lab/kv','prefill memory transfer');
 entry('Labs','Warp access simulator','#lab/warp','memory stride sectors');
 entry('Computer Systems','Modern GPU Programming for ML Systems','#notes/gpu','mlc');
 entry('Courses','Ray on vLLM','#vllm/ray','Anyscale');
+entry('GPU evidence','Nsight timeline, STREAM and communication overlap','#notes/map/3-0','profile HBM H200 B300 NCCL');
 entry('Courses','Building SGLang from Scratch','#course');
 for(const u of units) entry(paths[u.group].title,u.title,u.url,[u.lead,...u.body,u.trace,...u.refs.map(r=>r[0])].join(' '));
 series.forEach((s,i)=>entry('SGLang',s[3],'#course/'+i,s[5]));

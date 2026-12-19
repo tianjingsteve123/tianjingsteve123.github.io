@@ -17,11 +17,17 @@
   <link rel="canonical" href="https://tianjingsteve123.github.io/computer-science/">
   <link rel="icon" href="../favicon.svg?v=0617cb65e856">
   <link rel="stylesheet" href="style.css?v=4dc4fafdf8c5">
+  <link rel="stylesheet" href="workflows.css?v=be9662d9b0f3">
+  <link rel="stylesheet" href="gpu-controls.css?v=cd7532dc39a7">
+  <script defer src="course-icons.js?v=251c83fe34db"></script>
+  <script defer src="gpu-controls.js?v=f082ff3bb8f5"></script>
+  <script defer src="experiments.js?v=d2b2760aea11"></script>
+  <script defer src="workflows.js?v=79967582d8b9"></script>
   <script defer src="lessons-gpu.js?v=332bdfe9d22c"></script>
-  <script defer src="lessons-infer.js?v=7bde169711c3"></script>
+  <script defer src="lessons-infer.js?v=1bbf6f75346f"></script>
   <script defer src="curriculum.js?v=7ad98182c25d"></script>
   <script defer src="inference.js?v=ee4ba4459a4c"></script>
-  <script defer src="app.js?v=b3fea7920a87"></script>
+  <script defer src="app.js?v=b4add4547102"></script>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -60,10 +66,11 @@
     <section id="course" hidden>
       <div id="sglang">
       <div class="heading">
-        <div><div class="kicker">SGLang course</div><h1>Building SGLang from Scratch</h1></div>
+        <div><div class="kicker">Inference systems · SGLang 1.0.0</div><h1>Building SGLang from Scratch</h1></div>
         <div class="counter" id="progress" role="status"></div>
       </div>
-      <p class="lead">Set up an inference server, trace a request from the tokenizer to the GPU, and use performance data to find bottlenecks.</p>
+      <div id="sgMap"></div>
+      <details class="course-index" id="originals"><summary>All six episodes &amp; four production lessons</summary>
       <div class="sources">
         <a href="#course/advanced">SGLang 1.0 lessons →</a>
         <a href="https://www.bilibili.com/video/BV1Dg4w6tExD/">Bilibili videos (in Chinese) ↗</a>
@@ -74,28 +81,36 @@
       <p class="meta">Six original episodes · 1 h 35 min 40 s · Four new lessons on SGLang 1.0</p>
       <div id="episodes"></div>
       <div id="advanced"></div>
+      </details>
       </div>
       <article id="sgDetail" hidden></article>
     </section>
     <section id="notes" hidden>
       <div id="library">
         <div class="heading">
-          <h1>Computer Systems</h1>
+          <div><div class="kicker">GPU architecture · Memory · Serving</div><h1>Computer Systems</h1></div>
           <nav class="jump" aria-label="Computer Systems topics">
-            <a href="#notes/gpu">GPU programming</a><a href="#notes/books">Books</a><a href="#notes/guides">13 notes</a>
+            <a href="#notes/guides">13 notes</a><a href="#notes/gpu">GPU book</a><a href="#notes/books">Reading list</a>
           </nav>
         </div>
+        <div id="notesMap"></div>
+        <details class="course-index" id="guides">
+          <summary>All 13 systems notes</summary>
+          <div class="sources"><a href="kv-cache/">Why one token takes 128 KiB of KV cache →</a></div>
+          <div id="noteIndex"></div>
+        </details>
         <section id="unit-systems-course" class="systems-course" aria-label="Computer systems course in Chinese">
           <div>
             <h2 lang="zh-CN"><a href="systems/">计算机体系课程</a></h2>
-            <p>40 lessons in Chinese, from Python and C to GPU clusters and LLM inference.</p>
+            <p>From a Python function call to GPU clusters and LLM inference.</p>
           </div>
           <div class="sources">
             <a class="button" href="systems/">Explore the course →</a>
             <a href="systems/#gpu">GPU diagrams</a>
           </div>
         </section>
-        <section id="gpu" class="feature">
+        <details class="course-index" id="gpu"><summary>Modern GPU Programming for ML Systems</summary>
+        <section class="feature">
           <div>
             <div class="kicker">MLC · Open textbook</div>
             <h2>Modern GPU Programming<br> for ML Systems</h2>
@@ -125,16 +140,13 @@
           </figure>
         </section>
         <div id="syllabus"></div>
-        <section id="books" class="collection">
+        </details>
+        <details class="course-index" id="books">
+          <summary>Books &amp; reading guides</summary>
           <h2>Five books on my shelf</h2>
           <p class="lead">Each title links to the original English edition or its author’s site. The lectures, companion materials and labs below are public. Some books require purchase.</p>
           <div id="shelf"></div>
-        </section>
-        <section id="guides" class="collection">
-          <h2>Systems notes</h2>
-          <div class="sources"><a href="kv-cache/">Interactive tutorial · Why one token takes 128 KiB of KV cache →</a></div>
-          <div id="noteIndex"></div>
-        </section>
+        </details>
       </div>
       <div id="reader" hidden>
         <a class="back" href="#notes/guides">← Computer Systems</a>

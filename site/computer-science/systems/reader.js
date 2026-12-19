@@ -80,6 +80,8 @@ $('#sections').addEventListener('click', event => {
   const id = event.target.closest('button')?.getAttribute('aria-controls');
   if (!id) return;
   const section = document.getElementById(id);
+  const group = section?.querySelector('details.topic-list');
+  if(group) group.open = true;
   section.tabIndex = -1;
   section.focus({preventScroll:true});
   section.scrollIntoView({block:'start'});
@@ -2070,7 +2072,24 @@ function mapText(value) {
   return value.normalize('NFKC').toLowerCase()
     .replace(/\b(infra|cs|cc|pp|code|osx)[-\s]*0*(\d+)\b/g, '$1$2#');
 }
-function renderMap(filter='all') {
+// The overview and each full lesson share the same frames and playback controls.
+const mapExamples = [
+  ['CS01','Python 输出','把 print(5) 接到管道，为什么读到的是 53 和 10？'],
+  ['INFRA-030','GPU 乘加','矩阵分块送进 Tensor Core 后，部分和存在哪里？'],
+  ['INFRA-032','推理请求','按下发送后，请求到哪一步才用上 GPU？'],
+  ['INFRA-023','多卡通信','跨机通信变慢，先查 GPU 互连还是网络？']
+];
+function showMapExample(id) {
+  const [selected,,question] = mapExamples.find(([key])=>key===id) || mapExamples[0];
+  releaseMotion?.();
+  current = lessonFor(selected);
+  $('#map-paths').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.value===selected)));
+  $('#map-demo').innerHTML = `<h2>${esc(question)}</h2>${tracePanel(current,diagramFor(selected))}
+    <div class="row"><a class="continue" href="#lesson/${selected}">进入本课 · ${esc(readingTitle(selected))} →</a>
+    <span class="field-hint">${current.minutes} 分钟</span></div>`;
+  mountTrace();
+}
+function renderMap(filter='all',example) {
   document.title='计算机体系课程 · Computer Systems';
   const overview = [['all','全部课程'],['base','基础全册']];
   const tabs = [...overview, ...groups, ['cases','系统设计题']];
@@ -2087,13 +2106,14 @@ function renderMap(filter='all') {
     return {key,title,intro,items};
   });
   const exercises = active === 'all' || active === 'cases' ? practiceCases() : [];
-  $('#reader').innerHTML = `<header class="hero">
+  $('#reader').innerHTML = `<header class="hero map-heading">
     <div class="breadcrumb"><a href="../#notes">Computer Systems</a> / 中文课程</div>
-    <h1>计算机体系课程</h1>
-    <p class="question">Python 打印一个整数时，屏幕接收的是哪个字节？从这几行程序出发，逐步读到 GPU 怎样搬运数据、推理服务怎样调度请求。</p>
-    <div class="row"><a href="#lesson/CS01" class="continue">从第一课开始 →</a>
-    <span class="field-hint">${data.lessons.length} 节课 · 每次约 15–20 分钟</span></div>
+    <div class="row"><h1>计算机体系课程</h1>
+    <a href="#map/all" id="all-topics">全部 ${data.lessons.length} 节课 ↓</a></div>
     </header>
+    <nav id="map-paths" aria-label="推演主题">${mapExamples.map(([id,label])=>
+      `<button type="button" value="${id}">${label}</button>`).join('')}</nav>
+    <section id="map-demo" aria-label="课程推演"></section>
     <a class="gpu-banner" href="#gpu"><svg width="80" height="46" viewBox="0 0 80 46" aria-hidden="true">
       <path d="M4 42L45 5H76V42Z" fill="#d5ede3"/><path d="M4 42L45 5H76" fill="none" stroke="currentColor" stroke-width="2.5"/>
       <path d="M28 20V42" stroke="#ad542e" stroke-dasharray="3 2"/><circle cx="28" cy="20" r="4" fill="#ad542e"/>
@@ -2117,7 +2137,25 @@ function renderMap(filter='all') {
       </div>
     </div>
     <div id="matches"></div>`;
+  showMapExample(example);
+  $('#map-paths').onclick = event=>{
+    const chosen=event.target.closest('button');
+    if(!chosen)return;
+    showMapExample(chosen.value);
+    history.replaceState(null,'','#map/'+active+'/'+chosen.value);
+    buildSectionNav();
+  };
   const query = $('#query');
+  $('#all-topics').onclick = event=>{
+    event.preventDefault();
+    query.value='';
+    if(active!=='all')location.hash='map/all';
+    else{
+      filterRows();
+      $('#map-tools').scrollIntoView({block:'start'});
+      query.focus({preventScroll:true});
+    }
+  };
   function filterRows() {
     const terms = mapText(query.value.trim()).split(/\s+/);
     const match = text => terms.every(term => text.includes(term));
@@ -2128,10 +2166,11 @@ function renderMap(filter='all') {
       count += results.length;
       const number = String(groups.findIndex(([k]) => k === key) + 1).padStart(2, '0');
       return `<section class="map-stage" id="group-${key}" data-nav="${title}">
-        <h2><span class="chapter-number">${number}</span>${title}<small>${results.length} 节</small></h2>
+        <details class="topic-list" ${terms.some(Boolean)||selected.length===1?'open':''}>
+        <summary><span class="chapter-number">${number}</span>${title}<small>${results.length} 节</small></summary>
         <p>${intro}</p>${results.map(l => `<article class="unit-card"><a href="#lesson/${esc(l.id)}">
         <span class="unit-code">${esc(l.id)}</span><h3>${esc(l.title)}</h3><span class="unit-state">${esc(l.minutes)} 分钟 →</span>
-        </a></article>`).join('')}</section>`;
+        </a></article>`).join('')}</details></section>`;
     }).join('');
     const cases = exercises.filter(c => match(mapText([c.title,c.id,c.question,'系统设计题'].join(' '))));
     $('#match-count').textContent = [count || !cases.length ? `${count} 节课` : '', cases.length ? `${cases.length} 道题` : ''].filter(Boolean).join(' · ');
@@ -2200,7 +2239,7 @@ function route() {
   gpuObserver?.disconnect();
   gpuObserver=null;
   current=null;
-  const [area,key] = location.hash.slice(1).split('/');
+  const [area,key,example] = location.hash.slice(1).split('/');
   const withinMap = area === 'map' && key && $('#map-tools');
   const priorQuery = withinMap ? $('#query').value : '';
   const nav=['gpu','library'].includes(area)?area:'map';
@@ -2214,7 +2253,7 @@ function route() {
   else if(area==='library') renderLibrary();
   else if(area==='lesson' && lessonFor(key))renderLesson(lessonFor(key));
   else {
-    renderMap(area==='map'?key:'all');
+    renderMap(area==='map'?key:'all',example);
     if (priorQuery) {
       $('#query').value = priorQuery;
       $('#query').oninput();

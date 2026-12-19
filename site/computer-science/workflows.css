@@ -1,0 +1,161 @@
+/* Inference reader: one active path, one worked example. */
+:is(#vllm,#course,#notes) { --pine:#09685f; --copper:#a94a16; --cool:#2758a3; --pale:#eef5f4; }
+:is(#vllm,#course,#notes) :is(h1,h2,h3,.kicker,.stamp,.counter,button) {letter-spacing:0}
+:is(#vllm,#course,#notes) .heading {margin-bottom:18px}
+:is(#vllm,#course,#notes) .heading h1 {font:600 38px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#172f3a}
+:is(#vllm,#course,#notes) .kicker {color:var(--pine);font-size:12px}
+:is(#vllm,#course,#notes) .heading .jump a {font-size:14px;font-weight:550}
+.workflow {margin-bottom:26px;container-type:inline-size}
+.workflow *,.inline-figure * {min-width:0}
+.lanes,.transport,.flow-footer,.flow-links,.flow-question {display:flex;align-items:center;flex-wrap:wrap}
+.lanes {border-bottom:1px solid #c7d7d7;gap:5px;padding-bottom:9px}
+.lanes button,.ex-knob button,.transport button {background:transparent;border:1px solid transparent;font-family:inherit;font-weight:550;line-height:1.4;color:#40555e;padding:8px 13px;border-radius:5px;min-height:40px;font-size:14px}
+.lanes button:hover,.transport button:hover,.ex-knob button:hover {border-color:#abc7c3;background:#f2f7f7}
+.lanes button[aria-pressed=true],.ex-knob button[aria-pressed=true] {color:#075c53;border-color:#639d96;background:#e3f2ee;font-weight:600}
+.flow-question,.flow-footer {justify-content:space-between;gap:10px;margin:20px 0 14px}
+.flow-question h2 {font:600 22px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#173338}
+.transport {gap:4px;flex-wrap:nowrap}
+.transport button,.flow-links a {display:inline-flex;align-items:center;justify-content:center}
+.transport button {padding:8px;min-width:40px;min-height:40px;color:var(--pine);border-color:#d0dfdf}
+.transport button:nth-child(2) {background:#09685f;color:white}
+.transport button:disabled {opacity:.38;cursor:default}
+.stations {display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:0;margin:10px 0 18px}
+.stations button {position:relative;border:0;border-radius:0;background:transparent;color:#38536a;display:grid;justify-items:center;row-gap:6px;padding:6px 0 10px}
+.stations button span {display:grid;place-items:center;position:relative;width:48px;height:48px;background:#edf2f6;color:#476683;border:1px solid #bbcdd8;border-radius:8px}
+.stations button span svg {width:25px;height:25px}
+.stations button.passed span {background:#e4f3ef;color:var(--pine);border-color:#79aba6}
+.stations button[aria-pressed=true] {color:var(--pine)}
+.stations button[aria-pressed=true] span {background:var(--pine);color:white;border-color:var(--pine);box-shadow:0 0 0 4px #d8ece7}
+.stations button[aria-pressed=true]:after {content:'';height:3px;position:absolute;bottom:-19px;background:var(--pine);width:60%}
+.stations button:hover span {border-color:var(--pine)}
+.stations b {font:600 14px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.stations i {position:absolute;pointer-events:none;display:flex;align-items:center;top:20px;left:calc(50% + 36px);width:calc(100% - 72px);height:20px;color:#95aeb5}
+.stations i:before {content:'';flex:1;border-top:1.5px solid currentColor;margin-right:-14px}
+.stations .passed i {color:var(--pine)}
+.stations button[aria-pressed=true] i {color:var(--copper)}
+@media(prefers-reduced-motion:no-preference){
+ .stations button[aria-pressed=true] i:after {content:'';width:9px;position:absolute;top:9px;height:3px;background:currentColor;animation:packet 2.6s linear infinite}
+ @keyframes packet {from{left:0}to{left:calc(100% - 10px)}}
+ .focus-stage .experiment {animation:reveal-work .23s ease-out}
+ @keyframes reveal-work {from{opacity:.5;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+}
+.focus-stage,.inline-figure {border-block:1px solid #cedddb;padding:24px 0}
+.focus-stage:has(.stage-copy) {display:grid;grid-template-columns:minmax(0, .87fr) minmax(0,1.13fr);gap:36px;align-items:center}
+.stage-label,.example-key {font:600 12px/1.5 var(--mono);color:#486364}
+.example-key {color:var(--copper)}
+.stage-copy h3 {font:500 29px/1.25 Georgia,serif;margin:10px 0;color:#14313c}
+.stage-copy p,#chapter .figure-reading,.figure-reading {color:#344d57;font-size:16px;line-height:1.7;max-width:56ch}
+.flow-links {gap:20px;margin:12px 0 0}
+.flow-links a {min-height:42px;gap:7px;font-size:14px;font-weight:600;color:var(--pine)}
+.flow-links a:first-child {background:var(--pine);color:white;padding:8px 15px;border-radius:5px}
+.flow-links a svg {width:16px}
+.flow-footer {margin:0 0 20px;font-size:14px}
+.flow-footer #notebook {color:var(--pine);font-size:14px}
+.experiment {padding:18px 24px;background:var(--pale);color:#17383f;border-radius:5px;font-variant-numeric:tabular-nums;container-type:inline-size}
+.ex-title {display:block;font-size:17px;line-height:1.4;margin:5px 0 0}
+.ex-chart {margin:15px 0 11px}
+.experiment output {display:block;color:#0c5a54;font:600 14px/1.5 var(--mono)}
+.ex-knob {display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin-top:16px;padding-top:12px;border-top:1px solid #cbdedb}
+.ex-knob b,.lane b,.plot-bars b {color:#486364;font:550 13px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.ex-knob b {margin-right:auto;padding:6px 6px 6px 0}
+.ex-knob button {font:550 13px/1.4 var(--mono);min-height:35px;padding:5px 9px;border-color:#bfd3d0;background:#fff}
+.ex-knob button[aria-pressed=true] {background:#0c665f;color:white}
+.tokens,.pipe,.lane,.plot-bars>div {display:flex;align-items:center;gap:5px}
+.tokens {flex:1;gap:3px}
+.tokens span,.pipe div {border:1px solid #cfdedc;background:#fff;flex:1;text-align:center;color:#36555e}
+.tokens span {padding:9px 0;font:600 13px/1.1 var(--mono);border-radius:3px}
+.tokens .on,.pipe .on {background:#0c7267;color:white;border-color:#0c7267}
+.tokens .cool,.pipe .cool {background:#3269aa;color:#fff;border-color:#3269aa}
+.tokens .warm,.pipe .warm {background:#f7dec6;color:#853608;border-color:#e0b695}
+.lane,.plot-bars>div {margin:6px 0}
+.lane b,.plot-bars b {width:67px}
+.sectors {display:grid;grid-template-columns:repeat(16,1fr);gap:4px}
+.sectors span {height:24px}
+.pipe {gap:3px}
+.pipe div {padding:14px 1px;border-radius:4px}
+.pipe div:has(~ div:nth-of-type(5)) {flex-grow:1.2}
+.pipe div:first-child,.pipe div:last-child {flex-grow:1}
+.pipe strong,.pipe small {display:block;line-height:1.35}
+.pipe strong {font:600 17px/1.5 var(--mono)}
+.pipe small {font-size:12px}
+.pipe svg {width:15px;color:var(--pine)}
+.plot-bars span {flex:1;display:flex;align-items:center}
+.plot-bars em {width:99px;text-align:right;font:500 13px/1.4 var(--mono)}
+.plot-bars meter {border:0;display:block;width:100%;height:20px;appearance:none;--bar:#167a6b;background:transparent}
+.plot-bars .warm {--bar:#b35620}
+.plot-bars .cool {--bar:#356ba8}
+.plot-bars meter::-webkit-meter-bar {background:#d8e6e3;border:none;border-radius:2px}
+.plot-bars meter::-webkit-meter-optimum-value {background:var(--bar)}
+.plot-bars meter::-moz-meter-bar {background:var(--bar)}
+.inline-figure {margin:18px 0 22px;padding:0 0 10px;border-top:0}
+.inline-figure .figure-reading {max-width:unset;margin:14px 0 6px}
+#chapter {border:none;background:transparent;padding:0}
+#chapter h1,.lesson h1 {font:650 32px/1.23 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:0}
+.contents {position:sticky;top:90px;max-height:calc(100vh - 110px);overflow:auto}
+.contents a span {flex:0 0 2ch;white-space:nowrap}
+.course-index {border-top:1px solid var(--line);padding:0;margin:0}
+.course-index>summary {padding:18px 0;font-weight:600;color:#274b74;cursor:pointer}
+.course-index[open] {padding-bottom:20px}
+.course-index .track {padding-top:16px}
+.course-index summary:hover {color:#075c53}
+#notes .systems-course {margin-block:0;border-bottom:none}
+@container(max-width:800px){
+ .focus-stage:has(.stage-copy) {grid-template-columns:1fr;gap:16px}
+ .stage-copy {display:contents}
+ .stage-copy h3 {font-size:24px;margin:0}
+ .focus-stage>.experiment {grid-row:3}
+ .stage-copy .flow-links {margin-top:0}
+ .stage-copy p {max-width:none}
+ .flow-question h2 {font-size:19px;flex:1}
+}
+@container(max-width:540px){
+ .lanes {display:grid;grid-template-columns:1fr 1fr}
+ .lanes button {line-height:1.25;padding:7px 3px;font-size:13px;border-color:#dbe4e4}
+ .lanes button:last-child:nth-child(odd) {grid-column:1 / -1}
+ #sgMap .lanes {grid-template-columns:repeat(3,1fr)}
+ #sgMap .lanes button:last-child {grid-column:auto}
+ .flow-question {gap:10px;margin-top:14px}
+ .flow-question h2 {font-size:17px}
+ .transport {gap:2px}
+ .transport button {min-width:33px;min-height:36px;padding:6px}
+ .transport svg {width:16px}
+ .stations i {left:calc(50% + 20px);width:calc(100% - 40px);top:13px}
+ .stations i svg {width:14px;min-width:12px}
+ .stations i:before {display:none}
+ .stations i {justify-content:center}
+ .stations button[aria-pressed=true] i:after {display:none}
+ .stations b {font-size:12px}
+ .stations span svg {width:18px!important}
+ .stations button span {height:34px;width:34px}
+ .stage-copy h3 {font-size:22px}
+ .stage-copy p {font-size:15px}
+ .stage-label {font-size:11px}
+ .focus-stage {padding:18px 0}
+ .experiment {padding:14px}
+}
+@container(max-width:400px){
+ .ex-knob b {width:100%}
+ .ex-knob button {font-size:12px;padding:6px 7px}
+ .pipe {gap:2px}
+ .pipe svg {width:9px}
+ .pipe small,.tokens span {font-size:11px}
+ .pipe strong {font-size:14px}
+ .lane {display:block}
+ .lane b {display:block;margin-bottom:4px}
+ .experiment output {font-size:13px}
+ .plot-bars b {width:50px}
+ .plot-bars em {width:90px;font-size:12px}
+}
+@container(max-width:290px){
+ .pipe:has(div:nth-of-type(5)) {gap:1px}
+ .pipe:has(div:nth-of-type(5)) svg {width:7px}
+ .pipe:has(div:nth-of-type(5)) small {font-size:10px}
+}
+@media(max-width:700px) {
+ :is(#vllm,#course,#notes) .heading h1,#chapter h1,.lesson h1 {font-size:27px}
+ :is(#vllm,#course,#notes) .heading {margin-bottom:12px;gap:5px}
+ :is(#vllm,#course,#notes) .heading .jump {gap:14px}
+ :is(#vllm,#course,#notes) .heading .jump a {min-height:32px;font-size:13px}
+ .inline-figure .experiment {padding:14px}
+ .course-index>summary {font-size:15px}
+}

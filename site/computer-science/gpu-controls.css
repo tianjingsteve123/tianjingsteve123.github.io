@@ -1,0 +1,44 @@
+.gpu-reader {--ink-g:#153942;--green-g:#05685e;--muted-g:#445e69;--line-g:#c9dbda;--mono-g:ui-monospace,monospace;container-type:inline-size;color:var(--ink-g);font-size:15px;line-height:1.5}
+.gpu-reader * {box-sizing:border-box;min-width:0;letter-spacing:0}
+.gr-tabs,.gr-knobs,.gr-refs {display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:16px 0}
+.gr-tabs button[aria-pressed=true] {background:#e5f4ef;color:#085d54;border-color:#26786d}
+.gpu-reader h3 {font:600 21px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0 0 6px}
+.gpu-reader .gr-source,.gpu-reader .gr-axis {display:block;font:12px/1.6 var(--mono-g);color:var(--muted-g)}
+.gr-chart {padding:20px;background:#f1f7f6;margin:15px 0;border-radius:5px}
+.gr-value,.gr-compare {font:500 22px/1.3 Georgia,serif}
+.gr-plot {margin:12px 0}
+.gr-series,.gr-timeline {display:flex;align-items:flex-end;height:136px;margin-bottom:6px;border-bottom:1px solid #adbfbf;background:repeating-linear-gradient(0deg,transparent,transparent calc(25% - 1px),#dce9e6 calc(25% - 1px),#dce9e6 25%)}
+.gr-series button,.gr-timeline button {border:0;display:flex;align-items:flex-end;background:transparent;flex:1;height:100%;padding:0 2px;border-radius:0;cursor:pointer}
+.gr-series button i {display:block;width:100%;background:#2c8279;border-radius:3px 3px 0 0}
+.gr-series button[aria-pressed=true] i,.gr-timeline button[aria-pressed=true] {background:#af5323}
+.gr-timeline {position:relative;height:60px;border:0}
+.gr-timeline button {position:absolute;justify-content:center;align-items:center;color:white;font:500 13px/1 var(--mono-g);background:#247e75}
+.gr-series button:hover i,.gr-timeline button:hover {background:#3a679e}
+.gr-row {display:grid;grid-template-columns:125px 1fr 104px;align-items:center;gap:12px;font-size:14px;margin:8px 0}
+.gr-row b,.gr-stats {font:550 13px/1.5 var(--mono-g)}
+.gr-row b {text-align:right}
+.gr-line {background:#d7e5e4;height:15px}
+.gr-line i {display:block;background:#226ea0;height:100%}
+.gr-row:nth-child(even) i {background:#1a7d6f}
+.gr-knobs {margin-bottom:0}
+.gr-knobs label {font:500 14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#234b51}
+.gr-knobs select {display:block;margin-top:4px;font-family:inherit;font-size:14px;line-height:1.3;max-width:100%;border-radius:5px}
+.gpu-reader p.gr-reading {font-size:15px;line-height:1.65;margin:10px 0 14px}
+.gr-refs a,.gr-tools a,.gr-tools summary {font-size:14px;color:var(--green-g);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.gr-tools {border-top:1px solid var(--line-g);padding-top:14px}
+.gr-tools pre {color:#173e43;background:#eff4f3;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.65 var(--mono-g);padding:12px}
+@container(max-width:470px){
+ .gr-chart {padding:13px}
+ .gr-series button {padding:0 1px}
+ .gr-timeline button {padding:0;font-size:11px}
+ .gr-value,.gr-compare {font-size:19px}
+ .gr-row {grid-template-columns:1fr 1fr;gap:4px;font-size:12px}
+ .gr-line {grid-column:1/-1;grid-row:2;height:10px}
+ .gr-stats,.gr-row b {font-size:12px}
+ .gr-knobs label,.gr-knobs select {width:100%}
+}
+@container(max-width:610px){
+ .sx .sx-nav button:last-child:nth-child(5){grid-column:1/-1}
+ .gr-tabs {gap:6px}
+ .gr-tabs button {padding:7px;font-size:12px}
+}
