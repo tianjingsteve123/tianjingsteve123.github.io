@@ -1351,12 +1351,18 @@ function mountTrace() {
     player.jump(Math.max(traceIndex,choice.pivot));
   });
   if(language)language.onclick=()=>{english=!english;player.jump(traceIndex,false);};
+  // A viewBox change also changes intrinsic height. Finish the current resize before repainting.
+  let resizeFrame=0;
   const sizeObserver=new ResizeObserver(()=>{
-    if(scene.isConnected&&scene.viewBox.baseVal.width!==(scene.clientWidth<460?360:560)) draw(traceIndex);
+    if(resizeFrame || scene.viewBox.baseVal.width===(scene.clientWidth<460?360:560)) return;
+    resizeFrame=requestAnimationFrame(()=>{
+      resizeFrame=0;
+      if(scene.isConnected && scene.viewBox.baseVal.width!==(scene.clientWidth<460?360:560)) draw(traceIndex);
+    });
   });
   sizeObserver.observe(scene);
   const cleanup=releaseMotion;
-  releaseMotion=()=>{sizeObserver.disconnect();cleanup();};
+  releaseMotion=()=>{sizeObserver.disconnect();cancelAnimationFrame(resizeFrame);cleanup();};
 }
 
 function guides(lesson) {
