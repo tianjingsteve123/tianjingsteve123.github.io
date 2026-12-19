@@ -8,9 +8,9 @@
     "estimated_minutes": 15,
     "pillar": "Agent Skills and NIM APIs",
     "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/nim-skills/boltz2-nim",
-    "content_sha256": "f0ca59af71cac626185ca35a3da6a0d9423e246a0f7476e550e889d37625c777",
+    "content_sha256": "7f3587ef9452301a87f6dc0b76659a45dff647a229ccbc2941482bc1af4252c2",
     "approval_status": "approved",
-    "href": "lessons/2026-12-19-f0ca59af71cac626.html",
+    "href": "lessons/2026-12-19-7f3587ef9452301a.html",
     "companions": {
       "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
     }
@@ -24,9 +24,9 @@
       "estimated_minutes": 15,
       "pillar": "Agent Skills and NIM APIs",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/nim-skills/boltz2-nim",
-      "content_sha256": "f0ca59af71cac626185ca35a3da6a0d9423e246a0f7476e550e889d37625c777",
+      "content_sha256": "7f3587ef9452301a87f6dc0b76659a45dff647a229ccbc2941482bc1af4252c2",
       "approval_status": "approved",
-      "href": "lessons/2026-12-19-f0ca59af71cac626.html",
+      "href": "lessons/2026-12-19-7f3587ef9452301a.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -84,9 +84,9 @@
       "estimated_minutes": 15,
       "pillar": "Training and Customization",
       "source_url": "https://github.com/NVIDIA-BioNeMo/boltz-cp",
-      "content_sha256": "55a5b66e9ddc4c5f957791c3d398b1f6e059dc7ad0eb43f58180ca25737bc00e",
+      "content_sha256": "d1a05804fabb2c9a5d145c0ea1ce6e37c61df631bb1109f7f37e111a827b0505",
       "approval_status": "approved",
-      "href": "lessons/2026-12-13-55a5b66e9ddc4c5f.html",
+      "href": "lessons/2026-12-13-d1a05804fabb2c9a.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -114,9 +114,9 @@
       "estimated_minutes": 15,
       "pillar": "Agent Skills and NIM APIs",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/nim-skills/openfold3-nim",
-      "content_sha256": "2a0d092b1c91ddb88d75364d53df95dc167a63120f9011df7990843fadaf6655",
+      "content_sha256": "664a16ffae6a68ff6524e21c9cc38ff188ffd07b2fad2c8dcbff6ac050594ff4",
       "approval_status": "approved",
-      "href": "lessons/2026-12-10-2a0d092b1c91ddb8.html",
+      "href": "lessons/2026-12-10-664a16ffae6a68ff.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -129,9 +129,9 @@
       "estimated_minutes": 15,
       "pillar": "Agent Skills and NIM APIs",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/nim-skills/boltz2-nim",
-      "content_sha256": "e90f45fb82a1c6ed356edd35805b0f7a16b5fbf0873306008c2e50eedef47f7e",
+      "content_sha256": "11e7536de6f1d59b6045d96d01825fc253c65e2a5bd464630cb5418e4b2fd7c2",
       "approval_status": "approved",
-      "href": "lessons/2026-12-09-e90f45fb82a1c6ed.html",
+      "href": "lessons/2026-12-09-11e7536de6f1d59b.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -204,9 +204,9 @@
       "estimated_minutes": 15,
       "pillar": "Agent Skills and NIM APIs",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/nim-skills/openfold3-nim",
-      "content_sha256": "c551ece2c58b20ccffab047f3026b690a6f672f35396156c18b1c91001d2fda0",
+      "content_sha256": "b721accbf9c889ab6c5b10d7acd446dd8cdc4676b53b7f16f10a9cf1c7355330",
       "approval_status": "approved",
-      "href": "lessons/2026-12-01-c551ece2c58b20cc.html",
+      "href": "lessons/2026-12-01-b721accbf9c889ab.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -219,9 +219,9 @@
       "estimated_minutes": 15,
       "pillar": "Agent Skills and NIM APIs",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/nim-skills/boltz2-nim",
-      "content_sha256": "182f167d1c44b6ddb12e03c22c981f8a96ea48a47c194ceecc2d75df80743718",
+      "content_sha256": "9be2bad9dc6e418054332b44435f44c1e87cfb6830dcc58caddab027c9b8e24d",
       "approval_status": "approved",
-      "href": "lessons/2026-11-30-182f167d1c44b6dd.html",
+      "href": "lessons/2026-11-30-9be2bad9dc6e4180.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -384,9 +384,9 @@
       "estimated_minutes": 15,
       "pillar": "Agent Skills and NIM APIs",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/nim-skills/openfold3-nim",
-      "content_sha256": "c566531fcf563d5402bad699049d359edaf9cf869cdfcb7b385858741488e365",
+      "content_sha256": "0a4323306cab65e66a7a979b4908a47a0a8b5466e206fdf000e95284d8f426e6",
       "approval_status": "approved",
-      "href": "lessons/2026-11-15-c566531fcf563d54.html",
+      "href": "lessons/2026-11-15-0a4323306cab65e6.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -414,9 +414,9 @@
       "estimated_minutes": 15,
       "pillar": "Agent Skills and NIM APIs",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/nim-skills/boltz2-nim",
-      "content_sha256": "9f445670431630c65f0d6be5176dc4686ddb468fcb4dc4162b24287d5e130423",
+      "content_sha256": "4c316d6c38279dbed0497be53f10df053fd1a9c4a7b8f94abeb074f8f8d3580a",
       "approval_status": "approved",
-      "href": "lessons/2026-11-13-9f445670431630c6.html",
+      "href": "lessons/2026-11-13-4c316d6c38279dbe.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -954,9 +954,9 @@
       "estimated_minutes": 15,
       "pillar": "Agent Skills and NIM APIs",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/nim-skills/openfold3-nim",
-      "content_sha256": "8f889c15008a7cbc7d9ab9762533c5c87e9938bfab06bff86650a80056b70b87",
+      "content_sha256": "69ac432d23d265f058eef604f4bdbcf21f6736d35d1b18c14902c0bce419a6e4",
       "approval_status": "approved",
-      "href": "lessons/2026-10-01-8f889c15008a7cbc.html",
+      "href": "lessons/2026-10-01-69ac432d23d265f0.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -969,9 +969,9 @@
       "estimated_minutes": 15,
       "pillar": "Agent Skills and NIM APIs",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/nim-skills/boltz2-nim",
-      "content_sha256": "620fb2bb46174119d66f78f23448878baed1244580bf4c05a317fbe12c94fdb4",
+      "content_sha256": "79168081a88f50c9688d1d4fd8e928327db74e50686321afb5e2ac757f01d4aa",
       "approval_status": "approved",
-      "href": "lessons/2026-09-30-620fb2bb46174119.html",
+      "href": "lessons/2026-09-30-79168081a88f50c9.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -1059,9 +1059,9 @@
       "estimated_minutes": 15,
       "pillar": "Agent Skills and NIM APIs",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/nim-skills/openfold3-nim",
-      "content_sha256": "41f606e552689ee244e971fc3a1df70f32de096f661e7b778d58e25a0ad2eded",
+      "content_sha256": "c4d41f781e19b3d6351077bdafce65fdad1e844d2fda6e287372d458c6cd43c9",
       "approval_status": "approved",
-      "href": "lessons/2026-09-22-41f606e552689ee2.html",
+      "href": "lessons/2026-09-22-c4d41f781e19b3d6.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -1284,9 +1284,9 @@
       "estimated_minutes": 15,
       "pillar": "Training and Customization",
       "source_url": "https://github.com/NVIDIA-BioNeMo/boltz-cp",
-      "content_sha256": "77782301ccb7bbe77489458ae897208f1ad1f5553901521955b8f5b293ffdcd7",
+      "content_sha256": "cb39804ff0637d8451137b4d95ade95304d5a9a2def0d245b543c5f924e5deb0",
       "approval_status": "approved",
-      "href": "lessons/2026-09-07-77782301ccb7bbe7.html",
+      "href": "lessons/2026-09-07-cb39804ff0637d84.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -1314,9 +1314,9 @@
       "estimated_minutes": 15,
       "pillar": "Agent Skills and NIM APIs",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/nim-skills/openfold3-nim",
-      "content_sha256": "1de42485ff2068bddc57710df1c6af397ace18144e06b1ea3dc9bbea846a08b4",
+      "content_sha256": "a5892271d7a2c9ed90282f5207377ef81c224e074621f502fe0e247c453b347c",
       "approval_status": "approved",
-      "href": "lessons/2026-09-04-1de42485ff2068bd.html",
+      "href": "lessons/2026-09-04-a5892271d7a2c9ed.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -1329,9 +1329,9 @@
       "estimated_minutes": 15,
       "pillar": "Agent Skills and NIM APIs",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/nim-skills/boltz2-nim",
-      "content_sha256": "d7dcc5917c10fc59a9f68baaad5028ca83158f9f0b593531024d77c29ace563d",
+      "content_sha256": "b836149e9dc91481c0b7541a9e2a992ab248dfc8ab17e880fd6a0a79b0222550",
       "approval_status": "approved",
-      "href": "lessons/2026-09-03-d7dcc5917c10fc59.html",
+      "href": "lessons/2026-09-03-b836149e9dc91481.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -1419,9 +1419,9 @@
       "estimated_minutes": 15,
       "pillar": "Agent Skills and NIM APIs",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/nim-skills/openfold3-nim",
-      "content_sha256": "e9304e962745c4a86ed1c3d1afe21a00a86f243dc298ec9474c3d85e865f39bc",
+      "content_sha256": "8d1bcc31f6fea50b35a788d2c293f511411ee40fc070b87b7e780670aa2ee062",
       "approval_status": "approved",
-      "href": "lessons/2026-08-26-e9304e962745c4a8.html",
+      "href": "lessons/2026-08-26-8d1bcc31f6fea50b.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -1434,9 +1434,9 @@
       "estimated_minutes": 15,
       "pillar": "Agent Skills and NIM APIs",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/nim-skills/boltz2-nim",
-      "content_sha256": "1c7e20f1b601716cc8df048588802dc401a9b350200e6ec1453caab033901b57",
+      "content_sha256": "fdf94555a85b76fc3e14e94287a4200cb6f2955d240322a0f810f10108159e07",
       "approval_status": "approved",
-      "href": "lessons/2026-08-25-1c7e20f1b601716c.html",
+      "href": "lessons/2026-08-25-fdf94555a85b76fc.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -1554,9 +1554,9 @@
       "estimated_minutes": 15,
       "pillar": "Agent Skills and NIM APIs",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/nim-skills/openfold3-nim",
-      "content_sha256": "7681bb974704a7971331b80035cd192ab45c7519ed0a62bc6bfe6a067218333a",
+      "content_sha256": "0914567b299c91848371da039c4bce692b23ff5df923ea746aabb020993f3bd2",
       "approval_status": "approved",
-      "href": "lessons/2026-08-17-7681bb974704a797.html",
+      "href": "lessons/2026-08-17-0914567b299c9184.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -1569,9 +1569,9 @@
       "estimated_minutes": 15,
       "pillar": "Agent Skills and NIM APIs",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/nim-skills/boltz2-nim",
-      "content_sha256": "1bc9025c14cf90ec5fe70dc4b4e454f731cf9682493f2605659d0c57baf866e9",
+      "content_sha256": "02d285d933426b6fa04a80830d43a5fb223be407ece3f8e4b4704505dccb3ab5",
       "approval_status": "approved",
-      "href": "lessons/2026-08-16-1bc9025c14cf90ec.html",
+      "href": "lessons/2026-08-16-02d285d933426b6f.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
