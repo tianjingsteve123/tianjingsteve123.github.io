@@ -8,9 +8,9 @@
     "estimated_minutes": 15,
     "pillar": "Agent Skills and NIM APIs",
     "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/nim-skills/boltz2-nim",
-    "content_sha256": "4607e604774168efadb339d5bee77450453d988dc8e21c410e7abb2ff6ab43af",
+    "content_sha256": "f0ca59af71cac626185ca35a3da6a0d9423e246a0f7476e550e889d37625c777",
     "approval_status": "approved",
-    "href": "lessons/2026-12-19-4607e604774168ef.html",
+    "href": "lessons/2026-12-19-f0ca59af71cac626.html",
     "companions": {
       "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
     }
@@ -24,9 +24,9 @@
       "estimated_minutes": 15,
       "pillar": "Agent Skills and NIM APIs",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/nim-skills/boltz2-nim",
-      "content_sha256": "4607e604774168efadb339d5bee77450453d988dc8e21c410e7abb2ff6ab43af",
+      "content_sha256": "f0ca59af71cac626185ca35a3da6a0d9423e246a0f7476e550e889d37625c777",
       "approval_status": "approved",
-      "href": "lessons/2026-12-19-4607e604774168ef.html",
+      "href": "lessons/2026-12-19-f0ca59af71cac626.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -39,9 +39,9 @@
       "estimated_minutes": 15,
       "pillar": "Models",
       "source_url": "https://github.com/NVIDIA/digital-biology-examples",
-      "content_sha256": "0dfff10dba99c343b01eb976e1391903534edaf8b6b546ec93c720c22db1bf3d",
+      "content_sha256": "1a1955538f7d330543aa0a1398daec120334f88b0624368d0e52c60437219b1e",
       "approval_status": "approved",
-      "href": "lessons/2026-12-18-0dfff10dba99c343.html",
+      "href": "lessons/2026-12-18-1a1955538f7d3305.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -54,9 +54,9 @@
       "estimated_minutes": 15,
       "pillar": "Training and Customization",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-recipes",
-      "content_sha256": "3e5732de9dd465ad74851c6644020cd2d37defb27146a29e6c06ded3e282d65b",
+      "content_sha256": "68278c8abadd3ee17da309b273d46b475f974c3344ffd3c1699d3c7212e12c8c",
       "approval_status": "approved",
-      "href": "lessons/2026-12-17-3e5732de9dd465ad.html",
+      "href": "lessons/2026-12-17-68278c8abadd3ee1.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -69,9 +69,9 @@
       "estimated_minutes": 15,
       "pillar": "Agent Toolkit and Workflows",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit",
-      "content_sha256": "1b793f859c09ae3c82d2671ac47eafa9fa80644e84e57904d76ec10fea946651",
+      "content_sha256": "a873a3764d6b2719839a026f2d28207948f91ce8bce079aa5e86ee5306a8517b",
       "approval_status": "approved",
-      "href": "lessons/2026-12-16-1b793f859c09ae3c.html",
+      "href": "lessons/2026-12-16-a873a3764d6b2719.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -84,9 +84,9 @@
       "estimated_minutes": 15,
       "pillar": "Training and Customization",
       "source_url": "https://github.com/NVIDIA-BioNeMo/boltz-cp",
-      "content_sha256": "25d75fd10ab4040b5bac8af612b3cf75eed0f2f0333891aedab6e8a22b2e3eac",
+      "content_sha256": "55a5b66e9ddc4c5f957791c3d398b1f6e059dc7ad0eb43f58180ca25737bc00e",
       "approval_status": "approved",
-      "href": "lessons/2026-12-13-25d75fd10ab4040b.html",
+      "href": "lessons/2026-12-13-55a5b66e9ddc4c5f.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -99,9 +99,9 @@
       "estimated_minutes": 16,
       "pillar": "Libraries and Tools",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/library-skills/cuEquivariance",
-      "content_sha256": "61dfad8dcfa54c59e0ec1222fd438965b31ed06414bf75631853053c9239b62d",
+      "content_sha256": "b946224e565ef40477ce4c83a7dd7ac77f06e19f4ca2bcea81b52bdf5054d364",
       "approval_status": "approved",
-      "href": "lessons/2026-12-12-61dfad8dcfa54c59.html",
+      "href": "lessons/2026-12-12-b946224e565ef404.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -114,9 +114,9 @@
       "estimated_minutes": 15,
       "pillar": "Agent Skills and NIM APIs",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/nim-skills/openfold3-nim",
-      "content_sha256": "4fca8a3bbde7c859f644eeb992483aad7ccbde6ebd37233cc9b29fbdb04c4940",
+      "content_sha256": "2a0d092b1c91ddb88d75364d53df95dc167a63120f9011df7990843fadaf6655",
       "approval_status": "approved",
-      "href": "lessons/2026-12-10-4fca8a3bbde7c859.html",
+      "href": "lessons/2026-12-10-2a0d092b1c91ddb8.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -129,9 +129,9 @@
       "estimated_minutes": 15,
       "pillar": "Agent Skills and NIM APIs",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/nim-skills/boltz2-nim",
-      "content_sha256": "8193176f5bcdc71ff417b73ce1928a08c9d37dba41da1891afb79423c6a01636",
+      "content_sha256": "e90f45fb82a1c6ed356edd35805b0f7a16b5fbf0873306008c2e50eedef47f7e",
       "approval_status": "approved",
-      "href": "lessons/2026-12-09-8193176f5bcdc71f.html",
+      "href": "lessons/2026-12-09-e90f45fb82a1c6ed.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -144,9 +144,9 @@
       "estimated_minutes": 15,
       "pillar": "Training and Customization",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-recipes/tree/v3.0.0/recipes/geneformer_native_te_mfsdp_fp8",
-      "content_sha256": "c714411880b88e7f4291ea3a99dc9e76d2471313e53b45acb353a12187f9ebd1",
+      "content_sha256": "2a12af74567f39bab787368de90fd57483ee7b6c54e10960767964bb36f436ea",
       "approval_status": "approved",
-      "href": "lessons/2026-12-08-c714411880b88e7f.html",
+      "href": "lessons/2026-12-08-2a12af74567f39ba.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -159,9 +159,9 @@
       "estimated_minutes": 15,
       "pillar": "Training and Customization",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-recipes/tree/v3.0.0/recipes/codonfm_native_te",
-      "content_sha256": "4cf6d24dd3c1b69d4693d67faf9896440a12a2fbc4badf73c50e8e7fb7b9a55b",
+      "content_sha256": "a947c73b56f0060c3e2b71009e0db8b47632de42a0ebce39739764851a857356",
       "approval_status": "approved",
-      "href": "lessons/2026-12-07-4cf6d24dd3c1b69d.html",
+      "href": "lessons/2026-12-07-a947c73b56f0060c.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -174,9 +174,9 @@
       "estimated_minutes": 15,
       "pillar": "Accelerated Genomics",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/blob/main/library-skills/parabricks/references/pbrun-deepvariant.md",
-      "content_sha256": "7fafeba62156b068d8574c47acb22a0c26b8af20cdc00b59b779b71afcf968e7",
+      "content_sha256": "3aff44a76da295b74274f09e40329656c5a6d2820cff1920c654240348dcce99",
       "approval_status": "approved",
-      "href": "lessons/2026-12-04-7fafeba62156b068.html",
+      "href": "lessons/2026-12-04-3aff44a76da295b7.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -189,9 +189,9 @@
       "estimated_minutes": 18,
       "pillar": "Agent Skills and Open Models",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/workflows/generative_protein_binder_design/complexa-binder-design",
-      "content_sha256": "e8eb4cd6f04415d506861f207a0508379ad4cfbec36af708361b8d7266cd00f7",
+      "content_sha256": "38b9cff0ee44fd5112aee0f007f99c077061b3c8ec6ffbee8c6c5c3704938a81",
       "approval_status": "approved",
-      "href": "lessons/2026-12-03-e8eb4cd6f04415d5.html",
+      "href": "lessons/2026-12-03-38b9cff0ee44fd51.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -204,9 +204,9 @@
       "estimated_minutes": 15,
       "pillar": "Agent Skills and NIM APIs",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/nim-skills/openfold3-nim",
-      "content_sha256": "8daced57bdd3034d5b589eb52680b763cd145c1434bc0cf09c59a95c0f784e07",
+      "content_sha256": "c551ece2c58b20ccffab047f3026b690a6f672f35396156c18b1c91001d2fda0",
       "approval_status": "approved",
-      "href": "lessons/2026-12-01-8daced57bdd3034d.html",
+      "href": "lessons/2026-12-01-c551ece2c58b20cc.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -219,9 +219,9 @@
       "estimated_minutes": 15,
       "pillar": "Agent Skills and NIM APIs",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/nim-skills/boltz2-nim",
-      "content_sha256": "e14e309e07f3ee401ffa4def2989f34759dff7ede30a527ad3a3bbda8b89bf0a",
+      "content_sha256": "182f167d1c44b6ddb12e03c22c981f8a96ea48a47c194ceecc2d75df80743718",
       "approval_status": "approved",
-      "href": "lessons/2026-11-30-e14e309e07f3ee40.html",
+      "href": "lessons/2026-11-30-182f167d1c44b6dd.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -234,9 +234,9 @@
       "estimated_minutes": 15,
       "pillar": "Training and Customization",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-recipes/tree/v3.0.0/recipes/geneformer_native_te_mfsdp_fp8",
-      "content_sha256": "185d351f93149a0b9678ffe4fa57ffa4629a3195f3b006ac07e1f0b0956d8fe6",
+      "content_sha256": "72783fd0d910a053a8e45a535a1e50ee03385749124330eb589d075703b6fe9e",
       "approval_status": "approved",
-      "href": "lessons/2026-11-29-185d351f93149a0b.html",
+      "href": "lessons/2026-11-29-72783fd0d910a053.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -249,9 +249,9 @@
       "estimated_minutes": 15,
       "pillar": "Training and Customization",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-recipes/tree/main/recipes/vit",
-      "content_sha256": "504107d676dab3992b421c3476de3542186b235478cc31016aaf6f7f469cc368",
+      "content_sha256": "6345913851a7bec9c0b2cde8f80d9ea9039d64dcafb9f51ed46bc12a73b24a55",
       "approval_status": "approved",
-      "href": "lessons/2026-11-27-504107d676dab399.html",
+      "href": "lessons/2026-11-27-6345913851a7bec9.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -264,9 +264,9 @@
       "estimated_minutes": 15,
       "pillar": "Training and Customization",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-recipes/tree/main/recipes/codonfm_ptl_te",
-      "content_sha256": "2a39f58bb20b20f12d3ce54c4df58ad39108321f95886289a05ea7c1f843b4a5",
+      "content_sha256": "a7972709b5e6e6f44aa36aa84994a388a658693fd78df0f44068608a144f37bc",
       "approval_status": "approved",
-      "href": "lessons/2026-11-26-2a39f58bb20b20f1.html",
+      "href": "lessons/2026-11-26-a7972709b5e6e6f4.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -279,9 +279,9 @@
       "estimated_minutes": 15,
       "pillar": "Training and Customization",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-recipes/tree/main/recipes/esm2_accelerate_te",
-      "content_sha256": "46ef37e435240c47e14b7945de32d126bda8a0b5049de54a4981b6ecad44eed0",
+      "content_sha256": "c3c89e438e2ffa96e63ee956b410a5d0a2962010a2747d6de488dba5cc86bc52",
       "approval_status": "approved",
-      "href": "lessons/2026-11-25-46ef37e435240c47.html",
+      "href": "lessons/2026-11-25-c3c89e438e2ffa96.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -294,9 +294,9 @@
       "estimated_minutes": 15,
       "pillar": "Training and Customization",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-recipes/tree/main/recipes/opengenome2_llama_native_te",
-      "content_sha256": "66e372584a99c6453d2f6f6b8de0bb3d48682ae85b7078a1447a048bbdc0a5e0",
+      "content_sha256": "267ebc2f591bcb18766c7950eeade85be77a3dc61d93506feb4a9ffb8ea31e1d",
       "approval_status": "approved",
-      "href": "lessons/2026-11-24-66e372584a99c645.html",
+      "href": "lessons/2026-11-24-267ebc2f591bcb18.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -309,9 +309,9 @@
       "estimated_minutes": 15,
       "pillar": "Training and Customization",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-recipes/tree/main/recipes/llama3_native_te",
-      "content_sha256": "11ffdd6051925a27c8791db7c2c7c1cef1c34f3b0df0fd32f87a314ec4fd95b3",
+      "content_sha256": "f31aa9785856f2c685a1394bed7cea62e0ff89d22718be18be573a5710f160a1",
       "approval_status": "approved",
-      "href": "lessons/2026-11-23-11ffdd6051925a27.html",
+      "href": "lessons/2026-11-23-f31aa9785856f2c6.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -324,9 +324,9 @@
       "estimated_minutes": 15,
       "pillar": "Training and Customization",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-recipes/tree/v3.0.0/recipes/geneformer_native_te_mfsdp_fp8",
-      "content_sha256": "4303e13f5265cd2faab1029058e2cb0c17e8691648e307e9d6f868c56b2a061a",
+      "content_sha256": "6bdc012292d7f5c46692e116d9896335bf6dfa8124517981f1b7b84c2e29eea1",
       "approval_status": "approved",
-      "href": "lessons/2026-11-20-4303e13f5265cd2f.html",
+      "href": "lessons/2026-11-20-6bdc012292d7f5c4.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -339,9 +339,9 @@
       "estimated_minutes": 14,
       "pillar": "Libraries and Tools",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/library-skills/nvMolKit",
-      "content_sha256": "b74156218756063b4cb7b73da98d7f7b5dfe56cc168aeb5d1a588df21b648c58",
+      "content_sha256": "db011db33377e7200f088c768df6c6a95e226dfdafca11b1db4c5bff6ecda2c6",
       "approval_status": "approved",
-      "href": "lessons/2026-11-19-b74156218756063b.html",
+      "href": "lessons/2026-11-19-db011db33377e720.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -354,9 +354,9 @@
       "estimated_minutes": 16,
       "pillar": "Libraries and Tools",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/library-skills/cuEquivariance",
-      "content_sha256": "2783334659ce15bc2e831f72534c03a7b4d0dc18e93616dc2bf9d8700027fab8",
+      "content_sha256": "f3f935571bc9ddf634f8519cce555f4b9c8e093ae21ab61c15827703e31fe8ab",
       "approval_status": "approved",
-      "href": "lessons/2026-11-18-2783334659ce15bc.html",
+      "href": "lessons/2026-11-18-f3f935571bc9ddf6.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -369,9 +369,9 @@
       "estimated_minutes": 18,
       "pillar": "Agent Skills and Open Models",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/workflows/generative_protein_binder_design/complexa-binder-design",
-      "content_sha256": "f1de52b07d30ba1a14d9298a3800a9a046fde5370598c7ad543ba1e2c8e9b143",
+      "content_sha256": "76f1afe64ea76669b74aaabea95de25ed0049f8d8a539773eb092aa9caba440a",
       "approval_status": "approved",
-      "href": "lessons/2026-11-17-f1de52b07d30ba1a.html",
+      "href": "lessons/2026-11-17-76f1afe64ea76669.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -384,9 +384,9 @@
       "estimated_minutes": 15,
       "pillar": "Agent Skills and NIM APIs",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/nim-skills/openfold3-nim",
-      "content_sha256": "cdcd44bdba4da726073fc3ab3abef2eb97fbdc973b15b3dfd7a65a7a148b92ef",
+      "content_sha256": "c566531fcf563d5402bad699049d359edaf9cf869cdfcb7b385858741488e365",
       "approval_status": "approved",
-      "href": "lessons/2026-11-15-cdcd44bdba4da726.html",
+      "href": "lessons/2026-11-15-c566531fcf563d54.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -399,9 +399,9 @@
       "estimated_minutes": 15,
       "pillar": "Training and Customization",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-recipes/tree/v3.0.0/recipes/geneformer_native_te_mfsdp_fp8",
-      "content_sha256": "e14526c53a493211960ada3bf46d0c4f4d333f255a0dd0aa8cc3d3bb34cf7841",
+      "content_sha256": "7557f27948f90ee8d57581ca9602d75a2c25aefa259dbbfa8d9b68b56e9458dd",
       "approval_status": "approved",
-      "href": "lessons/2026-11-14-e14526c53a493211.html",
+      "href": "lessons/2026-11-14-7557f27948f90ee8.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -414,9 +414,9 @@
       "estimated_minutes": 15,
       "pillar": "Agent Skills and NIM APIs",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/nim-skills/boltz2-nim",
-      "content_sha256": "557544963326fa0d56213019693c4a7a422d92515314ddabf004744ec53c5ba5",
+      "content_sha256": "9f445670431630c65f0d6be5176dc4686ddb468fcb4dc4162b24287d5e130423",
       "approval_status": "approved",
-      "href": "lessons/2026-11-13-557544963326fa0d.html",
+      "href": "lessons/2026-11-13-9f445670431630c6.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -429,9 +429,9 @@
       "estimated_minutes": 15,
       "pillar": "Training and Customization",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-recipes/tree/v3.0.0/recipes/codonfm_native_te",
-      "content_sha256": "74f6c88482909d8ee9dbc36f443d309802d105535cc2095e5397bbad8c2b3890",
+      "content_sha256": "ecf0a9ec3a3d22227395a57bbfdddb0924a44948a50a3660a8b90f8d5fba8edf",
       "approval_status": "approved",
-      "href": "lessons/2026-11-12-74f6c88482909d8e.html",
+      "href": "lessons/2026-11-12-ecf0a9ec3a3d2222.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -444,9 +444,9 @@
       "estimated_minutes": 15,
       "pillar": "Accelerated Genomics",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/blob/main/library-skills/parabricks/references/pbrun-deepvariant.md",
-      "content_sha256": "bd431432c175b545f806e66016f5affbf4120e4e97ab62ee94dd877e8d7daa24",
+      "content_sha256": "43cfd5c697a1a212b13845553d54720fa0ec017b25571a3733d614ba287d6f19",
       "approval_status": "approved",
-      "href": "lessons/2026-11-11-bd431432c175b545.html",
+      "href": "lessons/2026-11-11-43cfd5c697a1a212.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -459,9 +459,9 @@
       "estimated_minutes": 14,
       "pillar": "Training and Customization",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-recipes/tree/v3.0.0/recipes/esm2_accelerate_te",
-      "content_sha256": "43340d76a5cb9d13190ec8fb04715c6a4d0216e342c1c2651f032b9e6cb5f848",
+      "content_sha256": "4210b34eebb2cbca708d4563733431cd4e13b3e53d7a309aa98c077e635ce8c1",
       "approval_status": "approved",
-      "href": "lessons/2026-11-10-43340d76a5cb9d13.html",
+      "href": "lessons/2026-11-10-4210b34eebb2cbca.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -474,9 +474,9 @@
       "estimated_minutes": 14,
       "pillar": "Accelerated Genomics",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/library-skills/parabricks",
-      "content_sha256": "f152278a758359d5a81680e1dfa5373b7964b9d29e155c2c250bcf0b599bc685",
+      "content_sha256": "03f74b3b8f6c88b8a5b395147f17d45007d9f6c950a9c7e418b0a02102e73b0c",
       "approval_status": "approved",
-      "href": "lessons/2026-11-09-f152278a758359d5.html",
+      "href": "lessons/2026-11-09-03f74b3b8f6c88b8.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -489,9 +489,9 @@
       "estimated_minutes": 15,
       "pillar": "Training and Customization",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-recipes/tree/main/recipes/esm2_native_te",
-      "content_sha256": "ed3e21cc8128fe1f6ad381070bccb39f0da5ca7d289e0f3600074623a12c7da4",
+      "content_sha256": "f718259aa6193e77a0abdd9d76606073557e8f70560ff5d710bf84968206edac",
       "approval_status": "approved",
-      "href": "lessons/2026-11-08-ed3e21cc8128fe1f.html",
+      "href": "lessons/2026-11-08-f718259aa6193e77.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -504,9 +504,9 @@
       "estimated_minutes": 15,
       "pillar": "Libraries and Tools",
       "source_url": "https://docs.nvidia.com/clara/parabricks/latest/tool-reference/tools/starfusion",
-      "content_sha256": "3e8cab53a48e07b6fdce2dc8d4184582298add203a1c0e4f13c47ccceb93883d",
+      "content_sha256": "6738cf1c70b7c07156d14af6d5ada0f3a03c64c12efe9e0ced6f15b42e37e121",
       "approval_status": "approved",
-      "href": "lessons/2026-11-07-3e8cab53a48e07b6.html",
+      "href": "lessons/2026-11-07-6738cf1c70b7c071.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -519,9 +519,9 @@
       "estimated_minutes": 15,
       "pillar": "Libraries and Tools",
       "source_url": "https://docs.nvidia.com/clara/parabricks/latest/tool-reference/tools/somatic",
-      "content_sha256": "b178674f186983ea1fc0ee710681a87ef1357b130955e29a46675ac96fe5b99b",
+      "content_sha256": "de3cd6c800aaef1c8e6be5c40440dfcefc169773a89a8898251fba8e60f74396",
       "approval_status": "approved",
-      "href": "lessons/2026-11-06-b178674f186983ea.html",
+      "href": "lessons/2026-11-06-de3cd6c800aaef1c.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -534,9 +534,9 @@
       "estimated_minutes": 15,
       "pillar": "Libraries and Tools",
       "source_url": "https://docs.nvidia.com/clara/parabricks/latest/tool-reference/tools/rna_fq2bam",
-      "content_sha256": "85d59acb56032b8441d64ec15d6383343f1f3a16d857b590c6a73507057f5c49",
+      "content_sha256": "1da7b4086c2eda218ad682c4f7e1fa915ee834a3a3c9750b1cc7f7195fbe9877",
       "approval_status": "approved",
-      "href": "lessons/2026-11-05-85d59acb56032b84.html",
+      "href": "lessons/2026-11-05-1da7b4086c2eda21.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -549,9 +549,9 @@
       "estimated_minutes": 15,
       "pillar": "Libraries and Tools",
       "source_url": "https://docs.nvidia.com/clara/parabricks/latest/tool-reference/tools/prepon",
-      "content_sha256": "a7a9b73fe5db02d7347d9327bd1b1cd774dc924ea11cf6cf1842a2946105381f",
+      "content_sha256": "f8875e8541082001e0cd6b7c7398c309f99fee25af0cb0429e2827756e52b5b2",
       "approval_status": "approved",
-      "href": "lessons/2026-11-04-a7a9b73fe5db02d7.html",
+      "href": "lessons/2026-11-04-f8875e8541082001.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -564,9 +564,9 @@
       "estimated_minutes": 15,
       "pillar": "Libraries and Tools",
       "source_url": "https://docs.nvidia.com/clara/parabricks/latest/tool-reference/tools/postpon",
-      "content_sha256": "cd2fea16b454c607c8b01eafc46a53de579740c12647f4fe11b2ba4fb22dc25f",
+      "content_sha256": "1479cb758f4c51d0c0927ce98cbe967b032b41e1d8e0a99247c8bcac403558de",
       "approval_status": "approved",
-      "href": "lessons/2026-11-03-cd2fea16b454c607.html",
+      "href": "lessons/2026-11-03-1479cb758f4c51d0.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -579,9 +579,9 @@
       "estimated_minutes": 15,
       "pillar": "Libraries and Tools",
       "source_url": "https://docs.nvidia.com/clara/parabricks/latest/tool-reference/tools/pangenome_germline",
-      "content_sha256": "bdcc8445c8be1d7d4481e8e5f0b5df4e5e9532df8aeaeddc0554c19a5adc365e",
+      "content_sha256": "c04c59053fe91265b1db6361b3e2408f690b4cbd8d620dfd513f38b3149cb4ef",
       "approval_status": "approved",
-      "href": "lessons/2026-11-02-bdcc8445c8be1d7d.html",
+      "href": "lessons/2026-11-02-c04c59053fe91265.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -594,9 +594,9 @@
       "estimated_minutes": 15,
       "pillar": "Libraries and Tools",
       "source_url": "https://docs.nvidia.com/clara/parabricks/latest/tool-reference/tools/pacbio_germline",
-      "content_sha256": "9928b5639aefb12c2e55957b7c459d9ddec958827fafe9d17b15c1f8a28118df",
+      "content_sha256": "e5236a19b49f62ead44425005a2b6d92519b1d68e396fc565086127e750149ce",
       "approval_status": "approved",
-      "href": "lessons/2026-10-31-9928b5639aefb12c.html",
+      "href": "lessons/2026-10-31-e5236a19b49f62ea.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -609,9 +609,9 @@
       "estimated_minutes": 15,
       "pillar": "Libraries and Tools",
       "source_url": "https://docs.nvidia.com/clara/parabricks/latest/tool-reference/tools/ont_germline",
-      "content_sha256": "0d7af36b81fd1da5ed069de9ad49d78dfe9bcf12890183dead40a838d9689b87",
+      "content_sha256": "6166da97ac15b6f50525bb964f387e09fa3e9d3cdecfa20a4da608a16966cc11",
       "approval_status": "approved",
-      "href": "lessons/2026-10-30-0d7af36b81fd1da5.html",
+      "href": "lessons/2026-10-30-6166da97ac15b6f5.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -624,9 +624,9 @@
       "estimated_minutes": 15,
       "pillar": "Libraries and Tools",
       "source_url": "https://docs.nvidia.com/clara/parabricks/latest/tool-reference/tools/mutectcaller",
-      "content_sha256": "3d7b4141fa261b1914b28f69812c44a9fc95593533d635ec5817a27b682e519a",
+      "content_sha256": "e04da468bc01f5f81cb062b21764c2a2501a406977a0090976fff2bf110760cb",
       "approval_status": "approved",
-      "href": "lessons/2026-10-29-3d7b4141fa261b19.html",
+      "href": "lessons/2026-10-29-e04da468bc01f5f8.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -639,9 +639,9 @@
       "estimated_minutes": 15,
       "pillar": "Libraries and Tools",
       "source_url": "https://docs.nvidia.com/clara/parabricks/latest/tool-reference/tools/minimap2",
-      "content_sha256": "0f560654d46558f6c87f9584321c179157e85b353ef5a710249caa7199e2e031",
+      "content_sha256": "db7c329cbfc0a6b642287fdc73c69b2ca8dae4339d6c0853e752ba8d25426cdf",
       "approval_status": "approved",
-      "href": "lessons/2026-10-28-0f560654d46558f6.html",
+      "href": "lessons/2026-10-28-db7c329cbfc0a6b6.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -654,9 +654,9 @@
       "estimated_minutes": 15,
       "pillar": "Libraries and Tools",
       "source_url": "https://docs.nvidia.com/clara/parabricks/latest/tool-reference/tools/markdup",
-      "content_sha256": "7bd361497f6d28309067557646a37593897063f58db6bca7dc79e71b78c2aa91",
+      "content_sha256": "abe232965b425fff37f8ce53a00bdf92792a73a0f91f026e4c79f0831624c383",
       "approval_status": "approved",
-      "href": "lessons/2026-10-27-7bd361497f6d2830.html",
+      "href": "lessons/2026-10-27-abe232965b425fff.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -669,9 +669,9 @@
       "estimated_minutes": 15,
       "pillar": "Libraries and Tools",
       "source_url": "https://docs.nvidia.com/clara/parabricks/latest/tool-reference/tools/indexgvcf",
-      "content_sha256": "222d7c442a7f419ade3fd70d936fecf411634cecb0e03c219b707d2c24b7cfe7",
+      "content_sha256": "43f47367c498c35dba42e6f994e7bccc275d829672066ae6dd145ca2a8ec15f5",
       "approval_status": "approved",
-      "href": "lessons/2026-10-26-222d7c442a7f419a.html",
+      "href": "lessons/2026-10-26-43f47367c498c35d.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -684,9 +684,9 @@
       "estimated_minutes": 15,
       "pillar": "Libraries and Tools",
       "source_url": "https://docs.nvidia.com/clara/parabricks/latest/tool-reference/tools/haplotypecaller",
-      "content_sha256": "735125a61f9816988935457aa0ae9a4f2ce7ebd6a3fa3b51622762c6efcc690d",
+      "content_sha256": "0293058033f4a839bb31744c3268f78ba702e1a8ea0fc1df1aca4e6e068e572d",
       "approval_status": "approved",
-      "href": "lessons/2026-10-25-735125a61f981698.html",
+      "href": "lessons/2026-10-25-0293058033f4a839.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -699,9 +699,9 @@
       "estimated_minutes": 15,
       "pillar": "Libraries and Tools",
       "source_url": "https://docs.nvidia.com/clara/parabricks/latest/tool-reference/tools/giraffe",
-      "content_sha256": "98ec7a2d77ffeef3d31fb09b2db0aeff37d92a2fffb61bfe454497a6d8e97b75",
+      "content_sha256": "8ee374dd1cbac23c6d74ec462711b0a412d7912ee67a0b841ef0bf0561b0573c",
       "approval_status": "approved",
-      "href": "lessons/2026-10-24-98ec7a2d77ffeef3.html",
+      "href": "lessons/2026-10-24-8ee374dd1cbac23c.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -714,9 +714,9 @@
       "estimated_minutes": 15,
       "pillar": "Libraries and Tools",
       "source_url": "https://docs.nvidia.com/clara/parabricks/latest/tool-reference/tools/germline",
-      "content_sha256": "0416efffb5df1e77c01e723dfe2f9302800550c8fcfb543dd006617ce756afd3",
+      "content_sha256": "c1628f4e17f5c2bbaef0e012bdd1a9d116b3d0d14a709c569839d6e2c74617d8",
       "approval_status": "approved",
-      "href": "lessons/2026-10-23-0416efffb5df1e77.html",
+      "href": "lessons/2026-10-23-c1628f4e17f5c2bb.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -729,9 +729,9 @@
       "estimated_minutes": 15,
       "pillar": "Libraries and Tools",
       "source_url": "https://docs.nvidia.com/clara/parabricks/latest/tool-reference/tools/genotypegvcf",
-      "content_sha256": "c1bf38430c23b70b1b918bc09a3112ce9c2b0dc7c5a27b70c12c5ba2f68eb2ae",
+      "content_sha256": "31e1a908b4ec28c3151d80323ddc70baffc2e98624deadc5fde8f0f2930c034e",
       "approval_status": "approved",
-      "href": "lessons/2026-10-22-c1bf38430c23b70b.html",
+      "href": "lessons/2026-10-22-31e1a908b4ec28c3.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -744,9 +744,9 @@
       "estimated_minutes": 15,
       "pillar": "Libraries and Tools",
       "source_url": "https://docs.nvidia.com/clara/parabricks/latest/tool-reference/tools/fq2bam_meth",
-      "content_sha256": "06bbada27ce22d535e1ac159d3b1dc51f7d0fd0e1abf712b0c50ab6ec9adea90",
+      "content_sha256": "3eb5208449d41064a39207b6fe561d7daf41f8b593075b390777eded8c1e396c",
       "approval_status": "approved",
-      "href": "lessons/2026-10-21-06bbada27ce22d53.html",
+      "href": "lessons/2026-10-21-3eb5208449d41064.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -759,9 +759,9 @@
       "estimated_minutes": 15,
       "pillar": "Libraries and Tools",
       "source_url": "https://docs.nvidia.com/clara/parabricks/latest/tool-reference/tools/deepsomatic",
-      "content_sha256": "01df1fdce88058b714c6434274dfe3e4f8de84844362765cadfb321d70e97c09",
+      "content_sha256": "5bbd2525da84ef5e70d480bc7799d52fe52be36422b945ecc379c7ceed4e913d",
       "approval_status": "approved",
-      "href": "lessons/2026-10-19-01df1fdce88058b7.html",
+      "href": "lessons/2026-10-19-5bbd2525da84ef5e.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -774,9 +774,9 @@
       "estimated_minutes": 15,
       "pillar": "Libraries and Tools",
       "source_url": "https://docs.nvidia.com/clara/parabricks/latest/tool-reference/tools/dbsnp",
-      "content_sha256": "61812374d04b42dda2d62826cf008b5f03265cd5fddbebd699fdd855be2ab786",
+      "content_sha256": "5ca0a958dbd553334c6a45cc69284a6043943fdce7978e1fcf18009b9c441f22",
       "approval_status": "approved",
-      "href": "lessons/2026-10-18-61812374d04b42dd.html",
+      "href": "lessons/2026-10-18-5ca0a958dbd55333.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -789,9 +789,9 @@
       "estimated_minutes": 15,
       "pillar": "Libraries and Tools",
       "source_url": "https://docs.nvidia.com/clara/parabricks/latest/tool-reference/tools/bqsr",
-      "content_sha256": "8be422e83d8959edd70e0351026d5af6b0358ec624fb29423904e6820af14267",
+      "content_sha256": "e78a0afe2a13cbf3e61cdb93d8ae5d1b758b0028064bd32911802397fb38b4d3",
       "approval_status": "approved",
-      "href": "lessons/2026-10-16-8be422e83d8959ed.html",
+      "href": "lessons/2026-10-16-e78a0afe2a13cbf3.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -804,9 +804,9 @@
       "estimated_minutes": 15,
       "pillar": "Libraries and Tools",
       "source_url": "https://docs.nvidia.com/clara/parabricks/latest/tool-reference/tools/bamsort",
-      "content_sha256": "866f902c2fe9169d5eb44f706b98ed6e0c1618fb7943da546bdf3ad8e210faf8",
+      "content_sha256": "5250f652ebbca453872eb0c0d843751b5e02368116ea47725529a917b8417446",
       "approval_status": "approved",
-      "href": "lessons/2026-10-15-866f902c2fe9169d.html",
+      "href": "lessons/2026-10-15-5250f652ebbca453.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -819,9 +819,9 @@
       "estimated_minutes": 15,
       "pillar": "Libraries and Tools",
       "source_url": "https://docs.nvidia.com/clara/parabricks/latest/tool-reference/tools/bammetrics",
-      "content_sha256": "0972b54558d1cd6a7691b327d04acb65e7a0ef3a931fac1defee65b40fac169c",
+      "content_sha256": "be0658569c12f3ab881ae97c1f6f8c14b032c879292e0bd3506fe566be907934",
       "approval_status": "approved",
-      "href": "lessons/2026-10-14-0972b54558d1cd6a.html",
+      "href": "lessons/2026-10-14-be0658569c12f3ab.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -834,9 +834,9 @@
       "estimated_minutes": 15,
       "pillar": "Libraries and Tools",
       "source_url": "https://docs.nvidia.com/clara/parabricks/latest/tool-reference/tools/bam2fq",
-      "content_sha256": "93ac47fa2d94ebf0ac3a143579eba7f412dd2244bbb5fa262c2f959d175f769c",
+      "content_sha256": "edc708e04fa8dcbd8b30dc0a285126ff6924909eeb5ed0c7764a47b832a998c1",
       "approval_status": "approved",
-      "href": "lessons/2026-10-13-93ac47fa2d94ebf0.html",
+      "href": "lessons/2026-10-13-edc708e04fa8dcbd.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -849,9 +849,9 @@
       "estimated_minutes": 15,
       "pillar": "Libraries and Tools",
       "source_url": "https://docs.nvidia.com/clara/parabricks/latest/tool-reference/tools/applybqsr",
-      "content_sha256": "c1b2224f79136cb826c5d7dc764d9ad32cbface1c5ef37315d25cee5f61fecdc",
+      "content_sha256": "33f9f97db8398ecf07cf6dcaa808731f635380c66a90423e34b5e24767396588",
       "approval_status": "approved",
-      "href": "lessons/2026-10-12-c1b2224f79136cb8.html",
+      "href": "lessons/2026-10-12-33f9f97db8398ecf.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -864,9 +864,9 @@
       "estimated_minutes": 15,
       "pillar": "Optimized Inference and Deployment",
       "source_url": "https://build.nvidia.com/blueprints?label=BioNemo",
-      "content_sha256": "67e742e3dccf8dbf15bcaee26fb33a5cb5018f275bb6874997875d220ddb4af7",
+      "content_sha256": "356c96bb4ed424ff3535623dc99a0e64b92e764064c847d833b0c589d5777a69",
       "approval_status": "approved",
-      "href": "lessons/2026-10-10-67e742e3dccf8dbf.html",
+      "href": "lessons/2026-10-10-356c96bb4ed424ff.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -879,9 +879,9 @@
       "estimated_minutes": 15,
       "pillar": "Optimized Inference and Deployment",
       "source_url": "https://build.nvidia.com/blueprints?label=BioNemo",
-      "content_sha256": "c02dff5676fa08e93a9ce6c971c18507e05f17a78f4466bbce73fd0b5c787328",
+      "content_sha256": "dc20834ad11ef70aa7f2cd8da704f1d70a3aa22f0054cd72cb6f90f40c69e096",
       "approval_status": "approved",
-      "href": "lessons/2026-10-09-c02dff5676fa08e9.html",
+      "href": "lessons/2026-10-09-dc20834ad11ef70a.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -894,9 +894,9 @@
       "estimated_minutes": 15,
       "pillar": "Optimized Inference and Deployment",
       "source_url": "https://build.nvidia.com/blueprints?label=BioNemo",
-      "content_sha256": "de3c97c22885daf6ae79c46560ad22bb8cc06d0b07b4bc20dd6919f8c5facc5e",
+      "content_sha256": "8eafb0deb7c072690ff58ddc757e0b7ba6127748d62a0f6f3552e5b5fcdc8cfe",
       "approval_status": "approved",
-      "href": "lessons/2026-10-08-de3c97c22885daf6.html",
+      "href": "lessons/2026-10-08-8eafb0deb7c07269.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -909,9 +909,9 @@
       "estimated_minutes": 15,
       "pillar": "Agent Toolkit and Workflows",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit",
-      "content_sha256": "f8a5bf85252f584e5d1dc3485ace1adb7267b6e3d58f09d9fd2a433b4f807fb0",
+      "content_sha256": "c5f56be6ef5faaa9b3ee40c645f94799edb07e2acd380703cfe03e8dbc54ea24",
       "approval_status": "approved",
-      "href": "lessons/2026-10-05-f8a5bf85252f584e.html",
+      "href": "lessons/2026-10-05-c5f56be6ef5faaa9.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -924,9 +924,9 @@
       "estimated_minutes": 15,
       "pillar": "Accelerated Genomics",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/blob/main/library-skills/parabricks/references/pbrun-deepvariant.md",
-      "content_sha256": "7a6ee71056f50a7d8b8d04467d31ecb48335503e34d70a80cdfc4a271e3987a2",
+      "content_sha256": "76b78989cb10bb7f0c1fb469dc9a0b0f7f40cc35863ae82b4fb772e2a540fde7",
       "approval_status": "approved",
-      "href": "lessons/2026-10-04-7a6ee71056f50a7d.html",
+      "href": "lessons/2026-10-04-76b78989cb10bb7f.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -939,9 +939,9 @@
       "estimated_minutes": 18,
       "pillar": "Agent Skills and Open Models",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/workflows/generative_protein_binder_design/complexa-binder-design",
-      "content_sha256": "4b4914d5e4217bf1e6af79d0c966c4510ffa52efd37cae26a03e7c3827bfafd1",
+      "content_sha256": "e142dba0475c7b110290bf2938caedc934c15cd70006d2e86048b6cf6a0fba58",
       "approval_status": "approved",
-      "href": "lessons/2026-10-03-4b4914d5e4217bf1.html",
+      "href": "lessons/2026-10-03-e142dba0475c7b11.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -954,9 +954,9 @@
       "estimated_minutes": 15,
       "pillar": "Agent Skills and NIM APIs",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/nim-skills/openfold3-nim",
-      "content_sha256": "d26a16fdcd3f936307264eea984d2aa3e64c9f4803cf664a5149d75c6a44e1fc",
+      "content_sha256": "8f889c15008a7cbc7d9ab9762533c5c87e9938bfab06bff86650a80056b70b87",
       "approval_status": "approved",
-      "href": "lessons/2026-10-01-d26a16fdcd3f9363.html",
+      "href": "lessons/2026-10-01-8f889c15008a7cbc.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -969,9 +969,9 @@
       "estimated_minutes": 15,
       "pillar": "Agent Skills and NIM APIs",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/nim-skills/boltz2-nim",
-      "content_sha256": "c934f616bf87432269c2ce621e875f722ce0f9d42a57cd9ac21901517eb5db07",
+      "content_sha256": "620fb2bb46174119d66f78f23448878baed1244580bf4c05a317fbe12c94fdb4",
       "approval_status": "approved",
-      "href": "lessons/2026-09-30-c934f616bf874322.html",
+      "href": "lessons/2026-09-30-620fb2bb46174119.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -984,9 +984,9 @@
       "estimated_minutes": 15,
       "pillar": "Optimized Inference and Deployment",
       "source_url": "https://build.nvidia.com/meta/esm2-650m",
-      "content_sha256": "173fa9243de85c1e89b14339c2da7f95ccd53c891fb3187d91ea17c21e88c280",
+      "content_sha256": "731167b44485f2921421babeb75a08a702b7d3f08c6e8932ff2b6508eb74d08e",
       "approval_status": "approved",
-      "href": "lessons/2026-09-29-173fa9243de85c1e.html",
+      "href": "lessons/2026-09-29-731167b44485f292.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -999,9 +999,9 @@
       "estimated_minutes": 15,
       "pillar": "Training and Customization",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-recipes/tree/v3.0.0/recipes/codonfm_native_te",
-      "content_sha256": "30b718d4b33a1d742fd090eb7633d7885f8dd23561d4d4c68680ae20b4df8c3a",
+      "content_sha256": "16fae05ecec6ae56809e8d875a1c2e32f22ce95f21fe05b926797bdaee3faf95",
       "approval_status": "approved",
-      "href": "lessons/2026-09-28-30b718d4b33a1d74.html",
+      "href": "lessons/2026-09-28-16fae05ecec6ae56.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -1014,9 +1014,9 @@
       "estimated_minutes": 14,
       "pillar": "Training and Customization",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-recipes/tree/v3.0.0/recipes/esm2_accelerate_te",
-      "content_sha256": "3cd4bcba13806fcbe4aed275be4c069bfccb3390237fbfd27695f9829d05eb4d",
+      "content_sha256": "a8cb49217ec229196b26543417bb0fb716418cc08feaf7c0d9df3c7cb028d487",
       "approval_status": "approved",
-      "href": "lessons/2026-09-27-3cd4bcba13806fcb.html",
+      "href": "lessons/2026-09-27-a8cb49217ec22919.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -1029,9 +1029,9 @@
       "estimated_minutes": 15,
       "pillar": "Accelerated Genomics",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/blob/main/library-skills/parabricks/references/pbrun-deepvariant.md",
-      "content_sha256": "81e5d5998c5377ef1bc2824a85b215ff4b963c273aeb108f375ef4b05f5d0e4d",
+      "content_sha256": "513379fd90787704e0961717080ca31e30985ea543fb98f444d620d20f5a8e7f",
       "approval_status": "approved",
-      "href": "lessons/2026-09-25-81e5d5998c5377ef.html",
+      "href": "lessons/2026-09-25-513379fd90787704.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -1044,9 +1044,9 @@
       "estimated_minutes": 15,
       "pillar": "Optimized Inference and Deployment",
       "source_url": "https://build.nvidia.com/colabfold/msa-search",
-      "content_sha256": "7cd0a3e32b6a96ed451cde87f75d0f9e5fc33f4af8090c822c329c12f439d515",
+      "content_sha256": "804fd05b42097ba8fb97657d99ad2d51ad49ec7a8559caf14618375c8f124533",
       "approval_status": "approved",
-      "href": "lessons/2026-09-24-7cd0a3e32b6a96ed.html",
+      "href": "lessons/2026-09-24-804fd05b42097ba8.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -1059,9 +1059,9 @@
       "estimated_minutes": 15,
       "pillar": "Agent Skills and NIM APIs",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/nim-skills/openfold3-nim",
-      "content_sha256": "3e7e4e39c5bf125543af169bbd199561596e8abc4f8d26a4e9fe0f65b0f41640",
+      "content_sha256": "41f606e552689ee244e971fc3a1df70f32de096f661e7b778d58e25a0ad2eded",
       "approval_status": "approved",
-      "href": "lessons/2026-09-22-3e7e4e39c5bf1255.html",
+      "href": "lessons/2026-09-22-41f606e552689ee2.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -1074,9 +1074,9 @@
       "estimated_minutes": 14,
       "pillar": "Libraries and Tools",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/library-skills/nvMolKit",
-      "content_sha256": "b60c409d3a262b1657fb85c00056a15e7367b9afc28d7357bc02cd799c476fb6",
+      "content_sha256": "757236684cbfae56615490a596b4551bb72e75703410bf5c93f2c14b7e2768ab",
       "approval_status": "approved",
-      "href": "lessons/2026-09-21-b60c409d3a262b16.html",
+      "href": "lessons/2026-09-21-757236684cbfae56.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -1089,9 +1089,9 @@
       "estimated_minutes": 16,
       "pillar": "Libraries and Tools",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/library-skills/cuEquivariance",
-      "content_sha256": "c4a032e40f5d3dc372a8c102c46106cc0fe57586efb06e1de842ca05e0c1a612",
+      "content_sha256": "5c5af6ddc8d081257b231e528213f2f6021c38d07b96e07f4785fb0ed40aaced",
       "approval_status": "approved",
-      "href": "lessons/2026-09-20-c4a032e40f5d3dc3.html",
+      "href": "lessons/2026-09-20-5c5af6ddc8d08125.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -1104,9 +1104,9 @@
       "estimated_minutes": 14,
       "pillar": "Libraries and Tools",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/library-skills/nvMolKit",
-      "content_sha256": "cfc226557270318965ce90512627caf5d59399cfc48cc56fad2700927c375856",
+      "content_sha256": "6c41855deecc0c73b2943e69ef5155be2abb57d7b7fa0bf7793a1ba4efe3e2e7",
       "approval_status": "approved",
-      "href": "lessons/2026-09-19-cfc2265572703189.html",
+      "href": "lessons/2026-09-19-6c41855deecc0c73.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -1119,9 +1119,9 @@
       "estimated_minutes": 16,
       "pillar": "Libraries and Tools",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/library-skills/cuEquivariance",
-      "content_sha256": "723d9c86a52db634e8b34f29bb02037db87fa266c28afc1dad864333fb9c7040",
+      "content_sha256": "318c023a5b4614079fdc97091c7fa4761efcebffc94e7112a7cc1c2f65a7f501",
       "approval_status": "approved",
-      "href": "lessons/2026-09-18-723d9c86a52db634.html",
+      "href": "lessons/2026-09-18-318c023a5b461407.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -1134,9 +1134,9 @@
       "estimated_minutes": 14,
       "pillar": "Libraries and Tools",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/library-skills/nvMolKit",
-      "content_sha256": "fdab9c4c9a2dcef0b696911aca3a8ec370ed3bd2ff8071168e31a2feae2a062b",
+      "content_sha256": "872591dc67d4683aac335286c72971479b89e34e0c70ac0011b9e9d68eea924a",
       "approval_status": "approved",
-      "href": "lessons/2026-09-17-fdab9c4c9a2dcef0.html",
+      "href": "lessons/2026-09-17-872591dc67d4683a.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -1149,9 +1149,9 @@
       "estimated_minutes": 16,
       "pillar": "Libraries and Tools",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/library-skills/cuEquivariance",
-      "content_sha256": "5e86f1a57cb41f453ab2a61f900cd0cf60faae8fe35ddfac792601f6c05f97f3",
+      "content_sha256": "695e79b4b3c6d64f84bc2794481c24f202866f4d565625bd07753aa00721a9e9",
       "approval_status": "approved",
-      "href": "lessons/2026-09-16-5e86f1a57cb41f45.html",
+      "href": "lessons/2026-09-16-695e79b4b3c6d64f.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -1164,9 +1164,9 @@
       "estimated_minutes": 14,
       "pillar": "Libraries and Tools",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/library-skills/nvMolKit",
-      "content_sha256": "cf233bf8ee0dc088b8a435113e1a7ccbe452eadd99c4e97e221f8d843d982731",
+      "content_sha256": "4778a0e684a7b9f6a785a2346efca422bf6a9f82297671018ab98c4746a200dd",
       "approval_status": "approved",
-      "href": "lessons/2026-09-15-cf233bf8ee0dc088.html",
+      "href": "lessons/2026-09-15-4778a0e684a7b9f6.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -1179,9 +1179,9 @@
       "estimated_minutes": 16,
       "pillar": "Libraries and Tools",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/library-skills/cuEquivariance",
-      "content_sha256": "6794fc84b9aefb8805cfff2540d61a85a8e4f84cf04db32a4a2546e73f43d158",
+      "content_sha256": "39f9df93edc1ed6c6e485158696ec208dc01889817cebe5f567520397f3e77b7",
       "approval_status": "approved",
-      "href": "lessons/2026-09-14-6794fc84b9aefb88.html",
+      "href": "lessons/2026-09-14-39f9df93edc1ed6c.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -1194,9 +1194,9 @@
       "estimated_minutes": 14,
       "pillar": "Libraries and Tools",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/library-skills/nvMolKit",
-      "content_sha256": "478391cbe186630986ac9a9c0e5e43376b73cafceb8ceebc3c06d50b78858a6b",
+      "content_sha256": "5a9c7fec66d55ee83b4f8d73a5e5e4bb94ae9b817daef59b5a50e66f1577078b",
       "approval_status": "approved",
-      "href": "lessons/2026-09-13-478391cbe1866309.html",
+      "href": "lessons/2026-09-13-5a9c7fec66d55ee8.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -1209,9 +1209,9 @@
       "estimated_minutes": 15,
       "pillar": "Models",
       "source_url": "https://github.com/NVIDIA/digital-biology-examples",
-      "content_sha256": "4a598ed89b2ae29750b9997a6ffd214755dd93b46cd5674480c24f1452985db3",
+      "content_sha256": "21fa72b960dcaeaae6025551dc438c17355e4cd76d12fb88e51a4818783fcd85",
       "approval_status": "approved",
-      "href": "lessons/2026-09-12-4a598ed89b2ae297.html",
+      "href": "lessons/2026-09-12-21fa72b960dcaeaa.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -1224,9 +1224,9 @@
       "estimated_minutes": 15,
       "pillar": "Training and Customization",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-recipes",
-      "content_sha256": "8bcc0a17d822496f866c6655a13cf47711e96e1a431531b8423eca64a98e7ccc",
+      "content_sha256": "d014899f30271befce0e2ee1fb27249c18cd38d6b0b5f4de3ff2b7d4c2769c65",
       "approval_status": "approved",
-      "href": "lessons/2026-09-11-8bcc0a17d822496f.html",
+      "href": "lessons/2026-09-11-d014899f30271bef.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -1239,9 +1239,9 @@
       "estimated_minutes": 15,
       "pillar": "Agent Toolkit and Workflows",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit",
-      "content_sha256": "55f4faf9183c268b7935166cdf2288e52ed17d7dd5c2b1bfc8a6c9bba6c3450d",
+      "content_sha256": "9d5e6e3e9c59c765e1356b06a22126fc7a926b05cf512b697663ef962832232d",
       "approval_status": "approved",
-      "href": "lessons/2026-09-10-55f4faf9183c268b.html",
+      "href": "lessons/2026-09-10-9d5e6e3e9c59c765.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -1254,9 +1254,9 @@
       "estimated_minutes": 14,
       "pillar": "Libraries and Tools",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/library-skills/nvMolKit",
-      "content_sha256": "1e9f347831e5089b724e649af936f9a1074259a72dc44340d099b543d9b0367b",
+      "content_sha256": "d02bdcf53fe1624525464ee333a59bc3c28e6cef559914e44b1f1644f4946538",
       "approval_status": "approved",
-      "href": "lessons/2026-09-09-1e9f347831e5089b.html",
+      "href": "lessons/2026-09-09-d02bdcf53fe16245.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -1269,9 +1269,9 @@
       "estimated_minutes": 16,
       "pillar": "Libraries and Tools",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/library-skills/cuEquivariance",
-      "content_sha256": "647277d531a3a258589668ea10dde51601e7377b9508aa20bffa4bdbd4afbdb6",
+      "content_sha256": "204131fdc5bcc074c00c902a4a7d4d893f6132e78f640617496390f45cd30893",
       "approval_status": "approved",
-      "href": "lessons/2026-09-08-647277d531a3a258.html",
+      "href": "lessons/2026-09-08-204131fdc5bcc074.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -1284,9 +1284,9 @@
       "estimated_minutes": 15,
       "pillar": "Training and Customization",
       "source_url": "https://github.com/NVIDIA-BioNeMo/boltz-cp",
-      "content_sha256": "9a6d2488c00814b25b4512f2907df0b16f86baaaae180e07210ba5579f3155da",
+      "content_sha256": "77782301ccb7bbe77489458ae897208f1ad1f5553901521955b8f5b293ffdcd7",
       "approval_status": "approved",
-      "href": "lessons/2026-09-07-9a6d2488c00814b2.html",
+      "href": "lessons/2026-09-07-77782301ccb7bbe7.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -1299,9 +1299,9 @@
       "estimated_minutes": 16,
       "pillar": "Libraries and Tools",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/library-skills/cuEquivariance",
-      "content_sha256": "3de1a8baacf1d6a3c859379b21483402f7cffed17f5ee411bd203ec6e70d72fb",
+      "content_sha256": "f0f8cabdc7e30bf28e14d9069130a82b9781b78fde61d8cb69f2c7312c9bdcb3",
       "approval_status": "approved",
-      "href": "lessons/2026-09-06-3de1a8baacf1d6a3.html",
+      "href": "lessons/2026-09-06-f0f8cabdc7e30bf2.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -1314,9 +1314,9 @@
       "estimated_minutes": 15,
       "pillar": "Agent Skills and NIM APIs",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/nim-skills/openfold3-nim",
-      "content_sha256": "b4074ada1c21e0a795eff361d9c6ac8f418b7767ec64d1b1105b18fb4de655b3",
+      "content_sha256": "1de42485ff2068bddc57710df1c6af397ace18144e06b1ea3dc9bbea846a08b4",
       "approval_status": "approved",
-      "href": "lessons/2026-09-04-b4074ada1c21e0a7.html",
+      "href": "lessons/2026-09-04-1de42485ff2068bd.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -1329,9 +1329,9 @@
       "estimated_minutes": 15,
       "pillar": "Agent Skills and NIM APIs",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/nim-skills/boltz2-nim",
-      "content_sha256": "198dfbbd4f5a838980c2999e9aa882774b45ddee9393493b5a966c62fb0524fb",
+      "content_sha256": "d7dcc5917c10fc59a9f68baaad5028ca83158f9f0b593531024d77c29ace563d",
       "approval_status": "approved",
-      "href": "lessons/2026-09-03-198dfbbd4f5a8389.html",
+      "href": "lessons/2026-09-03-d7dcc5917c10fc59.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -1344,9 +1344,9 @@
       "estimated_minutes": 15,
       "pillar": "Training and Customization",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-recipes/tree/v3.0.0/recipes/geneformer_native_te_mfsdp_fp8",
-      "content_sha256": "d3650442bf62c53a230f41e2b7d11c377bd017066bcb29abc387fef6bda9856e",
+      "content_sha256": "5d9366475a9f981f404c7bb6bd5bede318b7ed3838695471e0150680acbbdfa1",
       "approval_status": "approved",
-      "href": "lessons/2026-09-02-d3650442bf62c53a.html",
+      "href": "lessons/2026-09-02-5d9366475a9f981f.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -1359,9 +1359,9 @@
       "estimated_minutes": 15,
       "pillar": "Training and Customization",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-recipes/tree/v3.0.0/recipes/codonfm_native_te",
-      "content_sha256": "440a6c26c8ece4abd00d3f001c4de4d5de81e7e9143119b7381c219365af16b5",
+      "content_sha256": "0f736d1e3ec6479c515afe5b295a9dd1e7a2ca9be32d7e27ddc14da75616ad1a",
       "approval_status": "approved",
-      "href": "lessons/2026-09-01-440a6c26c8ece4ab.html",
+      "href": "lessons/2026-09-01-0f736d1e3ec6479c.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -1374,9 +1374,9 @@
       "estimated_minutes": 14,
       "pillar": "Training and Customization",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-recipes/tree/v3.0.0/recipes/esm2_accelerate_te",
-      "content_sha256": "21f80c6ff87c1e953f5f23d4e8bad2ad1375f1d5c36bd94483b5e0f878714ab2",
+      "content_sha256": "290fe4c459391b40cd1527afcbe9146e0f3de27d39cc2642e51e3e0f07139d1f",
       "approval_status": "approved",
-      "href": "lessons/2026-08-31-21f80c6ff87c1e95.html",
+      "href": "lessons/2026-08-31-290fe4c459391b40.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -1389,9 +1389,9 @@
       "estimated_minutes": 15,
       "pillar": "Training and Customization",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-recipes/tree/main/recipes/esm2_native_te",
-      "content_sha256": "8abcbbb498e4e455dcdb09f709f736e92f4877b1dddff85ce57565fc6cd104aa",
+      "content_sha256": "7f5dda6d67cb8c674307f80352bd181006d08e198a29b508b7c406bbdff849eb",
       "approval_status": "approved",
-      "href": "lessons/2026-08-30-8abcbbb498e4e455.html",
+      "href": "lessons/2026-08-30-7f5dda6d67cb8c67.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -1404,9 +1404,9 @@
       "estimated_minutes": 18,
       "pillar": "Agent Skills and Open Models",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/workflows/generative_protein_binder_design/complexa-binder-design",
-      "content_sha256": "9660a0dec4dfa916ed1b6c7589974f08ef9018231f1ceadb7f3166a5bb420ac6",
+      "content_sha256": "ed68cec17f5edee303f744ef647e7b5f386c5b004fa9e2c5c913b4b91f4849fd",
       "approval_status": "approved",
-      "href": "lessons/2026-08-28-9660a0dec4dfa916.html",
+      "href": "lessons/2026-08-28-ed68cec17f5edee3.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -1419,9 +1419,9 @@
       "estimated_minutes": 15,
       "pillar": "Agent Skills and NIM APIs",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/nim-skills/openfold3-nim",
-      "content_sha256": "6e395ae568de2156f86558365c607b3c7647a89ba4ec0b5730785071b74597d4",
+      "content_sha256": "e9304e962745c4a86ed1c3d1afe21a00a86f243dc298ec9474c3d85e865f39bc",
       "approval_status": "approved",
-      "href": "lessons/2026-08-26-6e395ae568de2156.html",
+      "href": "lessons/2026-08-26-e9304e962745c4a8.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -1434,9 +1434,9 @@
       "estimated_minutes": 15,
       "pillar": "Agent Skills and NIM APIs",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/nim-skills/boltz2-nim",
-      "content_sha256": "4476308fd267778a4033f485aff3be4a90ba4ec3dd853d3685025bd52bb33e39",
+      "content_sha256": "1c7e20f1b601716cc8df048588802dc401a9b350200e6ec1453caab033901b57",
       "approval_status": "approved",
-      "href": "lessons/2026-08-25-4476308fd267778a.html",
+      "href": "lessons/2026-08-25-1c7e20f1b601716c.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -1449,9 +1449,9 @@
       "estimated_minutes": 15,
       "pillar": "Training and Customization",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-recipes/tree/v3.0.0/recipes/geneformer_native_te_mfsdp_fp8",
-      "content_sha256": "f7e0aec3cdcad0028dfd057fe664f7c71c64ebd9f5855759304ec74e7f76f1da",
+      "content_sha256": "9e4ea9d2e7819634050e76b92b52f25001a8223e37cb86225c570a696b217e6b",
       "approval_status": "approved",
-      "href": "lessons/2026-08-24-f7e0aec3cdcad002.html",
+      "href": "lessons/2026-08-24-9e4ea9d2e7819634.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -1464,9 +1464,9 @@
       "estimated_minutes": 15,
       "pillar": "Training and Customization",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-recipes/tree/v3.0.0/recipes/codonfm_native_te",
-      "content_sha256": "91cf496e5af04b8abbab9df5d557b7737c18175690f5d0904e02fcfc6504720a",
+      "content_sha256": "0d7e6115b0405dd718190377ecfb0889907992bb5f0e8158f7d226bc41d504c0",
       "approval_status": "approved",
-      "href": "lessons/2026-08-23-91cf496e5af04b8a.html",
+      "href": "lessons/2026-08-23-0d7e6115b0405dd7.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -1479,9 +1479,9 @@
       "estimated_minutes": 15,
       "pillar": "Training and Customization",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-recipes/tree/main/recipes/vit",
-      "content_sha256": "17f43e04da10cd0c1a359ad87f7077cc42fb8560b81de6cbba7d27ad49bad6f9",
+      "content_sha256": "b5ef7a0c55be00334d8ab7d538bf38a46ede1ec3517292506855746c96125306",
       "approval_status": "approved",
-      "href": "lessons/2026-08-22-17f43e04da10cd0c.html",
+      "href": "lessons/2026-08-22-b5ef7a0c55be0033.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -1494,9 +1494,9 @@
       "estimated_minutes": 15,
       "pillar": "Training and Customization",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-recipes/tree/main/recipes/codonfm_ptl_te",
-      "content_sha256": "cb6ae0537dfafcce860154eaa712d5f535b54b58204bba6fbc0f74dd512f94f8",
+      "content_sha256": "166396037b7b97d2258afdeb2d36cbbb4b101d00aaf221718968a65fdf17ca7c",
       "approval_status": "approved",
-      "href": "lessons/2026-08-21-cb6ae0537dfafcce.html",
+      "href": "lessons/2026-08-21-166396037b7b97d2.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -1509,9 +1509,9 @@
       "estimated_minutes": 15,
       "pillar": "Training and Customization",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-recipes/tree/main/recipes/esm2_accelerate_te",
-      "content_sha256": "12321474792077796d5cb47f1f31db4a58dba2d08d06f01b7799e2cc29076d5c",
+      "content_sha256": "945abfd478fca3b925f9be03620426fb870e12e0ded70dbf7633a41c17c2b827",
       "approval_status": "approved",
-      "href": "lessons/2026-08-20-1232147479207779.html",
+      "href": "lessons/2026-08-20-945abfd478fca3b9.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -1524,9 +1524,9 @@
       "estimated_minutes": 15,
       "pillar": "Training and Customization",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-recipes/tree/main/recipes/opengenome2_llama_native_te",
-      "content_sha256": "87f4093fd1889ed687ca9a3687e002c1b4b44a8e666c25a9570943c8a5393fc3",
+      "content_sha256": "be58eec5aa9affd3f3dbdd72aa87d532d3f85a2c64a8c49a72fb32ed6b237b17",
       "approval_status": "approved",
-      "href": "lessons/2026-08-19-87f4093fd1889ed6.html",
+      "href": "lessons/2026-08-19-be58eec5aa9affd3.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -1539,9 +1539,9 @@
       "estimated_minutes": 15,
       "pillar": "Training and Customization",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-recipes/tree/main/recipes/llama3_native_te",
-      "content_sha256": "2fe5a0861ab76e076e2a9e91682e14c2a95fb2916fb1c60ee6d78d6e848a1cd8",
+      "content_sha256": "1f8f0a3ca9618d66d767e57d00c89edaf2d58525bec7d279678a01413c8b74f9",
       "approval_status": "approved",
-      "href": "lessons/2026-08-18-2fe5a0861ab76e07.html",
+      "href": "lessons/2026-08-18-1f8f0a3ca9618d66.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -1554,9 +1554,9 @@
       "estimated_minutes": 15,
       "pillar": "Agent Skills and NIM APIs",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/nim-skills/openfold3-nim",
-      "content_sha256": "aab928d54aaec22fbaf258d52b877ad0414fea3aee77c00e70914d0ac2a99d9a",
+      "content_sha256": "7681bb974704a7971331b80035cd192ab45c7519ed0a62bc6bfe6a067218333a",
       "approval_status": "approved",
-      "href": "lessons/2026-08-17-aab928d54aaec22f.html",
+      "href": "lessons/2026-08-17-7681bb974704a797.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
@@ -1569,9 +1569,9 @@
       "estimated_minutes": 15,
       "pillar": "Agent Skills and NIM APIs",
       "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/nim-skills/boltz2-nim",
-      "content_sha256": "ec4c292e648f3c8cfcdae1f71382c0484e9617373e4d08ea0e7d2d608869b749",
+      "content_sha256": "1bc9025c14cf90ec5fe70dc4b4e454f731cf9682493f2605659d0c57baf866e9",
       "approval_status": "approved",
-      "href": "lessons/2026-08-16-ec4c292e648f3c8c.html",
+      "href": "lessons/2026-08-16-1bc9025c14cf90ec.html",
       "companions": {
         "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
       }
