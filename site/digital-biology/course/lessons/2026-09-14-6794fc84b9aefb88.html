@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>NVIDIA Digital Biology Open Course - 2026-09-14 - cuEquivariance: make rotation symmetry executable</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/mhchem.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/copy-tex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '\\[', right: '\\]', display: true},
+      {left: '$', right: '$', display: false},
+      {left: '\\(', right: '\\)', display: false}
+    ],
+    throwOnError: false,
+    strict: false
+  });"></script>
+<style>
+  :root {
+    --paper: #ffffff;
+    --canvas: #f4f7f8;
+    --ink: #13232a;
+    --muted: #587079;
+    --line: #d8e1e4;
+    --line-strong: #b7c7cc;
+    --navy: #15384a;
+    --teal: #28775f;
+    --cyan: #315f72;
+    --amber: #b56a2a;
+    --green-soft: #eaf4ef;
+    --blue-soft: #edf4f6;
+    --amber-soft: #faf1e7;
+    --lesson-color: #28775f;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--canvas); color: var(--ink);
+    font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 16px; line-height: 1.6; letter-spacing: 0;
+  }
+  button, code, pre { font: inherit; }
+  a { color: var(--cyan); }
+  .topbar {
+    position: sticky; top: 0; z-index: 20; height: 54px;
+    border-bottom: 1px solid var(--line); background: rgba(255,255,255,.96);
+    backdrop-filter: blur(10px);
+  }
+  .topbar-inner {
+    width: min(980px, 100%); height: 100%; margin: 0 auto; padding: 0 22px;
+    display: flex; align-items: center; justify-content: space-between; gap: 18px;
+  }
+  .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+  .brand-mark { width: 12px; height: 28px; background: var(--teal); }
+  .brand strong { display: block; font-size: .88rem; line-height: 1.15; color: var(--navy); }
+  .brand span { display: block; color: var(--muted); font-size: .7rem; line-height: 1.2; }
+  .top-status { display: flex; align-items: center; gap: 12px; flex: 0 0 auto; }
+  .top-status span { color: var(--muted); font-size: .75rem; }
+  .top-progress { width: 128px; height: 5px; overflow: hidden; background: #e4ebed; }
+  .top-progress i { display: block; width: 19.7%; height: 100%; background: var(--teal); }
+  .course-page {
+    width: min(980px, calc(100% - 28px)); margin: 26px auto 40px;
+    background: var(--paper); border: 1px solid var(--line);
+  }
+  .course-intro { padding: 24px 30px 20px; border-bottom: 1px solid var(--line); }
+  .course-intro-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+  .course-intro .eyebrow, .eyebrow {
+    display: block; color: var(--teal); font-size: .69rem; line-height: 1.2;
+    font-weight: 800; text-transform: uppercase; letter-spacing: .08em;
+  }
+  .course-intro h2 { margin: 7px 0 0; color: var(--navy); font-size: 1.05rem; line-height: 1.3; letter-spacing: 0; }
+  .course-intro p { margin: 6px 0 0; color: var(--muted); font-size: .86rem; }
+  .course-intro-meta { text-align: right; color: var(--muted); font-size: .76rem; white-space: nowrap; }
+  .subject-card { border: 0; background: var(--paper); overflow: hidden; }
+  .micro-lesson-header {
+    display: grid; grid-template-columns: minmax(0, 1fr) 210px; gap: 30px;
+    padding: 36px 30px 28px; border-bottom: 1px solid var(--line);
+  }
+  .micro-lesson-header h1 {
+    margin: 8px 0 10px; max-width: 760px; color: var(--navy);
+    font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.06; font-weight: 760; letter-spacing: 0;
+    overflow-wrap: anywhere;
+  }
+  .micro-lesson-header p { margin: 0; color: var(--muted); font-size: 1rem; max-width: 680px; }
+  .micro-lesson-header p strong { color: var(--ink); }
+  .micro-lesson-meta { padding-left: 18px; border-left: 3px solid var(--lesson-color); }
+  .micro-lesson-meta strong, .micro-lesson-meta span, .micro-lesson-meta em { display: block; }
+  .micro-lesson-meta strong { color: var(--navy); font-size: 1rem; }
+  .micro-lesson-meta span { margin-top: 4px; color: var(--lesson-color); font-size: .79rem; font-weight: 800; }
+  .micro-lesson-meta em { margin-top: 4px; color: var(--muted); font-size: .75rem; font-style: normal; }
+  .step-tracker {
+    min-height: 56px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-bottom: 1px solid var(--line); background: #f9fbfb;
+  }
+  .step-btn {
+    min-width: 0; height: 56px; padding: 0 12px; border: 0; border-right: 1px solid var(--line);
+    background: transparent; color: var(--muted); cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .step-btn:last-child { border-right: 0; }
+  .step-btn:hover { background: var(--blue-soft); color: var(--ink); }
+  .step-btn.completed { background: var(--green-soft); color: var(--teal); }
+  .step-icon { font: 700 .7rem ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .step-label { font-size: .78rem; font-weight: 750; }
+  .step-check { width: 7px; height: 7px; border: 1px solid var(--line-strong); border-radius: 50%; }
+  .step-btn.completed .step-check { border-color: var(--teal); background: var(--teal); }
+  .micro-stage {
+    position: relative; display: grid; grid-template-columns: 50px minmax(0, 1fr); gap: 18px;
+    padding: 30px; border-bottom: 1px solid var(--line);
+  }
+  .micro-stage-index { padding-top: 2px; color: var(--lesson-color); font: 800 .75rem ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .micro-stage h3 { margin: 0 0 9px; color: var(--navy); font-size: 1.08rem; line-height: 1.3; letter-spacing: 0; }
+  .micro-stage h4 { margin: 19px 0 8px; color: var(--ink); font-size: .88rem; letter-spacing: 0; }
+  .micro-stage p { margin: 0; color: var(--muted); font-size: .91rem; }
+  .focus-object-heading { display: flex; justify-content: space-between; gap: 18px; padding-bottom: 15px; border-bottom: 1px solid var(--line); }
+  .focus-object-heading span, .focus-command span { display: block; color: var(--teal); font-size: .67rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; }
+  .focus-object-heading strong { display: block; margin-top: 3px; color: var(--navy); font-size: 1.2rem; }
+  .focus-object-heading > code { max-width: 46%; color: var(--cyan); font-size: .75rem; overflow-wrap: anywhere; text-align: right; }
+  .focus-question { margin-top: 15px !important; color: var(--ink) !important; font-weight: 720; }
+  .focus-io-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: 18px; }
+  .focus-io-grid section { padding-top: 11px; border-top: 3px solid var(--cyan); }
+  .focus-io-grid section:last-child { border-top-color: var(--teal); }
+  .focus-io-grid span { color: var(--ink); font-size: .71rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; }
+  .focus-io-grid p { margin-top: 6px; }
+  .learning-companion { margin-top: 20px; padding: 15px 0 0 15px; border-top: 1px solid var(--line); border-left: 3px solid var(--amber); }
+  .learning-companion-heading { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+  .learning-companion-heading span { color: var(--amber); font-size: .68rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; }
+  .learning-companion-heading em { color: var(--muted); font-size: .68rem; font-style: normal; }
+  .learning-companion > a { display: inline-block; margin-top: 6px; color: var(--navy); font-size: .88rem; font-weight: 780; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .learning-companion p { margin-top: 5px; font-size: .82rem; }
+  .learning-companion small { margin-top: 5px; }
+  .micro-flow, .agent-loop-strip, .evidence-flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .micro-flow span, .evidence-flow span { padding: 7px 10px; border: 1px solid var(--line-strong); background: #f9fbfb; color: var(--ink); font-size: .78rem; }
+  .micro-flow span:not(:last-child)::after { content: " ->"; margin-left: 10px; color: var(--teal); }
+  .architecture-diagram {
+    --diagram-accent: var(--lesson-color);
+    margin: 0; scroll-margin-top: 68px; border: 1px solid var(--line); background: #f8fafb;
+  }
+  .architecture-diagram--model { --diagram-accent: var(--cyan); }
+  .architecture-diagram--service { --diagram-accent: var(--teal); }
+  .architecture-diagram--library { --diagram-accent: var(--amber); }
+  .architecture-diagram--workflow { --diagram-accent: var(--lesson-color); }
+  .architecture-diagram--system { --diagram-accent: var(--navy); }
+  .architecture-diagram figcaption {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 18px;
+    padding: 12px 15px; border-bottom: 1px solid var(--line); background: var(--paper);
+  }
+  .architecture-diagram figcaption span {
+    color: var(--diagram-accent); font-size: .67rem; font-weight: 800;
+    text-transform: uppercase; letter-spacing: .06em;
+  }
+  .architecture-diagram figcaption > div { text-align: right; }
+  .architecture-diagram figcaption strong { display: block; color: var(--navy); font-size: .82rem; }
+  .architecture-diagram figcaption small { display: block; margin-top: 2px; color: var(--muted); font-size: .66rem; }
+  .architecture-track {
+    list-style: none; display: flex; align-items: stretch; gap: 30px;
+    margin: 0; padding: 20px;
+  }
+  .architecture-node {
+    position: relative; flex: 1 1 0; min-width: 0; min-height: 116px;
+    padding: 13px 11px 12px; border: 1px solid var(--line-strong);
+    border-top: 3px solid var(--diagram-accent); background: var(--paper);
+  }
+  .architecture-node[data-detailed="true"] { min-height: 300px; }
+  .architecture-node:first-child { border-top-color: var(--cyan); }
+  .architecture-node:last-child { border-top-color: var(--teal); }
+  .architecture-node-index {
+    display: block; color: var(--diagram-accent);
+    font: 800 .67rem ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .architecture-node-role {
+    display: block; margin-top: 8px; color: var(--muted); font-size: .64rem;
+    font-weight: 800; text-transform: uppercase; letter-spacing: .05em;
+  }
+  .architecture-node strong {
+    display: block; margin-top: 5px; color: var(--ink); font-size: .76rem;
+    line-height: 1.42; overflow-wrap: anywhere;
+  }
+  .architecture-node-structure {
+    margin-top: 8px !important; color: var(--muted) !important; font-size: .69rem !important;
+    line-height: 1.48; overflow-wrap: anywhere;
+  }
+  .architecture-module-parameters { margin: 10px 0 0; border-top: 1px solid var(--line); }
+  .architecture-module-parameters > div { padding: 5px 0; border-bottom: 1px solid #edf1f2; }
+  .architecture-module-parameters dt {
+    color: var(--muted); font-size: .57rem; font-weight: 800;
+    text-transform: uppercase; letter-spacing: .04em;
+  }
+  .architecture-module-parameters dd {
+    margin: 1px 0 0; color: var(--navy); font-size: .66rem; line-height: 1.35;
+    font-weight: 760; overflow-wrap: anywhere;
+  }
+  .architecture-submodules { list-style: none; margin: 10px 0 0; padding: 0; border-left: 2px solid var(--diagram-accent); }
+  .architecture-submodules li { padding: 6px 0 6px 8px; border-bottom: 1px solid #edf1f2; }
+  .architecture-submodules span, .architecture-submodules small, .architecture-submodules b { display: block; }
+  .architecture-submodules span { color: var(--ink); font-size: .65rem; font-weight: 800; }
+  .architecture-submodules small { margin-top: 2px; color: var(--muted); font-size: .59rem; line-height: 1.35; }
+  .architecture-submodules b { margin-top: 2px; color: var(--diagram-accent); font-size: .59rem; line-height: 1.35; }
+  .architecture-node:not(:last-child)::after {
+    content: ""; position: absolute; z-index: 1; top: 50%; left: 100%;
+    width: 30px; border-top: 1px solid var(--line-strong);
+  }
+  .architecture-node:not(:last-child)::before {
+    content: ""; position: absolute; z-index: 2; top: calc(50% - 3px);
+    left: calc(100% + 21px); width: 7px; height: 7px;
+    border-top: 1px solid var(--teal); border-right: 1px solid var(--teal);
+    transform: rotate(45deg);
+  }
+  .architecture-pulse {
+    position: absolute; z-index: 3; top: calc(50% - 3px); left: calc(100% + 2px);
+    width: 6px; height: 6px; border-radius: 50%; background: var(--diagram-accent);
+    opacity: 0; animation: architecture-flow-x 2.8s ease-in-out infinite;
+  }
+  .architecture-node:last-child .architecture-pulse { display: none; }
+  .architecture-node:nth-child(2) .architecture-pulse { animation-delay: .28s; }
+  .architecture-node:nth-child(3) .architecture-pulse { animation-delay: .56s; }
+  .architecture-node:nth-child(4) .architecture-pulse { animation-delay: .84s; }
+  .architecture-node:nth-child(5) .architecture-pulse { animation-delay: 1.12s; }
+  @keyframes architecture-flow-x {
+    0%, 12% { opacity: 0; transform: translateX(0); }
+    28%, 72% { opacity: .9; }
+    88%, 100% { opacity: 0; transform: translateX(23px); }
+  }
+  /* Detailed models need a readable technical cross-section, not six narrow cards. */
+  .architecture-diagram[data-detailed="true"] .architecture-track {
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px;
+  }
+  .architecture-diagram[data-detailed="true"] .architecture-node {
+    display: grid;
+    grid-template-columns: 42px minmax(150px, .72fr) minmax(220px, 1.28fr) minmax(180px, 1fr);
+    grid-template-areas:
+      "index role structure parameters"
+      "index title structure parameters"
+      "index title submodules submodules";
+    grid-template-rows: auto auto minmax(0, 1fr);
+    gap: 4px 18px; width: 100%; min-height: 0; padding: 15px 16px;
+    overflow: hidden;
+  }
+  .architecture-diagram[data-detailed="true"] .architecture-node-index { grid-area: index; padding-top: 2px; }
+  .architecture-diagram[data-detailed="true"] .architecture-node-role { grid-area: role; margin-top: 0; }
+  .architecture-diagram[data-detailed="true"] .architecture-node > strong { grid-area: title; margin-top: 2px; font-size: .82rem; }
+  .architecture-diagram[data-detailed="true"] .architecture-node-structure {
+    grid-area: structure; align-self: start; margin: 0 !important; padding-left: 14px;
+    border-left: 1px solid var(--line); font-size: .72rem !important;
+  }
+  .architecture-diagram[data-detailed="true"] .architecture-module-parameters {
+    grid-area: parameters; align-self: stretch; margin: 0; padding-left: 14px;
+    border-top: 0; border-left: 1px solid var(--line);
+  }
+  .architecture-diagram[data-detailed="true"] .architecture-submodules {
+    grid-area: submodules; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 14px; margin: 8px 0 0; min-width: 0;
+  }
+  .architecture-diagram[data-detailed="true"] .architecture-node:not(:last-child)::after {
+    top: 100%; left: 50%; width: 0; height: 24px; border-top: 0;
+    border-left: 1px solid var(--line-strong);
+  }
+  .architecture-diagram[data-detailed="true"] .architecture-node:not(:last-child)::before {
+    top: calc(100% + 14px); left: calc(50% - 3px);
+    border-top: 0; border-right: 1px solid var(--teal); border-bottom: 1px solid var(--teal);
+  }
+  .architecture-diagram[data-detailed="true"] .architecture-pulse {
+    top: calc(100% + 2px); left: calc(50% - 3px); animation-name: architecture-flow-y;
+  }
+  @keyframes architecture-flow-y {
+    0%, 12% { opacity: 0; transform: translateY(0); }
+    28%, 72% { opacity: .9; }
+    88%, 100% { opacity: 0; transform: translateY(18px); }
+  }
+  .architecture-applications {
+    display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px;
+    align-items: start; padding: 13px 15px; border-top: 1px solid var(--line); background: var(--paper);
+  }
+  .architecture-applications > span {
+    color: var(--teal); font-size: .65rem; font-weight: 800;
+    text-transform: uppercase; letter-spacing: .05em;
+  }
+  .architecture-applications ul {
+    list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px 14px; margin: 0; padding: 0;
+  }
+  .architecture-applications li {
+    position: relative; padding-left: 10px; color: var(--muted); font-size: .68rem; line-height: 1.4;
+  }
+  .architecture-applications li::before {
+    content: ""; position: absolute; top: .58em; left: 0; width: 4px; height: 4px; background: var(--teal);
+  }
+  .model-principle-lab {
+    margin-top: 18px; border-top: 3px solid var(--navy); border-bottom: 1px solid var(--line);
+    background: #f7faf9;
+  }
+  .principle-lab-header {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 20px;
+    padding: 15px 16px; border-bottom: 1px solid var(--line); background: var(--paper);
+  }
+  .principle-lab-header > div span, .principle-lab-header > div strong { display: block; }
+  .principle-lab-header > div span {
+    color: var(--cyan); font-size: .66rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0;
+  }
+  .principle-lab-header > div strong { margin-top: 3px; color: var(--navy); font-size: .92rem; }
+  .principle-lab-header em { color: var(--muted); font-size: .67rem; font-style: normal; text-align: right; }
+  .principle-thesis {
+    margin: 0 !important; padding: 17px 16px; color: var(--ink) !important;
+    font-size: .88rem !important; line-height: 1.65 !important; border-bottom: 1px solid var(--line);
+  }
+  .principle-section-label {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+    padding: 13px 16px 9px;
+  }
+  .principle-section-label span { color: var(--teal); font-size: .68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0; }
+  .principle-section-label small { margin: 0; color: var(--muted); font-size: .65rem; text-align: right; }
+  .principle-state-grid {
+    list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1px; margin: 0 16px 7px; padding: 1px; background: var(--line);
+  }
+  .principle-state-grid li { min-width: 0; padding: 12px; background: var(--paper); }
+  .principle-state-grid li > div { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .principle-state-grid code { color: var(--cyan); font: 800 .78rem ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .principle-state-grid strong { color: var(--navy); font: 700 .62rem/1.35 ui-monospace, SFMono-Regular, Menlo, monospace; text-align: right; overflow-wrap: anywhere; }
+  .principle-state-grid p { margin-top: 7px !important; color: var(--muted) !important; font-size: .69rem !important; line-height: 1.48 !important; }
+  .mechanism-equation-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px; margin: 0 16px 16px; padding: 1px; background: var(--line);
+  }
+  .mechanism-equation { min-width: 0; background: var(--paper); }
+  .mechanism-equation header { display: flex; align-items: baseline; gap: 9px; padding: 11px 12px; border-bottom: 1px solid var(--line); }
+  .mechanism-equation header span { color: var(--cyan); font: 800 .63rem ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .mechanism-equation header strong { color: var(--navy); font-size: .76rem; }
+  .mechanism-formula {
+    min-height: 86px; display: flex; align-items: center; justify-content: flex-start;
+    padding: 12px; overflow-x: auto; color: var(--navy); background: #f9fbfb;
+  }
+  .mechanism-formula > .katex-display {
+    width: max-content; min-width: 100%; margin: 0; text-align: center;
+  }
+  .mechanism-formula .katex { color: var(--navy); font-size: .91em; }
+  .mechanism-equation dl { margin: 0; padding: 0 12px 12px; }
+  .mechanism-equation dl > div { padding: 8px 0; border-top: 1px solid #edf1f2; }
+  .mechanism-equation dt { color: var(--teal); font-size: .6rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0; }
+  .mechanism-equation dd { margin: 3px 0 0; color: var(--muted); font-size: .7rem; line-height: 1.52; }
+  .train-infer-grid, .principle-boundary-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px; margin: 0 16px 16px; padding: 1px; background: var(--line);
+  }
+  .train-infer-grid section, .principle-boundary-grid section { padding: 13px; background: var(--paper); }
+  .train-infer-grid span, .principle-boundary-grid span { color: var(--teal); font-size: .63rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0; }
+  .train-infer-grid p, .principle-boundary-grid p { margin-top: 6px !important; color: var(--muted) !important; font-size: .74rem !important; line-height: 1.55 !important; }
+  .principle-boundary-grid section:first-child { border-left: 3px solid var(--amber); }
+  .principle-boundary-grid section:last-child { border-left: 3px solid var(--cyan); }
+  .principle-source-drawer { margin: 0 16px 16px; border-top: 1px solid var(--line); }
+  .principle-source-drawer summary { padding: 11px 0; cursor: pointer; color: var(--navy); font-size: .7rem; font-weight: 780; }
+  .principle-source-drawer > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; padding: 1px; background: var(--line); }
+  .principle-source-drawer a { display: grid; grid-template-columns: 25px minmax(0, 1fr); gap: 2px 8px; padding: 10px; background: var(--paper); text-decoration: none; }
+  .principle-source-drawer a span { grid-row: 1 / 3; color: var(--cyan); font: 800 .62rem ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .principle-source-drawer a strong { color: var(--navy); font-size: .7rem; }
+  .principle-source-drawer a small { margin: 0; color: var(--muted); font-size: .63rem; }
+  .paper-reading-spine {
+    display: grid; grid-template-columns: 150px minmax(0, 1fr); align-items: stretch;
+    margin: 0 0 14px; border: 1px solid var(--line); background: var(--paper);
+  }
+  .paper-reading-spine > span {
+    display: flex; align-items: center; padding: 10px 13px; border-right: 1px solid var(--line);
+    color: var(--cyan); font-size: .62rem; font-weight: 800; text-transform: uppercase;
+  }
+  .paper-reading-spine ol { list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 0; padding: 0; }
+  .paper-reading-spine li { min-width: 0; padding: 9px 10px; }
+  .paper-reading-spine li + li { border-left: 1px solid var(--line); }
+  .paper-reading-spine li span, .paper-reading-spine li strong { display: block; }
+  .paper-reading-spine li span { color: var(--muted); font: 800 .56rem ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .paper-reading-spine li strong { margin-top: 3px; color: var(--navy); font-size: .64rem; line-height: 1.3; }
+  .model-dataset-lab {
+    margin-top: 18px; border-top: 3px solid var(--cyan); border-bottom: 1px solid var(--line);
+    background: #f8fafb;
+  }
+  .dataset-lab-header, .nvidia-systems-header {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 20px;
+    padding: 15px 16px; border-bottom: 1px solid var(--line); background: var(--paper);
+  }
+  .dataset-lab-header > div span, .dataset-lab-header > div strong,
+  .nvidia-systems-header > div span, .nvidia-systems-header > div strong { display: block; }
+  .dataset-lab-header > div span, .nvidia-systems-header > div span {
+    color: var(--cyan); font-size: .66rem; font-weight: 800; text-transform: uppercase;
+  }
+  .dataset-lab-header > div strong, .nvidia-systems-header > div strong { margin-top: 3px; color: var(--navy); font-size: .92rem; }
+  .dataset-lab-header em, .nvidia-systems-header em { color: var(--muted); font-size: .67rem; font-style: normal; text-align: right; }
+  .dataset-thesis, .nvidia-systems-thesis {
+    margin: 0 !important; padding: 14px 16px; border-bottom: 1px solid var(--line);
+    color: var(--ink) !important; font-size: .8rem !important; line-height: 1.58 !important;
+  }
+  .dataset-snapshot-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dataset-snapshot-grid > section { padding: 14px 16px; background: var(--paper); }
+  .dataset-snapshot-grid > section + section { border-left: 1px solid var(--line); }
+  .dataset-snapshot-grid span, .dataset-guard-strip span { display: block; color: var(--teal); font-size: .59rem; font-weight: 800; text-transform: uppercase; }
+  .dataset-snapshot-grid strong { display: block; margin-top: 4px; color: var(--navy); font-size: .76rem; }
+  .dataset-snapshot-grid p, .dataset-guard-strip p { margin-top: 5px !important; color: var(--muted) !important; font-size: .69rem !important; line-height: 1.48 !important; }
+  .dataset-guard-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+  .dataset-guard-strip > div { padding: 11px 16px; }
+  .dataset-guard-strip > div + div { border-left: 1px solid var(--line); }
+  .dataset-evidence-drawer, .systems-measurement-drawer { margin: 0 16px 16px; border: 1px solid var(--line); background: var(--paper); }
+  .dataset-evidence-drawer > summary, .systems-measurement-drawer > summary { padding: 11px 12px; cursor: pointer; color: var(--navy); font-size: .7rem; font-weight: 780; }
+  .dataset-evidence-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+  .dataset-evidence-record { padding: 13px; }
+  .dataset-evidence-record + .dataset-evidence-record { border-left: 1px solid var(--line); }
+  .dataset-evidence-record header span, .dataset-evidence-record header strong { display: block; }
+  .dataset-evidence-record header span { color: var(--cyan); font-size: .58rem; font-weight: 800; text-transform: uppercase; }
+  .dataset-evidence-record header strong { margin-top: 3px; color: var(--navy); font-size: .72rem; }
+  .dataset-evidence-record dl { margin: 10px 0 0; }
+  .dataset-evidence-record dl > div { padding: 6px 0; border-top: 1px solid #edf1f2; }
+  .dataset-evidence-record dt { color: var(--teal); font-size: .56rem; font-weight: 800; text-transform: uppercase; }
+  .dataset-evidence-record dd { margin: 2px 0 0; color: var(--muted); font-size: .64rem; line-height: 1.45; }
+  .dataset-evidence-record > p, .systems-measurement-drawer > p { margin-top: 9px !important; padding-left: 9px; border-left: 3px solid var(--amber); color: var(--muted) !important; font-size: .65rem !important; }
+  .dataset-evidence-record > p strong, .systems-measurement-drawer > p strong { display: block; color: var(--amber); font-size: .56rem; text-transform: uppercase; }
+  .dataset-evidence-record a { display: inline-block; margin-top: 8px; color: var(--cyan); font-size: .64rem; font-weight: 750; text-decoration: none; border-bottom: 1px solid currentColor; }
+  .dataset-evidence-drawer > aside, .systems-measurement-drawer > aside { padding: 11px 13px; border-top: 1px solid var(--line); background: var(--amber-soft); }
+  .dataset-evidence-drawer > aside strong, .systems-measurement-drawer > aside strong { color: var(--amber); font-size: .59rem; text-transform: uppercase; }
+  .dataset-evidence-drawer > aside p, .systems-measurement-drawer > aside p { margin-top: 4px !important; color: var(--muted) !important; font-size: .66rem !important; }
+  .nvidia-systems-lens {
+    margin-top: 18px; border-top: 3px solid #76b900; border-bottom: 1px solid var(--line);
+    background: #f8faf7;
+  }
+  .nvidia-systems-header > div span { color: #4d7900; }
+  .nvidia-systems-map { list-style: none; margin: 0; padding: 0; }
+  .nvidia-systems-row {
+    display: grid; grid-template-columns: 28px minmax(120px, .78fr) minmax(140px, .85fr) minmax(160px, 1fr) minmax(180px, 1.2fr) minmax(150px, .9fr);
+    gap: 11px; align-items: start; padding: 12px 16px; background: var(--paper);
+  }
+  .nvidia-systems-row + .nvidia-systems-row { border-top: 1px solid var(--line); }
+  .nvidia-systems-row > span { color: #4d7900; font: 800 .64rem ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .nvidia-systems-row small { display: block; color: var(--teal); font-size: .54rem; font-weight: 800; text-transform: uppercase; }
+  .nvidia-systems-row strong { display: block; margin-top: 4px; color: var(--navy); font-size: .68rem; line-height: 1.38; }
+  .nvidia-systems-row p { margin-top: 4px !important; color: var(--muted) !important; font-size: .63rem !important; line-height: 1.43 !important; }
+  .nvidia-systems-row code { display: block; margin-top: 5px; color: var(--navy); font: .6rem/1.42 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+  .systems-evidence b { display: inline-block; padding: 3px 5px; background: var(--green-soft); color: #365500; font-size: .52rem; text-transform: uppercase; }
+  .nvidia-systems-row[data-evidence-level="not_disclosed"] .systems-evidence b { background: var(--amber-soft); color: #8a5a00; }
+  .systems-evidence a { display: inline-block; margin-top: 5px; color: var(--cyan); font-size: .6rem; font-weight: 750; text-decoration: none; border-bottom: 1px solid currentColor; }
+  .systems-measurement-drawer { margin-top: 14px; }
+  .systems-measurement-drawer dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; border-top: 1px solid var(--line); }
+  .systems-measurement-drawer dl > div { padding: 9px 11px; border-bottom: 1px solid #edf1f2; }
+  .systems-measurement-drawer dl > div:nth-child(even) { border-left: 1px solid var(--line); }
+  .systems-measurement-drawer dt { color: #4d7900; font-size: .56rem; font-weight: 800; text-transform: uppercase; }
+  .systems-measurement-drawer dd { margin: 3px 0 0; color: var(--muted); font-size: .65rem; line-height: 1.45; }
+  .systems-measurement-drawer dd code { color: var(--navy); font: .62rem/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+  .model-performance-lab {
+    margin-top: 18px; border-top: 3px solid var(--teal); border-bottom: 1px solid var(--line);
+    background: #f8faf9;
+  }
+  .performance-lab-header {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 20px;
+    padding: 15px 16px; border-bottom: 1px solid var(--line); background: var(--paper);
+  }
+  .performance-lab-header > div span, .performance-lab-header > div strong { display: block; }
+  .performance-lab-header > div span {
+    color: var(--teal); font-size: .66rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0;
+  }
+  .performance-lab-header > div strong { margin-top: 3px; color: var(--navy); font-size: .92rem; }
+  .performance-lab-header em { color: var(--muted); font-size: .67rem; font-style: normal; text-align: right; }
+  .performance-selection-note {
+    margin: 0 !important; padding: 15px 16px; color: var(--ink) !important;
+    font-size: .82rem !important; line-height: 1.6 !important; border-bottom: 1px solid var(--line);
+  }
+  .metric-naming-guard {
+    display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: 9px 14px;
+    align-items: baseline; margin: 14px 16px; padding: 10px 12px;
+    border-left: 3px solid var(--amber); background: var(--amber-soft);
+  }
+  .metric-naming-guard strong { color: var(--navy); font-size: .66rem; text-transform: uppercase; }
+  .metric-naming-guard span { color: var(--ink); font-size: .74rem; font-weight: 800; }
+  .metric-naming-guard p { color: var(--muted); font-size: .7rem; line-height: 1.45; }
+  .performance-metric-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px; margin: 0 16px 16px; padding: 1px; background: var(--line);
+  }
+  .model-performance-metric { min-width: 0; padding: 13px; background: var(--paper); }
+  .model-performance-metric:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .model-performance-metric header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .performance-layer { color: var(--cyan); font-size: .61rem; font-weight: 800; text-transform: uppercase; }
+  .model-performance-metric[data-evidence-layer="downstream_computational"] .performance-layer { color: var(--teal); }
+  .model-performance-metric[data-evidence-layer="system_runtime"] .performance-layer { color: #a05b00; }
+  .model-performance-metric[data-evidence-layer="experimental"] .performance-layer { color: #a13d58; }
+  .model-performance-metric header strong { color: var(--navy); font: 800 .78rem ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .model-performance-metric h4 { margin: 7px 0 0; color: var(--navy); font-size: .82rem; }
+  .performance-metric-scale { display: flex; gap: 7px; align-items: center; margin-top: 7px; }
+  .performance-metric-scale span, .performance-metric-scale em {
+    padding: 3px 6px; border: 1px solid var(--line); color: var(--muted);
+    font-size: .59rem; font-style: normal; line-height: 1.25;
+  }
+  .performance-metric-definition { margin-top: 9px !important; color: var(--muted) !important; font-size: .7rem !important; line-height: 1.5 !important; }
+  .performance-metric-formula { margin-top: 9px; padding: 8px; overflow-x: auto; background: #f7fafb; color: var(--navy); }
+  .performance-metric-formula > .katex-display { margin: 0; text-align: left; }
+  .performance-metric-formula .katex { font-size: .83em; }
+  .performance-metric-result {
+    margin-top: 10px !important; padding: 9px 10px; border-left: 3px solid var(--teal);
+    background: var(--green-soft); color: var(--ink) !important; font-size: .7rem !important; line-height: 1.48 !important;
+  }
+  .performance-metric-result strong { display: block; margin-bottom: 3px; color: var(--teal); font-size: .59rem; text-transform: uppercase; }
+  .performance-metric-evidence { margin-top: 9px; border-top: 1px solid var(--line); }
+  .performance-metric-evidence summary { padding: 9px 0 2px; cursor: pointer; color: var(--navy); font-size: .65rem; font-weight: 780; }
+  .performance-metric-evidence dl { margin: 7px 0 0; }
+  .performance-metric-evidence dl > div { padding: 7px 0; border-top: 1px solid #edf1f2; }
+  .performance-metric-evidence dt { color: var(--teal); font-size: .58rem; font-weight: 800; text-transform: uppercase; }
+  .performance-metric-evidence dd { margin: 3px 0 0; color: var(--muted); font-size: .66rem; line-height: 1.46; }
+  .performance-metric-evidence a { display: inline-block; margin-top: 8px; color: var(--cyan); font-size: .66rem; font-weight: 750; text-decoration: none; border-bottom: 1px solid currentColor; }
+  .performance-section-label {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+    padding: 13px 16px 9px; border-top: 1px solid var(--line);
+  }
+  .performance-section-label span { color: var(--teal); font-size: .68rem; font-weight: 800; text-transform: uppercase; }
+  .performance-section-label small { color: var(--muted); font-size: .65rem; text-align: right; }
+  .downstream-application-map { list-style: none; margin: 0 16px 16px; padding: 0; border: 1px solid var(--line); }
+  .downstream-application-row {
+    display: grid; grid-template-columns: 30px minmax(130px, .75fr) repeat(2, minmax(150px, 1fr)) minmax(180px, 1.2fr);
+    gap: 12px; align-items: start; padding: 12px; background: var(--paper);
+  }
+  .downstream-application-row + .downstream-application-row { border-top: 1px solid var(--line); }
+  .downstream-application-row > span { color: var(--cyan); font: 800 .65rem ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .downstream-application-row small { display: block; color: var(--teal); font-size: .57rem; font-weight: 800; text-transform: uppercase; }
+  .downstream-application-row strong { display: block; margin-top: 4px; color: var(--navy); font-size: .7rem; line-height: 1.4; }
+  .downstream-application-row p { margin-top: 4px !important; color: var(--muted) !important; font-size: .66rem !important; line-height: 1.45 !important; }
+  .paper-evidence-drawer {
+    margin-top: 16px; border: 1px solid var(--line); background: var(--paper);
+  }
+  .paper-evidence-drawer > summary {
+    position: relative; min-height: 58px; padding: 12px 48px 12px 15px;
+    display: grid; grid-template-columns: minmax(150px, .65fr) minmax(180px, 1fr) auto;
+    gap: 12px; align-items: center; cursor: pointer; list-style: none;
+  }
+  .paper-evidence-drawer > summary::-webkit-details-marker { display: none; }
+  .paper-evidence-drawer > summary::after {
+    content: "+"; position: absolute; right: 17px; top: 50%; transform: translateY(-50%);
+    color: var(--teal); font-size: 1.15rem; font-weight: 500;
+  }
+  .paper-evidence-drawer[open] > summary::after { content: "-"; }
+  .paper-evidence-drawer > summary span {
+    color: var(--cyan); font-size: .67rem; font-weight: 800;
+    text-transform: uppercase; letter-spacing: .05em;
+  }
+  .paper-evidence-drawer > summary strong { color: var(--navy); font-size: .82rem; }
+  .paper-evidence-drawer > summary small { margin: 0; color: var(--muted); font-size: .66rem; text-align: right; }
+  .paper-evidence-intro {
+    display: flex; justify-content: space-between; gap: 18px; padding: 13px 15px;
+    border-top: 1px solid var(--line); background: #f8fafb;
+  }
+  .paper-evidence-intro p { color: var(--ink); font-size: .78rem; }
+  .paper-evidence-intro span { color: var(--muted); font-size: .67rem; text-align: right; }
+  .paper-evidence-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+  .paper-evidence-figure { min-width: 0; margin: 0; padding: 18px; }
+  .paper-evidence-figure + .paper-evidence-figure { border-left: 1px solid var(--line); }
+  .paper-evidence-image-wrap {
+    height: clamp(320px, 38vw, 470px); display: flex; align-items: center; justify-content: center;
+    overflow: hidden; border: 1px solid var(--line); background: #f4f7f7;
+  }
+  .paper-evidence-image-wrap img {
+    display: block; width: 100%; height: 100%; object-fit: contain; background: white;
+  }
+  .paper-evidence-figure figcaption { padding-top: 13px; }
+  .paper-evidence-label-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .paper-evidence-label-row span { color: var(--teal); font-size: .64rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; }
+  .paper-evidence-label-row em { color: var(--muted); font-size: .62rem; font-style: normal; }
+  .paper-evidence-figure h4 { margin: 7px 0 6px; color: var(--navy); font-size: .88rem; }
+  .paper-evidence-figure p { font-size: .76rem; line-height: 1.52; }
+  .paper-evidence-caption { color: var(--ink) !important; font-weight: 700; }
+  .paper-evidence-metric, .paper-evidence-interpretation { margin-top: 9px !important; }
+  .paper-evidence-boundary { margin-top: 9px !important; padding-left: 10px; border-left: 3px solid var(--amber); }
+  .paper-evidence-figure a {
+    display: inline-block; margin-top: 11px; color: var(--cyan); font-size: .72rem;
+    font-weight: 750; text-decoration: none; border-bottom: 1px solid currentColor;
+  }
+  .focus-innovation-list, .focus-final-grid ul { margin: 0; padding-left: 19px; color: var(--muted); font-size: .88rem; }
+  .focus-innovation-list li + li, .focus-final-grid li + li { margin-top: 7px; }
+  .focus-entrypoints { list-style: none; margin: 15px 0 0; padding: 0; display: grid; gap: 5px; }
+  .focus-entrypoints code, .focus-command code { display: block; padding: 7px 10px; border-left: 3px solid var(--cyan); background: var(--blue-soft); color: var(--navy); font: .75rem/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+  .focus-command { margin-top: 14px; }
+  .focus-command code { margin-top: 5px; border-left-color: var(--teal); background: var(--green-soft); }
+  .focus-example-code { max-width: 100%; margin: 15px 0 0; padding: 16px; overflow: auto; border: 1px solid #243940; border-left: 4px solid var(--amber); background: #11252d; }
+  .focus-example-code code { color: #edf5f5; font: .76rem/1.65 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre; }
+  .depth-prompt { margin-top: 13px !important; padding: 10px 12px; border-left: 3px solid var(--amber); background: var(--amber-soft); }
+  .focus-final-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 26px; }
+  .focus-final-grid > section + section { padding-left: 24px; border-left: 1px solid var(--line); }
+  .focus-final-grid h4 { margin-top: 0; }
+  .focus-parameters { margin: 0; }
+  .focus-parameters > div { display: grid; grid-template-columns: minmax(140px, .9fr) minmax(0, 1.1fr); gap: 14px; padding: 7px 0; border-bottom: 1px solid #edf1f2; }
+  .focus-parameters dt { color: var(--muted); font-size: .72rem; text-transform: capitalize; }
+  .focus-parameters dd { margin: 0; color: var(--ink); font-size: .78rem; overflow-wrap: anywhere; }
+  .focus-leave-knowing { margin-top: 20px !important; padding: 13px 15px; border-left: 4px solid var(--teal); background: var(--green-soft); color: var(--ink) !important; }
+  .micro-boundary { margin-top: 14px !important; padding: 13px 15px; border-left: 4px solid var(--amber); background: var(--amber-soft); }
+  .focus-source-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .focus-source-links a, .micro-source-link, .harness-evidence-drawer a { color: var(--cyan); font-size: .78rem; font-weight: 750; text-decoration: none; border-bottom: 1px solid currentColor; }
+  .micro-stage small { display: block; margin-top: 9px; color: var(--muted); font-size: .72rem; }
+  .integrated-agent-application { margin-top: 22px; padding: 18px; border: 1px solid var(--line-strong); border-left: 4px solid var(--cyan); background: #f7fafb; }
+  .integrated-agent-heading { display: flex; justify-content: space-between; gap: 12px; }
+  .integrated-agent-heading span { color: var(--cyan); font-size: .68rem; font-weight: 800; text-transform: uppercase; }
+  .integrated-agent-heading strong { color: var(--navy); font-size: .78rem; }
+  .integrated-agent-application h4 { margin-top: 10px; }
+  .agent-loop-strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 14px; }
+  .agent-loop-strip span { min-width: 0; padding: 8px 6px; border: 1px solid var(--line); background: white; color: var(--navy); text-align: center; font-size: .72rem; font-weight: 780; }
+  .agent-loop-limits, .eval-inline { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 9px; }
+  .agent-loop-limits span, .eval-inline span { padding: 4px 7px; background: var(--blue-soft); color: var(--muted); font-size: .69rem; }
+  .integrated-agent-application dl { margin: 14px 0 0; }
+  .integrated-agent-application dl > div { display: grid; grid-template-columns: 94px minmax(0, 1fr); gap: 10px; padding: 7px 0; border-top: 1px solid var(--line); }
+  .integrated-agent-application dt { color: var(--cyan); font-size: .72rem; font-weight: 800; }
+  .integrated-agent-application dd { margin: 0; color: var(--muted); font-size: .78rem; }
+  .harness-evidence-drawer { margin-top: 12px; }
+  .harness-evidence-drawer summary { cursor: pointer; color: var(--navy); font-size: .76rem; font-weight: 750; }
+  .harness-evidence-drawer p { margin-top: 8px; font-size: .78rem; }
+  .completion-dock { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 28px; align-items: center; padding: 26px 30px; border-bottom: 1px solid var(--line); }
+  .completion-dock h2 { margin: 6px 0 4px; color: var(--navy); font-size: 1.05rem; }
+  .completion-dock p { margin: 0; color: var(--muted); font-size: .84rem; }
+  .completion-meter { min-width: 0; }
+  #completion-count { display: block; margin-bottom: 7px; color: var(--navy); font: 800 .78rem ui-monospace, SFMono-Regular, Menlo, monospace; text-align: right; }
+  .completion-track { height: 7px; background: #e4ebed; overflow: hidden; }
+  .completion-track span { display: block; height: 100%; background: var(--teal); transition: width .25s ease; }
+  .completion-dock.complete { background: var(--green-soft); }
+  .research-archive { border: 0; background: #fbfcfc; }
+  .research-archive > summary { min-height: 66px; padding: 18px 30px; border-bottom: 1px solid var(--line); cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 20px; list-style: none; }
+  .research-archive > summary::-webkit-details-marker { display: none; }
+  .research-archive > summary span { color: var(--navy); font-size: .9rem; font-weight: 780; }
+  .research-archive > summary small { color: var(--muted); font-size: .72rem; text-align: right; }
+  .research-archive > summary::after { content: "+"; color: var(--teal); font-size: 1.2rem; }
+  .research-archive[open] > summary::after { content: "-"; }
+  .research-archive-body { background: white; }
+  .reference-band { padding: 28px 30px; border-bottom: 1px solid var(--line); }
+  .reference-heading h2 { margin: 6px 0 5px; color: var(--navy); font-size: 1.12rem; }
+  .reference-heading p { margin: 0; max-width: 740px; color: var(--muted); font-size: .84rem; }
+  .reference-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; margin: 18px 0 0; background: var(--line); border: 1px solid var(--line); }
+  .reference-stats div { padding: 12px; background: white; }
+  .reference-stats dt { color: var(--muted); font-size: .68rem; text-transform: uppercase; }
+  .reference-stats dd { margin: 4px 0 0; color: var(--navy); font-size: .9rem; font-weight: 750; overflow-wrap: anywhere; }
+  .reference-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin-top: 18px; background: var(--line); border: 1px solid var(--line); }
+  .reference-grid a { min-height: 104px; padding: 15px; background: white; text-decoration: none; }
+  .reference-grid a:hover { background: var(--blue-soft); }
+  .reference-grid strong, .reference-grid span { display: block; }
+  .reference-grid strong { color: var(--navy); font-size: .82rem; }
+  .reference-grid span { margin-top: 5px; color: var(--muted); font-size: .76rem; line-height: 1.5; }
+  .reference-command { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px !important; }
+  .reference-command code { padding: 5px 8px; background: var(--blue-soft); color: var(--navy); font: .72rem ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .evidence-flow { margin-top: 17px; }
+  .evidence-flow span { border-top: 3px solid var(--teal); }
+  .reference-footnote { margin-top: 13px !important; color: var(--muted); font-size: .76rem !important; }
+  .course-footer { padding: 17px 30px; color: var(--muted); font-size: .7rem; background: #f9fbfb; }
+  @media (max-width: 900px) {
+    .architecture-diagram figcaption { display: block; }
+    .architecture-diagram figcaption > div { margin-top: 3px; text-align: left; }
+    .architecture-track { flex-direction: column; gap: 30px; }
+    .architecture-node { width: 100%; min-height: 0; flex: 0 0 auto; }
+    .architecture-diagram[data-detailed="true"] .architecture-node { display: block; padding: 13px 11px 12px; }
+    .architecture-diagram[data-detailed="true"] .architecture-node-index { padding-top: 0; }
+    .architecture-diagram[data-detailed="true"] .architecture-node-role { margin-top: 8px; }
+    .architecture-diagram[data-detailed="true"] .architecture-node > strong { margin-top: 5px; font-size: .76rem; }
+    .architecture-diagram[data-detailed="true"] .architecture-node-structure {
+      margin-top: 8px !important; padding-left: 0; border-left: 0; font-size: .69rem !important;
+    }
+    .architecture-diagram[data-detailed="true"] .architecture-module-parameters {
+      margin-top: 10px; padding-left: 0; border-top: 1px solid var(--line); border-left: 0;
+    }
+    .architecture-diagram[data-detailed="true"] .architecture-submodules {
+      display: block; margin-top: 10px;
+    }
+    .architecture-applications { grid-template-columns: 1fr; gap: 7px; }
+    .architecture-node:not(:last-child)::after {
+      top: 100%; left: 50%; width: 0; height: 30px; border-top: 0; border-left: 1px solid var(--line-strong);
+    }
+    .architecture-node:not(:last-child)::before {
+      top: calc(100% + 20px); left: calc(50% - 3px);
+      border-top: 0; border-right: 1px solid var(--teal); border-bottom: 1px solid var(--teal);
+      transform: rotate(45deg);
+    }
+    .architecture-pulse {
+      top: calc(100% + 2px); left: calc(50% - 3px);
+      animation-name: architecture-flow-y;
+    }
+    @keyframes architecture-flow-y {
+      0%, 12% { opacity: 0; transform: translateY(0); }
+      28%, 72% { opacity: .9; }
+      88%, 100% { opacity: 0; transform: translateY(23px); }
+    }
+    .paper-evidence-grid { grid-template-columns: 1fr; }
+    .paper-evidence-figure + .paper-evidence-figure { border-left: 0; border-top: 1px solid var(--line); }
+    .paper-reading-spine { grid-template-columns: 120px minmax(0, 1fr); }
+    .paper-reading-spine ol { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .paper-reading-spine li:nth-child(4) { border-left: 0; border-top: 1px solid var(--line); }
+    .paper-reading-spine li:nth-child(n+5) { border-top: 1px solid var(--line); }
+    .nvidia-systems-row { grid-template-columns: 28px repeat(2, minmax(0, 1fr)); }
+    .nvidia-systems-row > div:nth-of-type(n+3) { grid-column: 2 / -1; }
+    .principle-state-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .downstream-application-row { grid-template-columns: 28px repeat(2, minmax(0, 1fr)); }
+    .downstream-application-row > div:nth-of-type(3), .downstream-application-row > div:nth-of-type(4) { grid-column: 2 / -1; }
+  }
+  @media (max-width: 768px) {
+    .topbar-inner { padding: 0 14px; }
+    .top-progress { width: 76px; }
+    .top-status span { display: none; }
+    .course-page { width: calc(100% - 16px); margin-top: 10px; }
+    .course-intro { padding: 18px; }
+    .course-intro-row { display: block; }
+    .course-intro-meta { margin-top: 10px; text-align: left; white-space: normal; }
+    .micro-lesson-header { grid-template-columns: 1fr; gap: 18px; padding: 28px 18px 22px; }
+    .micro-lesson-header h1 { font-size: 2rem; }
+    .micro-lesson-meta { padding-left: 12px; }
+    .step-btn { height: 62px; padding: 4px; flex-direction: column; gap: 3px; }
+    .step-label { font-size: .67rem; }
+    .micro-stage { grid-template-columns: 34px minmax(0, 1fr); gap: 8px; padding: 24px 18px; }
+    .focus-object-heading { display: block; }
+    .focus-object-heading > code { display: block; max-width: 100%; margin-top: 8px; text-align: left; }
+    .focus-io-grid, .focus-final-grid { grid-template-columns: 1fr; gap: 16px; }
+    .learning-companion-heading { display: block; }
+    .learning-companion-heading em { display: block; margin-top: 3px; }
+    .focus-final-grid > section + section { padding: 16px 0 0; border-left: 0; border-top: 1px solid var(--line); }
+    .focus-parameters > div { grid-template-columns: minmax(96px, .8fr) minmax(0, 1.2fr); }
+    .micro-flow { align-items: flex-start; flex-direction: column; }
+    .agent-loop-strip { grid-template-columns: repeat(5, minmax(62px, 1fr)); overflow-x: auto; }
+    .integrated-agent-heading, .integrated-agent-application dl > div { display: block; }
+    .integrated-agent-heading strong, .integrated-agent-application dd { display: block; margin-top: 4px; }
+    .completion-dock { grid-template-columns: 1fr; padding: 22px 18px; }
+    #completion-count { text-align: left; }
+    .research-archive > summary { padding: 17px 18px; align-items: flex-start; }
+    .research-archive > summary small { display: none; }
+    .reference-band { padding: 24px 18px; }
+    .reference-stats, .reference-grid { grid-template-columns: 1fr; }
+    .architecture-applications ul { grid-template-columns: 1fr; }
+    .paper-evidence-drawer > summary { display: block; min-height: 0; padding: 14px 44px 14px 14px; }
+    .paper-evidence-drawer > summary strong, .paper-evidence-drawer > summary small { display: block; margin-top: 4px; text-align: left; }
+    .paper-evidence-intro { display: block; }
+    .paper-evidence-intro span { display: block; margin-top: 5px; text-align: left; }
+    .paper-evidence-image-wrap { height: 360px; }
+    .paper-reading-spine { display: block; }
+    .paper-reading-spine > span { border-right: 0; border-bottom: 1px solid var(--line); }
+    .dataset-lab-header, .nvidia-systems-header { display: block; }
+    .dataset-lab-header em, .nvidia-systems-header em { display: block; margin-top: 4px; text-align: left; }
+    .dataset-snapshot-grid, .dataset-guard-strip, .dataset-evidence-grid, .systems-measurement-drawer dl { grid-template-columns: 1fr; }
+    .dataset-snapshot-grid > section + section, .dataset-guard-strip > div + div, .dataset-evidence-record + .dataset-evidence-record, .systems-measurement-drawer dl > div:nth-child(even) { border-left: 0; border-top: 1px solid var(--line); }
+    .nvidia-systems-row { grid-template-columns: 24px minmax(0, 1fr); }
+    .nvidia-systems-row > div, .nvidia-systems-row > div:nth-of-type(n+3) { grid-column: 2; }
+    .principle-lab-header, .principle-section-label { display: block; }
+    .principle-lab-header em, .principle-section-label small { display: block; margin-top: 4px; text-align: left; }
+    .principle-state-grid, .mechanism-equation-grid, .train-infer-grid, .principle-boundary-grid, .principle-source-drawer > div { grid-template-columns: 1fr; }
+    .mechanism-formula { justify-content: flex-start; }
+    .performance-lab-header, .performance-section-label { display: block; }
+    .performance-lab-header em, .performance-section-label small { display: block; margin-top: 4px; text-align: left; }
+    .metric-naming-guard, .performance-metric-grid { grid-template-columns: 1fr; }
+    .model-performance-metric:last-child:nth-child(odd) { grid-column: auto; }
+    .downstream-application-row { grid-template-columns: 24px minmax(0, 1fr); }
+    .downstream-application-row > div, .downstream-application-row > div:nth-of-type(3), .downstream-application-row > div:nth-of-type(4) { grid-column: 2; }
+    .course-footer { padding: 15px 18px; }
+  }
+  @media (max-width: 480px) {
+    .micro-stage { grid-template-columns: 1fr; gap: 7px; }
+    .micro-stage-index { padding-top: 0; }
+    .architecture-track { padding: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
+</style>
+<style data-course-explorer-style>
+.cx,.complexa-lab{--cx-green:#126b5c;--cx-blue:#286590;--cx-orange:#aa531f;--cx-line:#cbded8;--cx-ink:#163832;--cx-fog:#f0f7f4;color:var(--cx-ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:0;container-type:inline-size;min-width:0}
+.cx *, .complexa-lab *{box-sizing:border-box;letter-spacing:0}
+.cx [hidden],.complexa-lab [hidden]{display:none!important}
+.cx-heading{border-top:2px solid var(--cx-green);padding:18px 0 12px}
+.cx-heading>span,.cx-role,.cp-kicker{font:600 11px/1.5 ui-monospace,monospace;letter-spacing:0;color:var(--cx-green)}
+.cx .cx-heading h3{font:500 25px/1.2 Georgia,"Iowan Old Style",serif;margin:5px 0 8px;color:var(--cx-ink)}
+.cx-map{list-style:none!important;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--cx-line);border:1px solid var(--cx-line);padding:0!important;margin:0!important}
+.cx-map li{margin:0!important;padding:0!important;display:flex;min-width:0;background:white}
+.cx-map li:before{display:none!important}
+.cx-map button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:white;color:var(--cx-ink);padding:13px 12px;min-height:66px;border:0;cursor:pointer;font:500 13px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.cx-map button span{font:600 12px ui-monospace,monospace;flex:none;color:var(--cx-green)}
+.cx-map button b{min-width:0;overflow-wrap:anywhere}
+.cx,.complexa-lab{overflow-wrap:anywhere}
+.cx-map button[aria-pressed=true]{background:var(--cx-green);color:white}
+.cx-map button[aria-pressed=true] span{color:#d2f2e7}
+.cx-map button:hover{box-shadow:inset 0 0 0 2px var(--cx-green)}
+.cx button:focus-visible,.complexa-lab button:focus-visible,.complexa-lab input:focus-visible{outline:3px solid var(--cx-orange);outline-offset:2px}
+.cx-stage{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);gap:28px;padding:28px;background:var(--cx-fog);align-items:start;min-height:330px}
+.cx .cx-title{font:500 27px/1.16 Georgia,"Iowan Old Style",serif;margin:8px 0 14px;color:var(--cx-ink);text-wrap:balance}
+.cx .cx-description{font:400 15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0;color:#34544e}
+.cx-transport{display:flex;align-items:center;gap:8px;margin-top:20px}
+.cx-transport button{width:40px;height:40px;border:1px solid var(--cx-line);border-radius:3px;background:white;color:var(--cx-green);display:grid;place-items:center;cursor:pointer}
+.cx-transport button:disabled{opacity:.4;cursor:default}
+.cx-transport svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8}
+.cx-transport output{font:13px ui-monospace,monospace;color:#3d5d55;margin-left:4px}
+.cx-drawing{min-width:0}
+.cx-representation{border:1px solid #9dbfb2;background:white;padding:15px;margin-bottom:16px;min-width:0}
+.cx-representation small{display:block;color:#46675d;font:12px/1.4 ui-monospace,monospace;margin:0 0 8px}
+.cx-array{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;min-height:46px;margin:12px 0}
+.cx-array i{background:#bcddd0;border:1px solid #6da68d;min-height:21px}
+.cx-array i:nth-child(3n){background:#c9e1f4;border-color:#80adcd}
+.cx-items{display:flex;flex-wrap:wrap;gap:5px;padding:14px 0}
+.cx-items span{padding:8px 9px;background:#d2e9df;color:#185548;font:600 15px ui-monospace,monospace;border-bottom:2px solid #72a892}
+.cx-items.artifacts{display:grid;grid-template-columns:1fr}
+.cx-items.artifacts span{background:#e5eef7;border-color:#6799bb;color:#234f74;font-size:13px}
+.cx-representation strong+small{margin-top:12px;padding-top:10px;border-top:1px solid var(--cx-line)}
+.cx-representation strong{display:block;font:600 14px/1.5 ui-monospace,monospace;overflow-wrap:anywhere}
+.cx .cx-parameters{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;margin:0}
+.cx-parameters div{min-width:0;border-top:1px solid var(--cx-line);padding-top:10px}
+.cx-parameters dt{font:12px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#46675d;margin-bottom:3px}
+.cx-parameters dd{font:500 19px/1.25 Georgia,serif;color:#145b4f;overflow-wrap:anywhere;margin:0}
+.cx-parameters .cx-wide{grid-column:1/-1}
+.cx-parameters .cx-wide dd{font:400 14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.cx-nested{margin-top:15px;display:grid;gap:12px;border-left:2px solid #3886b6;padding-left:14px}
+.cx-nested>div{min-width:0}
+.cx-nested strong{font:600 14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#205e85}
+.cx-nested p{margin:5px 0!important;font-size:13px!important;line-height:1.5!important}
+.cx-nested code{font:12px/1.5 ui-monospace,monospace;color:#3c6056;overflow-wrap:anywhere}
+.cx-source{padding:12px 0;border-bottom:1px solid var(--cx-line);display:flex;gap:8px 18px;flex-wrap:wrap;font-size:12px}
+.cx-source a,.complexa-lab a{color:#195f52;text-decoration:underline;text-underline-offset:3px}
+.cx-source span{color:#587067}
+.cx-original{margin:12px 0 20px;border:0}
+.cx-original>summary{cursor:pointer;font:500 13px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#375f53}
+.cx-original>.architecture-diagram{margin-top:12px}
+.complexa-lab{margin:24px 0;border-top:2px solid var(--cx-blue)}
+.cp-tabs{display:flex;flex-wrap:wrap;gap:5px;padding:12px 0}
+.cp-tabs button{background:white;border:1px solid var(--cx-line);padding:9px 12px;min-height:40px;border-radius:3px;color:#285c50;font:600 13px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer}
+.cp-tabs button[aria-pressed=true]{background:var(--cx-green);border-color:var(--cx-green);color:white}
+.cp-panel{background:var(--cx-fog);padding:24px}
+.cp-split{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.complexa-lab h4{font:500 26px/1.2 Georgia,serif;color:var(--cx-ink);margin:8px 0 14px}
+.complexa-lab p{font-size:14px!important;line-height:1.6!important;color:#36584e;margin:10px 0!important}
+.cp-grid{display:grid;aspect-ratio:1;max-width:235px;margin:18px auto;gap:2px;grid-template-columns:var(--cp-split,1fr 1fr);grid-template-rows:var(--cp-split,1fr 1fr)}
+.cp-grid div{background:#177c70;color:white;display:grid;place-items:center;font:600 12px ui-monospace,monospace;min-width:0}
+.cp-grid div:nth-child(2),.cp-grid div:nth-child(3){background:#beddf3;color:#1c5075}
+.cp-grid.cp-tight div{font-size:0;min-height:0}
+.cp-metric{display:block;margin:14px 0}
+.cp-metric strong{display:block;font:500 36px/1.1 Georgia,serif;color:#125b4b}
+.cp-metric span{display:block;margin-top:7px;font:13px/1.5 ui-monospace,monospace;color:#3a6256}
+.cp-field{display:flex;justify-content:space-between;align-items:center;gap:12px;font:600 13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:14px 0 5px}
+.complexa-lab input[type=range]{width:100%;accent-color:var(--cx-green);min-height:32px;margin:0}
+.cp-units{display:flex;gap:18px;margin:12px 0;font-size:13px}
+.cp-note{border-top:1px solid var(--cx-line);padding-top:12px;margin-top:16px!important;font-size:12px!important}
+.cp-rep{display:grid;gap:14px}
+.cp-band{display:grid;grid-template-columns:54px 1fr;align-items:center;gap:8px}
+.cp-band>span{font:600 16px Georgia,serif}
+.cp-cells{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;height:32px}
+.cp-cells span{display:grid;place-items:center;background:#d4e7fa;color:#205a86;font:12px ui-monospace,monospace}
+.cp-xyz{grid-template-columns:repeat(3,1fr)}
+.cp-xyz span{background:#bce4d8;color:#185347}
+.cp-decoder{border-block:1px solid #8bb0a3;background:white;text-align:center;padding:12px;font:600 13px/1.5 ui-monospace,monospace}
+.cp-down{text-align:center;color:#205e85;font-size:22px;line-height:1;margin:2px}
+.cp-results{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cp-results div{border-top:3px solid #3d86b2;padding:12px 0;font-size:13px}
+.cp-results div+div{border-color:#aa531f}
+.cp-results b{display:block;font:500 23px/1.2 Georgia,serif;margin:5px 0}
+.cp-bar{background:#d5e5df;height:16px;margin:10px 0}
+.cp-bar i{height:100%;display:block;background:#3977a5;width:20%}
+.cp-mem-legend{font:12px/1.4 ui-monospace,monospace;color:#426358;display:flex;justify-content:space-around}
+@container(max-width:650px){.cx-stage,.cp-split{grid-template-columns:1fr;gap:20px}.cx-stage,.cp-panel{padding:18px 14px}.cx-map{grid-template-columns:repeat(2,minmax(0,1fr))}.cx-map button{padding:10px 8px;font-size:12px;gap:6px}.cx .cx-title,.complexa-lab h4{font-size:24px}.cx .cx-heading h3{font-size:22px}.cx-array{min-height:38px}.cx .cx-parameters{gap:14px}.cp-grid{max-width:200px}.cp-tabs button{flex:1;font-size:12px;padding:8px}.cp-results b{font-size:21px}}
+@media(prefers-reduced-motion:no-preference){.cx-map button{transition:background-color .15s}.cp-bar i{transition:width .2s}}
+@media print{.cx-live,.complexa-lab{display:none!important}.cx-original{display:block!important}.cx-original>*{display:block!important}}
+
+/* One unframed plate. The controls and all readouts are ordinary HTML. */
+.mv {
+  --pine:#075d53;--blue:#245f9a;--rust:#aa481b;--ink:#133b3b;--rule:#c9dcd6;
+  background:#f2f8f5;color:var(--ink);border-bottom:1px solid var(--rule);
+  padding:24px 30px 17px;container-type:inline-size;
+  font:400 15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  letter-spacing:0;min-width:0;overflow-wrap:anywhere;
+}
+.mv[hidden],.mv [hidden]{display:none!important}
+.mv *{box-sizing:border-box;min-width:0;letter-spacing:0}
+.mv-header{margin:0 0 20px}
+.mv-kicker,.mv-measure,.mv-label,.mv [data-position],.mv-field output{
+  font:600 12px/1.4 ui-monospace,"SFMono-Regular",monospace;
+  font-variant-numeric:tabular-nums;color:var(--pine)
+}
+.mv-kicker{display:flex;align-items:baseline;gap:12px}
+.mv-kicker span:first-child{color:var(--rust);white-space:nowrap;flex:none}
+.mv-kicker span+span{border-left:1px solid #aac3b9;padding-left:12px}
+.mv .mv-header h2{margin:6px 0 0;color:var(--ink);font:500 30px/1.18 Georgia,serif;text-wrap:balance}
+.mv-content{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(245px,1fr);align-items:center;gap:28px}
+.mv-view{position:relative;min-width:0}
+.mv-aside{padding:6px 0 6px 24px;border-left:1px solid var(--rule)}
+.mv-value{display:block;font:500 34px/1.15 Georgia,serif;color:var(--pine);font-variant-numeric:tabular-nums;margin:5px 0 10px}
+.mv-caption{font-size:15px;line-height:1.5;color:#244b46}
+.mv-note{font-size:12px;line-height:1.55;color:#47625d;margin-top:12px}
+.mv-note a{color:var(--pine);margin-left:6px;text-decoration:underline;text-underline-offset:3px}
+.mv-fields{margin-top:14px}
+.mv-fields:empty{display:none}
+.mv-field{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 8px;font-size:13px;font-weight:600}
+.mv-field+.mv-field{margin-top:8px}
+.mv input[type=range]{display:block;width:100%;accent-color:var(--pine);background:transparent;cursor:pointer;min-height:28px;margin:0}
+.mv-field input{grid-column:1/-1}
+.mv-player{display:grid;grid-template-columns:36px 42px 36px minmax(36px,1fr) auto 36px;align-items:center;gap:8px;margin:19px 0 0;border-top:1px solid var(--rule);padding-top:13px}
+.mv button{font:inherit;cursor:pointer;display:grid;place-items:center;border:1px solid transparent;color:var(--pine);background:transparent;padding:0;width:100%;height:36px;border-radius:4px}
+.mv button[data-play]{background:var(--pine);color:white;height:40px}
+.mv button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+.mv button:disabled{opacity:.35;cursor:default}
+.mv button:not(:disabled):hover{box-shadow:0 0 0 1px var(--pine)}
+.mv :focus-visible{outline:3px solid #be531e;outline-offset:3px}
+.mv [data-position]{white-space:nowrap;text-align:center;min-width:60px}
+.mv .mv-plot{display:block;width:100%;height:auto;overflow:visible}
+.mv .mv-plot text{font:600 13px ui-monospace,monospace;fill:var(--ink)}
+.mv .mv-plot text.hot{fill:var(--rust)}
+.mv .mv-plot text.axis{fill:#3a6059;font-size:12px}
+.mv .mv-plot text.light{fill:white}
+.mv .mv-plot .stroke{stroke-linecap:round;stroke-linejoin:round}
+.mv-pair{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;align-items:center}
+.mv-spatial{position:relative}
+.mv-spatial canvas{display:block;width:100%;height:245px;touch-action:none;cursor:grab}
+.mv-spatial canvas:active{cursor:grabbing}
+.mv-spatial .v-pin{position:absolute;display:grid;place-items:center;pointer-events:none;width:22px;height:22px;transform:translate(-50%,-50%);border:2px solid white;border-radius:50%;font:700 12px/1 ui-monospace,monospace;color:white;background:#1a62af}
+.mv-spatial .v-pin+.v-pin{background:#af4616}
+.mv-matrix canvas{display:block;width:100%;aspect-ratio:1;cursor:crosshair;touch-action:pan-y}
+.mv-key{display:flex;align-items:center;gap:6px;margin:9px 0 0;font-size:11px;white-space:nowrap}
+.mv-key i{flex:1;height:8px;display:block;background:linear-gradient(90deg,#103e51,#19827e,#81c8af,#e1eee9)}
+.mv-legend{margin:10px 0 0;font:500 12px/1.45 ui-monospace,monospace;color:#385c56}
+.mv-tag{font:600 12px/1.4 ui-monospace,monospace;color:var(--blue)}
+.mv-channel{background:#e2ece7;margin:8px 0;height:9px;position:relative}
+.mv-channel i{display:block;height:100%;background:#197c70}
+.mv-view .mv-route{display:grid;gap:8px}
+.mv-route .mv-node{display:grid;grid-template-columns:52px 1fr;align-items:center;gap:12px;border-left:3px solid var(--rule);padding:10px 12px;background:#e7f0ec}
+.mv-route .mv-node.active{border-color:#0c7867;background:white}
+.mv-node .mv-label{font-size:11px}
+.mv-node svg{width:52px;height:40px}
+.mv-node strong{display:block;color:var(--ink);font-size:14px;font-weight:550;line-height:1.35}
+.mv[data-motion="handoff"] .mv-value,.mv[data-motion="files"] .mv-value{font-size:25px}
+.mv .mv-perf{background:none;border:none;border-top:1px solid var(--rule);padding:0;margin:15px 0 0}
+.mv .mv-perf summary{color:var(--pine);cursor:pointer;padding:12px 0 0;font:600 14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.mv-bench{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:18px 0}
+.mv .mv-bench h3{font:500 20px/1.2 Georgia,serif;color:var(--ink);margin:6px 0 10px}
+.mv-barrow{display:grid;grid-template-columns:86px 1fr 78px;gap:6px;align-items:center;font-size:13px}
+.mv-barrow strong{text-align:right;font:600 12px ui-monospace,monospace}
+.mv-result{color:var(--ink);font-size:15px}
+.mv input[type=range]:focus-visible{outline:2px solid var(--rust)}
+.mv-aside{align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+.mv[data-motion="structure"] .mv-caption{min-height:6em}
+.mv[data-motion="structure"] .mv-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mv[data-motion="structure"] .mv-field{margin-top:0}
+.mv[data-motion="tokens"] .mv-caption{min-height:6em}
+.mv[data-motion="files"] .mv-aside{min-height:190px}
+@container(max-width:690px){
+  .mv-bench{grid-template-columns:1fr;gap:12px}
+  .mv-content{grid-template-columns:minmax(0,1fr);gap:14px}
+  .mv-aside{padding:14px 0 0;border:0;border-top:1px solid var(--rule)}
+  .mv .mv-header h2{font-size:25px}
+  .mv-view{max-width:510px;width:100%;margin:auto}
+  .mv .mv-value{font-size:28px}
+  .mv-player{margin-top:15px}
+}
+@container(max-width:420px){
+  .mv-pair{grid-template-columns:1fr 1fr;gap:8px}
+  .mv-spatial canvas{height:162px}
+  .mv-key{font-size:10px;gap:3px}
+  .mv-player{grid-template-columns:30px 34px 30px minmax(26px,1fr) auto 30px;gap:4px}
+  .mv [data-position]{font-size:11px;min-width:48px}
+  .mv .mv-plot text{font-size:16px}
+  .mv .mv-plot text.axis{font-size:15px}
+  .mv-caption{font-size:14px}
+  .mv-route .mv-node{grid-template-columns:42px 1fr;padding:8px}
+  .mv-node svg{width:42px}
+}
+@media(max-width:700px){.mv{padding:19px 16px 14px}}
+.mv{scroll-margin-top:66px}
+.mv[data-motion="structure"] .mv-matrix canvas{image-rendering:pixelated}
+@media print{.mv-player,.mv input{display:none!important}}
+@media(prefers-reduced-motion:no-preference){
+  .mv-node,.mv-node rect{transition:fill .25s,background-color .25s}
+  .mv-channel i{transition:width .2s}
+}
+</style></head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"></span><div><strong>NVIDIA Digital Biology Open Course</strong><span>One focused system per day</span></div></div>
+    <div class="top-status"><span id="top-status-label">Reading</span><div class="top-progress" aria-label="Course cycle progress"><i></i></div></div>
+  </div>
+</header>
+<main class="course-page">
+  <section class="course-intro">
+    <div class="course-intro-row">
+      <div><span class="eyebrow">Daily learning agent</span><h2>One system. One evidence contract. One inspectable artifact.</h2><p>A bounded path from computational object to decision-grade biological evidence.</p></div>
+      <div class="course-intro-meta">Monday, September 14, 2026<br>Libraries and Tools</div>
+    </div>
+  </section>
+  
+    <article class="subject-card" style="--lesson-color:#fb923c">
+      <header class="micro-lesson-header">
+        <div>
+          <span class="eyebrow">Today&#x27;s Product Micro-Lesson</span>
+          <h1>cuEquivariance: make rotation symmetry executable</h1>
+          <p><strong>One objective.</strong> Understand irreducible representations and segmented tensor products, then verify one SO(3)-equivariant operation by rotating its input.</p>
+        </div>
+        <div class="micro-lesson-meta">
+          <strong>Annual Day 72 / 365</strong>
+          <span>Libraries and Tools</span>
+          <em>Libraries and Tools</em>
+          <em>10-20 min total</em>
+          <em>Year 1 · orient · understand</em>
+        </div>
+      </header>
+      <div class="step-tracker" id="product_day72_tracker"><button class="step-btn" id="product_day72_read" data-key="product_day72_read"
+          onclick="toggleStep('product_day72_read')" style="--step-color: #fb923c">
+          <span class="step-icon">01</span>
+          <span class="step-label">Understand</span>
+          <span class="step-check" id="product_day72_read_check"></span>
+        </button><button class="step-btn" id="product_day72_animate" data-key="product_day72_animate"
+          onclick="toggleStep('product_day72_animate')" style="--step-color: #fb923c">
+          <span class="step-icon">02</span>
+          <span class="step-label">Mechanism</span>
+          <span class="step-check" id="product_day72_animate_check"></span>
+        </button><button class="step-btn" id="product_day72_code" data-key="product_day72_code"
+          onclick="toggleStep('product_day72_code')" style="--step-color: #fb923c">
+          <span class="step-icon">03</span>
+          <span class="step-label">Inspect</span>
+          <span class="step-check" id="product_day72_code_check"></span>
+        </button><button class="step-btn" id="product_day72_connect" data-key="product_day72_connect"
+          onclick="toggleStep('product_day72_connect')" style="--step-color: #fb923c">
+          <span class="step-icon">04</span>
+          <span class="step-label">Artifact</span>
+          <span class="step-check" id="product_day72_connect_check"></span>
+        </button></div><svg style="display:none" aria-hidden="true"><!--
+ISC License
+
+Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2023 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2025.
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The MIT License (MIT) (for portions derived from Feather)
+
+Copyright (c) 2013-2023 Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--><symbol id="vis-Play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></symbol>
+<symbol id="vis-Pause" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></symbol>
+<symbol id="vis-StepBack" viewBox="0 0 24 24"><path d="M13.971 4.285A2 2 0 0 1 17 6v12a2 2 0 0 1-3.029 1.715l-9.997-5.998a2 2 0 0 1-.003-3.432z"/><path d="M21 20V4"/></symbol>
+<symbol id="vis-StepForward" viewBox="0 0 24 24"><path d="M10.029 4.285A2 2 0 0 0 7 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z"/><path d="M3 4v16"/></symbol>
+<symbol id="vis-RotateCcw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+<symbol id="vis-ZoomIn" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/></symbol>
+<symbol id="vis-ZoomOut" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="8" x2="14" y1="11" y2="11"/></symbol>
+<symbol id="vis-Move3d" viewBox="0 0 24 24"><path d="M5 3v16h16"/><path d="m5 19 6-6"/><path d="m2 6 3-3 3 3"/><path d="m18 16 3 3-3 3"/></symbol>
+<symbol id="vis-Grid3x3" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/><path d="M15 3v18"/></symbol>
+<symbol id="vis-Activity" viewBox="0 0 24 24"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></symbol>
+<symbol id="vis-MemoryStick" viewBox="0 0 24 24"><path d="M6 19v-3"/><path d="M10 19v-3"/><path d="M14 19v-3"/><path d="M18 19v-3"/><path d="M8 11V9"/><path d="M16 11V9"/><path d="M12 11V9"/><path d="M2 15h20"/><path d="M2 7a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v1.1a2 2 0 0 0 0 3.837V17a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-5.1a2 2 0 0 0 0-3.837Z"/></symbol></svg>
+<section class="mv" data-motion="rotation" hidden aria-labelledby="mv-question">
+  <header class="mv-header">
+    <div class="mv-kicker"><span>Fig. 01</span><span data-topic-label></span></div>
+    <h2 id="mv-question"></h2>
+  </header>
+  <div class="mv-content">
+    <div class="mv-view"></div>
+    <div class="mv-aside">
+      <span class="mv-measure"></span>
+      <output class="mv-value"></output>
+      <div class="mv-caption"></div>
+      <div class="mv-fields"></div>
+    </div>
+  </div>
+  <div class="mv-player" role="group" aria-label="Figure playback">
+    <button type="button" data-back aria-label="Previous frame" title="Previous frame"><svg aria-hidden="true"><use href="#vis-StepBack"/></svg></button>
+    <button type="button" data-play aria-label="Play animation" title="Play animation"><svg aria-hidden="true"><use href="#vis-Play"/></svg></button>
+    <button type="button" data-next aria-label="Next frame" title="Next frame"><svg aria-hidden="true"><use href="#vis-StepForward"/></svg></button>
+    <input type="range" data-seek min="0" step="1" aria-label="Animation frame">
+    <span data-position></span>
+    <button type="button" data-reset aria-label="Reset figure" title="Reset figure"><svg aria-hidden="true"><use href="#vis-RotateCcw"/></svg></button>
+  </div>
+  <footer class="mv-note"></footer>
+</section>
+
+      <div class="daily-model-deep-dive" aria-label="Daily system deep dive" data-object-id="cuda-x-cuequivariance" data-paper-evidence-status="not_applicable" data-model-principles-status="not_applicable" data-model-datasets-status="not_applicable" data-nvidia-systems-status="approved" data-model-performance-status="not_applicable">
+      <section class="micro-stage" data-auto-section="read" data-tracker-key="product_day72_read" data-auto-label="product problem understood">
+        <span class="micro-stage-index">01</span>
+        <div>
+          <h3>Input and output contract</h3>
+          
+          <div class="focus-object-heading">
+            <div>
+              <span>cuda x library</span>
+              <strong>NVIDIA cuEquivariance</strong>
+            </div>
+            <code>cuequivariance descriptors and CUDA ops</code>
+          </div>
+          <p class="focus-question">How does an SO(3) representation constraint become a concrete tensor contraction that can run efficiently on a GPU?</p>
+          <div class="focus-io-grid">
+            <section><span>Input contract</span><p>Irreps with multiplicities and layout, one or more tensors with declared representation structure, a tensor-product descriptor, and a PyTorch or JAX CUDA backend.</p></section>
+            <section><span>Output contract</span><p>A tensor carrying declared output irreps, with shapes determined by the descriptor and values that transform equivariantly under the chosen group action.</p></section>
+          </div>
+          
+          <aside class="learning-companion" aria-label="Learning Companion">
+            <div class="learning-companion-heading">
+              <span>Concept companion</span>
+              <em>T2 · optional · 3 min</em>
+            </div>
+            <a href="https://www.cs.princeton.edu/courses/archive/spr26/cos598L/" target="_blank" rel="noopener">COS 598L: Machine Learning for Structural Biology</a>
+            <p>Locate today's object in the larger prediction-design-validation stack before reading implementation details.</p>
+            <small>Teaching scaffold only. Return to the official source for scientific and product claims.</small>
+          </aside>
+        </div>
+        <div class="step-sentinel" data-auto-tick="read" data-tracker-key="product_day72_read" data-auto-label="product problem read"></div>
+      </section>
+      <section class="micro-stage" data-auto-section="animate" data-tracker-key="product_day72_animate" data-auto-label="product flow understood">
+        <span class="micro-stage-index">02</span>
+        <div>
+          <h3>Inside the library</h3>
+          
+          
+      <nav class="paper-reading-spine" aria-label="Technical evidence reading order">
+        <span>Paper reading spine</span>
+        <ol><li><span>01</span><strong>Public API</strong></li><li><span>02</span><strong>CUDA-X component</strong></li><li><span>03</span><strong>Kernel / primitive</strong></li><li><span>04</span><strong>Artifact</strong></li><li><span>05</span><strong>Measurement</strong></li></ol>
+      </nav>
+          
+      <section class="cx" data-course-explorer="module-explorer-v2" aria-label="Interactive module map"><header class="cx-heading"><span>INSIDE THE SYSTEM</span><h3>NVIDIA cuEquivariance · Data, kernels, and artifact flow</h3></header><div class="cx-live" hidden><ol class="cx-map" aria-label="Modules"><li><button type="button" data-explore-step="0" aria-pressed="false"><span>01</span><b>declare group and irreps</b></button></li><li><button type="button" data-explore-step="1" aria-pressed="false"><span>02</span><b>choose memory layout</b></button></li><li><button type="button" data-explore-step="2" aria-pressed="false"><span>03</span><b>construct segmented tensor-product paths</b></button></li><li><button type="button" data-explore-step="3" aria-pressed="false"><span>04</span><b>attach Clebsch-Gordan coefficients</b></button></li><li><button type="button" data-explore-step="4" aria-pressed="false"><span>05</span><b>compile optimized CUDA operation</b></button></li><li><button type="button" data-explore-step="5" aria-pressed="false"><span>06</span><b>verify equivariance</b></button></li></ol><div class="cx-stage"><div class="cx-explanation"><span class="cx-role"></span><h4 class="cx-title"></h4><p class="cx-description"></p><div class="cx-transport"></div></div><div class="cx-drawing"><div class="cx-representation"></div><dl class="cx-parameters"></dl><div class="cx-nested"></div></div></div><div class="cx-source"></div></div><script type="application/json" class="cx-data">{"modules":[{"name":"declare group and irreps","role":"Input artifact","description":"","parameters":[],"submodules":[],"tensor":"","tensor_label":"","tensor_kind":"","tensor_items":[],"display_name":"declare group and irreps"},{"name":"choose memory layout","role":"GPU / library stage","description":"","parameters":[],"submodules":[],"tensor":"","tensor_label":"","tensor_kind":"","tensor_items":[],"display_name":"choose memory layout"},{"name":"construct segmented tensor-product paths","role":"GPU / library stage","description":"","parameters":[],"submodules":[],"tensor":"","tensor_label":"","tensor_kind":"","tensor_items":[],"display_name":"construct segmented tensor-product paths"},{"name":"attach Clebsch-Gordan coefficients","role":"GPU / library stage","description":"","parameters":[],"submodules":[],"tensor":"","tensor_label":"","tensor_kind":"","tensor_items":[],"display_name":"attach Clebsch-Gordan coefficients"},{"name":"compile optimized CUDA operation","role":"GPU / library stage","description":"","parameters":[],"submodules":[],"tensor":"","tensor_label":"","tensor_kind":"","tensor_items":[],"display_name":"compile optimized CUDA operation"},{"name":"verify equivariance","role":"Output artifact","description":"","parameters":[],"submodules":[],"tensor":"","tensor_label":"","tensor_kind":"","tensor_items":[],"display_name":"verify equivariance"}],"title":"NVIDIA cuEquivariance · Data, kernels, and artifact flow","scale":"Model scale · not applicable; this is a library","object_id":"cuda-x-cuequivariance","sources":[{"url":"https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/library-skills/cuEquivariance","label":"BioNeMo Agent Toolkit workflow"},{"url":"https://developer.nvidia.com/cuequivariance","label":"Primary source 2"},{"url":"https://github.com/NVIDIA/cuEquivariance","label":"GitHub: NVIDIA/cuEquivariance"}]}</script><details class="cx-original" open><summary>Full architecture, parameters and applications</summary><figure class="architecture-diagram architecture-diagram--library" aria-label="NVIDIA cuEquivariance data, kernels, and artifact flow">
+        <figcaption>
+          <span>Library structure diagram</span>
+          <div><strong>NVIDIA cuEquivariance · Data, kernels, and artifact flow</strong><small>Model scale · not applicable; this is a library</small></div>
+        </figcaption>
+        <ol class="architecture-track"><li class="architecture-node" data-module-id="stage_1">
+              <span class="architecture-node-index">01</span>
+              <span class="architecture-node-role">Input artifact</span>
+              <strong>declare group and irreps</strong>
+              
+              
+              
+              <i class="architecture-pulse" aria-hidden="true"></i>
+            </li><li class="architecture-node" data-module-id="stage_2">
+              <span class="architecture-node-index">02</span>
+              <span class="architecture-node-role">GPU / library stage</span>
+              <strong>choose memory layout</strong>
+              
+              
+              
+              <i class="architecture-pulse" aria-hidden="true"></i>
+            </li><li class="architecture-node" data-module-id="stage_3">
+              <span class="architecture-node-index">03</span>
+              <span class="architecture-node-role">GPU / library stage</span>
+              <strong>construct segmented tensor-product paths</strong>
+              
+              
+              
+              <i class="architecture-pulse" aria-hidden="true"></i>
+            </li><li class="architecture-node" data-module-id="stage_4">
+              <span class="architecture-node-index">04</span>
+              <span class="architecture-node-role">GPU / library stage</span>
+              <strong>attach Clebsch-Gordan coefficients</strong>
+              
+              
+              
+              <i class="architecture-pulse" aria-hidden="true"></i>
+            </li><li class="architecture-node" data-module-id="stage_5">
+              <span class="architecture-node-index">05</span>
+              <span class="architecture-node-role">GPU / library stage</span>
+              <strong>compile optimized CUDA operation</strong>
+              
+              
+              
+              <i class="architecture-pulse" aria-hidden="true"></i>
+            </li><li class="architecture-node" data-module-id="stage_6">
+              <span class="architecture-node-index">06</span>
+              <span class="architecture-node-role">Output artifact</span>
+              <strong>verify equivariance</strong>
+              
+              
+              
+              <i class="architecture-pulse" aria-hidden="true"></i>
+            </li></ol>
+        <div class="architecture-applications"><span>Downstream applications</span><ul><li>equivariant interatomic potentials</li><li>3D molecular and protein models</li><li>DiffDock-style geometric networks</li><li>triangle kernels for Boltz/OpenFold-class architectures</li></ul></div>
+      </figure></details></section>
+          
+          
+          
+      <section class="nvidia-systems-lens" aria-label="NVIDIA systems lens"
+               data-systems-record-id="cuequivariance-nvidia-systems"
+               data-object-kind="library">
+        <header class="nvidia-systems-header">
+          <div><span>NVIDIA systems lens</span><strong>Public API → CUDA-X component → kernel/primitive → artifact</strong></div>
+          <em>NVIDIA cuEquivariance · source reviewed 2026-08-16</em>
+        </header>
+        <p class="nvidia-systems-thesis">cuEquivariance separates group-theory descriptors from optimized CUDA execution, allowing model authors to target exact equivariant tensor-product and triangle primitives without rewriting the surrounding scientific model.</p>
+        <ol class="nvidia-systems-map"><li class="nvidia-systems-row" data-evidence-level="official_code_verified">
+              <span>01</span>
+              <div class="systems-scientific-module"><small>Scientific module</small><strong>equivariant feature coupling</strong></div>
+              <div><small>Implementation</small><p>cuequivariance.descriptors to cuequivariance_torch/jax CUDA ops</p></div>
+              <div><small>TE / CUDA-X / runtime</small><strong>cuEquivariance CUDA backend</strong><p>SegmentedTensorProduct</p></div>
+              <div><small>Optimization + control</small><p>Compiles descriptor-defined sparse contraction paths and Clebsch-Gordan couplings into optimized CUDA tensor-product operations.</p><code>irreps, layout, descriptor paths, dtype, batch/segment shapes, and cu12/cu13 backend wheel</code></div>
+              <div class="systems-evidence"><b>official code verified</b><p>The best kernel depends on irreps, multiplicities, layout, dtype, and tensor shape; no universal speedup applies.</p><a href="https://github.com/NVIDIA/cuEquivariance" target="_blank" rel="noopener">Source</a></div>
+            </li><li class="nvidia-systems-row" data-evidence-level="official_docs_verified">
+              <span>02</span>
+              <div class="systems-scientific-module"><small>Scientific module</small><strong>higher-order equivariant interactions</strong></div>
+              <div><small>Implementation</small><p>cuEquivariance symmetric contraction operations</p></div>
+              <div><small>TE / CUDA-X / runtime</small><strong>cuEquivariance CUDA backend</strong><p>symmetric contraction / segmented polynomial primitives</p></div>
+              <div><small>Optimization + control</small><p>Avoids materializing generic dense contractions when the descriptor exposes structured equivariant paths.</p><code>degree, irreps, contraction descriptor, layout, and backend</code></div>
+              <div class="systems-evidence"><b>official docs verified</b><p>Equivariance and contraction correctness must be tested independently from throughput.</p><a href="https://github.com/NVIDIA/cuEquivariance" target="_blank" rel="noopener">Source</a></div>
+            </li><li class="nvidia-systems-row" data-evidence-level="official_docs_verified">
+              <span>03</span>
+              <div class="systems-scientific-module"><small>Scientific module</small><strong>protein structure model triangle updates</strong></div>
+              <div><small>Implementation</small><p>cuEquivariance triangle operation surface</p></div>
+              <div><small>TE / CUDA-X / runtime</small><strong>cuEquivariance CUDA backend</strong><p>triangle multiplication/attention-class accelerated structure-prediction operations</p></div>
+              <div><small>Optimization + control</small><p>Targets the pair-representation operations that dominate parts of Boltz/OpenFold-class structure models.</p><code>operation variant, pair dimensions, sequence length, dtype, and backend version</code></div>
+              <div class="systems-evidence"><b>official docs verified</b><p>Library support does not prove that a specific Boltz/OpenFold checkpoint or NIM uses these kernels.</p><a href="https://github.com/NVIDIA/cuEquivariance" target="_blank" rel="noopener">Source</a></div>
+            </li></ol>
+        <details class="systems-measurement-drawer">
+          <summary>Matched baseline, hardware, metric, and reproduction command</summary>
+          <dl>
+            <div><dt>Baseline</dt><dd>The official PyTorch/JAX or reference contraction with identical descriptors, inputs, dtype, and output tolerance</dd></div>
+            <div><dt>Hardware</dt><dd>Declare exact NVIDIA GPU, CUDA, driver, framework, and cuEquivariance wheel</dd></div>
+            <div><dt>Metric</dt><dd>kernel latency, throughput, peak memory, numerical error, and equivariance residual</dd></div>
+            <div><dt>Reported result</dt><dd>No single universal result is admitted; use the repository benchmark for the exact primitive and shape.</dd></div>
+            <div><dt>Reproduce</dt><dd><code>Run the official cuEquivariance benchmark for the selected SegmentedTensorProduct or triangle primitive and verify rotate-input/transform-output consistency.</code></dd></div>
+          </dl>
+          <p><strong>Does not prove</strong>Microbenchmark speedup is not end-to-end model speedup; beta APIs and shape coverage can change.</p>
+          <aside><strong>Disclosure boundary</strong><p>Public primitive and CUDA backend are inspectable; generated kernel details and performance remain shape/version specific.</p></aside>
+        </details>
+      </section>
+          
+          
+          <h4>Why this implementation matters</h4>
+          <ul class="focus-innovation-list"><li>SegmentedTensorProduct separates mathematical contraction structure from backend implementation.</li><li>The API supports custom bases and layouts instead of binding every model to one irreps convention.</li><li>Optimized tensor products, symmetric contractions, and triangle operations target molecular and protein architectures.</li></ul>
+        </div>
+      </section>
+      <section class="micro-stage" data-auto-section="code" data-tracker-key="product_day72_code" data-auto-label="minimal action reviewed">
+        <span class="micro-stage-index">03</span>
+        <div>
+          <h3>Read the actual recipe</h3>
+          
+          <p>Build one SO(3) irreps descriptor, inspect dimensions and tensor-product paths, then state the rotation-equivariance test.</p>
+          <ul class="focus-entrypoints"><li><code>library-skills/cuEquivariance/SKILL.md</code></li><li><code>cuequivariance.descriptors</code></li><li><code>cuequivariance_torch</code></li><li><code>cuequivariance_jax</code></li></ul>
+          <div class="focus-command"><span>Run or inspect</span><code>pip install cuequivariance cuequivariance-torch cuequivariance-ops-torch-cu12</code></div>
+          <pre class="focus-example-code"><code>import cuequivariance as cue
+
+irreps = cue.Irreps("SO3", "16x0 + 4x1 + 2x2")
+desc = cue.descriptors.spherical_harmonics(cue.SO3(1), [0, 1, 2, 3])
+print(irreps.dim)
+print(desc.output_irreps)</code></pre>
+          <p class="depth-prompt"><strong>Depth pass</strong> Identify the problem, input, output, and one failure boundary.</p>
+        </div>
+      </section>
+      <section class="micro-stage micro-stage-output" data-auto-section="connect" data-tracker-key="product_day72_connect" data-auto-label="expected artifact confirmed">
+        <span class="micro-stage-index">04</span>
+        <div>
+          <h3>Key parameters and applications</h3>
+          
+          <div class="focus-final-grid">
+            <section><h4>Key parameters / controls</h4><dl class="focus-parameters"><div><dt>model parameter count</dt><dd>not applicable; this is a library</dd></div><div><dt>groups</dt><dd>SO(3), O(3), SU(2), and custom Irrep subclasses</dd></div><div><dt>core layouts</dt><dd>ir_mul and mul_ir</dd></div><div><dt>frontends</dt><dd>PyTorch and JAX</dd></div><div><dt>cuda packages</dt><dd>cu12 or cu13 backend wheels</dd></div><div><dt>key primitives</dt><dd>tensor products, spherical harmonics, symmetric contraction, triangle operations</dd></div></dl></section>
+            <section><h4>Downstream applications</h4><ul><li>equivariant interatomic potentials</li><li>3D molecular and protein models</li><li>DiffDock-style geometric networks</li><li>triangle kernels for Boltz/OpenFold-class architectures</li></ul></section>
+          </div>
+          <p class="focus-leave-knowing"><strong>You should leave knowing</strong> A minimal descriptor or operation plus a numerical rotate-input/transform-output consistency check.</p>
+          <p class="micro-boundary"><strong>Boundary</strong> Equivariance constrains transformation behavior; it does not guarantee accuracy, stability, speedup for every shape, or scientific validity of the surrounding model.</p>
+          <div class="focus-source-links"><a href="https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/library-skills/cuEquivariance" target="_blank" rel="noopener">BioNeMo Agent Toolkit workflow</a><a href="https://developer.nvidia.com/cuequivariance" target="_blank" rel="noopener">Primary source 2</a><a href="https://github.com/NVIDIA/cuEquivariance" target="_blank" rel="noopener">GitHub: NVIDIA/cuEquivariance</a></div>
+          <small>BioNeMo Agent Toolkit main@05d1ae8 · Verified 2026-07-20</small>
+          
+          <aside class="integrated-agent-application" aria-label="Scientific Workflow">
+            <div class="integrated-agent-heading">
+              <span>Scientific workflow · inside this module</span>
+              <strong>bionemo-agent</strong>
+            </div>
+            <h4>Agent application</h4>
+            <p>Which typed role owns each BioNeMo and external-evidence step, and how will the artifact be independently checked?</p>
+            <div class="agent-loop-strip" aria-label="Scientific workflow steps"><span>Gather</span><span>Inspect</span><span>Observe</span><span>Verify</span><span>Stop</span></div>
+            <dl>
+              <div><dt>Inspect</dt><dd>Start with the NVIDIA-BioNeMo organization or Agent Toolkit; use FoldBench, IntelliFold, OpenDDE, and Protenix as typed evidence rather than a competing course axis.</dd></div>
+              <div><dt>Artifact</dt><dd>A BioNeMo run contract with source, role, handoff, artifact, comparison boundary, and validation signal.</dd></div>
+              <div><dt>Check</dt><dd>Roles are not merged, the public executable boundary is explicit, and confidence is not treated as affinity or wet-lab truth.</dd></div>
+            </dl>
+          </aside>
+        </div>
+      </section>
+      </div>
+    </article>
+  
+    <section class="completion-dock" id="completion-dock" data-prefix="product_day72">
+      <div>
+        <span class="eyebrow">Engagement trace</span>
+        <h2 id="completion-title">Reading in progress</h2>
+        <p id="completion-copy">Meaningful section visibility is recorded as engagement. Engagement is not mastery; stronger learning states require an observed artifact or later review.</p>
+      </div>
+      <div class="completion-meter">
+        <span id="completion-count">0/4</span>
+        <div class="completion-track"><span id="completion-bar" style="width:0%"></span></div>
+      </div>
+    </section>
+  
+    <details class="research-archive">
+      <summary>
+        <span>Reference Shelf</span>
+        <small>Official sources, release freshness, and experimental evidence</small>
+      </summary>
+      <div class="research-archive-body">
+        <section class="reference-band" aria-label="Source Freshness">
+          <div class="reference-heading">
+            <span class="eyebrow">Source Freshness</span>
+            <h2>Local evidence snapshot</h2>
+            <p>The 09:00 page reads a dated local snapshot. Network changes become proposals and cannot silently rewrite scientific contracts.</p>
+          </div>
+          <dl class="reference-stats">
+            <div><dt>Snapshot</dt><dd>2026-09-14</dd></div>
+            <div><dt>Sources</dt><dd>362</dd></div>
+            <div><dt>Changed</dt><dd>201</dd></div>
+            <div><dt>Unavailable</dt><dd>31</dd></div>
+          </dl>
+        </section>
+        <section class="reference-band" aria-label="Frontier Release Radar">
+          <div class="reference-heading">
+            <span class="eyebrow">Frontier Release Radar</span>
+            <h2>Official product and repository surfaces</h2>
+            <p>Each link has one job. Open the source that owns the contract you are trying to verify.</p>
+          </div>
+          <div class="reference-grid">
+            <a href="https://github.com/NVIDIA-BioNeMo" target="_blank" rel="noopener">
+              <strong>NVIDIA-BioNeMo organization</strong>
+              <span>North-star inventory for models, data libraries, training recipes, and scientific tooling.</span>
+            </a>
+            <a href="https://github.com/NVIDIA-BioNeMo/bionemo-recipes" target="_blank" rel="noopener">
+              <strong>NVIDIA-BioNeMo/bionemo-recipes</strong>
+              <span>Executable model and training entrypoints, configurations, and systems controls.</span>
+            </a>
+            <a href="https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit" target="_blank" rel="noopener">
+              <strong>BioNeMo Agent Toolkit Skill Lens</strong>
+              <span>Maps concept to input to tool call to output to validation through a named scientific skill.</span>
+            </a>
+            <a href="https://docs.nvidia.com/clara/parabricks/latest/index.html" target="_blank" rel="noopener">
+              <strong>Parabricks documentation</strong>
+              <span>Versioned GPU genomics pipelines, input and output contracts, commands, and release notes.</span>
+            </a>
+            <a href="https://github.com/clara-parabricks-workflows" target="_blank" rel="noopener">
+              <strong>clara-parabricks-workflows</strong>
+              <span>Reference workflows and integration surfaces behind the genomics product path.</span>
+            </a>
+            <a href="https://github.com/NVIDIA-NeMo/Nemotron" target="_blank" rel="noopener">
+              <strong>NVIDIA-NeMo/Nemotron</strong>
+              <span>Open model, post-training, inference, evaluation, and agent-runtime evidence.</span>
+            </a>
+            <a href="https://boltz.bio/boltzmol-boltzprot-api" target="_blank" rel="noopener">
+              <strong>BoltzMol-1 and BoltzProt-1 release surface</strong>
+              <span>Product boundary and availability evidence for molecular hit discovery and binder design.</span>
+            </a>
+            <a href="https://docs.nvidia.com/nim/bionemo/openfold3/latest/overview.html" target="_blank" rel="noopener">
+              <strong>OpenFold3 NIM documentation</strong>
+              <span>Versioned deployment contract for current all-atom structure prediction on NVIDIA infrastructure.</span>
+            </a>
+            <a href="transformer-figure-atlas.html">
+              <strong>Transformer Figure Atlas</strong>
+              <span>21 original diagrams with a Chinese figure-by-figure technical guide.</span>
+            </a>
+            <a href="https://www.bakerlab.org/" target="_blank" rel="noopener">
+              <strong>Baker Lab frontier releases</strong>
+              <span>Primary research surface for protein structure, binder design, and experimental validation advances.</span>
+            </a>
+          </div>
+          <p class="reference-command"><code>make repo-watch</code> refreshes the Latest Repo Watch without opening another learning surface.</p>
+        </section>
+        <section class="reference-band" aria-label="Computational-to-Experimental Evidence Axis">
+          <div class="reference-heading">
+            <span class="eyebrow">Computational-to-Experimental Evidence Axis</span>
+            <h2>From generated candidate to decision-grade evidence</h2>
+            <p>TargetPack, CandidateManifest, ConstructBatch, AssayRun, EvidencePacket, and FeedbackSnapshot preserve every handoff and denominator.</p>
+          </div>
+          <div class="evidence-flow" aria-label="Experimental evidence flow">
+            <span>TargetPack</span><span>CandidateManifest</span><span>ConstructBatch</span><span>AssayRun</span><span>EvidencePacket</span><span>FeedbackSnapshot</span>
+          </div>
+          <p class="reference-footnote">6 focused stages are derived from 5 sanitized local references and resolved against public official or primary evidence. Private paths never enter the shipped page.</p>
+        </section>
+      </div>
+    </details>
+  <footer class="course-footer">Generated 2026-09-14 07:50 &middot; deterministic local course &middot; source-backed and review-gated</footer>
+</main>
+<script>
+const STORAGE_KEY = 'digitalbio_steps';
+const PROGRESS_EVENT_KEY = 'digitalbio_progress_events';
+
+function loadState() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }
+  catch { return {}; }
+}
+
+function saveState(state) { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+
+function recordProgressEvent(key, sourceLabel) {
+  let events = [];
+  try { events = JSON.parse(localStorage.getItem(PROGRESS_EVENT_KEY) || '[]'); } catch { events = []; }
+  events.unshift({ key, source: sourceLabel || 'viewport', state: 'engaged', evidence_type: 'viewport_dwell', at: new Date().toISOString() });
+  localStorage.setItem('digitalbio_progress_events', JSON.stringify(events.slice(0, 80)));
+}
+
+function toggleStep(id, sourceLabel = 'manual review') {
+  const state = loadState();
+  state[id] = !state[id];
+  saveState(state);
+  if (state[id]) recordProgressEvent(id, sourceLabel);
+  renderButtons();
+}
+
+function autoTickStep(key, sourceLabel) {
+  const state = loadState();
+  if (state[key] || !document.getElementById(key)) return false;
+  state[key] = true;
+  saveState(state);
+  recordProgressEvent(key, sourceLabel);
+  renderButtons();
+  return true;
+}
+
+function updateCompletionDock() {
+  const dock = document.getElementById('completion-dock');
+  if (!dock) return;
+  const state = loadState();
+  const steps = ['read', 'animate', 'code', 'connect'].map(id => dock.dataset.prefix + '_' + id);
+  const done = steps.filter(key => state[key]).length;
+  const pct = Math.round(done / steps.length * 100);
+  document.getElementById('completion-count').textContent = done + '/' + steps.length;
+  document.getElementById('completion-bar').style.width = pct + '%';
+  const complete = done === steps.length;
+  document.getElementById('completion-title').textContent = complete ? 'Engaged today' : 'Reading in progress';
+  document.getElementById('completion-copy').textContent = complete
+    ? 'Four reading nodes are recorded as engaged. Engagement is not mastery; mastery requires an observed artifact or later review.'
+    : 'Meaningful section visibility is recorded as engagement. Engagement is not mastery; stronger learning states require an observed artifact or later review.';
+  document.getElementById('top-status-label').textContent = complete ? 'Engaged' : 'Reading';
+  dock.classList.toggle('complete', complete);
+}
+
+function renderButtons() {
+  const state = loadState();
+  document.querySelectorAll('.step-btn').forEach(button => {
+    const complete = Boolean(state[button.dataset.key]);
+    button.classList.toggle('completed', complete);
+    button.setAttribute('aria-pressed', complete ? 'true' : 'false');
+  });
+  updateCompletionDock();
+}
+
+function setupSectionAutoTick() {
+  const sections = Array.from(document.querySelectorAll('[data-auto-section]'));
+  if (!sections.length || typeof IntersectionObserver === 'undefined') return;
+  const timers = new Map();
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      const section = entry.target;
+      const key = section.dataset.trackerKey;
+      if (!key || loadState()[key]) return;
+      if (entry.isIntersecting && entry.intersectionRatio >= 0.55) {
+        if (!timers.has(section)) {
+          timers.set(section, setTimeout(() => {
+            autoTickStep(key, section.dataset.autoLabel || 'viewport section');
+            timers.delete(section);
+          }, 1100));
+        }
+      } else if (timers.has(section)) {
+        clearTimeout(timers.get(section));
+        timers.delete(section);
+      }
+    });
+  }, { threshold: [0.55] });
+  sections.forEach(section => observer.observe(section));
+}
+
+function setupScrollAutoTick() { setupSectionAutoTick(); }
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderButtons();
+  setupSectionAutoTick();
+});
+</script>
+<script data-course-explorer-runtime>
+(() => {
+  for (const root of document.querySelectorAll('[data-course-explorer="module-explorer-v2"]')) {
+    const data = JSON.parse(root.querySelector('.cx-data').textContent);
+    const find = s => root.querySelector(s);
+    const make = (tag, text, cls) => {
+      const el = document.createElement(tag);
+      if (text) el.textContent = text;
+      if (cls) el.className = cls;
+      return el;
+    };
+    const stages = [...root.querySelectorAll('[data-explore-step]')];
+    const controls = find('.cx-transport');
+    // Lucide StepBack / StepForward paths; no external icon or font request.
+    const button = (label, paths) => {
+      const b = make('button'); b.type = 'button'; b.title = label;
+      b.setAttribute('aria-label', label);
+      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + paths + '</svg>';
+      controls.append(b); return b;
+    };
+    const prev = button('Previous module', '<path d="M18 20V4L7 12Z"/><path d="M4 20V4"/>');
+    const next = button('Next module', '<path d="M6 4v16l11-8Z"/><path d="M20 4v16"/>');
+    const count = make('output'); count.setAttribute('aria-live','polite'); controls.append(count);
+    let current = 0;
+    function select(index) {
+      current = Math.max(0, Math.min(data.modules.length-1,index));
+      const m = data.modules[current];
+      stages.forEach((b,i)=>b.setAttribute('aria-pressed', String(i===current)));
+      find('.cx-role').textContent=m.role;
+      find('.cx-title').textContent=m.display_name;
+      const explanation=m.description || (m.display_name!==m.name ?
+        root.closest('.daily-model-deep-dive')?.querySelector('.focus-explanation')?.textContent : '');
+      find('.cx-description').textContent=explanation||'';
+      find('.cx-description').hidden=!explanation;
+      const pic=find('.cx-representation'); pic.replaceChildren();
+      pic.hidden=false;
+      pic.append(make('small', m.tensor ? 'REPRESENTATION' : 'MODULE PATH'));
+      if(m.tensor_items?.length){
+        const items=make('div',null,'cx-items '+m.tensor_kind);
+        for(const token of m.tensor_items)items.append(make('span',token));
+        pic.append(items,make('strong',m.tensor_label));
+      } else if(m.tensor_kind==='matrix' || /tensor|pair|attention/i.test(m.name)){
+        const array=make('div',null,'cx-array'); array.setAttribute('aria-hidden','true');
+        for(let i=0;i<16;i++)array.append(make('i'));
+        pic.append(array,make('strong',m.tensor_label||m.display_name),make('small','Schematic array; no measured values.'));
+      } else {
+        if(m.parameters.length || m.submodules.length)pic.hidden=true;
+        else for(const [i,other] of data.modules.entries()){
+          if(i===current || Math.abs(i-current)>1)continue;
+          pic.append(make('small',i<current?'Before':'After'),make('strong',other.display_name));
+        }
+      }
+      const params=find('.cx-parameters'); params.replaceChildren();
+      for(const [key,value] of m.parameters) {
+        const row=make('div');
+        if(value.length>48)row.classList.add('cx-wide');
+        row.append(make('dt',key),make('dd',value));params.append(row);
+      }
+      params.hidden=!m.parameters.length;
+      const nested=find('.cx-nested');nested.replaceChildren();
+      for(const sub of m.submodules){const el=make('div');el.append(make('strong',sub.name),make('p',sub.text),make('code',sub.parameters));nested.append(el)}
+      nested.hidden=!m.submodules.length;
+      prev.disabled=current===0; next.disabled=current===data.modules.length-1;
+      count.textContent=(current+1)+' / '+data.modules.length;
+      root.dataset.activeModule=String(current);
+    }
+    stages.forEach((b,i)=>b.addEventListener('click',()=>select(i)));
+    prev.onclick=()=>select(current-1);next.onclick=()=>select(current+1);
+    root.querySelector('.cx-map').addEventListener('keydown',e=>{
+      if(!['ArrowRight','ArrowLeft','Home','End'].includes(e.key))return;
+      e.preventDefault();
+      select(e.key==='Home'?0:e.key==='End'?stages.length-1:current+(e.key==='ArrowRight'?1:-1));
+      stages[current].focus();
+    });
+    const refs=find('.cx-source');
+    if(data.scale)refs.append(make('span',data.scale));
+    for(const [i,source] of data.sources.slice(0,3).entries()){
+      const a=make('a',source.label||'Source '+(i+1));a.href=source.url;a.target='_blank';a.rel='noopener';refs.append(a);
+    }
+    find('.cx-original').open=false;
+    find('.cx-live').hidden=false;
+    select(Math.min(1,stages.length-1));
+  }
+})();
+
+(() => {
+
+// A frame is a reproducible illustration, never an elapsed-time measurement.
+const root = document.querySelector('section[data-motion]');
+const get = selector => root.querySelector(selector);
+const lesson = JSON.parse(document.querySelector('.cx-data').textContent);
+const view = get('.mv-view'), fields = get('.mv-fields');
+const play = get('[data-play]'), seek = get('[data-seek]');
+const el = (tag, parent, cls, text) => {
+  const node = document.createElement(tag);
+  if(cls) node.className = cls;
+  if(text !== undefined) node.textContent = text;
+  parent.append(node);
+  return node;
+};
+const fmt = n => n.toLocaleString('en-US');
+const NS = 'http://www.w3.org/2000/svg';
+const ink='#134c49',teal='#147c6c',blue='#2f70ac',rust='#b34d1e',pale='#cbe4da',ice='#bfdaf0';
+function shape(parent,tag,attrs,text) {
+  const node=document.createElementNS(NS,tag);
+  for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);
+  if(text!==undefined)node.textContent=text;
+  parent.append(node);
+  return node;
+}
+function plot(height,label) {
+  return shape(view,'svg',{viewBox:'0 0 440 '+height,class:'mv-plot',role:'img','aria-label':label});
+}
+const box=(p,x,y,width,height,fill,rx=2)=>shape(p,'rect',{x,y,width,height,fill,rx});
+const line=(p,x1,y1,x2,y2,stroke,w=1)=>shape(p,'line',{x1,y1,x2,y2,stroke,'stroke-width':w,class:'stroke'});
+const text=(p,x,y,v,cls='',anchor='start')=>shape(p,'text',{x,y,class:cls,'text-anchor':anchor},v);
+const dot=(p,x,y,r,fill)=>shape(p,'circle',{cx:x,cy:y,r,fill});
+const source=lesson.sources[0] && ['Lesson source',lesson.sources[0].url];
+const sliders = [];
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+let spec, frame, running = false, raf, last;
+function readout(label, value, note) {
+  get('.mv-measure').textContent = label;
+  get('.mv-value').textContent = value;
+  get('.mv-caption').textContent = note;
+}
+function field(label, min, max, value, step=1) {
+  const wrap = el('label', fields, 'mv-field');
+  el('span',wrap,'',label);
+  const n = el('output',wrap,'',value);
+  const s = el('input',wrap);
+  Object.assign(s,{type:'range',min,max,step,value});
+  s.setAttribute('aria-label',label);
+  const set = v => {s.value=v; n.textContent=fmt(+s.value)};
+  const refresh = () => {set(s.value); jump(frame)};
+  s.oninput = refresh;
+  sliders.push(() => set(value));
+  set(value);
+  return {value:()=>+s.value,set,input:s};
+}
+function jump(k) {pause(); paint(k)}
+function pause() {
+  cancelAnimationFrame(raf);
+  running = false;
+  root.dataset.playing = 'false';
+  play.querySelector('use').setAttribute('href','#vis-Play');
+  play.title='Play animation'; play.setAttribute('aria-label',play.title);
+}
+function paint(k) {
+  frame = Math.min(spec.frames-1,Math.max(0,Math.round(k)));
+  seek.value=frame; root.dataset.frame=frame;
+  get('[data-position]').textContent=(frame+1)+' / '+spec.frames;
+  get('[data-back]').disabled=frame===0;
+  get('[data-next]').disabled=frame===spec.frames-1;
+  spec.draw(frame);
+  seek.setAttribute('aria-valuetext',spec.describe?.(frame) ||
+    (get('.mv-measure').textContent+' '+get('.mv-value').textContent));
+}
+// No global animation loop. Even a user-initiated run stops outside the viewport.
+function tick(now) {
+  if(!running) return;
+  const delay = reduced.matches ? Math.max(spec.delay,800) : spec.delay;
+  if(now-last >= delay) {
+    last=now;
+    paint(frame+1);
+    if(frame===spec.frames-1){pause();return}
+  }
+  raf=requestAnimationFrame(tick);
+}
+function mountMotion(create) {
+  spec=create();
+  get('[data-topic-label]').textContent=spec.topic;
+  get('h2').textContent=spec.title;
+  get('.mv-note').textContent=spec.note;
+  if(spec.link) {
+    const a=el('a',get('.mv-note'),'',spec.link[0]);
+    a.href=spec.link[1];a.rel='noopener noreferrer';a.target='_blank';
+  }
+  seek.max=spec.frames-1;
+  get('[data-back]').onclick=()=>jump(frame-1);
+  get('[data-next]').onclick=()=>jump(frame+1);
+  seek.oninput=()=>jump(+seek.value);
+  get('[data-reset]').onclick=()=>{
+    sliders.forEach(reset=>reset());spec.reset?.();jump(spec.start);
+  };
+  play.onclick=()=>{
+    if(running){pause();return}
+    if(frame===spec.frames-1 || (spec.rewind && frame===spec.start))paint(0);
+    running=true; root.dataset.playing='true';
+    play.querySelector('use').setAttribute('href','#vis-Pause');
+    play.title='Pause animation';play.setAttribute('aria-label',play.title);
+    last=performance.now();
+    raf=requestAnimationFrame(tick);
+  };
+  root.addEventListener('pointerdown',e=>{if(!e.target.closest('[data-play]'))pause()});
+  root.addEventListener('keydown',e=>{if(e.key==='Escape')pause()});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+  window.addEventListener('pagehide',pause);
+  reduced.addEventListener('change',pause);
+  if('IntersectionObserver' in window) {
+    new IntersectionObserver(entries=>{if(!entries[0].isIntersecting)pause()}).observe(root);
+  }
+  seek.setAttribute('aria-label',spec.control);
+  root.hidden=false;
+  spec.ready?.();
+  jump(spec.start);
+}
+
+function scene(){
+  const graph=plot(226,'Rotate the sum or add two rotated vectors');
+  function arrow(x,y,u,v,c){
+    line(graph,x,y,x+u,y-v,c,3);
+    const theta=Math.atan2(-v,u);
+    for(const s of [-.48,.48])line(graph,x+u,y-v,x+u-10*Math.cos(theta+s),y-v-10*Math.sin(theta+s),c,3);
+  }
+  return {title:'Does rotating first change the result?',topic:'cuEquivariance  /  vector example',
+    start:6,frames:73,delay:75,rewind:true,control:'Rotation in five-degree steps',link:source,
+    note:'Worked example: vector addition under rotation about the z axis. The orange result must agree on both paths. This checks one transformation law, not a CUDA implementation.',
+    draw(k){
+      const angle=k*Math.PI/36,c=Math.cos(angle),s=Math.sin(angle);
+      graph.replaceChildren();
+      for(const x of [105,335]){
+        text(graph,x,16,x===105?'R(u + v)':'Ru + Rv','','middle');
+        line(graph,x-90,120,x+90,120,'#bad4cd');line(graph,x,30,x,210,'#bad4cd');
+        shape(graph,'circle',{cx:x,cy:120,r:75,stroke:'#aec9c0',fill:'none','stroke-dasharray':'3 4'});
+      }
+      arrow(105,120,60,0,teal);arrow(165,120,0,45,blue);
+      line(graph,105,120,165,75,'#91aaa1',1);
+      if(k>0){
+        const arc=Array.from({length:k+1},(_,i)=>{
+          const a=i*Math.PI/36+Math.atan2(45,60);
+          return (i?'L':'M')+(105+39*Math.cos(a))+' '+(120-39*Math.sin(a));
+        });
+        shape(graph,'path',{d:arc.join(' '),fill:'none',stroke:rust,'stroke-width':1.5});
+      }
+      arrow(335,120,60*c,60*s,teal);arrow(335+60*c,120-60*s,-45*s,45*c,blue);
+      for(const x of [105,335])arrow(x,120,60*c-45*s,60*s+45*c,rust);
+      text(graph,220,125,'=','','middle');
+      readout('Rotation about z',k*5+'°',
+        'The green and blue vectors have lengths 4 and 3. They stay perpendicular, so their sum keeps length 5. Its direction changes with the rotation.');
+    }};
+}
+
+mountMotion(scene);
+})();</script></body>
+</html>
