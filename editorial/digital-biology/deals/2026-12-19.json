@@ -1,0 +1,469 @@
+{
+  "date": "2026-12-19",
+  "cutoff": "2026-12-19T09:48:00+08:00",
+  "headline": "Where the money goes after a drug deal",
+  "summary": "Jupiter paid for Vibes in shares. A separate $80 million financing would fund research. Spero’s first-sale milestone will help repay debt. Five December 18 updates lead this brief, followed by ten disclosures from December 16 and 17.",
+  "cases": [
+    {
+      "id": "jupiter-vibes",
+      "parties": "Jupiter × Vibes",
+      "event_date": "2026-12-18",
+      "status": "Acquisition closed",
+      "amount": "All stock",
+      "title": "Why Jupiter chose an antibody that targets CD122",
+      "terms": "Jupiter’s SEC filing dates the signing to December 17 and the close to December 18. Former Vibes holders account for about 93% of the equity on a fully diluted, as-converted basis before financing. The $80 million is a separate private placement to fund the combined company. Jupiter expects it to close on December 21, subject to conditions.",
+      "rationale": "The acquisition gives Jupiter a lead program for immune disorders of the skin and gut. Jupiter hopes its new antibody, VBX-101, will need fewer injections. In a separate settlement, Jupiter returned US rights to ALA-002 to PharmAla. PharmAla dates the merger to December 17, a day earlier than Jupiter’s filing.",
+      "competition": "On October 8, argenx reported less intestinal damage with FB102 than with placebo in a Phase 2 gluten challenge in celiac disease. Both antibodies target CD122. Jupiter has yet to name its first indication.",
+      "risk": "Blocking two immune signals could also affect the regulatory cells that keep inflammation in check.",
+      "watch": "Jupiter plans preclinical studies in the second quarter of 2027 and a first human study by year-end. A registry entry would clarify the indication.",
+      "anatomy": {
+        "target": "CD122 is part of the receptors for IL-2 and IL-15, two signals that help regulate T cells and natural killer cells.",
+        "epitope": "Jupiter did not specify where VBX-101 binds on CD122, so we cannot tell whether it shares a contact site with FB102.",
+        "scaffold": "VBX-101 is an antibody intended to stay in circulation longer.",
+        "binder": "VBX-101 is intended to dampen both signals while sparing regulatory T cells. Human data are still missing.",
+        "format": "Jupiter hopes for an injection under the skin every eight to twelve weeks. Human data will determine the interval."
+      },
+      "tools": {
+        "rfd4": "A model could illustrate possible antibody poses on CD122. None would establish where VBX-101 binds.",
+        "md": "Motion at a proposed contact could inform a binding hypothesis. It cannot establish which immune cells a drug spares.",
+        "rosalind": "A review could reconcile the closing dates and separate FB102 results from VBX-101 projections. It cannot transfer efficacy between drugs."
+      },
+      "references": [
+        ["Jupiter · SEC merger and financing terms", "https://www.sec.gov/Archives/edgar/data/1679628/000149315226057454/form8-k.htm"],
+        ["Jupiter · VBX-101 timeline", "https://www.sec.gov/Archives/edgar/data/1679628/000149315226057454/ex99-1.htm"],
+        ["PharmAla · rights returned", "https://www.globenewswire.com/news-release/2026/12/18/3424748/0/en/pharmala-announces-termination-of-license-agreement-with-jupiter-neurosciences-and-return-of-u-s-rights-to-ala-002.html"],
+        ["argenx · October readout", "https://argenx.com/news/2026/press-release-3376936.html"],
+        ["FB102 trial design · NCT06982963", "https://clinicaltrials.gov/study/NCT06982963"]
+      ]
+    },
+    {
+      "id": "spero-gsk",
+      "parties": "Spero × GSK",
+      "event_date": "2026-12-18",
+      "status": "Sales milestone triggered",
+      "amount": "$50.756M due",
+      "title": "Who gets the proceeds from Utebzi’s first sale?",
+      "terms": "GSK notified Spero on December 10 of the first commercial sale of Utebzi. Spero disclosed the $50.756 million milestone on December 18 and expects payment in early 2027. Under a separate $105 million financing agreement, the proceeds go toward principal and interest owed to HealthCare Royalty.",
+      "rationale": "Utebzi gives GSK an oral treatment for complicated urinary tract infections, including kidney infections. The US label limits it to adults with susceptible infections and few or no other oral options.",
+      "competition": "The FDA found a comparable combined clinical and microbiological response to intravenous imipenem–cilastatin in the Phase 3 PIVOT-PO trial.",
+      "risk": "The narrow US indication could limit repeat demand even if the first orders come quickly.",
+      "watch": "Look for confirmation of payment in the first quarter of 2027 and the corresponding reduction in the financing balance.",
+      "anatomy": {
+        "target": "Tebipenem disrupts bacterial cell wall formation by binding proteins that help build the wall.",
+        "epitope": "The drug acts at enzyme sites. No antibody is involved.",
+        "scaffold": "The tablet contains tebipenem pivoxil, a small molecule in the carbapenem family.",
+        "binder": "The body converts the oral precursor into active tebipenem.",
+        "format": "The tablet can spare patients an infusion. The FDA limits use to specific patients and susceptible organisms."
+      },
+      "tools": {
+        "rfd4": "Protein structures can put the target in context. Protein design says little about demand for an approved tablet.",
+        "md": "A simulation can illustrate enzyme binding. It cannot determine whether an infection will clear.",
+        "rosalind": "A review can connect the FDA indication with the financing terms. A payment trigger alone cannot confirm receipt of cash."
+      },
+      "references": [
+        ["Spero · December 18 SEC filing", "https://www.sec.gov/Archives/edgar/data/1701108/000119312526503326/spro-20261218.htm"],
+        ["FDA · approval and comparator", "https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-first-oral-carbapenem-therapy-complicated-urinary-tract-infections"],
+        ["US prescribing information (PDF)", "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/215960Origs000lbl.pdf"],
+        ["PIVOT-PO · NCT06059846", "https://clinicaltrials.gov/study/NCT06059846"]
+      ]
+    },
+    {
+      "id": "orchid-acino",
+      "parties": "Orchid × Acino",
+      "event_date": "2026-12-18",
+      "status": "License expanded",
+      "amount": "Six more markets",
+      "title": "Six territories, six regulatory decisions",
+      "terms": "Orchid and Acino, part of Arcera, added Iraq, Morocco, Egypt, Kenya, Namibia and Mauritius to their existing Exblifep license. The companies estimate a $31 million opportunity over ten years. They disclosed no license fee or guaranteed purchases.",
+      "rationale": "Orchid will supply the finished antibiotic. Acino takes responsibility for registration, imports and sales. The partners already work together in South Africa and the Gulf.",
+      "competition": "In the ALLIUM trial for complicated urinary infections, 79.1% on Exblifep and 58.9% on piperacillin–tazobactam met both clinical and microbiological criteria in the primary analysis.",
+      "risk": "An EU approval cannot secure a local authorization or a place on a hospital formulary.",
+      "watch": "Track national approvals and the first hospital orders separately in each country.",
+      "anatomy": {
+        "target": "Cefepime interferes with bacterial cell wall construction. Enmetazobactam protects it from some enzymes that break down antibiotics.",
+        "epitope": "Each component acts on an enzyme. There is no antibody contact surface.",
+        "scaffold": "Exblifep combines two small molecules in a fixed proportion.",
+        "binder": "The antibiotic and its protector bind different proteins. The protector only covers some forms of resistance.",
+        "format": "The intravenous formulation suits hospital care. Its distribution depends on local procurement."
+      },
+      "tools": {
+        "rfd4": "Protein models could illustrate why the ingredients have different roles. They cannot predict hospital uptake.",
+        "md": "Simulated contacts with one enzyme cannot establish how well the combination will work across a hospital’s patients.",
+        "rosalind": "A review could compare local labels with the ALLIUM population. Approval dates alone would leave order volumes unknown."
+      },
+      "references": [
+        ["Orchid · signed amendment (PDF)", "https://archives.nseindia.com/corporate/ORCHPHARMA_18122026172903_Stx_Ltr_Press_release_sd.pdf"],
+        ["EMA · Exblifep", "https://www.ema.europa.eu/en/medicines/human/EPAR/exblifep"],
+        ["ALLIUM · NCT03687255", "https://clinicaltrials.gov/study/NCT03687255"],
+        ["JAMA · randomized trial", "https://pubmed.ncbi.nlm.nih.gov/36194218/"]
+      ]
+    },
+    {
+      "id": "health-hope-clearside",
+      "parties": "Health Hope × Clearside",
+      "event_date": "2026-12-18",
+      "status": "Asset integration complete",
+      "amount": "June 30 sale",
+      "title": "A June sale, a December handover and a proposed eye trial",
+      "terms": "Health Hope reported that it had integrated Clearside’s core assets. A Delaware court filing confirms that Health Ocean Pharma (Eye) bought the assets on June 30. The December update gives no new purchase price. Health Hope acquired its oral cancer program separately in 2023.",
+      "rationale": "The group gets an injection device and a long-acting candidate for wet age-related macular degeneration. It plans to add Asian sites to a global Phase 3 study in 2027.",
+      "competition": "Clearside’s Phase 2b ODYSSEY trial compared CLS-AX with aflibercept. The question for a larger study is whether patients can preserve vision with fewer injections.",
+      "risk": "A longer gap between scheduled visits would mean little if patients frequently need extra treatment.",
+      "watch": "Look for a Phase 3 registration naming the drug, sponsor, vision endpoint and rules for additional injections.",
+      "anatomy": {
+        "target": "Clearside studied axitinib, which blocks signals from VEGF receptors involved in abnormal blood vessel growth in the eye.",
+        "epitope": "This small molecule acts inside the receptor’s enzyme region. Antibody epitopes do not apply.",
+        "scaffold": "CLS-AX is a suspension of axitinib. Health Hope did not identify the final Phase 3 formulation by name.",
+        "binder": "Axitinib acts on the receptors. The microinjector determines where the medicine goes.",
+        "format": "Delivery between two layers of the eye aims to prolong local exposure. Prior use of the device with another drug cannot establish duration here."
+      },
+      "tools": {
+        "rfd4": "Protein design has little bearing on how long an eye injection lasts.",
+        "md": "A model of receptor binding cannot predict how fast the suspension releases drug in the eye.",
+        "rosalind": "A review can separate the court closing, integration and trial plan. Only clinical follow-up can establish the burden of repeat injections."
+      },
+      "references": [
+        ["Health Hope · integration and plans", "https://www.prnewswire.com/news-releases/health-hope-pharma-completes-integration-of-all-of-clearside-biomedicals-core-assets-302971720.html"],
+        ["Delaware court · closing notice (PDF)", "https://document.epiq11.com/document/getdocumentsbydocket/?docketId=1232449&docketNumber=439&projectCode=CLX&source=DM"],
+        ["ODYSSEY · NCT05891548", "https://clinicaltrials.gov/study/NCT05891548"],
+        ["Early CLS-AX study", "https://pubmed.ncbi.nlm.nih.gov/39328827/"],
+        ["FDA · prior use of the device (PDF)", "https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/211950s000lbl.pdf"]
+      ]
+    },
+    {
+      "id": "lupin-biolab",
+      "parties": "Lupin × Biolab",
+      "event_date": "2026-12-18",
+      "status": "Sale agreement signed",
+      "amount": "$40M before adjustments",
+      "title": "What stays with Lupin in Brazil?",
+      "terms": "Two Lupin subsidiaries agreed to sell MedQuímica and its plant to Biolab Farma Genéricos. The $40 million price assumes a business free of cash and debt, subject to adjustments. A portion is due upfront, with the balance payable over two years. The split is undisclosed.",
+      "rationale": "Biolab gains a local primary care business. Lupin plans a new Brazilian affiliate for selected products and intellectual property that it will retain.",
+      "competition": "MedQuímica sells generics, branded generics and nonprescription medicines. Price and dependable pharmacy supply will matter across those categories.",
+      "risk": "A delay in moving product rights could interrupt supply even if the factory changes hands on time.",
+      "watch": "Brazil’s competition authority, CADE, must approve the transaction. The parties aim to close by June 30, 2027.",
+      "anatomy": {
+        "target": "The portfolio covers several uses. The announcement identifies no single disease pathway.",
+        "epitope": "Without a list of transferred drugs, no specific binding site can be assigned.",
+        "scaffold": "MedQuímica sells solid and liquid medicines. The deal covers a business with multiple drug types.",
+        "binder": "The public filing does not specify which active ingredients Lupin will keep.",
+        "format": "Moving the plant and retaining selected products creates a practical question about who will supply each medicine."
+      },
+      "tools": {
+        "rfd4": "Protein design offers little insight into a factory transfer with an undisclosed product list.",
+        "md": "Even a detailed model of one drug would leave production continuity unresolved.",
+        "rosalind": "A workbench could track changes in authorization holders by product. Public filings may never identify every supply arrangement."
+      },
+      "references": [
+        ["Lupin · exchange filing (PDF)", "https://archives.nseindia.com/corporate/Lupin2_18122026153711_SE_Intimation_with_PR_Sale_of_Subsidiary.pdf"],
+        ["Lupin · plan for Brazil", "https://www.lupin.com/media/press-releases/lupin-enters-into-agreement-with-biolab-and-co-to-divest-brazilian-subsidiary-med-quimica"],
+        ["MedQuímica · portfolio", "https://medquimica.ind.br/en/"]
+      ]
+    },
+    {
+      "id": "edison-lilly",
+      "parties": "Edison × Lilly",
+      "event_date": "2026-12-17",
+      "status": "Research collaboration",
+      "amount": "Terms undisclosed",
+      "title": "How would Lilly know a scientific agent helped?",
+      "terms": "Edison and Lilly announced a multiyear collaboration on AI agents for drug discovery. The partners plan to develop specialized models and benchmarks. They named no drug, disease, payment or clinical program.",
+      "rationale": "Working with Lilly’s researchers gives Edison a chance to measure performance on decisions that scientists actually face.",
+      "competition": "In October, Edison named Kosmos in a separate Pfizer agreement. The Lilly announcement leaves the software choice open. A useful comparison would be the same research question answered by scientists using their current tools.",
+      "risk": "A fluent report can hide a weak source. Faster writing may save little time if reviewers have to retrace every claim.",
+      "watch": "Look for a published comparison that counts factual errors and review time alongside speed.",
+      "anatomy": {
+        "target": "No biological target or pathway has been announced. The disclosed work concerns research decisions.",
+        "epitope": "A claim about a particular binding surface would need a named target and supporting evidence.",
+        "scaffold": "The agreement leaves the type of molecule open.",
+        "binder": "No binding molecule or measured affinity appears in the announcement.",
+        "format": "The partners describe software for researchers. A therapeutic format remains an open question."
+      },
+      "tools": {
+        "rfd4": "Protein design could supply hypotheses for a future assessment. The partners have not identified RFD4 as part of the work.",
+        "md": "A simulation could inform a question about motion. It cannot tell us whether an agent interpreted the literature correctly.",
+        "rosalind": "A workbench could let reviewers trace conclusions to sources. A citation can still point to a study that fails to support the claim."
+      },
+      "references": [
+        ["Edison · Lilly collaboration", "https://edisonscientific.com/news/edison-announces-agreement-with-eli-lilly"],
+        ["Edison · separate Pfizer agreement", "https://edisonscientific.com/news/edison-scientific-announces-agreement-with-pfizer-to-accelerate-research-and-development"],
+        ["Kosmos · research preprint", "https://arxiv.org/abs/2511.02824"]
+      ]
+    },
+    {
+      "id": "g2gbio-gl-pharma",
+      "parties": "G2GBIO × G.L. Pharma",
+      "event_date": "2026-12-17",
+      "status": "European license signed",
+      "amount": "Up to €92M",
+      "title": "Could one visit a month replace a daily tablet?",
+      "terms": "G2GBIO licensed its monthly donepezil injection, GB-5001, to G.L. Pharma in Europe. The €92 million ceiling includes an undisclosed upfront payment and conditional development and sales milestones. After launch, G2GBIO receives 40% of net profit and G.L. Pharma 60%.",
+      "rationale": "G2GBIO runs the trials and would supply the product exclusively. Its Austrian partner takes on European approvals and sales. A monthly visit could help families who struggle with daily treatment.",
+      "competition": "Oral donepezil is already available for Alzheimer’s dementia. The published Korean Phase 1 study measured drug exposure in healthy volunteers. It did not test memory or adherence in patients.",
+      "risk": "A long-acting injection is harder to stop quickly if a patient experiences side effects.",
+      "watch": "Look for a patient study comparing tolerability and persistence on treatment with oral donepezil.",
+      "anatomy": {
+        "target": "Donepezil slows the breakdown of acetylcholine, a chemical messenger in the brain.",
+        "epitope": "The relevant contact is an enzyme binding site. The license describes no change there.",
+        "scaffold": "The active ingredient is a small molecule.",
+        "binder": "Donepezil inhibits acetylcholinesterase. The injection changes how the body receives it.",
+        "format": "Slow release could reduce missed tablets while introducing a recurring clinic visit."
+      },
+      "tools": {
+        "rfd4": "Protein design has little bearing on whether an injectable formulation releases a known drug consistently.",
+        "md": "An enzyme simulation cannot predict a month of exposure or how patients tolerate it.",
+        "rosalind": "A review can separate measurements in healthy volunteers from predicted patient benefits. Adherence requires patient follow-up."
+      },
+      "references": [
+        ["G2GBIO · Korean DART filing", "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261217900259&dcmNo=11711088&eleId=0&offset=0&length=0&dtd=HTML"],
+        ["Korean trial · NCT06127368", "https://clinicaltrials.gov/study/NCT06127368"],
+        ["Phase 1 pharmacokinetics", "https://pubmed.ncbi.nlm.nih.gov/41471033/"],
+        ["FDA · oral donepezil (PDF)", "https://www.accessdata.fda.gov/drugsatfda_docs/label/2018/020690s042%2C021720s014%2C022568s011lbl.pdf"]
+      ]
+    },
+    {
+      "id": "basilea-oxford",
+      "parties": "Basilea × Oxford Drug Design",
+      "event_date": "2026-12-17",
+      "status": "Preclinical license",
+      "amount": "Up to $115M in milestones",
+      "title": "Who pays for the work before a clinical candidate exists?",
+      "terms": "Basilea will pay Oxford Drug Design an undisclosed upfront sum. Oxford could earn up to $115 million in development and commercial milestones, plus tiered royalties. CARB-X separately committed an initial $1.5 million to Basilea.",
+      "rationale": "The funding shares early costs as Basilea adds a program for serious Gram-negative infections acquired in hospital.",
+      "competition": "Doctors in Europe already have intravenous cefiderocol for certain infections when options are limited. Basilea sees potential for an oral medicine as well. No clinical candidate has been announced.",
+      "risk": "An early discovery can fail to become a medicine that patients tolerate, especially across the range of infections the partners envisage.",
+      "watch": "The first meaningful step would be a named development candidate and a decision on its intended use.",
+      "anatomy": {
+        "target": "CARB-X identifies a tRNA synthetase, an enzyme bacteria use to make proteins. It leaves the specific enzyme unnamed.",
+        "epitope": "The partners have not disclosed a binding site.",
+        "scaffold": "Basilea has not published a chemical structure in the announcement.",
+        "binder": "The proposed inhibitor has no public identity or clinical evidence.",
+        "format": "Oral and intravenous forms remain possibilities. Neither has demonstrated a benefit in people."
+      },
+      "tools": {
+        "rfd4": "A protein model could illustrate the enzyme family. It cannot identify the undisclosed candidate.",
+        "md": "Without the relevant structures, a simulation would describe a hypothetical interaction.",
+        "rosalind": "An evidence review could track which payments depend on later events. It cannot establish whether the candidate will reach patients."
+      },
+      "references": [
+        ["Basilea · license terms", "https://www.basilea.com/news/news/basilea-announces-in-licensing-of-a-preclinical-program-for-a-novel-broad-spectrum-antibiotic-from-oxford-drug-design-with-related-funding-by-carb-x"],
+        ["CARB-X · funding and target", "https://carb-x.org/carb-x-news/carb-x-supports-basileas-novel-antibiotic-to-treat-multidrug-resistant-infections/"],
+        ["EMA · cefiderocol", "https://www.ema.europa.eu/en/medicines/human/EPAR/fetcroja"]
+      ]
+    },
+    {
+      "id": "biocodex-teva",
+      "parties": "Biocodex × Teva Santé",
+      "event_date": "2026-12-17",
+      "status": "Acquisition agreement",
+      "amount": "About €100M",
+      "title": "Three familiar names in French pharmacies",
+      "terms": "Biocodex agreed to buy the French rights to Spasfon, Vogalène and Vogalib, including marketing authorizations for their different forms. The companies put the value near €100 million without specifying the payment schedule.",
+      "rationale": "Spasfon fits both gastroenterology and women’s health. Biocodex forecasts about €45 million in annual sales from the three brands after integration.",
+      "competition": "France already lists generic alternatives to Spasfon Lyoc. Familiarity with the brand may matter when pharmacies have several products with the same active ingredient.",
+      "risk": "An uneven handover could leave gaps on pharmacy shelves and undermine the sales forecast.",
+      "watch": "Check French authorization records for a change of holder, then compare reported sales with the forecast.",
+      "anatomy": {
+        "target": "Spasfon Lyoc relieves painful smooth muscle spasms. This example covers one product within the purchase.",
+        "epitope": "The French label describes the effect without naming a precise contact site.",
+        "scaffold": "Spasfon Lyoc contains the small molecule phloroglucinol.",
+        "binder": "The label gives no specific protein binding partner that would explain a brand advantage.",
+        "format": "Spasfon Lyoc dissolves in the mouth. Other forms have their own authorizations."
+      },
+      "tools": {
+        "rfd4": "Protein design offers little insight into a brand transfer with established generic competition.",
+        "md": "A simulation without a defined binding partner would add little to the label evidence.",
+        "rosalind": "A review could map each dosage form to its authorization holder. A database entry cannot confirm stock at a pharmacy."
+      },
+      "references": [
+        ["Biocodex · transaction and forecast", "https://www.biocodex.com/en/biocodex-acquires-spasfon-vogalene-and-vogalib-from-teva-sante/"],
+        ["French medicines database · Spasfon Lyoc", "https://base-donnees-publique.medicaments.gouv.fr/medicament/62944693/extrait"],
+        ["France · generic alternatives", "https://base-donnees-publique.medicaments.gouv.fr/medicament/affiche/groupe-generique/60399956/17"]
+      ]
+    },
+    {
+      "id": "nurexone-hadasit",
+      "parties": "NurExone × Hadasit",
+      "event_date": "2026-12-17",
+      "status": "Research memorandum",
+      "amount": "Funding pending",
+      "title": "An option to negotiate a future license",
+      "terms": "NurExone and Hadassah’s Hadasit signed a memorandum covering preclinical research on graft-versus-host disease. Favorable results would give NurExone an exclusive option to negotiate a license. Funding and a final research plan remain open.",
+      "rationale": "NurExone wants to see whether cell-derived particles could reduce inflammation after a transplant. Hadassah brings experience treating the disease.",
+      "competition": "The FDA approved Ryoncil, a living cell therapy, for children with steroid-refractory acute disease. Evidence from that treatment cannot establish the benefit of cell-free particles.",
+      "risk": "Effects reported with cells or particles from other sources may not carry over to this product.",
+      "watch": "Look for funding and a definitive agreement. The memorandum reports no clinical study under this partnership.",
+      "anatomy": {
+        "target": "Donor immune cells can attack the recipient’s tissues. The proposed therapy aims to dampen that response.",
+        "epitope": "No single immune contact site has been identified.",
+        "scaffold": "Exosomes are tiny membrane-bound particles released by cells.",
+        "binder": "The partners have not identified a single active ingredient responsible for the proposed effect.",
+        "format": "A cell-free product avoids giving living cells. Its clinical activity remains unknown."
+      },
+      "tools": {
+        "rfd4": "A protein model can represent only part of a particle with many components.",
+        "md": "Motion within a membrane cannot predict how a transplant recipient’s immune system will respond.",
+        "rosalind": "A review could flag which studies used whole cells and which used vesicles. Pooling their outcomes would obscure the distinction."
+      },
+      "references": [
+        ["NurExone · conditions on the option", "https://www.globenewswire.com/news-release/2026/12/17/3424062/0/en/nurexone-and-hadassah-medical-organization-to-collaborate-on-development-of-an-exosome-based-therapy-for-graft-versus-host-disease.html"],
+        ["FDA · Ryoncil approval", "https://www.fda.gov/drugs/cancer-approvals/fda-approves-remestemcel-l-rknd-steroid-refractory-acute-graft-versus-host-disease-pediatric"],
+        ["Cell therapy study · NCT02336230", "https://clinicaltrials.gov/study/NCT02336230"],
+        ["Pediatric study report", "https://pubmed.ncbi.nlm.nih.gov/32018062/"]
+      ]
+    },
+    {
+      "id": "lifearc-jcr",
+      "parties": "LifeArc × JCR",
+      "event_date": "2026-12-16",
+      "status": "Research partnership",
+      "amount": "Terms undisclosed",
+      "title": "Can more antibody in the brain change Alzheimer’s disease?",
+      "terms": "LifeArc and JCR are developing LAC-017 and seeking commercial partners. JCR reported greater brain exposure in mice than with the antibody alone. It disclosed no results in patients.",
+      "rationale": "LifeArc brings an antibody that recognizes small clusters of amyloid. JCR adds a way to carry it across the blood-brain barrier. The partners hope to reach the relevant tissue while limiting binding to deposits in blood vessels.",
+      "competition": "Lecanemab slowed clinical decline in a randomized trial of early Alzheimer’s disease. Brain exposure in mice answers a much earlier question.",
+      "risk": "More antibody in brain tissue may still leave cognition unchanged. The proposed safety advantage remains unproven.",
+      "watch": "Watch for a development partner and human data that distinguish brain exposure from clinical benefit.",
+      "anatomy": {
+        "target": "The target is a small cluster of amyloid-beta fragments missing part of one end. The role of these clusters in disease progression remains uncertain.",
+        "epitope": "The partners describe a hairpin-shaped fold on the shortened fragments. They have not established a clinical advantage for this binding site.",
+        "scaffold": "LAC-017 combines a humanized antibody with JCR’s brain transport platform.",
+        "binder": "The antibody comes from NT4X-167, originally a mouse antibody. Its binding role differs from the carrier’s transport role.",
+        "format": "Adding a carrier changes how the antibody reaches the brain. Human exposure and safety remain open questions."
+      },
+      "tools": {
+        "rfd4": "Structural models could illustrate how a folded fragment presents a surface. They cannot establish which clusters cause disease.",
+        "md": "Simulations could describe how often a fragment changes shape. They cannot demonstrate transport into a patient’s brain.",
+        "rosalind": "A review could distinguish the original antibody studies from work on the combined molecule. Only a human trial can establish cognitive benefit."
+      },
+      "references": [
+        ["JCR · LAC-017 partnership", "https://www.jcrpharm.co.jp/en/news/002575.html"],
+        ["Original NT4X-167 paper", "https://pubmed.ncbi.nlm.nih.gov/24252153/"],
+        ["Clarity AD · NCT03887455", "https://clinicaltrials.gov/study/NCT03887455"],
+        ["Lecanemab trial results", "https://pubmed.ncbi.nlm.nih.gov/36449413/"]
+      ]
+    },
+    {
+      "id": "science-sun-neoab36",
+      "parties": "Science Sun × Beijing Huada Protein",
+      "event_date": "2026-12-16",
+      "status": "Technology transfer signed",
+      "amount": "RMB 19.9M plus profit share",
+      "title": "What earns the final tenth of the transfer fee?",
+      "terms": "Beijing Science Sun agreed to acquire NeoAB36 technology from a company in which it owns 27.89%. Half the fee falls due when the agreement takes effect, 40% at handover and 10% after acceptance. The seller also gets an undisclosed share of annual net profit for ten years after launch.",
+      "rationale": "The transfer gives Science Sun a preclinical protein program for pancreatitis and other critical illnesses. The payment schedule rewards delivery of the underlying technology.",
+      "competition": "In a randomized study of 223 patients with acute pancreatitis, a different protease inhibitor, gabexate, showed no significant reduction in mortality or complications. NeoAB36 has no comparable patient results.",
+      "risk": "Technical acceptance could trigger the final payment years before anyone knows whether patients benefit.",
+      "watch": "Look for confirmation of acceptance and, separately, the first registered study naming a patient population.",
+      "anatomy": {
+        "target": "The company reports inhibition of several enzymes that cut proteins, including trypsin. The hope is to limit tissue injury.",
+        "epitope": "The announcement does not identify the contact surface on each enzyme.",
+        "scaffold": "NeoAB36 is a recombinant protein with attached sugar groups.",
+        "binder": "The protein itself binds the enzymes. How much each interaction matters in patients remains unclear.",
+        "format": "A single protein may affect multiple processes. The filing establishes no clinical advantage over existing care."
+      },
+      "tools": {
+        "rfd4": "A model could illustrate a plausible protein interface. It cannot verify the undisclosed molecular structure.",
+        "md": "A simulation represents one proposed interaction at a time. It cannot predict the course of pancreatitis.",
+        "rosalind": "A review could separate delivery obligations from clinical evidence and flag the ownership link. It cannot establish a fair price."
+      },
+      "references": [
+        ["Science Sun · filing 2026-048 (Chinese PDF)", "https://file.finance.sina.com.cn/211.154.219.97:9494/MRGG/CNSESZ_STOCK/2026/2026-12/2026-12-16/9178ACBFF9-F38CACD6D4D0030495667BF546169E20.PDF"],
+        ["German Pancreatitis Study Group · trial", "https://pubmed.ncbi.nlm.nih.gov/8462805/"]
+      ]
+    },
+    {
+      "id": "sobi-nv",
+      "parties": "Sobi × NV Therapeutics",
+      "event_date": "2026-12-16",
+      "status": "Exclusive license option",
+      "amount": "Terms undisclosed",
+      "title": "Sobi reserves a choice in hemophilia A",
+      "terms": "NV Therapeutics and Sobi agreed to pursue a nonviral genomic medicine for hemophilia A. Sobi has an exclusive option to license a successful candidate for development and sale. The companies named no candidate and disclosed no option fee.",
+      "rationale": "Sobi can evaluate an early approach to restoring clotting activity before committing to full development.",
+      "competition": "Weekly factor VIII replacement already reduced bleeding in the Phase 3 XTEND-1 study compared with participants’ prior preventive treatment. A new approach would need durable protection with an acceptable safety profile.",
+      "risk": "A short-lived effect could leave patients reliant on regular replacement treatment.",
+      "watch": "Watch for a named candidate and an announcement that Sobi has exercised the option. The two events are distinct.",
+      "anatomy": {
+        "target": "People with hemophilia A lack enough working factor VIII, a protein that helps blood clot.",
+        "epitope": "The announcement identifies no antibody binding site.",
+        "scaffold": "The parties describe a nonviral technology and leave the medicine’s physical form unspecified.",
+        "binder": "No therapeutic binding molecule has been disclosed.",
+        "format": "The aim is sustained clotting activity. The duration and need for repeat treatment remain unknown."
+      },
+      "tools": {
+        "rfd4": "Protein structures can explain factor VIII’s role. They cannot establish how long the proposed treatment would work.",
+        "md": "Models of clotting protein motion cannot predict a patient’s annual bleeding rate.",
+        "rosalind": "A review can compare the evidence required for prevention claims. Existing replacement studies cannot establish the safety of a future genomic medicine."
+      },
+      "references": [
+        ["NV Therapeutics · option terms", "https://www.globenewswire.com/news-release/2026/12/16/3422516/0/en/nv-therapeutics-announces-strategic-collaboration-with-sobi-to-advance-genomic-medicine-for-hemophilia-a.html"],
+        ["4BIO · copy of the announcement", "https://www.4biocapital.com/single-post/4bio-ventures-iii-portfolio-company-nv-therapeutics-announces-strategic-collaboration-with-sobi-to-a"],
+        ["EMA · Altuvoct", "https://www.ema.europa.eu/en/medicines/human/EPAR/altuvoct"],
+        ["XTEND-1 · NCT04161495", "https://clinicaltrials.gov/study/NCT04161495"],
+        ["XTEND-1 study report", "https://pubmed.ncbi.nlm.nih.gov/36720133/"]
+      ]
+    },
+    {
+      "id": "kubota-kol",
+      "parties": "Kubota Vision × Laboratoires KÔL",
+      "event_date": "2026-12-16",
+      "status": "Milestone received",
+      "amount": "Amount undisclosed",
+      "title": "Why Kubota may have to return a payment",
+      "terms": "Kubota received its second payment after manufacturing began on Retakubo tablets for potential compassionate access in France. Revenue recognition depends on further conditions. Kubota may owe a refund if the French regulator declines access.",
+      "rationale": "KÔL is preparing for possible supply to named patients with Stargardt disease, an inherited cause of central vision loss. The payment rewards progress in manufacturing.",
+      "competition": "In the Phase 3 SeaSTAR trial, emixustat missed its primary and secondary endpoints against placebo. The trial found no meaningful difference in the rate of retinal damage.",
+      "risk": "Regulators could decline access. Even a positive decision for an individual patient would leave the trial findings intact.",
+      "watch": "Look for a French access decision and Kubota’s accounting treatment of the payment.",
+      "anatomy": {
+        "target": "Emixustat affects RPE65, an enzyme in the eye’s cycle for renewing light-sensitive pigments.",
+        "epitope": "The drug acts on an enzyme. The milestone notice adds no binding-site evidence.",
+        "scaffold": "Retakubo is an oral tablet containing a small molecule.",
+        "binder": "Emixustat inhibits RPE65. An effect on the visual cycle does not establish slower retinal damage.",
+        "format": "Tablets simplify supply. Their availability cannot resolve uncertainty over patient benefit."
+      },
+      "tools": {
+        "rfd4": "Protein design has little bearing on the access decision for an existing drug.",
+        "md": "A molecular model could illustrate enzyme binding. It cannot overturn the observed clinical outcomes.",
+        "rosalind": "A workbench could put the trial results beside the refund conditions. A dated payment alone cannot confirm regulatory clearance."
+      },
+      "references": [
+        ["Kubota · second payment (Japanese PDF)", "https://www.release.tdnet.info/inbs/140120261216597492.pdf"],
+        ["SeaSTAR · registered results", "https://clinicaltrials.gov/study/NCT03772665?tab=results"],
+        ["Kubota · Phase 3 readout (PDF)", "https://www.kubotaholdings.co.jp/en/ir/docs/20220812_EN_topline_final.pdf"],
+        ["Emixustat · pharmacodynamic study", "https://pubmed.ncbi.nlm.nih.gov/33214244/"]
+      ]
+    },
+    {
+      "id": "medrx-terrain",
+      "parties": "MedRx × Terrain",
+      "event_date": "2026-12-16",
+      "status": "Board approves US license",
+      "amount": "$500,000 expected upfront",
+      "title": "From the warehouse to the pharmacy",
+      "terms": "Following a May term sheet, MedRx’s board approved an exclusive US sales license for Terrain. MedRx expects $500,000 in 2026 plus royalties tied to annual sales. It reported shipping Bondlido to Terrain and projected a launch before year-end.",
+      "rationale": "Terrain brings a distribution network for topical pain medicines. MedRx retains exclusive supply of the patch for adults with persistent nerve pain after shingles.",
+      "competition": "Lidoderm already delivers lidocaine through the skin. MedRx sees adhesion as a selling point. The FDA label cautions that lidocaine products differ in how much drug reaches the body.",
+      "risk": "A shipment to a distributor can sit in inventory while pharmacies decide whether to stock the product.",
+      "watch": "Look for a US launch notice, confirmation of the upfront receipt and the first sales-based royalties.",
+      "anatomy": {
+        "target": "Lidocaine reduces the ability of nerves to carry pain signals by limiting the movement of charged particles across their membranes.",
+        "epitope": "This local anesthetic acts on nerve channels. No antibody is involved.",
+        "scaffold": "The patch carries a small molecule in an adhesive layer.",
+        "binder": "Lidocaine acts locally on nerves. Its delivery depends in part on how well the patch sticks.",
+        "format": "Contact with the skin matters for a patch. The percentage on the box alone cannot predict exposure."
+      },
+      "tools": {
+        "rfd4": "Protein design has little bearing on patch adhesion.",
+        "md": "Molecular motion could inform a model of drug delivery. It cannot establish how a patch wears during daily activity.",
+        "rosalind": "A review can distinguish label evidence from commercial claims. Supply records alone cannot reveal whether patients refill prescriptions."
+      },
+      "references": [
+        ["MedRx · board notice (Japanese PDF)", "https://www.release.tdnet.info/inbs/140120261216597702.pdf"],
+        ["Co-developer · December update (Japanese PDF)", "https://www.release.tdnet.info/inbs/140120261215597227.pdf"],
+        ["FDA · Bondlido label (PDF)", "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/215029s000lbl.pdf"]
+      ]
+    }
+  ]
+}
