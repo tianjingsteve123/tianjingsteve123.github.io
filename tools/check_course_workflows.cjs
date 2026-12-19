@@ -49,8 +49,16 @@ if (!base || !base.endsWith('/')) throw new Error('Expected URL ending in /compu
                 ]);
             }
           };
+          const picker = host.querySelector('.flow-select');
           for (const [i, tab] of get('.lanes button').entries()) {
-            tab.click();
+            if (picker.offsetWidth) {
+              picker.selectedIndex = i;
+              picker.dispatchEvent(new Event('change'));
+            } else {
+              tab.click();
+            }
+            if (picker.selectedIndex !== i || tab.getAttribute('aria-pressed') !== 'true')
+              errors.push([i, 'path selection']);
             for (const [j, btn] of get('.stations button').entries()) {
               btn.click();
               const step = panel.dataset.step;
@@ -76,7 +84,7 @@ if (!base || !base.endsWith('/')) throw new Error('Expected URL ending in /compu
                 k.open = true;
                 check();
               }
-              for (const sel of get('select')) {
+              for (const sel of get('.focus-stage select')) {
                 sel.selectedIndex = sel.length - 1;
                 sel.dispatchEvent(new Event('change'));
                 check();
@@ -94,6 +102,51 @@ if (!base || !base.endsWith('/')) throw new Error('Expected URL ending in /compu
     console.log(JSON.stringify({ count, unique: all.size, problems: bad }));
     assert.equal(all.size, 44);
     assert.equal(bad.length, 0);
+
+    // The topic browser and Labs must point to the same lessons on both layouts.
+    for (const width of [1440, 320]) {
+      await p.setViewportSize({ width, height: 900 });
+      const visited = new Set();
+      for (const path of ['vllm/engine', 'vllm/ray', 'course/sglang', 'course/advanced']) {
+        await p.goto(base + '#' + path);
+        const group = path.split('/')[1];
+        const root = p.locator('#path-' + group);
+        await root.waitFor();
+        for (const stage of await root.locator('.wf-stage').all()) {
+          await stage.click();
+          for (const topic of await root.locator('.wf-branch.is-current .wf-topic').all()) {
+            const id = await topic.getAttribute('data-topic');
+            await topic.click();
+            const preview = p.locator('#wf-preview [data-diagram="' + id + '"]');
+            await preview.locator('svg').waitFor();
+            const lab = id.replace('episode-', 'cp-');
+            assert.equal(await p.locator('.wf-actions .practice').getAttribute('href'), '#lab/' + lab);
+            assert(!visited.has(lab));
+            visited.add(lab);
+            const valid = await preview.evaluate((fig) => {
+              const states = [...fig.querySelectorAll('button')];
+              const views = new Set();
+              for (const control of states) {
+                control.click();
+                const svg = fig.querySelector('svg');
+                if (control.getAttribute('aria-pressed') !== 'true' || !fig.querySelector('p').textContent ||
+                    !svg.getAttribute('aria-label').includes(control.textContent) ||
+                    document.documentElement.scrollWidth > innerWidth + 1) return false;
+                views.add(svg.innerHTML);
+              }
+              return states.length >= 2 && views.size === states.length;
+            });
+            assert(valid, id + ' diagram');
+          }
+        }
+      }
+      const plan = await p.evaluate(() =>
+        [...Object.values(studyPaths).flatMap(stages => stages.flatMap(s => s.ids)),
+         ...examples.filter(x => x.track === 'daily').map(x => x.id)]);
+      assert.deepEqual(plan.sort(), await p.evaluate(() => [...exerciseMap.keys()].sort()));
+      assert.deepEqual([...visited].sort(), await p.evaluate(() =>
+        examples.filter(x => Object.hasOwn(workflows, x.track)).map(x => x.id).sort()));
+    }
 
     await p.setViewportSize({ width: 390, height: 920 });
     await p.goto(base + '#course');

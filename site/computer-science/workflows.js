@@ -2,11 +2,11 @@
 // Stable lesson IDs keep old bookmarks, practice links and local progress valid.
 const maps = {
   vllm: [
-    ['One request','Where do the first 64 ms go?', 'vLLM 0.35.0 · V1',
+    ['One request','When does the first word appear?', 'vLLM 0.35.0 · V1',
       [['engine-01','Submit','MessageSquare'],['engine-02','Schedule','Rows3'],['engine-04','Reuse','GitBranch'],['engine-03','Map KV','Grid2X2'],['engine-05','Sample','Cpu']]],
-    ['GPU execution','Which work can the engine avoid?', 'Scheduling decisions',
+    ['GPU execution','Which steps can the GPU skip?', 'Scheduling decisions',
       [['engine-02','Batch','Rows3'],['engine-06','Replay','RotateCcw'],['engine-05','Sample','Cpu'],['engine-08','Verify','Check']]],
-    ['Ray serving','Can eight free GPUs serve two replicas?', 'Ray 2.61.0 · Serving',
+    ['Ray serving','Why might eight free GPUs be too few for one replica?', 'Ray 2.61.0 · Serving',
       [['engine-07','Shard','Split'],['ray-03','Place','Boxes'],['ray-04','Serve','ServerCog'],['ray-05','Route','Waypoints'],['ray-06','Scale','Network']]],
     ['Service quality','Why did p99 rise while the median stayed flat?', 'Request timings',
       [['engine-01','Time','Timer'],['engine-09','Filter','ListFilter'],['engine-10','Find p99','ChartNoAxesCombined']]],
@@ -14,9 +14,9 @@ const maps = {
       [['ray-01','Limit work','SlidersHorizontal'],['ray-02','Retry','History'],['ray-07','Resume','HardDrive']]]
   ],
   course: [
-    ['Prompt reuse','How much of the second prompt can we reuse?', 'SGLang · Prompt reuse',
+    ['Prompt reuse','How much of a second prompt can the cache supply?', 'SGLang · Prompt reuse',
       [['radix','Match','GitBranch'],['advanced-03','Size KV','Database'],['batch','Batch','Rows3'],['advanced-04','Draft','Check']]],
-    ['From scratch','What does a single request ask the server to do?', 'Original video series',
+    ['From scratch','How does SGLang turn a prompt into a reply?', 'Original video series',
       [['cp-0','Evidence','Files'],['cp-1','Deploy','ServerCog'],['cp-2','Prefill','Cpu'],['cp-3','Decode','Rows3']]],
     ['Measure & ship','Did the GPU get faster, or did we give it less work?', 'Profiling and release',
       [['cp-4','Transfer','Cable'],['cp-5','Profile','Gauge'],['advanced-02','Tokenize','Binary'],['advanced-01','Migrate','Settings'],['serve','Retest','Timer']]]
@@ -24,9 +24,9 @@ const maps = {
   notes: [
     ['GPU execution','How does a warp turn memory reads into a matrix product?', 'GPU execution',
       [['warp','Warp','Rows3'],['hbm','Load','MemoryStick'],['tensor','Multiply','Grid2X2'],['flash','Tile','Layers'],['profile','Measure','Gauge']]],
-    ['KV memory','Which bytes can a second request reuse?', 'Memory path',
+    ['KV memory','Which cached values can the next request reuse?', 'Memory path',
       [['kv','Size KV','Database'],['paged','Map','Grid2X2'],['radix','Match','GitBranch'],['tier','Restore','HardDrive']]],
-    ['Inference','What makes an answer arrive sooner?', 'Serving path',
+    ['Inference','What shortens the wait for the first token?', 'Serving path',
       [['serve','Baseline','Timer'],['batch','Batch','Rows3'],['pd','Transfer','Cable'],['speculate','Verify','Check']]],
     ['GPU evidence','What can we tell from a GPU trace?', 'Public measurements',
       [['trace','Timeline','Activity'],['stream','HBM','MemoryStick'],['interference','Overlap','Combine'],['fabric','NCCL','Network']]]
@@ -73,14 +73,16 @@ function mountMap(page,host,position='0-0'){
   let timer;
   const save=()=>history.replaceState(null,'','#'+page+'/map/'+lane+'-'+step);
   host.className='workflow';
-  host.innerHTML='<nav class="lanes" aria-label="Learning paths">'+plans.map((row,i)=>
+  host.innerHTML='<div class="flow-tools"><nav class="lanes" aria-label="Learning paths">'+plans.map((row,i)=>
     '<button type="button" data-lane="'+i+'">'+row[0]+'</button>').join('')+
-    '</nav><div class="flow-question"><h2></h2><div class="transport"></div></div>'+
+    '</nav><select class="flow-select" aria-label="Choose a workflow">'+plans.map(row=>'<option>'+row[0]+'</option>').join('')+
+    '</select><div class="transport"></div></div><div class="flow-question"><h2></h2></div>'+
     '<div class="stations" role="group" aria-label="Workflow steps"></div><div class="focus-stage"></div>';
   const find=q=>host.querySelector(q);
   const stations=find('.stations'), panel=find('.focus-stage');
   panel.setAttribute('aria-live','polite');
-  const controls=find('.transport');
+  const controls=find('.transport'), picker=find('.flow-select');
+  picker.onchange=()=>select(picker.selectedIndex,0,true);
   function tool(name,glyph,fn){
     const b=document.createElement('button');
     b.type='button';b.onclick=fn;controls.append(b);
@@ -120,15 +122,17 @@ function mountMap(page,host,position='0-0'){
       panel.insertAdjacentHTML('beforeend',links);
     }else{
       const [title]=stageInfo(key);
-      panel.innerHTML='<div class="stage-copy"><div class="stage-label">'+plans[lane][2]+' · '+pad(step+1)+' / '+pad(nodes.length)+'</div>'+
+      panel.innerHTML='<div class="stage-copy"><div class="stage-label">'+plans[lane][2]+'</div>'+
         '<h3>'+esc(title)+'</h3><p></p>'+links+'</div><div class="experiment"></div>';
       mountExample(panel.querySelector('.experiment'),key,panel.querySelector('.stage-copy p'));
     }
+    panel.onfocusin=stop;
     panel.onpointerdown=stop;
     panel.onkeydown=stop;
   }
   function select(i,j,write){
     lane=i;
+    picker.selectedIndex=i;
     const [,question,,nodes]=plans[i];
     host.querySelectorAll('.lanes button').forEach((btn,n)=>btn.setAttribute('aria-pressed',String(n===lane)));
     find('h2').textContent=question;
@@ -136,10 +140,17 @@ function mountMap(page,host,position='0-0'){
     stations.innerHTML=nodes.map(([id,label,glyph],k)=>
       '<button type="button" title="'+esc(stageInfo(id)[0])+'"><span>'+icon(glyph)+'</span><b>'+label+'</b>'+
       (k===nodes.length-1?'':'<i>'+icon('ArrowRight')+'</i>')+'</button>').join('');
-    [...stations.children].forEach((btn,k)=>btn.onclick=()=>change(k));
+    [...stations.children].forEach((btn,k)=>{
+      btn.onclick=()=>change(k);
+      btn.onkeydown=e=>walkButtons(e,[...stations.children],k);
+    });
     change(j,false,write);
   }
-  host.querySelectorAll('.lanes button').forEach((btn,i)=>btn.onclick=()=>select(i,0,true));
+  const lanes=[...host.querySelectorAll('.lanes button')];
+  lanes.forEach((btn,i)=>{
+    btn.onclick=()=>select(i,0,true);
+    btn.onkeydown=e=>walkButtons(e,lanes,i);
+  });
   select(lane,step,false);
   return stop;
 }

@@ -16,18 +16,19 @@
   <meta name="description" content="Inference Daily covers vLLM, SGLang and Strata, frontier model training and serving on Hugging Face, and InferenceX performance results.">
   <link rel="canonical" href="https://tianjingsteve123.github.io/computer-science/">
   <link rel="icon" href="../favicon.svg?v=0617cb65e856">
-  <link rel="stylesheet" href="style.css?v=84baa1385f5a">
-  <link rel="stylesheet" href="workflows.css?v=be9662d9b0f3">
+  <link rel="stylesheet" href="style.css?v=2f0f28d1d529">
+  <link rel="stylesheet" href="workflows.css?v=95e9f04c43ae">
   <link rel="stylesheet" href="gpu-controls.css?v=cd7532dc39a7">
+  <link rel="stylesheet" href="figures/flow.css?v=977f1d5f654b">
   <script defer src="course-icons.js?v=251c83fe34db"></script>
   <script defer src="gpu-controls.js?v=f082ff3bb8f5"></script>
-  <script defer src="experiments.js?v=d2b2760aea11"></script>
-  <script defer src="workflows.js?v=79967582d8b9"></script>
+  <script defer src="experiments.js?v=cf03e28bd543"></script>
+  <script defer src="workflows.js?v=2acb9f895726"></script>
   <script defer src="lessons-gpu.js?v=332bdfe9d22c"></script>
   <script defer src="lessons-infer.js?v=1bbf6f75346f"></script>
   <script defer src="curriculum.js?v=7ad98182c25d"></script>
   <script defer src="inference.js?v=ee4ba4459a4c"></script>
-  <script defer src="app.js?v=ba588b10aa15"></script>
+  <script defer src="app.js?v=329d30300561"></script>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -70,34 +71,13 @@
       <div id="report" aria-busy="true"></div>
     </section>
     <section id="vllm" hidden></section>
-    <section id="course" hidden>
-      <div id="sglang">
-      <div class="heading">
-        <div><div class="kicker">Inference systems · SGLang 1.0.0</div><h1>Building SGLang from Scratch</h1></div>
-        <div class="counter" id="progress" role="status"></div>
-      </div>
-      <div id="sgMap"></div>
-      <details class="course-index" id="originals"><summary>All six episodes &amp; four production lessons</summary>
-      <div class="sources">
-        <a href="#course/advanced">SGLang 1.0 lessons →</a>
-        <a href="https://www.bilibili.com/video/BV1Dg4w6tExD/">Bilibili videos (in Chinese) ↗</a>
-        <a href="https://space.bilibili.com/3707049376484212">SGLang_Official ↗</a>
-        <a href="https://zero-to-sglang.datawhale.cc/eng/">Datawhale × RadixArk textbook ↗</a>
-        <a href="https://github.com/datawhalechina/zero-to-sglang">Course repository ↗</a>
-      </div>
-      <p class="meta">Six original episodes · 1 h 35 min 40 s · Four new lessons on SGLang 1.0</p>
-      <div id="episodes"></div>
-      <div id="advanced"></div>
-      </details>
-      </div>
-      <article id="sgDetail" hidden></article>
-    </section>
+    <section id="course" hidden></section>
     <section id="notes" hidden>
       <div id="library">
         <div class="heading">
           <div><div class="kicker">GPU architecture · Memory · Serving</div><h1>Computer Systems</h1></div>
           <nav class="jump" aria-label="Computer Systems topics">
-            <a href="#notes/guides">13 notes</a><a href="#notes/gpu">GPU book</a><a href="#notes/books">Reading list</a>
+            <a href="#notes/guides">Systems notes</a><a href="#notes/gpu">GPU book</a><a href="#notes/books">Reading list</a>
           </nav>
         </div>
         <section id="unit-systems-course" class="systems-course" aria-label="Computer systems course in Chinese">
@@ -157,6 +137,7 @@
       </div>
       <div id="reader" hidden>
         <a class="back" href="#notes/guides">← Computer Systems</a>
+        <div id="notePath"></div>
         <div class="reader"><aside id="toc" aria-label="Table of contents"></aside><article id="chapter"></article></div>
       </div>
     </section>

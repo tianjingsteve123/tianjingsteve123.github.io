@@ -30,36 +30,17 @@ try {
   const saved = JSON.parse(localStorage.getItem(key));
   if(Array.isArray(saved)) done = series.map((_,i)=>i).filter(i=>saved.includes(i));
 } catch {}
-function updateProgress() {
-  $('progress').textContent = `${done.length} of ${series.length} episodes complete`;
-}
-function renderCourse() {
-  updateProgress();
-  $('episodes').innerHTML = series.map(([part,date,time,title,path,task,ids],i) => `
-    <article class="episode" id="episode${i}">
-      <div><span class="kicker">PART ${part}</span><div class="stamp">${date} · ${time}</div></div>
-      <div><h2>${title}</h2><p>${task}</p>
-        <div class="sources"><a href="${chapters}${path}.html">${i===3?'Mini-SGLang overview':i===4?'Attention backends':'Read chapter'} ↗</a>${practiceLink('cp-'+i,title)}${ids.map(chapterLink).join('')}</div>
-      </div>
-      <label class="check"><input type="checkbox" value="${i}" aria-label="Done · ${esc(title)}" ${done.includes(i)?'checked':''}> Done</label>
-    </article>`).join('');
-}
-$('episodes').addEventListener('change', e => {
-  const id = Number(e.target.value);
-  done = done.filter(i => i!==id);
-  if(e.target.checked) done.push(id);
-  updateProgress();
-  try { localStorage.setItem(key,JSON.stringify(done)); }
-  catch { $('progress').textContent += ' · Saved for this session only'; }
-});
 function renderLesson(id) {
   if(!lessonMap.has(id)) id = order[0];
   const lesson = lessonMap.get(id), i = order.indexOf(id);
-  const links = groups.map(([g,ids]) => `<h2>${g}</h2>`+ids.map(k =>
-    `<a href="#notes/${k}" ${k===id?'aria-current="page"':''}><span>${pad(order.indexOf(k)+1)}</span>${esc(lessonMap.get(k).title)}</a>`).join('')).join('');
-  $('toc').innerHTML = `<div class="contents">${links}</div><label class="smallToc">Choose a lesson<select id="choose">${order.map((k,j)=>`<option value="${k}" ${k===id?'selected':''}>${pad(j+1)} · ${esc(lessonMap.get(k).title)}</option>`).join('')}</select></label>`;
+  const current=studyPaths.systems.find(step=>step.ids.includes('note-'+id));
+  $('toc').innerHTML=`<div class="contents"><h2>${groups[current.index][0]}</h2>
+    ${groups[current.index][1].map(k=>`<a href="#notes/${k}" ${k===id?'aria-current="page"':''}>${esc(lessonMap.get(k).title)}</a>`).join('')}
+    </div><label class="smallToc">Choose a note<select id="choose">${groups.map(([name,ids])=>
+      `<optgroup label="${name}">${ids.map(k=>`<option value="${k}" ${k===id?'selected':''}>${esc(lessonMap.get(k).title)}</option>`).join('')}</optgroup>`).join('')}</select></label>`;
   $('choose').onchange = e => { location.hash = 'notes/'+e.target.value; };
-  $('chapter').innerHTML = `<div class="kicker">Note ${pad(i+1)} / ${order.length}</div>
+  $('notePath').innerHTML=studyNav('systems','#notes/guides',current);
+  $('chapter').innerHTML = `
     <h1>${esc(lesson.title)}</h1><p class="lead">${esc(lesson.subtitle)}</p>
     ${id==='kv'?'<div class="sources"><a class="button" href="kv-cache/">Work through 128 KiB per token →</a></div>':''}
     <p class="reasoning">${esc(lesson.concept)}</p>
@@ -74,9 +55,9 @@ function renderLesson(id) {
 }
 
 const paths={
-  engine:{page:'vllm',title:'vLLM Engine',version:'v0.35.0',intro:'Follow one request through the V1 source code, then investigate a slowdown that only shows up at the 99th percentile.'},
-  ray:{page:'vllm',title:'Ray',version:'v2.61.0',intro:'Take the same model from one GPU worker to a distributed service. Follow the Anyscale talks alongside each case.'},
-  advanced:{page:'course',title:'SGLang in production',version:'v1.0.0',intro:'Read four changes from the 1.0 release and check the assumptions behind each one.'}
+  engine:{page:'vllm',title:'vLLM Engine',version:'v0.35.0',intro:'The Python notebook follows a request through vLLM V1 and shows how two slow requests can raise p99 latency. You can run the examples on a CPU.'},
+  ray:{page:'vllm',title:'Ray',version:'v2.61.0',intro:'Follow the model from a single GPU worker to a distributed service. Each lesson links to the relevant Anyscale talks.'},
+  advanced:{page:'course',title:'SGLang in production',version:'v1.0.0',intro:'See how SGLang 1.0 handles launch flags, tokenization, KV memory and speculative decoding.'}
 };
 const units=Object.entries(inferenceCourses).flatMap(([group,items])=>items.map((x,i)=>{
   const id=group+'-'+pad(i+1);
@@ -89,49 +70,218 @@ try {
   const saved=JSON.parse(localStorage.getItem(readingKey));
   if(Array.isArray(saved)) read=new Set(saved.filter(id=>unitMap.has(id)));
 } catch {}
-const trackItems=group=>units.filter(u=>u.group===group);
-function trackList(group){
-  const path=paths[group], list=trackItems(group);
-  const count=list.filter(l=>read.has(l.id)).length;
-  return `<section class="track" id="path-${group}">
-    <div class="track-intro"><div class="kicker">${path.version}</div>
-      <h2>${path.title}</h2><p>${path.intro}</p>
-      <span class="counter">${count} of ${list.length} complete</span>
-      <progress max="${list.length}" value="${count}" aria-label="${path.title} progress"></progress>
-    </div>
-    <div>${list.map(x=>`<div class="unit">
-      <span class="stamp">${read.has(x.id)?'<span class="visually-hidden">Read</span>✓':pad(x.i+1)}</span>
-      <div><h3><a href="${x.url}">${esc(x.title)}</a></h3><p>${esc(x.lead)}</p></div>
-      ${practiceLink(x.id,x.title)}</div>`).join('')}</div>
-  </section>`;
-}
+// These groups follow the course order. Each branch opens one lesson or episode.
+const workflows={
+  engine:[
+    ['Schedule','MessageSquare',['Chat request','Continuous batching']],
+    ['Cache','Layers',['PagedAttention','Prefix caching']],
+    ['Execute','Cpu',['Model runner','CUDA graph replay','GPU parallelism']],
+    ['Evaluate','Activity',['Draft verification','Goodput','Tail latency']]
+  ],
+  ray:[
+    ['Prepare','Rows3',['Backpressure','Data recovery']],
+    ['Place','Network',['GPU placement']],
+    ['Serve','Waypoints',['Engine selection','Warm replicas']],
+    ['Operate','Activity',['Autoscaling','Training recovery']]
+  ],
+  sglang:[
+    ['Set up','Monitor',['Reporting results','Local server']],
+    ['Infer','Cpu',['Model inference']],
+    ['Optimize','GitBranch',['RadixAttention','KV transfer']],
+    ['Contribute','Combine',['Pull requests']]
+  ],
+  advanced:[
+    ['Launch','Monitor',['Upgrade to 1.0']],
+    ['Tokenize','Rows3',['First token']],
+    ['Cache','Layers',['Layer budgets']],
+    ['Verify','GitBranch',['Draft boundaries']]
+  ]
+};
 let stopWorkflow=()=>{};
-function renderPaths(position){
-  $('vllm').innerHTML=`<div class="heading">
-    <div><div class="kicker">Inference systems · ${inferenceCourses.engine.length+inferenceCourses.ray.length} lessons</div><h1>vLLM &amp; Ray</h1></div>
-    <div class="counter" role="status">${units.filter(x=>x.group!=='advanced'&&read.has(x.id)).length} of 17 lessons complete</div>
+const episodes=series.map(([part,date,time,title,chapter,lead,notes],i)=>({
+  id:'episode-'+i,group:'sglang',i,title,lead,part,date,time,chapter,notes
+}));
+const trackItems=group=>group==='sglang'?episodes:units.filter(u=>u.group===group);
+const courseNames={engine:'vLLM Engine',ray:'Ray',sglang:'Foundations',advanced:'Production'};
+const mapURL=x=>x.group==='sglang'?'#course/'+x.i:'#'+paths[x.group].page+'/'+x.group+'/'+x.id;
+const completed=x=>x.group==='sglang'?done.includes(x.i):read.has(x.id);
+function stages(group){
+  const items=trackItems(group);
+  let cursor=0;
+  return workflows[group].map(([name,icon,labels])=>({name,icon,topics:labels.map(label=>({label,item:items[cursor++]}))}));
+}
+function stageTrail(x){
+  return `<nav class="wf-trail" aria-label="Course workflow">${stages(x.group).map(s=>{
+    const here=s.topics.some(t=>t.item.id===x.id);
+    return `<a href="${mapURL(here?x:s.topics[0].item)}" ${here?'aria-current="step"':''}>${icon(s.icon)}${s.name}</a>`;
+  }).join('')}</nav>`;
+}
+function diagram(id){
+  return `<figure class="cf inline-figure" data-diagram="${id}" aria-busy="true"><div class="cf-canvas ex-chart"></div></figure>`;
+}
+// Only the current course downloads illustration data. Other pages make no figure requests.
+const sgFigures=()=>import('./figures/sglang.js?v=03ffc6a3eb4f');
+const figureFiles={
+  engine:()=>import('./figures/engine.js?v=b3918c51d44e'),
+  ray:()=>import('./figures/ray.js?v=5ed81dbf7472'),
+  advanced:sgFigures,
+  episode:sgFigures
+};
+function walkButtons(e,buttons,index){
+  if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+  e.preventDefault();
+  const n=buttons.length;
+  const j=e.key==='Home'?0:e.key==='End'?n-1:(index+(e.key==='ArrowLeft'?-1:1)+n)%n;
+  buttons[j].click();
+  buttons[j].focus();
+}
+async function loadDiagram(root){
+  const fig=root.querySelector('[data-diagram]');
+  if(!fig) return;
+  fig.setAttribute('aria-busy','true');
+  const id=fig.dataset.diagram;
+  try{
+    const model=(await figureFiles[id.split('-')[0]]()).default[id];
+    if(!fig.isConnected) return;
+    const measured=id==='advanced-02';
+    fig.innerHTML=`<div class="cf-canvas ex-chart"><svg viewBox="0 0 320 168" role="img"></svg></div>
+      <figcaption><div class="cf-tag">${measured?`Reported benchmark · ${src(unitMap.get(id).refs.slice(0,1))}`:'Worked example'}</div>
+        <strong>${esc(model.title)}</strong>
+        <div class="cf-options" role="group" aria-label="${esc(model.title)}">${model.states.map(s=>`<button type="button">${esc(s.label)}</button>`).join('')}</div>
+        <p aria-live="polite" aria-atomic="true"></p>
+      </figcaption>`;
+    const svg=fig.querySelector('svg'),buttons=Array.from(fig.querySelectorAll('button'));
+    function show(i){
+      const state=model.states[i];
+      svg.innerHTML=model.draw(i);
+      svg.setAttribute('aria-label',model.title+' · '+state.label+' · '+[...svg.querySelectorAll('text')].map(t=>t.textContent).join(' · '));
+      fig.querySelector('p').textContent=state.caption;
+      buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
+    }
+    buttons.forEach((button,i)=>{
+      button.onclick=()=>show(i);
+      button.onkeydown=e=>walkButtons(e,buttons,i);
+    });
+    show(0);
+  }catch{
+    fig.innerHTML='<figcaption>Diagram unavailable. <button type="button">Retry</button></figcaption>';
+    fig.querySelector('button').onclick=()=>loadDiagram(root);
+  }finally{fig.setAttribute('aria-busy','false');}
+}
+function renderMap(el,group,selected,position){
+  const sg=el.id==='course', guided=!group;
+  const tabs=sg?['sglang','advanced']:['engine','ray'];
+  const page='#'+el.id;
+  const list=guided?tabs.flatMap(trackItems):trackItems(group);
+  const count=list.filter(completed).length;
+  const label=guided?(sg?'SGLang':'vLLM and Ray'):courseNames[group];
+  el.innerHTML=`<div class="wf-heading">
+    <div class="kicker">${sg?'SGLang course':'Inference systems'}</div>
+    <h1>${sg?'Building SGLang from Scratch':'vLLM &amp; Ray'}</h1>
+    ${sg?'':`<button type="button" id="notebook" aria-label="Download notebook for vLLM and Ray"><span>Download </span>notebook ↓</button>`}
+  </div>
+  <div class="wf-bar">
+    <nav class="wf-tabs" aria-label="Course tracks">
+      <a href="${page}" ${guided?'aria-current="page"':''}>Workflows</a>
+      ${tabs.map(k=>`<a href="${page}/${k}" ${k===group?'aria-current="page"':''}>${courseNames[k]}</a>`).join('')}
+    </nav>
+    <div class="wf-progress"><span role="status">${count} of ${list.length} complete</span><progress value="${count}" max="${list.length}" aria-label="${label} progress"></progress></div>
+  </div>`;
+  if(!sg) $('notebook').onclick=downloadNotebook;
+  if(guided){
+    const host=document.createElement('div');
+    host.id=sg?'sgMap':'engineMap';
+    el.append(host);
+    stopWorkflow=mountMap(el.id,host,position);
+    return;
+  }
+  const rows=stages(group), teaching=group==='sglang';
+  const active=list.find(x=>x.id===selected)||list.find(x=>!completed(x))||list[0];
+  el.insertAdjacentHTML('beforeend',`<section class="wf-map" id="path-${group}" aria-label="${label} workflow">
+    <div class="wf-stages">${rows.map((s,i)=>`
+      <button class="wf-stage" type="button" data-stage="${i}" aria-controls="wf-topics">
+        ${icon(s.icon)}<span>${s.name}</span>
+      </button>`).join('')}</div>
+    <div class="wf-topics" id="wf-topics">${rows.map((s,i)=>`
+      <div class="wf-branch" role="group" aria-label="${s.name}">${s.topics.map(({label,item})=>`
+        <button type="button" class="wf-topic" data-topic="${item.id}" aria-controls="wf-preview" aria-label="${esc(label)} · ${esc(item.title)}" ${completed(item)?'aria-description="Completed"':''}>
+          <span aria-hidden="true" class="wf-mark">${completed(item)?'✓':''}</span>${esc(label)}</button>`).join('')}</div>`).join('')}
     </div>
-    <div id="engineMap"></div>
-    <div class="flow-footer">
-      <a href="${(units.find(x=>x.group!=='advanced'&&!read.has(x.id))||units[0]).url}">${units.every(x=>x.group==='advanced'||read.has(x.id))?'Review the course':units.some(x=>x.group!=='advanced'&&read.has(x.id))?'Continue reading':'Start the course'} →</a>
-      <button type="button" id="notebook">Download Python notebook ↓</button>
-    </div>
-    <details class="course-index"><summary>All 10 vLLM lessons</summary>${trackList('engine')}</details>
-    <details class="course-index"><summary>All 7 Ray lessons</summary>${trackList('ray')}</details>`;
-  stopWorkflow=mountMap('vllm',$('engineMap'),position);
-  $('notebook').onclick=downloadNotebook;
+  </section>
+  <section id="wf-preview" aria-labelledby="wf-title"></section>
+  <div class="wf-info">${teaching?`
+    <span>Six original episodes · 1 h 35 min 40 s</span>
+    <div class="sources"><a href="https://www.bilibili.com/video/BV1Dg4w6tExD/">Bilibili videos (in Chinese) ↗</a>
+    <a href="https://space.bilibili.com/3707049376484212">SGLang_Official ↗</a>
+    <a href="${chapters}">Datawhale × RadixArk textbook ↗</a>
+    <a href="https://github.com/datawhalechina/zero-to-sglang">Course repository ↗</a></div>`:
+    `<p>${paths[group].intro}</p>`}</div>`);
+  const preview=$('wf-preview');
+  const stageBtns=[...el.querySelectorAll('.wf-stage')], branches=el.querySelectorAll('.wf-branch');
+  const topicBtns=[...el.querySelectorAll('[data-topic]')];
+  function pick(x,replace=true){
+    if(replace)history.replaceState(null,'',mapURL(x));
+    rows.forEach((s,i)=>{
+      const current=s.topics.some(t=>t.item===x);
+      stageBtns[i].setAttribute('aria-pressed',String(current));
+      branches[i].classList.toggle('is-current',current);
+    });
+    topicBtns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.topic===x.id)));
+    if(preview.querySelector('[data-diagram]')?.dataset.diagram===x.id)return;
+    const lab=teaching?'cp-'+x.i:x.id;
+    preview.innerHTML=`<div class="wf-detail" ${teaching?'id="episode'+x.i+'"':''}>
+      <div class="wf-summary">
+        <div class="kicker">${teaching?x.date+' · '+x.time:paths[group].title+' · '+paths[group].version}</div>
+        <h2 id="wf-title" aria-live="polite">${esc(x.title)}</h2>
+        <p>${esc(x.lead)}</p>
+        <div class="wf-actions">
+          ${teaching?`<a class="button" href="${chapters}${x.chapter}.html">Read chapter ↗</a>`:
+          `<a class="button" href="${x.url}">${read.has(x.id)?'Review lesson':'Read lesson'} →</a>`}
+          ${practiceLink(lab,x.title)}
+          ${teaching?`<label class="check"><input id="episodeDone" aria-label="Done · ${esc(x.title)}" type="checkbox" ${completed(x)?'checked':''}> Done</label>`:''}
+        </div>
+      </div>
+      ${diagram(x.id)}
+      ${teaching?`<div class="sources wf-notes"><strong>Related notes</strong>${x.notes.map(chapterLink).join('')}</div>`:''}
+    </div>`;
+    loadDiagram(preview);
+    if(teaching)$('episodeDone').onchange=e=>{
+      done=done.filter(i=>i!==x.i);
+      if(e.target.checked)done.push(x.i);
+      const status=el.querySelector('.wf-progress span');
+      status.textContent=done.length+' of '+list.length+' complete';
+      el.querySelector('progress').value=done.length;
+      const topic=el.querySelector('[data-topic="'+x.id+'"]');
+      topic.querySelector('.wf-mark').textContent=e.target.checked?'✓':'';
+      if(e.target.checked)topic.setAttribute('aria-description','Completed');
+      else topic.removeAttribute('aria-description');
+      try{localStorage.setItem(key,JSON.stringify(done));}catch{status.textContent+=' · Session only';}
+    };
+  }
+  stageBtns.forEach((b,i)=>b.onclick=()=>{
+    const choices=rows[i].topics;
+    pick((choices.find(t=>!completed(t.item))||choices[0]).item);
+  });
+  topicBtns.forEach((b,i)=>b.onclick=()=>pick(list[i]));
+  for(const buttons of [stageBtns,topicBtns]){
+    buttons.forEach((b,i)=>b.onkeydown=e=>walkButtons(e,buttons,i));
+  }
+  pick(active,false);
 }
 function renderUnit(el,x){
   const path=paths[x.group], list=trackItems(x.group);
   const prev=list[x.i-1], next=list[x.i+1];
-  const back=locationOfStage(path.page,x.id);
+  const back=mapURL(x);
   const readings=x.refs.filter(([,url])=>!url.startsWith('https://www.youtube.com/'));
   const films=x.refs.filter(([,url])=>url.startsWith('https://www.youtube.com/'));
-  el.innerHTML=`<div class="lesson">
-    <div class="row"><a class="back" href="${back}">← ${path.title}</a><span class="stamp">${x.i+1} / ${list.length}</span></div>
+  el.innerHTML=`<div class="lesson" ${x.group==='advanced'?'id="sgDetail"':''}>
+    <div class="row"><a class="back" href="${back}">← ${path.title}</a>${stageTrail(x)}</div>
     <h1>${esc(x.title)}</h1><p class="lead">${esc(x.lead)}</p>
+    ${diagram(x.id)}
     ${x.body.map(p=>`<p>${esc(p)}</p>`).join('')}
-    <div class="trace"><div class="kicker">${path.title} · ${path.version}</div>${esc(x.trace)}</div>
+    <div class="trace"><div class="kicker">${path.title} · ${path.version}</div>
+      <ul class="wf-code" aria-label="Execution path">${x.trace.split(' → ').map(step=>`<li>${esc(step).replace(/[._]/g,'$&<wbr>')}</li>`).join('')}</ul>
+    </div>
     <h2>Read the source</h2><div class="sources">${src(readings)}</div>
     ${films.length?`<h2>Anyscale</h2><div class="sources">${src(films)}</div>`:''}
     ${x.id==='advanced-01'?'<a class="back" href="#vllm/ray-04">Deploy SGLang with Ray Serve →</a>':''}
@@ -140,9 +290,9 @@ function renderUnit(el,x){
       <label class="check"><input type="checkbox" id="unitDone" ${read.has(x.id)?'checked':''}>Lesson complete</label>
     </div><small id="readStatus" role="status">Progress stays in this browser.</small>
     <div class="row turn"><a href="${prev?.url||back}">← ${prev?'Previous lesson':'All lessons'}</a>
-      <a href="${next?.url||(x.group==='engine'?'#vllm/map/2-0':back)}">${next?'Next lesson':x.group==='engine'?'Continue to Ray':'All lessons'} →</a></div>
+      <a href="${next?.url||(x.group==='engine'?'#vllm/ray':back)}">${next?'Next lesson':x.group==='engine'?'Continue to Ray':'All lessons'} →</a></div>
     </div>`;
-  lessonExperiment(el.querySelector('.lead'),x.id);
+  loadDiagram(el);
   $('unitDone').onchange=e=>{
     if(e.target.checked) read.add(x.id);
     else read.delete(x.id);
@@ -339,16 +489,47 @@ const chapterId=i=>'gpu-'+pad(i+1);
 function practiceLink(id, name) {
   return `<a class="practice" href="#lab/${id}" aria-label="Practice ${esc(name)}">Practice →</a>`;
 }
-function renderLibrary(){
-  $('syllabus').innerHTML=parts.map(([part,summary],i)=>`
+// Use the same stages and IDs in the reading guides, lab filters and return links.
+const studyPaths={
+  ...Object.fromEntries(Object.keys(workflows).map(group=>[group,stages(group).map(s=>({
+    name:s.name,icon:s.icon,ids:s.topics.map(({item})=>group==='sglang'?'cp-'+item.i:item.id)
+  }))])),
+  systems:groups.map(([,ids],index)=>({
+    name:['GPU','KV cache','Inference'][index],icon:['Cpu','Layers','Activity'][index],
+    ids:ids.map(id=>'note-'+id),index
+  })),
+  mlc:parts.map((_,index)=>({
+    name:['GPU','TIRx','GEMM','Attention'][index],icon:['Cpu','Layers','Network','GitBranch'][index],
+    ids:gpuChapters.flatMap((ch,i)=>ch.part===index+1?[chapterId(i)]:[]),index
+  })),
+  books:books.map((book,index)=>({
+    name:['Logic','Memory','OS','Compilers','Clusters'][index],icon:['Cpu','Layers','Monitor','GitBranch','Network'][index],
+    ids:['book-'+book.id],index
+  }))
+};
+function stepKey(step){
+  return step.name.toLowerCase().replaceAll(' ','-');
+}
+function studyNav(group,base,active){
+  return `<nav class="study-nav" aria-label="${tracks[group]} workflow">${studyPaths[group].map(step=>
+    `<a href="${base}/${stepKey(step)}" ${step===active?'aria-current="step"':''}>
+      ${icon(step.icon)}${step.name}</a>`).join('')}</nav>`;
+}
+function renderLibrary(id,stage){
+  function currentStep(group,section){
+    const steps=studyPaths[group];
+    return steps.find(s=>s.ids.includes(id)||(id===section&&stage===stepKey(s)))||steps[0];
+  }
+  const gpu=currentStep('mlc','gpu'), book=currentStep('books','books'), guide=currentStep('systems','guides');
+  const [part,summary]=parts[gpu.index];
+  $('syllabus').innerHTML=studyNav('mlc','#notes/gpu',gpu)+`
     <section class="part">
-      <div><div class="kicker">Part ${i+1}</div><h3>${part}</h3><p>${summary}</p></div>
-      <div>${gpuChapters.map((ch,j)=>ch.part===i+1?`
+      <div><h3>${part}</h3><p>${summary}</p></div>
+      <div>${gpuChapters.map((ch,j)=>ch.part===gpu.index+1?`
         <div class="chapter-link" id="unit-${chapterId(j)}">
-          <span>${pad(j+1)}</span><a href="${esc(ch.url)}">${esc(ch.title)} ↗</a>
-          ${practiceLink(chapterId(j),ch.title)}
+          <a href="${esc(ch.url)}">${esc(ch.title)} ↗</a>${practiceLink(chapterId(j),ch.title)}
         </div>`:'').join('')}</div>
-    </section>`).join('')+`
+    </section>
     <div class="reading-links">
       <h3>Kernel references</h3>
       <div class="sources">${src([['TIRx reference',mlc+'tirx_guide/language_reference/index.html'],
@@ -358,26 +539,27 @@ function renderLibrary(){
       <div class="sources">${src([['Data layout',slides+'data_layout/'],['Modern GEMM',slides+'modern-gpu-gemm/'],
         ['Blackwell and TIRx',slides+'tirx-gemm/'],['Course schedule','https://mlsyscourse.org/schedule']])}</div>
     </div>`;
-  $('shelf').innerHTML=books.map((b,i)=>`<article class="book" id="unit-book-${b.id}">
-    <div class="book-index"><span>${pad(i+1)}</span>${esc(b.subject)}</div>
+  const b=books[book.index];
+  $('shelf').innerHTML=studyNav('books','#notes/books',book)+`<article class="book" id="unit-book-${b.id}">
+    <div class="book-index">${esc(b.subject)}</div>
     <div><h3><a href="${esc(b.original)}">${esc(b.title)} ↗</a></h3>
     <p class="meta">${esc(b.author)}</p><p>${esc(b.intro)}</p>
     <div class="sources">${src(b.refs)}</div></div>
-    ${practiceLink('book-'+b.id,b.title)}</article>`).join('');
-  $('noteIndex').innerHTML=groups.map(([title,ids])=>`<section>
-    <h3>${title}</h3>${ids.map(id=>`<div class="chapter-link">
-      <span>${pad(order.indexOf(id)+1)}</span>${chapterLink(id)}
-      ${practiceLink('note-'+id,lessonMap.get(id).title)}</div>`).join('')}</section>`).join('');
+    ${practiceLink('book-'+b.id,b.title)}</article>`;
+  const [title,ids]=groups[guide.index];
+  $('noteIndex').innerHTML=studyNav('systems','#notes/guides',guide)+`<section class="part">
+    <h3>${title}</h3><div>${ids.map(k=>`<div class="chapter-link">
+      ${chapterLink(k)}${practiceLink('note-'+k,lessonMap.get(k).title)}</div>`).join('')}</div></section>`;
 }
 
-const tracks={engine:'vLLM Engine',ray:'Ray',sglang:'SGLang',advanced:'SGLang 1.0',systems:'Systems notes',mlc:'MLC GPU',books:'Books',daily:'Daily practice'};
+const tracks={engine:'vLLM Engine',ray:'Ray',sglang:'SGLang basics',advanced:'SGLang 1.0',systems:'Systems notes',mlc:'MLC GPU',books:'Books',daily:'Daily practice'};
 const examples = [
   ...units.map(x=>({id:x.id,track:x.group,extra:x.extra,title:x.tasktitle,task:x.task,check:x.check,code:x.code,
     refs:x.refs.filter(([,url])=>!url.startsWith('https://www.youtube.com/')),
     source:paths[x.group].title+' · '+x.title, origin:x.url,tool:['engine-03','engine-04','advanced-03'].includes(x.id)?'kv':null})),
   ...series.map(([part,date,time,title,path,task,ids],i)=>({
     id:'cp-'+i,track:'sglang',title,task,check:courseChecks[i],
-    origin:'#course/'+i,source:'SGLang course · '+part,
+    origin:'#course/'+i,source:'Back to the SGLang lesson',
     refs:[['Read chapter',chapters+path+'.html']],notes:ids
   })),
   ...order.map(id=>{
@@ -387,7 +569,7 @@ const examples = [
       tool:['warp','hbm'].includes(id)?'warp':['kv','paged','pd','radix'].includes(id)?'kv':null};
   }),
   ...gpuChapters.map((ch,i)=>({...ch,id:chapterId(i),track:'mlc',origin:'#notes/'+chapterId(i),
-    source:'Computer Systems · Chapter '+pad(i+1),refs:[['MLC chapter',ch.url]],
+    source:'Computer Systems · '+parts[ch.part-1][0],refs:[['MLC chapter',ch.url]],
     tool:i===0?'warp':null})),
   ...books.map(b=>({id:'book-'+b.id,track:'books',title:b.tasktitle,context:b.title,code:b.code,
     task:b.task,check:b.check,refs:b.refs,origin:'#notes/book-'+b.id,source:'Book and reading guide'})),
@@ -403,31 +585,40 @@ try {
   const saved=JSON.parse(localStorage.getItem(progressKey));
   if(Array.isArray(saved)) labDone=new Set(saved.filter(id=>exerciseMap.has(id)));
 } catch {}
-function labIndex(track){
+function labIndex(track,stage){
   const list=examples.filter(x=>!track || x.track===track);
-  const links=[['','All'],...Object.entries(tracks)];
-  $('labIndex').innerHTML=`<div class="heading"><h1>Labs</h1>
-    <span class="counter">${labDone.size} of ${examples.length} exercises complete</span></div>
-    ${track?'':`<div class="tools">
+  const steps=studyPaths[track];
+  const active=steps?.find(s=>stepKey(s)===stage)||steps?.find(s=>s.ids.some(id=>!labDone.has(id)))||steps?.[0];
+  function link(x){
+    return `<a class="exercise-row" href="#lab/${x.id}">${esc(x.title)}
+      ${labDone.has(x.id)?'<b><span class="visually-hidden">Completed</span>✓</b>':'<span aria-hidden="true">→</span>'}</a>`;
+  }
+  $('labIndex').innerHTML=`<div class="heading"><h1>${track?tracks[track]:'Labs'}</h1>
+    <span class="counter">${list.filter(x=>labDone.has(x.id)).length} of ${list.length} exercises complete</span></div>
+    ${track?`<nav class="jump filters" aria-label="Filter exercises"><a href="#lab">All labs</a>
+      ${Object.entries(tracks).map(([id,label])=>`<a href="#lab/${id}" ${id===track?'aria-current="page"':''}>${label}</a>`).join('')}</nav>
+      ${active?studyNav(track,'#lab/'+track,active):''}
+      <div class="exercise-set">${list.filter(x=>!active||active.ids.includes(x.id)).map(link).join('')}</div>`:`
+    <div class="tools">
       <a href="#lab/kv"><span>KV cache calculator →</span>Estimate GPU memory, prefix savings and transfer time.</a>
       <a href="#lab/warp"><span>Warp access simulator →</span>Trace 32 lanes through memory as you vary stride and alignment.</a>
-    </div>`}
-    <nav class="jump filters" aria-label="Filter exercises">${links.map(([id,label])=>
-      `<a href="#lab${id?'/'+id:''}" ${id===track?'aria-current="page"':''}>${label}</a>`).join('')}</nav>
-    ${Object.keys(tracks).filter(k=>!track||k===track).map(k=>`<section class="exercise-group"><h2>${tracks[k]}</h2>
-      <div>${list.filter(x=>x.track===k).map((x,i)=>`<a class="exercise-row" href="#lab/${x.id}">
-        <span>${k==='daily'?x.id.slice(-5):pad(i+1)}</span>${esc(x.title)}
-        ${labDone.has(x.id)?'<b aria-label="Completed">✓</b>':'<span aria-hidden="true">→</span>'}</a>`).join('')}</div>
-    </section>`).join('')}`;
+    </div>
+    <div class="lab-paths">${Object.entries(tracks).map(([k,name])=>`<section>
+      <h2><a href="#lab/${k}">${name} →</a></h2>
+      ${studyPaths[k]?studyNav(k,'#lab/'+k):list.filter(x=>x.track===k).map(link).join('')}
+    </section>`).join('')}</div>`}`;
 }
 function renderExercise(x){
+  const related=unitMap.get(x.id)||(x.track==='sglang'?episodes[Number(x.id.slice(3))]:null);
+  const step=studyPaths[x.track]?.find(s=>s.ids.includes(x.id));
   const siblings=examples.filter(y=>y.track===x.track);
   const i=siblings.indexOf(x);
   const previous=siblings[i-1], next=siblings[i+1];
   const tool=x.tool?`<a href="#lab/${x.tool}">${x.tool==='warp'?'Warp access simulator':'KV cache calculator'} →</a>`:'';
   $('exercise').innerHTML=`
-    <div class="row"><a class="back" href="#lab/${x.track}">← Labs · ${tracks[x.track]}</a>
-      <span class="stamp">${i+1} / ${siblings.length}</span></div>
+    <div class="row"><a class="back" href="#lab/${x.track}${step?'/'+stepKey(step):''}">← Labs · ${tracks[x.track]}</a>
+      ${related?stageTrail(related):''}</div>
+    ${!related&&step?studyNav(x.track,'#lab/'+x.track,step):''}
     <h1>${esc(x.title)}</h1>
     <div class="sources"><a href="${x.origin}">${esc(x.source)} →</a>${tool}${(x.notes||[]).map(chapterLink).join('')}</div>
     ${x.context?`<p class="context">${esc(x.context)}</p>`:''}
@@ -455,6 +646,10 @@ function renderExercise(x){
     </div>`;
   $('answer').onclick=()=>{
     const show=$('check').hidden;
+    if(show && related && !$('check').querySelector('.cf')){
+      $('check').insertAdjacentHTML('beforeend',diagram(related.id));
+      loadDiagram($('check'));
+    }
     $('check').hidden=!show;
     $('answer').setAttribute('aria-expanded',String(show));
     $('answer').textContent=show?'Hide answer':'Show answer';
@@ -561,6 +756,7 @@ function startPage(){
 const pages={daily:'Inference Daily',course:'SGLang',vllm:'vLLM & Ray',notes:'Computer Systems',lab:'Labs'};
 function route(){
   stopWorkflow();
+  stopWorkflow=()=>{};
   const ticket=++routeNumber;
   let [page,id='',story]=location.hash.slice(1).split('/');
   if(!Object.hasOwn(pages,page)) page='daily';
@@ -572,7 +768,7 @@ function route(){
   const unit=unitMap.get(id);
   let target=null,title=pages[page];
   $('exercise').replaceChildren();
-  $('sgDetail').replaceChildren();
+  $('course').replaceChildren();
   $('vllm').replaceChildren();
   if(page==='daily'){
     $('report').setAttribute('aria-busy','true');
@@ -580,27 +776,16 @@ function route(){
       if(ticket===routeNumber) $('report').setAttribute('aria-busy','false');
     });
   }
-  if(page==='vllm'){
+  if(page==='vllm'||page==='course'){
     if(unit&&paths[unit.group].page===page){
-      renderUnit($('vllm'),unit);
-      title=unit.title;
-    } else {
-      renderPaths(id==='map'?story:undefined);
-      if(['ray','engine'].includes(id)) target=$('path-'+id);
-    }
-  }
-  if(page==='course'){
-    const lesson=unit?.group==='advanced';
-    $('sglang').hidden=lesson;
-    $('sgDetail').hidden=!lesson;
-    if(lesson){
-      renderUnit($('sgDetail'),unit);
+      renderUnit($(page),unit);
       title=unit.title;
     }else{
-      $('advanced').innerHTML=trackList('advanced');
-      stopWorkflow=mountMap('course',$('sgMap'),id==='map'?story:undefined);
-      target=id==='advanced'?$('path-advanced'):/^[0-5]$/.test(id)?$('episode'+id):null;
-      document.querySelectorAll('.episode').forEach(el=>el.classList.toggle('focus',el===target));
+      const episode=page==='course'&&/^[0-5]$/.test(id);
+      const courses=page==='vllm'?['engine','ray']:['sglang','advanced'];
+      const group=episode?'sglang':courses.includes(id)?id:null;
+      renderMap($(page),group,episode?'episode-'+id:story,id==='map'?story:undefined);
+      if(group)title=group==='sglang'?'Building SGLang from Scratch':paths[group].title;
     }
   }
   if(page==='notes'){
@@ -608,9 +793,10 @@ function route(){
     $('library').hidden=!!note;
     $('reader').hidden=!note;
     if(note){renderLesson(id);title=note.title;}
-    else {
+    else{
+      renderLibrary(id,story);
       stopWorkflow=mountMap('notes',$('notesMap'),id==='map'?story:undefined);
-      target=['books','gpu','guides'].includes(id)?$(id):$('unit-'+id);
+      target=id==='gpu'&&story?$('syllabus'):['books','gpu','guides'].includes(id)?$(id):$('unit-'+id);
     }
   }
   if(page==='lab'){
@@ -626,7 +812,7 @@ function route(){
       warp?drawWarp():drawKV();
       title=warp?'Warp access simulator':'KV cache calculator';
     }else if(exercise){renderExercise(exercise);title=exercise.title;}
-    else labIndex(Object.hasOwn(tracks,id)?id:'');
+    else labIndex(Object.hasOwn(tracks,id)?id:'',story);
   }
   const from=returnToMap(story,page,id);
   if(from){
@@ -741,7 +927,5 @@ document.addEventListener('click',e=>{
   if(link.hash==='#content'){e.preventDefault();startPage();}
   else if(link.hash===location.hash){e.preventDefault();route();}
 });
-renderCourse();
-renderLibrary();
 route();
 window.addEventListener('hashchange',()=>{if(dialog.open) dialog.close();route();});

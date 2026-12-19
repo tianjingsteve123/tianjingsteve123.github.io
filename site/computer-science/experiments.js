@@ -21,13 +21,13 @@ function mountExample(root, id, reading) {
       (i?'8,192':'1,048,576')+' hidden-state elements','Prefill covers both prompts in full. An ordinary decode step adds one position per active request. The earlier positions still matter through the KV cache.']],
     'cp-4':['Link rate',['25 GB/s','50 GB/s','100 GB/s'],1,i=>['Move 1 GiB between workers',
       line([['1 GiB','KV'],[25*2**i,'GB/s','cool'],[fixed(2**30/(25*2**i*1e6)),'ms','on']]),
-      '1 GiB = 1,073,741,824 bytes','The payload is in binary GiB, but the link rate is in decimal GB/s. At 50 GB/s the transfer alone takes about 21.47 ms, not 20 ms.']],
+      '1 GiB = 1,073,741,824 bytes','The payload is one binary GiB, or 1,073,741,824 bytes. At '+25*2**i+' billion bytes per second, the transfer alone takes about '+fixed(2**30/(25*2**i*1e6))+' ms.']],
     'engine-01':['Client clock',['64 ms','80 ms','104 ms'],0,i=>{
       const n=[64,80,104][i];
       return ['First visible text at 64 ms',
         line([['0','Send'],['8','Role only'],['64','Good','on'],['80','morning',i>=1?'on':''],['104','!',i===2?'on':'']]),
         'A → “'+['Good','Good morning','Good morning!'][i]+'” · '+n+' ms',
-        'The first event arrives at 8 ms. It names the speaker but contains no text. “Good” appears at 64 ms. The next two chunks arrive 16 and 24 ms apart. The client clock alone can’t tell us how long the request waited in the queue.'];
+        'The first event at 8 ms contains only the speaker’s role. The first word, “Good,” arrives 56 ms later. The next two gaps are 16 and 24 ms. Check the server trace to see how much time the request spent in the queue.'];
     }],
     'engine-02':['Token budget',[6,8,10],1,i=>{
       const b=[6,8,10][i],a=b-2,c=Math.min(13-a,b-1);
@@ -54,7 +54,7 @@ function mountExample(root, id, reading) {
       const k=[2,4,4,8][i],mem=96/k;
       return ['96 GiB split over '+k+' GPUs',cells(seq(8,j=>['G'+j,mem>32?'warm':j<k?'on':'cool'])),
         mem+' GiB per GPU · '+(mem>32?'over budget':8/k+' replicas'),
-        'Each GPU has 32 GiB left for weights. Even splits with the same footprint can have very different communication costs: tensor parallel ranks exchange partial results; pipeline stages pass activations.'];
+        'Each GPU has 32 GiB left for weights. Two layouts can use the same memory and send different amounts of data. Tensor parallel workers exchange partial results. Pipeline stages pass activations.'];
     }],
     'engine-08':['Target',['ABXD','ABCD','XBCD'],0,i=>{
       const n=[2,3,0][i],target=['ABXD','ABCD','XBCD'][i];
@@ -65,24 +65,24 @@ function mountExample(root, id, reading) {
     'engine-09':['TTFT cap',['80 ms','100 ms','110 ms'],1,i=>{
       const cap=[80,100,110][i],ok=[80<=cap,110<=cap,false];
       return ['Which streams pass both limits?',bars([[80,20],[110,10],[90,30]].map(([a,b],j)=>['ABC'[j],a,a+' / '+b+' ms',ok[j]?'on':'warm']),120),
-        'TTFT / TPOT · '+ok.filter(Boolean).length/2+' good requests/s','The window lasts two seconds. C always misses the 20 ms mean gap limit. A passes it despite a 35 ms gap; the average hides that interruption.'];
+        'TTFT / TPOT · '+ok.filter(Boolean).length/2+' good requests/s','The window lasts two seconds. C always misses the 20 ms mean gap limit. A passes with an average of 20 ms even though one gap lasts 35 ms.'];
     }],
     'engine-10':['Last two waits',['10 ms','90 ms','15 ms'],1,i=>{
       const v=[10,90,15][i]+40;
       return ['Only two of 100 requests change',bars([['Median',50,'50 ms'],['p99',v,v+' ms',v>60?'warm':'on']],130),
-        'Rank 99 · '+(v>60?'above':'within')+' the 60 ms limit','All 100 requests need 40 ms of work. Two wait longer in the regression. The median hides that queue; the nearest-rank p99 includes it.'];
+        'Rank 99 · '+(v>60?'above':'within')+' the 60 ms limit','All 100 requests need 40 ms of work. Two wait longer in the regression. The median stays at 50 ms. Sorting by wait time puts both slow requests at the end, so the 99th captures the delay.'];
     }],
     'ray-01':['Pending cap',[2,4,6],0,i=>{
       const n=2+i*2;return ['Twelve submissions',cells(seq(12,j=>[j+1,j<n?'on':''])),(12-n)+' waits · '+n+' pending at drain',
         'The producer waits for one completion whenever the pending set fills. This bounds work in flight. A count of waits is not a latency measurement.'];
     }],
     'ray-02':['Last write',['Retry B1','New C1','Conflict'],0,i=>['Which writes are safe to replay?',
-      lane('Writes',[['A0'],['A1'],['B1'],[['B1','C1','B1'][i],i===2?'warm':'cool']]),
+      lane('Writes',[['A1'],['B1'],['B2'],[['B1','C1','B1'][i],i===2?'warm':'cool']]),
       ['3 distinct rows','4 distinct rows','Same key, different value'][i],
       'Retrying a lost partition can repeat a write. A stable row ID and an atomic sink keep identical retries from doubling the data. Reject contradictory payloads.']],
     'ray-03':['Free GPUs',['6 + 2','4 + 4','4 + 3 + 1'],0,i=>['Two nodes need four slots each',
       [[6,2],[4,4],[4,3,1]][i].map((n,j)=>lane('Node '+(j+1),seq(n,k=>[k,n>=4&&k<4?'on':'warm']))).join(''),
-      i===1?'Both bundles fit':'Eight GPUs, no legal placement',['Six free GPUs on the first host leave two unused after placing one replica. The two on the second host can’t join them: a four-GPU bundle must fit on a single host.','The total is still eight. This time each host can take a four-GPU bundle, so Ray can place both replicas.','Only the first host has four slots. The three slots on the second host and one on the third can’t form another local bundle.'][i]]],
+      i===1?'Both bundles fit':'Eight GPUs, no legal placement',['The first bundle uses four of the six GPUs on host A. That leaves two free on each host. The second bundle needs all four on the same host.','With four GPUs free on each host, both bundles fit. Ray can now start the two stages of one replica.','Only the first host has four slots. The three slots on the second host and one on the third can’t form another local bundle.'][i]]],
     'ray-04':['Request',['x','y','z'],0,i=>['Same API, different work',
       lane('Engine A',[[[128,64,32][i],'cool'],['stop'],[[80,45,40][i]+' ms']])+
       lane('Engine B',[[[128,66,32][i],i===1?'warm':'cool'],[i===2?'length':'stop',i===2?'warm':''],[[90,44,40][i]+' ms']]),
@@ -159,7 +159,7 @@ function mountExample(root, id, reading) {
       lane('Slot 2','BBBB..'.split('').map(ch=>[ch,ch==='.'?'':'warm'])),
       (i?4:6)+' decode steps · no prefill cost','A needs one step, B four, C two. '+(i?'C takes the slot after A leaves.':'C has to wait until B finishes.')+' A real engine also budgets prefill and cache space.']],
     pd:['Link rate',[25,50,100],1,i=>['Move 1 GiB between workers',line([['P','Prefill'],[25*2**i,'GiB/s','cool'],['D','Decode']]),
-      40/2**i+' ms · transfer alone','This is bytes divided by sustained link rate. Startup adds time; independent work can hide some of it. A shorter visible stall does not prove a faster link.']],
+      40/2**i+' ms · transfer alone','This is bytes divided by sustained link rate. Startup adds time. Independent work can hide some of that delay. A shorter visible stall does not prove a faster link.']],
     tier:['Cold prefill',['20 ms','60 ms'],1,i=>['Restore 512 MiB or recompute?',bars([['Restore',35.25,'35.25 ms'],['Prefill',20+40*i,20+40*i+' ms','cool']],60),
       i?'Restore saves 24.75 ms':'Recompute saves 15.25 ms','At 16 GiB/s the payload takes 31.25 ms. Adding a fixed 4 ms changes the break-even point. This assumes no overlap.']],
     speculate:['Acceptance',['20%','50%','80%'],2,i=>{
@@ -180,6 +180,10 @@ function mountExample(root, id, reading) {
     reading.textContent=note;
     root.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
   }
-  root.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>paint(j));
+  const buttons=[...root.querySelectorAll('button')];
+  buttons.forEach((b,j)=>{
+    b.onclick=()=>paint(j);
+    b.onkeydown=e=>walkButtons(e,buttons,j);
+  });
   paint(exampleChoices.get(id)??start);
 }

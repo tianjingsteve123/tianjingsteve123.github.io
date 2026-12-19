@@ -1,0 +1,185 @@
+/* Course maps share the type and palette of the Systems reader. */
+main:has(:is(#course,#vllm):not([hidden])) { padding-top:clamp(18px,2.5vw,34px) }
+.wf-heading { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center }
+.wf-heading .kicker { grid-column:1/-1; margin-bottom:4px }
+.wf-heading h1 { font-size:clamp(35px,4.3vw,57px) }
+.wf-bar,.wf-tabs,.wf-progress,.wf-actions,.cf-options,.wf-trail { display:flex; align-items:center }
+.wf-bar { justify-content:space-between; gap:10px; margin:15px 0 18px; border-bottom:1px solid var(--line) }
+.wf-tabs { gap:clamp(14px,2.5vw,32px) }
+.wf-tabs a { display:flex; align-items:center; color:var(--sub); font-weight:600; min-height:46px; border-bottom:3px solid transparent }
+.wf-tabs a[aria-current],.wf-tabs a:hover { color:var(--blue); border-color:currentColor; text-decoration:none }
+.wf-progress { gap:12px; color:var(--sub); font:13px/1.3 var(--mono) }
+.wf-progress progress { margin:0; width:100px; height:5px; background:#d8e1ed; accent-color:var(--teal) }
+.wf-progress progress::-webkit-progress-bar { background:#d8e1ed }
+.wf-progress progress::-webkit-progress-value { background:var(--teal) }
+.stations,.wf-map,.cf-canvas {
+  color:white; background-color:var(--deep);
+  background-image:radial-gradient(#aecbff21 .85px,transparent .95px); background-size:17px 17px;
+  border-radius:10px;
+}
+.wf-map { --mint:#86f0d6; --wire:#6585ab; padding:clamp(16px,2vw,26px) clamp(16px,2.6vw,34px) }
+.wf-stages,.wf-topics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(10px,2vw,28px) }
+.wf-stage,.wf-topic { background:transparent; border:0; display:flex; align-items:center; text-align:left; line-height:1.25; position:relative }
+.wf-map :focus-visible { outline:2px solid #ffce88; outline-offset:1px }
+.wf-stage { padding:0; gap:10px; font-size:clamp(17px,1.65vw,22px); font-weight:650; letter-spacing:-.02em }
+.wf-stage svg { width:34px; height:34px; flex:none; color:#a9cdff }
+.wf-stage[aria-pressed=true] svg,.wf-stage[aria-pressed=true],.wf-stage:hover,.wf-stage:hover svg { color:var(--mint) }
+.wf-stage:not(:last-child)::after { content:""; flex:1; border-top:2px solid #82a1c6; margin-left:4px }
+.wf-stage:not(:last-child)::before { content:""; position:absolute; right:0; width:7px; height:7px; border:solid #82a1c6; border-width:2px 2px 0 0; transform:rotate(45deg) }
+.wf-topics { margin-top:5px }
+.wf-branch { --stem:16px; padding-left:calc(var(--stem) * 2); position:relative; align-self:start }
+.wf-topic { width:100%; color:#e8f1ff; gap:9px; padding:6px 10px; font-size:clamp(14px,1.2vw,16px); font-weight:500 }
+.wf-topic::before,.wf-topic::after { content:""; position:absolute; left:calc(-1 * var(--stem)); pointer-events:none }
+.wf-topic::before { top:0; height:50%; width:var(--stem); border:solid var(--wire); border-width:0 0 1px 1px; border-bottom-left-radius:7px }
+.wf-topic:not(:last-child)::after { top:45%; bottom:0; border-left:1px solid var(--wire) }
+.wf-topic:hover { color:white; background:#244776 }
+.wf-topic[aria-pressed=true] { color:var(--deep); background:var(--mint); font-weight:650 }
+.wf-mark { flex:none; width:14px; height:14px; display:grid; place-content:center; font:700 15px/1 sans-serif }
+.wf-mark:empty::before { content:""; width:7px; height:7px; border-radius:50%; border:1.5px solid #98bbe4 }
+.wf-topic[aria-pressed=true] .wf-mark:empty::before { border-color:currentColor; background:currentColor }
+
+/* The question, drawing and controls read across on large displays. */
+.wf-detail,.cf { display:grid; align-items:start; gap:clamp(18px,2.4vw,32px); grid-template-columns:1fr 1.96fr }
+.wf-detail { margin-top:clamp(22px,2.6vw,36px) }
+.wf-summary h2 { font:normal clamp(28px,2.65vw,36px)/1.12 var(--serif); letter-spacing:-.03em; text-wrap:pretty }
+.wf-summary p { color:#354863; margin:12px 0 16px; line-height:1.55; text-wrap:pretty }
+.wf-actions { flex-wrap:wrap; gap:4px 22px }
+.wf-summary .sources { gap:0 14px }
+.wf-info { margin-top:28px; border-top:1px solid var(--line); padding-top:18px; color:var(--sub); font-size:15px }
+.wf-info .sources { margin-top:6px }
+.cf { min-width:0; margin:0; grid-template-columns:1.35fr 1fr; gap:clamp(16px,2vw,28px) }
+.cf-canvas { margin:0; align-self:start; width:100%; aspect-ratio:320/168; padding:2%; display:grid; align-items:center; border-radius:8px }
+.cf svg { display:block; width:100%; height:auto }
+.cf-tag { color:var(--teal); text-transform:uppercase; font:600 12px/1.5 var(--mono); letter-spacing:.09em; margin-bottom:5px }
+.cf strong { font-size:19px; line-height:1.28; display:block; text-wrap:pretty; letter-spacing:-.02em }
+.cf-options { flex-wrap:wrap; gap:5px; margin:13px 0 10px }
+.cf-options button { font-size:14px; font-weight:600; color:var(--deep); line-height:1.3; padding:7px 11px }
+.cf-options button[aria-pressed=true] { background:var(--deep); border-color:var(--deep); color:white }
+.cf p,#exercise .cf p { color:#354863; font-size:15px; line-height:1.55; margin:0; text-wrap:pretty }
+.lesson .cf,#check .cf { margin:24px 0; align-items:center }
+#check .cf { margin-bottom:0 }
+.wf-trail { gap:26px }
+.wf-trail a { min-height:44px; display:flex; align-items:center; gap:6px; position:relative; font-size:14px; font-weight:600; color:var(--sub) }
+.wf-trail svg { width:21px; height:21px }
+.wf-trail a:not(:last-child)::after { content:'→'; position:absolute; left:calc(100% + 6px); color:var(--sub) }
+.wf-trail a[aria-current] { color:var(--blue); text-decoration:underline }
+.wf-code { list-style:none; margin:0; padding:0 }
+.wf-code li { position:relative; padding:3px 0 3px 24px; overflow-wrap:anywhere }
+.wf-code li::before { content:''; position:absolute; top:calc(50% - 5px); left:0; border:2px solid var(--blue); width:7px; height:7px; border-radius:50%; background:#fff }
+.wf-code li:last-child::before { background:var(--blue) }
+.wf-code li:not(:last-child)::after { content:''; position:absolute; top:calc(50% + 6px); height:calc(100% - 11px); border-left:1px solid var(--blue); left:5px }
+
+@media(max-width:1080px){
+  .wf-detail { grid-template-columns:1fr 1.08fr; row-gap:20px }
+  .wf-detail .cf { display:flex; flex-direction:column; gap:16px }
+  .wf-topic { padding:5px 6px; gap:5px }
+  .wf-branch { --stem:11px }
+  .wf-stage { gap:6px }
+  .wf-stage svg { width:26px; height:26px }
+}
+@media(max-width:820px){
+  .wf-map { padding:15px 12px }
+  .wf-branch { --stem:9px }
+  .wf-stage { font-size:16px }
+  .wf-progress progress { width:64px }
+  .wf-topic { font-size:14px }
+  .wf-mark { width:11px }
+  .cf-options button { padding:6px 9px }
+}
+@media(max-width:720px){
+  .wf-heading { gap:0 8px }
+  .wf-bar { margin:8px 0 12px }
+  .wf-tabs a { font-size:14px }
+  #course,#vllm { position:relative }
+  .wf-progress { position:absolute; right:0; top:1px; font-size:12px; gap:8px }
+  .wf-heading .kicker { margin-bottom:8px; font-size:11px }
+  .wf-tabs { width:100%; justify-content:space-between }
+  .wf-tabs a { white-space:nowrap }
+  .wf-progress progress { width:48px }
+  .wf-map { padding:12px 8px 10px }
+  .wf-stages { gap:0 }
+  .wf-stage { flex-direction:column; justify-content:center; text-align:center; font-size:clamp(12px,3.6vw,15px); padding:4px 0; gap:5px }
+  .wf-stage:not(:last-child)::after { position:absolute; left:calc(50% + 20px); right:calc(-50% + 20px); top:17px; margin:0; border-width:1px }
+  .wf-stage:not(:last-child)::before { right:calc(-50% + 20px); top:14px; width:5px; height:5px }
+  .wf-topics { display:block; margin:8px 4px 0; padding-top:10px; border-top:1px solid #44638b }
+  .wf-branch { display:none; padding:0 }
+  .wf-branch.is-current { display:flex; gap:5px; justify-content:center }
+  .wf-topic { width:auto; flex:1; justify-content:center; text-align:center; border:1px solid #517199; padding:5px 3px; font-size:clamp(13px,3.5vw,15px); line-height:1.2 }
+  .wf-topic[aria-pressed=true] { border-color:var(--mint) }
+  .wf-mark:empty,.wf-topic::before,.wf-topic::after { display:none }
+  .wf-detail,.cf { display:flex; flex-direction:column; gap:18px }
+  .wf-detail { margin-top:20px }
+  .wf-detail .cf { display:flex; width:100% }
+  .cf-canvas { max-width:470px; align-self:center; padding:1.5% }
+  .wf-summary p { margin:9px 0 12px }
+  .wf-summary .kicker { margin-bottom:5px }
+  .wf-actions { gap:5px 16px }
+  .wf-trail { width:100%; justify-content:space-around; gap:0 }
+  .wf-trail a { flex:1; flex-direction:column; justify-content:center; gap:3px; line-height:1.2; font-size:13px }
+  .wf-trail a:not(:last-child)::after { left:calc(100% - 7px); top:3px }
+  .lesson .row:first-child,#exercise .row:first-child { gap:4px }
+  .lesson .cf,#check .cf { align-items:stretch }
+  #check:has(.cf) { background:transparent; padding:0; border:none }
+  #check:has(.cf)>p { padding:15px; background:#eaf1fa; border-left:3px solid var(--blue) }
+  .trace { padding:14px; font-size:14px }
+}
+@media(max-width:400px){
+  .wf-heading h1 { font-size:32px }
+  .wf-progress { font-size:11px }
+  .wf-progress progress { width:30px }
+  .wf-stage { font-size:12px }
+  .wf-stage span,.wf-trail a { hyphens:auto }
+  .wf-actions { gap:4px 12px }
+  .wf-actions .button { font-size:14px; padding-inline:11px }
+  .wf-trail a { font-size:12px }
+  .wf-tabs { gap:12px }
+  .wf-tabs a { font-size:13px }
+  .cf-options button { font-size:13px; padding:7px 8px }
+}
+@media(forced-colors:active){
+  .wf-map [aria-pressed=true],.cf-options [aria-pressed=true] { outline:2px solid Highlight; outline-offset:-3px }
+}
+
+/* A compact version of the stage links for the exercise index and reading guides. */
+.wf-notes { grid-column:1/-1; margin:0 }
+.wf-notes strong { color:var(--teal) }
+.study-nav { display:flex; margin-top:20px; padding:10px 0; background:#edf3fc; border-radius:8px }
+.study-nav a {
+  position:relative; flex:1; min-width:0; display:flex; gap:7px; flex-direction:column;
+  align-items:center; justify-content:center; min-height:64px; padding:5px 0;
+  font-size:15px; font-weight:600; line-height:1.25; color:#435674; text-align:center
+}
+.study-nav svg { width:26px; height:26px }
+.study-nav a[aria-current],.study-nav a:hover { color:var(--blue); text-decoration:underline }
+.study-nav a:not(:last-child)::before,.study-nav a:not(:last-child)::after {
+  content:''; position:absolute; top:18px; border-top:1.5px solid #7793b7; pointer-events:none
+}
+.study-nav a:not(:last-child)::before { left:calc(50% + 23px); right:calc(-50% + 23px) }
+.study-nav a:not(:last-child)::after { right:calc(-50% + 23px); width:6px; height:6px; border-right:1.5px solid #7793b7; transform:translateY(-3px) rotate(45deg) }
+.lab-paths { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 32px; margin-top:25px }
+.lab-paths .study-nav { margin:0 }
+#lab .lab-paths h2 { font-size:21px; margin:0 }
+.lab-paths h2 a { display:flex; align-items:center; min-height:48px; color:var(--deep) }
+.lab-paths h2 a:hover { color:var(--blue) }
+.exercise-set { margin-top:14px }
+.chapter-link,.exercise-row { grid-template-columns:minmax(0,1fr) auto; padding-left:22px; position:relative }
+.chapter-link::before,.exercise-row::before { content:""; position:absolute; left:0; width:7px; height:7px; border-radius:50%; border:2px solid var(--teal) }
+#syllabus .part,#noteIndex .part,#shelf .book { border-top:0 }
+#noteIndex .part h3 { margin:0 }
+#labIndex .filters a { min-height:44px }
+@media(max-width:850px){ .lab-paths { grid-template-columns:1fr } }
+@media(max-width:600px){
+  .study-nav a { font-size:clamp(12px,3.5vw,14px) }
+  .study-nav a:has(~a:nth-child(5)),.study-nav a:nth-child(5) { font-size:clamp(11px,3.25vw,14px) }
+  .study-nav svg { width:22px; height:22px }
+  .study-nav a:not(:last-child)::before { left:calc(50% + 16px); right:calc(-50% + 16px) }
+  .study-nav a:not(:last-child)::after { right:calc(-50% + 16px) }
+  .wf-notes strong { flex-basis:100% }
+  .wf-notes a { min-height:44px }
+  #exercise pre { white-space:pre-wrap; overflow-wrap:anywhere; padding:14px 12px }
+  #exercise pre code { font-size:13px }
+}
+@media(max-width:400px){
+  #notebook { font-size:14px; text-transform:capitalize }
+  #notebook span { display:none }
+}
