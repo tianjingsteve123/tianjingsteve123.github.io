@@ -15,6 +15,14 @@ PROJECTS = {
     "Hugging Face": ("huggingface", "huggingface.co"),
     "InferenceX": ("semianalysisai/inferencex", "inferencex.semianalysis.com"),
 }
+# The latest model may be available by API before its weights reach the Hub.
+MODEL_PUBLISHERS = {
+    "MiniMax": ("minimax.io",),
+    "GLM": ("z.ai",),
+    "Nemotron": ("nvidia.com",),
+    "Inkling": ("thinkingmachines.ai",),
+    "Muse": ("ai.meta.com", "research.meta.ai", "dev.meta.ai", "about.fb.com"),
+}
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 
 
@@ -40,7 +48,12 @@ def references(obj, where, project=None):
     require(isinstance(obj, dict), f"{where} must be an object")
     refs = obj.get("refs")
     require(isinstance(refs, list), f"{where}.refs must be an array")
+    family = obj.get("family")
+    if family is not None:
+        require(project == "Hugging Face" and isinstance(family, str) and family in MODEL_PUBLISHERS,
+                f"{where} has an unknown or misplaced model family")
     primary = False
+    publisher = False
     for pair in refs:
         require(isinstance(pair, list) and len(pair) == 2 and
                 all(isinstance(s, str) and s.strip() for s in pair),
@@ -56,7 +69,11 @@ def references(obj, where, project=None):
             if parts.port in (None, 443) and ".." not in path.split("/"):
                 primary |= (host == "github.com" and (path == repo or path.startswith(repo + "/")))
                 primary |= bool(domain and (host == domain or host.endswith("." + domain)))
-    if project:
+                publisher |= any(host == d or host.endswith("." + d)
+                                 for d in MODEL_PUBLISHERS.get(family, ()))
+    if family:
+        require(publisher, f"{where} needs an official {family} source")
+    elif project:
         require(primary, f"{where} needs a primary {project} reference")
 
 
@@ -72,8 +89,11 @@ def community_issue(data):
         project = group["project"]
         require(project in PROJECTS and project not in seen, f"Unknown or repeated project {project}")
         seen.add(project)
+        if "note" in group:
+            fields(group, "note", project)
         articles = group.get("articles")
         require(isinstance(articles, list), f"{project}.articles must be an array")
+        families = set()
         for i, item in enumerate(articles):
             where = f"{project}.articles[{i}]"
             fields(item, "id status title body implication", where)
@@ -84,6 +104,10 @@ def community_issue(data):
             require(SLUG.fullmatch(slug) and slug not in ids, f"{where} has invalid or repeated ID {slug!r}")
             ids.add(slug)
             references(item, where, project)
+            if "family" in item:
+                family = item["family"]
+                require(family and family not in families, f"{where} needs a distinct model family")
+                families.add(family)
             if "chart" in item:
                 chart = item["chart"]
                 fields(chart, "label unit", where + ".chart")

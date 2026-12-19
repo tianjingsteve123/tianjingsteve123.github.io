@@ -217,7 +217,7 @@ function developerBrief(issue) {
   if(!Array.isArray(issue.communities)) throw new Error('No developer brief');
   const groups=projects.flatMap(project=>{
     const group=issue.communities.find(g=>projectKey(g.project)===project);
-    return Array.isArray(group?.articles) ? [{project,articles:group.articles}] : [];
+    return Array.isArray(group?.articles) ? [{project,note:group.note,articles:group.articles}] : [];
   });
   if(!groups.length) throw new Error('No supported project');
   const mixed=issue.communities.length!==groups.length || issue.events || issue.lessonArticles;
@@ -280,17 +280,25 @@ function dailyHTML(data) {
   const cutoff=data.cutoff ? `<span>As of ${esc(data.cutoff.slice(11))} UTC+8</span>` : '';
   return lead+`<div class="brief-grid">
     <nav class="projects" aria-label="Projects in this issue">
-      <div class="brief-count"><b>${total} ${total===1?'update':'updates'}</b>${cutoff}</div>
+      <div class="brief-count"><b>${total} ${total===1?'report':'reports'}</b>${cutoff}</div>
       ${groups.map(({project,articles})=>`<a href="#daily/${day}/${projectSlug(project)}">
-        ${esc(project)} <span>${pad(articles.length)}<span class="visually-hidden"> ${articles.length===1?'update':'updates'}</span></span></a>`).join('')}
+        ${esc(project)} <span>${pad(articles.length)}<span class="visually-hidden"> ${articles.length===1?'report':'reports'}</span></span></a>`).join('')}
     </nav>
-    <div class="columns">${groups.map(({project,articles})=>{
+    <div class="columns">${groups.map(({project,note,articles})=>{
       const id=projectSlug(project);
       const alias=project==='InferenceX' ? '<small>formerly InferenceMAX</small>' : '';
+      const families=articles.filter(a=>a.family);
+      const paired=articles.length>3;
+      const stories=articles.map(a=>news(day,a));
       return `<section class="project" aria-labelledby="heading-${id}" id="story-${id}">
         <h2 id="heading-${id}">${esc(project)}${alias}</h2>
-        <div class="stories">${news(day,articles[0])}
-          ${articles.length>1?`<div class="related">${articles.slice(1).map(a=>news(day,a)).join('')}</div>`:''}
+        ${note?`<p class="project-note">${esc(note)}</p>`:''}
+        ${families.length>1?`<nav class="model-index" aria-label="Model families">
+          ${families.map(a=>`<a href="#daily/${day}/${slug(a.id)}">${esc(a.family)}</a>`).join('')}
+        </nav>`:''}
+        <div class="stories${paired?' paired':''}">
+          ${paired||stories.length===1 ? stories.join('') :
+            `${stories[0]}<div class="related">${stories.slice(1).join('')}</div>`}
         </div></section>`;
     }).join('')}</div></div>`;
 }
@@ -671,7 +679,7 @@ function indexIssue(issue){
     const name=g.project==='InferenceX'?'InferenceX InferenceMAX':g.project;
     for(const a of g.articles){
       const chart=a.chart;
-      const terms=[name,projectSlug(g.project),a.title,a.status,a.body,a.implication,a.sourceDate,
+      const terms=[name,projectSlug(g.project),a.family,a.title,a.status,a.body,a.implication,a.sourceDate,
         chart?.label,chart?.unit,...(chart?.rows.flat() || []),...a.refs.map(([label])=>label)];
       reports.push({label:g.project+' · '+dateLabel(issue.date),title:a.title,
         url:'#daily/'+issue.date+'/'+slug(a.id),

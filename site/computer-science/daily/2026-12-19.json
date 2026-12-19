@@ -1,7 +1,7 @@
 {
   "date": "2026-12-19",
   "start": "2026-12-18 09:48",
-  "cutoff": "2026-12-19 16:30",
+  "cutoff": "2026-12-19 17:10",
   "lead": "vLLM generated 32% more tokens per second on GLM 5.3 Flash with one request at a time. On Rubin, SGLang’s new kernel slowed DeepSeek V4.1 Flash prefill by 5.6%.",
   "communities": [
     {
@@ -223,6 +223,179 @@
       "project": "Hugging Face",
       "articles": [
         {
+          "id": "deepseek-flash-1214",
+          "status": "Trending #1",
+          "sourceDate": "2026-12-19",
+          "title": "DeepSeek V4.1 Flash spends less time waiting",
+          "body": "DeepSeek’s December 14 update, Flash-1214, calls tools in parallel. The agent takes fewer round trips while generating about as much text as Flash-1017.",
+          "implication": "DeepSeek reports a Terminal-Bench 4.1 score of 61.1, up from 39.2. It tested Flash-1214 with Claude Code. Fewer waits can shorten a task even at the same decoding speed.",
+          "refs": [
+            [
+              "DeepSeek results",
+              "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214#introduction"
+            ],
+            [
+              "Release notes",
+              "https://api-docs.deepseek.com/updates/"
+            ],
+            [
+              "Live trends",
+              "https://huggingface.co/?activityType=all&feedType=for-you&trending=model"
+            ]
+          ]
+        },
+        {
+          "id": "mistral-nemochonk-nano",
+          "status": "Trending #2",
+          "sourceDate": "2026-12-19",
+          "title": "Mistral 5 Nano Preview fits on one GPU",
+          "body": "Mistral and NVIDIA pretrained NemoChonk Nano in MXFP8. The December 17 preview activates 6.7B of 95.2B parameters per token. Mistral’s vLLM setup drafts three tokens at a time.",
+          "implication": "On the Coding Agent Index v2.1, Nano scored 31.1 and GLM-5.3 Flash scored 36.8. Both used Mistral Vibe at maximum effort.",
+          "refs": [
+            [
+              "Model card",
+              "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
+            ],
+            [
+              "vLLM setup",
+              "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview#usage"
+            ]
+          ]
+        },
+        {
+          "id": "qwen4-pi-adapter",
+          "status": "Trending #3",
+          "sourceDate": "2026-12-19",
+          "title": "Qwen4 solves the same share of tasks in fewer tokens",
+          "body": "Hugging Face trained a LoRA adapter for Qwen4-35B-A3B. With or without it, the pi 1.8.0 coding agent solved 69.3% of 51 hard SWE-bench Pro tasks on average over three high-effort runs.",
+          "implication": "Across the 42 tasks both solved, successful attempts averaged 18,800 output tokens with the adapter and 26,000 without it. Both counts include reasoning.",
+          "refs": [
+            [
+              "Qwen4",
+              "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+            ],
+            [
+              "Training",
+              "https://huggingface.co/blog/qwen4-harness-adapters"
+            ],
+            [
+              "Paired results",
+              "https://huggingface.co/harness-hub/Qwen4-35B-A3B-pi-adapted#results"
+            ]
+          ]
+        },
+        {
+          "id": "minimax-m4",
+          "status": "API",
+          "sourceDate": "2026-12-16",
+          "title": "MiniMax M4 moves most of its cache to SSDs",
+          "body": "M4 activates 66B of its 2.74T parameters per token. MiniMax keeps frequently used cache blocks in GPU memory and fetches the rest from SSDs ahead of time.",
+          "implication": "For post-training, MiniMax trained specialist models and distilled their skills into M4. The official repository still lists weights as forthcoming.",
+          "refs": [
+            [
+              "M4 architecture",
+              "https://www.minimax.io/blog/m4"
+            ],
+            [
+              "Post-training",
+              "https://www.minimax.io/blog/m4-rl-mopd"
+            ],
+            [
+              "Release status",
+              "https://github.com/MiniMax-AI/MiniMax-M4"
+            ]
+          ],
+          "family": "MiniMax"
+        },
+        {
+          "id": "glm-54-loop",
+          "status": "Flagship",
+          "sourceDate": "2026-11-23",
+          "title": "GLM-5.4 runs 28 layers twice",
+          "body": "Z.ai’s flagship reuses the first pass’s sparse key and value cache. The second pass keeps a separate sliding window, so it needs only a small additional cache even at a million tokens.",
+          "implication": "Z.ai reports 70–80 tokens/s at peak load and up to 200 off peak. The GLM-5.3 Flash tests below use a different model.",
+          "refs": [
+            [
+              "Z.ai model guide",
+              "https://docs.z.ai/guides/llm/glm-5.4"
+            ],
+            [
+              "Architecture",
+              "https://z.ai/blog/glm-5.4"
+            ]
+          ],
+          "family": "GLM"
+        },
+        {
+          "id": "nemotron-ultra-super",
+          "status": "Announced",
+          "sourceDate": "2026-12-01",
+          "title": "Nemotron 4 Super and the models available now",
+          "body": "NVIDIA plans to release Nemotron 4 Super in early 2027. For long-context reasoning today, Nemotron 3 Ultra activates 55B of 550B parameters per token.",
+          "implication": "For images and video, Nemotron 3.5 Super VL activates 12B of 120B. Both have public weights.",
+          "refs": [
+            [
+              "NVIDIA plans",
+              "https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries"
+            ],
+            [
+              "3 Ultra",
+              "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16"
+            ],
+            [
+              "3.5 Super VL",
+              "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16"
+            ]
+          ],
+          "family": "Nemotron"
+        },
+        {
+          "id": "inkling-2-small",
+          "status": "Open weights",
+          "sourceDate": "2026-11-12",
+          "title": "Inkling 2 Small needs 500 GB in its native format",
+          "body": "Thinking Machines lists Inkling 2 Small as its most capable model. It activates 17B of 594B parameters per token. The team trained it in NVFP4 throughout.",
+          "implication": "Its deployment guide calls for at least 500 GB of total GPU memory in NVFP4 or 800 GB in MXFP8. The newer Mini targets laptops.",
+          "refs": [
+            [
+              "Inkling family",
+              "https://thinkingmachines.ai/inkling/"
+            ],
+            [
+              "Hardware",
+              "https://huggingface.co/thinkingmachines/Inkling-2-Small#required-hardware"
+            ],
+            [
+              "Release",
+              "https://thinkingmachines.ai/news/inkling-2-small/"
+            ]
+          ],
+          "family": "Inkling"
+        },
+        {
+          "id": "muse-wonder-full",
+          "status": "Model access",
+          "sourceDate": "2026-12-18",
+          "title": "Where to run Muse Wonder Full",
+          "body": "Meta reserves its highest-capability variant for select Muse Code subscriptions. Setting reasoning effort to max through the API still runs Muse Wonder.",
+          "implication": "For local inference, Meta released Muse Glimmer 1.5 30B on December 18 with NVFP4 and INT4 options.",
+          "refs": [
+            [
+              "Meta API",
+              "https://dev.meta.ai/docs/muse-wonder"
+            ],
+            [
+              "Wonder Full",
+              "https://about.fb.com/news/2026/10/introducing-muse-wonder-models/"
+            ],
+            [
+              "Glimmer 1.5",
+              "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"
+            ]
+          ],
+          "family": "Muse"
+        },
+        {
           "id": "cascade-3-post-training",
           "status": "Model card",
           "sourceDate": "2026-12-19",
@@ -276,16 +449,79 @@
             ]
           ]
         }
-      ]
+      ],
+      "note": "The top three reflect public interest on December 19 at 17:10 UTC+8. The model profiles below distinguish flagship releases, open weights and API access."
     },
     {
       "project": "InferenceX",
       "articles": [
         {
+          "id": "glm-53-flash-gb300",
+          "status": "Optimization",
+          "sourceDate": "2026-12-18",
+          "title": "GLM-5.3 Flash decodes 26% faster at high load",
+          "body": "InferenceX compared two Dynamo SGLang builds on AgentX at 768 concurrent requests. Both ran GLM-5.3 Flash in FP4 on GB300 NVL72, with 12 GPUs for prefill and eight for decode.",
+          "implication": "The update includes new SM103 decode kernels. Total throughput per GPU rose 4.7%, but the p90 wait for the first token barely changed, from 7.98 to 8.03 seconds.",
+          "refs": [
+            [
+              "InferenceX report",
+              "https://inferencex.semianalysis.com/news/2026-12-18-glm-53-flash-gb300-dynamo-sglang-megakernel"
+            ],
+            [
+              "AgentX chart",
+              "https://inferencex.semianalysis.com/infx/inference?g_model=GLM-5.3-Flash&g_rundate=2026-12-14&i_seq=agentic-traces&i_prec=fp4&i_xmode=interactivity&i_gpus=gb300_dynamo-sglang&i_dates=2026-12-03%7Er47017275805%2C2026-12-14%7Er49285399141&i_metric=y_tpPerGpu&i_focus=gb300_dynamo-sglang&i_focus_date=2026-12-14%7Er49285399141"
+            ],
+            [
+              "Baseline data",
+              "https://inferencex.semianalysis.com/api/v1/benchmarks?model=GLM-5.3-Flash&runId=47017275805&exactRun=true"
+            ],
+            [
+              "Updated data",
+              "https://inferencex.semianalysis.com/api/v1/benchmarks?model=GLM-5.3-Flash&runId=49285399141&exactRun=true"
+            ]
+          ],
+          "chart": {
+            "label": "P90 interactivity · Per user",
+            "unit": "tok/s",
+            "rows": [
+              [
+                "Before",
+                108.23
+              ],
+              [
+                "After",
+                135.87
+              ]
+            ]
+          }
+        },
+        {
+          "id": "glm-52-tpu7x",
+          "status": "Optimization",
+          "sourceDate": "2026-12-18",
+          "title": "GLM-5.2 serves more tokens per TPU",
+          "body": "At 95–320 tokens/s per user, vLLM-TorchTPU delivered five to six times November’s FP8 throughput per TPU7x chip. The new setup separates prefill and decode and stores routed expert weights in FP4.",
+          "implication": "Compute and the KV cache stayed in FP8. The test changed both placement and precision, so it cannot tell us how much each contributed.",
+          "refs": [
+            [
+              "InferenceX report",
+              "https://inferencex.semianalysis.com/news/2026-12-18-tpu7x-vllm-glm-52-fp4-pd"
+            ],
+            [
+              "AgentX chart",
+              "https://inferencex.semianalysis.com/infx/inference?g_model=GLM-5.2&g_rundate=2026-12-18&i_seq=agentic-traces&i_prec=fp4%2Cfp8&i_xmode=interactivity&i_gpus=tpuv7_vllm%2Cgb300_dynamo-trt&i_metric=y_tpPerGpu&i_focus=tpuv7_vllm"
+            ],
+            [
+              "More results",
+              "https://inferencex.semianalysis.com/news"
+            ]
+          ]
+        },
+        {
           "id": "deepseek-tpu7x",
           "status": "Benchmark",
           "sourceDate": "2026-12-18",
-          "title": "The serving setup changes the cost comparison",
+          "title": "DeepSeek V4.1 Flash costs depend on how requests are split",
           "body": "For DeepSeek V4.1 Flash on SGLang, TPU7x delivered 1.1–2.0× the throughput per chip of GB300 NVL72 at 100–300 tokens/s per user. The TPU used FP4 expert weights and a BF16 KV cache.",
           "implication": "At those speeds TPU7x delivered 2.2–3.8× as many tokens per dollar. GB300 led by 2.3–3.7× when Dynamo split prefill and decode on GB300 and the range shifted to 140–350 tokens/s per user. The comparison cannot isolate the effect of the hardware.",
           "refs": [
@@ -303,7 +539,7 @@
           "id": "rtx6000-cache",
           "status": "Flagged result",
           "sourceDate": "2026-12-19",
-          "title": "Why the latency numbers deserve a second look",
+          "title": "A cache mismatch clouds the RTX PRO 6000 result",
           "body": "In an AgentX run of DeepSeek V4.1 Flash FP4 on eight RTX PRO 6000 GPUs, SGLang’s p90 end-to-end latency fell from 35.45 to 27.11 seconds as concurrency rose from two to four. Time to first token at p90 fell from 7.22 to 2.25 seconds.",
           "implication": "The rerun still raised a warning. At concurrency two, the server reported an 80.59% GPU cache hit rate against a theoretical 95.81% on the client. The gap makes this pair unreliable for choosing a concurrency setting.",
           "refs": [
@@ -331,7 +567,8 @@
             ]
           }
         }
-      ]
+      ],
+      "note": "The GLM-5.3 Flash chart and the raw data disagree on the date of the second run. The comparison uses the run IDs linked below. December 18 is the publication date."
     }
   ]
 }

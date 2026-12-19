@@ -188,6 +188,18 @@ footer a { display:inline-flex; align-items:center; min-height:44px }
 .event + .event { border-top:1px solid var(--line); margin-top:10px; padding-top:4px }
 .event h3 { font:600 clamp(24px,2.3vw,32px)/1.16 var(--serif); letter-spacing:-.025em; text-wrap:pretty }
 .related .event h3 { font-size:clamp(21px,1.75vw,25px) }
+.project-note { color:#405570; font-size:15px; line-height:1.5; max-width:85ch; margin:6px 0 8px }
+.model-index { display:flex; align-items:center; gap:0 clamp(12px,2vw,26px); flex-wrap:wrap; border-block:1px solid var(--line); margin:12px 0 4px }
+.model-index a { display:inline-flex; align-items:center; justify-content:center; min-height:44px; min-width:44px; font-size:14px; font-weight:600 }
+.paired { grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:6px }
+.paired .event h3 { font-size:clamp(22px,1.9vw,27px) }
+.paired .event p { margin-top:8px }
+.paired .sources { margin-top:3px }
+@media(min-width:761px) {
+  .paired .event + .event { margin-top:0; padding-top:0 }
+  .paired .event:nth-child(2) { border-top:0 }
+  .paired .event:nth-child(odd):last-child { grid-column:1/-1; max-width:78ch }
+}
 .event code { font: .88em/1.45 var(--mono); color:var(--deep); overflow-wrap:anywhere }
 .event p { margin-top:12px; line-height:1.55; text-wrap:pretty }
 .event .sources { gap:0 16px; margin-top:6px }
