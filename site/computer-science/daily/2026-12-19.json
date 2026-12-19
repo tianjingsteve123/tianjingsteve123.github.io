@@ -1,648 +1,50 @@
 {
   "date": "2026-12-19",
-  "start": "2026-12-18 09:46",
-  "cutoff": "2026-12-19 09:46",
-  "scope": "北京时间 12 月 18 日 09:46 至 19 日 09:46。19 日 09:46 至 09:50 核查产业资料。自上期 18 日 09:36 补查 10 分钟，无单独新增。5 条当日新增。安靠测试楼在追踪栏单列为较早补录。",
-  "lead": "中国电信 N 系列超节点确定 5 家中标人，按含税报价和份额静态估算约 252.93 亿元。Digi Power X 签下五年 1.716 亿美元的推理合同，计划用客户订金覆盖逾半 GPU 购置成本。",
-  "lesson": {
-    "id": "hbm",
-    "title": "共享内存把逻辑读取降到 1/16，为什么扇区请求只降到 1/8？",
-    "body": "《从零手搓 SGLang》第 3 集，教材第一部分第 3 章 §3.3.3–3.3.4。沿用 2048 阶 FP32 方阵，两个内核都让 16×16 个线程各算一个输出，累加值尽量留在寄存器。每轮沿 K 维推进 16 步。直接读取要 256×16×2＝8,192 次标量全局加载。分块版每线程各搬一个 A 和 B 元素到共享内存，合计 512 次，块内复用 16 次。",
-    "task": "按行连续、32 B 对齐、标量加载。每个 warp 跨两行，直接版每步 A、B 各取 2 个扇区，共 8×16×4＝512 个。分块版每个 warp 读两块连续数据，各 4 个扇区，共 8×8＝64 个。两者只涉及 64 个不同扇区。实机用 Nsight Compute 对照 L1/TEX 全局加载扇区、L2 命中、DRAM 读取字节及耗时。先验输出一致，再判定收益。CPU 地址和数值模拟已核，GPU 待实测。复算命令为 python -c \"w=range(0,256,32); f=lambda xs:len({a//8 for a in xs}); print(sum(f([i//16*2048+k for i in range(j,j+32)])+f([k*2048+i%16 for i in range(j,j+32)]) for j in w for k in range(16)),2*sum(f(range(j,j+32)) for j in w))\"",
-    "episode": 2,
-    "refs": [
-      [
-        "第 3 集 · 推理基础",
-        "https://tianjingsteve123.github.io/computer-science/#course/2"
-      ],
-      [
-        "工程精读 · 全局访存",
-        "https://tianjingsteve123.github.io/computer-science/#notes/hbm"
-      ],
-      [
-        "精读 · 矩阵乘加",
-        "https://tianjingsteve123.github.io/computer-science/#notes/tensor"
-      ],
-      [
-        "Datawhale × RadixArk 第 3 章",
-        "https://zero-to-sglang.datawhale.cc/ch/part1/第3章_GPU入门.html"
-      ],
-      [
-        "CUDA 分块矩阵乘法",
-        "https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html"
-      ],
-      [
-        "Nsight Compute 指标",
-        "https://docs.nvidia.com/nsight-compute/ProfilingGuide/"
-      ],
-      [
-        "Nsight 命令行",
-        "https://docs.nvidia.com/nsight-compute/NsightComputeCli/"
-      ],
-      [
-        "CuPy RawKernel",
-        "https://docs.cupy.dev/en/v13.4.1/reference/generated/cupy.RawKernel.html"
-      ],
-      [
-        "SGLang v1.0.0 · 加载 Q、K",
-        "https://github.com/sgl-project/sglang/blob/v1.0.0/python/sglang/kernels/ops/attention/decode_attention.py#L635-L689"
-      ],
-      [
-        "读取 V 与更新累加值",
-        "https://github.com/sgl-project/sglang/blob/v1.0.0/python/sglang/kernels/ops/attention/decode_attention.py#L741-L762"
-      ],
-      [
-        "SGLang 原论文",
-        "https://arxiv.org/abs/2312.07104"
-      ],
-      [
-        "FlashAttention 原论文",
-        "https://arxiv.org/abs/2205.14135"
-      ]
-    ]
-  },
-  "events": [
-    {
-      "kind": "当日新增",
-      "tag": "超节点集采",
-      "company": "中国电信",
-      "title": "中国电信 N 系列超节点集采确定 5 家中标人",
-      "date": "2026-12-18",
-      "fact": "已确认公示｜12 月 18 日结果列出宝德计算机、河南昆仑、四川华鲲振宇、百信信息和武汉长江计算，较原候选名单少一家。项目预估 5,248 台智算服务器，含 RoCE 交换机、存储、集成及性能验证。",
-      "impact": "测算｜按五家含税报价与 30%、25%、20%、15%、10% 的份额加权约 252.93 亿元，比 257.88 亿元投标限价低 1.92%。实际采购额取决于框架订单。供货承诺为下单后 25 日内交承运商，之后还需联调验收，不能按公示日推算可用算力。",
-      "refs": [
-        [
-          "12/18 结果公示转载",
-          "https://www.yfbzb.com/winbid/detail/20261218_658632515.html"
-        ],
-        [
-          "12/18 第二份转载",
-          "https://m.bidcenter.com.cn/news-4-460774180.html"
-        ],
-        [
-          "12/8 候选报价及交期",
-          "https://www.arrbid.com/biddetail/2026-BE3CAD1D9B87478BA973CFF16E722545.html"
-        ],
-        [
-          "12/9 C114 规模和份额",
-          "https://www.c114.com.cn/news/117/a1322405.html"
-        ]
-      ]
-    },
-    {
-      "kind": "当日新增",
-      "tag": "推理服务合同",
-      "company": "Digi Power X",
-      "title": "Digi Power X 签下五年 1.716 亿美元推理合同",
-      "date": "2026-12-18",
-      "fact": "已确认签约｜12 月 18 日公司披露，拟为一家未具名平台部署 1.6 MW IT 负载，采用 NVIDIA Vera Rubin NVL72、独立 KV 缓存层和无阻塞 InfiniBand 网络。公司计划于 2027 年 6 月启动服务，预计客户 4,500 万美元订金将覆盖逾半 GPU 购置成本。",
-      "impact": "分析｜若五年均摊，合同每年约 3,432 万美元，每 MW 每年约 2,145 万美元，涵盖整套服务。订金可降低先期资金需求。交付仍取决于设备到位、验收与服务启动，未见订金到账、卡数或每 token 报价。",
-      "refs": [
-        [
-          "Digi Power X 12/18 公告",
-          "https://www.accessnewswire.com/newsroom/en/computers-technology-and-internet/digi-power-x-announces-171.6-million-five-year-ai-compute-contrac-1555491"
-        ]
-      ]
-    },
-    {
-      "kind": "当日新增",
-      "tag": "GPU 融资",
-      "company": "Sharon AI / Brookfield",
-      "title": "悉尼 B300 项目获最高 4 亿美元授信，固定年息 12.67%",
-      "date": "2026-12-18",
-      "fact": "已确认｜Sharon AI 子公司 12 月 17 日与 Brookfield 旗下基金签订贷款协议，18 日披露。两笔上限分别为 1.5 亿和 2.5 亿美元，提款有条件。客户 ESDS 已在 11 月 21 日披露悉尼 8,208 张 B300 安装完毕，当时仍在测试。",
-      "impact": "测算｜若 1 亿美元本金全年未偿还，简单利息约 1,267 万美元。可用未提额度按协议另有 2.46% 年化承诺费，起算日和期限受条款限制。若验收延后，可计费卡时减少，单位融资成本会上升。未确认全额提款或正式交接，装机数不重复计入。",
-      "refs": [
-        [
-          "12/18 SEC 8-K",
-          "https://www.sec.gov/Archives/edgar/data/2068385/000149315226057289/form8-k.htm"
-        ],
-        [
-          "12/18 公司公告",
-          "https://www.prnewswire.com/news-releases/sharon-ai-secures-us400-million-gpu-backed-debt-facility-with-brookfield-302971644.html"
-        ],
-        [
-          "11/21 ESDS 客户披露",
-          "https://nsearchives.nseindia.in/corporate/ESDS_21112026214932_ESDS_General_Update_BSE_NSE.pdf#page=2"
-        ]
-      ]
-    },
-    {
-      "kind": "当日新增",
-      "tag": "服务器验收",
-      "company": "行云科技",
-      "title": "行云科技 4.70 亿元算力服务器完成终验及回款",
-      "date": "2026-12-18",
-      "fact": "已确认｜12 月 18 日进展公告称，VI 客户完成全部设备的初验加电检验和终验，行云科技已收齐含税货款。合同签署消息于 12 月 16 日晚首次公开，原公告落款 17 日。本期只计验收和回款。",
-      "impact": "分析｜供应商的回款风险下降，客户已经接收设备。型号、卡数、网络联调和开服状态均未披露，无法折算新增训练卡时或推理吞吐。收入与毛利以年报为准。",
-      "refs": [
-        [
-          "12/18 进展公告全文",
-          "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?CompanyCode=80172267&gather=1&id=12770253"
-        ],
-        [
-          "12/17 合同公告全文",
-          "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?CompanyCode=80172267&gather=1&id=12766940"
-        ],
-        [
-          "12/16 首披报道",
-          "https://www.nbd.com.cn/articles/2026-12-16/4680313.html"
-        ]
-      ]
-    },
-    {
-      "kind": "当日新增",
-      "tag": "先进封装",
-      "company": "三星电机 / NVIDIA",
-      "title": "三星电机确认 Rubin GPU 封装载板样品订单",
-      "date": "2026-12-18",
-      "fact": "已确认｜12 月 18 日，三星电机与 NVIDIA 在韩国世宗厂正式启动 Rubin 用 FC-BGA 封装载板样品订单，并检查扩建进度。10 月已公布长期合作。公司指引｜该厂相关载板计划于 2027 年下半年量产。",
-      "impact": "分析｜样品通过客户验证、良率爬坡后，新增载板供应才可能缓解封装排产压力。载板与 HBM 堆栈是不同部件。这一排期只适用于该来源的载板，不能外推 Rubin 平台上市时间。",
-      "refs": [
-        [
-          "三星电机 12/18 原文",
-          "https://samsungsem.com/kr/newsroom/news/view.do?id=10781"
-        ],
-        [
-          "韩联社 12/18",
-          "https://www.yna.co.kr/view/AKR20261218162300003?section=industry/electronics"
-        ]
-      ]
-    }
-  ],
-  "watch": [
-    {
-      "text": "路透 12 月 18 日援引消息人士称，华为向供应商给出 2027 年超过 200 万颗 AI 芯片的备料目标，部分客户可能需自筹 HBM。华为未回应。下次采购或验收公告重点看实际交付量、每卡显存容量和带宽，暂不折算等效 GPU。",
-      "refs": [
-        [
-          "12/18 路透全文转载",
-          "https://in.marketscreener.com/news/huawei-targets-over-2-million-ai-chips-in-2027-but-memory-shortage-threatens-goal-sources-say-ce7850ddde8bf724"
-        ]
-      ]
-    },
-    {
-      "text": "Callosum 12 月 18 日宣布预留 Normal Computing 的 Kelvin 推理机柜产能，计划 2028 年首批部署。厂商每 MW 吞吐超过 GB300 NVL72 十倍的说法来自模拟。待伦敦实机按同一模型、12.8 万输入和 1,000 输出 token 复核功耗、单用户速度和达标吞吐。",
-      "refs": [
-        [
-          "12/18 双方公告及模拟脚注",
-          "https://www.prnewswire.com/news-releases/callosum-reserves-normal-computings-kelvin-racks-to-advance-the-economics-of-ai-inference-302971442.html"
-        ]
-      ]
-    },
-    {
-      "text": "新易盛 12 月 18 日的 1.6T 光模块及近封装光学（NPO）表述与 11 月公告一致，本期不重复计入。下一次业绩说明会核对 1.6T 实际出货量与 NPO 批量交付时间。",
-      "refs": [
-        [
-          "12/18 互动回复",
-          "https://www.stcn.com/article/detail/4386561.html"
-        ],
-        [
-          "11/18 原公告",
-          "https://static.cninfo.com.cn/finalpage/2026-11-18/1225678180.PDF#page=1"
-        ]
-      ]
-    },
-    {
-      "text": "较早补录｜韩国政府将 12 月 18 日北京时间 05:00 列为安靠松岛 K5 测试楼竣工消息的可公开时间，早于上期截止。约 4.62 万平方米、四条测试线，计划 2027 年量产。下次财报看客户认证与实际测试机时，楼面面积不能折算良品产量。",
-      "refs": [
-        [
-          "12/18 韩国产业通商部",
-          "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172557/view"
-        ],
-        [
-          "12/18 Amkor",
-          "https://amkor.com/blog/amkor-k5-test-facility-grand-opening/"
-        ],
-        [
-          "韩国部委原稿及发布时间",
-          "https://www.motir.go.kr/attach/down/095a2dda9c864e1d90d751f7668a1117/614042d23f35f65d23acefb6c67ba54a/9a9db098b587ee18b321c826f3707a49#page=1"
-        ]
-      ]
-    },
-    {
-      "text": "中国移动第二批超节点项目的候选人公示期已到，尚未核到正式中标结果。下一步查中国移动采购与招标网的中标通知、实际订单和验收记录，与本期中国电信项目分别统计。",
-      "refs": [
-        [
-          "12/15 候选人公示转载",
-          "https://m.bidcenter.com.cn/news-4-460144269.html"
-        ],
-        [
-          "12/16 C114",
-          "https://www.c114.com.cn/news/118/a1322794.html"
-        ]
-      ]
-    }
-  ],
-  "gap": "中国电信采购原站未能直接读取，按两份结果转载及前期报价交叉核对，未取得正式下单额。华为备料目标尚无公司确认。未核到 Rubin 载板客户认证结果、新增 HBM 堆栈良率或 1.6T 光模块出货量。",
-  "lessonArticles": [
-    {
-      "id": "tile-reuse",
-      "status": "第 3 集 · 内存层次",
-      "title": "共享内存把逻辑读取降到 1/16，为什么扇区请求只降到 1/8？",
-      "body": "《从零手搓 SGLang》第 3 集，教材第一部分第 3 章 §3.3.3–3.3.4。沿用 2048 阶 FP32 方阵，两个内核都让 16×16 个线程各算一个输出，累加值尽量留在寄存器。每轮沿 K 维推进 16 步。直接读取要 256×16×2＝8,192 次标量全局加载。分块版每线程各搬一个 A 和 B 元素到共享内存，合计 512 次，块内复用 16 次。",
-      "implication": "两个共享数组共占 2 KiB。搬入后用一次块同步，确保所有线程都能读到完整的数据块。累加后再同步，避免下一轮提前覆盖。每个线程最后只写回一个结果。",
-      "refs": [
-        [
-          "第 3 集 · 推理基础",
-          "https://tianjingsteve123.github.io/computer-science/#course/2"
-        ],
-        [
-          "工程精读 · 全局访存",
-          "https://tianjingsteve123.github.io/computer-science/#notes/hbm"
-        ],
-        [
-          "精读 · 矩阵乘加",
-          "https://tianjingsteve123.github.io/computer-science/#notes/tensor"
-        ],
-        [
-          "Datawhale × RadixArk 第 3 章",
-          "https://zero-to-sglang.datawhale.cc/ch/part1/第3章_GPU入门.html"
-        ]
-      ]
-    },
-    {
-      "id": "sectors",
-      "status": "地址模拟 · 每个块每轮",
-      "title": "同一地址在同一条 warp 指令内只计一次",
-      "body": "按行连续、32 B 对齐、标量加载。每个 warp 跨两行，直接版每步 A、B 各取 2 个扇区，共 8×16×4＝512 个。分块版每个 warp 读两块连续数据，各 4 个扇区，共 8×8＝64 个。两者只涉及 64 个不同扇区。",
-      "implication": "直接版读取 A 时，两个半 warp 各自请求同一元素。读取 B 时，两行重复取同一组 16 个元素。分块版搬运时，每个输入跨两段对齐的 64 B 行片段。把扇区请求数乘 32 得到请求字节，实际去显存取多少还要看缓存。",
-      "chart": {
-        "label": "每轮输入读取的扇区请求数",
-        "unit": "个",
-        "rows": [
-          [
-            "直接读",
-            512
-          ],
-          [
-            "共享分块",
-            64
-          ]
-        ]
-      },
-      "refs": [
-        [
-          "CUDA 分块矩阵乘法",
-          "https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html"
-        ],
-        [
-          "Nsight Compute 指标",
-          "https://docs.nvidia.com/nsight-compute/ProfilingGuide/"
-        ]
-      ]
-    },
-    {
-      "id": "verify",
-      "status": "Python 3 · CPU 可复算",
-      "title": "运行后应依次得到 512 和 64",
-      "body": "python -c \"w=range(0,256,32); f=lambda xs:len({a//8 for a in xs}); print(sum(f([i//16*2048+k for i in range(j,j+32)])+f([k*2048+i%16 for i in range(j,j+32)]) for j in w for k in range(16)),2*sum(f(range(j,j+32)) for j in w))\"",
-      "implication": "分块版用行内连续编号等价计数，因行跨度是 32 B 的整数倍。CPU 模拟对照 48 阶整值输入，两种内核逻辑的 2,304 个输出全部一致。GPU 待实测。实机用 ncu --section MemoryWorkloadAnalysis_Tables --section LaunchStats 分别看两个内核的全局加载扇区、L2 命中率、DRAM 读字节和寄存器用量。脱离分析器单独计时。",
-      "refs": [
-        [
-          "Nsight 命令行",
-          "https://docs.nvidia.com/nsight-compute/NsightComputeCli/"
-        ],
-        [
-          "CuPy RawKernel",
-          "https://docs.cupy.dev/en/v13.4.1/reference/generated/cupy.RawKernel.html"
-        ]
-      ]
-    },
-    {
-      "id": "reuse-kv",
-      "status": "SGLang v1.0.0 · 源码",
-      "title": "解码时，哪一块数据可以留在片上？",
-      "body": "在 decode_attention.py 的分组头路径中，第 647 行在循环外读取 Q，第 663 行开始按 BLOCK_N 遍历 KV，循环内分块读 K、V 并更新累加值。源码能确认数据复用关系，具体寄存器分配和溢出要查编译结果。",
-      "implication": "若加载指令减少但 DRAM 字节没有明显变化，先查缓存复用。若耗时上升，再查同步等待、寄存器溢出和驻留块数。固定模型、上下文和批量，比较生成间隔 P95 与满足延迟目标的请求数每秒，才可估算推理成本。",
-      "refs": [
-        [
-          "SGLang v1.0.0 · 加载 Q、K",
-          "https://github.com/sgl-project/sglang/blob/v1.0.0/python/sglang/kernels/ops/attention/decode_attention.py#L635-L689"
-        ],
-        [
-          "读取 V 与更新累加值",
-          "https://github.com/sgl-project/sglang/blob/v1.0.0/python/sglang/kernels/ops/attention/decode_attention.py#L741-L762"
-        ],
-        [
-          "SGLang 原论文",
-          "https://arxiv.org/abs/2312.07104"
-        ],
-        [
-          "FlashAttention 原论文",
-          "https://arxiv.org/abs/2205.14135"
-        ]
-      ]
-    }
-  ],
+  "start": "2026-12-18 09:48",
+  "cutoff": "2026-12-19 16:30",
+  "lead": "vLLM generated 32% more tokens per second on GLM 5.3 Flash with one request at a time. On Rubin, SGLang’s new kernel slowed DeepSeek V4.1 Flash prefill by 5.6%.",
   "communities": [
-    {
-      "project": "AI 算力",
-      "articles": [
-        {
-          "id": "ct-nodes",
-          "status": "当日新增 · 超节点集采 · 2026-12-18",
-          "title": "中国电信 N 系列超节点集采确定 5 家中标人",
-          "body": "已确认公示｜12 月 18 日结果列出宝德计算机、河南昆仑、四川华鲲振宇、百信信息和武汉长江计算，较原候选名单少一家。项目预估 5,248 台智算服务器，含 RoCE 交换机、存储、集成及性能验证。",
-          "implication": "测算｜按五家含税报价与 30%、25%、20%、15%、10% 的份额加权约 252.93 亿元，比 257.88 亿元投标限价低 1.92%。实际采购额取决于框架订单。供货承诺为下单后 25 日内交承运商，之后还需联调验收，不能按公示日推算可用算力。",
-          "refs": [
-            [
-              "12/18 结果公示转载",
-              "https://www.yfbzb.com/winbid/detail/20261218_658632515.html"
-            ],
-            [
-              "12/18 第二份转载",
-              "https://m.bidcenter.com.cn/news-4-460774180.html"
-            ],
-            [
-              "12/8 候选报价及交期",
-              "https://www.arrbid.com/biddetail/2026-BE3CAD1D9B87478BA973CFF16E722545.html"
-            ],
-            [
-              "12/9 C114 规模和份额",
-              "https://www.c114.com.cn/news/117/a1322405.html"
-            ]
-          ]
-        },
-        {
-          "id": "digi-rubin",
-          "status": "当日新增 · 推理服务合同 · 2026-12-18",
-          "title": "Digi Power X 签下五年 1.716 亿美元推理合同",
-          "body": "已确认签约｜12 月 18 日公司披露，拟为一家未具名平台部署 1.6 MW IT 负载，采用 NVIDIA Vera Rubin NVL72、独立 KV 缓存层和无阻塞 InfiniBand 网络。公司计划于 2027 年 6 月启动服务，预计客户 4,500 万美元订金将覆盖逾半 GPU 购置成本。",
-          "implication": "分析｜若五年均摊，合同每年约 3,432 万美元，每 MW 每年约 2,145 万美元，涵盖整套服务。订金可降低先期资金需求。交付仍取决于设备到位、验收与服务启动，未见订金到账、卡数或每 token 报价。",
-          "refs": [
-            [
-              "Digi Power X 12/18 公告",
-              "https://www.accessnewswire.com/newsroom/en/computers-technology-and-internet/digi-power-x-announces-171.6-million-five-year-ai-compute-contrac-1555491"
-            ]
-          ]
-        },
-        {
-          "id": "sharon-b300",
-          "status": "当日新增 · GPU 融资 · 2026-12-18",
-          "title": "悉尼 B300 项目获最高 4 亿美元授信，固定年息 12.67%",
-          "body": "已确认｜Sharon AI 子公司 12 月 17 日与 Brookfield 旗下基金签订贷款协议，18 日披露。两笔上限分别为 1.5 亿和 2.5 亿美元，提款有条件。客户 ESDS 已在 11 月 21 日披露悉尼 8,208 张 B300 安装完毕，当时仍在测试。",
-          "implication": "测算｜若 1 亿美元本金全年未偿还，简单利息约 1,267 万美元。可用未提额度按协议另有 2.46% 年化承诺费，起算日和期限受条款限制。若验收延后，可计费卡时减少，单位融资成本会上升。未确认全额提款或正式交接，装机数不重复计入。",
-          "refs": [
-            [
-              "12/18 SEC 8-K",
-              "https://www.sec.gov/Archives/edgar/data/2068385/000149315226057289/form8-k.htm"
-            ],
-            [
-              "12/18 公司公告",
-              "https://www.prnewswire.com/news-releases/sharon-ai-secures-us400-million-gpu-backed-debt-facility-with-brookfield-302971644.html"
-            ],
-            [
-              "11/21 ESDS 客户披露",
-              "https://nsearchives.nseindia.in/corporate/ESDS_21112026214932_ESDS_General_Update_BSE_NSE.pdf#page=2"
-            ]
-          ]
-        },
-        {
-          "id": "xingyun",
-          "status": "当日新增 · 服务器验收 · 2026-12-18",
-          "title": "行云科技 4.70 亿元算力服务器完成终验及回款",
-          "body": "已确认｜12 月 18 日进展公告称，VI 客户完成全部设备的初验加电检验和终验，行云科技已收齐含税货款。合同签署消息于 12 月 16 日晚首次公开，原公告落款 17 日。本期只计验收和回款。",
-          "implication": "分析｜供应商的回款风险下降，客户已经接收设备。型号、卡数、网络联调和开服状态均未披露，无法折算新增训练卡时或推理吞吐。收入与毛利以年报为准。",
-          "refs": [
-            [
-              "12/18 进展公告全文",
-              "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?CompanyCode=80172267&gather=1&id=12770253"
-            ],
-            [
-              "12/17 合同公告全文",
-              "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?CompanyCode=80172267&gather=1&id=12766940"
-            ],
-            [
-              "12/16 首披报道",
-              "https://www.nbd.com.cn/articles/2026-12-16/4680313.html"
-            ]
-          ]
-        },
-        {
-          "id": "samsung-fcbga",
-          "status": "当日新增 · 先进封装 · 2026-12-18",
-          "title": "三星电机确认 Rubin GPU 封装载板样品订单",
-          "body": "已确认｜12 月 18 日，三星电机与 NVIDIA 在韩国世宗厂正式启动 Rubin 用 FC-BGA 封装载板样品订单，并检查扩建进度。10 月已公布长期合作。公司指引｜该厂相关载板计划于 2027 年下半年量产。",
-          "implication": "分析｜样品通过客户验证、良率爬坡后，新增载板供应才可能缓解封装排产压力。载板与 HBM 堆栈是不同部件。这一排期只适用于该来源的载板，不能外推 Rubin 平台上市时间。",
-          "refs": [
-            [
-              "三星电机 12/18 原文",
-              "https://samsungsem.com/kr/newsroom/news/view.do?id=10781"
-            ],
-            [
-              "韩联社 12/18",
-              "https://www.yna.co.kr/view/AKR20261218162300003?section=industry/electronics"
-            ]
-          ]
-        }
-      ]
-    },
-    {
-      "project": "GPU 每日一课",
-      "articles": [
-        {
-          "id": "tile-reuse",
-          "status": "第 3 集 · 内存层次",
-          "title": "共享内存把逻辑读取降到 1/16，为什么扇区请求只降到 1/8？",
-          "body": "《从零手搓 SGLang》第 3 集，教材第一部分第 3 章 §3.3.3–3.3.4。沿用 2048 阶 FP32 方阵，两个内核都让 16×16 个线程各算一个输出，累加值尽量留在寄存器。每轮沿 K 维推进 16 步。直接读取要 256×16×2＝8,192 次标量全局加载。分块版每线程各搬一个 A 和 B 元素到共享内存，合计 512 次，块内复用 16 次。",
-          "implication": "两个共享数组共占 2 KiB。搬入后用一次块同步，确保所有线程都能读到完整的数据块。累加后再同步，避免下一轮提前覆盖。每个线程最后只写回一个结果。",
-          "refs": [
-            [
-              "第 3 集 · 推理基础",
-              "https://tianjingsteve123.github.io/computer-science/#course/2"
-            ],
-            [
-              "工程精读 · 全局访存",
-              "https://tianjingsteve123.github.io/computer-science/#notes/hbm"
-            ],
-            [
-              "精读 · 矩阵乘加",
-              "https://tianjingsteve123.github.io/computer-science/#notes/tensor"
-            ],
-            [
-              "Datawhale × RadixArk 第 3 章",
-              "https://zero-to-sglang.datawhale.cc/ch/part1/第3章_GPU入门.html"
-            ]
-          ]
-        },
-        {
-          "id": "sectors",
-          "status": "地址模拟 · 每个块每轮",
-          "title": "同一地址在同一条 warp 指令内只计一次",
-          "body": "按行连续、32 B 对齐、标量加载。每个 warp 跨两行，直接版每步 A、B 各取 2 个扇区，共 8×16×4＝512 个。分块版每个 warp 读两块连续数据，各 4 个扇区，共 8×8＝64 个。两者只涉及 64 个不同扇区。",
-          "implication": "直接版读取 A 时，两个半 warp 各自请求同一元素。读取 B 时，两行重复取同一组 16 个元素。分块版搬运时，每个输入跨两段对齐的 64 B 行片段。把扇区请求数乘 32 得到请求字节，实际去显存取多少还要看缓存。",
-          "chart": {
-            "label": "每轮输入读取的扇区请求数",
-            "unit": "个",
-            "rows": [
-              [
-                "直接读",
-                512
-              ],
-              [
-                "共享分块",
-                64
-              ]
-            ]
-          },
-          "refs": [
-            [
-              "CUDA 分块矩阵乘法",
-              "https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html"
-            ],
-            [
-              "Nsight Compute 指标",
-              "https://docs.nvidia.com/nsight-compute/ProfilingGuide/"
-            ]
-          ]
-        },
-        {
-          "id": "verify",
-          "status": "Python 3 · CPU 可复算",
-          "title": "运行后应依次得到 512 和 64",
-          "body": "python -c \"w=range(0,256,32); f=lambda xs:len({a//8 for a in xs}); print(sum(f([i//16*2048+k for i in range(j,j+32)])+f([k*2048+i%16 for i in range(j,j+32)]) for j in w for k in range(16)),2*sum(f(range(j,j+32)) for j in w))\"",
-          "implication": "分块版用行内连续编号等价计数，因行跨度是 32 B 的整数倍。CPU 模拟对照 48 阶整值输入，两种内核逻辑的 2,304 个输出全部一致。GPU 待实测。实机用 ncu --section MemoryWorkloadAnalysis_Tables --section LaunchStats 分别看两个内核的全局加载扇区、L2 命中率、DRAM 读字节和寄存器用量。脱离分析器单独计时。",
-          "refs": [
-            [
-              "Nsight 命令行",
-              "https://docs.nvidia.com/nsight-compute/NsightComputeCli/"
-            ],
-            [
-              "CuPy RawKernel",
-              "https://docs.cupy.dev/en/v13.4.1/reference/generated/cupy.RawKernel.html"
-            ]
-          ]
-        },
-        {
-          "id": "reuse-kv",
-          "status": "SGLang v1.0.0 · 源码",
-          "title": "解码时，哪一块数据可以留在片上？",
-          "body": "在 decode_attention.py 的分组头路径中，第 647 行在循环外读取 Q，第 663 行开始按 BLOCK_N 遍历 KV，循环内分块读 K、V 并更新累加值。源码能确认数据复用关系，具体寄存器分配和溢出要查编译结果。",
-          "implication": "若加载指令减少但 DRAM 字节没有明显变化，先查缓存复用。若耗时上升，再查同步等待、寄存器溢出和驻留块数。固定模型、上下文和批量，比较生成间隔 P95 与满足延迟目标的请求数每秒，才可估算推理成本。",
-          "refs": [
-            [
-              "SGLang v1.0.0 · 加载 Q、K",
-              "https://github.com/sgl-project/sglang/blob/v1.0.0/python/sglang/kernels/ops/attention/decode_attention.py#L635-L689"
-            ],
-            [
-              "读取 V 与更新累加值",
-              "https://github.com/sgl-project/sglang/blob/v1.0.0/python/sglang/kernels/ops/attention/decode_attention.py#L741-L762"
-            ],
-            [
-              "SGLang 原论文",
-              "https://arxiv.org/abs/2312.07104"
-            ],
-            [
-              "FlashAttention 原论文",
-              "https://arxiv.org/abs/2205.14135"
-            ]
-          ]
-        }
-      ]
-    },
-    {
-      "project": "跟踪 Watch",
-      "articles": [
-        {
-          "id": "ascend",
-          "status": "供应链报道",
-          "title": "华为 HBM 供应与实际交付",
-          "body": "路透 12 月 18 日援引消息人士称，华为向供应商给出 2027 年超过 200 万颗 AI 芯片的备料目标，部分客户可能需自筹 HBM。",
-          "implication": "华为未回应。下次采购或验收公告重点看实际交付量、每卡显存容量和带宽，暂不折算等效 GPU。",
-          "refs": [
-            [
-              "12/18 路透全文转载",
-              "https://in.marketscreener.com/news/huawei-targets-over-2-million-ai-chips-in-2027-but-memory-shortage-threatens-goal-sources-say-ce7850ddde8bf724"
-            ]
-          ]
-        },
-        {
-          "id": "kelvin",
-          "status": "产能预留",
-          "title": "存内推理机柜的实机表现",
-          "body": "Callosum 12 月 18 日宣布预留 Normal Computing 的 Kelvin 推理机柜产能，计划 2028 年首批部署。",
-          "implication": "厂商每 MW 吞吐超过 GB300 NVL72 十倍的说法来自模拟。待伦敦实机按同一模型、12.8 万输入和 1,000 输出 token 复核功耗、单用户速度和达标吞吐。",
-          "refs": [
-            [
-              "12/18 双方公告及模拟脚注",
-              "https://www.prnewswire.com/news-releases/callosum-reserves-normal-computings-kelvin-racks-to-advance-the-economics-of-ai-inference-302971442.html"
-            ]
-          ]
-        },
-        {
-          "id": "npo",
-          "status": "去重核查",
-          "title": "光互连的批量交付时间",
-          "body": "新易盛 12 月 18 日的 1.6T 光模块及近封装光学（NPO）表述与 11 月公告一致，本期不重复计入。",
-          "implication": "下一次业绩说明会核对 1.6T 实际出货量与 NPO 批量交付时间。",
-          "refs": [
-            [
-              "12/18 互动回复",
-              "https://www.stcn.com/article/detail/4386561.html"
-            ],
-            [
-              "11/18 原公告",
-              "https://static.cninfo.com.cn/finalpage/2026-11-18/1225678180.PDF#page=1"
-            ]
-          ]
-        },
-        {
-          "id": "amkor",
-          "status": "较早补录",
-          "title": "安靠测试楼竣工与量产进度",
-          "body": "较早补录｜韩国政府将 12 月 18 日北京时间 05:00 列为安靠松岛 K5 测试楼竣工消息的可公开时间，早于上期截止。",
-          "implication": "约 4.62 万平方米、四条测试线，计划 2027 年量产。下次财报看客户认证与实际测试机时，楼面面积不能折算良品产量。",
-          "refs": [
-            [
-              "12/18 韩国产业通商部",
-              "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172557/view"
-            ],
-            [
-              "12/18 Amkor",
-              "https://amkor.com/blog/amkor-k5-test-facility-grand-opening/"
-            ],
-            [
-              "韩国部委原稿及发布时间",
-              "https://www.motir.go.kr/attach/down/095a2dda9c864e1d90d751f7668a1117/614042d23f35f65d23acefb6c67ba54a/9a9db098b587ee18b321c826f3707a49#page=1"
-            ]
-          ]
-        },
-        {
-          "id": "cmcc",
-          "status": "采购进度",
-          "title": "中国移动与中国电信分开统计",
-          "body": "中国移动第二批超节点项目的候选人公示期已到，尚未核到正式中标结果。",
-          "implication": "下一步查中国移动采购与招标网的中标通知、实际订单和验收记录，与本期中国电信项目分别统计。",
-          "refs": [
-            [
-              "12/15 候选人公示转载",
-              "https://m.bidcenter.com.cn/news-4-460144269.html"
-            ],
-            [
-              "12/16 C114",
-              "https://www.c114.com.cn/news/118/a1322794.html"
-            ]
-          ]
-        },
-        {
-          "id": "cs-scope",
-          "status": "北京时间",
-          "title": "本次覆盖范围及资料缺口",
-          "body": "北京时间 12 月 18 日 09:46 至 19 日 09:46。19 日 09:46 至 09:50 核查产业资料。自上期 18 日 09:36 补查 10 分钟，无单独新增。5 条当日新增。安靠测试楼在追踪栏单列为较早补录。",
-          "implication": "中国电信采购原站未能直接读取，按两份结果转载及前期报价交叉核对，未取得正式下单额。华为备料目标尚无公司确认。未核到 Rubin 载板客户认证结果、新增 HBM 堆栈良率或 1.6T 光模块出货量。",
-          "refs": []
-        }
-      ]
-    },
     {
       "project": "vLLM",
       "articles": [
         {
+          "id": "glm-flash-blackwell",
+          "status": "Merged",
+          "sourceDate": "2026-12-19",
+          "title": "GLM 5.3 Flash decodes faster on Blackwell",
+          "body": "vLLM extended its decode kernel to eight-way tensor parallelism on Blackwell. Mean time per output token fell from 1.58 to 1.19 ms.",
+          "implication": "Each of the 32 requests had two input tokens and 1,024 output tokens. The server ran them one at a time with five speculative tokens. A separate AIME 2025 check scored 73.33% exact match, down from 76.67%.",
+          "refs": [
+            [
+              "PR #69443",
+              "https://github.com/vllm-project/vllm/pull/69443"
+            ],
+            [
+              "Kernel change",
+              "https://github.com/vllm-project/vllm/commit/561f672f37291aba63730ca5a997852747b9693b"
+            ]
+          ],
+          "chart": {
+            "label": "GLM 5.3 Flash · Output at concurrency 1",
+            "unit": "tok/s",
+            "rows": [
+              [
+                "Before",
+                624.33
+              ],
+              [
+                "After",
+                825.45
+              ]
+            ]
+          }
+        },
+        {
           "id": "cpu-checkpoints",
           "status": "Merged",
           "title": "A longer prefix survives a GPU cache reset",
-          "body": "When a request finishes normally, vLLM’s eager CPU offload now saves checkpoints that earlier copies missed. The contributor tested an early patch on one B200 with Qwen3.5-0.8B in text-only mode. After a GPU cache reset, the next request recovered twice as many tokens from CPU memory.",
-          "implication": "The test used 576-token blocks and a 64 MiB CPU cache. Extra copies can displace other prompts, so check reuse across the full workload. Lazy offload is unchanged.",
+          "body": "After a request finishes, eager CPU offload now saves checkpoints it used to miss. An early patch restored 1,152 tokens instead of 576 on one B200 running Qwen3.5-0.8B in text-only mode.",
+          "implication": "With 576-token blocks and a 64 MiB CPU cache, the extra copies may crowd out other prompts. Lazy offload is unchanged.",
           "refs": [
             [
               "PR #70835",
@@ -653,27 +55,14 @@
               "https://github.com/vllm-project/vllm/blob/e96f2ae050dd4411eab193f44fc6db4610b0ed89/docs/features/kv_offloading_usage.md#L765-L776"
             ]
           ],
-          "chart": {
-            "label": "Prefix restored from CPU",
-            "unit": "tokens",
-            "rows": [
-              [
-                "Before",
-                576
-              ],
-              [
-                "After",
-                1152
-              ]
-            ]
-          }
+          "sourceDate": "2026-12-19"
         },
         {
           "id": "hybrid-eviction",
           "status": "Merged",
-          "title": "Keep the start of a prompt intact",
-          "body": "A hybrid model needs matching blocks in every cache group. Evicting an entire group first could make the remaining blocks useless. When groups release blocks together, vLLM now evicts later token positions first across groups.",
-          "implication": "In a CPU test with full and sliding-window attention, evicting half the cached blocks left 64 reusable tokens, up from zero. Check how much of each prompt survives memory pressure before increasing cache size.",
+          "title": "Evict later tokens first",
+          "body": "A hybrid model can reuse a prefix only if every cache group still holds its share. When groups free blocks together, vLLM now evicts later positions first.",
+          "implication": "In a CPU test with full and sliding-window attention, evicting half the blocks left 64 reusable tokens. The old policy left none.",
           "refs": [
             [
               "PR #63851",
@@ -683,7 +72,8 @@
               "Regression tests",
               "https://github.com/vllm-project/vllm/blob/ca0459e04287ce3ee8be3c4332249aca53c7f140/tests/v1/core/test_prefix_caching.py#L3688-L3733"
             ]
-          ]
+          ],
+          "sourceDate": "2026-12-19"
         }
       ]
     },
@@ -691,11 +81,43 @@
       "project": "SGLang",
       "articles": [
         {
+          "id": "rubin-megamoe",
+          "status": "Merged",
+          "sourceDate": "2026-12-19",
+          "title": "On Rubin, prefill slowed by 5.6%",
+          "body": "On four Rubin GPUs, SGLang’s FlashInfer MegaMoE backend switched from DeepGEMM to a CuTe DSL kernel for DeepSeek V4.1 Flash. The prefill test ran 256 requests at once, each with 1,024 input tokens and one output token.",
+          "implication": "Decode edged up 0.6%, from 22,612 to 22,753 tokens/s per rank at 1,024 concurrent requests (128 in, 256 out). Both versions used FlashInfer 0.7.7 with TP4, DP4 and EP4. Each scored 195/200 on GSM8K.",
+          "refs": [
+            [
+              "PR #57345",
+              "https://github.com/sgl-project/sglang/pull/57345"
+            ],
+            [
+              "Kernel selection",
+              "https://github.com/sgl-project/sglang/commit/a93a840b1b0ea8d99341a40310591f167a25edfc"
+            ]
+          ],
+          "chart": {
+            "label": "DeepSeek V4.1 Flash · Total prefill",
+            "unit": "tok/s",
+            "rows": [
+              [
+                "Before",
+                356817
+              ],
+              [
+                "After",
+                336849
+              ]
+            ]
+          }
+        },
+        {
           "id": "sharded-prefill",
           "status": "Merged",
-          "title": "Fewer GPU waits during sharded prefill",
-          "body": "With KV sharding enabled, SGLang batches page lookups and moves more work onto the GPU. On two H200s running Qwen3-8B, the authors eliminated all 620 planning syncs per rank across 60 batches. Other operations still accounted for 866 per rank.",
-          "implication": "The test used TP2 and CP2 with 320 requests sharing eight cached prefixes. It excluded remote transfers and decoding. Profile those stages separately to estimate the effect on latency.",
+          "title": "Fewer waits during sharded prefill",
+          "body": "SGLang batched page lookups and moved planning onto the GPU. On two H200s running Qwen3-8B, that eliminated 620 host synchronizations per rank across 60 batches. Other work still required 866.",
+          "implication": "The TP2/CP2 test used 320 requests and eight shared prefixes, with HiCache off. It excluded remote transfers and decoding.",
           "refs": [
             [
               "PR #57942",
@@ -706,27 +128,14 @@
               "https://github.com/sgl-project/sglang/blob/c4d8b7912bccf5eae55e3b81032edcd993980498/python/sglang/srt/mem_cache/page_interleave_pool.py#L423-L537"
             ]
           ],
-          "chart": {
-            "label": "Host syncs per rank · HiCache off",
-            "unit": "syncs",
-            "rows": [
-              [
-                "Before",
-                1486
-              ],
-              [
-                "After",
-                866
-              ]
-            ]
-          }
+          "sourceDate": "2026-12-19"
         },
         {
           "id": "storage-reuse",
           "status": "Merged",
           "title": "Eight tokens found, four reused",
-          "body": "With request tracing enabled, HiCache now records how much of a storage hit the scheduler can use. In the author’s CPU example, storage matched eight tokens. Only four fit into the six-token prefix on the device.",
-          "implication": "Look for hicache_storage_admission in the trace. Compare admitted_storage_tokens with storage_hit_tokens. An outcome of device_capacity points to a limit on the device, even when storage found a match.",
+          "body": "A storage hit can overstate how much work HiCache saves. In the author’s CPU example, storage matched eight tokens, but only four fit in the six-token prefix on the device.",
+          "implication": "In the hicache_storage_admission trace, compare admitted_storage_tokens with storage_hit_tokens. The device_capacity reason identifies a device limit.",
           "refs": [
             [
               "PR #54682",
@@ -736,7 +145,8 @@
               "Trace fields",
               "https://github.com/sgl-project/sglang/blob/c5799f2979c36bb56b49514fa07c742ba20801e8/python/sglang/srt/managers/scheduler_components/prefill_admission.py#L718-L768"
             ]
-          ]
+          ],
+          "sourceDate": "2026-12-18"
         }
       ]
     },
@@ -744,11 +154,39 @@
       "project": "Strata",
       "articles": [
         {
+          "id": "qwen4-expert-placement",
+          "status": "User report",
+          "sourceDate": "2026-12-19",
+          "title": "Uncached experts ran faster on the CPU",
+          "body": "A Strata user ran Qwen4-35B-A3B Ultra in deterministic mode on a 16 GB RTX 5060 Ti. Setting --pcie-frac 0 let the i7-14700KF handle experts missing from GPU memory, saving a transfer over PCIe.",
+          "implication": "After a restart, the same comparison gave 73.7 and 117.2 tokens/s. All 20 C-Eval answers matched byte for byte at temperature zero, one request at a time. The user ran Strata 0.2.33 with engine 0.1.84.",
+          "refs": [
+            [
+              "Issue #10276",
+              "https://github.com/Niko1221/Strata/issues/10276"
+            ]
+          ],
+          "chart": {
+            "label": "Median decode speed · First run",
+            "unit": "tok/s",
+            "rows": [
+              [
+                "Default",
+                74.1
+              ],
+              [
+                "CPU",
+                116.8
+              ]
+            ]
+          }
+        },
+        {
           "id": "metal-batching",
           "status": "Released · 0.2.34",
-          "title": "Batching pays off at 64 chats on a Mac",
-          "body": "Strata now enables KQP batching by default on supported Qwen4 Metal builds. In a development test on a 128 GB M5 Max, 64 concurrent chats nearly doubled total throughput with KQP on. A single chat ran at about the same speed.",
-          "implication": "The team used GSQ-RCO-Q4_K_S with 251 input and 128 output tokens per chat. Longer contexts leave room for fewer chats. Test at the concurrency your Mac can sustain.",
+          "title": "Batching helps most at 64 chats",
+          "body": "Strata 0.2.34 enables KQP batching by default on supported Qwen4 Metal builds. With 64 chats on a 128 GB M5 Max, total throughput rose from 223 to 423 tokens/s and time to first token fell from 18.0 to 4.3 seconds.",
+          "implication": "A single chat ran at about the same speed. The GSQ-RCO-Q4_K_S development test used 251 input and 128 output tokens per chat.",
           "refs": [
             [
               "Release notes",
@@ -759,27 +197,14 @@
               "https://github.com/Niko1221/Strata/blob/v0.2.34/terminal/tests/terminal/test_kqp_metal_default.py#L82-L119"
             ]
           ],
-          "chart": {
-            "label": "Total throughput · 64 chats",
-            "unit": "tok/s",
-            "rows": [
-              [
-                "Off",
-                223
-              ],
-              [
-                "On",
-                423
-              ]
-            ]
-          }
+          "sourceDate": "2026-12-18"
         },
         {
           "id": "radeon-prefill",
           "status": "User report",
-          "title": "Faster prefill, slower decoding on an RX 7600 XT",
-          "body": "Strata 0.2.34 moves all AMD Qwen4-35B-A3B .strata tiers to the main engine. On a 16 GB RX 7600 XT running Linux, a user tested Compact with a 60K prompt. Compared with 0.2.33, prefill rose from 707 to 1,184 tokens/s while generation fell from 60.5 to 48.5 tokens/s.",
-          "implication": "The user ran one request at a time. The default draft depth also changed from two to four. Compare prompt and reply times separately before attributing the difference to the engine alone.",
+          "title": "An RX 7600 XT reads faster but writes slower",
+          "body": "On Linux, a user ran Qwen4-35B-A3B Compact with a 60K prompt on a 16 GB RX 7600 XT. From 0.2.33 to 0.2.34, prefill rose from 707 to 1,184 tokens/s while decode fell from 60.5 to 48.5 tokens/s.",
+          "implication": "The test ran one request at a time. AMD builds moved to the main engine and the default draft depth doubled to four, so the test cannot isolate the engine change.",
           "refs": [
             [
               "Issue #10214",
@@ -789,14 +214,124 @@
               "AMD routing",
               "https://github.com/Niko1221/Strata/blob/v0.2.34/terminal/tests/terminal/test_qwen4_on_main.py#L44-L82"
             ]
+          ],
+          "sourceDate": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "project": "Hugging Face",
+      "articles": [
+        {
+          "id": "cascade-3-post-training",
+          "status": "Model card",
+          "sourceDate": "2026-12-19",
+          "title": "How NVIDIA trained Cascade-3 for coding",
+          "body": "NVIDIA built nearly a million environments and tasks for coding agents. It trained Nemotron-Labs Cascade-3 with Cascade RL and multi-domain on-policy distillation. The model activates about 3B of its 30B parameters per token.",
+          "implication": "NVIDIA’s comparison puts Cascade-3 ahead of Qwen4-35B-A3B on NL2Repo and behind on DeepSWE v1.1 (55.4 vs. 61.8). The ranking depends on the task. Neither score measures serving speed.",
+          "refs": [
+            [
+              "NVIDIA model card",
+              "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B#benchmark-results"
+            ],
+            [
+              "Training details",
+              "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B/blob/69f8b672dd1512d2c3025183798d2276ef400c52/README.md"
+            ]
+          ],
+          "chart": {
+            "label": "NL2Repo · Reported score",
+            "unit": "points",
+            "rows": [
+              [
+                "Qwen4",
+                51.7
+              ],
+              [
+                "Cascade-3",
+                55.6
+              ]
+            ]
+          }
+        },
+        {
+          "id": "fused-router",
+          "status": "Merged",
+          "sourceDate": "2026-12-19",
+          "title": "A faster router lifts Qwen throughput by 4.5–4.8%",
+          "body": "Transformers now fuses softmax, expert selection and optional renormalization for compatible MoE routers. On one H100, routing 64 tokens across 128 experts took 2.0 µs instead of 23.9 µs under a CUDA graph.",
+          "implication": "With continuous batching, Qwen3-30B-A3B gained 4.5–4.8% in tokens/s. Only 17 of 32 greedy completions matched exactly. The others diverged around token 144 of 256.",
+          "refs": [
+            [
+              "Hub kernel",
+              "https://huggingface.co/kernels/kernels-community/triton-routers"
+            ],
+            [
+              "Router test",
+              "https://github.com/huggingface/kernels-community/pull/1410"
+            ],
+            [
+              "Model test",
+              "https://github.com/huggingface/transformers/pull/51757"
+            ]
           ]
         }
       ]
+    },
+    {
+      "project": "InferenceX",
+      "articles": [
+        {
+          "id": "deepseek-tpu7x",
+          "status": "Benchmark",
+          "sourceDate": "2026-12-18",
+          "title": "The serving setup changes the cost comparison",
+          "body": "For DeepSeek V4.1 Flash on SGLang, TPU7x delivered 1.1–2.0× the throughput per chip of GB300 NVL72 at 100–300 tokens/s per user. The TPU used FP4 expert weights and a BF16 KV cache.",
+          "implication": "At those speeds TPU7x delivered 2.2–3.8× as many tokens per dollar. GB300 led by 2.3–3.7× when Dynamo split prefill and decode on GB300 and the range shifted to 140–350 tokens/s per user. The comparison cannot isolate the effect of the hardware.",
+          "refs": [
+            [
+              "Dec 18 result",
+              "https://inferencex.semianalysis.com/news/2026-12-18-tpu7x-sglang-deepseek-v41-flash"
+            ],
+            [
+              "AgentX chart",
+              "https://inferencex.semianalysis.com/infx/inference?g_model=DeepSeek-V4.1-Flash&g_rundate=2026-12-18&i_focus=tpuv7_sglang&i_gpus=tpuv7_sglang%2Cgb300_sglang&i_prec=fp4&i_seq=agentic-traces&i_xmode=interactivity"
+            ]
+          ]
+        },
+        {
+          "id": "rtx6000-cache",
+          "status": "Flagged result",
+          "sourceDate": "2026-12-19",
+          "title": "Why the latency numbers deserve a second look",
+          "body": "In an AgentX run of DeepSeek V4.1 Flash FP4 on eight RTX PRO 6000 GPUs, SGLang’s p90 end-to-end latency fell from 35.45 to 27.11 seconds as concurrency rose from two to four. Time to first token at p90 fell from 7.22 to 2.25 seconds.",
+          "implication": "The rerun still raised a warning. At concurrency two, the server reported an 80.59% GPU cache hit rate against a theoretical 95.81% on the client. The gap makes this pair unreliable for choosing a concurrency setting.",
+          "refs": [
+            [
+              "Run #5639",
+              "https://github.com/SemiAnalysisAI/InferenceX/pull/5639"
+            ],
+            [
+              "Verification log",
+              "https://github.com/SemiAnalysisAI/InferenceX/pull/5639#issuecomment-7858063419"
+            ]
+          ],
+          "chart": {
+            "label": "Flagged run · p90 end-to-end latency",
+            "unit": "s",
+            "rows": [
+              [
+                "2 active",
+                35.45
+              ],
+              [
+                "4 active",
+                27.11
+              ]
+            ]
+          }
+        }
+      ]
     }
-  ],
-  "communityBrief": {
-    "start": "2026-12-18 09:48",
-    "cutoff": "2026-12-19 09:36",
-    "lead": "How much of a prompt can the next request reuse? vLLM saves more of it, and SGLang now shows where cache hits go unused. On a Mac, Strata’s biggest gains came when many chats ran at once."
-  }
+  ]
 }

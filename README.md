@@ -34,10 +34,12 @@ The Kīlauea essay remains in its separate repository. Its existing English and 
 
 ## Computer Science workspace
 
-Write each English issue in `site/computer-science/daily/YYYY-MM-DD.json` and add its date to `site/computer-science/issues.json` once, newest first. The [December 17 issue](site/computer-science/daily/2026-12-17.json) is the first developer brief. Earlier issues keep their original `events` format.
+Write each English issue in `site/computer-science/daily/YYYY-MM-DD.json` and add its date to `site/computer-science/issues.json` once, newest first. The [December 17 issue](site/computer-science/daily/2026-12-17.json) is the first developer brief. The date selector starts with this issue. Earlier industry reports keep their original `events` format for old bookmarks only.
 
 - Set `date` to the filename date, `cutoff` to Beijing time in `YYYY-MM-DD HH:MM`, and `lead` to a short summary.
-- Include at least one entry in `communities`. Each entry names one `project` (`vLLM`, `SGLang` or `Strata`) and lists its `articles`. On a quiet day, use an empty array for each project checked and explain the result in the lead.
+- Check only `vLLM`, `SGLang`, `Strata`, `Hugging Face` and `InferenceX`. Each `communities` entry names one `project` and lists its `articles`. Cover developer work that changes inference, frontier model training or serving, and measured performance. Follow [Hugging Face](https://huggingface.co/) to the original model cards and framework releases. Use [InferenceX](https://inferencex.semianalysis.com/) for InferenceMAX results and link to the exact run or comparison.
+- Keep the issue to `date`, optional `start`, `cutoff`, `lead` and `communities`. Do not add hardware procurement, corporate finance, lessons, practice commands or watchlists. Leave quiet projects empty. Do not reuse old stories to fill a quota. Only publish new material when the sources can be verified.
+- From December 19, include a `sourceDate` on each story. Use the Beijing calendar date for timestamped changes and retain the source date for date-only benchmark notices. Distinguish aggregate throughput, per-user latency, price and task quality. Report the model, hardware, precision, workload, baseline and any warning relevant to the comparison.
 - Give each article a stable lowercase `id` using letters, digits and hyphens. Keep IDs unique within the issue and distinct from project names. Use `status` to distinguish releases, merges, proposals and user reports. State the change in `title` and `body`, then explain the practical consequence in `implication`.
 - Supply `refs` as `[label, HTTPS URL]` pairs. Include a primary source from the project repository or its official documentation. Verify dates, benchmark conditions and release status at the source.
 - An optional `chart` names a `label`, a `unit` and `rows` of `[label, value]` pairs. Use finite nonnegative numbers with at least one positive value.

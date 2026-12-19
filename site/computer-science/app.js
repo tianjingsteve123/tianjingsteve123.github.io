@@ -188,6 +188,10 @@ function downloadNotebook(){
 }
 // Each dated URL points to the same project and story even when tomorrow's issue lands.
 const archive = new Map();
+const firstDeveloperIssue = '2026-12-17';
+const projects = ['vLLM','SGLang','Strata','Hugging Face','InferenceX'];
+const projectKey = name => name === 'InferenceMAX' ? 'InferenceX' : name;
+const projectSlug = name => name.toLowerCase().replaceAll(' ', '-');
 let dates = [];
 let issueError = false;
 const slug = value => value.toLowerCase().replace(/[^a-z0-9-]/g, '');
@@ -197,20 +201,35 @@ const dateLabel = day => new Date(day+'T12:00Z').toLocaleDateString('en-US',{
 const issueReady = fetch('issues.json',{cache:'no-cache'}).then(async r=>{
   if (!r.ok) throw new Error();
   dates = (await r.json()).filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d) && Number.isFinite(Date.parse(d)));
-  if (!dates.length) throw new Error();
-  $('issueDate').innerHTML=dates.map((d,i)=>`<option value="${d}">${dateLabel(d)}${i?'':' · Latest'}</option>`).join('');
+  const briefs=dates.filter(day=>day>=firstDeveloperIssue);
+  if (!briefs.length) throw new Error();
+  $('issueDate').innerHTML=briefs.map(d=>`<option value="${d}">${dateLabel(d)}</option>`).join('');
   $('issueDate').disabled=false;
 }).catch(()=>{
   issueError=true;
   $('issueDate').innerHTML='<option>Unavailable</option>';
 });
+// One input for both the reader and search. Older feeds may include an
+// unrelated front page and tuck the original developer lead into communityBrief.
+function developerBrief(issue) {
+  if(issue.date<firstDeveloperIssue && Array.isArray(issue.events)) return issue;
+  if(!Array.isArray(issue.communities)) throw new Error('No developer brief');
+  const groups=projects.flatMap(project=>{
+    const group=issue.communities.find(g=>projectKey(g.project)===project);
+    return Array.isArray(group?.articles) ? [{project,articles:group.articles}] : [];
+  });
+  if(!groups.length) throw new Error('No supported project');
+  const mixed=issue.communities.length!==groups.length || issue.events || issue.lessonArticles;
+  const meta=mixed ? issue.communityBrief : issue;
+  return {date:issue.date,lead:meta?.lead || '',cutoff:meta?.cutoff,communities:groups};
+}
 function readIssue(day) {
   if(!archive.has(day)){
     const promise=fetch('daily/'+day+'.json',{cache:'no-cache'}).then(async response=>{
       if(!response.ok) throw new Error();
       const issue=await response.json();
-      if(issue.date!==day || !(issue.communities?.length || issue.events?.length)) throw new Error();
-      return issue;
+      if(issue.date!==day) throw new Error();
+      return developerBrief(issue);
     }).catch(error=>{archive.delete(day);throw error;});
     archive.set(day,promise);
   }
@@ -224,40 +243,55 @@ function comparison(chart) {
   return `<figure class="comparison"><figcaption>${esc(chart.label)}</figcaption>
     ${chart.rows.map(([label,n])=>`<div><span>${esc(label)}</span>
       <svg viewBox="0 0 120 7" preserveAspectRatio="none" aria-hidden="true">
-        <rect width="120" height="7" fill="#36506e"/><rect width="${120*n/max}" height="7" fill="currentColor"/>
+        <rect width="120" height="7" fill="#3b5276"/><rect width="${120*n/max}" height="7" fill="currentColor"/>
       </svg><b>${num(n,3)} ${esc(chart.unit)}</b></div>`).join('')}
     </figure>`;
 }
+// Style only explicit flags and trace field names. Never insert author HTML.
+function reportText(value) {
+  return esc(value).replace(/--[a-z]+(?:-[a-z]+)+|\b[a-z]+(?:_[a-z]+)+\b/g,'<code>$&</code>');
+}
 function news(day, item) {
   const id=slug(item.id);
+  const stamp=item.sourceDate ? `<time datetime="${esc(item.sourceDate)}">${dateLabel(item.sourceDate).split(',')[0]}</time>` : '';
   return `<article id="story-${id}" class="event">
-    <div class="byline"><span>${esc(item.status)}</span>
+    <div class="byline"><span>${esc(item.status)}</span>${stamp}
       <a href="#daily/${day}/${id}" rel="bookmark" aria-label="Permanent link to ${esc(item.title)}"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2m3 6a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"/></svg></a></div>
     <h3>${esc(item.title)}</h3>
+    <p>${reportText(item.body)}</p>
     ${comparison(item.chart)}
-    <p>${esc(item.body)}</p><p class="interpretation">${esc(item.implication)}</p>
+    <p class="interpretation">${reportText(item.implication)}</p>
     <div class="sources">${src(item.refs)}</div>
   </article>`;
 }
 function dailyHTML(data) {
   const day=data.date;
-  const practice=dailyExercises.find(d=>d.date===day);
-  let html=`<p class="lead">${esc(data.lead)}</p>`;
-  if(data.communities){
-    const groups=data.communities.filter(g=>g.articles?.length);
-    if(groups.length) html+=`<nav class="jump projects" aria-label="Jump to a project">${groups.map(g=>
-      `<a href="#daily/${day}/${slug(g.project)}">${esc(g.project)}</a>`).join('')}</nav>
-      <div class="columns">${groups.map(g=>`<section class="project" id="story-${slug(g.project)}">
-      <h2>${esc(g.project)}</h2>${g.articles.map(a=>news(day,a)).join('')}</section>`).join('')}</div>`;
-  }else{
-    // Existing bookmarks for industry issues before the community brief.
-    html+=`<div class="legacy">${data.events.map(e=>`<article class="event">
+  const lead=data.lead ? `<p class="lead">${esc(data.lead)}</p>` : '';
+  if(!data.communities){
+    // Only an explicit, pre-brief bookmark can open an old industry issue.
+    return lead+`<div class="legacy">${data.events.map(e=>`<article class="event">
       <div class="meta">${esc(e.company)} · ${esc(e.date)}</div><h2>${esc(e.title)}</h2>
       <p>${esc(e.fact)}</p><p>${esc(e.impact)}</p><div class="sources">${src(e.refs)}</div></article>`).join('')}</div>`;
   }
-  if (practice) html+=`<div class="practice-strip"><span class="kicker">Practice</span>
-    <a href="#lab/daily-${day}">${esc(practice.title)} →</a></div>`;
-  return html;
+  const groups=data.communities.filter(g=>g.articles.length);
+  if(!groups.length) return lead;
+  const total=groups.reduce((n,g)=>n+g.articles.length,0);
+  const cutoff=data.cutoff ? `<span>As of ${esc(data.cutoff.slice(11))} UTC+8</span>` : '';
+  return lead+`<div class="brief-grid">
+    <nav class="projects" aria-label="Projects in this issue">
+      <div class="brief-count"><b>${total} ${total===1?'update':'updates'}</b>${cutoff}</div>
+      ${groups.map(({project,articles})=>`<a href="#daily/${day}/${projectSlug(project)}"${project==='InferenceX'?' aria-label="InferenceX (formerly InferenceMAX)"':''}>
+        ${esc(project)}<span aria-hidden="true">${pad(articles.length)}</span></a>`).join('')}
+    </nav>
+    <div class="columns">${groups.map(({project,articles})=>{
+      const id=projectSlug(project);
+      const alias=project==='InferenceX' ? '<small>formerly InferenceMAX</small>' : '';
+      return `<section class="project" aria-labelledby="heading-${id}" id="story-${id}">
+        <h2 id="heading-${id}">${esc(project)}${alias}</h2>
+        <div class="stories">${news(day,articles[0])}
+          ${articles.length>1?`<div class="related">${articles.slice(1).map(a=>news(day,a)).join('')}</div>`:''}
+        </div></section>`;
+    }).join('')}</div></div>`;
 }
 $('issueDate').addEventListener('change',e=>{location.hash='daily/'+e.target.value;});
 async function renderIssue(day,story,ticket) {
@@ -278,13 +312,20 @@ async function renderIssue(day,story,ticket) {
       delete $('report').dataset.day;
       const data=await readIssue(day);
       if(ticket!==routeNumber) return;
-      $('dailyLabel').textContent=data.communities?'Developer communities':'Industry archive';
+      $('dailyLabel').textContent=data.communities?'Training & inference':'Industry archive · '+dateLabel(day);
       $('issueTitle').textContent=data.communities?'Inference Daily':'AI Infrastructure Daily';
       $('report').innerHTML=dailyHTML(data);
       $('report').dataset.day=day;
+      indexIssue(data);
     }
     document.title=$('issueTitle').textContent+' · '+dateLabel(day)+' | Tianjing Zhang';
-    if(story) goTo($('story-'+story));
+    const target=story ? $('story-'+(story==='inferencemax'?'inferencex':story)) : null;
+    const section=target?.closest('.project');
+    for(const a of $('report').querySelectorAll('.projects a')){
+      if(section && a.hash.endsWith('/'+section.id.slice(6))) a.setAttribute('aria-current','location');
+      else a.removeAttribute('aria-current');
+    }
+    if(target) goTo(target);
   } catch {
     if(ticket!==routeNumber) return;
     $('report').innerHTML='<p>This issue could not load. <button type="button" id="retryIssue">Retry</button></p>';
@@ -592,6 +633,7 @@ function route(){
 }
 const dialog=$('search'),query=$('query');
 const catalog=[];
+let reports=[];
 function entry(label,title,url,terms=''){
   catalog.push({label,title,url,text:[title,label,terms].join(' ').toLowerCase()});
 }
@@ -607,8 +649,10 @@ gpuChapters.forEach((c,i)=>entry('MLC',c.title,'#notes/'+chapterId(i),parts[c.pa
 for(const b of books) entry('Book',b.title,'#notes/book-'+b.id,b.author+' '+b.subject);
 for(const x of examples) entry('Lab · '+tracks[x.track],x.title,'#lab/'+x.id,[x.task,x.context,...(x.problems||[])].join(' '));
 function match(){
-  const terms=query.value.trim().toLowerCase().split(/\s+/);
-  const list=catalog.filter(c=>terms.every(t=>c.text.includes(t)));
+  const terms=query.value.trim().toLowerCase().replace(/(\d),(?=\d)/g,'$1').split(/\s+/);
+  const inBrief=!$('daily').hidden && reports.length;
+  const entries=inBrief ? [...reports,...catalog] : [...catalog,...reports];
+  const list=entries.filter(c=>terms.every(t=>c.text.includes(t)));
   const rank=c=>terms.filter(t=>c.title.toLowerCase().includes(t)).length;
   if(terms[0]) list.sort((a,b)=>rank(b)-rank(a));
   dialog.querySelector('[role=status]').textContent=terms[0]?list.length+' result'+(list.length===1?'':'s'):'Quick links';
@@ -618,19 +662,44 @@ function match(){
 }
 let indexedDay;
 function indexIssue(issue){
-  if(!issue?.communities||indexedDay===issue.date) return;
+  if(indexedDay===issue.date) return;
   indexedDay=issue.date;
-  for(const g of issue.communities) for(const a of g.articles)
-    entry(g.project+' · '+dateLabel(issue.date),a.title,'#daily/'+issue.date+'/'+slug(a.id),
-      a.body+' '+a.implication+' '+a.refs.map(([name])=>name).join(' '));
+  reports=[];
+  for(const g of issue.communities || []){
+    const name=g.project==='InferenceX'?'InferenceX InferenceMAX':g.project;
+    for(const a of g.articles){
+      const chart=a.chart;
+      const terms=[name,projectSlug(g.project),a.title,a.status,a.body,a.implication,a.sourceDate,
+        chart?.label,chart?.unit,...(chart?.rows.flat() || []),...a.refs.map(([label])=>label)];
+      reports.push({label:g.project+' · '+dateLabel(issue.date),title:a.title,
+        url:'#daily/'+issue.date+'/'+slug(a.id),
+        text:terms.join(' ').toLowerCase().replace(/(\d),(?=\d)/g,'$1')});
+    }
+  }
   if(dialog.open) match();
 }
+function fitSearch() {
+  const v=window.visualViewport;
+  if(!v || v.scale!==1) return;
+  dialog.style.setProperty('--available',v.height+'px');
+  dialog.style.setProperty('--pan',v.offsetTop+'px');
+}
 if(dialog.showModal){
+  dialog.addEventListener('close',()=>{
+    window.visualViewport?.removeEventListener('resize',fitSearch);
+    window.visualViewport?.removeEventListener('scroll',fitSearch);
+  });
   $('find').hidden=false;
   $('find').onclick=async()=>{
+    fitSearch();
+    window.visualViewport?.addEventListener('resize',fitSearch);
+    window.visualViewport?.addEventListener('scroll',fitSearch);
+    $('find').focus({preventScroll:true});
     query.value=''; match(); dialog.showModal(); query.focus();
     await issueReady;
-    if(!issueError && !indexedDay) readIssue(dates[0]).then(indexIssue).catch(()=>{});
+    if(!issueError && !indexedDay) readIssue(dates[0]).then(data=>{
+      if(!indexedDay) indexIssue(data);
+    }).catch(()=>{});
   };
   dialog.querySelector('button').onclick=()=>dialog.close();
   query.oninput=match;
@@ -638,7 +707,12 @@ if(dialog.showModal){
     const first=$('matches').querySelector('a');
     if(e.key==='Escape'&&!e.isComposing){e.preventDefault();dialog.close();return;}
     if(e.key==='Enter'&&!e.isComposing){e.preventDefault();first?.click();}
-    if(e.key==='ArrowDown' && first){e.preventDefault();first.focus();}
+    if(e.key==='ArrowDown' && first && !e.isComposing){e.preventDefault();first.focus();}
+  };
+  $('matches').onkeydown=e=>{
+    if(e.isComposing || !e.target.matches('a') || e.altKey || e.metaKey || e.ctrlKey) return;
+    if(e.key==='ArrowDown'){e.preventDefault();e.target.nextElementSibling?.focus();}
+    if(e.key==='ArrowUp'){e.preventDefault();(e.target.previousElementSibling || query).focus();}
   };
   dialog.onclick=e=>{
     if(e.target.closest('a')&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey) dialog.close();

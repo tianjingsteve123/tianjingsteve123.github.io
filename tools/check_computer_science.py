@@ -12,6 +12,8 @@ PROJECTS = {
     "vLLM": ("vllm-project/vllm", "vllm.ai"),
     "SGLang": ("sgl-project/sglang", "sglang.io"),
     "Strata": ("niko1221/strata", None),
+    "Hugging Face": ("huggingface", "huggingface.co"),
+    "InferenceX": ("semianalysisai/inferencex", "inferencex.semianalysis.com"),
 }
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 
@@ -59,10 +61,12 @@ def references(obj, where, project=None):
 
 
 def community_issue(data):
+    unexpected = set(data) - {"date", "start", "cutoff", "lead", "communities"}
+    require(not unexpected, f"Unexpected fields in developer brief: {sorted(unexpected)}")
     groups = data.get("communities")
     require(isinstance(groups, list) and groups, "Include at least one project")
     seen = set()
-    ids = {p.lower() for p in PROJECTS}
+    ids = {p.lower().replace(" ", "-") for p in PROJECTS} | {"inferencemax"}
     for group in groups:
         fields(group, "project", "community")
         project = group["project"]
@@ -73,6 +77,9 @@ def community_issue(data):
         for i, item in enumerate(articles):
             where = f"{project}.articles[{i}]"
             fields(item, "id status title body implication", where)
+            if "sourceDate" in item or data["date"] >= "2026-12-19":
+                fields(item, "sourceDate", where)
+                require(day(item["sourceDate"]) <= data["date"], f"{where} has a future source date")
             slug = item["id"]
             require(SLUG.fullmatch(slug) and slug not in ids, f"{where} has invalid or repeated ID {slug!r}")
             ids.add(slug)
@@ -123,7 +130,11 @@ def check(root=ROOT):
             data = json.loads(path.read_text(encoding="utf-8"))
             fields(data, "date cutoff lead", "issue")
             require(data["date"] == stamp, "Issue date must match its filename")
-            datetime.strptime(data["cutoff"], "%Y-%m-%d %H:%M")
+            cutoff = datetime.strptime(data["cutoff"], "%Y-%m-%d %H:%M")
+            require(cutoff.date().isoformat() == stamp, "Cutoff must fall on the issue date")
+            if data.get("start"):
+                require(datetime.strptime(data["start"], "%Y-%m-%d %H:%M") < cutoff,
+                        "Start must precede cutoff")
             if stamp < "2026-12-17":
                 legacy_issue(data)
             else:
