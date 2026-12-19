@@ -37,9 +37,11 @@ The cuPotential frontend was built in an isolated checkout using the fixed depen
 
 ### 3D cardiac mapping, December 19, 2026
 
-The [English viewer](../site/demos/cardiac-eam/index.html) uses the same Pt1 data as the [original project](https://github.com/tianjingsteve123/cardiac-eam-lab/tree/1fbc89378455da84f1d768cc8313ef34c58cc342). The author supplied the personal account of mentoring an intern and using GPT-6.3 Astra for research.
+The [English viewer](../site/demos/cardiac-eam/index.html) expands on the four waveforms in the [original project](https://github.com/tianjingsteve123/cardiac-eam-lab/tree/1fbc89378455da84f1d768cc8313ef34c58cc342). The author supplied the personal account of mentoring an intern and using GPT-6.3 Astra for research.
 
-Orrù et al., [ARGO 1.0.0](https://doi.org/10.13026/8gh2-e660), [PhysioNet](https://physionet.org/content/argo/1.0.0/) and the [dataset paper](https://doi.org/10.1371/journal.pone.0350993) document the source. The public data and the adaptations, including the animation, poster, four waveform excerpts and interpolated map, are distributed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The [preview notes](../site/demos/cardiac-eam/PREVIEW.md) describe the rendering. The animation follows the published local activation times from sinus rhythm before ablation. It cannot identify a ventricular tachycardia circuit. The independent interpolation exercise and synthetic inverse problem are educational examples.
+Orrù et al., [ARGO 1.0.0](https://doi.org/10.13026/8gh2-e660), [PhysioNet](https://physionet.org/content/argo/1.0.0/) and the [dataset paper](https://doi.org/10.1371/journal.pone.0350993) document the source. The public data and the adaptations, including the animation, poster, 157 three-channel waveform excerpts and interpolated map, are distributed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The [preview notes](../site/demos/cardiac-eam/PREVIEW.md) describe the rendering. The animation follows the published local activation times from sinus rhythm before ablation. It cannot identify a ventricular tachycardia circuit. The independent interpolation exercise and synthetic inverse problem are educational examples.
+
+The expanded workbench uses all 157 records in [ARGO Pt1](https://physionet.org/files/argo/1.0.0/ARGODataset_Folder/Pt1/). See [examples and test conditions](../site/demos/cardiac-eam/experiments.md). The OpenEP coverage test uses a separate sample. The synthetic OpenDGM control uses an eight-site ring. The AugmentA check reads an atrial file independently. A synthetic offset illustrates registration sensitivity without measuring an electromagnetic tracker.
 
 ## Layout references
 
