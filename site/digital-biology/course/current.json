@@ -1,21 +1,36 @@
 {
   "schema_version": "digital-bio-public-course.v1",
   "current": {
-    "date": "2026-12-17",
-    "object_id": "bionemo-repo-recipes-platform",
-    "title": "BioNeMo Recipes: where does the model end?",
-    "objective": "A model package defines reusable code. A recipe chooses how to train it. That distinction matters when two runs share a checkpoint but have very different throughput.",
+    "date": "2026-12-19",
+    "object_id": "agent-toolkit-boltz2-nim",
+    "title": "Boltz2 NIM: read the structure and affinity outputs",
+    "objective": "A Boltz2 response can contain coordinates, confidence estimates and optional ligand-affinity predictions. These need different interpretations.",
     "estimated_minutes": 15,
-    "pillar": "Training and Customization",
-    "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-recipes",
-    "content_sha256": "c3695fd194d1510ede8779a60cc8745c27d2489d36d6842d6d6ad631ba3a5980",
+    "pillar": "Agent Skills and NIM APIs",
+    "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/nim-skills/boltz2-nim",
+    "content_sha256": "8be00bc2a9d2b3f828dcf47e84bb4bec9361014e3ad000e7cfe78929073210af",
     "approval_status": "approved",
-    "href": "lessons/2026-12-17-c3695fd194d1510e.html",
+    "href": "lessons/2026-12-19-8be00bc2a9d2b3f8.html",
     "companions": {
       "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
     }
   },
   "lessons": [
+    {
+      "date": "2026-12-19",
+      "object_id": "agent-toolkit-boltz2-nim",
+      "title": "Boltz2 NIM: read the structure and affinity outputs",
+      "objective": "A Boltz2 response can contain coordinates, confidence estimates and optional ligand-affinity predictions. These need different interpretations.",
+      "estimated_minutes": 15,
+      "pillar": "Agent Skills and NIM APIs",
+      "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/nim-skills/boltz2-nim",
+      "content_sha256": "8be00bc2a9d2b3f828dcf47e84bb4bec9361014e3ad000e7cfe78929073210af",
+      "approval_status": "approved",
+      "href": "lessons/2026-12-19-8be00bc2a9d2b3f8.html",
+      "companions": {
+        "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
+      }
+    },
     {
       "date": "2026-12-17",
       "object_id": "bionemo-repo-recipes-platform",
