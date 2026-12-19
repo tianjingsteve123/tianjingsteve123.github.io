@@ -647,6 +647,7 @@ let reports=[];
 function entry(label,title,url,terms=''){
   catalog.push({label,title,url,text:[title,label,terms].join(' ').toLowerCase()});
 }
+entry('Course · 中文','Computer Systems · 计算机体系课程','systems/','computer architecture 计算机体系结构 操作系统 分布式系统 CSAPP CPU GPU CUDA inference 推理');
 entry('Systems tutorial','Why one token takes 128 KiB of KV cache','kv-cache/','128 KiB 4096 32768 32K 24 GiB 48 requests KV heads head dimension GQA BF16 FP8 query key value attention QKV bandwidth');
 entry('Labs','KV cache calculator','#lab/kv','prefill memory transfer');
 entry('Labs','Warp access simulator','#lab/warp','memory stride sectors');

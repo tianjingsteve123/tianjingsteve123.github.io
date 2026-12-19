@@ -16,7 +16,7 @@
   <meta name="description" content="Inference Daily covers vLLM, SGLang and Strata, frontier model training and serving on Hugging Face, and InferenceX performance results.">
   <link rel="canonical" href="https://tianjingsteve123.github.io/computer-science/">
   <link rel="icon" href="../favicon.svg?v=0617cb65e856">
-  <link rel="stylesheet" href="style.css?v=4dc4fafdf8c5">
+  <link rel="stylesheet" href="style.css?v=84baa1385f5a">
   <link rel="stylesheet" href="workflows.css?v=be9662d9b0f3">
   <link rel="stylesheet" href="gpu-controls.css?v=cd7532dc39a7">
   <script defer src="course-icons.js?v=251c83fe34db"></script>
@@ -27,7 +27,7 @@
   <script defer src="lessons-infer.js?v=1bbf6f75346f"></script>
   <script defer src="curriculum.js?v=7ad98182c25d"></script>
   <script defer src="inference.js?v=ee4ba4459a4c"></script>
-  <script defer src="app.js?v=b4add4547102"></script>
+  <script defer src="app.js?v=ba588b10aa15"></script>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -52,10 +52,17 @@
     <noscript>
       <h1>Computer Science</h1>
       <p>Enable JavaScript for the daily brief, practice sets and calculators. These readings are available directly.</p>
-      <p class="sources"><a href="kv-cache/">KV cache tutorial</a> <a href="https://mlc.ai/modern-gpu-programming-for-mlsys/">Modern GPU Programming for ML Systems</a>
+      <p class="sources"><a href="systems/" lang="zh-CN">计算机体系课程</a> <a href="kv-cache/">KV cache tutorial</a> <a href="https://mlc.ai/modern-gpu-programming-for-mlsys/">Modern GPU Programming for ML Systems</a>
       <a href="https://docs.vllm.ai/">vLLM</a><a href="https://docs.ray.io/en/latest/serve/llm/index.html">Ray Serve</a><a href="https://zero-to-sglang.datawhale.cc/eng/">SGLang textbook</a><a href="https://csapp.cs.cmu.edu/3e/labs.html">CS:APP labs</a></p>
     </noscript>
     <section id="daily" hidden>
+      <a class="course-link" href="systems/">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+          <path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>
+        </svg>
+        <span><strong>Computer Systems</strong> <span lang="zh-CN">计算机体系课程</span></span>
+        <span class="course-action">View course</span><span aria-hidden="true">→</span>
+      </a>
       <div class="heading">
         <div><div class="kicker" id="dailyLabel">Training &amp; inference</div><h1 id="issueTitle">Inference Daily</h1></div>
         <label class="archive"><span class="visually-hidden">Issue date</span><select id="issueDate" disabled><option>Loading…</option></select></label>
@@ -93,12 +100,6 @@
             <a href="#notes/guides">13 notes</a><a href="#notes/gpu">GPU book</a><a href="#notes/books">Reading list</a>
           </nav>
         </div>
-        <div id="notesMap"></div>
-        <details class="course-index" id="guides">
-          <summary>All 13 systems notes</summary>
-          <div class="sources"><a href="kv-cache/">Why one token takes 128 KiB of KV cache →</a></div>
-          <div id="noteIndex"></div>
-        </details>
         <section id="unit-systems-course" class="systems-course" aria-label="Computer systems course in Chinese">
           <div>
             <h2 lang="zh-CN"><a href="systems/">计算机体系课程</a></h2>
@@ -109,6 +110,12 @@
             <a href="systems/#gpu">GPU diagrams</a>
           </div>
         </section>
+        <div id="notesMap"></div>
+        <details class="course-index" id="guides">
+          <summary>All 13 systems notes</summary>
+          <div class="sources"><a href="kv-cache/">Why one token takes 128 KiB of KV cache →</a></div>
+          <div id="noteIndex"></div>
+        </details>
         <details class="course-index" id="gpu"><summary>Modern GPU Programming for ML Systems</summary>
         <section class="feature">
           <div>

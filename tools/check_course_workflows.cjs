@@ -179,7 +179,17 @@ if (!base || !base.endsWith('/')) throw new Error('Expected URL ending in /compu
     console.log(results);
     assert.deepEqual(results.bad, []);
     assert.equal(results.topics, 34);
-    await p.goto(base + 'systems/');
+    await p.goto(base);
+    const courseLink = p.locator('#daily .course-link');
+    await courseLink.waitFor();
+    assert.equal(await courseLink.getAttribute('href'), 'systems/');
+    for (const width of [1280, 390, 320]) {
+      await p.setViewportSize({ width, height: 640 });
+      const box = await courseLink.boundingBox();
+      assert(box && box.y >= 0 && box.y + box.height <= 640 && box.x >= 0 && box.x + box.width <= width);
+    }
+    await courseLink.click();
+    await p.waitForURL(base + 'systems/');
     await p.waitForSelector('#map-paths');
     for (const width of [1280, 768, 390, 320]) {
       await p.setViewportSize({ width, height: 960 });

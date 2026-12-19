@@ -153,6 +153,28 @@ h1,h2,h3 { text-wrap:balance }
 .button,.sources .button { display:inline-flex; align-items:center; border-radius:5px; color:white; background:var(--blue); font:600 15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; padding:12px 18px; min-height:44px }
 footer a { display:inline-flex; align-items:center; min-height:44px }
 
+/* Keep the course link outside the report replaced on each date change. */
+.course-link {
+  display:flex; align-items:center; gap:10px; margin:-20px 0 28px; padding:12px 18px;
+  border-radius:6px; background:#eaf4f2; color:var(--teal); line-height:1.5;
+}
+.course-link svg { flex:none }
+.course-link strong { color:#123d3c; font-weight:650 }
+.course-link [lang] { display:inline-block; margin-left:10px; font-size:15px; font-weight:550 }
+.course-link .course-action { margin-left:auto; font-size:14px; font-weight:600 }
+.course-link > span:last-child { font-size:20px; line-height:1 }
+.course-link:hover { background:#deeeeb; text-decoration:none }
+.course-link:hover strong { text-decoration:underline }
+@media(max-width:760px) {
+  .course-link { margin:-10px 0 20px; padding:12px; gap:8px; font-size:15px }
+  .course-link [lang] { font-size:14px; margin-left:5px }
+  .course-link .course-action { display:none }
+  .course-link > span:last-child { margin-left:auto }
+}
+@media(max-width:360px) {
+  .course-link [lang] { display:block; margin-left:0 }
+}
+
 /* The index links to full stories. Let the first story in each section
    carry a comparison without narrowing the detail column. */
 #daily .heading { align-items:center }
