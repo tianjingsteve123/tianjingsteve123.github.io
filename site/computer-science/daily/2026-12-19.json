@@ -1,0 +1,167 @@
+{
+  "date": "2026-12-19",
+  "start": "2026-12-18 09:48",
+  "cutoff": "2026-12-19 09:36",
+  "lead": "How much of a prompt can the next request reuse? vLLM saves more of it, and SGLang now shows where cache hits go unused. On a Mac, Strata’s biggest gains came when many chats ran at once.",
+  "communities": [
+    {
+      "project": "vLLM",
+      "articles": [
+        {
+          "id": "cpu-checkpoints",
+          "status": "Merged",
+          "title": "A longer prefix survives a GPU cache reset",
+          "body": "When a request finishes normally, vLLM’s eager CPU offload now saves checkpoints that earlier copies missed. The contributor tested an early patch on one B200 with Qwen3.5-0.8B in text-only mode. After a GPU cache reset, the next request recovered twice as many tokens from CPU memory.",
+          "implication": "The test used 576-token blocks and a 64 MiB CPU cache. Extra copies can displace other prompts, so check reuse across the full workload. Lazy offload is unchanged.",
+          "refs": [
+            [
+              "PR #70835",
+              "https://github.com/vllm-project/vllm/pull/70835"
+            ],
+            [
+              "Offload guide",
+              "https://github.com/vllm-project/vllm/blob/e96f2ae050dd4411eab193f44fc6db4610b0ed89/docs/features/kv_offloading_usage.md#L765-L776"
+            ]
+          ],
+          "chart": {
+            "label": "Prefix restored from CPU",
+            "unit": "tokens",
+            "rows": [
+              [
+                "Before",
+                576
+              ],
+              [
+                "After",
+                1152
+              ]
+            ]
+          }
+        },
+        {
+          "id": "hybrid-eviction",
+          "status": "Merged",
+          "title": "Keep the start of a prompt intact",
+          "body": "A hybrid model needs matching blocks in every cache group. Evicting an entire group first could make the remaining blocks useless. When groups release blocks together, vLLM now evicts later token positions first across groups.",
+          "implication": "In a CPU test with full and sliding-window attention, evicting half the cached blocks left 64 reusable tokens, up from zero. Check how much of each prompt survives memory pressure before increasing cache size.",
+          "refs": [
+            [
+              "PR #63851",
+              "https://github.com/vllm-project/vllm/pull/63851"
+            ],
+            [
+              "Regression tests",
+              "https://github.com/vllm-project/vllm/blob/ca0459e04287ce3ee8be3c4332249aca53c7f140/tests/v1/core/test_prefix_caching.py#L3688-L3733"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "SGLang",
+      "articles": [
+        {
+          "id": "sharded-prefill",
+          "status": "Merged",
+          "title": "Fewer GPU waits during sharded prefill",
+          "body": "With KV sharding enabled, SGLang batches page lookups and moves more work onto the GPU. On two H200s running Qwen3-8B, the authors eliminated all 620 planning syncs per rank across 60 batches. Other operations still accounted for 866 per rank.",
+          "implication": "The test used TP2 and CP2 with 320 requests sharing eight cached prefixes. It excluded remote transfers and decoding. Profile those stages separately to estimate the effect on latency.",
+          "refs": [
+            [
+              "PR #57942",
+              "https://github.com/sgl-project/sglang/pull/57942"
+            ],
+            [
+              "Page planning",
+              "https://github.com/sgl-project/sglang/blob/c4d8b7912bccf5eae55e3b81032edcd993980498/python/sglang/srt/mem_cache/page_interleave_pool.py#L423-L537"
+            ]
+          ],
+          "chart": {
+            "label": "Host syncs per rank · HiCache off",
+            "unit": "syncs",
+            "rows": [
+              [
+                "Before",
+                1486
+              ],
+              [
+                "After",
+                866
+              ]
+            ]
+          }
+        },
+        {
+          "id": "storage-reuse",
+          "status": "Merged",
+          "title": "Eight tokens found, four reused",
+          "body": "With request tracing enabled, HiCache now records how much of a storage hit the scheduler can use. In the author’s CPU example, storage matched eight tokens. Only four fit into the six-token prefix on the device.",
+          "implication": "Look for hicache_storage_admission in the trace. Compare admitted_storage_tokens with storage_hit_tokens. An outcome of device_capacity points to a limit on the device, even when storage found a match.",
+          "refs": [
+            [
+              "PR #54682",
+              "https://github.com/sgl-project/sglang/pull/54682"
+            ],
+            [
+              "Trace fields",
+              "https://github.com/sgl-project/sglang/blob/c5799f2979c36bb56b49514fa07c742ba20801e8/python/sglang/srt/managers/scheduler_components/prefill_admission.py#L718-L768"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "Strata",
+      "articles": [
+        {
+          "id": "metal-batching",
+          "status": "Released · 0.2.34",
+          "title": "Batching pays off at 64 chats on a Mac",
+          "body": "Strata now enables KQP batching by default on supported Qwen4 Metal builds. In a development test on a 128 GB M5 Max, 64 concurrent chats nearly doubled total throughput with KQP on. A single chat ran at about the same speed.",
+          "implication": "The team used GSQ-RCO-Q4_K_S with 251 input and 128 output tokens per chat. Longer contexts leave room for fewer chats. Test at the concurrency your Mac can sustain.",
+          "refs": [
+            [
+              "Release notes",
+              "https://github.com/Niko1221/Strata/releases/tag/v0.2.34"
+            ],
+            [
+              "Metal defaults",
+              "https://github.com/Niko1221/Strata/blob/v0.2.34/terminal/tests/terminal/test_kqp_metal_default.py#L82-L119"
+            ]
+          ],
+          "chart": {
+            "label": "Total throughput · 64 chats",
+            "unit": "tok/s",
+            "rows": [
+              [
+                "Off",
+                223
+              ],
+              [
+                "On",
+                423
+              ]
+            ]
+          }
+        },
+        {
+          "id": "radeon-prefill",
+          "status": "User report",
+          "title": "Faster prefill, slower decoding on an RX 7600 XT",
+          "body": "Strata 0.2.34 moves all AMD Qwen4-35B-A3B .strata tiers to the main engine. On a 16 GB RX 7600 XT running Linux, a user tested Compact with a 60K prompt. Compared with 0.2.33, prefill rose from 707 to 1,184 tokens/s while generation fell from 60.5 to 48.5 tokens/s.",
+          "implication": "The user ran one request at a time. The default draft depth also changed from two to four. Compare prompt and reply times separately before attributing the difference to the engine alone.",
+          "refs": [
+            [
+              "Issue #10214",
+              "https://github.com/Niko1221/Strata/issues/10214"
+            ],
+            [
+              "AMD routing",
+              "https://github.com/Niko1221/Strata/blob/v0.2.34/terminal/tests/terminal/test_qwen4_on_main.py#L44-L82"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
