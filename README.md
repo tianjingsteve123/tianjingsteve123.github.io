@@ -4,7 +4,7 @@ An English personal homepage for [tianjingsteve123.github.io](https://tianjingst
 
 ## Edit and preview
 
-The complete site is in `site/`. Edit `site/index.html` for biography, demos, research, and writing; edit `site/styles.css` for the base layout and `site/proposal.css`, which loads after it, for the presentation layer. The homepage loads `site/workspace-feature.css` last for its typography, masthead, section layout, search, and music bar. The homepage requires no build step or JavaScript dependency. A small `demo-motion.js` controls the two local animation previews. The full interactive demos are self-contained HTML artifacts served from `site/demos/`.
+The complete site is in `site/`. Edit `site/index.html` for biography, demos, research, and writing; edit `site/styles.css` for the base layout and `site/proposal.css`, which loads after it, for the presentation layer. The homepage loads `site/workspace-feature.css` last for its typography, masthead, section layout, search, and music bar. The homepage requires no build step or JavaScript dependency. A small `demo-motion.js` controls the local animation previews. The full interactive demos are self-contained HTML artifacts served from `site/demos/`.
 
 ```sh
 python3 -m http.server 8862 --directory site --bind 127.0.0.1
@@ -12,7 +12,7 @@ python3 -m http.server 8862 --directory site --bind 127.0.0.1
 
 Open `http://127.0.0.1:8862/`. Check desktop and mobile before publishing. Commits on `main` deploy the `site/` directory through GitHub Pages.
 
-Local stylesheets, scripts, the favicon, the two demo videos and the two enlargeable paper figures are linked with a `?v=` cache fingerprint: the first 12 hex digits of the file's SHA-256. Recompute it when a file changes, in `site/index.html` and, for `styles.css`, `proposal.css` and `favicon.svg`, also in `site/404.html` and `site/research/imaging-notes/index.html`. The research notes link to their own fingerprinted `reading.css`:
+Local stylesheets, scripts, the favicon, the demo videos and the two enlargeable paper figures are linked with a `?v=` cache fingerprint: the first 12 hex digits of the file's SHA-256. Recompute it when a file changes, in `site/index.html` and, for `styles.css`, `proposal.css` and `favicon.svg`, also in `site/404.html` and `site/research/imaging-notes/index.html`. The research notes link to their own fingerprinted `reading.css`:
 
 ```sh
 shasum -a 256 site/proposal.css | cut -c1-12
@@ -68,8 +68,9 @@ The staging tool checks exact figure contents and immutable lesson history, adds
 
 - [RFdiffusion4 / RFD4-Proteina](https://tianjingsteve123.github.io/demos/rfd4/): an interactive replay of six backbone designs from a scaled-down reference model trained on synthetic geometry. The original Chinese viewer is copied from the public `digital-bio` project with its MIT licence.
 - [cuPotential × OpenMM](https://tianjingsteve123.github.io/demos/cupotential/?lang=en&mode=workbench&autoplay=0): a Workbench, Story and Report built exclusively from the project's public synthetic sample. Its values are illustrative and do not report measured performance.
+- [3D cardiac mapping](https://tianjingsteve123.github.io/demos/cardiac-eam/) connects the ARGO left ventricular map to four electrograms. The English viewer includes a local activation replay, a separate interpolation exercise, and research notes. See the [rendering instructions and data license](site/demos/cardiac-eam/PREVIEW.md).
 
-Both source projects live in [digital-bio](https://github.com/tianjingsteve123/digital-bio). The exact source revision, data scope and notices are recorded in [sources](docs/sources.md). The Pages workflow publishes the already-built files; it does not run training, simulations, benchmarks or the demo frontend build.
+The two molecular projects live in [digital-bio](https://github.com/tianjingsteve123/digital-bio). The exact source revision, data scope and notices are recorded in [sources](docs/sources.md). The Pages workflow publishes the already-built files; it does not run training, simulations, benchmarks or the demo frontend build.
 
 ## Homepage animations
 
@@ -77,7 +78,7 @@ The homepage uses silent H.264 loops with WebP posters in `site/assets/demos/`.
 They load and play when visible, pause offscreen or in a hidden tab, and respect
 manual Pause. Reduced-motion users can choose Play. The videos also provide
 native controls when JavaScript is unavailable. Full interactive links remain
-available below each preview. The combined videos are about 0.83 MB.
+available below each preview.
 
 The RFD4 capture interface and scientific scope are documented in
 [`site/demos/rfd4/PREVIEW.md`](site/demos/rfd4/PREVIEW.md). The separate

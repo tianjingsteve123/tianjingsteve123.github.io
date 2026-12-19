@@ -41,6 +41,7 @@ async function previews() {
   for (const [base, width] of [
     ['assets/demos/rfd4-poster-preview', 800],
     ['assets/demos/cupotential-poster-preview', 800],
+    ['assets/demos/cardiac-eam-poster-preview', 800],
     ['assets/gallery/a-few-songs-i-sang-poster', 736],
     ['assets/gallery/a-few-songs-i-sang-more-poster', 736],
     ['assets/gallery/saturn-poster', 560],

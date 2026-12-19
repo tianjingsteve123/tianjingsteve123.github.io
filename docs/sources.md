@@ -35,6 +35,12 @@ Checked November 30, 2026 against the public [Digital Biology repository](https:
 
 The cuPotential frontend was built in an isolated checkout using the fixed dependency lockfile and `bash build.sh --sample`. The build's `src/data/results.json` is byte-identical to the tracked `src/data/sample.json` and declares `source=sample`. The self-contained page is 4,475,237 bytes with SHA-256 `bae84b7421b9a0825483c1b166decc32cd11faf96d6c6b0465e4b3ed25729e6e`. Third-party notices and the public source data's provenance/licences accompany it under `site/demos/cupotential/`. The source repository is unchanged.
 
+### 3D cardiac mapping, December 19, 2026
+
+The [English viewer](../site/demos/cardiac-eam/index.html) uses the same Pt1 data as the [original project](https://github.com/tianjingsteve123/cardiac-eam-lab/tree/1fbc89378455da84f1d768cc8313ef34c58cc342). The author supplied the personal account of mentoring an intern and using GPT-6.3 Astra for research.
+
+Orrù et al., [ARGO 1.0.0](https://doi.org/10.13026/8gh2-e660), [PhysioNet](https://physionet.org/content/argo/1.0.0/) and the [dataset paper](https://doi.org/10.1371/journal.pone.0350993) document the source. The public data and the adaptations, including the animation, poster, four waveform excerpts and interpolated map, are distributed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The [preview notes](../site/demos/cardiac-eam/PREVIEW.md) describe the rendering. The animation follows the published local activation times from sinus rhythm before ablation. It cannot identify a ventricular tachycardia circuit. The independent interpolation exercise and synthetic inverse problem are educational examples.
+
 ## Layout references
 
 ### Homepage animation adaptations — November 30, 2026

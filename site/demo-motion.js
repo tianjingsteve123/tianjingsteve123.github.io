@@ -25,7 +25,7 @@
     }, { once: true });
   }
 
-  // Only the two short, silent loops can buffer on approach. The playback
+  // Only the short, silent loops can buffer on approach. The playback
   // observer below still owns visibility, reduced motion and manual pauses.
   const nearby = new IntersectionObserver(entries => {
     for (const { target, isIntersecting } of entries) {
@@ -68,7 +68,7 @@
     const button = video.parentElement.querySelector('.motion-toggle');
     const state = {
       video, button,
-      name: video.closest('.demo').querySelector('h3').textContent.startsWith('cuPotential') ? 'cuPotential' : 'RFD4',
+      name: video.dataset.demoVideo || video.closest('.demo').querySelector('h3').textContent.trim(),
       visible: false, wantsPlay: !motion.matches && !conserve
     };
     states.set(video, state);

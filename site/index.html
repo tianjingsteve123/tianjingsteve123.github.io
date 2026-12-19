@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="styles.css?v=26068d03e3ba">
   <link rel="stylesheet" href="proposal.css?v=5cd11093100b">
   <link rel="stylesheet" href="workspace-feature.css?v=f2dc537182d4">
-  <script src="demo-motion.js?v=a0174f9e917c" defer></script>
+  <script src="demo-motion.js?v=7bc2e5704e35" defer></script>
   <script src="site-music.js?v=e4abe060f899" defer></script>
   <script src="site-navigation.js?v=003acaef4bb0" defer></script>
   <script src="site-visits.js?v=2876a27964b4" defer></script>
@@ -257,12 +257,12 @@
           <h2 id="demos-heading">Digital biology demos</h2>
         </div>
         <div class="section-content">
-          <p class="section-intro">The code and project notes are in my <a href="https://github.com/tianjingsteve123/digital-bio">Digital Biology repository</a>.</p>
+          <p class="section-intro">The code and notes for the two molecular demos are in my <a href="https://github.com/tianjingsteve123/digital-bio">Digital Biology repository</a>.</p>
           <ul class="demo-list" role="list">
             <li class="demo" id="rfd4">
               <h3>RFdiffusion4 / RFD4-Proteina</h3>
               <figure class="demo-preview" aria-label="Animated preview of a recorded backbone design">
-                <video width="960" height="600" controls muted loop playsinline preload="none" loading="lazy" poster="assets/demos/rfd4-poster-preview.webp?v=dffd03d1b4bd" aria-label="A recorded protein backbone denoising trajectory" aria-describedby="rfd4-motion-description" data-demo-video>
+                <video width="960" height="600" controls muted loop playsinline preload="none" loading="lazy" poster="assets/demos/rfd4-poster-preview.webp?v=dffd03d1b4bd" aria-label="A recorded protein backbone denoising trajectory" aria-describedby="rfd4-motion-description" data-demo-video="RFD4">
                   <source media="(max-width: 600px)" src="assets/demos/rfd4-640.mp4?v=2f331e480847" type="video/mp4">
                   <source src="assets/demos/rfd4-loop.mp4?v=02c9bc3c951f" type="video/mp4">
                 </video>
@@ -281,7 +281,7 @@
             <li class="demo" id="cupotential">
               <h3>cuPotential × OpenMM</h3>
               <figure class="demo-preview" aria-label="Animated preview of the cuPotential complex view">
-                <video width="960" height="600" controls muted loop playsinline preload="none" loading="lazy" poster="assets/demos/cupotential-poster-preview.webp?v=b2c15b0d9e15" aria-label="A synthetic molecular complex with an illustrative ligand transformation" aria-describedby="cupotential-motion-description" data-demo-video>
+                <video width="960" height="600" controls muted loop playsinline preload="none" loading="lazy" poster="assets/demos/cupotential-poster-preview.webp?v=b2c15b0d9e15" aria-label="A synthetic molecular complex with an illustrative ligand transformation" aria-describedby="cupotential-motion-description" data-demo-video="cuPotential">
                   <source media="(max-width: 600px)" src="assets/demos/cupotential-640.mp4?v=fd57d6a899a2" type="video/mp4">
                   <source src="assets/demos/cupotential-loop.mp4?v=61c9d860f93c" type="video/mp4">
                 </video>
@@ -295,6 +295,24 @@
                 <a href="demos/cupotential/?lang=en&amp;mode=workbench&amp;sel=edge%3Acomplex&amp;autoplay=0">Explore the complex (desktop)</a>
                 <a href="demos/cupotential/?lang=en&amp;mode=report&amp;autoplay=0">Read the sample report</a>
                 <a href="https://github.com/tianjingsteve123/digital-bio/tree/main/projects/26-cupotential-openmm-md">Code &amp; setup</a>
+              </div>
+            </li>
+            <li class="demo" id="cardiac-eam">
+              <h3>3D cardiac mapping</h3>
+              <figure class="demo-preview" aria-label="Left ventricular activation replay">
+                <video width="960" height="600" controls muted loop playsinline preload="none" loading="lazy" poster="assets/demos/cardiac-eam-poster-preview.webp?v=932214102176" aria-label="Electrical activation across the left ventricle during sinus rhythm" aria-describedby="cardiac-eam-motion-description" data-demo-video="3D cardiac mapping">
+                  <source media="(max-width: 600px)" src="assets/demos/cardiac-eam-640.mp4?v=19c882a9c0f4" type="video/mp4">
+                  <source src="assets/demos/cardiac-eam-loop.mp4?v=37e193ee06e8" type="video/mp4">
+                </video>
+                <figcaption class="preview-label">Activation replay <span>Sinus rhythm</span></figcaption>
+                <p class="sr-only" id="cardiac-eam-motion-description">A yellow band traces electrical activation across a rotating model of the left ventricle. Blue areas activate later, orange areas have just activated, and teal areas activated earlier. Gray marks missing data. The replay aligns recordings from multiple heartbeats.</p>
+                <button class="motion-toggle" type="button" aria-label="Play 3D cardiac mapping animation" hidden><span class="motion-symbol" aria-hidden="true">▶</span> <span data-motion-label>Play</span></button>
+              </figure>
+              <p>One of my former interns now works in cardiac electrophysiology. I see real promise in using 3D maps to trace an abnormal rhythm back to its source. I used GPT-6.3 Astra to study how catheter recordings become maps like this one.</p>
+              <p class="demo-note">CARTO 3 activation map · Adapted from <a href="https://physionet.org/content/argo/1.0.0/">Orrù et al., ARGO</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></p>
+              <div class="demo-links">
+                <a href="demos/cardiac-eam/">Explore the 3D map</a>
+                <a href="demos/cardiac-eam/#principles">Read the research notes</a>
               </div>
             </li>
           </ul>
