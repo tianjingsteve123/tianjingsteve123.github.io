@@ -1917,7 +1917,8 @@ function renderLesson(lesson) {
     <h1>${esc(readingTitle(id))}</h1><p class="question">${technicalText(guide?.question || lesson.question)}</p>
     </header>
     ${tracePanel(lesson,diagram)}<section class="explanation">
-      <div id="mechanism" data-nav="原理详解">${lessonParagraphs(paragraphs)}${more}</div>
+      <div id="mechanism" data-nav="原理详解">${lessonParagraphs(paragraphs)}${more}
+        ${id==='INFRA-034'?'<p><a href="../kv-cache/" hreflang="en">英文图解练习 · 从每个头的 128 维算到每个 token 的 128 KiB →</a></p>':''}</div>
     </section>
     <section class="section public-experiment lab-card" id="exercise" data-nav="动手实验"><h2>动手实验</h2>
       ${paras(ex.instruction)}

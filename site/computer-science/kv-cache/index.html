@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fcfcfa">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <title>Why one token takes 128 KiB of KV cache | Computer Science</title>
+  <meta name="description" content="Count one BF16 key, then scale to 32 layers. Work out the memory for a 32K request, fit requests into 24 GiB, and trace why decoding reuses K and V.">
+  <link rel="canonical" href="https://tianjingsteve123.github.io/computer-science/kv-cache/">
+  <link rel="icon" href="../../favicon.svg?v=0617cb65e856">
+  <link rel="stylesheet" href="../style.css?v=de75e2fb32e4">
+  <link rel="stylesheet" href="guide.css?v=f09179ca5fd4">
+  <script src="guide.js?v=eab6d1f70f69" defer></script>
+</head>
+<body>
+  <a href="#lesson" class="skip">Skip to lesson</a>
+  <header class="mast">
+    <div class="wrap top">
+      <a class="brand" href="../"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="6" fill="#154bca"/><path d="M6 9h9M6 16h20M6 23h9M19 9h7M19 23h7" stroke="white" stroke-width="3"/></svg>Computer Science</a>
+      <a class="parent" href="/" aria-label="Tianjing Zhang · Home"><span>Tianjing Zhang</span><b aria-hidden="true">Home</b></a>
+      <nav aria-label="Workspace">
+        <a href="../#notes">Systems</a><a href="../#notes/kv">KV note</a><a href="../#lab/kv">Calculator</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="lesson" tabindex="-1">
+    <header class="intro">
+      <div class="kicker">Computer systems &nbsp; / &nbsp; Inference &nbsp; / &nbsp; Worked examples</div>
+      <h1>Why one token takes 128&nbsp;KiB of KV cache</h1>
+      <p class="lead">Why can even a one-letter token cost so much GPU memory? The model keeps a numerical record of that position in every attention layer. Count the numbers in one record and you can size a whole conversation.</p>
+    </header>
+    <div class="layout">
+      <nav class="outline" aria-label="In this lesson">
+        <a href="#one-token"><span>01</span> One token</a>
+        <a href="#one-request"><span>02</span> A 32K request</a>
+        <a href="#capacity"><span>03</span> A 24 GiB budget</a>
+        <a href="#attention"><span>04</span> Why keep K and V?</a>
+        <a href="#bandwidth"><span>05</span> HBM traffic</a>
+        <a href="#practice"><span>06</span> Practice</a>
+        <a href="#reading"><span>07</span> Further reading</a>
+      </nav>
+      <article>
+        <section id="one-token">
+          <div class="kicker">01 &nbsp; / &nbsp; Start with one number</div>
+          <h2>Two different quantities happen to be 128</h2>
+          <p><strong>128 dimensions</strong> means one head’s key contains 128 numbers. <strong>128 KiB per token</strong> measures the space taken by all the keys and values for one position across the model. The matching digits are a coincidence. We are counting the vectors the model computes, so the spelling of the token is irrelevant.</p>
+          <p>Imagine the first key as a row of decimal values. Each slot holds a single number, even if the number has several digits. With BF16 each slot uses 16 bits. Eight bits make a byte, so each number uses <strong>16 ÷ 8 = 2 bytes</strong>.</p>
+          <figure class="vector" aria-label="One example key with 128 BF16 entries. The first three and last two entries are shown.">
+            <div class="values" aria-hidden="true">
+              <span><small>1</small>0.25</span><span><small>2</small>−0.5</span><span><small>3</small>1.75</span><span>…</span><span><small>127</small>0.0</span><span><small>128</small>0.5</span>
+            </div>
+            <figcaption>One key vector &nbsp;·&nbsp; 128 numbers × 2 bytes = <strong>256 bytes</strong></figcaption>
+          </figure>
+          <h3>Where do the 128 numbers come from?</h3>
+          <p>Use a Llama-style example with a hidden width of 4,096. At each position the query projection produces 4,096 numbers. Split them evenly among 32 query heads and each gets <strong>4,096 ÷ 32 = 128</strong> numbers. Each key needs the same width so a query and key can be compared coordinate by coordinate. Here values also have width 128.</p>
+          <p>In grouped-query attention (GQA), four query heads share a single key and value head. That gives <strong>32 ÷ 4 = 8 KV heads</strong>. Each of the K and V projections therefore produces 8 × 128 = 1,024 numbers per position. Dividing 4,096 by 8 would mix up the query width and the number of KV heads.</p>
+          <figure class="projections">
+            <div class="hidden-state">One position in one layer · 4,096 input features</div>
+            <div class="branches">
+              <div><b>Q · Query</b><span>32 × 128</span><small>Used now</small></div>
+              <div><b>K · Key</b><span>8 × 128</span><small>Keep 2 KiB</small></div>
+              <div><b>V · Value</b><span>8 × 128</span><small>Keep 2 KiB</small></div>
+            </div>
+            <figcaption>Three learned projections of the same input. The keys and values enter the cache. The query is used for the current position.</figcaption>
+          </figure>
+          <p class="note">Check the model configuration. For this example we use 32 layers, 32 query heads, 8 KV heads and a head width of 128. Some models set <code>head_dim</code> explicitly. Use the actual cache data type when computing bytes.</p>
+          <h3>Build one token’s cache from the inside out</h3>
+          <p>Keep the sequence fixed at one token. First count one head, then all the keys in a layer. Add the values and finally repeat across layers.</p>
+          <figure class="experiment" id="zoom">
+            <figcaption><b>What are we counting?</b><span>One token</span></figcaption>
+            <div role="group" class="choices" aria-label="Scope of the count" hidden>
+              <button type="button" aria-pressed="true">1 key</button>
+              <button type="button" aria-pressed="false">8 keys</button>
+              <button type="button" aria-pressed="false">1 layer</button>
+              <button type="button" aria-pressed="false">32 layers</button>
+            </div>
+            <div id="zoom-picture" class="zoom-picture" role="img" aria-label="One key holds 128 numbers" hidden></div>
+            <div class="unit-caption" id="tile-key">One key contains 128 numbers.</div>
+            <div class="answer-line" aria-live="polite" aria-atomic="true"><span id="zoom-calc">128 numbers × 2 bytes</span><strong id="zoom-result">256 bytes</strong></div>
+            <div class="precision" hidden><label for="precision">Cache storage</label>
+              <select id="precision"><option value="2">BF16 · 2 bytes</option><option value="1">FP8 · 1 byte</option></select>
+            </div>
+          </figure>
+          <table>
+            <caption>One token in BF16</caption>
+            <thead><tr><th>Count</th><th>Arithmetic</th><th>Space</th></tr></thead>
+            <tbody>
+              <tr><th>One key</th><td>128 × 2 B</td><td>256 B</td></tr>
+              <tr><th>All keys in one layer</th><td>8 × 256 B</td><td>2 KiB</td></tr>
+              <tr><th>All values in that layer</th><td>8 × 256 B</td><td>2 KiB</td></tr>
+              <tr><th>Keys + values in one layer</th><td>2 KiB + 2 KiB</td><td>4 KiB</td></tr>
+              <tr><th>All 32 layers</th><td>32 × 4 KiB</td><td>128 KiB</td></tr>
+            </tbody>
+          </table>
+          <p>Here is a second way to check the result. Count all the numbers before converting any of them to bytes.</p>
+          <div class="work">
+            <div>2 arrays × 32 layers × 8 KV heads × 128 numbers <b>= 65,536 numbers</b></div>
+            <div>65,536 numbers × 2 bytes per number <b>= 131,072 bytes</b></div>
+            <div>131,072 bytes ÷ 1,024 bytes per KiB <b>= 128 KiB per token</b></div>
+          </div>
+          <p>The first factor of two counts K and V. The second counts bytes per number. Both are included in the final 128 KiB. When you multiply by sequence length later, count each token just once.</p>
+          <details>
+            <summary>Does a 128-dimensional head always mean 128 KiB?</summary>
+            <p>Keep the same 128 numbers in every vector and switch only the cache to FP8. Each number now needs one byte, so 65,536 numbers occupy <strong>64 KiB</strong> before scales and metadata. Or stay with BF16 and use four KV heads instead of eight. That also gives 64 KiB. Both changes leave the head width at 128.</p>
+          </details>
+          <details>
+            <summary>Which units and data types should I use?</summary>
+            <p>1 byte (B) = 8 bits. 1 KiB = 1,024 B. 1 MiB = 1,024 KiB. 1 GiB = 1,024 MiB. 1 TiB = 1,024 GiB. Moving up one unit divides the number by 1,024. Moving down multiplies it by 1,024.</p>
+            <p>FP64 uses 8 bytes per number, FP32 uses 4, BF16 and FP16 use 2, and FP8 and INT8 use 1. A decimal GB contains 1,000,000,000 bytes. A binary GiB contains 1,073,741,824 bytes.</p>
+          </details>
+        </section>
+        <section id="one-request">
+          <div class="kicker">02 &nbsp; / &nbsp; Worked example 1</div>
+          <h2>How much KV memory does a 32,768-token request need?</h2>
+          <p>Each position adds a record of the same size. Multiply the size of one record by the number of <em>cached positions</em>. Include the prompt and any generated tokens already processed by the model. A model’s maximum context length only tells you how far it can go.</p>
+          <div class="work">
+            <div>128 KiB per token × 32,768 tokens <b>= 4,194,304 KiB</b></div>
+            <div>4,194,304 KiB ÷ 1,024 <b>= 4,096 MiB</b></div>
+            <div>4,096 MiB ÷ 1,024 <b>= 4 GiB</b></div>
+          </div>
+          <h3>A shortcut you can do in your head</h3>
+          <p>Eight tokens use 8 × 128 KiB = 1,024 KiB, or 1 MiB. Multiply the token count by 1,024 to get a full GiB. That gives <strong>8,192 tokens per GiB</strong>. A 32,768-token sequence is exactly four such groups.</p>
+          <figure class="ruler">
+            <div aria-hidden="true"><span>1 GiB</span><span>1 GiB</span><span>1 GiB</span><span>1 GiB</span></div>
+            <figcaption>4 equal groups × 8,192 positions = 32,768 positions</figcaption>
+          </figure>
+          <table>
+            <caption>Logical KV storage for a single sequence</caption>
+            <thead><tr><th>Cached tokens</th><th>Size</th><th>Cached tokens</th><th>Size</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>128 KiB</td><td>8,192</td><td>1 GiB</td></tr>
+              <tr><td>2</td><td>256 KiB</td><td>16,384</td><td>2 GiB</td></tr>
+              <tr><td>4</td><td>512 KiB</td><td>32,768</td><td>4 GiB</td></tr>
+              <tr><td>8</td><td>1 MiB</td><td>65,536</td><td>8 GiB</td></tr>
+              <tr><td>16</td><td>2 MiB</td><td>131,072</td><td>16 GiB</td></tr>
+              <tr><td>1,024</td><td>128 MiB</td><td>262,144</td><td>32 GiB</td></tr>
+              <tr><td>4,096</td><td>512 MiB</td><td>1,048,576</td><td>128 GiB</td></tr>
+            </tbody>
+          </table>
+          <p class="note">These are storage estimates for full attention. The last rows extrapolate the arithmetic beyond some models’ supported context lengths. A sliding window, compressed cache or sharding across GPUs changes the budget.</p>
+        </section>
+        <section id="capacity">
+          <div class="kicker">03 &nbsp; / &nbsp; Worked example 2</div>
+          <h2>How many 4,096-token requests fit in 24 GiB?</h2>
+          <p>The number 4,096 appears twice in this lesson. Earlier it counted features at one position. Here it counts positions in a request.</p>
+          <p>Suppose 24 GiB is available exclusively for KV data after setting aside space for weights and other work. Each request holds its own copy of its history. First calculate what one request costs. Then divide the budget by that cost.</p>
+          <div class="work">
+            <div>4,096 tokens × 128 KiB per token <b>= 524,288 KiB</b></div>
+            <div>524,288 KiB ÷ 1,024 <b>= 512 MiB per request</b></div>
+            <div>24 GiB × 1,024 MiB per GiB <b>= 24,576 MiB</b></div>
+            <div>24,576 MiB ÷ 512 MiB per request <b>= 48 requests</b></div>
+          </div>
+          <p>Or use the shortcut. A 4,096-token request is half of 8,192 tokens, so it takes half a GiB. Each GiB holds two requests. Twenty-four GiB holds 48.</p>
+          <figure class="experiment" id="packing">
+            <figcaption><b>Fit requests into 24 GiB</b><span>128 KiB per token</span></figcaption>
+            <div class="unit-caption">Cached tokens per request</div>
+            <div class="choices" role="group" aria-label="Tokens per request" hidden>
+              <button type="button" aria-pressed="true">4,096</button><button type="button" aria-pressed="false">8,192</button>
+              <button type="button" aria-pressed="false">16,384</button><button type="button" aria-pressed="false">32,768</button>
+            </div>
+            <div class="answer-line" aria-live="polite" aria-atomic="true"><span id="single-cost">512 MiB per request</span><strong id="pack-total">48 requests</strong></div>
+            <div id="pack-grid" class="pack-grid" role="img" aria-label="Six rows of eight requests each"><span aria-hidden="true">1</span><span aria-hidden="true">2</span><span aria-hidden="true">3</span><span aria-hidden="true">4</span><span aria-hidden="true">5</span><span aria-hidden="true">6</span><span aria-hidden="true">7</span><span aria-hidden="true">8</span><span aria-hidden="true">9</span><span aria-hidden="true">10</span><span aria-hidden="true">11</span><span aria-hidden="true">12</span><span aria-hidden="true">13</span><span aria-hidden="true">14</span><span aria-hidden="true">15</span><span aria-hidden="true">16</span><span aria-hidden="true">17</span><span aria-hidden="true">18</span><span aria-hidden="true">19</span><span aria-hidden="true">20</span><span aria-hidden="true">21</span><span aria-hidden="true">22</span><span aria-hidden="true">23</span><span aria-hidden="true">24</span><span aria-hidden="true">25</span><span aria-hidden="true">26</span><span aria-hidden="true">27</span><span aria-hidden="true">28</span><span aria-hidden="true">29</span><span aria-hidden="true">30</span><span aria-hidden="true">31</span><span aria-hidden="true">32</span><span aria-hidden="true">33</span><span aria-hidden="true">34</span><span aria-hidden="true">35</span><span aria-hidden="true">36</span><span aria-hidden="true">37</span><span aria-hidden="true">38</span><span aria-hidden="true">39</span><span aria-hidden="true">40</span><span aria-hidden="true">41</span><span aria-hidden="true">42</span><span aria-hidden="true">43</span><span aria-hidden="true">44</span><span aria-hidden="true">45</span><span aria-hidden="true">46</span><span aria-hidden="true">47</span><span aria-hidden="true">48</span></div>
+            <div class="unit-caption">Each row holds 4 GiB. Each numbered block is one request.</div>
+          </figure>
+          <h3>What happens one step later?</h3>
+          <p>All 48 requests fit exactly. Now let each one process one more token. That single step adds <strong>48 × 128 KiB = 6,144 KiB = 6 MiB</strong> of logical KV data. There is no room for that growth in the original budget.</p>
+          <p>If every request needs space for 1,024 more positions, reserve 4,096 + 1,024 = 5,120 positions per request.</p>
+          <div class="work">
+            <div>5,120 × 128 KiB ÷ 1,024 <b>= 640 MiB per request</b></div>
+            <div>24,576 ÷ 640 <b>= 38.4</b></div>
+            <div>Round down to whole requests <b>38 requests</b></div>
+          </div>
+          <p>Check the boundary. At 38 requests the cache uses 24,320 MiB, leaving 256 MiB. A 39th would need 640 MiB. Reserving 4,096 extra positions instead brings each request to 8,192 tokens, or 1 GiB, leaving space for 24 requests.</p>
+          <p class="note">These limits describe simultaneous storage. A serving engine may allocate whole pages, leave unused slots, share prefixes, or move data off the GPU. Reserving output space and meeting latency targets can lower practical concurrency. See the <a href="../#notes/paged">PagedAttention example</a> for the difference between positions and allocated pages.</p>
+        </section>
+        <section id="attention">
+          <div class="kicker">04 &nbsp; / &nbsp; Worked example 3</div>
+          <h2>Why keep K and V but let Q go?</h2>
+          <p>Think of a library search. Your <strong>query</strong> describes what you want now. The books’ <strong>keys</strong> are catalog entries you can compare with that query. Their <strong>values</strong> are the information you take away. Tomorrow’s search can reuse the catalog and the books with a different question.</p>
+          <p>At a position with input vector <em>x</em>, the layer uses three learned projections, <em>q = xW<sub>Q</sub></em>, <em>k = xW<sub>K</sub></em> and <em>v = xW<sub>V</sub></em>. For one head at position <em>t</em>, the attention calculation uses the current query and the keys and values at positions 1 through <em>t</em>.</p>
+          <div class="math" aria-label="Attention at position t equals softmax of the current query times all visible keys transposed, divided by the square root of the key dimension, times all visible values.">
+            <span>Attention<sub>t</sub> =</span> <span>softmax( q<sub>t</sub> K<sub>1…t</sub><sup>T</sup> / √d<sub>k</sub> )</span> <span>V<sub>1…t</sub></span>
+          </div>
+          <figure class="pipeline">
+            <div><b>1 · Match</b><span>Query × each key</span><small>Sum the products of corresponding numbers.</small></div>
+            <div><b>2 · Weight</b><span>Scale, then softmax</span><small>Divide by √128 here. Softmax gives weights that sum to one.</small></div>
+            <div><b>3 · Read</b><span>Weights × values</span><small>Multiply each value by its weight and add the results.</small></div>
+          </figure>
+          <h3>Watch the query change</h3>
+          <p>For this demonstration, treat “Mia”, “likes” and “apples” as three tokens and process them in order. Real tokenization can differ. During prompt prefill a model can process many positions together. The same causal rule applies.</p>
+          <figure class="experiment" id="kv-reuse">
+            <figcaption>One attention head in one layer</figcaption>
+            <div class="reuse-steps" role="group" aria-label="Position being processed" hidden>
+              <button type="button" aria-pressed="false">Step 1</button>
+              <button type="button" aria-pressed="true">Step 2</button>
+              <button type="button" aria-pressed="false">Step 3</button>
+            </div>
+            <table aria-label="Query, key and value at each position">
+              <thead>
+                <tr><th scope="col">Token</th><th scope="col">Mia</th><th scope="col" aria-current="step">likes</th><th scope="col">apples</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Query</th>
+                  <td data-state="done"><b>Q₁</b> done</td>
+                  <td data-state="active"><b>Q₂</b> active</td>
+                  <td data-state="future"><b>—</b> future</td>
+                </tr>
+                <tr>
+                  <th scope="row">Key</th>
+                  <td data-state="reused"><b>K₁</b> reused</td>
+                  <td data-state="new"><b>K₂</b> new</td>
+                  <td data-state="future"><b>—</b> future</td>
+                </tr>
+                <tr>
+                  <th scope="row">Value</th>
+                  <td data-state="reused"><b>V₁</b> reused</td>
+                  <td data-state="new"><b>V₂</b> new</td>
+                  <td data-state="future"><b>—</b> future</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="reuse-result" aria-live="polite" aria-atomic="true">
+              <div data-read>At “likes”, Q₂ scores K₁ and K₂. The resulting weights tell the head how much of V₁ and V₂ to use.</div>
+              <div class="reuse-total"><span>KV across all 32 layers</span><strong data-kib>2 × 128 KiB = 256 KiB</strong></div>
+            </div>
+          </figure>
+          <p>When the model reaches “apples”, it needs the current Q₃ and all three key–value pairs. Q₂ already did its job at “likes”. Because causal attention hides future positions, adding “apples” cannot change the earlier keys or values. That is why the model can reuse them.</p>
+          <h3>Calculate one output by hand</h3>
+          <p>Look at just one coordinate of each value vector. Suppose those coordinates are 10, 20 and 30. For illustration, let the first query we inspect give weights of 0.1, 0.2 and 0.7. A fourth position then arrives with value coordinate 40 and a new query.</p>
+          <table>
+            <caption>Illustrative weights after softmax</caption>
+            <thead><tr><th>Position</th><th>Value</th><th>Q₃ weight</th><th>Q₄ weight</th></tr></thead>
+            <tbody><tr><td>1</td><td>10</td><td>10%</td><td>40%</td></tr>
+              <tr><td>2</td><td>20</td><td>20%</td><td>30%</td></tr>
+              <tr><td>3</td><td>30</td><td>70%</td><td>20%</td></tr>
+              <tr><td>4</td><td>40</td><td>Hidden</td><td>10%</td></tr>
+            </tbody>
+          </table>
+          <div class="work">
+            <div>Q₃ &nbsp;·&nbsp; 0.1 × 10 + 0.2 × 20 + 0.7 × 30 <b>= 1 + 4 + 21 = 26</b></div>
+            <div>Q₄ &nbsp;·&nbsp; 0.4 × 10 + 0.3 × 20 + 0.2 × 30 + 0.1 × 40 <b>= 4 + 6 + 6 + 4 = 20</b></div>
+          </div>
+          <p>The earlier values stayed the same. Their weights changed because Q₄ matched the keys differently. Repeat that weighted sum for every coordinate to obtain the whole head output.</p>
+          <p class="takeaway"><strong>One-sentence check.</strong> Each new position brings its own query, uses stored keys to decide where to look, and reads stored values, so future decoding steps have no use for past queries.</p>
+        </section>
+        <section id="bandwidth">
+          <div class="kicker">05 &nbsp; / &nbsp; From storage to traffic</div>
+          <h2>How often does the GPU read those bytes?</h2>
+          <p>High-bandwidth memory (HBM) has two limits to watch. Capacity is the amount of data it can hold. Bandwidth is the amount of data it can move in a second. Tensor Core throughput measures how fast the GPU performs supported matrix operations.</p>
+          <figure class="hbm">
+            <b>GPU memory</b>
+            <dl><div><dt>Weights</dt><dd>Parameters shared across requests</dd></div>
+              <div><dt>KV cache</dt><dd>History retained for live sequences</dd></div>
+              <div><dt>Activations</dt><dd>Intermediate results of the current computation</dd></div>
+              <div><dt>Workspace</dt><dd>Temporary storage used by kernels and the runtime</dd></div>
+            </dl>
+            <figcaption>Memory categories, shown without a size scale. Only the KV allocation enters the 24 GiB example.</figcaption>
+          </figure>
+          <p>For independent sequences of the same length, multiply the single-request footprint by the number of live sequences.</p>
+          <table class="scale">
+            <caption>Total KV cache in GiB, with no prefix sharing</caption>
+            <thead><tr><th>Requests</th><th>4K</th><th>8K</th><th>32K</th><th>128K</th></tr></thead>
+            <tbody>
+              <tr><th>1</th><td>0.5</td><td>1</td><td>4</td><td>16</td></tr>
+              <tr><th>8</th><td>4</td><td>8</td><td>32</td><td>128</td></tr>
+              <tr><th>16</th><td>8</td><td>16</td><td>64</td><td>256</td></tr>
+              <tr><th>32</th><td>16</td><td>32</td><td>128</td><td>512</td></tr>
+              <tr><th>64</th><td>32</td><td>64</td><td>256</td><td>1,024</td></tr>
+              <tr><th>128</th><td>64</td><td>128</td><td>512</td><td>2,048</td></tr>
+            </tbody>
+          </table>
+          <h3>Estimate the read rate near 32K</h3>
+          <p>A single 32K request holds 4 GiB. Assume each decode step reads that history once. Approximate its size as constant over a short interval. If each sequence advances at 50 tokens per second, the logical traffic is substantial.</p>
+          <div class="work">
+            <div>4 GiB per step × 50 steps per second <b>= 200 GiB/s per request</b></div>
+            <div>10 requests × 200 GiB/s <b>= 2,000 GiB/s</b></div>
+            <div>2,000 GiB/s ÷ 1,024 <b>≈ 1.95 TiB/s</b></div>
+          </div>
+          <p>Those ten requests need 40 GiB of KV space, so this is a separate scenario from the 24 GiB budget. The rate is a logical estimate. Measured HBM traffic depends on reuse in on-chip caches, the kernel, memory layout and other reads and writes. Model weights also consume bandwidth.</p>
+        </section>
+        <section id="practice">
+          <div class="kicker">06 &nbsp; / &nbsp; Practice</div>
+          <h2>Try three variations</h2>
+          <p>Start with the original BF16 example for each question. Work out the answer before opening each solution.</p>
+          <details><summary>1. How much KV space do 16,384 cached tokens take?</summary>
+            <p>One GiB holds 8,192 tokens. Divide 16,384 by 8,192 to get <strong>2 GiB</strong>. Check in bytes by multiplying 16,384 × 128 KiB = 2,097,152 KiB. Divide by 1,024 twice to reach the same answer.</p>
+          </details>
+          <details><summary>2. An 80 GiB GPU reserves 20 GiB for other uses. How many 8,192-token requests fit?</summary>
+            <p>80 − 20 = 60 GiB for KV. Each request needs 8,192 × 128 KiB = 1,048,576 KiB = 1 GiB. Dividing 60 GiB by 1 GiB per request gives <strong>60 requests</strong> before extra headroom.</p>
+          </details>
+          <details><summary>3. With an FP8 cache, how many 4,096-token requests fit in 24 GiB?</summary>
+            <p>FP8 takes 1 byte per number. The count stays at 65,536 numbers per position, so each token takes 64 KiB. One request takes 4,096 × 64 KiB ÷ 1,024 = 256 MiB. The budget is 24 × 1,024 = 24,576 MiB. Divide by 256 MiB to get <strong>96 requests</strong>, ignoring quantization scales and allocation overhead.</p>
+          </details>
+          <h3>Three formulas to keep</h3>
+          <div class="work formulas">
+            <div><b>Bytes per token</b>2 × layers × KV heads × head width × bytes per number</div>
+            <div><b>Bytes per request</b>Bytes per token × cached positions</div>
+            <div><b>Equal-length requests that fit</b>Round down (KV bytes available ÷ bytes per request)</div>
+          </div>
+          <p>To reproduce the 48-request case in the <a href="../#lab/kv">workspace calculator</a>, set 4,096 tokens, 48 requests, 24 GiB and zero shared prefix. Keep 32 layers, eight KV heads, a width of 128 and BF16. Try changing just one setting.</p>
+        </section>
+        <section id="reading">
+          <div class="kicker">07 &nbsp; / &nbsp; Further reading</div>
+          <h2>Check the model and the serving assumptions</h2>
+          <ul>
+            <li><a href="https://huggingface.co/docs/transformers/model_doc/llama#transformers.LlamaConfig">Llama configuration</a> explains hidden width, query heads, KV heads and the head dimension.</li>
+            <li><a href="https://huggingface.co/docs/transformers/en/cache_explanation">How caching works</a> traces one decoding step and the per-layer tensors.</li>
+            <li><a href="https://arxiv.org/abs/2305.13245">Grouped-query attention</a> explains how multiple query heads share keys and values.</li>
+            <li><a href="https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/">NVIDIA’s inference optimization guide</a> covers KV sizing and bandwidth during decode.</li>
+            <li><a href="https://arxiv.org/abs/2309.06180">PagedAttention</a> explains how the serving engine assigns physical memory to sequences.</li>
+          </ul>
+          <nav class="sources" aria-label="Continue studying"><a class="button" href="../#lab/kv">Open KV calculator →</a><a href="../#lab/note-kv">Python exercise →</a><a href="../#notes/paged">Next note · PagedAttention →</a></nav>
+        </section>
+      </article>
+    </div>
+  </main>
+  <footer class="wrap"><a href="../#notes/kv">← KV cache per request</a> &nbsp; · &nbsp; <a href="#lesson">Back to top ↑</a></footer>
+</body>
+</html>

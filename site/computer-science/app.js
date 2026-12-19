@@ -61,6 +61,7 @@ function renderLesson(id) {
   $('choose').onchange = e => { location.hash = 'notes/'+e.target.value; };
   $('chapter').innerHTML = `<div class="kicker">Note ${pad(i+1)} / ${order.length}</div>
     <h1>${esc(lesson.title)}</h1><p class="lead">${esc(lesson.subtitle)}</p>
+    ${id==='kv'?'<div class="sources"><a class="button" href="kv-cache/">Work through 128 KiB per token →</a></div>':''}
     <p>${esc(lesson.concept)}</p>
     <div class="sources">${src(lesson.refs)}</div>
     <a class="practice button" href="#lab/note-${id}">Practice in Labs →</a>
@@ -637,6 +638,7 @@ let reports=[];
 function entry(label,title,url,terms=''){
   catalog.push({label,title,url,text:[title,label,terms].join(' ').toLowerCase()});
 }
+entry('Systems tutorial','Why one token takes 128 KiB of KV cache','kv-cache/','128 KiB 4096 32768 32K 24 GiB 48 requests KV heads head dimension GQA BF16 FP8 query key value attention QKV bandwidth');
 entry('Labs','KV cache calculator','#lab/kv','prefill memory transfer');
 entry('Labs','Warp access simulator','#lab/warp','memory stride sectors');
 entry('Computer Systems','Modern GPU Programming for ML Systems','#notes/gpu','mlc');
