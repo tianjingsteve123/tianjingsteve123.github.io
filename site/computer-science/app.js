@@ -280,8 +280,8 @@ function dailyHTML(data) {
   return lead+`<div class="brief-grid">
     <nav class="projects" aria-label="Projects in this issue">
       <div class="brief-count"><b>${total} ${total===1?'update':'updates'}</b>${cutoff}</div>
-      ${groups.map(({project,articles})=>`<a href="#daily/${day}/${projectSlug(project)}"${project==='InferenceX'?' aria-label="InferenceX (formerly InferenceMAX)"':''}>
-        ${esc(project)}<span aria-hidden="true">${pad(articles.length)}</span></a>`).join('')}
+      ${groups.map(({project,articles})=>`<a href="#daily/${day}/${projectSlug(project)}">
+        ${esc(project)} <span>${pad(articles.length)}<span class="visually-hidden"> ${articles.length===1?'update':'updates'}</span></span></a>`).join('')}
     </nav>
     <div class="columns">${groups.map(({project,articles})=>{
       const id=projectSlug(project);
