@@ -32,6 +32,21 @@
       }
     },
     {
+      "date": "2026-12-18",
+      "object_id": "bionemo-repo-digital-biology-examples",
+      "title": "NVIDIA Digital Biology examples: what was timed?",
+      "objective": "Two examples can report time per request while starting their clocks at different points. A cold start may include model loading; a warm request need not.",
+      "estimated_minutes": 15,
+      "pillar": "Models",
+      "source_url": "https://github.com/NVIDIA/digital-biology-examples",
+      "content_sha256": "611857d8ce39a7cae40988afc0368c8be04c731fb91109ef0e6015e149d37f79",
+      "approval_status": "approved",
+      "href": "lessons/2026-12-18-611857d8ce39a7ca.html",
+      "companions": {
+        "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
+      }
+    },
+    {
       "date": "2026-12-17",
       "object_id": "bionemo-repo-recipes-platform",
       "title": "BioNeMo Recipes: where does the model end?",

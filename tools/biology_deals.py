@@ -9,6 +9,14 @@ BASE = "/digital-biology/deals/"
 ANATOMY = {"target": "Target & pathway", "epitope": "Epitope", "scaffold": "Scaffold",
            "binder": "Binder", "format": "Format choices"}
 TOOLS = {"rfd4": "RFD4 design", "md": "Molecular dynamics", "rosalind": "Rosalind-style review"}
+TRANSACTIONS = {"bd": "BD & licensing", "acquisition": "M&A", "venture": "VC financing", "financing": "Other financing"}
+COURSE_LENSES = {
+    "function": ("Binding → biological function", "/digital-biology/course/receptor-ligand/", "What has been measured, and what still needs functional or clinical evidence?"),
+    "learning": ("Design → experiment → learning", "/digital-biology/course/techbio-economics/", "Does the next experiment improve a candidate, a predictor or the decision policy?"),
+    "capital": ("Capital → the next evidence gate", "/digital-biology/course/techbio-economics/", "Which constraint does the money relieve: cash, computation, laboratory capacity or time?"),
+}
+FUNDING = {"round": "Round", "lead_investors": "Lead investors", "financing_status": "Financing status",
+           "amount_raised": "Round amount", "valuation": "Valuation", "use_of_proceeds": "Use of proceeds"}
 
 
 def require_strings(data, fields):
@@ -34,6 +42,17 @@ def load_deals(folder):
             if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", row["id"]) or row["id"] in ids:
                 raise ValueError("Invalid or duplicate deal anchor")
             ids.add(row["id"])
+            if issue.get("editorial_version", 1) >= 2:
+                if row.get("transaction_type") not in TRANSACTIONS:
+                    raise ValueError("Classify BD, M&A, venture and other financing separately")
+                lens = row.get("course_lens", {})
+                if lens.get("focus") not in COURSE_LENSES:
+                    raise ValueError("Missing source-grounded course lens")
+                require_strings(lens, ["evidence_gate", "capital_question"])
+                if row["transaction_type"] == "venture":
+                    require_strings(row.get("funding", {}), FUNDING)
+            elif row.get("transaction_type") and row["transaction_type"] not in TRANSACTIONS:
+                raise ValueError("Unknown transaction type")
             if date.fromisoformat(row["event_date"]) > day:
                 raise ValueError("Future announcement")
             require_strings(row["anatomy"], ANATOMY)
@@ -71,11 +90,23 @@ def article(row, index, day):
     refs = "".join(f'<a href="{esc(url)}" rel="noreferrer">{esc(label)}</a>'
                    for label, url in row["references"])
     key = row["id"]
+    transaction = TRANSACTIONS.get(row.get("transaction_type"))
+    transaction_label = esc(transaction) + " / " if transaction else ""
+    funding = ('<section class="funding"><h3>Financing terms</h3>' + definitions(FUNDING, row["funding"]) + '</section>') if row.get("funding") else ""
+    lens = row.get("course_lens")
+    course = ""
+    if lens:
+        title, url, _ = COURSE_LENSES[lens["focus"]]
+        course = (f'<section class="course-lens" aria-labelledby="{key}-lens"><h3 id="{key}-lens">Course lens: {esc(title)}</h3>'
+                  f'<p><strong>Evidence gate.</strong> {esc(lens["evidence_gate"])}</p>'
+                  f'<p><strong>Capital decision.</strong> {esc(lens["capital_question"])}</p>'
+                  f'<a href="{url}">Study this mechanism in the illustrated course →</a></section>')
     return f'''<article class="deal" id="{key}" aria-labelledby="{key}-title" tabindex="-1">
-<header><div class="deal-label">{index:02d} / {esc(row["parties"])}</div>
+<header><div class="deal-label">{index:02d} / {transaction_label}{esc(row["parties"])}</div>
 <h2 id="{key}-title">{esc(row["title"])}</h2>
 <div class="deal-meta">{esc(row["status"])} · {time_label(row["event_date"])} · {esc(row["amount"])}</div></header>
 <p>{esc(row["terms"])}</p>
+{funding}
 <h3>Why this deal</h3><p>{esc(row["rationale"])}</p>
 <h3>Competition</h3><p>{esc(row["competition"])}</p>
 <section class="anatomy" aria-labelledby="{key}-anatomy"><h3 id="{key}-anatomy">Molecular anatomy</h3>{definitions(ANATOMY, row["anatomy"])}</section>
@@ -83,6 +114,7 @@ def article(row, index, day):
 <h3 id="{key}-tools">Where computation helps</h3>{definitions(TOOLS, row["tools"])}</section>
 <div class="decision"><p><strong>What could go wrong?</strong> {esc(row["risk"])}</p>
 <p><strong>What to watch</strong> {esc(row["watch"])}</p></div>
+{course}
 <div class="deal-refs"><h3>References</h3><div class="refs">{refs}</div></div>
 <div class="case-actions"><a class="return-deals" href="#deal-list">Back to deals ↑</a>
 <a rel="bookmark" href="{BASE}{day}/#{key}">Permanent link</a></div>
@@ -92,15 +124,34 @@ def article(row, index, day):
 def brief(issue, previous):
     rows = issue["cases"]
     items = "".join(f'''<li><a href="#{row['id']}"><span>{i:02d}</span>
-<div><strong>{esc(row["parties"])}</strong><small>{esc(row["status"])}</small></div></a></li>'''
+<div><strong>{esc(row["parties"])}</strong><small>{(esc(TRANSACTIONS[row['transaction_type']]) + ' · ') if row.get('transaction_type') else ''}{esc(row["status"])}</small></div></a></li>'''
                     for i, row in enumerate(rows, 1))
     articles = "".join(article(row, i, issue["date"]) for i, row in enumerate(rows, 1))
     cutoff = datetime.fromisoformat(issue["cutoff"])
+    modern = issue.get("editorial_version", 1) >= 2
+    cadence = "Daily BD & VC deals" if modern else "Daily deals"
+    checked = "checked " if modern else ""
+    scope = ("Announcement dates belong to each event. Round size, valuation, upfront cash and potential milestones are different quantities. Tool use is attributed only when disclosed."
+             if modern else "I consider where RFD4, molecular dynamics and a Rosalind-style review could help. The companies’ use of these tools is unconfirmed.")
+    collection_note = ('<p>The daily review includes BD agreements, licenses, acquisitions and venture financings. It retains older dates when no new event is verified. Company-reported platform scale is not an independent measure of clinical success; undisclosed valuations, capital efficiency and causal advantages remain unknown.</p>' if modern else '')
+    coverage = ""
+    if modern:
+        counts = []
+        for key, label in TRANSACTIONS.items():
+            subset = [row for row in rows if row["transaction_type"] == key]
+            if subset:
+                counts.append(f'<a href="#{subset[0]["id"]}"><strong>{len(subset)}</strong> {label}</a>')
+        lenses = "".join(f'<a href="{url}"><strong>{esc(title)}</strong><span>{esc(question)}</span></a>' for title, url, question in COURSE_LENSES.values())
+        coverage = ('<div class="deal-types" aria-label="Transaction types in this edition">' + "".join(counts) + '</div>'
+                    '<section class="course-reading" aria-labelledby="course-reading-title"><h2 id="course-reading-title">Read the deal through the science</h2>'
+                    '<p>Use the course to separate a binding claim, a learning system and the evidence a financing or partnership can buy.</p>'
+                    f'<div class="deal-lenses">{lenses}</div></section>')
     return f'''<header class="deal-mast">
-<div class="deal-dateline"><span>Daily deals</span> {time_label(issue["date"])} · {cutoff:%H:%M} Shanghai</div>
+<div class="deal-dateline"><span>{cadence}</span> {time_label(issue["date"])} · {checked}{cutoff:%H:%M} Shanghai</div>
 <h1>{esc(issue["headline"])}</h1><p>{esc(issue["summary"])}</p>
-<p class="scope">I consider where RFD4, molecular dynamics and a Rosalind-style review could help. The companies’ use of these tools is unconfirmed.</p>
+<p class="scope">{scope}</p>
 </header>
+{coverage}
 <div class="deal-layout" id="deal-list" tabindex="-1">
 <aside id="deal-index" tabindex="-1"><nav aria-label="Deals in this edition">
 <h2>In this brief</h2><ol>{items}</ol></nav>
@@ -113,6 +164,7 @@ def brief(issue, previous):
 <a href="https://docs.openmm.org/latest/userguide/theory/01_introduction.html">Molecular dynamics (MD)</a> models motion under physical assumptions.
 A research environment such as <a href="https://developers.openai.com/blog/rosalind-workbench">OpenAI’s Rosalind Workbench</a> can connect documents, analyses and their provenance.</p>
 <p>Announcement dates follow each issuer. No molecule was designed or simulated for this brief. The independent <a href="/digital-biology/workspace/#rfd4">RFD4 runs</a> and <a href="/digital-biology/rbfe/">OpenMM study</a> illustrate the methods and their limits.</p>
+{collection_note}
 </section></div></div>'''
 
 
@@ -126,4 +178,4 @@ def publish(editions, site, doc, save):
         page = doc(issue["headline"] + " · Daily deals", issue["summary"], BASE + day + "/", content, section="deals")
         save(site / "deals" / day / "index.html", page)
         if i == 0:
-            save(site / "deals/index.html", page)
+            save(site / "deals/index.html", doc(issue["headline"] + " · Daily BD & VC deals", issue["summary"], BASE, content, section="deals"))

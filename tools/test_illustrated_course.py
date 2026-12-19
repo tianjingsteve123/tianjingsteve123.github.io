@@ -1,0 +1,145 @@
+"""Guard publication against partial staging, stale figures and stale aliases."""
+from copy import deepcopy
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import illustrated_course as course
+
+
+class IllustratedCoursePublicationTests(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        base = Path(self.temporary.name)
+        self.repo = base / "repo"
+        self.site = self.repo / "site/digital-biology"
+        self.destination = self.site / "course"
+        self.source = base / "source"
+        self.export = base / "export"
+        self.assets = self.source / "course/assets/research/section-figures"
+        self.assets.mkdir(parents=True)
+        (self.destination / "lessons").mkdir(parents=True)
+        (self.export / "lessons").mkdir(parents=True)
+        (self.repo / "editorial/digital-biology").mkdir(parents=True)
+        self.patches = [patch.object(course, "ROOT", self.repo), patch.object(course, "SITE", self.site)]
+        for item in self.patches:
+            item.start()
+            self.addCleanup(item.stop)
+
+        entries = []
+        for index, (slug, filename, field, _, _) in enumerate(course.CHAPTERS):
+            identity = "receptor-03" if index == 0 else "economics-01"
+            fragment = (f'<figure class="course-section-figure" data-figure-id="{identity}">'
+                        '<svg viewBox="0 0 320 200"><text x="10" y="20">'
+                        f'{identity}</text></svg></figure>')
+            data = fragment.encode("utf-8")
+            (self.assets / (identity + ".html")).write_bytes(data)
+            entries.append({"id": identity, "file": identity + ".html", "field": field,
+                            "sha256": course.digest(data)})
+            chapter = '<html><head></head><body><header>Course</header>' + fragment + '</body></html>'
+            (self.source / "course" / filename).write_text(chapter)
+            (self.destination / slug).mkdir()
+            (self.destination / slug / "index.html").write_text("Previously staged chapter")
+        (self.assets / "manifest.json").write_text(json.dumps({"figures": entries}))
+
+        self.old_body = b"<!doctype html><html><body>Approved earlier lesson</body></html>"
+        self.old = self.lesson("2026-12-18", self.old_body)
+        (self.destination / self.old["href"]).write_bytes(self.old_body)
+        (self.export / self.old["href"]).write_bytes(self.old_body)
+        self.manifest = {"schema_version": "digital-bio-public-course.v1",
+                         "current": self.old, "lessons": [self.old]}
+        (self.destination / "current.json").write_text(json.dumps(self.manifest))
+        (self.destination / "index.html").write_text("Previously staged catalog")
+        (self.destination / "lessons/current.html").write_bytes(self.old_body)
+        (self.export / "index.html").write_text("<html><body>Catalog</body></html>")
+        self.write_export(self.manifest, self.old_body)
+
+    def lesson(self, date, body):
+        sha = course.digest(body)
+        return {"date": date, "object_id": "test-object", "title": "Approved lesson",
+                "approval_status": "approved", "content_sha256": sha,
+                "href": f"lessons/{date}-{sha[:16]}.html"}
+
+    def write_export(self, manifest, alias):
+        (self.export / "current.json").write_text(json.dumps(manifest))
+        (self.export / "lessons/current.html").write_bytes(alias)
+
+    def snapshot(self):
+        return {str(path.relative_to(self.repo)): path.read_bytes() if path.is_file() else None
+                for path in self.repo.rglob("*")}
+
+    def test_history_rejection_leaves_all_staged_artifacts_unchanged(self):
+        changed = deepcopy(self.manifest)
+        changed["lessons"][0]["title"] = "Rewritten historical title"
+        self.write_export(changed, self.old_body)
+        before = self.snapshot()
+        with self.assertRaisesRegex(ValueError, "replace published course history"):
+            course.sync(self.source, self.export)
+        self.assertEqual(self.snapshot(), before)
+
+    def test_same_count_stale_figure_rejection_does_not_stage_first_chapter(self):
+        filename = course.CHAPTERS[1][1]
+        path = self.source / "course" / filename
+        original = path.read_text()
+        stale = original.replace('>economics-01</text>', '>outdated content</text>')
+        self.assertNotEqual(stale, original)
+        self.assertEqual(stale.count('class="course-section-figure"'), 1)
+        path.write_text(stale)
+        before = self.snapshot()
+        with self.assertRaisesRegex(ValueError, "stale or missing figure"):
+            course.sync(self.source, self.export)
+        self.assertEqual(self.snapshot(), before)
+
+    def test_new_approved_current_updates_alias_and_preserves_history(self):
+        body = b"<!doctype html><html><body>Approved new lesson</body></html>"
+        new = self.lesson("2026-12-19", body)
+        (self.export / new["href"]).write_bytes(body)
+        manifest = {"schema_version": "digital-bio-public-course.v1",
+                    "current": new, "lessons": [new, self.old]}
+        self.write_export(manifest, body)
+        report = course.sync(self.source, self.export)
+        self.assertEqual(report["lesson_history"], 2)
+        self.assertEqual((self.destination / "lessons/current.html").read_bytes(), body)
+        self.assertEqual((self.destination / new["href"]).read_bytes(), body)
+        self.assertEqual((self.destination / self.old["href"]).read_bytes(), self.old_body)
+        self.assertEqual(json.loads((self.destination / "current.json").read_text()), manifest)
+
+    def test_stale_current_alias_rejects_candidate_without_writes(self):
+        body = b"<!doctype html><html><body>Approved next lesson</body></html>"
+        new = self.lesson("2026-12-19", body)
+        (self.export / new["href"]).write_bytes(body)
+        manifest = {"schema_version": "digital-bio-public-course.v1",
+                    "current": new, "lessons": [new, self.old]}
+        self.write_export(manifest, self.old_body)
+        before = self.snapshot()
+        with self.assertRaisesRegex(ValueError, "alias does not match"):
+            course.sync(self.source, self.export)
+        self.assertEqual(self.snapshot(), before)
+
+    def test_existing_catalog_bookmark_contract_is_preserved(self):
+        self.write_export(self.manifest, course.CATALOG_BOOKMARK)
+        course.sync(self.source, self.export)
+        self.assertEqual((self.destination / "lessons/current.html").read_bytes(), course.CATALOG_BOOKMARK)
+        self.assertEqual((self.destination / self.old["href"]).read_bytes(), self.old_body)
+        self.assertEqual(json.loads((self.destination / "current.json").read_text()), self.manifest)
+
+    def test_malformed_or_foreign_bookmark_rejects_without_writes(self):
+        aliases = (
+            course.CATALOG_BOOKMARK.replace(b"../", b"https://foreign.invalid/"),
+            course.CATALOG_BOOKMARK.replace(b'content="0;url=../"', b'content="broken"'),
+            b"<html><body>Unapproved arbitrary alias</body></html>",
+        )
+        for alias in aliases:
+            with self.subTest(alias=alias):
+                self.write_export(self.manifest, alias)
+                before = self.snapshot()
+                with self.assertRaisesRegex(ValueError, "alias does not match"):
+                    course.sync(self.source, self.export)
+                self.assertEqual(self.snapshot(), before)
+
+
+if __name__ == "__main__":
+    unittest.main()

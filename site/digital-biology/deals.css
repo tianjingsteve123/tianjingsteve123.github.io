@@ -4,6 +4,24 @@
   display:block;color:var(--leaf);font:600 .77rem/1.55 var(--mono);letter-spacing:.07em;text-transform:uppercase
 }
 .deal-mast .scope {color:var(--sub);font-size:.94rem;max-width:84ch;margin-top:.7rem}
+.deal-types{display:flex;flex-wrap:wrap;gap:.6rem 1.7rem;padding:1rem 0;border-bottom:1px solid var(--rule);font-size:.95rem}
+.deal-types a{text-decoration:none;color:var(--leaf);padding:.25rem 0}
+.deal-types a:hover{text-decoration:underline}
+.deal-types strong{font:600 1.05rem var(--mono);margin-right:.25rem}
+.course-reading{padding:1.5rem 0 1.6rem;border-bottom:1px solid var(--ink)}
+.course-reading h2{font:500 clamp(1.4rem,2.1vw,1.8rem)/1.2 var(--serif);margin:0 0 .5rem;letter-spacing:-.025em}
+.course-reading>p{max-width:76ch;color:var(--sub);font-size:.97rem;margin:0 0 1.2rem}
+.deal-lenses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}
+.deal-lenses a{display:block;text-decoration:none;padding-left:1rem;border-left:2px solid #459381;min-width:0}
+.deal-lenses strong{display:block;color:var(--leaf);font-size:1rem;line-height:1.4}
+.deal-lenses span{display:block;font-size:.9rem;line-height:1.5;color:var(--sub);margin-top:.4rem}
+.deal-lenses a:hover strong{text-decoration:underline;text-underline-offset:3px}
+.deal .course-lens{padding:0 0 1.1rem;margin:1.1rem 0;border-bottom:1px solid var(--rule)}
+.deal .course-lens h3{color:var(--leaf)}
+.course-lens p{font-size:.98rem}
+.course-lens>a{display:inline-block;padding:.4rem 0;font-size:.9rem;color:var(--leaf);text-underline-offset:3px}
+.funding{margin:1rem 0}
+.deal .funding h3{color:var(--leaf)}
 .deal-mast {border-bottom:1px solid var(--ink);padding-bottom:1.7rem}
 .deal-mast h1 {max-width:30ch;text-wrap:balance;margin:.6rem 0 1rem}
 .deal-mast p {max-width:72ch;color:#3c544f;font-size:clamp(1rem,1.4vw,1.16rem)}
@@ -58,6 +76,9 @@
   #deal-index li a {padding:.42rem 0}
 }
 @media(max-width:45rem) {
+  .deal-lenses{grid-template-columns:minmax(0,1fr);gap:.9rem}
+  .course-reading{padding:1.2rem 0}
+  .deal-types{gap:.3rem 1rem}
   .deal dl>div {grid-template-columns:minmax(0,1fr);gap:.25rem}
   .deal-mast {padding-bottom:1rem}
   .deal-mast h1 {font-size:1.95rem}
@@ -65,6 +86,6 @@
   .deal-dateline {font-size:.81rem}
   .deal-layout {gap:1rem;padding-top:1rem}
   .deal-copy h2 {text-wrap:pretty}
-  #deal-index small {display:none}
+  #deal-index small {font-size:.8rem}
   .deal-mast .scope {font-size:.9rem}
 }

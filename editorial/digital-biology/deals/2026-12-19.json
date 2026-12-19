@@ -1,8 +1,8 @@
 {
   "date": "2026-12-19",
-  "cutoff": "2026-12-19T09:48:00+08:00",
-  "headline": "Where the money goes after a drug deal",
-  "summary": "Jupiter paid for Vibes in shares. A separate $80 million financing would fund research. Spero’s first-sale milestone will help repay debt. Five December 18 updates lead this brief, followed by ten disclosures from December 16 and 17.",
+  "cutoff": "2026-12-19T14:10:00+08:00",
+  "headline": "BD & VC: which evidence does the capital buy?",
+  "summary": "Two venture rounds—Terray’s $157 million Series C and Airfield’s $285 million Series A—join 15 BD and acquisition updates. The announcements are dated December 16–18; this December 19 review connects their terms to biological evidence, learning systems and capital allocation.",
   "cases": [
     {
       "id": "jupiter-vibes",
@@ -29,12 +29,33 @@
         "rosalind": "A review could reconcile the closing dates and separate FB102 results from VBX-101 projections. It cannot transfer efficacy between drugs."
       },
       "references": [
-        ["Jupiter · SEC merger and financing terms", "https://www.sec.gov/Archives/edgar/data/1679628/000149315226057454/form8-k.htm"],
-        ["Jupiter · VBX-101 timeline", "https://www.sec.gov/Archives/edgar/data/1679628/000149315226057454/ex99-1.htm"],
-        ["PharmAla · rights returned", "https://www.globenewswire.com/news-release/2026/12/18/3424748/0/en/pharmala-announces-termination-of-license-agreement-with-jupiter-neurosciences-and-return-of-u-s-rights-to-ala-002.html"],
-        ["argenx · October readout", "https://argenx.com/news/2026/press-release-3376936.html"],
-        ["FB102 trial design · NCT06982963", "https://clinicaltrials.gov/study/NCT06982963"]
-      ]
+        [
+          "Jupiter · SEC merger and financing terms",
+          "https://www.sec.gov/Archives/edgar/data/1679628/000149315226057454/form8-k.htm"
+        ],
+        [
+          "Jupiter · VBX-101 timeline",
+          "https://www.sec.gov/Archives/edgar/data/1679628/000149315226057454/ex99-1.htm"
+        ],
+        [
+          "PharmAla · rights returned",
+          "https://www.globenewswire.com/news-release/2026/12/18/3424748/0/en/pharmala-announces-termination-of-license-agreement-with-jupiter-neurosciences-and-return-of-u-s-rights-to-ala-002.html"
+        ],
+        [
+          "argenx · October readout",
+          "https://argenx.com/news/2026/press-release-3376936.html"
+        ],
+        [
+          "FB102 trial design · NCT06982963",
+          "https://clinicaltrials.gov/study/NCT06982963"
+        ]
+      ],
+      "transaction_type": "acquisition",
+      "course_lens": {
+        "focus": "function",
+        "evidence_gate": "CD122 binding is one step; the unresolved claim is selective immune-cell function and a tolerable human exposure profile.",
+        "capital_question": "Keep the all-stock acquisition separate from the pending $80 million private placement. Ask which preclinical and clinical gates the new cash is expected to finance."
+      }
     },
     {
       "id": "spero-gsk",
@@ -61,11 +82,29 @@
         "rosalind": "A review can connect the FDA indication with the financing terms. A payment trigger alone cannot confirm receipt of cash."
       },
       "references": [
-        ["Spero · December 18 SEC filing", "https://www.sec.gov/Archives/edgar/data/1701108/000119312526503326/spro-20261218.htm"],
-        ["FDA · approval and comparator", "https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-first-oral-carbapenem-therapy-complicated-urinary-tract-infections"],
-        ["US prescribing information (PDF)", "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/215960Origs000lbl.pdf"],
-        ["PIVOT-PO · NCT06059846", "https://clinicaltrials.gov/study/NCT06059846"]
-      ]
+        [
+          "Spero · December 18 SEC filing",
+          "https://www.sec.gov/Archives/edgar/data/1701108/000119312526503326/spro-20261218.htm"
+        ],
+        [
+          "FDA · approval and comparator",
+          "https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-first-oral-carbapenem-therapy-complicated-urinary-tract-infections"
+        ],
+        [
+          "US prescribing information (PDF)",
+          "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/215960Origs000lbl.pdf"
+        ],
+        [
+          "PIVOT-PO · NCT06059846",
+          "https://clinicaltrials.gov/study/NCT06059846"
+        ]
+      ],
+      "transaction_type": "bd",
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "The first-sale trigger establishes a contractual event, not receipt of cash or a broad clinical advantage beyond the approved indication.",
+        "capital_question": "The milestone is earmarked for debt service. Gross proceeds therefore overstate the cash available for another discovery campaign."
+      }
     },
     {
       "id": "orchid-acino",
@@ -92,11 +131,29 @@
         "rosalind": "A review could compare local labels with the ALLIUM population. Approval dates alone would leave order volumes unknown."
       },
       "references": [
-        ["Orchid · signed amendment (PDF)", "https://archives.nseindia.com/corporate/ORCHPHARMA_18122026172903_Stx_Ltr_Press_release_sd.pdf"],
-        ["EMA · Exblifep", "https://www.ema.europa.eu/en/medicines/human/EPAR/exblifep"],
-        ["ALLIUM · NCT03687255", "https://clinicaltrials.gov/study/NCT03687255"],
-        ["JAMA · randomized trial", "https://pubmed.ncbi.nlm.nih.gov/36194218/"]
-      ]
+        [
+          "Orchid · signed amendment (PDF)",
+          "https://archives.nseindia.com/corporate/ORCHPHARMA_18122026172903_Stx_Ltr_Press_release_sd.pdf"
+        ],
+        [
+          "EMA · Exblifep",
+          "https://www.ema.europa.eu/en/medicines/human/EPAR/exblifep"
+        ],
+        [
+          "ALLIUM · NCT03687255",
+          "https://clinicaltrials.gov/study/NCT03687255"
+        ],
+        [
+          "JAMA · randomized trial",
+          "https://pubmed.ncbi.nlm.nih.gov/36194218/"
+        ]
+      ],
+      "transaction_type": "bd",
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "Regulatory access and hospital demand must be demonstrated market by market; one trial or regional approval cannot fill those gaps.",
+        "capital_question": "Compare the cost of registration, supply and launch with realized orders. The ten-year market estimate is not a contracted payment."
+      }
     },
     {
       "id": "health-hope-clearside",
@@ -123,12 +180,33 @@
         "rosalind": "A review can separate the court closing, integration and trial plan. Only clinical follow-up can establish the burden of repeat injections."
       },
       "references": [
-        ["Health Hope · integration and plans", "https://www.prnewswire.com/news-releases/health-hope-pharma-completes-integration-of-all-of-clearside-biomedicals-core-assets-302971720.html"],
-        ["Delaware court · closing notice (PDF)", "https://document.epiq11.com/document/getdocumentsbydocket/?docketId=1232449&docketNumber=439&projectCode=CLX&source=DM"],
-        ["ODYSSEY · NCT05891548", "https://clinicaltrials.gov/study/NCT05891548"],
-        ["Early CLS-AX study", "https://pubmed.ncbi.nlm.nih.gov/39328827/"],
-        ["FDA · prior use of the device (PDF)", "https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/211950s000lbl.pdf"]
-      ]
+        [
+          "Health Hope · integration and plans",
+          "https://www.prnewswire.com/news-releases/health-hope-pharma-completes-integration-of-all-of-clearside-biomedicals-core-assets-302971720.html"
+        ],
+        [
+          "Delaware court · closing notice (PDF)",
+          "https://document.epiq11.com/document/getdocumentsbydocket/?docketId=1232449&docketNumber=439&projectCode=CLX&source=DM"
+        ],
+        [
+          "ODYSSEY · NCT05891548",
+          "https://clinicaltrials.gov/study/NCT05891548"
+        ],
+        [
+          "Early CLS-AX study",
+          "https://pubmed.ncbi.nlm.nih.gov/39328827/"
+        ],
+        [
+          "FDA · prior use of the device (PDF)",
+          "https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/211950s000lbl.pdf"
+        ]
+      ],
+      "transaction_type": "acquisition",
+      "course_lens": {
+        "focus": "function",
+        "evidence_gate": "Separate receptor pharmacology, local drug release and visual outcomes. Fewer planned injections do not establish fewer rescue treatments.",
+        "capital_question": "The prior asset purchase and current integration are different events. The next resource commitment is to a defined clinical program, not another payment inferred from the announcement."
+      }
     },
     {
       "id": "lupin-biolab",
@@ -155,10 +233,25 @@
         "rosalind": "A workbench could track changes in authorization holders by product. Public filings may never identify every supply arrangement."
       },
       "references": [
-        ["Lupin · exchange filing (PDF)", "https://archives.nseindia.com/corporate/Lupin2_18122026153711_SE_Intimation_with_PR_Sale_of_Subsidiary.pdf"],
-        ["Lupin · plan for Brazil", "https://www.lupin.com/media/press-releases/lupin-enters-into-agreement-with-biolab-and-co-to-divest-brazilian-subsidiary-med-quimica"],
-        ["MedQuímica · portfolio", "https://medquimica.ind.br/en/"]
-      ]
+        [
+          "Lupin · exchange filing (PDF)",
+          "https://archives.nseindia.com/corporate/Lupin2_18122026153711_SE_Intimation_with_PR_Sale_of_Subsidiary.pdf"
+        ],
+        [
+          "Lupin · plan for Brazil",
+          "https://www.lupin.com/media/press-releases/lupin-enters-into-agreement-with-biolab-and-co-to-divest-brazilian-subsidiary-med-quimica"
+        ],
+        [
+          "MedQuímica · portfolio",
+          "https://medquimica.ind.br/en/"
+        ]
+      ],
+      "transaction_type": "acquisition",
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "For this operating-business sale, continuity of product rights, manufacturing and supply is the relevant execution gate.",
+        "capital_question": "Distinguish the $40 million enterprise-value terms and adjustments from immediately available cash; the upfront/deferred split remains unknown."
+      }
     },
     {
       "id": "edison-lilly",
@@ -185,10 +278,25 @@
         "rosalind": "A workbench could let reviewers trace conclusions to sources. A citation can still point to a study that fails to support the claim."
       },
       "references": [
-        ["Edison · Lilly collaboration", "https://edisonscientific.com/news/edison-announces-agreement-with-eli-lilly"],
-        ["Edison · separate Pfizer agreement", "https://edisonscientific.com/news/edison-scientific-announces-agreement-with-pfizer-to-accelerate-research-and-development"],
-        ["Kosmos · research preprint", "https://arxiv.org/abs/2511.02824"]
-      ]
+        [
+          "Edison · Lilly collaboration",
+          "https://edisonscientific.com/news/edison-announces-agreement-with-eli-lilly"
+        ],
+        [
+          "Edison · separate Pfizer agreement",
+          "https://edisonscientific.com/news/edison-scientific-announces-agreement-with-pfizer-to-accelerate-research-and-development"
+        ],
+        [
+          "Kosmos · research preprint",
+          "https://arxiv.org/abs/2511.02824"
+        ]
+      ],
+      "transaction_type": "bd",
+      "course_lens": {
+        "focus": "learning",
+        "evidence_gate": "A useful agent benchmark needs attributable evidence, factual error and total reviewer time on a specified research task. Fluent output alone is not task success.",
+        "capital_question": "Ask whether saved scientific time exceeds agent computation, verification and integration costs. No contract value or cost advantage has been disclosed."
+      }
     },
     {
       "id": "g2gbio-gl-pharma",
@@ -215,11 +323,29 @@
         "rosalind": "A review can separate measurements in healthy volunteers from predicted patient benefits. Adherence requires patient follow-up."
       },
       "references": [
-        ["G2GBIO · Korean DART filing", "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261217900259&dcmNo=11711088&eleId=0&offset=0&length=0&dtd=HTML"],
-        ["Korean trial · NCT06127368", "https://clinicaltrials.gov/study/NCT06127368"],
-        ["Phase 1 pharmacokinetics", "https://pubmed.ncbi.nlm.nih.gov/41471033/"],
-        ["FDA · oral donepezil (PDF)", "https://www.accessdata.fda.gov/drugsatfda_docs/label/2018/020690s042%2C021720s014%2C022568s011lbl.pdf"]
-      ]
+        [
+          "G2GBIO · Korean DART filing",
+          "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261217900259&dcmNo=11711088&eleId=0&offset=0&length=0&dtd=HTML"
+        ],
+        [
+          "Korean trial · NCT06127368",
+          "https://clinicaltrials.gov/study/NCT06127368"
+        ],
+        [
+          "Phase 1 pharmacokinetics",
+          "https://pubmed.ncbi.nlm.nih.gov/41471033/"
+        ],
+        [
+          "FDA · oral donepezil (PDF)",
+          "https://www.accessdata.fda.gov/drugsatfda_docs/label/2018/020690s042%2C021720s014%2C022568s011lbl.pdf"
+        ]
+      ],
+      "transaction_type": "bd",
+      "course_lens": {
+        "focus": "function",
+        "evidence_gate": "A monthly formulation changes exposure. It does not establish better receptor selectivity, tolerability or persistence than an oral regimen.",
+        "capital_question": "Separate the undisclosed upfront from the €92 million contingent ceiling and the post-launch profit split; each funds or rewards a different stage."
+      }
     },
     {
       "id": "basilea-oxford",
@@ -246,10 +372,25 @@
         "rosalind": "An evidence review could track which payments depend on later events. It cannot establish whether the candidate will reach patients."
       },
       "references": [
-        ["Basilea · license terms", "https://www.basilea.com/news/news/basilea-announces-in-licensing-of-a-preclinical-program-for-a-novel-broad-spectrum-antibiotic-from-oxford-drug-design-with-related-funding-by-carb-x"],
-        ["CARB-X · funding and target", "https://carb-x.org/carb-x-news/carb-x-supports-basileas-novel-antibiotic-to-treat-multidrug-resistant-infections/"],
-        ["EMA · cefiderocol", "https://www.ema.europa.eu/en/medicines/human/EPAR/fetcroja"]
-      ]
+        [
+          "Basilea · license terms",
+          "https://www.basilea.com/news/news/basilea-announces-in-licensing-of-a-preclinical-program-for-a-novel-broad-spectrum-antibiotic-from-oxford-drug-design-with-related-funding-by-carb-x"
+        ],
+        [
+          "CARB-X · funding and target",
+          "https://carb-x.org/carb-x-news/carb-x-supports-basileas-novel-antibiotic-to-treat-multidrug-resistant-infections/"
+        ],
+        [
+          "EMA · cefiderocol",
+          "https://www.ema.europa.eu/en/medicines/human/EPAR/fetcroja"
+        ]
+      ],
+      "transaction_type": "bd",
+      "course_lens": {
+        "focus": "learning",
+        "evidence_gate": "The next independent gate is a named candidate with an intended use and relevant functional evidence, rather than a design score alone.",
+        "capital_question": "The initial CARB-X commitment, upfront license payment and contingent milestones are different cash flows. The optimal next experiment depends on the remaining development uncertainty."
+      }
     },
     {
       "id": "biocodex-teva",
@@ -276,10 +417,25 @@
         "rosalind": "A review could map each dosage form to its authorization holder. A database entry cannot confirm stock at a pharmacy."
       },
       "references": [
-        ["Biocodex · transaction and forecast", "https://www.biocodex.com/en/biocodex-acquires-spasfon-vogalene-and-vogalib-from-teva-sante/"],
-        ["French medicines database · Spasfon Lyoc", "https://base-donnees-publique.medicaments.gouv.fr/medicament/62944693/extrait"],
-        ["France · generic alternatives", "https://base-donnees-publique.medicaments.gouv.fr/medicament/affiche/groupe-generique/60399956/17"]
-      ]
+        [
+          "Biocodex · transaction and forecast",
+          "https://www.biocodex.com/en/biocodex-acquires-spasfon-vogalene-and-vogalib-from-teva-sante/"
+        ],
+        [
+          "French medicines database · Spasfon Lyoc",
+          "https://base-donnees-publique.medicaments.gouv.fr/medicament/62944693/extrait"
+        ],
+        [
+          "France · generic alternatives",
+          "https://base-donnees-publique.medicaments.gouv.fr/medicament/affiche/groupe-generique/60399956/17"
+        ]
+      ],
+      "transaction_type": "acquisition",
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "This transaction is primarily about rights transfer and commercial execution. A new molecular-design benchmark would not answer the main acquisition question.",
+        "capital_question": "The undisclosed payment schedule and supply transition matter to usable cash and realized product revenue; the headline price alone is insufficient."
+      }
     },
     {
       "id": "nurexone-hadasit",
@@ -306,10 +462,77 @@
         "rosalind": "A review could flag which studies used whole cells and which used vesicles. Pooling their outcomes would obscure the distinction."
       },
       "references": [
-        ["NurExone · conditions on the option", "https://www.globenewswire.com/news-release/2026/12/17/3424062/0/en/nurexone-and-hadassah-medical-organization-to-collaborate-on-development-of-an-exosome-based-therapy-for-graft-versus-host-disease.html"],
-        ["FDA · Ryoncil approval", "https://www.fda.gov/drugs/cancer-approvals/fda-approves-remestemcel-l-rknd-steroid-refractory-acute-graft-versus-host-disease-pediatric"],
-        ["Cell therapy study · NCT02336230", "https://clinicaltrials.gov/study/NCT02336230"],
-        ["Pediatric study report", "https://pubmed.ncbi.nlm.nih.gov/32018062/"]
+        [
+          "NurExone · conditions on the option",
+          "https://www.globenewswire.com/news-release/2026/12/17/3424062/0/en/nurexone-and-hadassah-medical-organization-to-collaborate-on-development-of-an-exosome-based-therapy-for-graft-versus-host-disease.html"
+        ],
+        [
+          "FDA · Ryoncil approval",
+          "https://www.fda.gov/drugs/cancer-approvals/fda-approves-remestemcel-l-rknd-steroid-refractory-acute-graft-versus-host-disease-pediatric"
+        ],
+        [
+          "Cell therapy study · NCT02336230",
+          "https://clinicaltrials.gov/study/NCT02336230"
+        ],
+        [
+          "Pediatric study report",
+          "https://pubmed.ncbi.nlm.nih.gov/32018062/"
+        ]
+      ],
+      "transaction_type": "bd",
+      "course_lens": {
+        "focus": "learning",
+        "evidence_gate": "Evidence from a different cell or particle source cannot substitute for testing the defined product in the proposed biological context.",
+        "capital_question": "The memorandum has not secured funding or an exclusive license. Stage spending against a funded plan, product-specific evidence and a definitive agreement."
+      }
+    },
+    {
+      "id": "airfield-series-a",
+      "parties": "Airfield Bio · RA Capital & Forbion",
+      "event_date": "2026-12-17",
+      "transaction_type": "venture",
+      "status": "Series A announced",
+      "amount": "$285M Series A",
+      "title": "A bispecific antibody, two pathways and a clinical proof-of-concept budget",
+      "terms": "Airfield announced a $285 million Series A co-led by RA Capital Management and Forbion. The issuer named Jeito Capital, Norwest, Abingworth and Johnson & Johnson Innovation–JJDC among the participants. No valuation or ownership percentages were disclosed. The financing is separate from Airfield’s September 2026 license for AB-6725 outside Greater China.",
+      "funding": {
+        "round": "Series A",
+        "lead_investors": "RA Capital Management and Forbion",
+        "financing_status": "Announced December 17; separate cash-receipt timing is not specified in the release.",
+        "amount_raised": "$285 million announced round; no valuation disclosed.",
+        "valuation": "Undisclosed. The round size is not the company valuation.",
+        "use_of_proceeds": "Clinical development of AB-6725 through proof-of-concept studies, including a planned Phase 2b COPD study."
+      },
+      "rationale": "The new company is funding development of a long-acting antibody intended to inhibit TSLP and IL-33 together. The issuer expects results from an ongoing Phase 1 study in healthy volunteers in 2027 and plans proof-of-concept work in COPD and asthma.",
+      "competition": "Airfield is betting that dual pathway inhibition can deliver a deeper or broader benefit than existing biologic approaches. That is the company’s hypothesis; the announcement contains no comparative clinical efficacy result for AB-6725.",
+      "risk": "Inhibiting two inflammatory pathways can change both desired responses and unwanted effects. Target biology and long systemic exposure do not by themselves establish clinical benefit across COPD populations.",
+      "watch": "Look for the 2027 Phase 1 results and a registered Phase 2b design specifying patient selection, exacerbation endpoints, comparator, exposure and safety follow-up.",
+      "anatomy": {
+        "target": "TSLP and IL-33 are inflammatory signaling proteins. The drug is designed to inhibit both; a named target is not a demonstrated patient response.",
+        "epitope": "The release does not disclose the binding sites or a structure of AB-6725.",
+        "scaffold": "AB-6725 is described as a long-acting bispecific antibody. Detailed architecture is not disclosed.",
+        "binder": "The disclosed design aims to bind two different signaling proteins. Comparative potency and clinical superiority are not established by the financing announcement.",
+        "format": "Combining two binding functions in one molecule can couple their exposure and dosing. Whether that improves benefit relative to risk needs clinical evidence."
+      },
+      "tools": {
+        "rfd4": "Protein design could propose other binding formats, but it cannot recover the undisclosed sequence or prove the behavior of AB-6725.",
+        "md": "A defined structural model could support a mechanistic hypothesis; it would not establish efficacy or safety in COPD.",
+        "rosalind": "An evidence review can distinguish the Series A, prior license, ongoing Phase 1 study and planned Phase 2b program, preserving which claims are still prospective."
+      },
+      "course_lens": {
+        "focus": "function",
+        "evidence_gate": "Trace ligand inhibition to pathway response, clinical phenotype and patient benefit. The financing moves resources toward testing this chain; it does not verify the chain.",
+        "capital_question": "Judge the round against the evidence milestones it is intended to fund. The release does not disclose valuation, burn rate, trial costs or the capital needed after proof of concept."
+      },
+      "references": [
+        [
+          "Airfield issuer release · Business Wire",
+          "https://www.businesswire.com/news/home/20261217283698/en/"
+        ],
+        [
+          "Issuer release reproduced by Ritzau · December 17",
+          "https://via.ritzau.dk/pressemeddelelse/15358118/airfield-bio-launches-with-dollar285-million-series-a-to-advance-novel-best-in-class-biologic-therapies-in-immunology-and-inflammation?lang=en&publisherId=90456"
+        ]
       ]
     },
     {
@@ -337,11 +560,29 @@
         "rosalind": "A review could distinguish the original antibody studies from work on the combined molecule. Only a human trial can establish cognitive benefit."
       },
       "references": [
-        ["JCR · LAC-017 partnership", "https://www.jcrpharm.co.jp/en/news/002575.html"],
-        ["Original NT4X-167 paper", "https://pubmed.ncbi.nlm.nih.gov/24252153/"],
-        ["Clarity AD · NCT03887455", "https://clinicaltrials.gov/study/NCT03887455"],
-        ["Lecanemab trial results", "https://pubmed.ncbi.nlm.nih.gov/36449413/"]
-      ]
+        [
+          "JCR · LAC-017 partnership",
+          "https://www.jcrpharm.co.jp/en/news/002575.html"
+        ],
+        [
+          "Original NT4X-167 paper",
+          "https://pubmed.ncbi.nlm.nih.gov/24252153/"
+        ],
+        [
+          "Clarity AD · NCT03887455",
+          "https://clinicaltrials.gov/study/NCT03887455"
+        ],
+        [
+          "Lecanemab trial results",
+          "https://pubmed.ncbi.nlm.nih.gov/36449413/"
+        ]
+      ],
+      "transaction_type": "bd",
+      "course_lens": {
+        "focus": "function",
+        "evidence_gate": "Brain exposure, target engagement and cognition are separate evidence layers. The reported mouse exposure result does not establish patient benefit.",
+        "capital_question": "A partner must decide which next measurement could change the development decision before committing to a larger clinical program."
+      }
     },
     {
       "id": "science-sun-neoab36",
@@ -368,9 +609,21 @@
         "rosalind": "A review could separate delivery obligations from clinical evidence and flag the ownership link. It cannot establish a fair price."
       },
       "references": [
-        ["Science Sun · filing 2026-048 (Chinese PDF)", "https://file.finance.sina.com.cn/211.154.219.97:9494/MRGG/CNSESZ_STOCK/2026/2026-12/2026-12-16/9178ACBFF9-F38CACD6D4D0030495667BF546169E20.PDF"],
-        ["German Pancreatitis Study Group · trial", "https://pubmed.ncbi.nlm.nih.gov/8462805/"]
-      ]
+        [
+          "Science Sun · filing 2026-048 (Chinese PDF)",
+          "https://file.finance.sina.com.cn/211.154.219.97:9494/MRGG/CNSESZ_STOCK/2026/2026-12/2026-12-16/9178ACBFF9-F38CACD6D4D0030495667BF546169E20.PDF"
+        ],
+        [
+          "German Pancreatitis Study Group · trial",
+          "https://pubmed.ncbi.nlm.nih.gov/8462805/"
+        ]
+      ],
+      "transaction_type": "bd",
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "Technical handover and acceptance are contractual gates; clinical function and patient benefit require different evidence.",
+        "capital_question": "Map the 50%/40%/10% payments to their actual triggers. Do not treat the final acceptance payment as a clinical-success milestone."
+      }
     },
     {
       "id": "sobi-nv",
@@ -397,12 +650,33 @@
         "rosalind": "A review can compare the evidence required for prevention claims. Existing replacement studies cannot establish the safety of a future genomic medicine."
       },
       "references": [
-        ["NV Therapeutics · option terms", "https://www.globenewswire.com/news-release/2026/12/16/3422516/0/en/nv-therapeutics-announces-strategic-collaboration-with-sobi-to-advance-genomic-medicine-for-hemophilia-a.html"],
-        ["4BIO · copy of the announcement", "https://www.4biocapital.com/single-post/4bio-ventures-iii-portfolio-company-nv-therapeutics-announces-strategic-collaboration-with-sobi-to-a"],
-        ["EMA · Altuvoct", "https://www.ema.europa.eu/en/medicines/human/EPAR/altuvoct"],
-        ["XTEND-1 · NCT04161495", "https://clinicaltrials.gov/study/NCT04161495"],
-        ["XTEND-1 study report", "https://pubmed.ncbi.nlm.nih.gov/36720133/"]
-      ]
+        [
+          "NV Therapeutics · option terms",
+          "https://www.globenewswire.com/news-release/2026/12/16/3422516/0/en/nv-therapeutics-announces-strategic-collaboration-with-sobi-to-advance-genomic-medicine-for-hemophilia-a.html"
+        ],
+        [
+          "4BIO · copy of the announcement",
+          "https://www.4biocapital.com/single-post/4bio-ventures-iii-portfolio-company-nv-therapeutics-announces-strategic-collaboration-with-sobi-to-a"
+        ],
+        [
+          "EMA · Altuvoct",
+          "https://www.ema.europa.eu/en/medicines/human/EPAR/altuvoct"
+        ],
+        [
+          "XTEND-1 · NCT04161495",
+          "https://clinicaltrials.gov/study/NCT04161495"
+        ],
+        [
+          "XTEND-1 study report",
+          "https://pubmed.ncbi.nlm.nih.gov/36720133/"
+        ]
+      ],
+      "transaction_type": "bd",
+      "course_lens": {
+        "focus": "function",
+        "evidence_gate": "A candidate must show durable, functional factor VIII effects in the relevant context. Generation of a construct is not that endpoint.",
+        "capital_question": "An option preserves a later decision. Candidate nomination, option exercise and development spending should remain distinct commitments."
+      }
     },
     {
       "id": "kubota-kol",
@@ -429,11 +703,29 @@
         "rosalind": "A workbench could put the trial results beside the refund conditions. A dated payment alone cannot confirm regulatory clearance."
       },
       "references": [
-        ["Kubota · second payment (Japanese PDF)", "https://www.release.tdnet.info/inbs/140120261216597492.pdf"],
-        ["SeaSTAR · registered results", "https://clinicaltrials.gov/study/NCT03772665?tab=results"],
-        ["Kubota · Phase 3 readout (PDF)", "https://www.kubotaholdings.co.jp/en/ir/docs/20220812_EN_topline_final.pdf"],
-        ["Emixustat · pharmacodynamic study", "https://pubmed.ncbi.nlm.nih.gov/33214244/"]
-      ]
+        [
+          "Kubota · second payment (Japanese PDF)",
+          "https://www.release.tdnet.info/inbs/140120261216597492.pdf"
+        ],
+        [
+          "SeaSTAR · registered results",
+          "https://clinicaltrials.gov/study/NCT03772665?tab=results"
+        ],
+        [
+          "Kubota · Phase 3 readout (PDF)",
+          "https://www.kubotaholdings.co.jp/en/ir/docs/20220812_EN_topline_final.pdf"
+        ],
+        [
+          "Emixustat · pharmacodynamic study",
+          "https://pubmed.ncbi.nlm.nih.gov/33214244/"
+        ]
+      ],
+      "transaction_type": "bd",
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "Compassionate access is a regulatory pathway, not proof that previous trial conclusions have changed.",
+        "capital_question": "Cash receipt, possible refund and revenue recognition are distinct. A refundable payment cannot be treated as unencumbered discovery capital."
+      }
     },
     {
       "id": "medrx-terrain",
@@ -460,10 +752,71 @@
         "rosalind": "A review can distinguish label evidence from commercial claims. Supply records alone cannot reveal whether patients refill prescriptions."
       },
       "references": [
-        ["MedRx · board notice (Japanese PDF)", "https://www.release.tdnet.info/inbs/140120261216597702.pdf"],
-        ["Co-developer · December update (Japanese PDF)", "https://www.release.tdnet.info/inbs/140120261215597227.pdf"],
-        ["FDA · Bondlido label (PDF)", "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/215029s000lbl.pdf"]
+        [
+          "MedRx · board notice (Japanese PDF)",
+          "https://www.release.tdnet.info/inbs/140120261216597702.pdf"
+        ],
+        [
+          "Co-developer · December update (Japanese PDF)",
+          "https://www.release.tdnet.info/inbs/140120261215597227.pdf"
+        ],
+        [
+          "FDA · Bondlido label (PDF)",
+          "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/215029s000lbl.pdf"
+        ]
+      ],
+      "transaction_type": "bd",
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "Shipment, launch and patient use are different commercial observations. Distribution activity does not establish demand.",
+        "capital_question": "Track expected upfront cash, confirmed receipt and sales-based royalties separately before estimating the resources available for follow-on work."
+      }
+    },
+    {
+      "id": "terray-series-c",
+      "parties": "Terray · Apandion and co-investors",
+      "event_date": "2026-12-16",
+      "transaction_type": "venture",
+      "status": "Series C closed",
+      "amount": "$157M Series C",
+      "title": "What does another chemistry measurement buy the learning system?",
+      "terms": "Terray announced the closing of a $157 million Series C led by Apandion, with NVIDIA, Jane Street, Perceptive Advisors and other named investors participating. The company says proceeds will expand its EMMI discovery platform and advance internal and partnered small-molecule programs. Valuation, ownership and the split of spending between platform and pipeline were not disclosed.",
+      "funding": {
+        "round": "Series C",
+        "lead_investors": "Apandion; NVIDIA and other investors participated.",
+        "financing_status": "Closed, according to Terray’s December 16 announcement.",
+        "amount_raised": "$157 million in the announced Series C.",
+        "valuation": "Undisclosed. Neither round size nor investor identity establishes valuation.",
+        "use_of_proceeds": "Expand the EMMI platform and accelerate small-molecule drug candidates; the platform/pipeline allocation is undisclosed."
+      },
+      "rationale": "Terray describes EMMI as an iterative system linking automated molecular experiments, chemistry-focused AI and drug-discovery decisions. It reports more than 25 billion molecule–target interaction measurements and growth exceeding one billion measurements per month. These are company-reported data counts, not counts of unique drugs or independent clinical successes.",
+      "competition": "The relevant comparison is prospective performance on matched targets and decision endpoints, with complete computation, experimentation and expert-review costs. The release does not provide that comparison, so data scale alone cannot establish an advantage over another discovery system.",
+      "risk": "A larger experimental dataset can repeat biases, poorly measured endpoints or familiar chemistry. Improving a model score or a binding assay may still fail to improve cellular function, developability or clinical outcomes.",
+      "watch": "Look for prospectively defined pipeline milestones and disclosed comparisons connecting model updates and new experiments to independently measured functional outcomes and total resource use.",
+      "anatomy": {
+        "target": "The financing concerns a multi-target small-molecule platform; the release does not define one receptor–ligand pair for analysis.",
+        "epitope": "No single binding site is specified. A platform claim cannot identify a particular compound’s pose or mechanism.",
+        "scaffold": "The disclosed modality is small molecules. The release does not provide a specific chemical structure for this funding event.",
+        "binder": "Reported molecule–target interaction measurements may inform selection, but they do not each establish a functional medicine.",
+        "format": "EMMI combines proprietary experimental hardware, chemical data and AI with internal, partnered and platform-licensing uses."
+      },
+      "tools": {
+        "rfd4": "RFD4 is a protein-design model, whereas this financing targets small-molecule discovery. It should not be presented as Terray’s molecular generator or inferred from NVIDIA’s investment.",
+        "md": "For a defined chemical series and reliable structures, physical modeling may help test binding hypotheses. It does not supply the undisclosed economics or validate a platform-wide advantage.",
+        "rosalind": "An evidence review can keep investor statements, experimental counts, prospective milestones and independently demonstrated outcomes separate. It cannot turn a company-reported dataset size into a clinical success rate."
+      },
+      "course_lens": {
+        "focus": "learning",
+        "evidence_gate": "Ask what each experiment teaches the selection policy or predictor, and whether that learning transfers to held-out targets and functional assays. Experimental feedback is not automatically reinforcement learning.",
+        "capital_question": "Compare marginal information and functional-candidate yield per total dollar and unit of time. Installed hardware capacity, new experimental costs, compute and human review have different economics; the release does not disclose their allocation."
+      },
+      "references": [
+        [
+          "Terray · financing closed and EMMI platform",
+          "https://www.terraytx.ai/news/terray-series-c-157million/"
+        ]
       ]
     }
-  ]
+  ],
+  "editorial_version": 2
 }

@@ -113,7 +113,7 @@ def validate(catalog, issues):
 
 
 def header(section):
-    links = [("weekly", BASE+"#home", "Weekly"), ("deals", BASE+"deals/", "Deals"),
+    links = [("weekly", BASE+"#weekly", "Weekly"), ("deals", BASE+"deals/", "Deals"),
              ("workspace", BASE+"workspace/", "Workspace"), ("courses", BASE+"courses/", "Courses")]
     active = ' aria-current="page"'
     nav = "".join(f'<a href="{path}"{active if section == key else ""}>{name}</a>'
@@ -136,7 +136,9 @@ def doc(title, desc, canonical, body, section="weekly"):
     assets = "\n".join([f'<link rel="stylesheet" href="{BASE}{name}?v={stamp(SITE/name)}">' for name in css]
                        + [f'<script defer src="{BASE}{name}?v={stamp(SITE/name)}"></script>' for name in js])
     footer = '' if section == "weekly" else '<footer class="foot"><a href="/">← Tianjing Zhang</a><a href="#home">Back to top ↑</a></footer>'
-    image = ROOT/"site/assets/demos/digital-biology-course-desktop.png"
+    image = ROOT/("site/assets/demos/digital-biology-illustrated-course.png" if canonical == BASE
+                  else "site/assets/demos/digital-biology-course-desktop.png")
+    image_alt = "The illustrated Digital Biology course: molecular recognition, signaling and research decisions" if canonical == BASE else "Desktop edition of Digital Biology Weekly"
     return f'''<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#153d36">
@@ -144,7 +146,7 @@ def doc(title, desc, canonical, body, section="weekly"):
 <link rel="canonical" href="{ORIGIN}{canonical}"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website"><meta property="og:locale" content="en_US">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{ORIGIN}{canonical}">
-<meta property="og:image" content="{ORIGIN}/assets/demos/{image.name}?v={stamp(image)}"><meta property="og:image:alt" content="Desktop edition of Digital Biology Weekly">
+<meta property="og:image" content="{ORIGIN}/assets/demos/{image.name}?v={stamp(image)}"><meta property="og:image:alt" content="{e(image_alt)}">
 <meta name="twitter:card" content="summary_large_image">
 {assets}</head><body id="home" class="page-{section}">{header(section)}
 <main id="main" tabindex="-1">{body}</main>
@@ -188,6 +190,33 @@ def column(key, lead, rows):
 <div class="more">{stories}</div></section>'''
 
 
+def illustrated_feature():
+    course = read(DATA / "illustrated-course.json")
+    return f'''<section class="illustrated-feature" aria-labelledby="illustrated-title">
+<div class="illustrated-intro"><p class="course-kicker">The illustrated Digital Biology course</p>
+<h1 id="illustrated-title">From molecules<br>to decisions.</h1>
+<p class="illustrated-dek">Follow receptor binding into signaling and biological response. Then connect the evidence to molecular design, ML systems and capital allocation.</p>
+<div class="illustrated-actions"><a class="btn" href="{BASE}course/receptor-ligand/">Start with receptor biology <span aria-hidden="true">→</span></a>
+<a class="illustrated-secondary" href="{BASE}course/techbio-economics/">Study ML &amp; economics <span aria-hidden="true">↗</span></a></div>
+<p class="illustrated-detail">{course["section_count"]} illustrated sections · Interactive models · Worked examples</p>
+</div><figure class="illustrated-preview">
+<img src="{BASE}course/recognition-preview.svg?v={stamp(SITE/'course/recognition-preview.svg')}" width="320" height="300" alt="Schematic ligand approaching a receptor pocket in water, showing orientation and solvent as parts of molecular recognition.">
+<figcaption><span>Binding</span><b aria-hidden="true">→</b><span>Signaling</span><b aria-hidden="true">→</b><span>Response</span></figcaption>
+</figure></section>
+<div class="learning-connections"><a href="{BASE}courses/">Today’s focused lesson <span aria-hidden="true">→</span></a>
+<a href="{BASE}deals/">Apply the course to daily BD &amp; VC deals <span aria-hidden="true">→</span></a>
+<a href="#weekly">Read the weekly briefing <span aria-hidden="true">↓</span></a></div>'''
+
+
+def illustrated_paths():
+    course = read(DATA / "illustrated-course.json")
+    links = "".join(f'<article><p class="course-kicker">{row["section_count"]} illustrated sections</p>'
+                    f'<h3><a href="{row["url"]}">{e(row["title"])}</a></h3>'
+                    f'<p>{e(row["description"])}</p><a href="{row["url"]}">Open illustrated chapter →</a></article>'
+                    for row in course["chapters"])
+    return '<section class="illustrated-paths" aria-labelledby="illustrated-paths-title"><h2 id="illustrated-paths-title">Illustrated foundations</h2><div class="study-list">'+links+'</div></section>'
+
+
 def render_issue(issue, current, previous=None):
     week = issue["week"]
     first, last = (date.fromisoformat(issue[key]) for key in ("coverage_from", "through"))
@@ -207,9 +236,10 @@ def render_issue(issue, current, previous=None):
              if previous else "")
     date_text = (f'<a class="date" href="{permalink}" rel="bookmark" aria-label="Permanent link for {interval}">{interval}</a>'
                  if current else f'<span class="date">{interval}</span>')
-    body = f'''<div id="weekly">
+    heading = "h2" if current else "h1"
+    body = f'''{illustrated_feature() if current else ""}<div id="weekly">
 <header class="edition">
-<div>{date_text}<h1>Weekly briefing</h1></div>
+<div>{date_text}<{heading}>Weekly briefing</{heading}></div>
 <p class="dek">{e(issue["dek"])}</p></header>
 {jump_nav}
 <div class="tracks" id="sources">{columns}</div>
@@ -218,7 +248,9 @@ def render_issue(issue, current, previous=None):
 <form method="dialog"><label id="search-title" for="query">Search this issue</label><button aria-label="Close search">×</button></form>
 <input type="search" id="query" autocomplete="off" autofocus>
 <p role="status"></p><div class="matches"></div></dialog>'''
-    return doc(title if current else f'{title} · {label(week)}',issue["dek"],permalink,body)
+    return doc("Digital Biology · Illustrated course, research and deals" if current else f'{title} · {label(week)}',
+               f'Explore receptor biology, molecular design and ML-system economics through {read(DATA/"illustrated-course.json")["section_count"]} illustrated sections, then apply the ideas to daily BD and VC deals.' if current else issue["dek"],
+               BASE if current else permalink,body)
 
 
 def courses():
@@ -226,6 +258,7 @@ def courses():
 <div><h1>Digital Biology Open Course</h1><p>Created by Tianjing Zhang</p></div>
 <a class="btn" href="{BASE}course/">Browse all lessons →</a></header>
 <div id="current-course"></div>
+{illustrated_paths()}
 <section class="studies" id="research" aria-labelledby="workspace-heading" tabindex="-1">
 <h2 id="workspace-heading">Computational studies</h2>
 <div class="study-list">
