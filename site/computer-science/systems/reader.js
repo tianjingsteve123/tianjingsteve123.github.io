@@ -1250,6 +1250,185 @@ function traceNames(lesson,diagram) {
   const words=lesson.id.startsWith('INFRA-')?motionLabels[Number(lesson.id.slice(6))]?.split(' '):null;
   return lesson.trace.map((s,i)=>diagram?.nodes[i]?.[0]||words?.[i]||'第 '+(i+1)+' 步');
 }
+// Each row is one observed state. No timing or causal edge is inferred from column order.
+function stateScene(scene,i,g,pinned=null) {
+  if(!scene) return '';
+  const {kind,labels,frames,focus}=scene;
+  const {w,rect,text,wire,path,group,dot}=g, n=labels.length, current=frames[i], active=focus[i];
+  const prev=pinned===null?i-1:pinned, previous=frames[prev];
+  const changed=j=>previous && previous[j]!==current[j];
+  const name=prev<0?'初始值':'第 '+(prev+1)+' 步', now='第 '+(i+1)+' 步';
+  const fit=(x,y,s,available,tone='ink',size=16,bold=550)=>{
+    const units=Array.from(s).reduce((v,c)=>v+(/[\x20-\x7e]/.test(c)?.62:1),0);
+    const span=units*size;
+    const str=text(x,y,s,tone,size,bold);
+    return span>available?str.replace('<text ','<text textLength="'+available+'" lengthAdjust="spacingAndGlyphs" '):str;
+  };
+  const cell=(x,y,width,height,val,tone,hot=false,moved=false,round=6)=>{
+    const glyph=fit(x+width/2,y+height/2,val,width-8,tone,w>400?17:15,hot?700:550);
+    return group(rect(x,y,width,height,tone,round)+(moved?travel(glyph,0,-7):glyph),hot);
+  };
+  let svg='';
+  // A lane history is useful for correlating participant states. Earlier rows
+  // stay visible while later observations remain hidden until the reader seeks.
+  if(['timeline','network','table'].includes(kind) && pinned===null){
+    const a=30, cw=(w-a-5)/n, count=frames.length, dy=Math.min(42,158/count);
+    const cx=j=>a+(j+.5)*cw, cy=k=>36+(k+.5)*dy;
+    const lanes=kind!=='table';
+    labels.forEach((label,j)=>{
+      if(lanes)svg+=path('M'+cx(j)+' 29V'+(cy(count-1)+dy*.36),'muted',1,'2 6');
+      if(kind==='network') svg+=rect(cx(j)-cw/2+2,3,cw-4,26,j===active?'teal':'base',13);
+      svg+=fit(cx(j),16,label,cw-10,j===active?'teal':'ink',w>400?16:14,650);
+    });
+    if(!lanes)svg+=path('M8 31H'+(w-6),'muted',1);
+    for(let k=0;k<count;k++){
+      const y=cy(k), here=k===i;
+      if(k>i){
+        labels.forEach((_,j)=>svg+=dot(cx(j),y,1.6,'muted'));
+        continue;
+      }
+      svg+=text(14,y,String(k+1),here?'teal':'muted',14,here?700:500);
+      if(!lanes&&here)svg+=rect(a,y-dy*.43,w-a-5,dy*.86,'teal',5);
+      frames[k].forEach((v,j)=>{
+        const update=k>0&&v!==frames[k-1][j], hot=here&&j===active;
+        const tone=hot?'solid':here&&update?'amber':here?'teal':'base';
+        if(!lanes&&!here)svg+=fit(cx(j),y,v,cw-8,'muted',w>400?16:14);
+        else if(!lanes&&!hot&&!update) svg+=fit(cx(j),y,v,cw-8,'teal',w>400?16:14);
+        else svg+=cell(cx(j)-cw/2+2,y-dy*.42,cw-4,dy*.84,v,tone,hot,here&&update,kind==='network'?10:5);
+      });
+    }
+    return svg;
+  }
+  if(kind==='memory'||kind==='pipeline'){
+    const cw=(w-16)/n, lane=kind==='pipeline', x=j=>8+j*cw;
+    if(previous){
+      svg+=text(9,14,'上排 · '+name,'muted',14,550,'start');
+      svg+=text(w-9,14,'下排 · '+now,'teal',14,650,'end');
+    } else svg+=text(9,24,now,'teal',14,650,'start');
+    labels.forEach((label,j)=>{
+      const mid=x(j)+cw/2, gap=lane?4:1, y=previous?136:90;
+      if(previous){
+        svg+=cell(x(j)+gap,32,cw-2*gap,39,previous[j],'base',false,false,lane?9:2);
+        if(changed(j))svg+=wire('M'+mid+' 76V98',true,'amber');
+        else svg+=path('M'+mid+' 79V96','muted',1,'2 4');
+      }
+      svg+=fit(mid,y-16,label,cw-5,j===active?'teal':'ink',w>400?16:14,650);
+      svg+=cell(x(j)+gap,y,cw-2*gap,49,current[j],j===active?'solid':changed(j)?'amber':'teal',j===active,changed(j),lane?9:2);
+      if(lane)svg+=path('M'+(x(j)+9)+' '+(y+56)+'h'+(cw-18),j===active?'teal':'muted',j===active?4:1);
+    });
+    return svg;
+  }
+  // Stack, queue and register snapshots. A pinned step can also be compared
+  // directly with any other step without altering the lesson or learner state.
+  const dy=Math.min(48,168/n), left=w*.27, right=w*.68, cw=w*.29;
+  svg+=text(left+cw/2,14,previous?name:'—','muted',14,600);
+  svg+=text(right+cw/2,14,now,'teal',14,650);
+  labels.forEach((label,j)=>{
+    const hot=j===active, y=31+(j+.5)*dy, h=dy*.82;
+    svg+=fit(left*.5,y,label,left-13,hot?'teal':'ink',w>400?16:15,hot?700:550);
+    if(previous){
+      svg+=cell(left,y-h/2,cw,h,previous[j],'base',false,false,kind==='queue'?h*.49:5);
+      if(changed(j))svg+=wire('M'+(left+cw+6)+' '+y+'H'+(right-8),true,'amber');
+      else svg+=text((left+cw+right)/2,y,'=','muted',16);
+    } else svg+=path('M'+(left+cw*.18)+' '+y+'h'+(cw*.64),'muted',1,'2 4');
+    svg+=cell(right,y-h/2,cw,h,current[j],hot?'solid':changed(j)?'amber':'teal',hot,changed(j),kind==='queue'?h*.49:5);
+  });
+  return svg;
+}
+
+const experimentControls={
+  CS22:['哪次访问挤走了块 0？','每行装 4 字节。先改第 4 次访问的地址，再看第 5 次能否命中。',['第 4 个地址',[8,4,12,16]],['缓存组数',[2,4,8]]],
+  CS69:['拆开后的首 token 延迟','比较相同的请求。虚线画在合部署的 90 ms 处，传输与计算不能重叠。',['缓存大小 · MB',[240,120,480]],['有效带宽 · GB/s',[24,8,12,16,32,48]]],
+  CS71:['32 个线程各读一个 float','每行是一段 32 字节的地址空间，八格各占 4 字节。深色格子是这次读取的位置。只列出用到的区段。',['起点 · 字节',[0,4,16,32]],['步长 · 元素',[1,2,4,8]]],
+  CS72:['哪几个请求按时返回？','每一条代表一个请求。虚线表示首 token 的 80 ms 期限。最慢解码间隔超过 25 ms，也算超时。',['内核 · ms',[30,15,10]],['请求 7 重试 · ms',[30,20,0]]]
+};
+function interactiveModel(id){
+  const item=experimentControls[id];
+  if(!item) return '';
+  const [title,hint,...choices]=item;
+  return '<div class="test-bench"><h3>'+esc(title)+'</h3><p>'+esc(hint)+'</p>'+
+    '<div class="bench-inputs">'+choices.map(([key,values])=>'<label>'+esc(key)+'<select>'+
+    values.map(v=>'<option>'+v+'</option>').join('')+'</select></label>').join('')+
+    '</div><svg role="img"></svg><output aria-live="polite"></output></div>';
+}
+function mountModel(id){
+  const root=$('.test-bench');
+  if(!root)return;
+  const selectors=Array.from(root.querySelectorAll('select')),plot=root.querySelector('svg');
+  const {rect,text,path}=sceneKit(360);
+  function paint(){
+    const [a,b]=selectors.map(s=>Number(s.value));
+    let svg='',height=164,desc='';
+    const value=v=>Number(v.toFixed(2));
+    if(id==='CS22'){
+      const slots=new Map();
+      let hits=0, lastHit=false;
+      ['地址','块','组','标记','结果'].forEach((v,j)=>svg+=text(32+j*71,12,v,'muted',14));
+      [0,3,4,a,0].forEach((addr,i)=>{
+        const block=Math.floor(addr/4), slot=block%b, tag=Math.floor(block/b);
+        const hit=slots.get(slot)===tag;
+        if(hit)hits++;
+        lastHit=hit;
+        const y=40+i*27;
+        svg+=rect(3,y-11,354,23,hit?'teal':slots.has(slot)?'amber':'base',4);
+        [addr,block,slot,tag,hit?'命中':slots.has(slot)?'替换':'填入'].forEach((s,j)=>svg+=text(32+j*71,y,s,hit?'teal':'ink',14,600));
+        slots.set(slot,tag);
+      });
+      desc='5 次访问中命中 '+hits+' 次。最后一次读地址 0 '+(!lastHit?'需要重新装入。':'仍能命中。');
+      height=165;
+    } else if(id==='CS71'){
+      const blocks=new Map();
+      for(let lane=0;lane<32;lane++){
+        const p=a+4*b*lane, section=32*Math.floor(p/32);
+        if(!blocks.has(section))blocks.set(section,new Set());
+        blocks.get(section).add((p-section)/4);
+      }
+      const two=blocks.size>8;
+      const size=two?15:30, cols=two?2:1, row=two?20:28;
+      let k=0;
+      for(const [addr,used] of blocks){
+        const x=(k%cols)*180, y=Math.floor(k/cols)*row+5;
+        svg+=text(x+(two?45:86),y+(row-4)/2,addr,'ink',14,550,'end');
+        for(let i=0;i<8;i++)svg+=rect(x+(two?52:95)+size*i,y,size-3,row-5,used.has(i)?'solid':'base',2);
+        k++;
+      }
+      height=Math.ceil(blocks.size/cols)*row+6;
+      desc=blocks.size+' 段，共 '+blocks.size*32+' 字节。有效载荷占 '+value(400/blocks.size)+'%。行首数字是该段的起始字节地址。';
+    } else if(id==='CS69'){
+      const ms=a/b, split=75+ms;
+      const scale=t=>t*1.86;
+      height=102;
+      for(const [index,total] of [90,split].entries()){
+        const y=13+index*44;
+        svg+=text(3,y+12,index?'拆开':'合并','ink',14,600,'start');
+        svg+=rect(42,y,scale(index?75:90),24,'teal',3);
+        if(index)svg+=rect(42+scale(75),y,scale(ms),24,'amber',3);
+        svg+=text(356,y+12,value(total)+' ms','ink',14,600,'end');
+      }
+      svg+=path('M'+(42+scale(90))+' 4v88','ink',1.5,'3 4');
+      desc='橙色部分是搬运用时 '+value(ms)+' ms。'+(split===90?'两种部署刚好打平。':'拆开后'+(split<90?'省下 ':'多用 ')+value(Math.abs(split-90))+' ms。');
+    } else {
+      const rows=[[15,20],[20,25],[25,20],[35,20],[35,28],[40,20],[15,20],[5,24]];
+      let good=0;
+      rows.forEach(([wait,gap],i)=>{
+        const ttft=wait+30+a+(i===6?b:0),ok=ttft<=80&&gap<=25, y=4+i*26;
+        good+=Number(ok);
+        svg+=text(9,y+10,i+1,'muted',14)+rect(23,y,ttft*2.15,20,ok?'teal':'amber',3);
+        svg+=text(28,y+10,ttft+' ms','ink',14,600,'start');
+        svg+=text(354,y+10,ttft>80?'首枚超时':gap>25?'间隔超时':'达标',ok?'teal':'amber',14,550,'end');
+      });
+      svg+=path('M195 1v211','ink',1.5,'3 4');
+      height=214;desc='1 秒里有 '+good+' 个请求同时满足两项要求。第 5 个请求的最慢间隔为 28 ms。';
+    }
+    plot.setAttribute('viewBox','0 0 360 '+height);
+    plot.setAttribute('aria-label',desc);
+    plot.innerHTML=svg;
+    root.querySelector('output').textContent=desc;
+  }
+  selectors.forEach(s=>s.addEventListener('change',paint));
+  paint();
+}
+
 function tracePanel(lesson,diagram) {
   const names=traceNames(lesson,diagram);
   const story=engineeringScenes[lesson.id], choice=comparisons[lesson.id];
@@ -1261,7 +1440,7 @@ function tracePanel(lesson,diagram) {
   }).join('');
   return `<section id="walkthrough" data-nav="动态推演" class="trace-panel" aria-labelledby="trace-title">
     <div class="trace-head"><h2 id="trace-title">${esc(title)}</h2>
-      ${story?'<button class="switch-language" type="button" aria-pressed="false">英文说明</button>':'<span>示意图 · 可逐步查看</span>'}
+      ${story?'<button class="switch-language" type="button" aria-pressed="false">英文说明</button>':diagram?.scene?'<button type="button" class="hold-state" data-pin-step aria-pressed="false" aria-label="固定当前步骤与其他步骤比较">固定这一步</button>':'<span>示意图 · 可逐步查看</span>'}
     </div>
     ${choice?`<div class="trace-comparison" role="group" aria-label="比较两种输入">
       ${choice.labels.map((label,n)=>`<button type="button" data-example="${n}" aria-pressed="${!n}">${esc(label)}</button>`).join('')}
@@ -1286,7 +1465,9 @@ function mountTrace() {
   const choice=comparisons[lesson.id], story=engineeringScenes[lesson.id];
   const title=$('#trace-title'), original=title.textContent, language=root.querySelector('.switch-language');
   const inputs=[...root.querySelectorAll('[data-example]')];
-  let alt=false,english=false;
+  let alt=false,english=false,pinned=null;
+  mountModel(lesson.id);
+  const pin=root.querySelector('[data-pin-step]');
   function panel(i,alternate=alt) {
     const step=lesson.trace[i];
     const note=(alternate&&choice.steps[i])||story?.[1][i];
@@ -1305,10 +1486,12 @@ function mountTrace() {
   }
   const draw=i=>{
     const g=sceneKit(scene.clientWidth<460?360:560);
-    const custom=foundationScene(lesson.id,i,g,alt)||fabricScene(lesson.id,i,g,alt)||kernelScene(lesson.id,i,g,alt)||servingScene(lesson.id,i,g,alt)||sceneExtensions.map(draw=>draw(lesson.id,i,g)).find(Boolean);
+    const custom=stateScene(diagram?.scene,i,g,pinned)||foundationScene(lesson.id,i,g,alt)||fabricScene(lesson.id,i,g,alt)||kernelScene(lesson.id,i,g,alt)||servingScene(lesson.id,i,g,alt)||sceneExtensions.map(draw=>draw(lesson.id,i,g)).find(Boolean);
     scene.dataset.variant=custom?'mechanism':'sequence';
     scene.setAttribute('viewBox','0 0 '+g.w+' 200');
-    scene.setAttribute('aria-label',describe(i));
+    const state=diagram?.scene;
+    const desc=k=>state.labels.map((v,j)=>v+' '+state.frames[k][j]).join('，');
+    scene.setAttribute('aria-label',describe(i)+(state?'。'+desc(i)+(pinned!==null?'。对照第 '+(pinned+1)+' 步，'+desc(pinned):''):''));
     scene.innerHTML=g.defs+(custom||sequenceScene(lesson.trace,i,g));
   };
   function paint(i) {
@@ -1339,11 +1522,21 @@ function mountTrace() {
       root.querySelector('.source-code summary').textContent=alt?'查看对照例的 C 源码':'查看 C 源码';
       code.textContent=alt?diagram.source_code.replace('    *p = 12;', '    p = &copy;\n    *p = 12;'):diagram.source_code;
     }
+    if(pin){
+      pin.setAttribute('aria-pressed',String(pinned!==null));
+      pin.textContent=pinned===null?'固定这一步':'取消对照 · 第 '+(pinned+1)+' 步';
+      pin.setAttribute('aria-label',pinned===null?'固定这一步，与其他步骤比较':pin.textContent);
+    }
     $('#trace-detail').innerHTML=panel(i);
     draw(i);
   }
   paint(0);
-  const player=motionPlayer(root,'trace',steps.length,paint,describe,()=>{alt=english=false;});
+  const player=motionPlayer(root,'trace',steps.length,paint,describe,()=>{alt=english=false;pinned=null;});
+  if(pin)pin.onclick=()=>{
+    player.pause();
+    pinned=pinned===null?traceIndex:null;
+    paint(traceIndex);
+  };
   steps.forEach((btn,i)=>btn.onclick=()=>player.jump(i));
   inputs.forEach((btn,k)=>btn.onclick=()=>{
     if(k===Number(alt)){player.pause();return;}
@@ -1375,11 +1568,15 @@ function variation(lesson, diagram) {
   return `<section id="variation" data-nav="换个条件" class="section">
     <h2>换个条件</h2>
     ${paras(lesson.transfer)}
+    ${interactiveModel(lesson.id)}
     ${diagram ? `<div class="challenge">
       <p>${technicalText(diagram.challenge)}</p>
       <details class="answer"><summary>查看推导</summary><div>${paras(diagram.answer)}</div></details>
     </div>` : ''}
     <aside class="limits"><h3>${lesson.reading_zh ? '资料与实测范围' : '适用条件'}</h3>${paras(lesson.limits)}</aside>
+    ${diagram?.extension?`<details class="answer cpu-probe"><summary>${esc(diagram.extension.title)}</summary>
+      <div>${paras(diagram.extension.body)}<pre><code>${esc(diagram.extension.source)}</code></pre>${paras(diagram.extension.expected)}</div>
+    </details>`:['CS20','CS23','CS40','CS71'].includes(lesson.id)?'<a class="case-link" href="#lesson/CS24">在自己的 CPU 上比较行读、列读与两个线程 · CS24 ↗</a>':''}
     ${gpuLessonLink(lesson.id)}
     ${cases.map(item => `<a class="case-link" href="#case/${item.id}">设计题 · ${esc(item.title)} ↗</a>`).join('')}
   </section>`;
@@ -1841,21 +2038,55 @@ function renderCase(id) {
   
 }
 
-const groups = [
-  ['base','程序与硬件','从一次 print 调用开始，跟踪字节、地址和寄存器。'],
+const foundations = [
+  ['data','程序与数据','从一次 print 调用开始，看看同一串比特怎样表示整数、地址和浮点数。'],
+  ['machine','指令与电路','跟踪一条指令如何取数，再拆开加法器和寄存器，看看电路怎样配合。'],
+  ['performance','算法与性能','改变循环顺序和数据布局，比较要做多少次运算、搬多少字节。'],
+  ['runtime','编译与运行','一个变量从源码走到寄存器，途中谁决定它的类型、地址和生存期？'],
+  ['systems','系统与并发','沿着一次文件读写走进内核，看看线程在什么时候需要等对方。'],
+  ['distributed','分布式通信','一次远程调用迟迟没有返回。请求可能丢在哪里，服务又怎样找到彼此？'],
+  ['consistency','时间与一致性','把几台机器的日志放在一起，判断事件先后，检查事务和副本的状态。'],
+  ['applications','系统案例','从移动设备断连、视频卡顿和大规模计算中，找出影响服务的资源限制。']
+];
+const engineering = [
   ['cluster','GPU 集群','沿着 GPU 之间的路径，辨别机内互连与跨机网络。'],
   ['kernel','CUDA 与性能','跟踪一个矩阵块的搬运、计算和写回。'],
   ['inference','大模型推理','把一次请求拆成预填充、解码和缓存分配。']
 ];
+const groups = [...foundations, ...engineering];
 function category(id) {
-  if (!id.startsWith('INFRA-')) return 'base';
-  const num=Number(id.slice(6));
-  return num<24?'cluster':num<32?'kernel':'inference';
+  if (id.startsWith('INFRA-')) {
+    const num = Number(id.slice(6));
+    return num < 24 ? 'cluster' : num < 32 ? 'kernel' : 'inference';
+  }
+  for (const [prefix, key] of [['CODE','machine'],['PP','performance'],['CC','runtime'],['OSX','systems']]) {
+    if (id.startsWith(prefix)) return key;
+  }
+  const n = Number(id.slice(2));
+  const i = [8,16,24,32,40,52,64,72].findIndex(end => n <= end);
+  return foundations[i]?.[0] ?? 'applications';
+}
+function mapText(value) {
+  return value.normalize('NFKC').toLowerCase()
+    .replace(/\b(infra|cs|cc|pp|code|osx)[-\s]*0*(\d+)\b/g, '$1$2#');
 }
 function renderMap(filter='all') {
   document.title='计算机体系课程 · Computer Systems';
-  const tabs=[['all','全部'],...groups,['cases','系统设计题']];
-  const active = tabs.some(([key])=>key===filter)?filter:'all';
+  const overview = [['all','全部课程'],['base','基础全册']];
+  const tabs = [...overview, ...groups, ['cases','系统设计题']];
+  const active = tabs.some(([key]) => key === filter) ? filter : 'all';
+  const tabLink = ([k,t]) => `<a href="#map/${k}" ${k===active?'aria-current="page"':''}>${t}</a>`;
+  const chapterOptions = list => list.map(([key,name]) =>
+    `<option value="${key}" ${key===active?'selected':''}>${name}</option>`).join('');
+  const selected = active === 'base' ? foundations : groups.filter(([k]) => active === 'all' || active === k);
+  const chapters = selected.map(([key,title,intro]) => {
+    const items = data.lessons.filter(l => category(l.id) === key).map(l => ({
+      id:l.id, title:readingTitle(l.id), minutes:l.minutes,
+      text:mapText([l.id,title,l.title,readingTitle(l.id),l.question,l.reading_zh?.question,...(l.book_refs || [])].join(' '))
+    }));
+    return {key,title,intro,items};
+  });
+  const exercises = active === 'all' || active === 'cases' ? practiceCases() : [];
   $('#reader').innerHTML = `<header class="hero">
     <div class="breadcrumb"><a href="../#notes">Computer Systems</a> / 中文课程</div>
     <h1>计算机体系课程</h1>
@@ -1867,25 +2098,50 @@ function renderMap(filter='all') {
       <path d="M4 42L45 5H76V42Z" fill="#d5ede3"/><path d="M4 42L45 5H76" fill="none" stroke="currentColor" stroke-width="2.5"/>
       <path d="M28 20V42" stroke="#ad542e" stroke-dasharray="3 2"/><circle cx="28" cy="20" r="4" fill="#ad542e"/>
     </svg><span><b>现代 GPU 编程</b><small>四张交互图 · Roofline、异步搬运、GEMM 和注意力</small></span><span>→</span></a>
-    <nav class="chapter-tabs" aria-label="按主题筛选">${tabs.map(([k,t])=>`<a href="#map/${k}" ${k===active?'aria-current="page"':''}>${t}</a>`).join('')}</nav>
-    <input type="search" id="query" aria-label="搜索课名或编号" placeholder="搜索课名、问题或编号">
+    <div id="map-tools">
+      <nav class="chapter-tabs" aria-label="按主题筛选">
+        <div>${overview.map(tabLink).join('')}${engineering.map(tabLink).join('')}${tabLink(['cases','系统设计题'])}</div>
+        <div>${foundations.map(tabLink).join('')}</div>
+      </nav>
+      <div class="map-selector">
+        <select aria-label="选择课程章节" id="map-selector">
+          ${chapterOptions(overview)}
+          <optgroup label="系统基础">${chapterOptions(foundations)}</optgroup>
+          <optgroup label="工程实践">${chapterOptions(engineering)}</optgroup>
+          ${chapterOptions([['cases','系统设计题']])}
+        </select>
+      </div>
+      <div class="map-search">
+        <input type="search" id="query" autocomplete="off" aria-label="搜索课名、问题、教材或编号" aria-controls="matches" placeholder="搜索课名、问题、教材或编号">
+        <span role="status" id="match-count" aria-atomic="true"></span>
+      </div>
+    </div>
     <div id="matches"></div>`;
+  const query = $('#query');
   function filterRows() {
-    const q=$('#query').value.trim().toLowerCase();
-    const sections=groups.filter(([k])=>active==='all'||active===k).map(([k,title,intro])=>{
-      const items=data.lessons.filter(l=>category(l.id)===k && [l.id,l.title,readingTitle(l.id),l.question,l.reading_zh?.question].join(' ').toLowerCase().includes(q));
-      return !items.length?'':`<section class="map-stage" id="group-${k}" data-nav="${title}">
-        <h2>${title}</h2><p>${intro}</p>${items.map(l=>`<article class="unit-card"><a href="#lesson/${esc(l.id)}">
-        <span class="unit-code">${esc(l.id)}</span><h3>${esc(readingTitle(l.id))}</h3><span class="unit-state">${esc(l.minutes)} 分钟 →</span>
+    const terms = mapText(query.value.trim()).split(/\s+/);
+    const match = text => terms.every(term => text.includes(term));
+    let count = 0;
+    const sections = chapters.map(({key,title,intro,items}) => {
+      const results = items.filter(item => match(item.text));
+      if (!results.length) return '';
+      count += results.length;
+      const number = String(groups.findIndex(([k]) => k === key) + 1).padStart(2, '0');
+      return `<section class="map-stage" id="group-${key}" data-nav="${title}">
+        <h2><span class="chapter-number">${number}</span>${title}<small>${results.length} 节</small></h2>
+        <p>${intro}</p>${results.map(l => `<article class="unit-card"><a href="#lesson/${esc(l.id)}">
+        <span class="unit-code">${esc(l.id)}</span><h3>${esc(l.title)}</h3><span class="unit-state">${esc(l.minutes)} 分钟 →</span>
         </a></article>`).join('')}</section>`;
     }).join('');
-    const cases = (active==='all'||active==='cases') ? practiceCases().filter(c=>[c.title,c.id,c.question].join(' ').toLowerCase().includes(q)):[];
-    $('#matches').innerHTML=(sections+(cases.length?`<section id="challenges" data-nav="系统设计题" class="case-links">
-      <h2>系统设计题</h2>${cases.map(c=>`<a href="#case/${esc(c.id)}">${esc(c.title)} <span>→</span></a>`).join('')}</section>`:'')) ||
-      '<p class="public-notes">没有找到这节课。可以更换关键词，或查看<a href="#map">全部课程</a>。</p>';
+    const cases = exercises.filter(c => match(mapText([c.title,c.id,c.question,'系统设计题'].join(' '))));
+    $('#match-count').textContent = [count || !cases.length ? `${count} 节课` : '', cases.length ? `${cases.length} 道题` : ''].filter(Boolean).join(' · ');
+    $('#matches').innerHTML = (sections + (cases.length ? `<section id="challenges" data-nav="系统设计题" class="case-links">
+      <h2>系统设计题</h2>${cases.map(c => `<a href="#case/${esc(c.id)}">${esc(c.title)} <span>→</span></a>`).join('')}</section>` : '')) ||
+      `<p class="public-notes">当前范围没有匹配的内容。${active!=='all'?'<a href="#map/all" id="widen-search">在全部课程中搜索</a>':'请试试更短的关键词。'}</p>`;
     buildSectionNav();
   }
-  $('#query').oninput=filterRows;
+  $('#map-selector').onchange = event => { location.hash = 'map/' + event.target.value; };
+  query.oninput = filterRows;
   filterRows();
 }
 function renderLibrary() {
@@ -1913,7 +2169,7 @@ function renderLesson(lesson) {
   };
   document.title=readingTitle(id)+' · 计算机体系课程';
   $('#reader').innerHTML=`<header id="opening" data-nav="本课问题" class="hero lesson-header">
-    <div class="breadcrumb"><a href="#map/${category(id)}">课程目录</a> / <span class="eyebrow">${esc(id)}</span><span class="time">${esc(lesson.minutes)} 分钟</span></div>
+    <div class="breadcrumb"><a href="#map">课程目录</a> / <a href="#map/${category(id)}">${groups.find(([key])=>key===category(id))[1]}</a> / <span class="eyebrow">${esc(id)}</span><span class="time">${esc(lesson.minutes)} 分钟</span></div>
     <h1>${esc(readingTitle(id))}</h1><p class="question">${technicalText(guide?.question || lesson.question)}</p>
     </header>
     ${tracePanel(lesson,diagram)}<section class="explanation">
@@ -1945,6 +2201,8 @@ function route() {
   gpuObserver=null;
   current=null;
   const [area,key] = location.hash.slice(1).split('/');
+  const withinMap = area === 'map' && key && $('#map-tools');
+  const priorQuery = withinMap ? $('#query').value : '';
   const nav=['gpu','library'].includes(area)?area:'map';
   document.querySelectorAll('.topbar nav a').forEach(a=>{
     a.classList.toggle('active',a.id==='nav-'+nav);
@@ -1955,12 +2213,27 @@ function route() {
   else if(area==='case') renderCase(key);
   else if(area==='library') renderLibrary();
   else if(area==='lesson' && lessonFor(key))renderLesson(lessonFor(key));
-  else renderMap(area==='map'?key:'all');
+  else {
+    renderMap(area==='map'?key:'all');
+    if (priorQuery) {
+      $('#query').value = priorQuery;
+      $('#query').oninput();
+    }
+  }
   buildSectionNav();
-  window.scrollTo(0,0);
+  if (withinMap) {
+    $('#map-tools').scrollIntoView({block:'start'});
+  } else {
+    window.scrollTo(0,0);
+  }
 }
-window.addEventListener('hashchange',()=>{route();$('#reader').focus({preventScroll:true});});
-fetch('lessons.json?v=ead31be346cf').then(r=>{
+window.addEventListener('hashchange',()=>{
+  const switching = location.hash.startsWith('#map/') && $('#map-tools');
+  if (location.hash !== '#reader') route();
+  const target = switching ? ($('#map-selector').offsetWidth ? $('#map-selector') : $('.chapter-tabs [aria-current]')) : $('#reader');
+  target?.focus({preventScroll:true});
+});
+fetch('lessons.json?v=6a1116c8290e').then(r=>{
   if(!r.ok) throw new Error('Unavailable');
   return r.json();
 }).then(payload=>{data=payload;route();}).catch(()=>{
