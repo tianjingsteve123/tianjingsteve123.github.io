@@ -153,9 +153,9 @@
 }
 @media screen and (max-width: 600px) {
   main:has(.workspace-home) .intro {
-    grid-template-columns: minmax(0, 1fr) 36%;
-    padding-block: 22px 18px;
-    gap: 12px 4%;
+    grid-template-columns: minmax(0, 1fr) min(31%, 126px);
+    padding-block: 16px 12px;
+    gap: 10px 4%;
   }
   .intro-name { align-self: center; }
   .intro h1 { font-size: clamp(40px, 12vw, 60px); line-height: .99; }
@@ -163,8 +163,9 @@
   .intro .portrait { aspect-ratio: 1.08; }
   .intro .portrait img, .portrait::before { width: 84%; }
   .contours { top: 4%; width: 148%; left: -37%; }
-  .intro-copy .lead { font-size: clamp(18px, 4.75vw, 22px); line-height: 1.4; }
-  .intro .profile-links { justify-content: space-between; max-width: 344px; gap: 0 7px; }
+  .intro-copy .lead { font-size: clamp(18px, 4.6vw, 21px); line-height: 1.36; }
+  .intro-copy .role { margin-top: 8px; line-height: 1.4; }
+  .intro .profile-links { justify-content: space-between; max-width: 344px; gap: 0 7px; margin-top: 4px; }
   .profile-links a { gap: 5px; font-size: 13px; }
 }
 @media screen and (max-width: 484px) {
@@ -192,22 +193,23 @@
   .contours, .portrait::before { display: none; }
 }
 
-/* Linked fields and their live destinations. */
+/* Let the two destinations precede both previews in reading and tab order.
+   On wide screens align their links on one baseline, even when copy wraps. */
 .features {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  --field: var(--green);
   gap: 4px clamp(24px, 3vw, 40px);
   padding-bottom: 46px;
 }
 .workspace-home {
-  --field: var(--green);
   display: grid;
-  grid-row: span 3;
+  grid-row: span 2;
   grid-template-rows: subgrid;
   padding-top: 18px;
   border-top: 2px solid var(--field);
 }
-#computer-science-workspace { --field: var(--blue); }
+#computer-science-workspace, .lab-preview { --field: var(--blue); }
 .workspace-home h2 {
   margin: 0;
   font: 400 clamp(30px, 2.8vw, 37px)/1.13 var(--serif);
@@ -312,15 +314,89 @@
 .workspace-home-image :is(picture,img) { display: block; width: 100%; height: auto; border-radius: 9px; }
 .workspace-home-image img { aspect-ratio: 680 / 286; object-fit: cover; }
 @media (max-width: 760px) {
-  .features { grid-template-columns: minmax(0, 1fr); row-gap: 4px; padding-bottom: 32px; }
-  .workspace-home { padding-top: 14px; }
-  .workspace-home + .workspace-home { margin-top: 26px; }
-  .workspace-home-description { margin-top: 4px; font-size: 15px; }
-  .feature-links { column-gap: clamp(14px, 5vw, 28px); }
+  .features { grid-template-columns: minmax(0, 1fr); row-gap: 14px; padding-bottom: 32px; }
+  .workspace-home { display: block; grid-row: auto; padding-top: 8px; }
+  .workspace-home + .workspace-home { margin-top: -8px; }
+  .workspace-home-description { margin-top: 2px; font-size: 15px; line-height: 1.4; }
+  .feature-links { column-gap: clamp(14px, 5vw, 28px); margin-bottom: 0; }
+}
+/* Give the introduction and both routes breathing room on taller phones. */
+@media screen and (max-width: 600px) and (min-height: 810px) {
+  main { --intro-space: clamp(0px, 10svh - 81px, 10px); }
+  main:has(.workspace-home) .intro {
+    padding-block: calc(16px + var(--intro-space)) calc(12px + var(--intro-space));
+    row-gap: calc(10px + var(--intro-space));
+  }
+  .features { row-gap: calc(14px + 2 * var(--intro-space)); }
+  .workspace-home { padding-top: calc(8px + var(--intro-space)); }
+}
+@media screen and (max-width: 600px) and (max-height: 775px) {
+  main:has(.workspace-home) .intro {
+    grid-template-columns: minmax(0, 1fr) 20%;
+    padding-block: 12px 8px;
+    row-gap: 8px;
+  }
+  .intro h1 { font-size: clamp(32px, 9.6vw, 52px); }
+  .intro h1 span { display: inline; }
+  .intro-copy .lead { font-size: 17px; }
+  .intro-copy .role { font-size: 13px; margin-top: 6px; }
+  .intro .profile-links { margin-top: 0; }
+  .intro .portrait { aspect-ratio: 1; }
+  .workspace-home { padding-top: 4px; }
+  .workspace-home h2 { font-size: 27px; }
+  .workspace-home-description { font-size: 14px; }
+}
+@media screen and (max-width: 359px) and (max-height: 640px) {
+  .intro-copy .lead { font-size: 16px; }
+  main:has(.workspace-home) .intro { padding-block: 10px 4px; }
 }
 @media (max-width: 359px) {
   .workspace-home h2 { font-size: 26px; }
   .feature-links { column-gap: 12px; }
+}
+
+/* On short portrait screens, put both sets of shortcuts above their
+   summaries. Keep the charts full width and the same tab order. */
+@supports (grid-template-rows: subgrid) {
+  @media screen and (min-width: 320px) and (max-width: 484px) and (max-height: 728px) {
+    .features { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; }
+    .workspace-home { display: grid; grid-row: span 3; padding-top: 7px; }
+    .workspace-home + .workspace-home { margin-top: 0; }
+    .workspace-home > div { display: contents; }
+    .workspace-home h2 { font-size: clamp(21px, 6.3vw, 28px); }
+    .workspace-home-cta { gap: 4px; text-wrap: balance; }
+    .workspace-home-cta span { flex: none; width: auto; height: auto; font-size: 17px; border: 0; }
+    .workspace-home-description { grid-row: 3; }
+    .feature-links {
+      display: grid;
+      grid-template-columns: auto auto;
+      place-content: start;
+      column-gap: 10px;
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+    #digital-biology-workspace .feature-links { grid-template-columns: 44px minmax(0, 1fr); }
+    #digital-biology-workspace .feature-links a:last-child { grid-column: 1 / -1; justify-self: start; }
+    .workspace-link { text-transform: capitalize; }
+    .workspace-link span { display: none; }
+    .lab-preview, #biology-weekly { grid-column: 1 / -1; margin-top: 10px; }
+  }
+}
+@media screen and (min-width: 530px) and (max-height: 420px) {
+  main:has(.workspace-home) .intro {
+    padding-block: 12px 5px;
+    grid-template-columns: minmax(0, 1fr) 21%;
+    row-gap: 5px;
+  }
+  .intro-name { align-self: end; }
+  .intro h1 { font-size: clamp(32px, 5vw, 44px); }
+  .intro .intro-copy { grid-column: 1; }
+  .intro-copy .lead { font-size: 17px; line-height: 1.3; }
+  .intro-copy .role { font-size: 13px; line-height: 1.4; margin-top: 4px; }
+  .intro .profile-links { margin-top: 0; }
+  .intro .portrait { grid-row: 1 / 3; width: 100%; aspect-ratio: 1; align-self: center; }
+  .intro .portrait img, .portrait::before { width: 85%; }
+  .workspace-home { padding-top: 6px; }
 }
 
 /* Section labels belong to the margin. Long-form text and captions have
@@ -398,11 +474,18 @@
   .career dt span, .education li span:not([class]) { color: var(--accent); }
   .site-music { border-top: 1px solid #d8b18a; }
   .site-music-inner { min-height: 48px; gap: 10px; }
+  .site-music-label { padding-block: 2px; }
   .site-music-track {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 44px;
     font: 500 13px/1.35 var(--sans);
     text-decoration: none;
   }
-  .site-music-track:hover { text-decoration: underline; }
+  .site-music-label:has(.site-music-status:not([hidden])) .site-music-track { min-height: 0; }
+  .site-music-track:hover strong { text-decoration: underline; }
+  .site-music-track:focus-visible { outline-offset: 0; }
   .site-music-status, .site-music-caption { line-height: 1.4; }
   .site-music-icon { width: 30px; height: 30px; }
   .site-music-button { border-radius: 50%; }
@@ -520,6 +603,7 @@ html:has(#search[open]) { overflow: hidden; }
 #search {
   width: min(560px, calc(100% - 24px));
   max-height: min(75dvh, 620px);
+  margin-block: max(12.5dvh, 50dvh - 310px) 0;
   background: var(--paper);
   color: var(--ink);
   padding: 12px 20px 20px;
@@ -527,10 +611,13 @@ html:has(#search[open]) { overflow: hidden; }
 }
 #search[open] { display: flex; flex-direction: column; }
 #search::backdrop { background: #1f171382; }
-#search header { display: flex; justify-content: space-between; align-items: center; }
+#search header { display: flex; flex: none; justify-content: space-between; align-items: center; }
 #search h2 { margin: 0; font: 400 var(--fs-head)/1.2 var(--serif); }
 #search button { flex: none; font-size: 26px; }
 #search input {
+  flex: none;
+  min-height: 44px;
+  min-width: 0;
   margin-block: 10px;
   padding: 10px;
   border: 1px solid var(--dot);
@@ -540,8 +627,29 @@ html:has(#search[open]) { overflow: hidden; }
 }
 #search input:focus { outline: 2px solid var(--focus); outline-offset: 2px; }
 #search p, #search small { margin: 0; color: var(--muted); font: 12px/1.5 var(--mono); }
-#search .matches { overflow-y: auto; overscroll-behavior: contain; margin-top: 8px; }
+#search .matches { min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin-top: 8px; }
 #search a { display: block; padding: 10px 6px; border-top: 1px solid var(--line); text-decoration: none; line-height: 1.4; }
 #search small { display: block; }
 #search a:focus-visible { outline-offset: -2px; }
-#search a:hover { background: var(--oat); }
+#search a:is(:hover, :focus-visible) { background: var(--oat); }
+
+/* Keep the search field steady as the result list shrinks. Use the space
+   above the software keyboard, including on phones in landscape. */
+@media screen and (max-width: 790px), screen and (max-height: 560px), screen and (pointer: coarse) {
+  #search {
+    margin-block: 0;
+    inset-block: calc(var(--search-top, 0px) + 8px) auto;
+    max-height: min(620px, var(--search-height, 100dvh) - 16px);
+    padding: 8px 12px;
+  }
+  #search[open] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44px;
+    grid-template-rows: auto auto minmax(0, 1fr);
+    gap: 6px;
+  }
+  #search header { grid-area: 1 / 2; }
+  #search h2 { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+  #search input { grid-area: 1 / 1; margin: 0; }
+  #search p, #search .matches { grid-column: 1 / -1; margin: 0; }
+}

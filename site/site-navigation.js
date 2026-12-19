@@ -42,6 +42,11 @@
   const status = dialog.querySelector('[role="status"]');
   const clean = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
     .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  // Keep separated and joined spellings of hyphenated names (Fold-CP, FoldCP).
+  const searchable = text => {
+    const joined = text.replace(/([\p{L}\p{N}])[-‐‑–/](?=[\p{L}\p{N}])/gu, '$1');
+    return clean(joined === text ? text : text + ' ' + joined);
+  };
   const label = element => {
     const copy = element.cloneNode(true);
     copy.querySelectorAll('[aria-hidden]').forEach(el => el.remove());
@@ -49,14 +54,16 @@
   };
   let index;
   function buildIndex() {
-    const sections = document.querySelectorAll('main .intro, .workspace-home, .about-topic, .demo, .story, .gallery-grid figure, .research-feature, .publication, .career-row, .education');
+    const sections = document.querySelectorAll('main .intro, .workspace-home, .lab-preview, #biology-weekly, .about-topic, .demo, .story, .gallery-grid figure, .research-feature, .publication, .career-row, .education');
     return [...sections].map(node => {
       const group = node.closest('.section')?.querySelector('h2');
       const topic = group ? label(group) : node.matches('.intro') ? 'Profile' : 'Briefings';
-      const title = label(node.querySelector('h1, h2, h3, figcaption strong, .company'));
+      const heading = node.querySelector('h1, h2, h3, figcaption strong, .company, #cs-graphic');
+      const title = heading ? label(heading) : node.querySelector('img')?.alt || node.id;
       const ids = [...node.querySelectorAll('a[href*="doi.org/"], a[href*="arxiv.org/"]')].map(a => a.href);
       const aliases = node.closest('#background') ? 'CV career' : '';
-      return { node, topic, title, key: clean(title), text: clean([topic, aliases, node.id, node.textContent, ...ids].join(' ')) };
+      const text = searchable([topic, aliases, node.id, title, node.textContent, ...ids].join(' '));
+      return { node, topic, title, key: searchable(title), id: clean(node.id), text };
     });
   }
 
@@ -65,7 +72,7 @@
     const terms = query.split(' ');
     const matches = field.value.trim() && !query ? [] : index.filter(row => terms.every(t => row.text.includes(t)));
     if (query) {
-      const score = row => row.node.id === query ? 2 : Number(row.key.includes(query));
+      const score = row => row.id === query ? 2 : Number(row.key.includes(query));
       matches.sort((a, b) => score(b) - score(a));
     }
     results.replaceChildren();
@@ -78,7 +85,7 @@
       link.addEventListener('click', event => {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         dialog.close();
-        node.tabIndex = -1;
+        if (!node.matches('a[href]')) node.tabIndex = -1;
         node.focus({ preventScroll: true });
       });
       results.append(link);
@@ -89,16 +96,51 @@
       : 'No results on this page. Try a different word.';
   }
 
-  find.hidden = false;
-  find.addEventListener('click', () => {
+  const viewport = window.visualViewport;
+  function fitSearch() {
+    if (!viewport || viewport.scale !== 1) return;
+    dialog.style.setProperty('--search-height', viewport.height + 'px');
+    dialog.style.setProperty('--search-top', viewport.offsetTop + 'px');
+  }
+  function openSearch() {
+    if (dialog.open) return;
     index ??= buildIndex();
     field.value = '';
     update();
-    find.focus({ preventScroll: true });
+    fitSearch();
+    viewport?.addEventListener('resize', fitSearch);
+    viewport?.addEventListener('scroll', fitSearch);
     dialog.showModal();
-    field.focus();
+  }
+  dialog.addEventListener('close', () => {
+    viewport?.removeEventListener('resize', fitSearch);
+    viewport?.removeEventListener('scroll', fitSearch);
+  });
+  find.hidden = false;
+  find.addEventListener('click', () => {
+    find.focus({ preventScroll: true });
+    openSearch();
+  });
+  document.addEventListener('keydown', event => {
+    if (dialog.open || event.defaultPrevented || event.isComposing || event.shiftKey || event.altKey) return;
+    if (!(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== 'k') return;
+    if (event.target.isContentEditable || event.target.matches('input, textarea, select')) return;
+    event.preventDefault();
+    openSearch();
   });
   dialog.querySelector('button').addEventListener('click', () => dialog.close());
+  results.addEventListener('keydown', event => {
+    if (event.isComposing || event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    const link = event.target.closest('a');
+    if (!link) return;
+    if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      link.nextElementSibling?.focus();
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      (link.previousElementSibling || field).focus();
+    }
+  });
   field.addEventListener('input', update);
   field.addEventListener('keydown', event => {
     if (event.isComposing) return;
