@@ -1,0 +1,812 @@
+{
+  "date": "2026-12-20",
+  "cutoff": "2026-12-20T09:46:53+08:00",
+  "editorial_version": 2,
+  "headline": "BD recommends WuXi Biologics for new drug projects",
+  "summary": "The two companies plan to work together on drug delivery. This review also adds earlier disclosures from December 10–19, including Aurobindo’s US acquisition, four venture rounds and one open offering. We found no new venture announcement after the previous cutoff.",
+  "cases": [
+    {
+      "id": "bd-wuxi",
+      "parties": "BD × WuXi Biologics",
+      "event_date": "2026-12-19",
+      "transaction_type": "bd",
+      "status": "Agreement signed",
+      "amount": "Terms undisclosed",
+      "title": "Who handles the handoff from biologic to delivery device?",
+      "terms": "Becton Dickinson and WuXi Biologics signed in Suzhou on December 16. BD announced on December 19 that it will recommend WuXi Biologics as a preferred development and manufacturing partner. Neither a minimum order nor exclusivity was announced.",
+      "rationale": "A drug developer could bring delivery questions to the manufacturer earlier, while the team still has time to address compatibility problems.",
+      "competition": "The alternative is to hire separate suppliers and manage the handoff in-house.",
+      "risk": "A recommendation can generate introductions without winning a single manufacturing contract.",
+      "watch": "A named customer program, its development timeline and a commercial order.",
+      "anatomy": {
+        "target": "The agreement covers drug products and delivery systems across diseases. No receptor or pathway is specified.",
+        "epitope": "There is no named antibody whose binding site we can assess.",
+        "scaffold": "No protein architecture has been selected publicly.",
+        "binder": "The announcement describes a supplier relationship. It discloses no binding data.",
+        "format": "The partners mention new delivery systems without specifying a device or route."
+      },
+      "tools": {
+        "rfd4": "Designing a protein would answer a different question from choosing a supplier.",
+        "md": "Molecular motion alone cannot establish whether a finished product works reliably in a device.",
+        "rosalind": "Trace each project from referral to order. Keep proposed services separate from contracted work."
+      },
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "A first customer could show whether the joint service cuts rework between formulation and delivery teams.",
+        "capital_question": "Does sharing technical support reduce calendar time enough to cover integration and qualification costs?"
+      },
+      "references": [
+        [
+          "BD announcement via PR Newswire",
+          "https://www.prnewswire.com/apac/news-releases/becton-dickinson-and-wuxi-biologics-deepen-strategic-partnership-to-accelerate-innovative-product-development-and-expand-global-collaboration-302972208.html"
+        ]
+      ]
+    },
+    {
+      "id": "aurobindo-lightning",
+      "parties": "Aurobindo × Lightning Intermediate I",
+      "event_date": "2026-12-19",
+      "transaction_type": "acquisition",
+      "status": "Closed",
+      "amount": "US$115.5M for 70%",
+      "title": "What did Aurobindo buy for $115.5 million?",
+      "terms": "Aurobindo’s US subsidiary Vespyr Brands signed and closed the acquisition on December 18. The December 19 filing lists $115.5 million in cash for a 70% stake, a separate $7 million milestone and a $165 million enterprise value. The sellers retained 30%. Gauge Capital holds a put option at a fixed 6% internal rate of return.",
+      "rationale": "The Florida supplements business brings an established online store, returning customers and a direct sales team to Aurobindo’s consumer health division.",
+      "competition": "Building a direct channel internally would leave the buyer to acquire customers one at a time.",
+      "risk": "Rising advertising costs could erode the margin on repeat orders. The put also creates a potential future cash need.",
+      "watch": "Repeat purchases and operating cash flow after marketing costs.",
+      "anatomy": {
+        "target": "The target sells vitamins, minerals and supplements. The filing makes no disease-specific drug claim.",
+        "epitope": "No therapeutic binding surface is at issue.",
+        "scaffold": "The portfolio covers consumer products without a common molecular scaffold.",
+        "binder": "The filing gives no binding evidence for a medicine.",
+        "format": "Direct sales and e-commerce are the assets that change distribution."
+      },
+      "tools": {
+        "rfd4": "Protein design has little bearing on customer retention.",
+        "md": "Simulation cannot establish product demand or health benefits.",
+        "rosalind": "Reconcile the price paid, the contingent payment and the remaining stake against subsequent filings."
+      },
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "A year of customer retention and cash generation would test the value of the acquired channel.",
+        "capital_question": "How much cash remains after inventory, customer acquisition and any future purchase of the minority stake?"
+      },
+      "references": [
+        [
+          "Aurobindo filing · BSE, pp. 3–4",
+          "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=19af989e-0959-4e98-b7c4-5dbc7a5a652c.pdf"
+        ]
+      ]
+    },
+    {
+      "id": "biowings-seed",
+      "parties": "Biowings × Qiming Venture Partners",
+      "event_date": "2026-12-18",
+      "transaction_type": "venture",
+      "status": "Seed round completed",
+      "amount": "Over RMB 100M",
+      "title": "Can a protein model save a round of lab work?",
+      "terms": "Biowings says it completed a seed round of more than RMB 100 million. Qiming led it. Matwings, which incubated Biowings, invested again and retains control. The company reports more than ten programs across autoimmunity, cancer immunotherapy and technologies supporting gene therapy.",
+      "funding": {
+        "round": "Seed",
+        "lead_investors": "Qiming Venture Partners",
+        "financing_status": "Completed, according to Biowings.",
+        "amount_raised": "More than RMB 100 million.",
+        "valuation": "Undisclosed",
+        "use_of_proceeds": "Advance programs, hire scientists, improve protein engineering and expand international partnerships."
+      },
+      "rationale": "Biowings uses Matwings’ Venus protein models. It describes supervised learning, project-specific fine-tuning and laboratory feedback. It gives no evidence that a reward signal trains a policy through reinforcement learning.",
+      "competition": "A fair comparison would give an experienced protein team the same time and experimental budget.",
+      "risk": "A model can rank variants well while the chosen molecules still fall short on activity, stability or exposure.",
+      "watch": "The first program with a named candidate, a functional result and a record of how many alternatives the team tested.",
+      "anatomy": {
+        "target": "The announcement names disease areas but does not link a lead drug to a specific receptor and cell response.",
+        "epitope": "The release leaves the binding surface of each program open.",
+        "scaffold": "It discusses antibodies and other therapeutic proteins without assigning one scaffold to a lead.",
+        "binder": "A predicted interaction still needs evidence that it changes the intended cell response.",
+        "format": "Longer action and oral delivery are goals. The announcement reports no patient exposure data."
+      },
+      "tools": {
+        "rfd4": "RFD4 could be a protein design comparator. The company names Venus for its own work.",
+        "md": "Motion estimates could flag uncertainty in a proposed structure. They cannot establish duration of action in patients.",
+        "rosalind": "Separate the parent company’s earlier projects from results generated by Biowings."
+      },
+      "course_lens": {
+        "focus": "learning",
+        "evidence_gate": "Count how many candidates meet both functional and development criteria on a new program. More search at inference time can change the shortlist without updating the model.",
+        "capital_question": "If lab capacity is fixed, does additional computation cut the number of experiments and expert reviews per viable candidate?"
+      },
+      "references": [
+        [
+          "Biowings release via PR Newswire",
+          "https://www.prnewswire.com/news-releases/biowings-therapeutics-raises-over-rmb-100-million-in-seed-financing-to-develop-better-medicines-through-ai-protein-engineering-302971322.html"
+        ]
+      ]
+    },
+    {
+      "id": "noetik-intermountain",
+      "parties": "Noetik × Intermountain Health",
+      "event_date": "2026-12-18",
+      "transaction_type": "bd",
+      "status": "Data collaboration",
+      "amount": "Terms undisclosed",
+      "title": "Can a model trained in oncology travel to liver disease?",
+      "terms": "Intermountain will give Noetik access to selected de-identified records, pathology images and specimens covering cancer, liver disease and inflammatory conditions. The health system holds more than five million specimens. The partners have not said how many the agreement covers.",
+      "rationale": "Noetik wants to use these data in pretraining and post-training. Linking tissue images with later outcomes could reveal where a response prediction breaks down outside oncology.",
+      "competition": "The baseline is a disease-specific model using routine clinical information from the same patients.",
+      "risk": "A model might recognize a hospital’s scanning practices or prescribing habits and lose accuracy at a new site.",
+      "watch": "An external evaluation that reports errors by hospital, indication and treatment.",
+      "anatomy": {
+        "target": "The work concerns patient response across several diseases. No single drug target is specified.",
+        "epitope": "Tissue patterns do not identify a binding site.",
+        "scaffold": "The deal covers data access without a particular drug scaffold.",
+        "binder": "No molecule or affinity measurement was announced.",
+        "format": "The output under study is a prediction about a patient’s response to treatment."
+      },
+      "tools": {
+        "rfd4": "Protein generation does not test a clinical predictor.",
+        "md": "A simulation of one molecule cannot resolve differences among hospital populations.",
+        "rosalind": "Trace which patients and outcomes entered training, and which remained independent for evaluation."
+      },
+      "course_lens": {
+        "focus": "learning",
+        "evidence_gate": "Would the prediction improve treatment decisions at a hospital that supplied no training data? The release gives no results or details of the post-training method.",
+        "capital_question": "What do record linkage, pathology review, secure computation and follow-up cost for each additional patient with a usable outcome?"
+      },
+      "references": [
+        [
+          "Noetik release via Business Wire · full text",
+          "https://business.times-online.com/times-online/article/bizwire-2026-12-18-noetik-expands-patient-biology-ai-platform-beyond-oncology-through-collaboration-with-intermountain-health"
+        ],
+        [
+          "Noetik newsroom · December 18",
+          "https://www.noetik.ai/news"
+        ]
+      ]
+    },
+    {
+      "id": "qyuns-zhongmei",
+      "parties": "Qyuns × Zhongmei Huadong",
+      "event_date": "2026-12-18",
+      "transaction_type": "bd",
+      "status": "Termination agreement signed",
+      "amount": "About RMB 103.2M plus later costs",
+      "title": "Qyuns takes back the commercial decisions on oturkibart",
+      "terms": "Qyuns agreed to end Zhongmei Huadong’s joint development rights, promotion option and first refusal on a transfer of marketing authorization. Qyuns owes about RMB 103.2 million for fees and expenses through September 30, including interest at 5% annually. Costs from October onward still need reconciliation.",
+      "rationale": "Qyuns wants the option to commercialize oturkibart independently. China’s regulator accepted the application for prurigo nodularis on December 15. A decision on approval is pending.",
+      "competition": "Qyuns reports that at week 24, 74.5% of treated patients and 29.0% of placebo recipients had at least a four-point drop in average worst itch. The 412-person trial offers no direct comparison with another active drug.",
+      "risk": "Even with approval, Qyuns would have to reach prescribers and pay for a launch while settling the former partner’s costs.",
+      "watch": "The regulatory decision, any approved label and the final settlement amount.",
+      "anatomy": {
+        "target": "Oturkibart binds IL-4 receptor alpha. Blocking IL-4 and IL-13 signaling may ease inflammation and severe itch.",
+        "epitope": "The issuer identifies the receptor but gives no precise contact map.",
+        "scaffold": "QX005N is a humanized monoclonal antibody.",
+        "binder": "The antibody binds a shared receptor component. The trial separately measured what patients felt.",
+        "format": "The placebo-controlled phase used subcutaneous injections. Longer follow-up was open label."
+      },
+      "tools": {
+        "rfd4": "A new design cannot settle the value of rights to this existing antibody.",
+        "md": "Structural models could explore binding hypotheses. Clinical itch scores require patient reports.",
+        "rosalind": "Keep the blinded comparison separate from the extension and distinguish filing acceptance from a marketing decision."
+      },
+      "course_lens": {
+        "focus": "function",
+        "evidence_gate": "The blinded itch result supports symptom relief against placebo. A comparison with active treatment would clarify the clinical choice.",
+        "capital_question": "Can an independent launch earn enough to cover the settlement, distribution and continuing medical support?"
+      },
+      "references": [
+        [
+          "Qyuns · HKEX rights and settlement",
+          "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1218/2026121800403.pdf"
+        ],
+        [
+          "Qyuns · October 2 Phase 3 presentation",
+          "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1002/2026100200049.pdf"
+        ]
+      ]
+    },
+    {
+      "id": "silence-astrazeneca",
+      "parties": "Silence Therapeutics × AstraZeneca",
+      "event_date": "2026-12-18",
+      "transaction_type": "bd",
+      "status": "Termination notice",
+      "amount": "No early termination penalty",
+      "title": "The last active program had already left the partnership",
+      "terms": "Silence received notice on December 14 and filed on December 18. The companies shortened the notice period from 90 days to seven, making December 21 the effective date. Silence had already regained exclusive worldwide rights to SLN312 after AstraZeneca decided in March against development beyond Phase 1.",
+      "rationale": "The original siRNA collaboration grew from five targets to ten. Silence reports that no other program remains active under the agreement.",
+      "competition": "The commercial choice for Silence is whether to fund more work itself or seek a new partner.",
+      "risk": "The filing gives no clinical reason for the decision. Treating the exit as proof of a failed mechanism would overstate the evidence.",
+      "watch": "An asset-specific development plan and a disclosed source of funding.",
+      "anatomy": {
+        "target": "The agreement spanned cardiovascular, kidney, metabolic and respiratory diseases. This filing does not identify a specific transcript for SLN312.",
+        "epitope": "An siRNA recognizes a sequence in RNA. An antibody epitope does not apply.",
+        "scaffold": "The platform uses short interfering RNA. The filing gives no molecule-level chemistry.",
+        "binder": "RNA recognition and reduced production of the target protein are separate claims.",
+        "format": "The termination notice gives no delivery or exposure results."
+      },
+      "tools": {
+        "rfd4": "RFD4 designs proteins and does not evaluate this RNA asset.",
+        "md": "Simulated contacts cannot establish delivery to the relevant tissue.",
+        "rosalind": "Build a timeline of the March rights return, December notice and effective termination."
+      },
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "A public account of exposure, target reduction and safety would help a new partner judge the case for further development.",
+        "capital_question": "How much work would Silence need to finance before another partner could make an informed decision?"
+      },
+      "references": [
+        [
+          "Silence · SEC Form 8-K, item 1.02",
+          "https://www.sec.gov/Archives/edgar/data/1479615/000119312526503222/d143072d8k.htm"
+        ],
+        [
+          "Filing copy · s6y",
+          "https://s6y.io/c/sln/0001193125-26-503222/d143072d8k.htm"
+        ]
+      ]
+    },
+    {
+      "id": "indaptus-blue-lake",
+      "parties": "Indaptus × Blue Lake × CyanVac",
+      "event_date": "2026-12-18",
+      "transaction_type": "financing",
+      "status": "Agreements signed",
+      "amount": "US$3.5M initial commitment",
+      "title": "Only part of the $3.5 million goes to Blue Lake",
+      "terms": "On December 15 Indaptus agreed to buy a $1.5 million convertible note from Blue Lake and $2 million of existing preferred shares from a shareholder. The share purchase has closing conditions. The December 18 amendment changes who may carry a future transfer obligation without increasing the commitment.",
+      "rationale": "The parties also set up a nonexclusive framework to explore immune research involving the Decoy platform. It grants no license and requires no specific research project.",
+      "competition": "A conventional research contract could buy a defined deliverable without taking a financial stake.",
+      "risk": "Ownership could change hands while the scientific collaboration never moves beyond discussions.",
+      "watch": "Confirmation of closing and a separate agreement naming a program, budget and rights.",
+      "anatomy": {
+        "target": "The parties mention immune responses without naming an indication or receptor.",
+        "epitope": "They disclose no binding surface.",
+        "scaffold": "The framework leaves the therapeutic architecture open.",
+        "binder": "It names no joint candidate or measured interaction.",
+        "format": "A three-year framework leaves specific projects to future agreements."
+      },
+      "tools": {
+        "rfd4": "A protein-design assessment would need a defined program.",
+        "md": "No molecular system is specified for a meaningful simulation.",
+        "rosalind": "Track the note, secondary share purchase and prospective scientific work as separate obligations."
+      },
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "A signed project with a scientific objective would establish what the framework actually enables.",
+        "capital_question": "Only the note would provide new capital to Blue Lake. Who would pay for any subsequent research?"
+      },
+      "references": [
+        [
+          "Indaptus · amended SEC filing",
+          "https://www.sec.gov/Archives/edgar/data/1857044/000149315226057404/form8-ka.htm"
+        ],
+        [
+          "Financing and cooperation · filing copy",
+          "https://s6y.io/c/indp/0001493152-26-057404/form8-ka.htm"
+        ]
+      ]
+    },
+    {
+      "id": "sarcomatrix-seed-plus",
+      "parties": "Sarcomatrix Therapeutics",
+      "event_date": "2026-12-18",
+      "transaction_type": "venture",
+      "status": "Offering open",
+      "amount": "US$5M target",
+      "title": "What would the first $5 million cover?",
+      "terms": "Sarcomatrix opened a private offering of convertible preferred shares at $2.50 each. Its minimum target is $5 million and its ceiling is $7.5 million. The company puts preparation for an investigational new drug application for S-969 at $2.9 million to $4.1 million before additional operating and regulatory costs.",
+      "funding": {
+        "round": "Series Seed+",
+        "lead_investors": "Undisclosed",
+        "financing_status": "Open to accredited investors through April 30, 2027, subject to change.",
+        "amount_raised": "Undisclosed. The target is an offering goal.",
+        "valuation": "Undisclosed",
+        "use_of_proceeds": "Safety, manufacturing, regulatory and operating work through the S-969 filing."
+      },
+      "rationale": "The company aims to address Duchenne muscular dystrophy across mutations. Its first objective is permission to enter human testing.",
+      "competition": "Unlike therapies tied to particular mutations, the proposed approach targets a feature shared by muscle cells. The potential reach still depends on safety and clinical benefit.",
+      "risk": "Costs could exceed the budget before filing. The drug remains preclinical.",
+      "watch": "An actual closing amount, then confirmation of an application and its regulatory status.",
+      "anatomy": {
+        "target": "S-969 aims to increase alpha-7 beta-1 integrin, which helps anchor muscle fibers to surrounding tissue. Whether this preserves strength in people remains unknown.",
+        "epitope": "The announcement identifies no direct binding site.",
+        "scaffold": "S-969 is a small molecule. Its chemical structure is undisclosed here.",
+        "binder": "Increasing a protein’s abundance does not establish direct binding to that protein.",
+        "format": "The proposed oral medicine has no reported human exposure data."
+      },
+      "tools": {
+        "rfd4": "This small-molecule program falls outside RFD4 protein design.",
+        "md": "Without a defined binding partner, a simulated pose would be speculative.",
+        "rosalind": "Keep planned expenditure, actual subscriptions and regulatory milestones in separate records."
+      },
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "A safety package and regulatory clearance would change whether human testing can begin. Clinical efficacy lies further ahead.",
+        "capital_question": "How much runway remains for the first trial if preparatory work reaches the upper end of management’s budget?"
+      },
+      "references": [
+        [
+          "Sarcomatrix offering via Newswire",
+          "https://www.newswire.com/newsroom/en/business-and-professional-services/sarcomatrix-therapeutics-opens-5-million-series-seed-round-to-carry-s-1555848"
+        ]
+      ]
+    },
+    {
+      "id": "case45-seed",
+      "parties": "Case45 × Modi Ventures",
+      "event_date": "2026-12-17",
+      "transaction_type": "venture",
+      "status": "Seed round announced",
+      "amount": "US$7.4M seed",
+      "title": "Does a tumor slide change the treatment decision?",
+      "terms": "Case45 announced more than $8 million in funding. The $7.4 million seed round led by Modi Ventures is part of that figure, alongside non-dilutive awards. Verve Ventures and MBX Capital participated in the round.",
+      "funding": {
+        "round": "Seed",
+        "lead_investors": "Modi Ventures",
+        "financing_status": "Oversubscribed round announced. Timing of receipts undisclosed.",
+        "amount_raised": "$7.4 million in the seed round.",
+        "valuation": "Undisclosed",
+        "use_of_proceeds": "Undisclosed. Case45 describes expanding its work across solid tumors."
+      },
+      "rationale": "Case45 uses routine tumor tissue to estimate progression and treatment response across solid tumors. Archived trial samples give it a way to compare predictions with known outcomes.",
+      "competition": "In the CATALINA analysis of triple-negative breast cancer, a computer score improved prognosis estimates over routine clinical and pathology variables alone. Its extra value was unclear once the baseline included a pathologist’s lymphocyte score.",
+      "risk": "Predicting who is at higher risk can still leave physicians unsure which treatment helps that patient more.",
+      "watch": "A prospective comparison of care guided by the score with current clinical practice.",
+      "anatomy": {
+        "target": "The relevant signal is the pattern of immune cells in a tumor. It can reflect disease biology without identifying a causal pathway.",
+        "epitope": "A tissue image does not map a drug’s binding surface.",
+        "scaffold": "The product is a prediction model, with no therapeutic scaffold.",
+        "binder": "An image score describes a tissue sample. It has no binding affinity.",
+        "format": "The proposed output is a patient-level estimate derived from routine pathology."
+      },
+      "tools": {
+        "rfd4": "Designing a protein would not resolve whether the score improves treatment decisions.",
+        "md": "Molecular simulation cannot supply the missing comparison of patient outcomes.",
+        "rosalind": "Separate prognostic studies from tests of whether treatment benefit differs by score."
+      },
+      "course_lens": {
+        "focus": "learning",
+        "evidence_gate": "A useful test would hold the predictor fixed and assess treatment decisions at new hospitals. Randomizing treatment in an older trial did not randomize use of this score.",
+        "capital_question": "How many reviews or unnecessary treatments would the model have to save to cover digitization, computing and pathologist time?"
+      },
+      "references": [
+        [
+          "Case45 · seed announcement",
+          "https://www.case45.com/seed"
+        ],
+        [
+          "CATALINA · independent validation study",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC13644576/"
+        ]
+      ]
+    },
+    {
+      "id": "egle-investors",
+      "parties": "Egle Therapeutics × existing investors",
+      "event_date": "2026-12-17",
+      "transaction_type": "financing",
+      "status": "First tranche closed",
+      "amount": "About €20M announced",
+      "title": "Will more regulatory T cells mean less eczema?",
+      "terms": "Egle announced approximately €20 million from existing investors including EQT Life Sciences, Bpifrance and Fund+. The first tranche closed in September. The company puts cumulative funding near €70 million and has not disclosed a named round or the amount received in that tranche.",
+      "rationale": "The money supports EGL-003. Egle says the first patient has received treatment in the Phase 1b study for moderate-to-severe atopic dermatitis. Earlier changes in immune cell counts came from healthy volunteers.",
+      "competition": "The trial uses placebo. It cannot rank the drug against existing systemic treatments for eczema.",
+      "risk": "A lasting increase in circulating regulatory cells could have little effect on inflamed skin.",
+      "watch": "Egle expects preliminary data in mid-2027. Look for clinical changes alongside safety and immune measurements.",
+      "anatomy": {
+        "target": "EGL-003 aims to favor regulatory T cells through the IL-2 receptor. These cells can restrain inflammation, but their numbers alone cannot show whether skin heals.",
+        "epitope": "The issuer describes a preference for cells with high CD25 levels. It gives no detailed contact map.",
+        "scaffold": "EGL-003 is a modified version of the signaling protein IL-2.",
+        "binder": "The relevant question is which cells respond to the protein at exposures that patients tolerate.",
+        "format": "The study follows patients over multiple doses and measures eczema severity as well as biological activity."
+      },
+      "tools": {
+        "rfd4": "A new protein proposal would not establish how this clinical candidate performs.",
+        "md": "Modeled receptor contacts would leave actual cell responses and skin outcomes uncertain.",
+        "rosalind": "Match the European trial record to the company update and keep volunteer and patient findings separate."
+      },
+      "course_lens": {
+        "focus": "function",
+        "evidence_gate": "Improvement in the Eczema Area and Severity Index relative to placebo would connect the immune response to visible disease.",
+        "capital_question": "Does the financing cover enough patient follow-up to see whether the effect lasts?"
+      },
+      "references": [
+        [
+          "Egle · financing and first patient",
+          "https://www.egle-tx.com/egle-therapeutics-doses-first-patient-in-phase-1b-study-of-egl-003-in-atopic-dermatitis-and-announces-approximately-e20-million-financing-from-existing-investors/"
+        ],
+        [
+          "EU trial 2025-521658-40-00",
+          "https://euclinicaltrials.eu/ctis-public/view/2025-521658-40-00"
+        ]
+      ]
+    },
+    {
+      "id": "immunai-ibd-plexus",
+      "parties": "Immunai × Crohn’s & Colitis Foundation",
+      "event_date": "2026-12-17",
+      "transaction_type": "bd",
+      "status": "Research collaboration",
+      "amount": "Terms undisclosed",
+      "title": "What did the gut reveal before treatment?",
+      "terms": "Immunai and the foundation plan to link intestinal tissue from adults in the IBD Plexus registry to de-identified treatment histories and outcomes. Some patients have samples taken both before and during treatment.",
+      "rationale": "The timing matters. In Crohn’s disease and ulcerative colitis, an immune pattern that preceded treatment may have a different meaning from a pattern that appeared as symptoms eased.",
+      "competition": "Start with how well prior drug use, diagnosis and disease severity already predict response.",
+      "risk": "The patients who return for a second sample may differ from those who do not. That could distort comparisons.",
+      "watch": "The number of patients with usable baseline samples, follow-up and consistent definitions of response.",
+      "anatomy": {
+        "target": "The project studies immune cell states in inflamed intestinal tissue. It has yet to identify a causal drug target.",
+        "epitope": "The planned map describes cells rather than antibody contact sites.",
+        "scaffold": "The registry can cover multiple treatments without favoring one drug structure.",
+        "binder": "The announcement contains no new binding molecule.",
+        "format": "The deliverable is linked tissue and outcome evidence across treatments."
+      },
+      "tools": {
+        "rfd4": "A protein proposal cannot establish which patients benefited from an existing treatment.",
+        "md": "Simulating a receptor would not resolve differences in patient selection.",
+        "rosalind": "Record which measurements preceded treatment and which outcomes became available later."
+      },
+      "course_lens": {
+        "focus": "learning",
+        "evidence_gate": "A baseline prediction that holds up at independent centers would support testing its use in care. A pattern seen only after treatment may instead help monitor response.",
+        "capital_question": "Would another paired sample teach more than completing missing outcome records for patients already enrolled?"
+      },
+      "references": [
+        [
+          "Immunai release via WebWire",
+          "https://www.webwire.com/ViewPressRel.asp?aId=365622"
+        ]
+      ]
+    },
+    {
+      "id": "oqd-nyb",
+      "parties": "Open Quantum Design × NYB.AI",
+      "event_date": "2026-12-17",
+      "transaction_type": "bd",
+      "status": "Memorandum signed",
+      "amount": "Up to C$10M contemplated",
+      "title": "Would a quantum calculation change the shortlist?",
+      "terms": "The partners signed a memorandum to explore a Canadian and Singaporean research program. The full effort could mobilize up to C$10 million over several years. They disclosed no committed financing, target or drug result.",
+      "rationale": "NYB.AI brings molecular design, Open Quantum Design brings quantum computing and the University of Toronto’s Acceleration Consortium brings automated laboratories. The proposed proof of concept asks whether extra computation improves which candidates reach testing.",
+      "competition": "The comparison is a conventional calculation using the same candidate pool and laboratory budget.",
+      "risk": "A more expensive calculation could return essentially the same shortlist or miss the laboratory deadline.",
+      "watch": "A comparison reporting how often the selection changed and how those choices performed.",
+      "anatomy": {
+        "target": "The memorandum leaves the disease, target and response open.",
+        "epitope": "The parties have specified no binding site.",
+        "scaffold": "They have not committed to one molecular class.",
+        "binder": "There is no disclosed candidate or binding measurement.",
+        "format": "The proposal ties computational ranking to laboratory evidence."
+      },
+      "tools": {
+        "rfd4": "RFD4 would be relevant only to a protein design question. The partners name no such model.",
+        "md": "Classical dynamics might offer a baseline for some questions about motion. Its suitability depends on what the partners measure.",
+        "rosalind": "Preserve both rankings and the reasons for each decision before outcomes are known."
+      },
+      "course_lens": {
+        "focus": "learning",
+        "evidence_gate": "Choosing new experiments to reduce uncertainty is active learning. Scoring more candidates with a fixed model is inference-time search. The agreement establishes no learning advantage for either.",
+        "capital_question": "Would enough costly experiments be avoided to pay for compute access, queue time, lab work and expert review?"
+      },
+      "references": [
+        [
+          "NYB.AI release via Business Wire · full text",
+          "https://business.times-online.com/times-online/article/bizwire-2026-12-17-open-quantum-design-and-nybai-partner-to-accelerate-drug-discovery-using-canadian-quantum-technology-and-singaporean-ai"
+        ]
+      ]
+    },
+    {
+      "id": "ose-bi-770371",
+      "parties": "OSE Immunotherapeutics × Boehringer Ingelheim",
+      "event_date": "2026-12-17",
+      "transaction_type": "bd",
+      "status": "Clinical program stopped",
+      "amount": "No new payment disclosed",
+      "title": "Where does the BI 770371 decision leave the license?",
+      "terms": "OSE said Boehringer Ingelheim decided to stop oncology development of BI 770371. The partners still have to discuss next steps under their global agreement. OSE had expected no milestone from this program in its 2026–2028 plan.",
+      "rationale": "The program sought to add a second immune mechanism to first-line treatment for recurrent or metastatic head and neck squamous cell carcinoma.",
+      "competition": "The Phase 1b study compared pembrolizumab alone with combinations including BI 770371, with or without cetuximab.",
+      "risk": "The company did not give a reason. A decision to stop spending tells us little about the relative contributions of safety, activity or portfolio priorities.",
+      "watch": "The disposition of the rights and any public clinical results. The November 24 registry update predates the decision.",
+      "anatomy": {
+        "target": "BI 770371 targets SIRPα, a receptor that can restrain immune cells from engulfing other cells. Releasing that restraint was the rationale for studying tumor response.",
+        "epitope": "The announcement omits the precise binding surface.",
+        "scaffold": "The asset is a monoclonal antibody directed at an immune receptor.",
+        "binder": "Blocking receptor signaling and shrinking a tumor are separate outcomes.",
+        "format": "The program tested a combination of separate medicines."
+      },
+      "tools": {
+        "rfd4": "Generating another antibody would not explain why the sponsor stopped the program.",
+        "md": "A structural simulation cannot assign the clinical effects of a combination to one component.",
+        "rosalind": "Compare dated company decisions with registry updates. The older record still showed active follow-up without recruitment."
+      },
+      "course_lens": {
+        "focus": "function",
+        "evidence_gate": "Public outcomes by treatment group could clarify whether adding the antibody changed the balance between tumor response and adverse events.",
+        "capital_question": "Before valuing a restart, identify who controls the asset and would pay for further clinical work."
+      },
+      "references": [
+        [
+          "OSE · December 17 financial update",
+          "https://www.ose-immuno.com/wp-content/uploads/2026/12/EN_261217_OSE-Immunotherapeutics-H1-2026-Financials-vdef.pdf"
+        ],
+        [
+          "Trial record · NCT06806852",
+          "https://clinicaltrials.gov/study/NCT06806852"
+        ]
+      ]
+    },
+    {
+      "id": "polyphron-series-a",
+      "parties": "Polyphron × Oak HC/FT",
+      "event_date": "2026-12-16",
+      "transaction_type": "venture",
+      "status": "Series A announced",
+      "amount": "US$82M Series A",
+      "title": "How much of a tissue factory’s output will guide a decision?",
+      "terms": "Polyphron announced an $82 million Series A led by Oak HC/FT, with Interlagos and Paradigm participating. It puts total funding at $101 million. The second facility has a design target of nearly 250,000 tissues a year. Actual output remains unknown.",
+      "funding": {
+        "round": "Series A",
+        "lead_investors": "Oak HC/FT",
+        "financing_status": "Announced. Disbursement schedule undisclosed.",
+        "amount_raised": "$82 million.",
+        "valuation": "Undisclosed",
+        "use_of_proceeds": "Train the next generation of models and build a second-generation tissue facility."
+      },
+      "rationale": "The company reports producing heart and liver tissue from multiple donors. Its models and automated equipment aim to give drug developers an earlier indication of how a treatment might affect human tissue.",
+      "competition": "The comparison is with existing tissue systems on the same clinical questions, including cases where older methods already work well.",
+      "risk": "More units could repeat the same donor biases. A laboratory response may also miss what happens after a drug circulates through a whole person.",
+      "watch": "Independent evidence on previously unseen donors and treatments with known patient outcomes.",
+      "anatomy": {
+        "target": "The platform studies tissue responses across interventions. It names no single receptor.",
+        "epitope": "There is no common antibody contact site.",
+        "scaffold": "The physical product is a tissue model, separate from the molecule under study.",
+        "binder": "Tissue activity alone cannot establish which protein a drug bound.",
+        "format": "The planned facility combines tissue production with models that predict responses."
+      },
+      "tools": {
+        "rfd4": "A protein generator could supply a hypothesis for a future project. Polyphron’s financing concerns tissue evidence.",
+        "md": "Molecular motion explains a different scale of biology from an organ-level response.",
+        "rosalind": "Keep installed capacity, actual production and independently informative results in separate counts."
+      },
+      "course_lens": {
+        "focus": "learning",
+        "evidence_gate": "If the model recommends a new experiment, the useful result is a better prediction on an independent case. The company’s description of agents alone cannot establish reinforcement learning.",
+        "capital_question": "The facility requires capital up front. At realistic utilization, what do consumables, failed runs, compute and staff cost per result that changes a decision?"
+      },
+      "references": [
+        [
+          "Polyphron · Series A announcement",
+          "https://www.polyphron.com/news-and-updates/polyphrons-82m-series-a"
+        ]
+      ]
+    },
+    {
+      "id": "xtalpi-jw",
+      "parties": "XtalPi × JW Holdings",
+      "event_date": "2026-12-16",
+      "transaction_type": "bd",
+      "status": "Exclusive distribution agreement",
+      "amount": "Five years · value undisclosed",
+      "title": "Can an automated lab work outside its first customer’s site?",
+      "terms": "JW Holdings will sell and distribute XtalPi’s automated laboratories, analytical instruments and AI software exclusively in South Korea for five years. XtalPi will provide the architecture, software expertise, technical support and training.",
+      "rationale": "The partners want to turn experience at JW Pharmaceutical into installations at other pharmaceutical, chemical and materials companies.",
+      "competition": "Customers could integrate instruments themselves or continue using their current laboratory infrastructure.",
+      "risk": "An installation that depends on constant intervention by the original engineers may prove expensive to replicate.",
+      "watch": "Independent customer deployments, time to routine use and support hours per installation.",
+      "anatomy": {
+        "target": "The announcement covers lab infrastructure across industries and names no pathway rights.",
+        "epitope": "Equipment distribution carries no binding-site claim.",
+        "scaffold": "No drug architecture is specified.",
+        "binder": "The contract identifies no therapeutic binder.",
+        "format": "Hardware, software and service are sold together. The companies disclose no drug rights in this deal."
+      },
+      "tools": {
+        "rfd4": "Protein design is a separate software capability. No RFD4 integration is announced.",
+        "md": "A simulation cannot demonstrate instrument reliability or operating cost.",
+        "rosalind": "Distinguish a demonstration, an accepted installation and a repeat purchase."
+      },
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "A customer outside the original deployment should be able to report how much work the system completes without rework or external assistance.",
+        "capital_question": "Compare equipment and integration costs with recurring service, compute, consumables and staff time at actual demand."
+      },
+      "references": [
+        [
+          "XtalPi · English announcement",
+          "https://en.xtalpi.com/xtalpi-and-jw-holdings-launch-exclusive-commercial-partnership-to-roll-out-physical-ai-laboratories-for-pharmaceutical-and-materials-discovery-in-south-korea/"
+        ],
+        [
+          "XtalPi · original Chinese release",
+          "https://www.xtalpi.com/xtalpi-jwholdings-strategic-cooperation-202612/"
+        ]
+      ]
+    },
+    {
+      "id": "onyx-gsk",
+      "parties": "Onyx × GSK",
+      "event_date": "2026-12-16",
+      "transaction_type": "bd",
+      "status": "Platform and data license",
+      "amount": "Terms undisclosed",
+      "title": "What can repeated observations of healthy people add?",
+      "terms": "Onyx says GSK is licensing its platform and de-identified data for immune research. Onyx follows more than a thousand members over time. The announcement leaves the licensed subset, price and exclusivity unspecified.",
+      "rationale": "Observing the same person over time could help distinguish ordinary immune variation from changes that precede autoimmune disease or accompany aging.",
+      "competition": "Existing cohorts with long follow-up may already answer some questions. The added value depends on which measurements and outcomes overlap.",
+      "risk": "People who remain in a long study can differ from those who leave. A protective pattern could reflect that selection.",
+      "watch": "A result that holds in people outside the original cohort after accounting for age and health history.",
+      "anatomy": {
+        "target": "The focus is immune biology in health and disease. The license does not name a drug target.",
+        "epitope": "No molecular contact surface is disclosed.",
+        "scaffold": "The licensed materials are data and software.",
+        "binder": "An association with health gives no binding evidence for a medicine.",
+        "format": "The license leaves the type of future medicine open."
+      },
+      "tools": {
+        "rfd4": "A protein design project would be a later and distinct undertaking.",
+        "md": "Simulating one interaction would not explain a population-level association.",
+        "rosalind": "Trace each observation to its time point and distinguish a possible protective factor from a confirmed causal effect."
+      },
+      "course_lens": {
+        "focus": "learning",
+        "evidence_gate": "Do longitudinal measurements improve predictions for new people beyond what one visit reveals?",
+        "capital_question": "The relevant cost includes repeat visits, long follow-up, analysis and independent validation. Which research decisions need that extra history?"
+      },
+      "references": [
+        [
+          "Onyx · GSK license",
+          "https://onyx.bio/news/onyx-partners-with-gsk"
+        ]
+      ]
+    },
+    {
+      "id": "foghorn-lilly",
+      "parties": "Foghorn × Lilly",
+      "event_date": "2026-12-16",
+      "transaction_type": "bd",
+      "status": "Termination notice",
+      "amount": "Effective February 12, 2027",
+      "title": "Lilly gives notice on its Foghorn partnership",
+      "terms": "Foghorn received notice on December 14 that Lilly was exercising its right to terminate without cause. The agreement covered two joint oncology programs and three discovery programs. The $300 million upfront payment and $80 million equity investment date to the original 2021 deal.",
+      "rationale": "The agreement shared US development and commercial economics. The notice raises a practical question about who will fund each surviving program.",
+      "competition": "Foghorn’s own SMARCA2 program includes both an inhibitor and a degrader. Their clinical evidence and remaining costs need separate review.",
+      "risk": "The filing does not explain Lilly’s scientific assessment. It gives no basis for declaring every program unsuccessful.",
+      "watch": "The rights and funding arrangements that apply after February 12.",
+      "anatomy": {
+        "target": "SMARCA2 participates in chromatin remodeling, which changes how cells access DNA. The intended clinical outcome is control of cancer.",
+        "epitope": "The filing does not identify the contact sites for the two approaches.",
+        "scaffold": "The company distinguishes the inhibitor FHD-909 from a separate degrader.",
+        "binder": "An inhibitor aims to reduce activity. A degrader aims to reduce the amount of the protein.",
+        "format": "The partners also covered an undisclosed oncology target. The filing gives no clinical comparison of the two SMARCA2 approaches."
+      },
+      "tools": {
+        "rfd4": "The filing does not describe a protein generation project.",
+        "md": "Simulated binding would leave drug exposure and tumor response unresolved.",
+        "rosalind": "Track original consideration and ongoing rights by program. Avoid carrying a historical payment into this year’s funding total."
+      },
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "An asset-specific update on clinical activity and safety could change the case for continued investment.",
+        "capital_question": "What spending would Foghorn have to assume to preserve each program after the cost-sharing agreement ends?"
+      },
+      "references": [
+        [
+          "Foghorn · SEC Form 8-K, item 1.02",
+          "https://www.sec.gov/Archives/edgar/data/1822462/000162828026079689/fhtx-20261214.htm"
+        ],
+        [
+          "Filing copy · s6y",
+          "https://s6y.io/c/fhtx/0001628280-26-079689/fhtx-20261214.htm"
+        ]
+      ]
+    },
+    {
+      "id": "slate-fulcrum",
+      "parties": "Slate Medicines × Fulcrum Therapeutics",
+      "event_date": "2026-12-14",
+      "transaction_type": "acquisition",
+      "status": "Merger closed",
+      "amount": "US$245M separate placement",
+      "title": "What can the newly public Slate learn about migraine?",
+      "terms": "Slate announced the merger closing on December 14. Its December 18 filing confirms that investors bought $245 million of shares immediately before the merger. Those gross proceeds are separate from the exchange of shares between the two companies.",
+      "rationale": "The combined company can fund human studies of SLTE-1009, an antibody licensed from DartsBio that targets two signaling peptides associated with migraine.",
+      "competition": "The scientific question is whether addressing both PACAP and VIP adds benefit over blocking PACAP alone or using an established CGRP therapy.",
+      "risk": "A healthy volunteer study can show how long the antibody stays in circulation. It cannot establish a reduction in migraine days.",
+      "watch": "Slate expects initial Phase 1 safety and exposure findings in mid-2027.",
+      "anatomy": {
+        "target": "PACAP and VIP activate receptors involved in nerve and vascular signaling. Slate hopes reducing both signals will prevent migraine attacks.",
+        "epitope": "The company names the peptides without mapping the exact surfaces the antibody recognizes.",
+        "scaffold": "SLTE-1009 is a monoclonal antibody engineered to remain in circulation longer.",
+        "binder": "One antibody recognizes both peptides. The additional contribution of VIP blockade remains uncertain.",
+        "format": "The Australian trial covers intravenous and subcutaneous administration. A preventive dosing schedule remains to be established."
+      },
+      "tools": {
+        "rfd4": "Design proposals cannot establish the clinical contribution of blocking a second peptide.",
+        "md": "A motion model could address structural uncertainty. It would not measure the duration of migraine prevention.",
+        "rosalind": "Keep the healthy volunteer endpoints separate from future patient outcomes and the merger proceeds separate from the purchase terms."
+      },
+      "course_lens": {
+        "focus": "function",
+        "evidence_gate": "A later patient study would need to show fewer migraine days at tolerated exposure. The current trial addresses safety and pharmacokinetics.",
+        "capital_question": "How much of the new cash will be needed to move from initial safety data to a meaningful comparison in patients?"
+      },
+      "references": [
+        [
+          "Slate release via GlobeNewswire · Dec 14",
+          "https://www.globenewswire.com/en/news-release/2026/12/14/3421183/0/en/slate-medicines-announces-closing-of-merger-with-fulcrum-therapeutics-and-previously-announced-concurrent-245-million-private-placement-financing.html"
+        ],
+        [
+          "SEC filing · Dec 18",
+          "https://www.sec.gov/Archives/edgar/data/1680581/000119312526503413/d189469d8k.htm"
+        ],
+        [
+          "Filing copy · s6y",
+          "https://s6y.io/c/fulc/0001193125-26-503413/d189469d8k.htm"
+        ],
+        [
+          "Slate · program details, filing copy",
+          "https://s6y.io/c/slte/0001193125-26-503413/d189469dex994.htm"
+        ],
+        [
+          "Australian trial ACTRN12626000899347",
+          "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=392104"
+        ]
+      ]
+    },
+    {
+      "id": "tacit-labs-series-a",
+      "parties": "Tacit Labs × Sequoia × a16z",
+      "event_date": "2026-12-10",
+      "transaction_type": "venture",
+      "status": "Series A announced",
+      "amount": "US$48M Series A",
+      "title": "Can an AI agent make a sound decision before it knows the outcome?",
+      "terms": "Tacit Labs announced a $48 million Series A led by Sequoia and Andreessen Horowitz. It works with scientific experts to build evaluations, training data and environments from the history of drug programs.",
+      "funding": {
+        "round": "Series A",
+        "lead_investors": "Sequoia and Andreessen Horowitz",
+        "financing_status": "Announced. Receipt schedule undisclosed.",
+        "amount_raised": "$48 million.",
+        "valuation": "Undisclosed",
+        "use_of_proceeds": "Develop scientific AI capabilities through evaluations, data and research environments. Allocation undisclosed."
+      },
+      "rationale": "An agent that sees only what researchers knew at a given date has to weigh uncertain evidence. That is harder to assess from a polished account written after the outcome was known.",
+      "competition": "Compare the agent with unaided reviewers and a simpler search tool working from the same dated material.",
+      "risk": "If the answer appears in the training data, a high score may reflect recall. Human reviewers may also disagree about the best decision at the time.",
+      "watch": "An independent evaluation on previously unseen programs that reports expert disagreement and the cost of checking recommendations.",
+      "anatomy": {
+        "target": "The company covers many stages and diseases. It has announced no therapeutic target for this financing.",
+        "epitope": "The subject is scientific judgment, with no particular binding surface.",
+        "scaffold": "The product is an evaluation environment.",
+        "binder": "No therapeutic binder is part of the financing.",
+        "format": "Historical decision tasks are distinct from prospective clinical work."
+      },
+      "tools": {
+        "rfd4": "A proposed protein could be one item for evaluation. The announcement does not specify RFD4.",
+        "md": "A simulation result could be evidence in a task. It cannot decide whether an agent weighed conflicting sources well.",
+        "rosalind": "A dated source trail can expose conclusions that depend on information from the future."
+      },
+      "course_lens": {
+        "focus": "learning",
+        "evidence_gate": "An evaluation measures decisions. Supervised updates learn from examples, while reinforcement learning requires a reward-driven policy update. The financing announcement supplies no comparison of training methods.",
+        "capital_question": "Count expert time to construct and judge each task, model calls, tool use and independent review. Does the resulting improvement persist on new decisions?"
+      },
+      "references": [
+        [
+          "Tacit Labs · Series A",
+          "https://tacitlabs.co/blog/announcing-tacit-labs-series-a"
+        ],
+        [
+          "Sequoia · investment rationale",
+          "https://sequoiacap.com/article/partnering-with-tacit-labs-advancing-the-scientific-frontier"
+        ],
+        [
+          "a16z · investment rationale",
+          "https://a16z.com/announcement/investing-in-tacit-labs/"
+        ]
+      ]
+    }
+  ]
+}

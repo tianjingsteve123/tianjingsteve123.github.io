@@ -35,7 +35,7 @@
 #deal-index li a:hover strong {text-decoration:underline}
 #deal-index strong {color:var(--ink);font-size:1rem;font-weight:620;line-height:1.35}
 #deal-index small {display:block;color:var(--sub);font-size:.85rem;margin-top:.16rem}
-#deal-index li span {font:500 .78rem var(--mono)}
+#deal-index li span {flex:none;white-space:nowrap;font:500 .78rem var(--mono)}
 #deal-index>a {display:block;padding:.4rem 0}
 .deal-copy {max-width:48rem;min-width:0}
 .deal-copy h2 {font:500 clamp(1.65rem,2.65vw,2.35rem)/1.16 var(--serif);letter-spacing:-.03em;text-wrap:balance}
