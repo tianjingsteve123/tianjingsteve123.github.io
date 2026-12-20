@@ -1,0 +1,190 @@
+{
+  "date": "2026-12-20",
+  "start": "2026-12-19 09:10",
+  "cutoff": "2026-12-20 09:10",
+  "scope": "北京时间 12 月 19 日 09:10 至 20 日 09:10，实际产业核查 20 日 09:10–09:12。上期截止 19 日 09:46，重叠 36 分钟已去重。",
+  "lead": "过去 24 小时未核实到可列入的当日新增。补录两项交付进展，密歇根 20 MW 机房获施工许可，阿联酋两座机房落实融资，均未确认新增 GPU 已上线。",
+  "lesson": {
+    "id": "hbm",
+    "episode": 2,
+    "title": "TMA 双缓冲为什么要等两次？",
+    "body": "《从零手搓 SGLang》第 3 集（索引 2）· 推理基础，配套教材第 3 章 GPU 入门。昨天算了复用能少读多少，今天保持读取量不变，看能隐藏多少等待。Hopper 上连续的 64×32 BF16 块占 4,096 B。一个线程发起 TMA，从全局地址经 L2 取数，未命中才需访问本地 HBM。数据直接进入共享内存，不经搬运线程的通用寄存器。两个槽仅数据就占 8 KiB。第一道等待保证可读，屏障本轮的线程到达和预期 4,096 B 事务都完成才放行。第二道等待保证可写，所有消费者读完 A 才能用第 3 块覆盖 A。每轮换回同一槽时检查新阶段，防止把旧完成信号当成新数据。",
+    "task": "CPU 模拟已运行，GPU 待实测。连续 8 块，每块搬运 3、计算 5 个时间单位，独立搬运与计算单元。单槽 8×(3+5)=64，双槽 3+8×5=43。把搬运改为 7，双槽应为 61。H100 上按 CUDA 4.13 多阶段示例固定 128 线程/块，每块搬 2048 个 BF16，分别用 1、2 槽。逐块填不同值并核对输出，预热后用 CUDA Events 计时 100 次取中位数，Nsight Compute 对比 DRAM 读字节、屏障等待和活跃 warp。读量接近且耗时下降才支持等待被隐藏。SGLang v1.0.0 的 tl.load 和 tl.dot 仅说明读算依赖，需检查生成指令确认 TMA。固定并发和序列长度，再看每 token 耗时与满足延迟要求的吞吐。 复算命令 python -c \"print([(8*(m+5),m+5+7*max(m,5)) for m in (3,7)])\"",
+    "refs": [
+      [
+        "工程精读 · HBM",
+        "https://tianjingsteve123.github.io/computer-science/#notes/hbm"
+      ],
+      [
+        "教材第 3 章 · GPU 入门",
+        "https://zero-to-sglang.datawhale.cc/ch/part1/%E7%AC%AC3%E7%AB%A0_GPU%E5%85%A5%E9%97%A8.html"
+      ],
+      [
+        "CUDA 4.13 · 多阶段预取",
+        "https://docs.nvidia.com/cuda/cuda-programming-guide/04-special-topics/async-copies.html"
+      ],
+      [
+        "Nsight Compute",
+        "https://docs.nvidia.com/nsight-compute/ProfilingGuide/"
+      ],
+      [
+        "SGLang v1.0.0 · 解码内核",
+        "https://github.com/sgl-project/sglang/blob/v1.0.0/python/sglang/kernels/ops/attention/decode_attention.py#L635-L762"
+      ],
+      [
+        "FlashAttention-3 原论文",
+        "https://arxiv.org/abs/2407.08608"
+      ],
+      [
+        "SGLang 原论文",
+        "https://arxiv.org/abs/2312.07104"
+      ]
+    ]
+  },
+  "events": [
+    {
+      "kind": "较早补录",
+      "tag": "GPU 部署",
+      "company": "Hyperscale Data / Alliance Cloud Services",
+      "date": "2026-12-18",
+      "title": "密歇根首期 20 MW 获施工许可，客户可开始安装 NVIDIA 服务器",
+      "fact": "已确认事实｜公司 12 月 18 日公告已获 Dowagiac 市许可，未单列发证日期。6 月已签托管服务协议，本次进展是具备完成配电施工和调试的条件。公司指引｜将分阶段送电，预计到 2027 年第二季度首期 20 MW 全部投运。",
+      "impact": "分析｜对签约云商而言，下一道约束是配电调试、上架和客户验收。分批可用的 GPU 小时决定收入爬坡速度。未披露卡型、台数或验收进度，不能据此计算训练集群规模或推理单价。",
+      "refs": [
+        [
+          "12 月 18 日 · SEC 公告附件",
+          "https://www.sec.gov/Archives/edgar/data/896493/000121465926015641/ex99_2.htm"
+        ]
+      ]
+    },
+    {
+      "kind": "较早补录",
+      "tag": "资本开支与液冷",
+      "company": "Khazna",
+      "date": "2026-12-17",
+      "title": "Khazna 为阿联酋两处机房落实最高 49 亿迪拉姆融资",
+      "fact": "已确认事实｜12 月 17 日公司宣布两笔融资完成。阿治曼 100 MW 液冷项目获最高 42.5 亿迪拉姆，阿布扎比项目获最高 6.5 亿迪拉姆，初期规划 30 MW。公司计划｜后者拟扩至最高 50 MW。",
+      "impact": "分析｜融资降低了高密度训练和推理机柜的建设资金压力。客户能租到多少算力仍取决于供电、液冷验收和加速器到货。额度不代表已提款额或芯片采购额，公告未给出投运日期。",
+      "refs": [
+        [
+          "12 月 17 日 · Khazna 公告",
+          "https://khaznadatacenters.com/press-release/khazna-closes-up-to-aed-4-9-billion-financing-to-advance-uae-ai-infrastructure/"
+        ]
+      ]
+    }
+  ],
+  "watch": [
+    {
+      "text": "核对密歇根实际投运的关键 IT 负载，按季跟踪已验收 MW 占首期 20 MW 的比例，2027 年第二季度对照公司目标。",
+      "refs": [
+        [
+          "12 月 18 日 · SEC 公告附件",
+          "https://www.sec.gov/Archives/edgar/data/896493/000121465926015641/ex99_2.htm"
+        ]
+      ]
+    },
+    {
+      "text": "中国移动 52,160 卡仍按候选人公示口径记录。下次查正式中标通知、实签卡数和验收时间，再评估国产加速器可交付量。",
+      "refs": [
+        [
+          "12 月 15 日 · 候选人公示转载",
+          "https://m.bidcenter.com.cn/news-4-460144269.html"
+        ]
+      ]
+    }
+  ],
+  "gap": "中国移动正式结果、GPU 与 ASIC 新订单、HBM 良率、1.6T 光模块验收及先进封装新增投产量未获可核实增量。部分采购网页和付费报道未能完整读取。",
+  "communities": [
+    {
+      "project": "SGLang",
+      "articles": [
+        {
+          "id": "infra-1220-0",
+          "status": "较早补录 · Hyperscale Data / Alliance Cloud Services",
+          "sourceDate": "2026-12-18",
+          "title": "密歇根首期 20 MW 获施工许可，客户可开始安装 NVIDIA 服务器",
+          "body": "已确认事实｜公司 12 月 18 日公告已获 Dowagiac 市许可，未单列发证日期。6 月已签托管服务协议，本次进展是具备完成配电施工和调试的条件。公司指引｜将分阶段送电，预计到 2027 年第二季度首期 20 MW 全部投运。",
+          "implication": "分析｜对签约云商而言，下一道约束是配电调试、上架和客户验收。分批可用的 GPU 小时决定收入爬坡速度。未披露卡型、台数或验收进度，不能据此计算训练集群规模或推理单价。",
+          "refs": [
+            [
+              "12 月 18 日 · SEC 公告附件",
+              "https://www.sec.gov/Archives/edgar/data/896493/000121465926015641/ex99_2.htm"
+            ]
+          ]
+        },
+        {
+          "id": "infra-1220-1",
+          "status": "较早补录 · Khazna",
+          "sourceDate": "2026-12-17",
+          "title": "Khazna 为阿联酋两处机房落实最高 49 亿迪拉姆融资",
+          "body": "已确认事实｜12 月 17 日公司宣布两笔融资完成。阿治曼 100 MW 液冷项目获最高 42.5 亿迪拉姆，阿布扎比项目获最高 6.5 亿迪拉姆，初期规划 30 MW。公司计划｜后者拟扩至最高 50 MW。",
+          "implication": "分析｜融资降低了高密度训练和推理机柜的建设资金压力。客户能租到多少算力仍取决于供电、液冷验收和加速器到货。额度不代表已提款额或芯片采购额，公告未给出投运日期。",
+          "refs": [
+            [
+              "12 月 17 日 · Khazna 公告",
+              "https://khaznadatacenters.com/press-release/khazna-closes-up-to-aed-4-9-billion-financing-to-advance-uae-ai-infrastructure/"
+            ]
+          ]
+        },
+        {
+          "id": "watch-1220",
+          "status": "产业跟踪",
+          "title": "下一步看投运和验收",
+          "body": "核对密歇根实际投运的关键 IT 负载，按季跟踪已验收 MW 占首期 20 MW 的比例，2027 年第二季度对照公司目标。 中国移动 52,160 卡仍按候选人公示口径记录。下次查正式中标通知、实签卡数和验收时间，再评估国产加速器可交付量。",
+          "implication": "中国移动正式结果、GPU 与 ASIC 新订单、HBM 良率、1.6T 光模块验收及先进封装新增投产量未获可核实增量。部分采购网页和付费报道未能完整读取。",
+          "refs": [
+            [
+              "12 月 18 日 · SEC 公告附件",
+              "https://www.sec.gov/Archives/edgar/data/896493/000121465926015641/ex99_2.htm"
+            ],
+            [
+              "12 月 15 日 · 候选人公示转载",
+              "https://m.bidcenter.com.cn/news-4-460144269.html"
+            ]
+          ]
+        },
+        {
+          "id": "tma-1220",
+          "status": "GPU 每日一课",
+          "title": "TMA 双缓冲为什么要等两次？",
+          "body": "《从零手搓 SGLang》第 3 集（索引 2）· 推理基础，配套教材第 3 章 GPU 入门。昨天算了复用能少读多少，今天保持读取量不变，看能隐藏多少等待。Hopper 上连续的 64×32 BF16 块占 4,096 B。一个线程发起 TMA，从全局地址经 L2 取数，未命中才需访问本地 HBM。数据直接进入共享内存，不经搬运线程的通用寄存器。两个槽仅数据就占 8 KiB。第一道等待保证可读，屏障本轮的线程到达和预期 4,096 B 事务都完成才放行。第二道等待保证可写，所有消费者读完 A 才能用第 3 块覆盖 A。每轮换回同一槽时检查新阶段，防止把旧完成信号当成新数据。",
+          "implication": "CPU 模拟已运行，GPU 待实测。连续 8 块，每块搬运 3、计算 5 个时间单位，独立搬运与计算单元。单槽 8×(3+5)=64，双槽 3+8×5=43。把搬运改为 7，双槽应为 61。H100 上按 CUDA 4.13 多阶段示例固定 128 线程/块，每块搬 2048 个 BF16，分别用 1、2 槽。逐块填不同值并核对输出，预热后用 CUDA Events 计时 100 次取中位数，Nsight Compute 对比 DRAM 读字节、屏障等待和活跃 warp。读量接近且耗时下降才支持等待被隐藏。SGLang v1.0.0 的 tl.load 和 tl.dot 仅说明读算依赖，需检查生成指令确认 TMA。固定并发和序列长度，再看每 token 耗时与满足延迟要求的吞吐。 复算命令 python -c \"print([(8*(m+5),m+5+7*max(m,5)) for m in (3,7)])\"",
+          "refs": [
+            [
+              "工程精读 · HBM",
+              "https://tianjingsteve123.github.io/computer-science/#notes/hbm"
+            ],
+            [
+              "教材第 3 章 · GPU 入门",
+              "https://zero-to-sglang.datawhale.cc/ch/part1/%E7%AC%AC3%E7%AB%A0_GPU%E5%85%A5%E9%97%A8.html"
+            ],
+            [
+              "CUDA 4.13 · 多阶段预取",
+              "https://docs.nvidia.com/cuda/cuda-programming-guide/04-special-topics/async-copies.html"
+            ],
+            [
+              "Nsight Compute",
+              "https://docs.nvidia.com/nsight-compute/ProfilingGuide/"
+            ],
+            [
+              "SGLang v1.0.0 · 解码内核",
+              "https://github.com/sgl-project/sglang/blob/v1.0.0/python/sglang/kernels/ops/attention/decode_attention.py#L635-L762"
+            ],
+            [
+              "FlashAttention-3 原论文",
+              "https://arxiv.org/abs/2407.08608"
+            ],
+            [
+              "SGLang 原论文",
+              "https://arxiv.org/abs/2312.07104"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "communityBrief": {
+    "lead": "过去 24 小时未核实到可列入的当日新增。补录两项交付进展，密歇根 20 MW 机房获施工许可，阿联酋两座机房落实融资，均未确认新增 GPU 已上线。 北京时间 12 月 19 日 09:10 至 20 日 09:10，实际产业核查 20 日 09:10–09:12。上期截止 19 日 09:46，重叠 36 分钟已去重。",
+    "cutoff": "2026-12-20 09:10"
+  }
+}
