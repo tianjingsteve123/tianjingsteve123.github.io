@@ -1,21 +1,36 @@
 {
   "schema_version": "digital-bio-public-course.v1",
   "current": {
-    "date": "2026-12-19",
-    "object_id": "agent-toolkit-boltz2-nim",
-    "title": "Boltz2 NIM: read the structure and affinity outputs",
-    "objective": "A Boltz2 response can contain coordinates, confidence estimates and optional ligand-affinity predictions. These need different interpretations.",
+    "date": "2026-12-20",
+    "object_id": "agent-toolkit-openfold3-nim",
+    "title": "OpenFold3 NIM: describe the molecules before predicting a complex",
+    "objective": "OpenFold3 needs an explicit description of each molecule. Start with the request structure, then follow the response to the predicted coordinates and confidence fields.",
     "estimated_minutes": 15,
     "pillar": "Agent Skills and NIM APIs",
-    "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/nim-skills/boltz2-nim",
-    "content_sha256": "1b907f9ca0596ccfd745acbd7cea0d948d30b4e2df6656e35d072b7bb362663d",
+    "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/nim-skills/openfold3-nim",
+    "content_sha256": "5670dd6ff06b08c2dbf2e003822b426e41aa07a02bd8c4b50f007309df167fc8",
     "approval_status": "approved",
-    "href": "lessons/2026-12-19-1b907f9ca0596ccf.html",
+    "href": "lessons/2026-12-20-5670dd6ff06b08c2.html",
     "companions": {
       "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
     }
   },
   "lessons": [
+    {
+      "date": "2026-12-20",
+      "object_id": "agent-toolkit-openfold3-nim",
+      "title": "OpenFold3 NIM: describe the molecules before predicting a complex",
+      "objective": "OpenFold3 needs an explicit description of each molecule. Start with the request structure, then follow the response to the predicted coordinates and confidence fields.",
+      "estimated_minutes": 15,
+      "pillar": "Agent Skills and NIM APIs",
+      "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/nim-skills/openfold3-nim",
+      "content_sha256": "5670dd6ff06b08c2dbf2e003822b426e41aa07a02bd8c4b50f007309df167fc8",
+      "approval_status": "approved",
+      "href": "lessons/2026-12-20-5670dd6ff06b08c2.html",
+      "companions": {
+        "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
+      }
+    },
     {
       "date": "2026-12-19",
       "object_id": "agent-toolkit-boltz2-nim",
