@@ -1,190 +1,295 @@
 {
   "date": "2026-12-20",
-  "start": "2026-12-19 09:10",
-  "cutoff": "2026-12-20 09:10",
-  "scope": "北京时间 12 月 19 日 09:10 至 20 日 09:10，实际产业核查 20 日 09:10–09:12。上期截止 19 日 09:46，重叠 36 分钟已去重。",
-  "lead": "过去 24 小时未核实到可列入的当日新增。补录两项交付进展，密歇根 20 MW 机房获施工许可，阿联酋两座机房落实融资，均未确认新增 GPU 已上线。",
-  "lesson": {
-    "id": "hbm",
-    "episode": 2,
-    "title": "TMA 双缓冲为什么要等两次？",
-    "body": "《从零手搓 SGLang》第 3 集（索引 2）· 推理基础，配套教材第 3 章 GPU 入门。昨天算了复用能少读多少，今天保持读取量不变，看能隐藏多少等待。Hopper 上连续的 64×32 BF16 块占 4,096 B。一个线程发起 TMA，从全局地址经 L2 取数，未命中才需访问本地 HBM。数据直接进入共享内存，不经搬运线程的通用寄存器。两个槽仅数据就占 8 KiB。第一道等待保证可读，屏障本轮的线程到达和预期 4,096 B 事务都完成才放行。第二道等待保证可写，所有消费者读完 A 才能用第 3 块覆盖 A。每轮换回同一槽时检查新阶段，防止把旧完成信号当成新数据。",
-    "task": "CPU 模拟已运行，GPU 待实测。连续 8 块，每块搬运 3、计算 5 个时间单位，独立搬运与计算单元。单槽 8×(3+5)=64，双槽 3+8×5=43。把搬运改为 7，双槽应为 61。H100 上按 CUDA 4.13 多阶段示例固定 128 线程/块，每块搬 2048 个 BF16，分别用 1、2 槽。逐块填不同值并核对输出，预热后用 CUDA Events 计时 100 次取中位数，Nsight Compute 对比 DRAM 读字节、屏障等待和活跃 warp。读量接近且耗时下降才支持等待被隐藏。SGLang v1.0.0 的 tl.load 和 tl.dot 仅说明读算依赖，需检查生成指令确认 TMA。固定并发和序列长度，再看每 token 耗时与满足延迟要求的吞吐。 复算命令 python -c \"print([(8*(m+5),m+5+7*max(m,5)) for m in (3,7)])\"",
-    "refs": [
-      [
-        "工程精读 · HBM",
-        "https://tianjingsteve123.github.io/computer-science/#notes/hbm"
-      ],
-      [
-        "教材第 3 章 · GPU 入门",
-        "https://zero-to-sglang.datawhale.cc/ch/part1/%E7%AC%AC3%E7%AB%A0_GPU%E5%85%A5%E9%97%A8.html"
-      ],
-      [
-        "CUDA 4.13 · 多阶段预取",
-        "https://docs.nvidia.com/cuda/cuda-programming-guide/04-special-topics/async-copies.html"
-      ],
-      [
-        "Nsight Compute",
-        "https://docs.nvidia.com/nsight-compute/ProfilingGuide/"
-      ],
-      [
-        "SGLang v1.0.0 · 解码内核",
-        "https://github.com/sgl-project/sglang/blob/v1.0.0/python/sglang/kernels/ops/attention/decode_attention.py#L635-L762"
-      ],
-      [
-        "FlashAttention-3 原论文",
-        "https://arxiv.org/abs/2407.08608"
-      ],
-      [
-        "SGLang 原论文",
-        "https://arxiv.org/abs/2312.07104"
-      ]
-    ]
-  },
-  "events": [
-    {
-      "kind": "较早补录",
-      "tag": "GPU 部署",
-      "company": "Hyperscale Data / Alliance Cloud Services",
-      "date": "2026-12-18",
-      "title": "密歇根首期 20 MW 获施工许可，客户可开始安装 NVIDIA 服务器",
-      "fact": "已确认事实｜公司 12 月 18 日公告已获 Dowagiac 市许可，未单列发证日期。6 月已签托管服务协议，本次进展是具备完成配电施工和调试的条件。公司指引｜将分阶段送电，预计到 2027 年第二季度首期 20 MW 全部投运。",
-      "impact": "分析｜对签约云商而言，下一道约束是配电调试、上架和客户验收。分批可用的 GPU 小时决定收入爬坡速度。未披露卡型、台数或验收进度，不能据此计算训练集群规模或推理单价。",
-      "refs": [
-        [
-          "12 月 18 日 · SEC 公告附件",
-          "https://www.sec.gov/Archives/edgar/data/896493/000121465926015641/ex99_2.htm"
-        ]
-      ]
-    },
-    {
-      "kind": "较早补录",
-      "tag": "资本开支与液冷",
-      "company": "Khazna",
-      "date": "2026-12-17",
-      "title": "Khazna 为阿联酋两处机房落实最高 49 亿迪拉姆融资",
-      "fact": "已确认事实｜12 月 17 日公司宣布两笔融资完成。阿治曼 100 MW 液冷项目获最高 42.5 亿迪拉姆，阿布扎比项目获最高 6.5 亿迪拉姆，初期规划 30 MW。公司计划｜后者拟扩至最高 50 MW。",
-      "impact": "分析｜融资降低了高密度训练和推理机柜的建设资金压力。客户能租到多少算力仍取决于供电、液冷验收和加速器到货。额度不代表已提款额或芯片采购额，公告未给出投运日期。",
-      "refs": [
-        [
-          "12 月 17 日 · Khazna 公告",
-          "https://khaznadatacenters.com/press-release/khazna-closes-up-to-aed-4-9-billion-financing-to-advance-uae-ai-infrastructure/"
-        ]
-      ]
-    }
-  ],
-  "watch": [
-    {
-      "text": "核对密歇根实际投运的关键 IT 负载，按季跟踪已验收 MW 占首期 20 MW 的比例，2027 年第二季度对照公司目标。",
-      "refs": [
-        [
-          "12 月 18 日 · SEC 公告附件",
-          "https://www.sec.gov/Archives/edgar/data/896493/000121465926015641/ex99_2.htm"
-        ]
-      ]
-    },
-    {
-      "text": "中国移动 52,160 卡仍按候选人公示口径记录。下次查正式中标通知、实签卡数和验收时间，再评估国产加速器可交付量。",
-      "refs": [
-        [
-          "12 月 15 日 · 候选人公示转载",
-          "https://m.bidcenter.com.cn/news-4-460144269.html"
-        ]
-      ]
-    }
-  ],
-  "gap": "中国移动正式结果、GPU 与 ASIC 新订单、HBM 良率、1.6T 光模块验收及先进封装新增投产量未获可核实增量。部分采购网页和付费报道未能完整读取。",
+  "start": "2026-12-19 17:10",
+  "cutoff": "2026-12-20 09:34",
+  "lead": "In a two-GPU video test, SGLang handled 70% more requests per second, but the gap between tokens grew to 16–18 ms. On eight MI355X GPUs, vLLM cut the wait for Ergo’s first token by 0.85 seconds.",
   "communities": [
     {
-      "project": "SGLang",
+      "project": "vLLM",
       "articles": [
         {
-          "id": "infra-1220-0",
-          "status": "较早补录 · Hyperscale Data / Alliance Cloud Services",
-          "sourceDate": "2026-12-18",
-          "title": "密歇根首期 20 MW 获施工许可，客户可开始安装 NVIDIA 服务器",
-          "body": "已确认事实｜公司 12 月 18 日公告已获 Dowagiac 市许可，未单列发证日期。6 月已签托管服务协议，本次进展是具备完成配电施工和调试的条件。公司指引｜将分阶段送电，预计到 2027 年第二季度首期 20 MW 全部投运。",
-          "implication": "分析｜对签约云商而言，下一道约束是配电调试、上架和客户验收。分批可用的 GPU 小时决定收入爬坡速度。未披露卡型、台数或验收进度，不能据此计算训练集群规模或推理单价。",
+          "id": "ergo-ulysses",
+          "status": "Merged",
+          "sourceDate": "2026-12-20",
+          "title": "Ergo trades 18 GiB per GPU for faster prefill",
+          "body": "With Ulysses enabled, each GPU stores all the attention projection weights so the GPUs exchange less data. On eight MI355X GPUs, Amazon Ergo generated about 12% more tokens per second. Mean time to first token fell from 8.57 to 7.72 seconds.",
+          "implication": "The extra weights cut KV cache capacity from 32.08 million to 28.01 million tokens. Developers averaged two runs per setting at 128 concurrent requests. They used pre-merge build 90d52f70f9, MXFP4 weights, an FP8 global KV cache and eight DSpark draft tokens.",
           "refs": [
             [
-              "12 月 18 日 · SEC 公告附件",
-              "https://www.sec.gov/Archives/edgar/data/896493/000121465926015641/ex99_2.htm"
+              "vLLM #74744",
+              "https://github.com/vllm-project/vllm/pull/74744"
+            ],
+            [
+              "Ergo · Dec 1",
+              "https://huggingface.co/Amazon-FMR/Ergo"
+            ],
+            [
+              "DSpark",
+              "https://huggingface.co/Amazon-FMR/Ergo-dspark"
             ]
-          ]
+          ],
+          "chart": {
+            "label": "Total output · 8K tokens in, 1K out",
+            "unit": "tok/s",
+            "rows": [
+              [
+                "Off",
+                3669
+              ],
+              [
+                "Ulysses",
+                4100
+              ]
+            ]
+          }
         },
         {
-          "id": "infra-1220-1",
-          "status": "较早补录 · Khazna",
-          "sourceDate": "2026-12-17",
-          "title": "Khazna 为阿联酋两处机房落实最高 49 亿迪拉姆融资",
-          "body": "已确认事实｜12 月 17 日公司宣布两笔融资完成。阿治曼 100 MW 液冷项目获最高 42.5 亿迪拉姆，阿布扎比项目获最高 6.5 亿迪拉姆，初期规划 30 MW。公司计划｜后者拟扩至最高 50 MW。",
-          "implication": "分析｜融资降低了高密度训练和推理机柜的建设资金压力。客户能租到多少算力仍取决于供电、液冷验收和加速器到货。额度不代表已提款额或芯片采购额，公告未给出投运日期。",
+          "id": "h800-decode",
+          "status": "User report",
+          "sourceDate": "2026-12-19",
+          "title": "Slower decode steps on eight H800s",
+          "body": "A vLLM user tested DeepSeek-V4.1-Flash with an FP8 KV cache and speculative decoding. With 128 input and 256 output tokens, median decode time per step rose from 10.2–10.4 ms on the December 15 build (5443de9e9) to 11.8–12.1 ms on December 19 (9192bb291).",
+          "implication": "At eight concurrent requests, total throughput held roughly steady when every reply ran to its token limit. It fell when replies could end early. With 415 commits between builds, the test cannot pinpoint the cause.",
           "refs": [
             [
-              "12 月 17 日 · Khazna 公告",
-              "https://khaznadatacenters.com/press-release/khazna-closes-up-to-aed-4-9-billion-financing-to-advance-uae-ai-infrastructure/"
-            ]
-          ]
-        },
-        {
-          "id": "watch-1220",
-          "status": "产业跟踪",
-          "title": "下一步看投运和验收",
-          "body": "核对密歇根实际投运的关键 IT 负载，按季跟踪已验收 MW 占首期 20 MW 的比例，2027 年第二季度对照公司目标。 中国移动 52,160 卡仍按候选人公示口径记录。下次查正式中标通知、实签卡数和验收时间，再评估国产加速器可交付量。",
-          "implication": "中国移动正式结果、GPU 与 ASIC 新订单、HBM 良率、1.6T 光模块验收及先进封装新增投产量未获可核实增量。部分采购网页和付费报道未能完整读取。",
-          "refs": [
-            [
-              "12 月 18 日 · SEC 公告附件",
-              "https://www.sec.gov/Archives/edgar/data/896493/000121465926015641/ex99_2.htm"
+              "Test log #75806",
+              "https://github.com/vllm-project/vllm/issues/75806"
             ],
             [
-              "12 月 15 日 · 候选人公示转载",
-              "https://m.bidcenter.com.cn/news-4-460144269.html"
-            ]
-          ]
-        },
-        {
-          "id": "tma-1220",
-          "status": "GPU 每日一课",
-          "title": "TMA 双缓冲为什么要等两次？",
-          "body": "《从零手搓 SGLang》第 3 集（索引 2）· 推理基础，配套教材第 3 章 GPU 入门。昨天算了复用能少读多少，今天保持读取量不变，看能隐藏多少等待。Hopper 上连续的 64×32 BF16 块占 4,096 B。一个线程发起 TMA，从全局地址经 L2 取数，未命中才需访问本地 HBM。数据直接进入共享内存，不经搬运线程的通用寄存器。两个槽仅数据就占 8 KiB。第一道等待保证可读，屏障本轮的线程到达和预期 4,096 B 事务都完成才放行。第二道等待保证可写，所有消费者读完 A 才能用第 3 块覆盖 A。每轮换回同一槽时检查新阶段，防止把旧完成信号当成新数据。",
-          "implication": "CPU 模拟已运行，GPU 待实测。连续 8 块，每块搬运 3、计算 5 个时间单位，独立搬运与计算单元。单槽 8×(3+5)=64，双槽 3+8×5=43。把搬运改为 7，双槽应为 61。H100 上按 CUDA 4.13 多阶段示例固定 128 线程/块，每块搬 2048 个 BF16，分别用 1、2 槽。逐块填不同值并核对输出，预热后用 CUDA Events 计时 100 次取中位数，Nsight Compute 对比 DRAM 读字节、屏障等待和活跃 warp。读量接近且耗时下降才支持等待被隐藏。SGLang v1.0.0 的 tl.load 和 tl.dot 仅说明读算依赖，需检查生成指令确认 TMA。固定并发和序列长度，再看每 token 耗时与满足延迟要求的吞吐。 复算命令 python -c \"print([(8*(m+5),m+5+7*max(m,5)) for m in (3,7)])\"",
-          "refs": [
-            [
-              "工程精读 · HBM",
-              "https://tianjingsteve123.github.io/computer-science/#notes/hbm"
-            ],
-            [
-              "教材第 3 章 · GPU 入门",
-              "https://zero-to-sglang.datawhale.cc/ch/part1/%E7%AC%AC3%E7%AB%A0_GPU%E5%85%A5%E9%97%A8.html"
-            ],
-            [
-              "CUDA 4.13 · 多阶段预取",
-              "https://docs.nvidia.com/cuda/cuda-programming-guide/04-special-topics/async-copies.html"
-            ],
-            [
-              "Nsight Compute",
-              "https://docs.nvidia.com/nsight-compute/ProfilingGuide/"
-            ],
-            [
-              "SGLang v1.0.0 · 解码内核",
-              "https://github.com/sgl-project/sglang/blob/v1.0.0/python/sglang/kernels/ops/attention/decode_attention.py#L635-L762"
-            ],
-            [
-              "FlashAttention-3 原论文",
-              "https://arxiv.org/abs/2407.08608"
-            ],
-            [
-              "SGLang 原论文",
-              "https://arxiv.org/abs/2312.07104"
+              "DeepSeek · Sep 10",
+              "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash"
             ]
           ]
         }
       ]
+    },
+    {
+      "project": "SGLang",
+      "articles": [
+        {
+          "id": "qwen-video-thread",
+          "status": "Merged",
+          "sourceDate": "2026-12-20",
+          "title": "More video requests, longer gaps between tokens",
+          "body": "SGLang moved frame sampling and resizing to a dedicated thread. Developers tested Qwen3-VL-4B-Instruct on two B200s with CPU feature transfer. At 128 concurrent requests, throughput rose from 1.48 to 2.52 requests/s across 256 clips, each 30–60 seconds long at 720p.",
+          "implication": "Mean time between tokens rose from 3.0–3.8 ms to 16–18 ms as video encoding interrupted generation more often. Processing frames in groups eased that penalty in a separate test. The authors did not specify the runtime precision.",
+          "refs": [
+            [
+              "Video test #57928",
+              "https://github.com/sgl-project/sglang/pull/57928"
+            ],
+            [
+              "Frame groups #57313",
+              "https://github.com/sgl-project/sglang/pull/57313"
+            ],
+            [
+              "Qwen · Oct 15, 2025",
+              "https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct"
+            ]
+          ],
+          "chart": {
+            "label": "Completed requests · same video workload",
+            "unit": "req/s",
+            "rows": [
+              [
+                "Before",
+                1.48
+              ],
+              [
+                "After",
+                2.52
+              ]
+            ]
+          }
+        },
+        {
+          "id": "peak-token-count",
+          "status": "Merged",
+          "sourceDate": "2026-12-19",
+          "title": "Why a peak jumped from 430 to 1,241 tokens/s",
+          "body": "SGLang used to count each streamed chunk as one token. It now uses the average number of tokens per chunk, about 2.5 in this test. On the same RTX 5090 serving Qwen3.5-9B in BF16 with multi-token prediction, average output barely moved, from 1,066 to 1,069 tokens/s.",
+          "implication": "Both runs generated 8,192 tokens across 32 prompts at concurrency eight. A user also found a separate error in a scripted CPU test. When the server omitted usage data, the steady-state metric counted the 100-token limit for a three-token reply.",
+          "refs": [
+            [
+              "Benchmark fix #58026",
+              "https://github.com/sgl-project/sglang/pull/58026"
+            ],
+            [
+              "Open report #59732",
+              "https://github.com/sgl-project/sglang/issues/59732"
+            ],
+            [
+              "Qwen3.5-9B · Mar 2",
+              "https://huggingface.co/Qwen/Qwen3.5-9B"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "Strata",
+      "articles": [
+        {
+          "id": "nemochonk-dmtp",
+          "status": "Released",
+          "sourceDate": "2026-12-19",
+          "title": "Drafting lifts NemoChonk Nano output by 17.7%",
+          "body": "Strata 0.2.35 adds Mistral’s NemoChonk-Nano-95B-A7B-Preview. The 35.53 GiB Compact pack exceeds the 32 GB of memory on an RTX 5090, so Strata keeps some experts in system RAM. The optional 1 GiB DMTP-5 drafter sped up generation and preserved the greedy output.",
+          "implication": "Strata tested eight chats one at a time on Linux with CUDA 13, twice after warm-up, with up to 200 new tokens per reply. Compact uses 2.92 bits per routed expert weight.",
+          "refs": [
+            [
+              "Release and test table",
+              "https://github.com/Niko1221/Strata/releases/tag/v0.2.35"
+            ],
+            [
+              "Strata packs",
+              "https://huggingface.co/strata-engine/NemoChonk-Nano-95B-A7B-Preview-Strata"
+            ],
+            [
+              "Mistral · Dec 17",
+              "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
+            ]
+          ],
+          "chart": {
+            "label": "Single-chat generation · Compact",
+            "unit": "tok/s",
+            "rows": [
+              [
+                "No draft",
+                241.8
+              ],
+              [
+                "DMTP-5",
+                284.6
+              ]
+            ]
+          }
+        },
+        {
+          "id": "nemochonk-draft-counter",
+          "status": "User report",
+          "sourceDate": "2026-12-20",
+          "title": "The drafter loaded but proposed no tokens",
+          "body": "On Windows 11 with a 16 GB RTX 5060 Ti, a Strata 0.2.35 user loaded the larger Ultra pack and DMTP-5. The engine reported that 14% of experts fit in GPU memory at a 128K context limit and 9% at 256K. Drafting stayed off at both settings.",
+          "implication": "Check the count of proposed tokens before timing a run. Here the counter stayed at zero even though the engine marked the drafter as available. The memory threshold remains unclear.",
+          "refs": [
+            [
+              "Engine logs #10361",
+              "https://github.com/Niko1221/Strata/issues/10361"
+            ],
+            [
+              "Ultra specifications",
+              "https://huggingface.co/strata-engine/NemoChonk-Nano-95B-A7B-Preview-Strata"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "Hugging Face",
+      "note": "Muse Glimmer 1.5 30B rose from ninth to fourth on the public trending list between December 19 at 17:10 and December 20 at 09:31 UTC+8. Meta released the weights on December 18.",
+      "articles": [
+        {
+          "id": "glimmer-basalt",
+          "status": "Community test",
+          "sourceDate": "2026-12-19",
+          "title": "How often does four-bit Glimmer pick the same token?",
+          "body": "Basalt packaged Meta’s NVFP4 weights and DFlash 2 drafter in a 19.3 GB file. With an INT8 KV cache, the model picked the same next token as the BF16 reference 93.09% of the time across 322,164 assistant tokens. Agreement reached 96.15% for code and 91.74% for chat.",
+          "implication": "The BF16 model generated the reference answers for 417 text conversations on an RTX PRO 6000 Blackwell. Both versions can agree on an incorrect answer, so the code figure tells us little about how many programs pass their tests.",
+          "refs": [
+            [
+              "Basalt results",
+              "https://huggingface.co/jesdga/Muse-Glimmer-1.5-Basalt"
+            ],
+            [
+              "BF16 reference set",
+              "https://huggingface.co/datasets/jesdga/basalt-quality-v2"
+            ],
+            [
+              "Meta NVFP4",
+              "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-NVFP4"
+            ],
+            [
+              "Meta · Dec 18",
+              "https://research.meta.ai/blog/muse-glimmer-1-5"
+            ],
+            [
+              "Trending models",
+              "https://huggingface.co/models?sort=trending"
+            ]
+          ]
+        },
+        {
+          "id": "glimmer-serving",
+          "status": "Merged recipe",
+          "sourceDate": "2026-12-20",
+          "title": "Which Glimmer settings have been tested?",
+          "body": "vLLM published a serving recipe for Muse Glimmer 1.5 30B. All nine configurations across GB200, DGX Spark and MI350X passed 42 checks covering text, tools, images and video, plus 12 tool parser tests. The tests used special container images with a 65,536-token limit. Core support is still under review.",
+          "implication": "These checks leave the full million-token context untested. On DGX Spark, BF16 weights and the drafter leave too little memory for that limit. SGLang separately merged support for the NVFP4 drafter and video decoding.",
+          "refs": [
+            [
+              "vLLM recipe #75897",
+              "https://github.com/vllm-project/vllm/pull/75897"
+            ],
+            [
+              "Model support #75696",
+              "https://github.com/vllm-project/vllm/pull/75696"
+            ],
+            [
+              "SGLang #59492",
+              "https://github.com/sgl-project/sglang/pull/59492"
+            ],
+            [
+              "Meta model card",
+              "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "InferenceX",
+      "articles": [
+        {
+          "id": "agentx-gb300-rack",
+          "status": "Updated comparison",
+          "sourceDate": "2026-12-19",
+          "title": "The GB300 rack delivers more tokens per dollar but takes longer to start",
+          "body": "On December 19, InferenceX added rack-scale results to its December 18 AgentX report on DeepSeek-V4.1-Flash FP4. At about 200 tokens/s per user (p90), it estimated 421 million input and output tokens per dollar on one GB300 node and 560 million on one TPU7x node, both running vLLM. A GB300 rack running Dynamo vLLM reached 1.65 billion.",
+          "implication": "The rack split prefill and decode across 56 GPUs and served 10,288 concurrent requests. The GB300 node served 170 and the TPU7x node served 128. GB300 time to first token at p90 rose from 2.18 seconds on the node to 7.11 on the rack. The different loads and software make it hard to separate their effects.",
+          "refs": [
+            [
+              "December 18 report",
+              "https://inferencex.semianalysis.com/news/2026-12-18-tpu7x-vllm-deepseek-v41-flash"
+            ],
+            [
+              "December 19 revision",
+              "https://github.com/SemiAnalysisAI/InferenceX-app/pull/2259/files"
+            ],
+            [
+              "AgentX chart",
+              "https://inferencex.semianalysis.com/infx/inference?g_model=DeepSeek-V4.1-Flash&g_rundate=2026-12-18&i_seq=agentic-traces&i_prec=fp4&i_xmode=interactivity&i_gpus=tpuv7_vllm%2Cgb300_vllm%2Cgb300_dynamo-vllm&i_focus=tpuv7_vllm&i_best=0"
+            ],
+            [
+              "Cost estimates",
+              "https://inferencex.semianalysis.com/api/v1/views/inference?model=DeepSeek-V4.1-Flash&date=2026-12-18&scenario=agentic-traces&precisions=fp4&xmode=interactivity&gpus=tpuv7_vllm%2Cgb300_vllm%2Cgb300_dynamo-vllm&best=false"
+            ],
+            [
+              "Run data · 447900, 448279, 449897",
+              "https://inferencex.semianalysis.com/api/v1/benchmarks?model=DeepSeek-V4.1-Flash&date=2026-12-18"
+            ],
+            [
+              "GB300 node",
+              "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/42241164555/attempts/2"
+            ],
+            [
+              "GB300 rack",
+              "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/43089248484/attempts/2"
+            ]
+          ]
+        }
+      ],
+      "note": "GB300 power logs show tests on November 6 (node) and November 11–12 UTC (rack). The chart labels those runs November 10 and 20. The TPU7x data carry a December 18 date."
     }
-  ],
-  "communityBrief": {
-    "lead": "过去 24 小时未核实到可列入的当日新增。补录两项交付进展，密歇根 20 MW 机房获施工许可，阿联酋两座机房落实融资，均未确认新增 GPU 已上线。 北京时间 12 月 19 日 09:10 至 20 日 09:10，实际产业核查 20 日 09:10–09:12。上期截止 19 日 09:46，重叠 36 分钟已去重。",
-    "cutoff": "2026-12-20 09:10"
-  }
+  ]
 }
