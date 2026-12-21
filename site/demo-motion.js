@@ -12,7 +12,9 @@
   // A direct jump to CV or Gallery can outrun native lazy loading. Give only
   // small images a head start once the above-the-fold resources are ready.
   // Gallery videos retain preload="none", including when their poster loads.
-  if (!conserve) {
+  // On 3G, let the browser load distant images as the reader approaches.
+  // This only gates speculative downloads, not playback on visible demos.
+  if (!conserve && connection?.effectiveType !== '3g') {
     window.addEventListener('load', () => {
       if (document.hidden || (location.hash && location.hash !== '#top') || window.scrollY > innerHeight) return;
       document.querySelectorAll('.career-logo').forEach(img => {

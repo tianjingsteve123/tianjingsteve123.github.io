@@ -472,6 +472,14 @@
   #search { border-radius: 12px; border-color: var(--line); }
   #search input { border-radius: 5px; }
 }
+/* Keep deferred controls from moving the navigation and track title on load.
+   With scripting disabled the track link still gets the full available width. */
+@media screen and (scripting: enabled) {
+  #find[hidden], .site-music-inner .site-music-button[hidden] {
+    display: grid;
+    visibility: hidden;
+  }
+}
 @media screen and (min-width: 901px) {
   .section-heading h2 { font-size: clamp(23px, 1.75vw, 26px); }
   .section-heading { gap: 16px; }
@@ -517,6 +525,11 @@
   .site-music-track { font-size: 12px; }
   .section-heading .number::after { width: 16px; }
   .about-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media screen and (max-width: 319px) {
+  .education li { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .career dt { flex-wrap: wrap; }
+  .publication h3 { overflow-wrap: anywhere; }
 }
 @media screen and (prefers-reduced-motion: no-preference) {
   .workspace-home-cta span, .gallery-grid a img { transition: background-color .16s, color .16s, outline-color .16s; }

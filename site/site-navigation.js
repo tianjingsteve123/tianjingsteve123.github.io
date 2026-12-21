@@ -72,7 +72,14 @@
     const terms = query.split(' ');
     const matches = field.value.trim() && !query ? [] : index.filter(row => terms.every(t => row.text.includes(t)));
     if (query) {
-      const score = row => row.id === query ? 2 : Number(row.key.includes(query));
+      // An exact title wins over a slug in another section (Digital Biology).
+      // Keep explicit fragment searches such as #digital-biology unambiguous.
+      const fragment = field.value.trim().startsWith('#');
+      const score = row => {
+        if (fragment && row.id === query) return 4;
+        if (row.key === query) return 3;
+        return row.id === query ? 2 : Number(row.key.includes(query));
+      };
       matches.sort((a, b) => score(b) - score(a));
     }
     results.replaceChildren();
