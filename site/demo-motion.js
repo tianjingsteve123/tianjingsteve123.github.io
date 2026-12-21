@@ -9,22 +9,17 @@
   const conserve = connection?.saveData || /^(slow-)?2g$/.test(connection?.effectiveType)
     || matchMedia('(prefers-reduced-data: reduce)').matches;
 
-  // A direct jump to CV or Gallery can outrun native lazy loading. Give only
-  // small images a head start once the above-the-fold resources are ready.
-  // Gallery videos retain preload="none", including when their poster loads.
-  // On 3G, let the browser load distant images as the reader approaches.
-  // This only gates speculative downloads, not playback on visible demos.
+  // Warm only the posters for a section the reader is about to visit.
+  // The recordings themselves still wait for Play.
   if (!conserve && connection?.effectiveType !== '3g') {
-    window.addEventListener('load', () => {
-      if (document.hidden || (location.hash && location.hash !== '#top') || window.scrollY > innerHeight) return;
-      document.querySelectorAll('.career-logo').forEach(img => {
-        img.fetchPriority = 'low';
-        img.loading = 'eager';
-      });
-      document.querySelectorAll('[data-demo-video], [data-gallery-recording]').forEach(video => {
-        video.removeAttribute('loading');
-      });
-    }, { once: true });
+    document.querySelectorAll('.site-nav a[href="#workspace"], .site-nav a[href="#gallery"]').forEach(link => {
+      const warm = () => {
+        document.querySelectorAll(link.hash + ' video[loading]').forEach(video => video.removeAttribute('loading'));
+      };
+      for (const event of ['pointerenter', 'focus', 'click']) {
+        link.addEventListener(event, warm, { once: true });
+      }
+    });
   }
 
   // Only the short, silent loops can buffer on approach. The playback

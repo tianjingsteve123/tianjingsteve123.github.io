@@ -61,7 +61,6 @@
     padding: 0 clamp(6px, .94vw, 13px);
   }
   .site-nav a[aria-current] { color: var(--accent); text-decoration-thickness: 2px; }
-  .nav-short { display: none; }
   #find, #search button {
     background: none;
     color: inherit;
@@ -169,7 +168,6 @@
   .profile-links a { gap: 5px; font-size: 13px; }
 }
 @media screen and (max-width: 484px) {
-  .nav-short { display: inline; }
   .nav-full { display: none; }
   [data-sticky-masthead] .site-nav { font-size: 13px; }
 }
@@ -409,7 +407,7 @@
     color: var(--muted);
   }
   .about-nav a:hover { color: var(--accent); }
-  .about-topic h3, .research-feature h3, .story h3, .demo h3, .education h3 {
+  .about-topic h3, .research-feature h3, .story h3, .demo h3 {
     letter-spacing: -.023em;
     text-wrap: balance;
   }
@@ -426,11 +424,11 @@
   .about-copy p, .about-directions { line-height: 1.68; }
   .about-directions li { padding-left: 22px; border-color: #bbae9b; }
   .about-directions li::before { border-radius: 50%; width: 6px; height: 6px; }
-  .demo, .story + .story, .publication, .career-row, .education li {
+  .demo, .story + .story, .publication {
     border-top-style: solid;
     border-top-color: var(--line);
   }
-  .demo:first-child, .career-row:first-child { border-top: 0; padding-top: 0; }
+  .demo:first-child { border-top: 0; padding-top: 0; }
   .demo-preview video, .demo-preview::after { aspect-ratio: 8 / 5; }
   .demo > .demo-note { border-left-width: 1px; }
   #workspace :is(h2,h3) a { text-decoration: none; color: inherit; }
@@ -444,14 +442,21 @@
   .gallery-grid .gallery-feature + .gallery-feature { border-top: 1px solid var(--line); padding-top: 32px; }
   .gallery-grid .gallery-feature figcaption { margin-bottom: 16px; }
   .gallery-grid a:not(.original-video):focus-visible { border-radius: var(--radius); }
+  #research .section-heading { flex-wrap: wrap; }
+  .papers-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 44px;
+    color: var(--accent);
+    font: 500 14px/1.3 var(--sans);
+    text-decoration-color: var(--kraft);
+  }
   .research-feature p { text-wrap: pretty; }
   .research-feature a, .about-copy p a { text-decoration-color: #ad7b5c; }
   .research-feature + .research-feature { border-top: 1px solid var(--line); padding-top: 28px; }
   .publication h3 { font-size: clamp(20px, 1.75vw, 23px); line-height: 1.28; text-wrap: pretty; }
   .publication h3 a { text-decoration-color: #cabdac; }
-  .career .company, .education li strong { font-size: 22px; letter-spacing: -.02em; }
-  .career .position, .education li span { font-size: 15px; }
-  .career dt span, .education li span:not([class]) { color: var(--accent); }
   .site-music { border-top: 1px solid #d8b18a; }
   .site-music-inner { min-height: 48px; gap: 10px; }
   .site-music-label { padding-block: 2px; }
@@ -488,11 +493,11 @@
   .section-heading h2:first-child::before { margin-bottom: 14px; }
   .section-content { padding-bottom: 56px; }
   .about-nav { margin-top: -8px; }
-  .career-row::before, .education li::before { background: var(--accent); border: 2px solid var(--paper); width: 12px; height: 12px; left: -47px; box-sizing: border-box; }
 }
 @media screen and (max-width: 900px) {
   .section-heading { margin-bottom: 22px; }
   .section-heading h2 { font-size: clamp(23px, 4.8vw, 28px); }
+  .papers-link { margin-left: auto; }
   .gallery-grid { row-gap: 30px; }
 }
 @media screen and (min-width: 601px) and (max-width: 700px) {
@@ -524,14 +529,13 @@
   .site-music-inner { gap: 4px; }
 }
 @media screen and (max-width: 359px) {
-  [data-sticky-masthead] .site-nav { display: grid; grid-template-columns: repeat(3, 1fr); font-size: 13px; }
   .site-music-track { font-size: 12px; }
-  .section-heading .number::after { width: 16px; }
+  .section-heading .number::after { width: 12px; margin-inline: 6px 8px; }
+  #research-heading { font-size: 21px; }
   .about-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media screen and (max-width: 319px) {
-  .education li { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-  .career dt { flex-wrap: wrap; }
+  [data-sticky-masthead] .site-nav { justify-content: space-evenly; column-gap: 8px; row-gap: 0; }
   .publication h3 { overflow-wrap: anywhere; }
 }
 @media screen and (prefers-reduced-motion: no-preference) {

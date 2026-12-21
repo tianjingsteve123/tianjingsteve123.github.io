@@ -54,15 +54,15 @@
   };
   let index;
   function buildIndex() {
-    const sections = document.querySelectorAll('main .intro, .workspace-home, .lab-preview, #biology-weekly, .about-topic, .demo, .story, .gallery-grid figure, .research-feature, .publication, .career-row, .education');
+    const sections = document.querySelectorAll('main .intro, .workspace-home, .lab-preview, #biology-weekly, .about-topic, .demo, .story, .gallery-grid figure, .research-feature, .publication');
     return [...sections].map(node => {
       const group = node.closest('.section')?.querySelector('h2');
       const topic = group ? label(group) : node.matches('.intro') ? 'Profile' : 'Briefings';
-      const heading = node.querySelector('h1, h2, h3, figcaption strong, .company, #cs-graphic');
+      const heading = node.querySelector('h1, h2, h3, figcaption strong, #cs-graphic');
       const title = heading ? label(heading) : node.querySelector('img')?.alt || node.id;
       const ids = [...node.querySelectorAll('a[href*="doi.org/"], a[href*="arxiv.org/"]')].map(a => a.href);
-      const aliases = node.closest('#background') ? 'CV career' : '';
-      const text = searchable([topic, aliases, node.id, title, node.textContent, ...ids].join(' '));
+      const kind = node.matches('.publication') ? 'papers publications' : '';
+      const text = searchable([topic, kind, node.id, title, node.textContent, ...ids].join(' '));
       return { node, topic, title, key: searchable(title), id: clean(node.id), text };
     });
   }
