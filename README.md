@@ -52,7 +52,7 @@ Run `python3 tools/check_computer_science.py` from the repository root for an of
 
 Refresh asset fingerprints in `site/computer-science/index.html` when scripts or styles change. Preserve note IDs, episode order and browser progress keys so saved links and course progress survive updates.
 
-## Digital biology demos
+## Digital Biology courses
 
 The Digital Biology landing page and course directory present three courses side by side. Each title and primary button opens its course. Secondary links lead to the molecular network, binding models and budget model. The atlas preview opens the 1UBQ structure on the landing page and model benchmarks in the directory.
 
@@ -65,6 +65,10 @@ python3 -m unittest discover -s tools -p 'test_*.py'
 ```
 
 The staging tool checks exact figure contents and immutable lesson history, adds public navigation and metadata, and copies only public artifacts. It does not approve scientific content or modify the learner's local progress. Review the actual landing page, both chapters and Deals at desktop and phone widths before publishing.
+
+## Digital Biology Workspace
+
+The [personal homepage](https://tianjingsteve123.github.io/#workspace) and the [Digital Biology Workspace](https://tianjingsteve123.github.io/digital-biology/workspace/) feature the same projects. Both use the preview files in `site/assets/demos/` and share `site/demo-motion.js`. Keep the viewer URLs, code links and media versions in sync. The homepage still accepts `#demos`. The workspace owns project notes, run records and validation. Its static entry page is independent of the weekly generator. Existing backups retain older record types, including industry notes.
 
 - [RFdiffusion4 / RFD4-Proteina](https://tianjingsteve123.github.io/demos/rfd4/): an interactive replay of six backbone designs from a scaled-down reference model trained on synthetic geometry. The original Chinese viewer is copied from the public `digital-bio` project with its MIT licence.
 - [cuPotential × OpenMM](https://tianjingsteve123.github.io/demos/cupotential/?lang=en&mode=workbench&autoplay=0): a Workbench, Story and Report built exclusively from the project's public synthetic sample. Its values are illustrative and do not report measured performance.

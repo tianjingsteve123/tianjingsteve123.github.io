@@ -8,21 +8,21 @@
   <meta name="color-scheme" content="only light">
   <meta name="theme-color" content="#fbf8f1">
   <title>Tianjing Zhang — Digital Biology & AI</title>
-  <meta name="description" content="Tianjing Zhang works on developer ecosystems across accelerated AI infrastructure, generative AI, and digital biology at NVIDIA. Explore RFdiffusion4 and cuPotential demos, selected research, and writing.">
+  <meta name="description" content="Tianjing Zhang works on developer ecosystems across accelerated AI infrastructure, generative AI, and digital biology at NVIDIA. Explore the Digital Biology Workspace, selected research and writing.">
   <link rel="canonical" href="https://tianjingsteve123.github.io/">
   <link rel="icon" href="favicon.svg?v=0617cb65e856" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="author" content="Tianjing Zhang">
   <link rel="stylesheet" href="styles.css?v=26068d03e3ba">
   <link rel="stylesheet" href="proposal.css?v=5cd11093100b">
-  <link rel="stylesheet" href="workspace-feature.css?v=cde8e86bc468">
+  <link rel="stylesheet" href="workspace-feature.css?v=69abc8441a6f">
   <script src="demo-motion.js?v=c68e36d41006" defer></script>
   <script src="site-music.js?v=e4abe060f899" defer></script>
   <script src="site-navigation.js?v=e3c6e8dd3e2c" defer></script>
   <script src="site-visits.js?v=2876a27964b4" defer></script>
   <meta property="og:type" content="website">
   <meta property="og:title" content="Tianjing Zhang — Digital Biology & AI">
-  <meta property="og:description" content="Developer ecosystems, accelerated AI infrastructure, and digital biology. RFdiffusion4 and cuPotential demos, selected research, and writing.">
+  <meta property="og:description" content="Developer ecosystems, accelerated AI infrastructure, and digital biology. Explore the Digital Biology Workspace, selected research and writing.">
   <meta property="og:url" content="https://tianjingsteve123.github.io/">
   <meta property="og:site_name" content="Tianjing Zhang">
   <meta property="og:image" content="https://tianjingsteve123.github.io/assets/og-card.jpg">
@@ -65,7 +65,7 @@
       <a class="biology-link" href="/digital-biology/">Digital Biology <span aria-hidden="true">↗</span></a>
       <nav class="site-nav" aria-label="Main navigation">
         <a href="#about">About</a>
-        <a href="#demos">Demos</a>
+        <a href="#workspace">Workspace</a>
         <a href="#writing">Writing</a>
         <a href="#gallery">Gallery</a>
         <a href="#research">Research</a>
@@ -169,11 +169,11 @@
           <header class="workspace-home" id="digital-biology-workspace">
             <div>
               <h2 id="workspace-title"><a href="/digital-biology/" class="workspace-home-cta">Digital Biology<span aria-hidden="true">↗</span></a></h2>
-              <p class="workspace-home-description">My weekly briefing covers AI drug discovery, drug pipelines and biotech investment. I also share studies on protein design and simulation.</p>
+              <p class="workspace-home-description">I follow drug discovery and biotech investment in my weekly briefing. In the workspace, I share code for protein design, simulation and cardiac mapping.</p>
             </div>
             <nav class="feature-links" aria-labelledby="workspace-title">
               <a href="/digital-biology/deals/">Deals</a>
-              <a class="workspace-link" href="/digital-biology/workspace/" aria-label="Open workspace"><span>Open&nbsp;</span>workspace</a>
+              <a class="workspace-link" href="/digital-biology/workspace/" aria-label="Open Digital Biology Workspace">Workspace</a>
               <a href="/digital-biology/courses/">Courses</a>
             </nav>
           </header>
@@ -246,7 +246,7 @@
             </picture>
             <p>I spent much of those five years working on protein structure prediction, de novo design, and molecular dynamics simulations. I also collaborated with some of China’s most promising techbio companies on research and engineering for AI-driven drug discovery. Many of those teams now influence the field well beyond China.</p>
             <p>Digital biology excites me more than any other field in healthcare. Generative AI could change which drug programs we pursue as well as how quickly they advance. Researchers have long relied on experience and experimental evidence to make those choices. I think AI agents could help them weigh the evidence, identify new targets, explore treatments, and decide what to test in animal studies and clinical trials. Since the second half of 2026, that prospect has guided my work in global developer relations for digital biology at NVIDIA.</p>
-            <p>Over the next five to ten years, I want to work with researchers and engineers to build demos others can try, publish our findings, and bring more developers into digital biology.</p>
+            <p>Over the next five to ten years, I want to work with researchers and engineers to build tools others can try, publish our findings, and bring more developers into digital biology.</p>
             <ul class="about-directions">
               <li><strong>Models and tools for biology.</strong> When is a prediction reliable enough to guide the next experiment? That question guides my interest in protein design, folding, and simulation tools.</li>
               <li><strong>Laboratory automation.</strong> How do you take a workflow from simulation to the lab bench? I follow biotech and pharma teams using NVIDIA Isaac and Omniverse for simulation and Jetson for perception and control on lab robots.</li>
@@ -256,16 +256,17 @@
         </div>
       </section>
 
-      <section class="section" id="demos" aria-labelledby="demos-heading">
+      <div id="demos" aria-hidden="true"></div>
+      <section class="section" id="workspace" aria-labelledby="projects-heading">
         <div class="section-heading">
           <span class="number" aria-hidden="true">01</span>
-          <h2 id="demos-heading">Digital biology demos</h2>
+          <h2 id="projects-heading"><a href="/digital-biology/workspace/">Digital Biology Workspace</a></h2>
         </div>
         <div class="section-content">
-          <p class="section-intro">The code and notes for the two molecular demos are in my <a href="https://github.com/tianjingsteve123/digital-bio">Digital Biology repository</a>.</p>
+          <p class="section-intro"><a href="/digital-biology/workspace/">Open the workspace</a> to browse the code for all three projects, check the results and log your own runs.</p>
           <ul class="demo-list" role="list">
             <li class="demo" id="rfd4">
-              <h3>RFdiffusion4 / RFD4-Proteina</h3>
+              <h3><a href="/digital-biology/workspace/#rfd4">RFdiffusion4 / RFD4-Proteina</a></h3>
               <figure class="demo-preview" aria-label="Animated preview of a recorded backbone design">
                 <video width="960" height="600" controls muted loop playsinline preload="none" loading="lazy" poster="assets/demos/rfd4-poster-preview.webp?v=dffd03d1b4bd" aria-label="A recorded protein backbone denoising trajectory" aria-describedby="rfd4-motion-description" data-demo-video="RFD4">
                   <source media="(max-width: 600px)" src="assets/demos/rfd4-640.mp4?v=2f331e480847" type="video/mp4">
@@ -276,15 +277,16 @@
                 <button class="motion-toggle" type="button" aria-label="Play RFD4 animation" hidden><span class="motion-symbol" aria-hidden="true">▶</span> <span data-motion-label>Play</span></button>
               </figure>
               <p>Replay the denoising steps for six protein backbones and rotate each final design. A scaled-down reference model trained on synthetic geometry generated the designs on a GPU.</p>
-              <p class="demo-note">Recorded run · Interpolated replay, not a physical folding simulation</p>
+              <p class="demo-note">This replay interpolates recorded denoising steps. Playback time has no physical meaning.</p>
               <div class="demo-links">
                 <a href="demos/rfd4/?embed=1&amp;autoplay=0">Replay six designs</a>
                 <a href="demos/rfd4/" hreflang="zh-CN">Full 3D viewer (desktop, Chinese)</a>
+                <a href="/digital-biology/workspace/#rfd4">435M model run records</a>
                 <a href="https://github.com/tianjingsteve123/digital-bio/tree/main/projects/26-rfd4-proteina">Code &amp; reproduction notes</a>
               </div>
             </li>
             <li class="demo" id="cupotential">
-              <h3>cuPotential × OpenMM</h3>
+              <h3><a href="/digital-biology/workspace/#openmm">cuPotential × OpenMM</a></h3>
               <figure class="demo-preview" aria-label="Animated preview of the cuPotential complex view">
                 <video width="960" height="600" controls muted loop playsinline preload="none" loading="lazy" poster="assets/demos/cupotential-poster-preview.webp?v=b2c15b0d9e15" aria-label="A synthetic molecular complex with an illustrative ligand transformation" aria-describedby="cupotential-motion-description" data-demo-video="cuPotential">
                   <source media="(max-width: 600px)" src="assets/demos/cupotential-640.mp4?v=fd57d6a899a2" type="video/mp4">
@@ -295,15 +297,16 @@
                 <button class="motion-toggle" type="button" aria-label="Play cuPotential animation" hidden><span class="motion-symbol" aria-hidden="true">▶</span> <span data-motion-label>Play</span></button>
               </figure>
               <p>Inspect molecular trajectories, compare OpenMM runs with and without cuPotential, and follow a relative binding free energy workflow. The workbench includes a guided tour and sample report.</p>
-              <p class="demo-note">Synthetic sample data · Illustrative values, not measured performance</p>
+              <p class="demo-note">The viewer uses synthetic data. GPU validation of the binding free energy protocol is pending.</p>
               <div class="demo-links">
                 <a href="demos/cupotential/?lang=en&amp;mode=workbench&amp;sel=edge%3Acomplex&amp;autoplay=0">Explore the complex (desktop)</a>
                 <a href="demos/cupotential/?lang=en&amp;mode=report&amp;autoplay=0">Read the sample report</a>
+                <a href="/digital-biology/workspace/#openmm">RBFE protocol and checks</a>
                 <a href="https://github.com/tianjingsteve123/digital-bio/tree/main/projects/26-cupotential-openmm-md">Code &amp; setup</a>
               </div>
             </li>
             <li class="demo" id="cardiac-eam">
-              <h3>3D cardiac mapping</h3>
+              <h3><a href="/digital-biology/workspace/#cardiac-eam">3D cardiac mapping</a></h3>
               <figure class="demo-preview" aria-label="Left ventricular activation replay">
                 <video width="960" height="600" controls muted loop playsinline preload="none" loading="lazy" poster="assets/demos/cardiac-eam-poster-preview.webp?v=932214102176" aria-label="Electrical activation across the left ventricle during sinus rhythm" aria-describedby="cardiac-eam-motion-description" data-demo-video="3D cardiac mapping">
                   <source media="(max-width: 600px)" src="assets/demos/cardiac-eam-640.mp4?v=19c882a9c0f4" type="video/mp4">
@@ -318,6 +321,8 @@
               <div class="demo-links">
                 <a href="demos/cardiac-eam/">Explore the 3D map</a>
                 <a href="demos/cardiac-eam/#principles">Read the research notes</a>
+                <a href="/digital-biology/workspace/#cardiac-eam">Reproduce the map</a>
+                <a href="https://github.com/tianjingsteve123/tianjingsteve123.github.io/tree/main/site/demos/cardiac-eam">Code &amp; tests</a>
               </div>
             </li>
           </ul>

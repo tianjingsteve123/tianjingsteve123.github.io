@@ -291,13 +291,13 @@ def courses():
 <p>Can cuPotential speed up relative binding free energy calculations at matched accuracy and convergence? Synthetic CPU checks passed. GPU validation is pending.</p>
 <a href="/demos/cupotential/?lang=en&amp;mode=workbench&amp;autoplay=0"><img src="/assets/demos/cupotential-poster-preview.jpg" alt="" loading="lazy" width="960" height="600">Compare synthetic results →</a></article>
 <article><h3><a href="{BASE}workspace/#rfd4">RFD4-Proteina</a></h3>
-<p>The official 435M-parameter model completed 10 runs on a single 16 GB laptop GPU. The demo shows six designs from a smaller model.</p>
+<p>The official 435M-parameter model completed 10 runs on a single 16 GB laptop GPU. The replay shows six designs from a smaller model.</p>
 <a href="/demos/rfd4/"><img src="/assets/demos/rfd4-poster-preview.jpg" alt="" loading="lazy" width="960" height="600">Replay the six designs →</a></article>
 </div></section>
 </div>
 <section class="reader" id="reader" hidden><p><a href="#home">← Courses &amp; studies</a></p><h1 tabindex="-1">Digital Biology course</h1><div id="lesson-panel"></div></section>'''
     return doc("Digital Biology courses and studies",
-               "Read the latest lesson and explore RFD4-Proteina and OpenMM × cuPotential studies and interactive demos.",
+               "Read the latest lesson and explore the RFD4-Proteina and OpenMM × cuPotential projects in the Digital Biology Workspace.",
                BASE+"courses/", body, section="courses")
 
 
