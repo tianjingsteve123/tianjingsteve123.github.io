@@ -1,0 +1,632 @@
+{
+  "date": "2026-12-21",
+  "cutoff": "2026-12-21T11:09:23+08:00",
+  "editorial_version": 2,
+  "headline": "What Innovent would get for RMB 1.5 billion",
+  "summary": "Innovent wants Puhe’s chemistry team and early drug pipeline. Bayer already holds worldwide rights to one candidate. Today’s other announcements cover Clarity’s cancer technology license and Avecho’s share placement. Both venture rounds in this issue come from our review of December 7–18. We could not verify a new round since the last cutoff.",
+  "cases": [
+    {
+      "id": "innovent-puhe",
+      "parties": "Innovent × Suzhou Puhe Biopharma",
+      "event_date": "2026-12-21",
+      "transaction_type": "acquisition",
+      "status": "Acquisition announced",
+      "amount": "RMB 1.5B cash plus contingent payments",
+      "title": "Which drug rights come with Puhe?",
+      "terms": "Innovent plans to buy all of Puhe for RMB 1.5 billion in cash. Future licensing revenue could trigger additional payments of undisclosed size. Bayer already holds exclusive worldwide rights to develop, manufacture and sell PH020, Puhe’s PRMT5 inhibitor for tumors with an MTAP deletion.",
+      "rationale": "At closing, Puhe’s core medicinal chemistry team would join Innovent. Its most immediate test is PH033, a cancer drug nearing an application to begin human trials. Two earlier programs target MAT2A in cancer and STAT6, which carries inflammatory signals from IL-4 and IL-13.",
+      "competition": "Daraxonrasib has already reached phase 3 in previously treated metastatic pancreatic cancer. Puhe has yet to disclose patient results for PH033.",
+      "risk": "A drug that inhibits several forms of RAS could also affect healthy tissue. Side effects may limit how much reaches a tumor.",
+      "watch": "Closing confirmation and the first clinical filing for PH033. The filing gives no value for any payments Puhe may retain under the Bayer license.",
+      "anatomy": {
+        "target": "Active RAS relays growth signals inside cells. PH033 aims to interrupt that signal in tumors.",
+        "epitope": "The filing gives no map of where PH033 contacts RAS. An antibody epitope is not the relevant measure here.",
+        "scaffold": "Innovent calls PH033 a small-molecule glue. It gives no chemical structure.",
+        "binder": "The compound aims to engage several active forms of RAS. Comparative binding data remain undisclosed.",
+        "format": "Puhe also has a separate drug designed to remove STAT6. Its preclinical results do not establish relief of inflammatory symptoms."
+      },
+      "tools": {
+        "rfd4": "RFD4 designs proteins. PH033 belongs to a small-molecule portfolio.",
+        "md": "A simulation could suggest how long a complex stays together. It cannot establish a tolerable dose in patients.",
+        "rosalind": "Separate the rights Bayer already holds from the programs Innovent would control, then track each clinical filing."
+      },
+      "course_lens": {
+        "focus": "function",
+        "evidence_gate": "Can patients tolerate exposure high enough to suppress tumor signaling, and do their tumors respond?",
+        "capital_question": "How much of the purchase price depends on programs that still need funding for their first human studies?"
+      },
+      "references": [
+        [
+          "Innovent filing on HKEX · PDF",
+          "https://www.hkexnews.hk/listedco/listconews/sehk/2026/1221/2026122100117.pdf"
+        ],
+        [
+          "Daraxonrasib phase 3 · NCT06625320",
+          "https://clinicaltrials.gov/study/NCT06625320"
+        ]
+      ]
+    },
+    {
+      "id": "clarity-uniquest",
+      "parties": "Clarity Pharmaceuticals × UniQuest",
+      "event_date": "2026-12-21",
+      "transaction_type": "bd",
+      "status": "Exclusive license",
+      "amount": "Terms undisclosed",
+      "title": "Clarity licenses a cage for radioactive atoms",
+      "terms": "UniQuest granted Clarity exclusive worldwide rights to a chelator for alpha-emitting isotopes. The research began at Monash University and continued at the University of Queensland. Clarity reported an international patent application. The filing does not establish that a patent has been granted.",
+      "rationale": "The cage holds the isotope. A separate molecule guides it toward the tumor. Clarity wants to explore whether this combination can extend its cancer program to alpha radiation.",
+      "competition": "Clarity’s existing copper program is the natural comparison. Changing the isotope could change how much radiation healthy organs receive.",
+      "risk": "Even a drug that binds tumors well may expose healthy organs to too much radiation.",
+      "watch": "A named candidate and measurements of how radiation divides between tumors and healthy organs.",
+      "anatomy": {
+        "target": "Clarity mentioned PSMA, a protein found on many prostate tumors, as one possible destination.",
+        "epitope": "The license does not identify a new binding site on PSMA.",
+        "scaffold": "A chemical cage holds the radioactive atom and connects to a targeting molecule through a linker.",
+        "binder": "The targeting molecule recognizes the cell. The announcement gives no human data for a new pairing.",
+        "format": "Clarity is considering an alpha-emitting version of its bisPSMA approach. Its existing copper products are separate."
+      },
+      "tools": {
+        "rfd4": "The licensed component is a chemical cage. Protein design has little bearing on its rights or performance.",
+        "md": "Models of molecular movement cannot tell clinicians how much radiation a patient’s kidneys receive.",
+        "rosalind": "Keep each isotope and targeting molecule paired with its own safety and outcome data."
+      },
+      "course_lens": {
+        "focus": "function",
+        "evidence_gate": "Would the new agent deliver more radiation to a tumor without increasing exposure in the organ that limits treatment?",
+        "capital_question": "Which candidate has enough distribution data to justify the cost of isotope supply and clinical development?"
+      },
+      "references": [
+        [
+          "Clarity license announcement",
+          "https://www.claritypharmaceuticals.com/news/alpha-chelator-license/"
+        ]
+      ]
+    },
+    {
+      "id": "avecho-placement",
+      "parties": "Avecho Biotechnology",
+      "event_date": "2026-12-21",
+      "transaction_type": "financing",
+      "status": "Placement commitments",
+      "amount": "A$5.5M gross proposed",
+      "title": "Avecho plans eight more sites for its insomnia trial",
+      "terms": "Avecho secured commitments at A$0.007 a share. It expects about A$4.06 million to settle on December 30. The remaining A$1.44 million needs shareholder approval, with a vote expected in February 2027. Overseas licensing talks continue.",
+      "rationale": "The company says about 270 participants remain to be recruited for its phase 3 trial. It wants to expand from two sites to ten and finish enrollment by the end of 2027.",
+      "competition": "Placebo is the trial comparator. The study cannot rank the capsule against other insomnia medicines.",
+      "risk": "New sites cost money before they enroll anyone. A delay in the vote could leave the expansion short of cash.",
+      "watch": "The June 30 registry entry still says “active, not recruiting.” Avecho reports that recruitment resumed in August. Watch for updated site counts and enrollment.",
+      "anatomy": {
+        "target": "The treatment aims to relieve insomnia. The announcement does not attribute the sleep effect to one receptor.",
+        "epitope": "No antibody binding site is involved.",
+        "scaffold": "The active ingredient is synthetic cannabidiol, a small molecule.",
+        "binder": "Avecho reports no receptor occupancy data linking the dose to better sleep.",
+        "format": "The TPM capsule aims to improve absorption. Patients report symptom severity separately."
+      },
+      "tools": {
+        "rfd4": "Protein design does not address recruitment or capsule performance.",
+        "md": "A model of the formulation cannot predict how patients will rate their sleep after eight weeks.",
+        "rosalind": "Compare the dated registry entry with company reports. Keep site openings distinct from participants enrolled."
+      },
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "Will the new sites bring enrollment closer to 519 participants? The clinical question is whether insomnia scores improve more than with placebo at eight weeks.",
+        "capital_question": "How many months of recruitment would the extra sites save for each dollar spent on setup and staff?"
+      },
+      "references": [
+        [
+          "Avecho placement announcement · ASX PDF",
+          "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03176952-3A709440"
+        ],
+        [
+          "Proposed share issue · ASX PDF",
+          "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03176953-3A709441"
+        ],
+        [
+          "Insomnia study · NCT05840822",
+          "https://clinicaltrials.gov/study/NCT05840822"
+        ]
+      ]
+    },
+    {
+      "id": "ignota-partex",
+      "parties": "Ignota Labs × Partex.AI",
+      "event_date": "2026-12-18",
+      "transaction_type": "bd",
+      "status": "Nonexclusive collaboration",
+      "amount": "Terms undisclosed",
+      "title": "What stopped a promising drug from reaching patients?",
+      "terms": "Ignota will use its SAFEPATH machine learning platform to review drugs shelved for safety reasons on the Partex.AI Asset Exchange. Partex will assess potential indications and licensing opportunities. Neither party announced a purchase.",
+      "rationale": "A buyer needs to know whether the safety problem follows a particular compound or affects the entire class. The answer changes what the rights might be worth.",
+      "competition": "The original developer could review the same cases internally or license a different drug with a cleaner safety record.",
+      "risk": "An incomplete record can make a plausible account of a failure look more certain than it is.",
+      "watch": "The first named asset, the evidence for the original safety problem and the decision to proceed or walk away.",
+      "anatomy": {
+        "target": "The partners have yet to name a disease, pathway or target.",
+        "epitope": "No binding site has been linked publicly to a safety event.",
+        "scaffold": "The work includes small molecules. No specific chemical family was disclosed.",
+        "binder": "A list of predicted interactions cannot tell a buyer what caused an injury.",
+        "format": "Whether any reviewed drug will return to development is unknown."
+      },
+      "tools": {
+        "rfd4": "There is no disclosed protein design task.",
+        "md": "Simulations can suggest interactions worth reviewing. They cannot assign the cause of a clinical event.",
+        "rosalind": "Trace each safety finding to the original report, including exposure, competing explanations and events seen with similar drugs."
+      },
+      "course_lens": {
+        "focus": "learning",
+        "evidence_gate": "Can an independent review confirm a prediction that affected a licensing decision? Scoring existing records is inference. It tells us little about whether the model improved.",
+        "capital_question": "Does the service rule out weak assets early enough to pay for data access, compute and specialist review?"
+      },
+      "references": [
+        [
+          "Ignota partnership announcement",
+          "https://www.ignotalabs.ai/news/ignota-labs-and-partex-ai-form-strategic-partnership-to-expand-ai-driven-drug-rescue"
+        ]
+      ]
+    },
+    {
+      "id": "revive-liver-safety",
+      "parties": "InVirtuoLabs × InSphero × Systasy Bioscience × Helmholtz Munich",
+      "event_date": "2026-12-18",
+      "transaction_type": "bd",
+      "status": "Research collaboration",
+      "amount": "€2.3M project budget",
+      "title": "REVIVE asks whether a drug can keep its benefit without harming the liver",
+      "terms": "InSphero announced a three-year Swiss-German collaboration led by InVirtuoLabs. Eurostars approved REVIVE on December 1. National grant decisions are pending, and the partners expect work to begin in May 2027.",
+      "rationale": "The partners want to revisit medicines abandoned over liver injury. They plan to compare AI predictions with evidence from human tissue models.",
+      "competition": "Developers could instead back a different medicine for the same disease. The consortium has yet to identify a clinical candidate.",
+      "risk": "Less injury in a tissue model could reflect a loss of drug activity. Human exposure and long-term safety remain open questions.",
+      "watch": "National funding decisions and independent evidence that the proposed changes preserve the intended effect.",
+      "anatomy": {
+        "target": "Liver injury is the shared problem. The intended disease targets may vary across drugs.",
+        "epitope": "No single binding surface explains all of the reported failures.",
+        "scaffold": "The partners describe drug redesign without naming a lead structure.",
+        "binder": "The announcement does not identify a particular interaction as the cause of injury.",
+        "format": "Any revised compound would still need its own human safety evidence."
+      },
+      "tools": {
+        "rfd4": "The project describes compound safety research and discloses no use of RFD4.",
+        "md": "An interaction model alone cannot predict a liver’s response to a drug.",
+        "rosalind": "Keep the original clinical injury reports separate from predictions and later tissue measurements."
+      },
+      "course_lens": {
+        "focus": "learning",
+        "evidence_gate": "Do new measurements improve predictions for previously unseen compounds? Selecting informative tests is active learning. Fitting a predictor to labeled outcomes is a separate supervised update. Neither establishes reinforcement learning.",
+        "capital_question": "How much of the proposed budget will cover laboratory time and expert interpretation after computing costs?"
+      },
+      "references": [
+        [
+          "InSphero project announcement",
+          "https://insphero.com/insphero-joins-revive-ai-drug-development-project/"
+        ]
+      ]
+    },
+    {
+      "id": "eledon-breakthrough-t1d",
+      "parties": "Eledon × Breakthrough T1D",
+      "event_date": "2026-12-18",
+      "transaction_type": "financing",
+      "status": "Research grant",
+      "amount": "US$2M received of up to US$20M",
+      "title": "Can transplanted islets keep making insulin?",
+      "terms": "Eledon reported receiving $2 million upfront. Further payments depend on development milestones, with total funding capped at $20 million. Approval and sales milestones could trigger payments back to Breakthrough T1D of up to $80 million.",
+      "rationale": "The grant supports a planned company trial of tegoprubart in people with type 1 diabetes receiving insulin-producing islet cells. An earlier university study is a separate source of evidence.",
+      "competition": "Regimens that include tacrolimus can protect transplanted cells against rejection but may harm the kidneys or the islets themselves.",
+      "risk": "Preventing early rejection may still leave patients dependent on insulin. Suppressing immune activity can increase infection risk.",
+      "watch": "Results from the company study on insulin use over time, kidney function and serious infections.",
+      "anatomy": {
+        "target": "CD40 ligand helps immune cells activate each other. Blocking it may reduce rejection of donor islets.",
+        "epitope": "The grant announcement gives no precise map of the antibody’s contact site.",
+        "scaffold": "Tegoprubart is a monoclonal antibody.",
+        "binder": "The antibody binds CD40 ligand. That interaction alone cannot show how long donor cells will keep producing insulin.",
+        "format": "The antibody supports a cell transplant. It does not replace the insulin-producing cells."
+      },
+      "tools": {
+        "rfd4": "The candidate already exists. The main uncertainty is clinical follow-up.",
+        "md": "An antibody binding model cannot predict graft survival.",
+        "rosalind": "Track participants and follow-up separately for the university study and the planned sponsor trial."
+      },
+      "course_lens": {
+        "focus": "function",
+        "evidence_gate": "How many recipients remain free of injected insulin at comparable follow-up, and what complications do they experience?",
+        "capital_question": "Which clinical milestones must Eledon fund before the next grant payment becomes available?"
+      },
+      "references": [
+        [
+          "Eledon release via GlobeNewswire",
+          "https://www.globenewswire.com/news-release/2026/12/18/3424599/0/en/eledon-pharmaceuticals-announces-up-to-20-million-funding-commitment-from-breakthrough-t1d-to-advance-tegoprubart-in-islet-cell-transplantation-for-people-living-with-type-1-diabet.html"
+        ],
+        [
+          "Breakthrough T1D grant rationale",
+          "https://www.breakthrought1d.org/news-and-updates/eledon-grant-breakthrough-t1d/"
+        ],
+        [
+          "University study · NCT06305286",
+          "https://clinicaltrials.gov/study/NCT06305286"
+        ]
+      ]
+    },
+    {
+      "id": "serapha-boundless",
+      "parties": "Serapha Bio × Boundless Bio",
+      "event_date": "2026-12-18",
+      "transaction_type": "acquisition",
+      "status": "Merger completed",
+      "amount": "About US$230M in separate financings",
+      "title": "Serapha takes a rare disease program public",
+      "terms": "Serapha completed its merger with Boundless Bio. It also closed previously announced private financings co-led by RTW Investments and RA Capital Management. The roughly $230 million in gross proceeds came from those financings, separate from the merger consideration.",
+      "rationale": "Management expects cash to last into mid-2028. That gives Serapha time to follow patients receiving SERP-01 for severe alpha-1 antitrypsin deficiency.",
+      "competition": "Existing replacement therapy supplies a protective protein. Serapha aims to restore the body’s own production.",
+      "risk": "Early phase 1 blood measurements leave two questions open. Will the effect last, and will patients avoid lung or liver damage?",
+      "watch": "The December 17 registry listed the phase 2/3 study as not yet recruiting. On December 18 Serapha said screening had begun and it expected first dosing in early 2027.",
+      "anatomy": {
+        "target": "People with the PiZZ form of the disease can have too little protective protein in the lungs and abnormal protein buildup in the liver.",
+        "epitope": "The treatment addresses an inherited change in a gene. There is no antibody epitope to map.",
+        "scaffold": "SERP-01 is an investigational genetic medicine.",
+        "binder": "Circulating protein levels measure a biological response. Receptor affinity would answer a different question.",
+        "format": "The program aims for a lasting change in protein production. The duration remains uncertain."
+      },
+      "tools": {
+        "rfd4": "The financing supports a clinical program with no disclosed role for protein design.",
+        "md": "Molecular motion cannot resolve long-term lung or liver outcomes.",
+        "rosalind": "Distinguish screening, first dosing and follow-up in the registry and company updates."
+      },
+      "course_lens": {
+        "focus": "function",
+        "evidence_gate": "Do changes in blood protein levels persist and coincide with better organ function and acceptable safety?",
+        "capital_question": "Will the projected cash runway cover enough follow-up to distinguish an early response from a durable benefit?"
+      },
+      "references": [
+        [
+          "Serapha closing release via GlobeNewswire",
+          "https://www.globenewswire.com/news-release/2026/12/18/3424384/0/en/serapha-bio-completes-closing-of-merger-with-boundless-bio-and-previously-announced-230m-private-financings.html"
+        ],
+        [
+          "Phase 2/3 record · NCT07989332",
+          "https://clinicaltrials.gov/study/NCT07989332"
+        ]
+      ]
+    },
+    {
+      "id": "monod-intuitive",
+      "parties": "Monod Bio × Intuitive Biosciences",
+      "event_date": "2026-12-17",
+      "transaction_type": "bd",
+      "status": "License announced",
+      "amount": "Terms undisclosed",
+      "title": "What does the light from a vesicle actually measure?",
+      "terms": "Intuitive licensed Monod’s AI-designed LuxSit Pro reporter for its EVsure research platform. The parties did not disclose the price or whether the license is exclusive.",
+      "rationale": "Researchers want to count tiny particles that cells release. The reporter emits light when the markers it recognizes occur together on a particle.",
+      "competition": "Existing multistep immunoassays set a benchmark for accuracy, hands-on time and cost per sample.",
+      "risk": "Two samples with the same number of vesicles could differ in how many carry the relevant markers.",
+      "watch": "Independent comparisons across samples, including how often the readout disagrees with other counting methods.",
+      "anatomy": {
+        "target": "The system detects surface markers on extracellular vesicles. It measures a sample property, not a patient’s response to treatment.",
+        "epitope": "The announcement leaves the exact marker sites unspecified.",
+        "scaffold": "LuxSit Pro is a light-producing protein.",
+        "binder": "Intuitive supplies the molecules that recognize the markers. Monod supplies the reporter.",
+        "format": "The companies describe a tool for research and manufacturing. Diagnostic performance remains unproven."
+      },
+      "tools": {
+        "rfd4": "Monod credits its own protein design platform. It does not name RFD4.",
+        "md": "Models could help interpret protein motion. They cannot establish counting accuracy in real samples.",
+        "rosalind": "Check whether reported results refer to total vesicles, a marker-defined subset or signal intensity."
+      },
+      "course_lens": {
+        "focus": "learning",
+        "evidence_gate": "If two methods disagree, does the difference come from the reporter or the subset of vesicles each method counts?",
+        "capital_question": "Do time savings survive the cost of reagents, repeat measurements and review of ambiguous results?"
+      },
+      "references": [
+        [
+          "Monod Bio announcement",
+          "https://monod.bio/news/intuitive-biosciences-licenses-monod-bios-ai-designed-luxsit-probiosensor-system-for-its-evsure-extracellular-vesicle-quantificationplatform/"
+        ],
+        [
+          "Intuitive Biosciences announcement",
+          "https://intuitiveev.com/intuitive-biosciences-licenses-monod-bios-ai-designed-luxsit-pro-biosensor-system-for-its-evsure-extracellular-vesicle-quantification-platform/"
+        ]
+      ]
+    },
+    {
+      "id": "pillar-spt",
+      "parties": "Pillar Biosciences × SPT Labtech",
+      "event_date": "2026-12-17",
+      "transaction_type": "bd",
+      "status": "Development and co-marketing",
+      "amount": "Terms undisclosed",
+      "title": "When does a cancer research lab benefit from automation?",
+      "terms": "Pillar and SPT Labtech will evaluate automation for selected oncoReveal sequencing panels on the firefly platform. The agreement covers research use only. The companies disclosed no equipment orders.",
+      "rationale": "The partners want to make it easier for labs to bring cancer sequencing in-house. A shared support team could reduce the time staff spend resolving problems across suppliers.",
+      "competition": "A lab can outsource sequencing or keep its existing manual process. The economics depend on how often the equipment runs.",
+      "risk": "An instrument can save technician hours while spending most of the week idle.",
+      "watch": "Independent reports of turnaround, repeat runs and total cost at laboratories with different sample volumes.",
+      "anatomy": {
+        "target": "The panels look for genetic changes in cancer research samples. They do not treat a signaling pathway.",
+        "epitope": "Antibody binding sites play no role in the announced service.",
+        "scaffold": "The agreement pairs sequencing kits with equipment.",
+        "binder": "Neither partner is licensing a therapeutic binder.",
+        "format": "The offer combines instruments, panel support and analysis software. It carries no diagnostic claim."
+      },
+      "tools": {
+        "rfd4": "Protein design does not answer whether a lab should buy an instrument.",
+        "md": "Molecular simulations would miss the main sources of delay, including queues and staff availability.",
+        "rosalind": "Compare reports for the same panel and count failed runs along with successful ones."
+      },
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "How often does automation produce a usable research result sooner than outsourcing at the same quality?",
+        "capital_question": "At what sample volume do savings in labor and outsourcing cover equipment, maintenance, consumables and data review?"
+      },
+      "references": [
+        [
+          "Pillar collaboration release",
+          "https://www.pillarbiosci.com/pillar-biosciences-and-spt-labtech-collaborate-to-automate-kitted-ngs-workflows-on-the-firefly-platform.htm"
+        ],
+        [
+          "SPT Labtech announcement",
+          "https://www.sptlabtech.com/news/pillar-biosciences-and-spt-labtech-collaborate-to-automate-kitted-ngs-workflows-on-the-firefly-platform"
+        ]
+      ]
+    },
+    {
+      "id": "foxconn-rakuten",
+      "parties": "Foxconn × Rakuten Medical",
+      "event_date": "2026-12-17",
+      "transaction_type": "bd",
+      "status": "Joint development",
+      "amount": "Terms undisclosed",
+      "title": "Where will the light reach in a head and neck tumor?",
+      "terms": "Foxconn and Rakuten Medical plan to develop software that combines CT and MRI images into a patient-specific 3D view. The partners intend to seek medical device software approval in Japan and Taiwan.",
+      "rationale": "For a treatment activated by light, it matters which parts of a tumor receive that light. The software would let clinicians review a simulation before treatment.",
+      "competition": "The relevant comparison is how well clinicians plan treatment today and how much time the new review takes.",
+      "risk": "A misaligned scan could make a convincing image misleading. A simulation also leaves the patient’s response uncertain.",
+      "watch": "Clinical validation, the scope of any software clearance and evidence that the plans improve treatment decisions.",
+      "anatomy": {
+        "target": "The project concerns head and neck cancer. The immediate question is where light reaches tissue.",
+        "epitope": "The partnership discloses no new molecular binding site.",
+        "scaffold": "Foxconn contributes imaging software to an existing photoimmunotherapy program.",
+        "binder": "The drug component helps locate tumor cells. The software models anatomy and light coverage.",
+        "format": "The proposed planning software has a separate regulatory path from the therapy."
+      },
+      "tools": {
+        "rfd4": "The partners describe image analysis, with no new protein to design.",
+        "md": "Light propagation in tissue requires a different model from molecular dynamics.",
+        "rosalind": "Track which software version clinicians evaluated and distinguish predicted coverage from measured patient outcomes."
+      },
+      "course_lens": {
+        "focus": "learning",
+        "evidence_gate": "When a clinician changes a plan after seeing the simulation, does the change improve coverage or safety? Physician feedback alone does not show that the model learned.",
+        "capital_question": "Would lower planning time justify computing, integration and physician review costs at smaller centers?"
+      },
+      "references": [
+        [
+          "Rakuten Medical announcement",
+          "https://rakuten-med.com/us/news/press-releases/2026/12/17/8086/"
+        ]
+      ]
+    },
+    {
+      "id": "astrazeneca-rhythm",
+      "parties": "AstraZeneca × Rhythm Pharmaceuticals",
+      "event_date": "2026-12-15",
+      "transaction_type": "acquisition",
+      "status": "Definitive agreement signed",
+      "amount": "US$128 per share plus conditional US$14",
+      "title": "AstraZeneca agrees to buy Rhythm’s rare obesity business",
+      "terms": "The agreement calls for about $10.1 billion in cash at closing. A regulatory milestone could add about $1.1 billion through contingent value rights. The companies expect to close in the first half of 2027, subject to shareholder and regulatory approvals.",
+      "rationale": "Rhythm brings an approved treatment for certain rare forms of obesity to AstraZeneca’s rare disease business. The buyer could help more eligible patients reach specialist care.",
+      "competition": "For patients with an impaired hunger signal, evidence in the same disorder matters more than average weight loss in a broad obesity trial.",
+      "risk": "Finding eligible patients can take years. A follow-on drug may fail to improve on an established treatment.",
+      "watch": "Closing, regulatory decisions tied to the contingent payment and results for each rare disorder separately.",
+      "anatomy": {
+        "target": "The brain uses the MC4 receptor to regulate appetite. Setmelanotide activates it to help reduce excess hunger and weight in specific disorders.",
+        "epitope": "The announcement does not compare the receptor contact sites of the different candidates.",
+        "scaffold": "Setmelanotide is a peptide medicine.",
+        "binder": "Activating the receptor is one step. The clinical question is how much hunger and weight change over time.",
+        "format": "The pipeline includes oral bivamelagon and injectable RM-718. Both remain investigational."
+      },
+      "tools": {
+        "rfd4": "Designing new proteins would add little to an assessment of the approved indications.",
+        "md": "A receptor model cannot show whether appetite improves for a particular patient group.",
+        "rosalind": "Match each claim to the approved population, age range and endpoint. Keep investigational uses separate."
+      },
+      "course_lens": {
+        "focus": "function",
+        "evidence_gate": "Do patients maintain improvements in hunger and weight, and how often do they stop treatment because of side effects?",
+        "capital_question": "How much of the cash price can the approved business support before assigning value to experimental medicines?"
+      },
+      "references": [
+        [
+          "Rhythm and AstraZeneca release via GlobeNewswire",
+          "https://www.globenewswire.com/news-release/2026/12/15/3421308/0/en/astrazeneca-to-acquire-rhythm-pharmaceuticals-expanding-its-rare-disease-platform-to-rare-obesity.html"
+        ]
+      ]
+    },
+    {
+      "id": "chugai-frontier",
+      "parties": "Chugai × Frontier Medicines",
+      "event_date": "2026-12-14",
+      "transaction_type": "bd",
+      "status": "Worldwide license signed",
+      "amount": "US$20M upfront agreed",
+      "title": "Chugai funds the search for new places to bind cancer drugs",
+      "terms": "Chugai secured exclusive worldwide rights to research, develop and sell licensed products against several proteins. It agreed to pay Frontier $20 million upfront and fund the research and development. Up to $1.026 billion more depends on milestones. Sales would also generate royalties.",
+      "rationale": "Frontier’s CovalentAI platform looks for sites where a small molecule can form a chemical bond with a protein. Chugai wants access to cancer targets that have been difficult to reach.",
+      "competition": "For any particular target, a conventional reversible inhibitor could still offer a better safety margin.",
+      "risk": "A compound might attach to other proteins or bind the intended protein without changing the tumor’s behavior.",
+      "watch": "The first named target, the cancer population it might help and evidence connecting selective binding to an effect on the disease.",
+      "anatomy": {
+        "target": "The companies have yet to name the proteins or tumor pathways publicly.",
+        "epitope": "The relevant question is which site forms a chemical bond. No site has been disclosed.",
+        "scaffold": "The planned drugs are small molecules.",
+        "binder": "Frontier combines chemical measurements with computational analysis to identify potential binders.",
+        "format": "The license covers products from the collaboration. No clinical formulation or route was announced."
+      },
+      "tools": {
+        "rfd4": "A small-molecule partnership gives no reason to assume either party uses RFD4.",
+        "md": "Models could help interpret how a compound sits near a protein. They cannot establish selectivity across the body.",
+        "rosalind": "Compare predicted interactions with measured binding and function. Keep discovery milestones separate from sales payments."
+      },
+      "course_lens": {
+        "focus": "learning",
+        "evidence_gate": "Do new laboratory results improve the next set of predictions on unfamiliar proteins? The agreement gives no details of model updates.",
+        "capital_question": "How much research funding goes to lab validation and expert review for each program that advances beyond an initial binding result?"
+      },
+      "references": [
+        [
+          "Chugai license agreement",
+          "https://www.chugai-pharm.co.jp/english/news/detail/20261214210000_1314.html?category=&year=2026"
+        ]
+      ]
+    },
+    {
+      "id": "neion-bio",
+      "parties": "Neion Bio × Addition",
+      "event_date": "2026-12-11",
+      "transaction_type": "venture",
+      "status": "Financing announced",
+      "amount": "US$25M new funding",
+      "title": "Neion raises $25 million to move beyond biosimilars",
+      "terms": "Addition led the financing and Trust Ventures participated. Neion raised $23 million in a separate Series A in June. The company puts cumulative funding at about $60 million and reports a higher valuation without giving a figure.",
+      "funding": {
+        "round": "Undisclosed",
+        "lead_investors": "Addition",
+        "financing_status": "Announced. Payment schedule undisclosed.",
+        "amount_raised": "US$25 million",
+        "valuation": "Undisclosed",
+        "use_of_proceeds": "Expand Raptor and develop new biologic medicines with industry partners."
+      },
+      "rationale": "Neion wants to use its egg-based Raptor production platform for complex biologic drugs for people and animals. Partner demand will depend on the cost of medicine that meets quality standards.",
+      "competition": "Established manufacturers already have facilities and quality records. Switching suppliers carries costs even if a new process looks cheaper.",
+      "risk": "A high rejection rate could wipe out projected savings on facilities.",
+      "watch": "Partner evidence on batch consistency, capacity in use and cost per batch accepted for sale.",
+      "anatomy": {
+        "target": "The financing supports production across several possible diseases. Neion names no single receptor.",
+        "epitope": "No specific antibody binding site was disclosed.",
+        "scaffold": "The company is pursuing complex therapeutic proteins without identifying a lead structure.",
+        "binder": "Manufacturing a protein does not establish how it binds or whether it helps patients.",
+        "format": "Raptor is a production platform. A finished medicine and its dosing schedule remain undisclosed."
+      },
+      "tools": {
+        "rfd4": "The commercial claim concerns manufacturing cost. The announcement does not attribute product design to RFD4.",
+        "md": "A simulation of protein stability cannot establish production yield or regulatory acceptance.",
+        "rosalind": "Separate estimates from audited costs and count rejected batches, delays and quality review."
+      },
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "At comparable quality, what does a partner actually pay for a usable batch from each supplier?",
+        "capital_question": "Would lower capital spending on facilities offset operating costs for quality control, staffing and unused capacity?"
+      },
+      "references": [
+        [
+          "Neion Bio release via GlobeNewswire",
+          "https://www.globenewswire.com/news-release/2026/12/11/3419865/0/en/neion-bio-raises-25-million-to-expand-into-innovative-biologics-development.html"
+        ]
+      ]
+    },
+    {
+      "id": "sun-organon-close",
+      "parties": "Sun Pharma × Organon",
+      "event_date": "2026-12-11",
+      "transaction_type": "acquisition",
+      "status": "Closed",
+      "amount": "US$14 per share in cash",
+      "title": "Sun Pharma completes its purchase of Organon",
+      "terms": "Sun Pharma acquired all outstanding Organon shares for $14 each in cash. The $11.75 billion figure quoted at signing was enterprise value. Shareholders received the per-share price.",
+      "rationale": "Organon adds women’s health medicines, biosimilars and established brands to Sun’s distribution network.",
+      "competition": "Rivals with established contracts can compete on price, particularly for biosimilars.",
+      "risk": "Integration costs and debt payments could absorb cash that management expects to invest elsewhere.",
+      "watch": "Operating cash flow, debt reduction and product sales after the two businesses begin reporting together.",
+      "anatomy": {
+        "target": "The deal spans multiple indications and mechanisms. There is no single receptor behind the purchase.",
+        "epitope": "Binding sites vary by product.",
+        "scaffold": "The portfolio includes biologic medicines and established pharmaceutical brands.",
+        "binder": "The transaction adds no new evidence about how any one drug binds.",
+        "format": "Sun acquired a commercial business with multiple products and delivery routes."
+      },
+      "tools": {
+        "rfd4": "Protein design offers little insight into the cost of combining two businesses.",
+        "md": "Molecular simulations cannot test assumptions about demand or cash flow.",
+        "rosalind": "Compare the signed terms with the closing filing, then check projected savings against reported results."
+      },
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "How much cash remains after integration charges, interest and investment in the acquired products?",
+        "capital_question": "Can Sun reduce debt while maintaining supply and funding development across the enlarged portfolio?"
+      },
+      "references": [
+        [
+          "Sun Pharma closing filing · PDF",
+          "https://sunpharma.com/wp-content/uploads/2026/12/Sun-Organon-Completion-SE-Intimation.pdf"
+        ],
+        [
+          "Organon closing announcement",
+          "https://www.organon.com/news/sun-pharma-completes-acquisition-of-organon-creating-a-top-25-global-pharmaceutical-company/"
+        ],
+        [
+          "Sun Pharma signing terms · PDF",
+          "https://sunpharma.com/wp-content/uploads/2026/04/Press-Release-Sun-Pharma-signs-Definitive-Agreement-to-Acquire-Organon.pdf"
+        ]
+      ]
+    },
+    {
+      "id": "valkai-series-c",
+      "parties": "Valkai × Andreessen Horowitz",
+      "event_date": "2026-12-07",
+      "transaction_type": "venture",
+      "status": "Series C disclosed",
+      "amount": "Over US$250M across rounds",
+      "title": "How much time do life sciences agents save after review?",
+      "terms": "Valkai launched publicly on December 7 with more than $250 million raised across several rounds. Andreessen Horowitz led the Series C, Index Ventures led the Series B and Sequoia led the seed round and Series A. The investors detailed their roles on December 9 without disclosing the Series C amount.",
+      "funding": {
+        "round": "Series C",
+        "lead_investors": "Andreessen Horowitz",
+        "financing_status": "Investors confirmed the round on December 9. Settlement date undisclosed.",
+        "amount_raised": "Undisclosed",
+        "valuation": "Undisclosed",
+        "use_of_proceeds": "Undisclosed for the Series C. Valkai develops agents for life sciences teams."
+      },
+      "rationale": "Valkai’s software helps life sciences teams prepare clinical, safety and regulatory documents. The company says reviewers can trace statements to their sources.",
+      "competition": "The alternative is a team using its existing document system, search tools and specialist reviewers.",
+      "risk": "One unsupported statement in a filing can take longer to correct than the agent saved in drafting it.",
+      "watch": "Independent comparisons of time to sign-off, unsupported claims and corrections after submission.",
+      "anatomy": {
+        "target": "The software works with evidence across diseases. It has no biological target of its own.",
+        "epitope": "A document may describe a binding site. The agent cannot establish one by summarizing the record.",
+        "scaffold": "The product is software for regulated work.",
+        "binder": "Any binding claim still needs evidence from the cited study.",
+        "format": "The service supports people preparing and reviewing records for medicines and devices."
+      },
+      "tools": {
+        "rfd4": "Valkai describes document work. It makes no claim here about designing proteins with RFD4.",
+        "md": "An agent can quote a simulation without verifying its assumptions or clinical relevance.",
+        "rosalind": "Trace a consequential sentence to its original table, patient group and date. Check whether later evidence changed the conclusion."
+      },
+      "course_lens": {
+        "focus": "learning",
+        "evidence_gate": "Can a reviewer catch an unsupported claim faster with the agent? Searching sources at inference time and logging edits provide no evidence of reinforcement learning.",
+        "capital_question": "After inference, software subscriptions, integration, corrections and expert review, what does one signed report cost?"
+      },
+      "references": [
+        [
+          "Valkai launch announcement",
+          "https://www.valkai.com/blog/valkai-launches-with-more-than-250-million"
+        ],
+        [
+          "a16z on the Series C",
+          "https://a16z.com/announcement/investing-in-valkai/"
+        ],
+        [
+          "Index Ventures on the Series B",
+          "https://www.indexventures.com/perspectives/investing-in-valkai-agent-systems-for-life-sciences/"
+        ],
+        [
+          "Sequoia on the seed and Series A",
+          "https://sequoiacap.com/article/partnering-with-valkai-closing-the-gap-between-discovery-and-patients"
+        ]
+      ]
+    }
+  ]
+}
