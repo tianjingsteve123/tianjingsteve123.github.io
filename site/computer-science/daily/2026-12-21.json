@@ -1,315 +1,424 @@
 {
   "date": "2026-12-21",
-  "start": "2026-12-20 09:10",
-  "cutoff": "2026-12-21 09:13",
-  "scope": "北京时间 12 月 20 日 09:13 至 21 日 09:13，另补查上次截止后 09:10 至 09:13 的 3 分钟。实际产业核查 21 日 09:13–09:15。",
-  "lead": "中国移动第二批超节点采购公布中标结果，剑桥科技把光芯片保供延长到 2028 年。两项进展分别降低了整机供货方和光芯片来源的不确定性，实际验收量仍待披露。",
-  "lesson": {
-    "id": "serve",
-    "episode": 1,
-    "title": "并发从 1 提到 8，为什么每秒输出更多 token，达标请求反而可能更少？",
-    "body": "对应第 2 集（索引 1）部署，教材 Part 0.2 与第 5 章。昨天看单个内核的搬运与计算重叠，今天把计时边界移到客户端。请求排队后，GPU 在预填充阶段读取权重、生成并写入 KV，解码阶段逐步读取历史 KV。合批能让更多请求共用一次权重读取，也可能拉长排队或解码间隔。TTFT 是发出请求到首个有效文本块的时间。输出 64 token，首块 200 ms、请求完成 1460 ms，则 TPOT 为 (1460−200)/63=20 ms。原生客户端按每个后续流式块的新增 token 数均摊块间隔来估计 ITL。",
-    "task": "Linux 单张 H100 80 GB，独占测试实例，固定模型快照与驱动。安装 python -m pip install sglang==1.0.0 。终端 A 运行 sglang serve --model-path Qwen/Qwen2.5-1.5B-Instruct --host 127.0.0.1 --port 30000 。单记启动到就绪时间。终端 B 运行以下 Bash 命令，清缓存仅用于该独占实例。for c in 1 8; do python -m sglang.benchmark.serving --backend sglang --host 127.0.0.1 --port 30000 --model Qwen/Qwen2.5-1.5B-Instruct --dataset-name random-ids --tokenize-prompt --random-input-len 512 --random-output-len 64 --random-range-ratio 1 --num-prompts 200 --warmup-requests 8 --flush-cache --seed 42 --request-rate inf --max-concurrency \"$c\" --goodput ttft:500 tpot:50 --output-details --output-file \"run-$c.jsonl\"; done 。再反序复测。每轮核对 200 次成功、12,800 个输出 token，记录输出吞吐、p95 TTFT、p95 ITL、TPOT 和 goodput。每条请求同时满足首块不超过 500 ms、TPOT 不超过 50 ms 才算达标。若达标请求数除以测量秒数下降，即使 token/s 上升也不扩大并发。模拟算例中，100 条请求各输出 64 token，A 用 20 秒、95 条达标，B 用 15 秒、60 条达标，吞吐从 320 升至 426.7 token/s，goodput 从 4.75 降至 4.00 请求/秒。CPU 已核算，GPU 待实测。",
-    "refs": [
-      [
-        "工程精读 · Serving",
-        "https://tianjingsteve123.github.io/computer-science/#notes/serve"
-      ],
-      [
-        "第 2 集 · 部署",
-        "https://tianjingsteve123.github.io/computer-science/#course/1"
-      ],
-      [
-        "教材 Part 0.2",
-        "https://zero-to-sglang.datawhale.cc/ch/part0/Part0-%E9%83%A8%E7%BD%B2%E4%BD%A0%E7%9A%84%E7%AC%AC%E4%B8%80%E4%B8%AASGLang%E6%9C%8D%E5%8A%A1.html"
-      ],
-      [
-        "教材第 5 章 Benchmark",
-        "https://zero-to-sglang.datawhale.cc/ch/part1/%E7%AC%AC5%E7%AB%A0_Benchmark%E5%85%A5%E9%97%A8.html"
-      ],
-      [
-        "SGLang 1.0.0",
-        "https://pypi.org/project/sglang/1.0.0/"
-      ],
-      [
-        "模型卡",
-        "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct"
-      ],
-      [
-        "服务压测指南",
-        "https://docs.sglang.io/docs/developer_guide/server_traffic"
-      ],
-      [
-        "原生流式计时",
-        "https://github.com/sgl-project/sglang/blob/v1.0.0/python/sglang/benchmark/serving.py#L779-L800"
-      ],
-      [
-        "达标吞吐计算",
-        "https://github.com/sgl-project/sglang/blob/v1.0.0/python/sglang/benchmark/goodput.py#L22-L49"
-      ],
-      [
-        "随机输入长度",
-        "https://github.com/sgl-project/sglang/blob/v1.0.0/python/sglang/benchmark/datasets/common.py#L56-L64"
-      ],
-      [
-        "SGLang 论文",
-        "https://arxiv.org/abs/2312.07104"
-      ],
-      [
-        "CUDA 性能指南",
-        "https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html"
-      ],
-      [
-        "Nsight Systems",
-        "https://docs.nvidia.com/nsight-systems/UserGuide/index.html"
-      ]
-    ]
-  },
-  "events": [
-    {
-      "kind": "当日新增",
-      "tag": "国产 AI 加速器",
-      "company": "中国移动",
-      "title": "第二批超节点集采从候选人公示推进到中标结果公示",
-      "date": "2026-12-20",
-      "fact": "已确认公示进展｜12 月 20 日结果转载页列出四川华鲲振宇、宝德计算机、百信信息、浙江华启智慧、武汉长江计算、北京神州鲲泰，另一个名称被省略。12 月 15 日候选公示对应的采购规模为 52,160 卡。",
-      "impact": "分析｜整机商可据中标结果安排备货。候选阶段的 30 天交货承诺不能从公示日直接起算。实际订货、组网联调和验收决定运营商何时能交付训练集群或推理服务。暂不据计划卡数推算 GPU 替代量。",
-      "refs": [
-        [
-          "12 月 20 日中标结果公示转载",
-          "https://www.ulilink.com/newDetailsView?id=e08e35c885ac3bf6b7b95584d20eb6b7342275ec685952c76efaf8fb4d65f2e4"
-        ],
-        [
-          "12 月 15 日候选人公示转载",
-          "https://m.bidcenter.com.cn/news-4-460144269.html"
-        ],
-        [
-          "12 月 16 日财新核对采购规模",
-          "https://www.caixin.com/2026-12-16/102516070.html"
-        ]
-      ]
-    },
-    {
-      "kind": "当日新增",
-      "tag": "数据中心光互连",
-      "company": "剑桥科技 / 苏州鼎芯 / 永鼎股份",
-      "title": "光芯片保供延长至 2028 年，股权交易中与业绩及保供挂钩的对价增至 4.56 亿元",
-      "date": "2026-12-21",
-      "fact": "已确认条款｜12 月 20 日签署股权转让补充协议，当晚已有公开报道，A 股公告日期为 12 月 21 日。总对价仍为 15.2 亿元，固定部分从 13 亿元降至 10.64 亿元。苏州鼎芯已承诺 2028 年供货量与 2027 年一致。",
-      "impact": "分析｜若 2027、2028 年经审计合并营收分别超过 12 亿、15 亿元且履行相应优先保供义务，剑桥科技将分别支付 3.04 亿、1.52 亿元。这是付款条件。供货优先权可降低模块厂缺料风险，实际可交付端口仍取决于光芯片良率和模块客户验收。",
-      "refs": [
-        [
-          "12 月 21 日剑桥科技补充协议公告",
-          "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12771887&stockid=603083"
-        ],
-        [
-          "12 月 20 日问询回复转载",
-          "https://www.cfi.net.cn/p20261220000299.html"
-        ],
-        [
-          "12 月 20 日证券时报首晚报道",
-          "https://www.stcn.com/article/detail/4388559.html"
-        ]
-      ]
-    },
-    {
-      "kind": "较早补录",
-      "tag": "光互连资本开支",
-      "company": "德科立",
-      "title": "拟将 10 亿元募集资金投向无锡光连接项目",
-      "date": "2026-12-19",
-      "fact": "已确认披露｜12 月 18 日晚披露预案，公告日期 12 月 19 日，12 月 20 日媒体跟进。公司计划｜可转债拟募资不超过 12 亿元，其中 10 亿元拟投向总投资 12 亿元的项目，另 2 亿元拟补充流动资金。",
-      "impact": "分析｜36 个月建设期覆盖数据中心互连设备、高速光模块和光路交换机生产线。若融资落实，设备到场和客户认证将决定何时形成可用产能。当前不能把预案计入当季 1.6T 出货。",
-      "refs": [
-        [
-          "12 月 19 日募集资金可行性报告",
-          "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12771384&stockid=688205"
-        ],
-        [
-          "12 月 20 日证券时报",
-          "https://egs.stcn.com/news/detail/2375594.html"
-        ]
-      ]
-    }
-  ],
-  "watch": [
-    {
-      "text": "中国移动下一次正式采购或验收公告，核对已下单、验收卡数与 52,160 卡计划之比，分别记录。",
-      "refs": [
-        [
-          "12 月 20 日中标结果公示转载",
-          "https://www.ulilink.com/newDetailsView?id=e08e35c885ac3bf6b7b95584d20eb6b7342275ec685952c76efaf8fb4d65f2e4"
-        ]
-      ]
-    },
-    {
-      "text": "剑桥科技后续定期报告跟踪保供履约量、客户认证及采购单价。德科立下一步查发行结果和设备投资进度。",
-      "refs": [
-        [
-          "12 月 21 日剑桥科技补充协议公告",
-          "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12771887&stockid=603083"
-        ],
-        [
-          "12 月 19 日募集资金可行性报告",
-          "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12771384&stockid=688205"
-        ]
-      ]
-    }
-  ],
-  "gap": "中国移动原站结果全文未取得，转载页有一处名称缺失。未查到可交叉核实的海外 GPU 与专用 ASIC 新增交付量、HBM 良率或先进封装产能修订。未取得相关投行预测原文，未采用二手预测数字。",
+  "start": "2026-12-20 09:34",
+  "cutoff": "2026-12-21 10:55",
+  "lead": "Matilda Quokka and Muse Glimmer each more than doubled their output speed by drafting tokens ahead for a single user. With 16 requests running at once, Glimmer delivered 33% fewer tokens per second with drafting turned on.",
   "communities": [
     {
-      "project": "SGLang",
+      "project": "vLLM",
       "articles": [
         {
-          "id": "cs-1221-0",
-          "status": "当日新增 · 中国移动",
-          "sourceDate": "2026-12-20",
-          "title": "第二批超节点集采从候选人公示推进到中标结果公示",
-          "body": "已确认公示进展｜12 月 20 日结果转载页列出四川华鲲振宇、宝德计算机、百信信息、浙江华启智慧、武汉长江计算、北京神州鲲泰，另一个名称被省略。12 月 15 日候选公示对应的采购规模为 52,160 卡。",
-          "implication": "分析｜整机商可据中标结果安排备货。候选阶段的 30 天交货承诺不能从公示日直接起算。实际订货、组网联调和验收决定运营商何时能交付训练集群或推理服务。暂不据计划卡数推算 GPU 替代量。",
-          "refs": [
-            [
-              "12 月 20 日中标结果公示转载",
-              "https://www.ulilink.com/newDetailsView?id=e08e35c885ac3bf6b7b95584d20eb6b7342275ec685952c76efaf8fb4d65f2e4"
-            ],
-            [
-              "12 月 15 日候选人公示转载",
-              "https://m.bidcenter.com.cn/news-4-460144269.html"
-            ],
-            [
-              "12 月 16 日财新核对采购规模",
-              "https://www.caixin.com/2026-12-16/102516070.html"
-            ]
-          ]
-        },
-        {
-          "id": "cs-1221-1",
-          "status": "当日新增 · 剑桥科技 / 苏州鼎芯 / 永鼎股份",
+          "id": "deepseek-mi355x-agentx",
+          "status": "Merged recipe",
           "sourceDate": "2026-12-21",
-          "title": "光芯片保供延长至 2028 年，股权交易中与业绩及保供挂钩的对价增至 4.56 亿元",
-          "body": "已确认条款｜12 月 20 日签署股权转让补充协议，当晚已有公开报道，A 股公告日期为 12 月 21 日。总对价仍为 15.2 亿元，固定部分从 13 亿元降至 10.64 亿元。苏州鼎芯已承诺 2028 年供货量与 2027 年一致。",
-          "implication": "分析｜若 2027、2028 年经审计合并营收分别超过 12 亿、15 亿元且履行相应优先保供义务，剑桥科技将分别支付 3.04 亿、1.52 亿元。这是付款条件。供货优先权可降低模块厂缺料风险，实际可交付端口仍取决于光芯片良率和模块客户验收。",
+          "title": "DeepSeek finishes sooner despite a longer wait for the first token",
+          "body": "At 1,024 concurrent AgentX sessions, p90 completion time fell from 43.81 to 30.79 seconds, even as the first token took 7.25 seconds instead of 5.64. With DeepSeek-V4.1-Flash FP4 on eight MI355X GPUs, p90 speed per user rose from 32.7 to 78.1 tokens/s. Output per GPU rose 19% to 4,545 tokens/s.",
+          "implication": "At 512 sessions, the first token arrived sooner, too. The team changed scheduling, expert placement and routing as it moved from build 8a13616 to 124544149d. Each new DEP8 run excluded 11–34 invalid records. InferenceX labels the runs December 3 and 21. Power logs put them on November 24 and December 18 UTC.",
           "refs": [
             [
-              "12 月 21 日剑桥科技补充协议公告",
-              "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12771887&stockid=603083"
+              "vLLM #76078",
+              "https://github.com/vllm-project/vllm/pull/76078"
             ],
             [
-              "12 月 20 日问询回复转载",
-              "https://www.cfi.net.cn/p20261220000299.html"
+              "InferenceX #5416",
+              "https://github.com/SemiAnalysisAI/InferenceX/pull/5416"
             ],
             [
-              "12 月 20 日证券时报首晚报道",
-              "https://www.stcn.com/article/detail/4388559.html"
+              "Baseline · 448799",
+              "https://inferencex.semianalysis.com/api/v1/benchmarks?model=DeepSeek-V4.1-Flash&runId=45218564620&exactRun=true"
+            ],
+            [
+              "New run · 450081",
+              "https://inferencex.semianalysis.com/api/v1/benchmarks?model=DeepSeek-V4.1-Flash&runId=50246232215&exactRun=true"
+            ],
+            [
+              "DeepSeek · Sep 10",
+              "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash"
             ]
           ]
         },
         {
-          "id": "cs-1221-2",
-          "status": "较早补录 · 德科立",
-          "sourceDate": "2026-12-19",
-          "title": "拟将 10 亿元募集资金投向无锡光连接项目",
-          "body": "已确认披露｜12 月 18 日晚披露预案，公告日期 12 月 19 日，12 月 20 日媒体跟进。公司计划｜可转债拟募资不超过 12 亿元，其中 10 亿元拟投向总投资 12 亿元的项目，另 2 亿元拟补充流动资金。",
-          "implication": "分析｜36 个月建设期覆盖数据中心互连设备、高速光模块和光路交换机生产线。若融资落实，设备到场和客户认证将决定何时形成可用产能。当前不能把预案计入当季 1.6T 出货。",
+          "id": "gpt-oss-spark-humming",
+          "status": "Merged",
+          "sourceDate": "2026-12-20",
+          "title": "Humming saves about 35 ms on a 2,048-token prompt",
+          "body": "vLLM now prefers Humming over Marlin for gpt-oss mixture-of-experts layers on SM12x GPUs. On a DGX Spark GB10, a single gpt-oss-20b request with MXFP4 weights took 254–255 ms to prefill, down from about 289 ms. The developer disabled prefix caching and reported two sets of five-run medians.",
+          "implication": "Generation improved less. With eight 128-token prompts and 256 output tokens each, total output rose from 213 to 220–222 tokens/s. The gap on 200 GSM8K questions was one correct answer.",
           "refs": [
             [
-              "12 月 19 日募集资金可行性报告",
-              "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12771384&stockid=688205"
+              "vLLM #71093",
+              "https://github.com/vllm-project/vllm/pull/71093"
             ],
             [
-              "12 月 20 日证券时报",
-              "https://egs.stcn.com/news/detail/2375594.html"
-            ]
-          ]
-        },
-        {
-          "id": "cs-1221-watch",
-          "status": "跟踪与核查范围",
-          "title": "从中标到验收，从保供到交货",
-          "body": "中国移动下一次正式采购或验收公告，核对已下单、验收卡数与 52,160 卡计划之比，分别记录。 剑桥科技后续定期报告跟踪保供履约量、客户认证及采购单价。德科立下一步查发行结果和设备投资进度。",
-          "implication": "中国移动原站结果全文未取得，转载页有一处名称缺失。未查到可交叉核实的海外 GPU 与专用 ASIC 新增交付量、HBM 良率或先进封装产能修订。未取得相关投行预测原文，未采用二手预测数字。",
-          "refs": [
-            [
-              "12 月 20 日中标结果公示转载",
-              "https://www.ulilink.com/newDetailsView?id=e08e35c885ac3bf6b7b95584d20eb6b7342275ec685952c76efaf8fb4d65f2e4"
+              "OpenAI weights",
+              "https://huggingface.co/openai/gpt-oss-20b"
             ],
             [
-              "12 月 21 日剑桥科技补充协议公告",
-              "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12771887&stockid=603083"
-            ],
-            [
-              "12 月 19 日募集资金可行性报告",
-              "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12771384&stockid=688205"
-            ]
-          ]
-        },
-        {
-          "id": "cs-1221-serve",
-          "status": "SGLang 每日一课",
-          "title": "并发从 1 提到 8，为什么每秒输出更多 token，达标请求反而可能更少？",
-          "body": "对应第 2 集（索引 1）部署，教材 Part 0.2 与第 5 章。昨天看单个内核的搬运与计算重叠，今天把计时边界移到客户端。请求排队后，GPU 在预填充阶段读取权重、生成并写入 KV，解码阶段逐步读取历史 KV。合批能让更多请求共用一次权重读取，也可能拉长排队或解码间隔。TTFT 是发出请求到首个有效文本块的时间。输出 64 token，首块 200 ms、请求完成 1460 ms，则 TPOT 为 (1460−200)/63=20 ms。原生客户端按每个后续流式块的新增 token 数均摊块间隔来估计 ITL。",
-          "implication": "Linux 单张 H100 80 GB，独占测试实例，固定模型快照与驱动。安装 python -m pip install sglang==1.0.0 。终端 A 运行 sglang serve --model-path Qwen/Qwen2.5-1.5B-Instruct --host 127.0.0.1 --port 30000 。单记启动到就绪时间。终端 B 运行以下 Bash 命令，清缓存仅用于该独占实例。for c in 1 8; do python -m sglang.benchmark.serving --backend sglang --host 127.0.0.1 --port 30000 --model Qwen/Qwen2.5-1.5B-Instruct --dataset-name random-ids --tokenize-prompt --random-input-len 512 --random-output-len 64 --random-range-ratio 1 --num-prompts 200 --warmup-requests 8 --flush-cache --seed 42 --request-rate inf --max-concurrency \"$c\" --goodput ttft:500 tpot:50 --output-details --output-file \"run-$c.jsonl\"; done 。再反序复测。每轮核对 200 次成功、12,800 个输出 token，记录输出吞吐、p95 TTFT、p95 ITL、TPOT 和 goodput。每条请求同时满足首块不超过 500 ms、TPOT 不超过 50 ms 才算达标。若达标请求数除以测量秒数下降，即使 token/s 上升也不扩大并发。模拟算例中，100 条请求各输出 64 token，A 用 20 秒、95 条达标，B 用 15 秒、60 条达标，吞吐从 320 升至 426.7 token/s，goodput 从 4.75 降至 4.00 请求/秒。CPU 已核算，GPU 待实测。",
-          "refs": [
-            [
-              "工程精读 · Serving",
-              "https://tianjingsteve123.github.io/computer-science/#notes/serve"
-            ],
-            [
-              "第 2 集 · 部署",
-              "https://tianjingsteve123.github.io/computer-science/#course/1"
-            ],
-            [
-              "教材 Part 0.2",
-              "https://zero-to-sglang.datawhale.cc/ch/part0/Part0-%E9%83%A8%E7%BD%B2%E4%BD%A0%E7%9A%84%E7%AC%AC%E4%B8%80%E4%B8%AASGLang%E6%9C%8D%E5%8A%A1.html"
-            ],
-            [
-              "教材第 5 章 Benchmark",
-              "https://zero-to-sglang.datawhale.cc/ch/part1/%E7%AC%AC5%E7%AB%A0_Benchmark%E5%85%A5%E9%97%A8.html"
-            ],
-            [
-              "SGLang 1.0.0",
-              "https://pypi.org/project/sglang/1.0.0/"
-            ],
-            [
-              "模型卡",
-              "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct"
-            ],
-            [
-              "服务压测指南",
-              "https://docs.sglang.io/docs/developer_guide/server_traffic"
-            ],
-            [
-              "原生流式计时",
-              "https://github.com/sgl-project/sglang/blob/v1.0.0/python/sglang/benchmark/serving.py#L779-L800"
-            ],
-            [
-              "达标吞吐计算",
-              "https://github.com/sgl-project/sglang/blob/v1.0.0/python/sglang/benchmark/goodput.py#L22-L49"
-            ],
-            [
-              "随机输入长度",
-              "https://github.com/sgl-project/sglang/blob/v1.0.0/python/sglang/benchmark/datasets/common.py#L56-L64"
-            ],
-            [
-              "SGLang 论文",
-              "https://arxiv.org/abs/2312.07104"
-            ],
-            [
-              "CUDA 性能指南",
-              "https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html"
-            ],
-            [
-              "Nsight Systems",
-              "https://docs.nvidia.com/nsight-systems/UserGuide/index.html"
+              "OpenAI · Aug 5, 2025",
+              "https://openai.com/index/introducing-gpt-oss/"
             ]
           ]
         }
       ]
+    },
+    {
+      "project": "SGLang",
+      "articles": [
+        {
+          "id": "deepseek-h200-verification",
+          "status": "Merged",
+          "sourceDate": "2026-12-21",
+          "title": "Eight H200s generate 33% more tokens per second",
+          "body": "SGLang now shares the list of candidate blocks across four layers that verify draft tokens. With other indexing changes and MXFP4 MegaMoE, DeepSeek-V4.1-Flash reached 11,349 output tokens/s. The p95 wait for the first token fell from 5.04 to 3.27 seconds.",
+          "implication": "The team kept Engram on the CPU and timed each setup once for 20 minutes. The 200 simulated sessions started near 128K tokens and used fixed reply lengths. The last step also required a newer DeepGEMM build. The test used snapshot 314113f8, which predates the December 14 update.",
+          "refs": [
+            [
+              "SGLang #59930",
+              "https://github.com/sgl-project/sglang/pull/59930"
+            ],
+            [
+              "Tested weights",
+              "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/tree/314113f8a7dadb388215396ba5fbee2c610a04d6"
+            ],
+            [
+              "DeepSeek release history",
+              "https://api-docs.deepseek.com/updates/"
+            ]
+          ],
+          "chart": {
+            "label": "Total output · 200 sessions",
+            "unit": "tok/s",
+            "rows": [
+              [
+                "Baseline",
+                8534
+              ],
+              [
+                "Indexing",
+                9519
+              ],
+              [
+                "+ MegaMoE",
+                11349
+              ]
+            ]
+          }
+        },
+        {
+          "id": "inkling-mini-window",
+          "status": "Merged",
+          "sourceDate": "2026-12-20",
+          "title": "Inkling 2 Mini spends less time on local attention",
+          "body": "SGLang changed how FlashAttention loads position information so fewer temporary values spill out of registers. On one RTX PRO 6000, verifying eight groups of eight tokens against a 32K context took 29.6 µs for windowed attention, down from 55.9 µs.",
+          "implication": "Global attention improved by just 5%, from 778 to 739 µs with eight splits. These cold-cache tests timed individual kernels using Inkling 2 Mini’s tensor shapes. They cannot predict how quickly a complete reply will arrive.",
+          "refs": [
+            [
+              "SGLang #55118",
+              "https://github.com/sgl-project/sglang/pull/55118"
+            ],
+            [
+              "Model card",
+              "https://huggingface.co/thinkingmachines/Inkling-2-Mini"
+            ],
+            [
+              "Thinking Machines · Nov 20",
+              "https://thinkingmachines.ai/news/inkling-2-mini/"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "Strata",
+      "articles": [
+        {
+          "id": "nemochonk-compact-0236",
+          "status": "Released",
+          "sourceDate": "2026-12-21",
+          "title": "Drafting pays off on the RTX 5090, while plain decoding slows",
+          "body": "Strata 0.2.36 generated 368 tokens/s with DMTP-5 on Mistral’s NemoChonk-Nano-95B-A7B-Preview, up from 285 in 0.2.35. Without the drafter, speed fell from 242 to 214 tokens/s. Strata used its 35.53 GiB Compact pack on a 32 GB RTX 5090.",
+          "implication": "Strata ran one chat at a time with greedy decoding and a 128K context limit. The earlier test used CUDA 13 and the new one used CUDA 12.8. Strata also changed how it manages GPU memory, so the difference across releases has several possible causes.",
+          "refs": [
+            [
+              "Strata 0.2.36",
+              "https://github.com/Niko1221/Strata/releases/tag/v0.2.36"
+            ],
+            [
+              "Previous release",
+              "https://github.com/Niko1221/Strata/releases/tag/v0.2.35"
+            ],
+            [
+              "Mistral · Dec 17",
+              "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
+            ]
+          ],
+          "chart": {
+            "label": "Strata 0.2.36 · one chat on an RTX 5090",
+            "unit": "tok/s",
+            "rows": [
+              [
+                "Plain",
+                213.55
+              ],
+              [
+                "DMTP-5",
+                367.8
+              ]
+            ]
+          }
+        },
+        {
+          "id": "nemochonk-restore-slots",
+          "status": "Hotfix",
+          "sourceDate": "2026-12-21",
+          "title": "A fix for garbled replies after the first prompt",
+          "body": "A user on an 8 GB RTX 3070 sent NemoChonk Compact the same prompt twice. The first reply was fluent. The second was a stream of special tokens. During prompt processing, engine 0.1.87 could overwrite expert weights in borrowed GPU memory and fail to restore them.",
+          "implication": "Engine 0.1.88 tracks those writes so the original weights can be restored when a request stops or resets. The patch applies to CUDA and HIP. The app stays at 0.2.36, and the Metal and Intel SYCL engines stay at 0.1.87.",
+          "refs": [
+            [
+              "User report #10519",
+              "https://github.com/Niko1221/Strata/issues/10519"
+            ],
+            [
+              "Restoration fix",
+              "https://github.com/Niko1221/Strata/commit/04fead52f0d02db8fd803fd8061823343f2bc03d"
+            ],
+            [
+              "Strata 0.2.36",
+              "https://github.com/Niko1221/Strata/releases/tag/v0.2.36"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "Hugging Face",
+      "note": "On December 21 at 10:52 UTC+8, Muse Glimmer 1.5 30B held fourth place on Hugging Face, unchanged from yesterday. Matilda Quokka ranked 48th at 10:54, four days after its release.",
+      "articles": [
+        {
+          "id": "quokka-draft-head",
+          "status": "Weights updated",
+          "sourceDate": "2026-12-21",
+          "title": "Matilda Quokka more than doubles its single-stream speed",
+          "body": "Maincode trained a 0.85 GB prediction head on answers from its Matilda-Quokka-1-40B model. It guesses the next few tokens so the full model can check them together. On one MI355X, full-precision vLLM reached 131 tokens/s with three guesses per step, up from 62.",
+          "implication": "Maincode tested nine chat, code and reasoning prompts with greedy decoding. With two guesses, the gain shrank from 88% at one request to 22% at 32. Code was easier to predict than conversation. Near ties can still change the generated text.",
+          "refs": [
+            [
+              "Maincode results",
+              "https://huggingface.co/Maincode/Matilda-Quokka-1-40B#speculative-decoding-prediction-head"
+            ],
+            [
+              "Dec 21 update",
+              "https://huggingface.co/Maincode/Matilda-Quokka-1-40B/commit/5d529b8956d58702ed11a3fdec0ab2d8f789f290"
+            ],
+            [
+              "Dec 17 release",
+              "https://huggingface.co/Maincode/Matilda-Quokka-1-40B/commit/7b1b8040f42f5792c8185c11812ee77bcf156ba6"
+            ],
+            [
+              "Trending models",
+              "https://huggingface.co/models?p=1&sort=trending"
+            ]
+          ],
+          "chart": {
+            "label": "One MI355X · one request",
+            "unit": "tok/s",
+            "rows": [
+              [
+                "No draft",
+                62.4
+              ],
+              [
+                "2 tokens",
+                117.4
+              ],
+              [
+                "3 tokens",
+                130.9
+              ]
+            ]
+          }
+        },
+        {
+          "id": "glimmer-4090-drafting",
+          "status": "Merged support",
+          "sourceDate": "2026-12-21",
+          "title": "On an RTX 4090, Glimmer’s drafter helps most at low traffic",
+          "body": "vLLM merged support for Meta’s Muse Glimmer 1.5 30B. On one 24 GB RTX 4090, the NVFP4 text recipe with DFlash2 raised output from 50.7 to 121.2 tokens/s for one request. With eight concurrent requests the gain narrowed to 8%. At 16, total output fell by a third.",
+          "implication": "The developer ran MT-Bench prompts with a 1,024-token output limit. The drafter also took space from the KV cache. The two presets fit 333,568 tokens without drafting and 180,736 with it. The test ran outside CI on build 07131eeac9.",
+          "refs": [
+            [
+              "Meta · Dec 18",
+              "https://research.meta.ai/blog/muse-glimmer-1-5"
+            ],
+            [
+              "NVFP4 weights",
+              "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-NVFP4"
+            ],
+            [
+              "DFlash2 weights",
+              "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-NVFP4-assistant"
+            ],
+            [
+              "RTX 4090 test #75957",
+              "https://github.com/vllm-project/vllm/pull/75957"
+            ],
+            [
+              "Core support #75696",
+              "https://github.com/vllm-project/vllm/pull/75696"
+            ],
+            [
+              "Trending models",
+              "https://huggingface.co/models?sort=trending"
+            ]
+          ],
+          "family": "Muse",
+          "chart": {
+            "label": "Total output · 16 requests",
+            "unit": "tok/s",
+            "rows": [
+              [
+                "No draft",
+                616.8
+              ],
+              [
+                "DFlash2",
+                414.6
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "project": "InferenceX",
+      "articles": [
+        {
+          "id": "glm-flash-b200",
+          "status": "Benchmark",
+          "sourceDate": "2026-12-20",
+          "title": "GLM-5.3 Flash streams 50% faster per user at 48 sessions",
+          "body": "At 48 concurrent AgentX sessions, p90 speed per user rose from 123 to 184 tokens/s with the SGLang v1.0.1 image. Both tests ran GLM-5.3 Flash in FP4 on eight B200 GPUs with multi-token prediction and host memory for KV offload. The baseline used v0.5.22.",
+          "implication": "Output per GPU rose only 6.5%, from 265 to 282 tokens/s. Cache settings also changed, so the runs do not isolate the effect of the new code. Power logs date the tests to November 5 and December 20 UTC. The chart labels the baseline November 6.",
+          "refs": [
+            [
+              "December 20 report",
+              "https://inferencex.semianalysis.com/news/2026-12-20-glm-53-flash-b200-sglang-v1"
+            ],
+            [
+              "AgentX chart",
+              "https://inferencex.semianalysis.com/infx/inference?g_model=GLM-5.3-Flash&g_rundate=2026-12-20&i_seq=agentic-traces&i_prec=fp4&i_xmode=interactivity&i_gpus=b200_sglang&i_dates=2026-11-06%7Er42051031914%2C2026-12-20%7Er50568710463&i_metric=y_tpPerGpu&i_focus=b200_sglang&i_focus_date=2026-12-20%7Er50568710463"
+            ],
+            [
+              "Run data · 447478",
+              "https://inferencex.semianalysis.com/api/v1/benchmarks?model=GLM-5.3-Flash&runId=42051031914&exactRun=true"
+            ],
+            [
+              "Run data · 450056",
+              "https://inferencex.semianalysis.com/api/v1/benchmarks?model=GLM-5.3-Flash&runId=50568710463&exactRun=true"
+            ],
+            [
+              "Model card",
+              "https://huggingface.co/zai-org/GLM-5.3-Flash"
+            ],
+            [
+              "Cache settings #5800",
+              "https://github.com/SemiAnalysisAI/InferenceX/pull/5800/files"
+            ],
+            [
+              "Z.ai · Aug 26",
+              "https://docs.z.ai/release-notes"
+            ]
+          ],
+          "chart": {
+            "label": "P90 speed per user · 48 sessions",
+            "unit": "tok/s",
+            "rows": [
+              [
+                "v0.5.22",
+                122.7
+              ],
+              [
+                "v1.0.1",
+                183.8
+              ]
+            ]
+          }
+        },
+        {
+          "id": "deepseek-gb300-nightly",
+          "status": "Benchmark",
+          "sourceDate": "2026-12-20",
+          "title": "One DeepSeek session runs faster on twice as many GPUs",
+          "body": "With one AgentX session, DeepSeek-V4.1-Flash FP4 went from 962 to 1,370 tokens/s per user at p90 on GB300 NVL72. End-to-end latency at p90 fell from 5.01 to 3.33 seconds. The new Dynamo setup uses an SGLang nightly that combines several steps in preparing attention metadata.",
+          "implication": "The team moved from four GPUs on one node to eight across two nodes. Output per GPU fell from 52 to 28 tokens/s. Both hardware allocation and software changed. Power logs show November 28 and December 18 UTC, while the chart shows December 1 and 20.",
+          "refs": [
+            [
+              "December 20 report",
+              "https://inferencex.semianalysis.com/news/2026-12-20-dsv41-flash-gb300-sglang-nightly-min-latency"
+            ],
+            [
+              "AgentX chart",
+              "https://inferencex.semianalysis.com/infx/inference?g_model=DeepSeek-V4.1-Flash&g_rundate=2026-12-20&i_seq=agentic-traces&i_prec=fp4&i_xmode=interactivity&i_gpus=gb300_dynamo-sglang&i_dates=2026-12-01%7Er46147871534%2C2026-12-20%7Er50381209779&i_metric=y_tpPerGpu&i_focus=gb300_dynamo-sglang&i_focus_date=2026-12-20%7Er50381209779"
+            ],
+            [
+              "Run data · 448719",
+              "https://inferencex.semianalysis.com/api/v1/benchmarks?model=DeepSeek-V4.1-Flash&runId=46147871534&exactRun=true"
+            ],
+            [
+              "Run data · 450034",
+              "https://inferencex.semianalysis.com/api/v1/benchmarks?model=DeepSeek-V4.1-Flash&runId=50381209779&exactRun=true"
+            ],
+            [
+              "Model card",
+              "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash"
+            ],
+            [
+              "Topology #5312",
+              "https://github.com/SemiAnalysisAI/InferenceX/pull/5312"
+            ],
+            [
+              "DeepSeek · Sep 10",
+              "https://api-docs.deepseek.com/news/news260910"
+            ]
+          ]
+        },
+        {
+          "id": "glm-kv-mi355x",
+          "status": "Benchmark",
+          "sourceDate": "2026-12-20",
+          "title": "Sharding the KV cache lets TokenSpeed serve 48 sessions",
+          "body": "TokenSpeed split each request’s KV cache across four MI355X GPUs running GLM-5.3 FP4. At 16 concurrent AgentX sessions, combined input and output throughput rose 13%, from 19,011 to 21,524 tokens/s per GPU. The p90 wait for the first token fell from 4.00 to 0.64 seconds.",
+          "implication": "The reported 2.4× gain compares 48 sessions with 16. At 48, the new setup processed 44,780 tokens/s per GPU, but p90 speed per user dropped from 81 to 30 tokens/s. Power logs show December 8 and 19 UTC. The chart labels the new run December 20.",
+          "refs": [
+            [
+              "December 20 report",
+              "https://inferencex.semianalysis.com/news/2026-12-20-glm-53-mi355x-tokenspeed-kv-sharding"
+            ],
+            [
+              "AgentX chart",
+              "https://inferencex.semianalysis.com/infx/inference?g_model=GLM-5.2&g_rundate=2026-12-20&i_seq=agentic-traces&i_prec=fp4&i_xmode=interactivity&i_gpus=mi355x_tokenspeed&i_dates=2026-12-08%7Er47879532105%2C2026-12-20%7Er50400157282&i_focus=mi355x_tokenspeed&i_focus_date=2026-12-20%7Er50400157282"
+            ],
+            [
+              "Run data · 449163",
+              "https://inferencex.semianalysis.com/api/v1/benchmarks?model=GLM-5.2&runId=47879532105&exactRun=true"
+            ],
+            [
+              "Run data · 450001, 450005",
+              "https://inferencex.semianalysis.com/api/v1/benchmarks?model=GLM-5.2&runId=50400157282&exactRun=true"
+            ],
+            [
+              "Model card",
+              "https://huggingface.co/zai-org/GLM-5.3"
+            ],
+            [
+              "Z.ai · Aug 18",
+              "https://docs.z.ai/release-notes"
+            ]
+          ]
+        }
+      ],
+      "note": "The dashboard groups GLM-5.2 and GLM-5.3 under one link. Both MI355X records identify the model as GLM-5.3."
     }
-  ],
-  "communityBrief": {
-    "lead": "中国移动第二批超节点采购公布中标结果，剑桥科技把光芯片保供延长到 2028 年。两项进展分别降低了整机供货方和光芯片来源的不确定性，实际验收量仍待披露。 北京时间 12 月 20 日 09:13 至 21 日 09:13，另补查上次截止后 09:10 至 09:13 的 3 分钟。实际产业核查 21 日 09:13–09:15。",
-    "cutoff": "2026-12-21 09:13"
-  }
+  ]
 }
