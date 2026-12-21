@@ -203,7 +203,7 @@
           <h2 id="projects-heading"><a href="/digital-biology/workspace/">Digital Biology Workspace</a></h2>
         </div>
         <div class="section-content">
-          <p class="section-intro">In <a href="/digital-biology/workspace/">my workspace</a>, you can explore the code, check my results and log your own runs.</p>
+          <p class="section-intro" data-daily-briefs><time datetime="2026-12-21">Dec&nbsp;21</time> · <a href="/digital-biology/deals/2026-12-21/#innovent-puhe" aria-label="Digital Biology · Which drug rights come with Puhe?">Which drug rights come with Puhe?</a> · <time datetime="2026-12-22">Dec&nbsp;22</time> · <a href="/computer-science/#daily/2026-12-21/hugging-face" aria-label="Computer Science · Hugging Face Trending · DeepSeek Flash makes parallel tool calls">Hugging Face Trending · DeepSeek Flash makes parallel tool calls</a></p>
           <ul class="demo-list" role="list">
             <li class="demo" id="rfd4">
               <h3><a href="/digital-biology/workspace/#rfd4">RFdiffusion4 / RFD4-Proteina</a></h3>
@@ -217,12 +217,12 @@
                 <button class="motion-toggle" type="button" aria-label="Play RFD4 animation" hidden><span class="motion-symbol" aria-hidden="true">▶</span> <span data-motion-label>Play</span></button>
               </figure>
               <p>Replay the denoising steps for six protein backbones and rotate each final design. A scaled-down reference model trained on synthetic geometry generated the designs on a GPU.</p>
-              <p class="demo-note">This replay interpolates recorded denoising steps. Playback time has no physical meaning.</p>
+              <p class="demo-note">The replay interpolates model steps. The separate 435M runs test whether the model fits on one GPU.</p>
               <div class="demo-links">
                 <a href="demos/rfd4/?embed=1&amp;autoplay=0">Replay six designs</a>
                 <a href="demos/rfd4/" hreflang="zh-CN">Full 3D viewer (desktop, Chinese)</a>
                 <a href="/digital-biology/workspace/#rfd4">435M model run records</a>
-                <a href="https://github.com/tianjingsteve123/digital-bio/tree/main/projects/26-rfd4-proteina">Code &amp; reproduction notes</a>
+                <a href="https://github.com/tianjingsteve123/digital-bio/tree/aee2d097e2df240fd4112a3235498a9184c1a62f/projects/26-rfd4-proteina">Code &amp; reproduction notes</a>
               </div>
             </li>
             <li class="demo" id="cupotential">
@@ -237,12 +237,12 @@
                 <button class="motion-toggle" type="button" aria-label="Play cuPotential animation" hidden><span class="motion-symbol" aria-hidden="true">▶</span> <span data-motion-label>Play</span></button>
               </figure>
               <p>Inspect molecular trajectories, compare OpenMM runs with and without cuPotential, and follow a relative binding free energy workflow. The workbench includes a guided tour and sample report.</p>
-              <p class="demo-note">The viewer uses synthetic data. GPU validation of the binding free energy protocol is pending.</p>
+              <p class="demo-note">The data are synthetic. Any speedup at matched accuracy still needs a GPU benchmark.</p>
               <div class="demo-links">
                 <a href="demos/cupotential/?lang=en&amp;mode=workbench&amp;sel=edge%3Acomplex&amp;autoplay=0">Explore the complex (desktop)</a>
                 <a href="demos/cupotential/?lang=en&amp;mode=report&amp;autoplay=0">Read the sample report</a>
                 <a href="/digital-biology/workspace/#openmm">RBFE protocol and checks</a>
-                <a href="https://github.com/tianjingsteve123/digital-bio/tree/main/projects/26-cupotential-openmm-md">Code &amp; setup</a>
+                <a href="https://github.com/tianjingsteve123/digital-bio/tree/aee2d097e2df240fd4112a3235498a9184c1a62f/projects/26-cupotential-openmm-md">Code &amp; setup</a>
               </div>
             </li>
             <li class="demo" id="cardiac-eam">
@@ -262,7 +262,7 @@
                 <a href="demos/cardiac-eam/">Explore the 3D map</a>
                 <a href="demos/cardiac-eam/#principles">Read the research notes</a>
                 <a href="/digital-biology/workspace/#cardiac-eam">Reproduce the map</a>
-                <a href="https://github.com/tianjingsteve123/tianjingsteve123.github.io/tree/main/site/demos/cardiac-eam">Code &amp; tests</a>
+                <a href="https://github.com/tianjingsteve123/tianjingsteve123.github.io/tree/6b181c6bff86d9479603e0250004949740d2217f/site/demos/cardiac-eam">Code &amp; tests</a>
               </div>
             </li>
           </ul>
@@ -278,8 +278,8 @@
         <div class="section-content">
           <div class="research-feature" id="protein-design">
             <h3>Protein structure and design</h3>
-            <p><a href="https://arxiv.org/html/2603.14806v1#S5.F6">Fold-CP</a> uses context parallelism to distribute a single structure prediction across GPUs. On four NVIDIA H100s, we modeled all 3,605 residues of a PI4KA complex in one pass. Boltz-2 predicted that the tail of EFR3A fits into a pocket between two other subunits.</p>
-            <p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13596280/#F3">Proteína-Complexa</a> designs a protein’s sequence and structure together. In an experimental screen, combining the model with reward-guided search yielded specific binders for 92 of 127 targets. In a <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13596280/#F6">separate experiment</a>, one design distinguished type A₂ red blood cells from type B cells.</p>
+            <p><a href="https://arxiv.org/html/2603.14806v1#S5.F6">Fold-CP</a> uses context parallelism to distribute a single structure prediction across GPUs. On four NVIDIA H100s, we modeled all 3,605 residues of a PI4KA complex in one pass. Boltz-2 placed the EFR3A tail in a pocket between two other subunits. Fitting the complex in memory answers a computing question. The prediction alone cannot establish whether that contact forms in a cell.</p>
+            <p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13596280/#F3">Proteína-Complexa</a> designs a protein’s sequence and structure together. In a screen of 127 targets, the model and reward-guided search yielded at least one specific binder for 92. The denominator counts targets. A success rate per design would require the number of designs tested. In a <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13596280/#F6">separate experiment</a>, one design distinguished type A₂ red blood cells from type B cells.</p>
           </div>
           <div class="research-feature" id="imaging-ai">
             <h3>AI in medical imaging</h3>

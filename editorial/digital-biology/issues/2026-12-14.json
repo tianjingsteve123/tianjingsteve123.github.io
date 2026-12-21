@@ -58,16 +58,16 @@
         "publisher": "Merck",
         "date": "2026-12-15",
         "evidence_type": "Sponsor-reported phase 3 results",
-        "title": "A 16.8-point difference in remission",
-        "summary": "In ATLAS-UC Study 1, 24.9% of the high-dose tulisokibart group (373 participants) met the clinical remission criteria at week 12, versus 8.1% of 186 on placebo. The registry lists a separate week 52 assessment. Merck’s correction to the December 15 release concerns Study 2, the induction-only trial.",
+        "title": "At week 12, remission was 16.8 percentage points higher with tulisokibart",
+        "summary": "In ATLAS-UC Study 1, Merck reported clinical remission in 24.9% of participants on high-dose tulisokibart (n = 373) and 8.1% on placebo (n = 186). The week 12 comparison pools two groups that later received different maintenance doses. The week 52 endpoint is separate. Merck reported p < 0.001 for the week 12 difference and gave no confidence interval for it. Its correction applies only to Study 2.",
         "references": [
           {
             "label": "Merck · revised table",
             "url": "https://www.merck.com/news/mercks-tulisokibart-met-primary-and-ranked-secondary-endpoints-in-phase-3-atlas-uc-induction-and-maintenance-study-in-patients-with-moderately-to-severely-active-ulcerative-colitis-uc/"
           },
           {
-            "label": "Study 2 correction",
-            "url": "https://www.merck.com/investor-relations/investor-resources/"
+            "label": "Merck FAQ · Study 2 correction",
+            "url": "https://www.merck.com/investor-relations/investor-resources/#mcc_details_id_1"
           },
           {
             "label": "NCT06052059",
@@ -150,7 +150,7 @@
     "pipeline": {
       "title": "Two different bars for success",
       "summary": "Merck reported that tulisokibart met the week 12 and week 52 remission endpoints in a phase 3 ulcerative colitis study. In a separate cancer trial, Merck and Moderna said an interim look at disease-free survival cleared their threshold for expanding the program.",
-      "takeaway": "The cancer study’s interim review involved no formal statistical test. It tells us why the sponsors will keep investing, not whether patients live longer without recurrence.",
+      "takeaway": "The ulcerative colitis trial measured remission at two prespecified time points. In the cancer trial, the sponsors made a decision to continue without a formal statistical test. How long patients remain free of recurrence is still an open question.",
       "references": [
         {
           "date": "2026-12-15",

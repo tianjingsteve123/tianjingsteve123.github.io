@@ -32,6 +32,20 @@ See [sources and image provenance](docs/sources.md). Career information came fro
 
 The Kīlauea essay remains in its separate repository. Its existing English and Chinese URLs are linked from the homepage.
 
+## Daily links in Workspace
+
+The existing introductions on the [homepage](https://tianjingsteve123.github.io/#workspace) and [project page](https://tianjingsteve123.github.io/digital-biology/workspace/) link to one article from each daily publication. The biology link goes to the first case in the latest published Deals edition. The computing link opens the public Hugging Face Trending section with its own observation date. Without a snapshot it falls back to the first sourced developer article. Both use dated permalinks. A date without a new story leaves that publication on its last available article.
+
+Run `python3 tools/sync_workspace.py` after publishing an issue locally. Pages runs it again before upload so either feed can advance independently. It changes only the text and links inside the two `data-daily-briefs` paragraphs. No browser fetch, credentials or third-party services are required. Use `--check` to check an already rendered copy.
+
+```sh
+python3 -B tools/check_computer_science.py
+python3 -B -m unittest discover -s tools -p 'test_*.py'
+node --test tools/test_lab_models.cjs
+```
+
+These offline checks include the cardiac download and its four bundled tests, the GPU trace reader and the KV and warp calculators. For the December 21 InferenceX article, run `python3 tools/check_inferencex_dec21.py --fetch` to compare the two public responses or pass the two saved JSON files in baseline-first order. Report the p90 inter-token latency directly. Its reciprocal describes a rate at that latency threshold, which differs from the 90th percentile of speed. Distinguish simultaneous requests, per-GPU throughput and per-request latency.
+
 ## Computer Science workspace
 
 Write each English issue in `site/computer-science/daily/YYYY-MM-DD.json` and add its date to `site/computer-science/issues.json` once, newest first. The [December 17 issue](site/computer-science/daily/2026-12-17.json) is the first developer brief. The date selector starts with this issue. Earlier industry reports keep their original `events` format for old bookmarks only.
@@ -39,7 +53,8 @@ Write each English issue in `site/computer-science/daily/YYYY-MM-DD.json` and ad
 - Set `date` to the filename date, `cutoff` to Beijing time in `YYYY-MM-DD HH:MM`, and `lead` to a short summary.
 - Check only `vLLM`, `SGLang`, `Strata`, `Hugging Face` and `InferenceX`. Each `communities` entry names one `project` and lists its `articles`. Cover developer work that changes inference, frontier model training or serving, and measured performance.
 - Verify every model version against current public release notes, official model cards and publisher documentation on each run. Distinguish the flagship, the newest public weights, API availability and announcements. Never relabel historical benchmark results with a newer model name.
-- Start with [Hugging Face trending models](https://huggingface.co/?activityType=all&feedType=for-you&trending=model). Record public rank and observation time separately from release dates. Compare task quality and serving costs under stated conditions. A group may include a short `note` for timing and scope.
+- Lead Hugging Face with frontier releases and substantial changes to model capabilities. Compare the public [Trending panel](https://huggingface.co/?activityType=all&feedType=for-you) with [Models](https://huggingface.co/models?sort=trending) and the [public API](https://huggingface.co/api/models?sort=trendingScore&limit=100). Use the unfiltered order. Distinguish popularity from benchmark results. Cover training, tasks, access, licenses and limitations. Keep deployment-only measurements in the developer or InferenceX section.
+- Store the public snapshot on the Hugging Face group under `trending`. Set `observedAt` to an ISO timestamp with +08:00 and `models` to at least the top five unmodified owner/model IDs in rank order. Summarize the observation in `note`. The renderer prints the time. Keep the observation separate from the article’s release date and the daily editorial cutoff. The December 21 issue includes a December 22 refresh. If the ranking cannot be verified, omit the snapshot and describe the gap. Group related weights in one story while preserving raw ranks in the snapshot.
 - Check MiniMax M4 and successors, Z.ai GLM, NVIDIA Nemotron, Thinking Machines Inkling and Meta Muse even when absent from trending. In the Hugging Face section use `family` (`MiniMax`, `GLM`, `Nemotron`, `Inkling` or `Muse`) for a version profile with an official publisher link. Publish a new profile only for a material change.
 - Check [InferenceX News](https://inferencex.semianalysis.com/news) and its [feed](https://inferencex.semianalysis.com/news/feed.xml) for model optimizations. Prefer matched before/after runs. Cite news and exact results, distinguish publication and run dates, and explain any differences in model, hardware, software or workload.
 - Keep the issue to `date`, optional `start`, `cutoff`, `lead` and `communities`. Do not add hardware procurement, corporate finance, lessons, practice commands or watchlists. Leave quiet projects empty. Do not reuse old stories to fill a quota. Only publish new material when the sources can be verified.
@@ -74,7 +89,7 @@ The [personal homepage](https://tianjingsteve123.github.io/#workspace) and the [
 - [cuPotential × OpenMM](https://tianjingsteve123.github.io/demos/cupotential/?lang=en&mode=workbench&autoplay=0): a Workbench, Story and Report built exclusively from the project's public synthetic sample. Its values are illustrative and do not report measured performance.
 - [3D cardiac mapping](https://tianjingsteve123.github.io/demos/cardiac-eam/) connects the ARGO left ventricular map to 157 recordings at 132 sites. The viewer includes synchronized electrograms and ECG, a voltage window, an activation replay, a registration offset test and a directed graph. See the [experiments](site/demos/cardiac-eam/experiments.md) for reproduction instructions. See the [rendering instructions and data license](site/demos/cardiac-eam/PREVIEW.md).
 
-The two molecular projects live in [digital-bio](https://github.com/tianjingsteve123/digital-bio). The exact source revision, data scope and notices are recorded in [sources](docs/sources.md). The Pages workflow publishes the already-built files; it does not run training, simulations, benchmarks or the demo frontend build.
+The two molecular projects live in [digital-bio](https://github.com/tianjingsteve123/digital-bio). The exact source revision, data scope and notices are recorded in [sources](docs/sources.md). The Pages workflow checks the example package and renders the two daily links. Training, simulations, benchmarks and the demo frontend build run separately.
 
 ## Homepage animations
 

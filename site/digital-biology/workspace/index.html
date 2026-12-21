@@ -405,7 +405,7 @@ details[open]>summary::after {content:"−"}
       <header class="topline">
         <div>
           <h1>Digital Biology Workspace</h1>
-          <p>Open a 3D viewer, read the code and check the results.</p>
+          <p data-daily-briefs><time datetime="2026-12-21">Dec&nbsp;21</time> · <a href="/digital-biology/deals/2026-12-21/#innovent-puhe" aria-label="Digital Biology · Which drug rights come with Puhe?">Which drug rights come with Puhe?</a> · <time datetime="2026-12-22">Dec&nbsp;22</time> · <a href="/computer-science/#daily/2026-12-21/hugging-face" aria-label="Computer Science · Hugging Face Trending · DeepSeek Flash makes parallel tool calls">Hugging Face Trending · DeepSeek Flash makes parallel tool calls</a></p>
         </div>
       </header>
       <div class="project-grid">
@@ -425,12 +425,12 @@ details[open]>summary::after {content:"−"}
               <p>Replay six designs from a small reference model trained on synthetic protein backbones.</p>
               <div class="project-links">
                 <a class="btn primary viewer" href="/demos/rfd4/?embed=1&amp;autoplay=0">Replay six designs</a>
-                <a class="linkbtn source" href="https://github.com/tianjingsteve123/digital-bio/tree/main/projects/26-rfd4-proteina" aria-label="RFD4-Proteina source code on GitHub">Code <span aria-hidden="true">↗</span></a>
+                <a class="linkbtn source" href="https://github.com/tianjingsteve123/digital-bio/tree/aee2d097e2df240fd4112a3235498a9184c1a62f/projects/26-rfd4-proteina" aria-label="RFD4-Proteina source code on GitHub">Code <span aria-hidden="true">↗</span></a>
               </div>
             </div>
             <div class="project-result">
               <h3>435M model · 10 GPU runs</h3>
-              <p>The official model ran on one 16 GB laptop GPU.</p>
+              <p>All ten runs fit on one 16 GB laptop GPU. They test memory feasibility only.</p>
               <div class="project-links">
                 <a class="linkbtn evidence" href="#rfd4">Run records <span aria-hidden="true">→</span></a>
                 <a class="alternative" href="/demos/rfd4/" hreflang="zh-CN">3D viewer (中文)</a>
@@ -454,7 +454,7 @@ details[open]>summary::after {content:"−"}
               <p>Explore a synthetic protein–ligand complex. Compare sample runs with and without cuPotential.</p>
               <div class="project-links">
                 <a class="btn primary viewer" href="/demos/cupotential/?lang=en&amp;mode=workbench&amp;sel=edge%3Acomplex&amp;autoplay=0">Open workbench</a>
-                <a class="linkbtn source" href="https://github.com/tianjingsteve123/digital-bio/tree/main/projects/26-cupotential-openmm-md" aria-label="cuPotential × OpenMM source code on GitHub">Code <span aria-hidden="true">↗</span></a>
+                <a class="linkbtn source" href="https://github.com/tianjingsteve123/digital-bio/tree/aee2d097e2df240fd4112a3235498a9184c1a62f/projects/26-cupotential-openmm-md" aria-label="cuPotential × OpenMM source code on GitHub">Code <span aria-hidden="true">↗</span></a>
               </div>
             </div>
             <div class="project-result">
@@ -483,7 +483,7 @@ details[open]>summary::after {content:"−"}
               <p>Trace electrical activation across the left ventricle using catheter recordings aligned across heartbeats.</p>
               <div class="project-links">
                 <a class="btn primary viewer" href="/demos/cardiac-eam/">Explore 3D map</a>
-                <a class="linkbtn source" href="https://github.com/tianjingsteve123/tianjingsteve123.github.io/tree/main/site/demos/cardiac-eam" aria-label="3D cardiac mapping source code on GitHub">Code <span aria-hidden="true">↗</span></a>
+                <a class="linkbtn source" href="https://github.com/tianjingsteve123/tianjingsteve123.github.io/tree/6b181c6bff86d9479603e0250004949740d2217f/site/demos/cardiac-eam" aria-label="3D cardiac mapping source code on GitHub">Code <span aria-hidden="true">↗</span></a>
               </div>
             </div>
             <div class="project-result">
@@ -532,7 +532,7 @@ function ref(title, url, type = 'Documentation', grade = 'Official') {
   return {title, url, type, grade};
 }
 
-const HEART_CODE = 'https://github.com/tianjingsteve123/tianjingsteve123.github.io/tree/main/site/demos/cardiac-eam';
+const HEART_CODE = 'https://github.com/tianjingsteve123/tianjingsteve123.github.io/tree/6b181c6bff86d9479603e0250004949740d2217f/site/demos/cardiac-eam';
 const SEEDS = [
   {
     kind: 'topic', id: 'cardiac-eam', title: '3D cardiac mapping', category: 'Electrophysiology',
@@ -1009,14 +1009,14 @@ function cardiac() {
     <pre><code>python3 workbench.py --export case.json
 python3 -m unittest test_workbench</code></pre>
     <h2>Check the result</h2>
-    <p>All four regression tests passed on the bundled data. They check the implementation against this recording set. Clinical accuracy requires separate validation.</p>
+    <p>All four tests passed on ARGO Pt1. At site P71, shortening the measurement window changed the peak-to-peak voltage from 1.389 to 0.453 mV. The recording stayed the same. The tests check that the software reproduces this result on one case. Clinical accuracy requires independent data.</p>
     <div class="tablewrap"><table>
       <caption>Expected values for ARGO Pt1</caption>
       <thead><tr><th scope="col">Check</th><th scope="col">Expected result</th></tr></thead>
       <tbody>
         <tr><th scope="row">Recording locations</th><td>157 recordings at 132 distinct sites</td></tr>
         <tr><th scope="row">Voltage at P71</th><td>1.389 mV for samples 1900–2200 and 0.453 mV for 2010–2090</td></tr>
-        <tr><th scope="row">Surface coverage</th><td>617 of 4,268 vertices lack an activation time</td></tr>
+        <tr><th scope="row">Surface coverage</th><td>617 of 4,268 vertices (14.5%) have no assigned activation time. Gray marks missing data.</td></tr>
         <tr><th scope="row">Graph construction</th><td>314 nearby pairs minus eight timing ties yield 306 directed edges before filtering</td></tr>
       </tbody>
     </table></div>

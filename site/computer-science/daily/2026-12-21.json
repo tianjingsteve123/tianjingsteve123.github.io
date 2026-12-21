@@ -2,7 +2,7 @@
   "date": "2026-12-21",
   "start": "2026-12-20 09:34",
   "cutoff": "2026-12-21 10:55",
-  "lead": "Matilda Quokka and Muse Glimmer each more than doubled their output speed by drafting tokens ahead for a single user. With 16 requests running at once, Glimmer delivered 33% fewer tokens per second with drafting turned on.",
+  "lead": "DeepSeek’s December checkpoint makes fewer trips to external tools. Mistral released two multimodal previews, and Meta extended Muse Glimmer’s context beyond a million tokens. A separate vLLM test shows why a faster finish can still mean a longer wait for the first token.",
   "communities": [
     {
       "project": "vLLM",
@@ -11,9 +11,9 @@
           "id": "deepseek-mi355x-agentx",
           "status": "Merged recipe",
           "sourceDate": "2026-12-21",
-          "title": "DeepSeek finishes sooner despite a longer wait for the first token",
-          "body": "At 1,024 concurrent AgentX sessions, p90 completion time fell from 43.81 to 30.79 seconds, even as the first token took 7.25 seconds instead of 5.64. With DeepSeek-V4.1-Flash FP4 on eight MI355X GPUs, p90 speed per user rose from 32.7 to 78.1 tokens/s. Output per GPU rose 19% to 4,545 tokens/s.",
-          "implication": "At 512 sessions, the first token arrived sooner, too. The team changed scheduling, expert placement and routing as it moved from build 8a13616 to 124544149d. Each new DEP8 run excluded 11–34 invalid records. InferenceX labels the runs December 3 and 21. Power logs put them on November 24 and December 18 UTC.",
+          "title": "DeepSeek’s latency trade-off at 1,024 sessions",
+          "body": "On eight MI355X GPUs, vLLM served DeepSeek-V4.1-Flash FP4 at 1,024 concurrent AgentX sessions. The p90 wait for the first token rose from 5.64 to 7.25 seconds. Once output began, the p90 gap between tokens fell from 30.60 to 12.81 ms. End-to-end latency at p90 fell 29.7%, from 43.81 to 30.79 seconds. Output per GPU rose 18.7% to 4,545 tokens/s.",
+          "implication": "At 256 and 512 sessions, both the first token and the full response arrived sooner at p90. Only the busiest shared test point showed a startup penalty. Builds 8a13616 and 124544149d differed in scheduling, expert placement and routing. The machines and request mix also changed. Each new DEP8 point came from one hour-long run with 11–34 invalid records excluded. InferenceX labels the runs December 3 and 21. Power logs date them to November 24 and December 18 UTC.",
           "refs": [
             [
               "vLLM #76078",
@@ -34,6 +34,10 @@
             [
               "DeepSeek · Sep 10",
               "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash"
+            ],
+            [
+              "Recalculate all three loads",
+              "https://github.com/tianjingsteve123/tianjingsteve123.github.io/blob/5ff83e09aecc113a0b84f0ec4d948a60efc8732e/tools/check_inferencex_dec21.py"
             ]
           ]
         },
@@ -193,102 +197,209 @@
     },
     {
       "project": "Hugging Face",
-      "note": "On December 21 at 10:52 UTC+8, Muse Glimmer 1.5 30B held fourth place on Hugging Face, unchanged from yesterday. Matilda Quokka ranked 48th at 10:54, four days after its release.",
+      "note": "DeepSeek Flash 1214 led, followed by Mistral Nano, Muse Glimmer 1.5, Qwen4 and Mistral Flash. These are popularity rankings. Each report below gives the release or update date.",
       "articles": [
         {
-          "id": "quokka-draft-head",
-          "status": "Weights updated",
-          "sourceDate": "2026-12-21",
-          "title": "Matilda Quokka more than doubles its single-stream speed",
-          "body": "Maincode trained a 0.85 GB prediction head on answers from its Matilda-Quokka-1-40B model. It guesses the next few tokens so the full model can check them together. On one MI355X, full-precision vLLM reached 131 tokens/s with three guesses per step, up from 62.",
-          "implication": "Maincode tested nine chat, code and reasoning prompts with greedy decoding. With two guesses, the gain shrank from 88% at one request to 22% at 32. Code was easier to predict than conversation. Near ties can still change the generated text.",
+          "id": "deepseek-1214",
+          "status": "MIT weights",
+          "sourceDate": "2026-12-14",
+          "title": "DeepSeek Flash makes parallel tool calls",
+          "body": "DeepSeek-V4.1-Flash-1214 can send independent tool requests together. A coding agent can read several files in one round instead of waiting for each one in turn. DeepSeek reports similar output length to the October 17 checkpoint, with fewer round trips.",
+          "implication": "DeepSeek reports a Terminal-Bench 4.1 score of 61.1, up from 39.2 for Flash-1017. It used Claude Code for the 1214 coding tests. A full checkpoint comparison cannot tell us how much of the gain came from parallel calls alone.",
           "refs": [
             [
-              "Maincode results",
-              "https://huggingface.co/Maincode/Matilda-Quokka-1-40B#speculative-decoding-prediction-head"
+              "DeepSeek model card",
+              "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
             ],
             [
-              "Dec 21 update",
-              "https://huggingface.co/Maincode/Matilda-Quokka-1-40B/commit/5d529b8956d58702ed11a3fdec0ab2d8f789f290"
+              "Release files",
+              "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/commit/8108c1f477ea07125394e8be834696f6f9b13cfe"
             ],
             [
-              "Dec 17 release",
-              "https://huggingface.co/Maincode/Matilda-Quokka-1-40B/commit/7b1b8040f42f5792c8185c11812ee77bcf156ba6"
+              "October checkpoint",
+              "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017"
+            ]
+          ]
+        },
+        {
+          "id": "mistral-5-previews",
+          "status": "Preview weights",
+          "sourceDate": "2026-12-17",
+          "title": "Mistral 5 opens two sizes of the same multimodal family",
+          "body": "Mistral 5 Nano and Flash appear on the Hub under the NemoChonk name. Both previews take text and images, return text and accept up to a million tokens. Nano activates 6.7 billion of its 95.2 billion parameters per token. Flash activates 24.1 billion of 422.1 billion.",
+          "implication": "Active parameters describe the work per token. Storing the full model still takes space for inactive experts. Mistral’s license requires a separate agreement for model-as-a-service providers and organizations with more than $1 billion in annual revenue.",
+          "refs": [
+            [
+              "Mistral announcement",
+              "https://mistral.ai/news/mistral-5"
             ],
             [
-              "Trending models",
-              "https://huggingface.co/models?p=1&sort=trending"
+              "Nano weights",
+              "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
+            ],
+            [
+              "Flash weights",
+              "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
+            ],
+            [
+              "License",
+              "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/main/LICENSE.md"
+            ]
+          ]
+        },
+        {
+          "id": "glimmer-4090-drafting",
+          "status": "Apache 2.0 weights",
+          "sourceDate": "2026-12-18",
+          "title": "Muse Glimmer 1.5 brings video into a long coding session",
+          "body": "Meta’s 30B model takes text, images and video and responds in text. A developer can show it a screen recording alongside the code that produced a bug. Meta extended context training and reports support for over a million tokens. It released BF16 and quantized weights.",
+          "implication": "Meta reports 66.0 on VideoMME v2 for Glimmer 1.5, up from 52.3 for 1.0. The newer run used the xhigh reasoning setting, the older one high. This comparison combines a model change with a change in reasoning effort.",
+          "refs": [
+            [
+              "Meta announcement",
+              "https://research.meta.ai/blog/muse-glimmer-1-5"
+            ],
+            [
+              "BF16 model card",
+              "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"
+            ],
+            [
+              "Release files",
+              "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/commit/e1a4fc2f5a3efc1f167d4146ce521a2ecf64c48a"
+            ],
+            [
+              "All variants",
+              "https://huggingface.co/collections/meta-models/muse-glimmer-15"
             ]
           ],
+          "family": "Muse",
           "chart": {
-            "label": "One MI355X · one request",
-            "unit": "tok/s",
+            "label": "VideoMME v2 · Meta results",
+            "unit": "pts",
             "rows": [
               [
-                "No draft",
-                62.4
+                "1.0 · high",
+                52.3
               ],
               [
-                "2 tokens",
-                117.4
-              ],
-              [
-                "3 tokens",
-                130.9
+                "1.5 · xhigh",
+                66
               ]
             ]
           }
         },
         {
-          "id": "glimmer-4090-drafting",
-          "status": "Merged support",
-          "sourceDate": "2026-12-21",
-          "title": "On an RTX 4090, Glimmer’s drafter helps most at low traffic",
-          "body": "vLLM merged support for Meta’s Muse Glimmer 1.5 30B. On one 24 GB RTX 4090, the NVFP4 text recipe with DFlash2 raised output from 50.7 to 121.2 tokens/s for one request. With eight concurrent requests the gain narrowed to 8%. At 16, total output fell by a third.",
-          "implication": "The developer ran MT-Bench prompts with a 1,024-token output limit. The drafter also took space from the KV cache. The two presets fit 333,568 tokens without drafting and 180,736 with it. The test ran outside CI on build 07131eeac9.",
+          "id": "qwen4-35b-a3b",
+          "status": "Apache 2.0 weights",
+          "sourceDate": "2026-12-08",
+          "title": "What changed in the Qwen4 download?",
+          "body": "Qwen4-35B-A3B combines a vision encoder with linear and sparse attention. It supports a native context of 1,048,576 tokens. Qwen lists 3 billion active language parameters per token, with a separate n-gram embedding table and a module that predicts several tokens ahead.",
+          "implication": "The December 8 commit replaced the multi-token prediction weights. Qwen says the main weights stayed the same. The new download gives developers a reason to retest generation speed. It provides no evidence of a jump in reasoning quality.",
           "refs": [
             [
-              "Meta · Dec 18",
-              "https://research.meta.ai/blog/muse-glimmer-1-5"
+              "Qwen model card",
+              "https://huggingface.co/Qwen/Qwen4-35B-A3B"
             ],
             [
-              "NVFP4 weights",
-              "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-NVFP4"
+              "Weight update",
+              "https://huggingface.co/Qwen/Qwen4-35B-A3B/commit/c93e56b88723044caa5fb44d752795e41f7a0cc8"
+            ]
+          ]
+        },
+        {
+          "id": "nemotron-cascade-3",
+          "status": "OpenMDW 1.1 weights",
+          "sourceDate": "2026-12-18",
+          "title": "NVIDIA trains a coding agent across nearly a million environments and tasks",
+          "body": "NVIDIA started with Nemotron 3 Nano and combined reinforcement learning with distillation on the model’s own attempts. The resulting Nemotron-Labs Cascade-3 activates about 3 billion of its 30 billion parameters per token.",
+          "implication": "Which coding task matters? In NVIDIA’s tests, Cascade-3 scored 55.6 on NL2Repo against 51.7 for Qwen4-35B-A3B. On DeepSWE v1.1 the order reversed, at 55.4 versus 61.8. The full training report is still pending.",
+          "refs": [
+            [
+              "NVIDIA Research",
+              "https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/"
             ],
             [
-              "DFlash2 weights",
-              "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-NVFP4-assistant"
+              "Results and weights",
+              "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B"
             ],
             [
-              "RTX 4090 test #75957",
-              "https://github.com/vllm-project/vllm/pull/75957"
-            ],
-            [
-              "Core support #75696",
-              "https://github.com/vllm-project/vllm/pull/75696"
-            ],
-            [
-              "Trending models",
-              "https://huggingface.co/models?sort=trending"
+              "License",
+              "https://openmdw.ai/license/1-1/"
             ]
           ],
-          "family": "Muse",
+          "family": "Nemotron"
+        },
+        {
+          "id": "apple-flito",
+          "status": "Research weights",
+          "sourceDate": "2026-12-15",
+          "title": "Apple’s FLiTo builds a 3D object from one image",
+          "body": "FLiTo learns from a slower model to generate a 3D representation in one step. A decoder turns the result into a collection of 3D Gaussians, small translucent shapes that can be rendered from different angles.",
+          "implication": "Apple tested 50 Objaverse objects. Its timing covers a 518 × 518 image through 3D Gaussian generation. Background removal, saving and mesh export fall outside that measurement. The weights are licensed for noncommercial research.",
+          "refs": [
+            [
+              "Apple model card",
+              "https://huggingface.co/apple/FLiTo"
+            ],
+            [
+              "Project page",
+              "https://apple-aiml-research.github.io/ml-flito/"
+            ],
+            [
+              "License",
+              "https://huggingface.co/apple/FLiTo/blob/main/LICENSE"
+            ]
+          ]
+        },
+        {
+          "id": "quokka-draft-head",
+          "status": "Apache 2.0 weights",
+          "sourceDate": "2026-12-17",
+          "title": "Matilda Quokka joins layers from two trained models",
+          "body": "Maincode built Matilda Quokka 1 by connecting two sets of pretrained layers with a learned relay. Continued pretraining, supervised examples and reinforcement learning turned that starting point into a model that reads images and text and writes text.",
+          "implication": "Maincode reports 73.8% on SWE-bench Verified, six more issues resolved than Qwen4-35B-A3B across 500 single attempts. Ungradable issues counted as unresolved. The December 21 upload adds a prediction head to the December 17 model.",
+          "refs": [
+            [
+              "Maincode model card",
+              "https://huggingface.co/Maincode/Matilda-Quokka-1-40B"
+            ],
+            [
+              "Original release",
+              "https://huggingface.co/Maincode/Matilda-Quokka-1-40B/commit/7b1b8040f42f5792c8185c11812ee77bcf156ba6"
+            ],
+            [
+              "Prediction head",
+              "https://huggingface.co/Maincode/Matilda-Quokka-1-40B/commit/5d529b8956d58702ed11a3fdec0ab2d8f789f290"
+            ]
+          ],
           "chart": {
-            "label": "Total output · 16 requests",
-            "unit": "tok/s",
+            "label": "SWE-bench Verified · 500 issues · Maincode",
+            "unit": "%",
             "rows": [
               [
-                "No draft",
-                616.8
+                "Qwen4 35B",
+                72.6
               ],
               [
-                "DFlash2",
-                414.6
+                "Quokka 1",
+                73.8
               ]
             ]
           }
         }
-      ]
+      ],
+      "trending": {
+        "observedAt": "2026-12-22T01:26:50+08:00",
+        "models": [
+          "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+          "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+          "meta-models/Muse-Glimmer-1.5-30B",
+          "Qwen/Qwen4-35B-A3B",
+          "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+          "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+          "apple/FLiTo"
+        ]
+      }
     },
     {
       "project": "InferenceX",
@@ -297,8 +408,8 @@
           "id": "glm-flash-b200",
           "status": "Benchmark",
           "sourceDate": "2026-12-20",
-          "title": "GLM-5.3 Flash streams 50% faster per user at 48 sessions",
-          "body": "At 48 concurrent AgentX sessions, p90 speed per user rose from 123 to 184 tokens/s with the SGLang v1.0.1 image. Both tests ran GLM-5.3 Flash in FP4 on eight B200 GPUs with multi-token prediction and host memory for KV offload. The baseline used v0.5.22.",
+          "title": "GLM-5.3 Flash cuts the p90 gap between tokens by a third",
+          "body": "At 48 concurrent AgentX sessions, the p90 interval between tokens fell from 8.15 ms with SGLang v0.5.22 to 5.44 ms with v1.0.1. Both tests ran GLM-5.3 Flash in FP4 on eight B200 GPUs with multi-token prediction and host memory for KV offload.",
           "implication": "Output per GPU rose only 6.5%, from 265 to 282 tokens/s. Cache settings also changed, so the runs do not isolate the effect of the new code. Power logs date the tests to November 5 and December 20 UTC. The chart labels the baseline November 6.",
           "refs": [
             [
@@ -331,16 +442,16 @@
             ]
           ],
           "chart": {
-            "label": "P90 speed per user · 48 sessions",
-            "unit": "tok/s",
+            "label": "P90 inter-token latency · 48 sessions · lower is better",
+            "unit": "ms",
             "rows": [
               [
                 "v0.5.22",
-                122.7
+                8.15
               ],
               [
                 "v1.0.1",
-                183.8
+                5.44
               ]
             ]
           }
@@ -350,7 +461,7 @@
           "status": "Benchmark",
           "sourceDate": "2026-12-20",
           "title": "One DeepSeek session runs faster on twice as many GPUs",
-          "body": "With one AgentX session, DeepSeek-V4.1-Flash FP4 went from 962 to 1,370 tokens/s per user at p90 on GB300 NVL72. End-to-end latency at p90 fell from 5.01 to 3.33 seconds. The new Dynamo setup uses an SGLang nightly that combines several steps in preparing attention metadata.",
+          "body": "With one AgentX session on GB300 NVL72, the p90 gap between tokens fell from 1.04 to 0.73 ms for DeepSeek-V4.1-Flash FP4. End-to-end latency at p90 fell from 5.01 to 3.33 seconds. The new Dynamo setup uses an SGLang nightly that combines several steps in preparing attention metadata.",
           "implication": "The team moved from four GPUs on one node to eight across two nodes. Output per GPU fell from 52 to 28 tokens/s. Both hardware allocation and software changed. Power logs show November 28 and December 18 UTC, while the chart shows December 1 and 20.",
           "refs": [
             [
@@ -389,7 +500,7 @@
           "sourceDate": "2026-12-20",
           "title": "Sharding the KV cache lets TokenSpeed serve 48 sessions",
           "body": "TokenSpeed split each request’s KV cache across four MI355X GPUs running GLM-5.3 FP4. At 16 concurrent AgentX sessions, combined input and output throughput rose 13%, from 19,011 to 21,524 tokens/s per GPU. The p90 wait for the first token fell from 4.00 to 0.64 seconds.",
-          "implication": "The reported 2.4× gain compares 48 sessions with 16. At 48, the new setup processed 44,780 tokens/s per GPU, but p90 speed per user dropped from 81 to 30 tokens/s. Power logs show December 8 and 19 UTC. The chart labels the new run December 20.",
+          "implication": "The reported 2.4× gain compares 48 sessions with 16. On the new setup, raising concurrency from 16 to 48 lifted combined throughput to 44,780 tokens/s per GPU while the p90 interval between tokens grew from 12.28 to 33.59 ms. Power logs show December 8 and 19 UTC. The chart labels the new run December 20.",
           "refs": [
             [
               "December 20 report",

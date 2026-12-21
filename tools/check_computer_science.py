@@ -3,7 +3,7 @@ import json
 import math
 import re
 import sys
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
@@ -77,6 +77,16 @@ def references(obj, where, project=None):
         require(primary, f"{where} needs a primary {project} reference")
 
 
+def trending_snapshot(snapshot):
+    fields(snapshot, "observedAt", "trending")
+    observed = datetime.fromisoformat(snapshot["observedAt"])
+    require(observed.utcoffset() == timedelta(hours=8), "Timestamp the public Trending list in UTC+8")
+    models = snapshot.get("models")
+    require(isinstance(models, list) and len(models) >= 5 and
+            all(isinstance(key, str) and re.fullmatch(r"[\w-]+/[\w-][\w.-]*", key) for key in models)
+            and len(set(models)) == len(models), "Keep at least five distinct owner/model IDs in public rank order")
+
+
 def community_issue(data):
     unexpected = set(data) - {"date", "start", "cutoff", "lead", "communities"}
     require(not unexpected, f"Unexpected fields in developer brief: {sorted(unexpected)}")
@@ -89,6 +99,10 @@ def community_issue(data):
         project = group["project"]
         require(project in PROJECTS and project not in seen, f"Unknown or repeated project {project}")
         seen.add(project)
+        if "trending" in group:
+            require(project == "Hugging Face", "Only Hugging Face has a Trending snapshot")
+            trending_snapshot(group["trending"])
+            fields(group, "note", project)
         if "note" in group:
             fields(group, "note", project)
         articles = group.get("articles")

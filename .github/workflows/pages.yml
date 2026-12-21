@@ -8,21 +8,26 @@ on:
 permissions:
   actions: read
   contents: read
-  pages: write
-  id-token: write
+  pages: read
 
 concurrency:
   group: github-pages
   cancel-in-progress: false
 
 jobs:
-  publish:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check daily sources, examples and workspace links
+        timeout-minutes: 3
+        run: |
+          python3 -B tools/check_computer_science.py
+          python3 -B tools/sync_workspace.py
+          python3 -B -m unittest discover -s tools -p 'test_*.py'
+          node --test tools/test_lab_models.cjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -42,6 +47,18 @@ jobs:
           done
           printf '%s\n' '::error::The uploaded Pages artifact did not become visible.'
           exit 1
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Publish
         id: deployment
         uses: actions/deploy-pages@v4

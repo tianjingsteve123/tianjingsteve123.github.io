@@ -352,7 +352,7 @@ function developerBrief(issue) {
   if(!Array.isArray(issue.communities)) throw new Error('No developer brief');
   const groups=projects.flatMap(project=>{
     const group=issue.communities.find(g=>projectKey(g.project)===project);
-    return Array.isArray(group?.articles) ? [{project,note:group.note,articles:group.articles}] : [];
+    return Array.isArray(group?.articles) ? [{project,note:group.note,trending:group.trending,articles:group.articles}] : [];
   });
   if(!groups.length) throw new Error('No supported project');
   const mixed=issue.communities.length!==groups.length || issue.events || issue.lessonArticles;
@@ -387,6 +387,12 @@ function comparison(chart) {
 function reportText(value) {
   return esc(value).replace(/--[a-z]+(?:-[a-z]+)+|\b[a-z]+(?:_[a-z]+)+\b/g,'<code>$&</code>');
 }
+function trendingLine(snapshot) {
+  if(!snapshot?.observedAt) return '';
+  const value=snapshot.observedAt;
+  const when=dateLabel(value.slice(0,10)).split(',')[0]+', '+value.slice(11,16)+' UTC+8';
+  return `<a href="https://huggingface.co/models?sort=trending" rel="noreferrer">Trending</a> · <time datetime="${esc(value)}">${esc(when)}</time>. `;
+}
 function news(day, item) {
   const id=slug(item.id);
   const stamp=item.sourceDate ? `<time datetime="${esc(item.sourceDate)}">${dateLabel(item.sourceDate).split(',')[0]}</time>` : '';
@@ -419,7 +425,7 @@ function dailyHTML(data) {
       ${groups.map(({project,articles})=>`<a href="#daily/${day}/${projectSlug(project)}">
         ${esc(project)} <span>${pad(articles.length)}<span class="visually-hidden"> ${articles.length===1?'report':'reports'}</span></span></a>`).join('')}
     </nav>
-    <div class="columns">${groups.map(({project,note,articles})=>{
+    <div class="columns">${groups.map(({project,note,trending,articles})=>{
       const id=projectSlug(project);
       const alias=project==='InferenceX' ? '<small>formerly InferenceMAX</small>' : '';
       const families=articles.filter(a=>a.family);
@@ -427,8 +433,8 @@ function dailyHTML(data) {
       const stories=articles.map(a=>news(day,a));
       return `<section class="project" aria-labelledby="heading-${id}" id="story-${id}">
         <h2 id="heading-${id}">${esc(project)}${alias}</h2>
-        ${note?`<p class="project-note">${esc(note)}</p>`:''}
-        ${families.length>1?`<nav class="model-index" aria-label="Model families">
+        ${note?`<p class="project-note">${trendingLine(trending)}${esc(note)}</p>`:''}
+        ${families.length>1 && (!trending || families.length===articles.length)?`<nav class="model-index" aria-label="Model families">
           ${families.map(a=>`<a href="#daily/${day}/${slug(a.id)}">${esc(a.family)}</a>`).join('')}
         </nav>`:''}
         <div class="stories${paired?' paired':''}">
@@ -708,16 +714,16 @@ function drawKV() {
   }
   const r=kvModel(input);
   o.innerHTML=`<div class="result">
-    <div class="kicker">KV memory · ${num(r.physical)} physical ${r.physical===1?'page':'pages'}</div>
+    <div class="kicker">Batch KV · ${num(r.physical)} physical ${r.physical===1?'page':'pages'}</div>
     <div class="primary">${size(r.cache)}</div>
     <progress aria-label="KV budget used" value="${Math.min(1,r.cache/(input.budget*GiB))}" max="1"></progress>
     <p class="${r.spare<0?'over':''}">${size(Math.abs(r.spare))} ${r.spare<0?'over budget':'available'} · ${num(100*r.cache/(input.budget*GiB),1)}% of budget used</p>
     <dl>${metric('Per token',size(r.unit))}${metric('KV per request',size(r.one))}
     ${metric('Prefix savings',size(r.saved))}${metric('Unused tail space',size(r.waste))}
     ${metric('Shared pages',num(r.shared))}${metric('Transfer per request',num(r.ms,5)+' ms')}</dl></div>
-    <div class="explain short"><b>Physical page count</b><p>Each request uses ${num(r.pages)} ${r.pages===1?'page':'pages'}. Shared pages count only once.</p>
+    <div class="explain short"><b>Physical page count</b><p>Each request holds ${size(r.one)} of KV data in ${num(r.pages)} ${r.pages===1?'page':'pages'}. The total includes unused space in the last page of each request. Only full prefix pages count as shared.</p>
     <p>${num(r.shared)} + ${num(input.batch)} × (${num(r.pages)} − ${num(r.shared)}) = ${num(r.physical)}</p>
-    <b>Transfer time</b><p>${num(r.one)} B ÷ (${num(input.link,6)} × 10⁹ B/s) assumes a dedicated link with no overlap between transfer and computation. Continuous batching can change queue times and bandwidth allocation.</p></div>`;
+    <b>Estimated transfer time per request</b><p>${num(r.one)} B ÷ (${num(input.link,6)} × 10⁹ B/s) assumes a dedicated link carrying only the KV data. The estimate excludes queuing, protocol overhead and overlap with computation.</p></div>`;
 }
 function drawWarp() {
   const input=readForm($('warpForm')), r=warpModel(input);
