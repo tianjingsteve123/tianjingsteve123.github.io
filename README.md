@@ -54,9 +54,9 @@ Refresh asset fingerprints in `site/computer-science/index.html` when scripts or
 
 ## Digital biology demos
 
-The Digital Biology landing page opens with [From DNA to drug action](https://tianjingsteve123.github.io/digital-biology/course/central-dogma/). The headline and primary button link directly to `/digital-biology/course/central-dogma/`. The network and 1UBQ preview open the corresponding views in the atlas. Receptor biology and ML economics remain linked above the weekly briefing.
+The Digital Biology landing page and course directory present three courses side by side. Each title and primary button opens its course. Secondary links lead to the molecular network, binding models and budget model. The atlas preview opens the 1UBQ structure on the landing page and model benchmarks in the directory.
 
-The homepage feature comes from `illustrated_feature()` in `tools/render_biology_weekly.py`. The other two chapters use `editorial/digital-biology/illustrated-course.json`. Stage the independent atlas with `python3 tools/illustrated_course.py --course-root /path/to/course-workspace --atlas-only`. To refresh the other chapters and approved library, run the following commands.
+Both listings use `course_gallery()` in `tools/render_biology_weekly.py`. The two chapter covers and shared styles live in `site/digital-biology/illustrations/`. The receptor drawing is schematic. The processor bars use the five illustrative scores from the argmax example. The plate illustrates laboratory capacity. Stage the independent atlas with `python3 tools/illustrated_course.py --course-root /path/to/course-workspace --atlas-only`. To refresh the other chapters and approved library, run the following commands.
 
 ```sh
 python3 tools/illustrated_course.py --course-root /path/to/course-workspace --export /path/to/approved-course-export

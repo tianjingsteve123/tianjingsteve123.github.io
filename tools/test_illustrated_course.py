@@ -13,18 +13,38 @@ import render_biology_weekly as weekly
 
 
 class AtlasHomepageTests(unittest.TestCase):
-    def test_current_issue_features_the_atlas_before_the_briefing(self):
+    def test_current_issue_and_directory_present_three_peer_courses(self):
         issue = weekly.read(max((weekly.DATA / "issues").glob("*.json")))
         page = weekly.render_issue(issue, True)
         feature, briefing = page.split('<div id="weekly">', 1)
-        url = '/digital-biology/course/central-dogma/'
-        self.assertIn(f'<a class="btn" href="{url}">', feature)
-        self.assertIn(f'href="{url}#network/protein"', feature)
-        self.assertIn(f'href="{url}#structure/4-66"', feature)
-        for slug in ('receptor-ligand', 'techbio-economics'):
-            self.assertIn(f'href="/digital-biology/course/{slug}/"', feature)
+        for listing in (feature, weekly.courses()):
+            gallery = listing.split('<div class="course-trio">', 1)[1].split('</section>', 1)[0]
+            cards = gallery.split('<article ')[1:]
+            self.assertEqual(len(cards), 3)
+            for slug, card in zip(('central-dogma', 'receptor-ligand', 'techbio-economics'), cards):
+                url = f'/digital-biology/course/{slug}/'
+                self.assertIn(f'data-figure="{slug}"', card)
+                self.assertIn(f'<a class="btn" href="{url}">', card)
+                self.assertIn(f'class="secondary" href="{url}#', card)
+                self.assertIn('class="course-title"', card)
+            self.assertIn('#network/protein', gallery)
+            self.assertIn(weekly.gallery_styles(), listing)
+        self.assertIn('#structure/4-66', feature)
+        self.assertIn('#benchmarks/openbench', weekly.courses())
         self.assertIn('Weekly briefing', briefing)
         self.assertNotIn('id="molecular-atlas"', weekly.render_issue(issue, False))
+
+    def test_chapter_covers_keep_the_existing_lesson_body_and_figure_counts(self):
+        manifest = weekly.read(weekly.DATA / 'illustrated-course.json')
+        for chapter in manifest['chapters']:
+            slug = chapter['slug']
+            published = (weekly.SITE / 'course' / slug / 'index.html').read_bytes()
+            self.assertEqual(course.digest(published), chapter['public_sha256'])
+            header, body = published.decode().split('</header>', 1)
+            self.assertIn(course.chapter_image(slug), header)
+            self.assertIn(course.gallery_styles(), header)
+            self.assertEqual(body.count('class="course-section-figure"'), chapter['section_count'])
+            self.assertIn('id="interactive-lab"', body)
 
 
 class IllustratedCoursePublicationTests(unittest.TestCase):

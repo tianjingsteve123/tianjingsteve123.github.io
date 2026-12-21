@@ -7,6 +7,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 import biology_deals
+from illustrated_course import chapter_image, gallery_styles
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "editorial/digital-biology"
@@ -136,6 +137,8 @@ def doc(title, desc, canonical, body, section="weekly"):
           "weekly": ["weekly.js"], "deals": []}[section]
     assets = "\n".join([f'<link rel="stylesheet" href="{BASE}{name}?v={stamp(SITE/name)}">' for name in css]
                        + [f'<script defer src="{BASE}{name}?v={stamp(SITE/name)}"></script>' for name in js])
+    if canonical in (BASE, BASE+"courses/"):
+        assets += "\n" + gallery_styles()
     footer = '' if section == "weekly" else '<footer class="foot"><a href="/">← Tianjing Zhang</a><a href="#home">Back to top ↑</a></footer>'
     image = ROOT/("site/assets/demos/digital-biology-illustrated-course.png" if canonical == BASE
                   else "site/assets/demos/digital-biology-course-desktop.png")
@@ -191,37 +194,52 @@ def column(key, lead, rows):
 <div class="more">{stories}</div></section>'''
 
 
+def course_gallery(home):
+    """Use the same three course entries on the landing page and in the catalog."""
+    chapter_urls = {row["slug"]: row["url"] for row in read(DATA/"illustrated-course.json")["chapters"]}
+    atlas_image = (f'<img src="{BASE}atlas-preview.svg?v={stamp(SITE/"atlas-preview.svg")}" '
+                   'width="440" height="342" data-figure="central-dogma" '
+                   'alt="Ubiquitin, PDB 1UBQ. The alpha carbons of Phe4 and Thr66 are 4.52 angstroms apart.">')
+    cards = [
+        ("molecular-atlas" if home else "central-dogma-reference", ATLAS,
+         "Molecular atlas", "From DNA", "to drug action",
+         "Trace the path from DNA to RNA to protein. Change a codon, explore a folded protein in 3D and see how drugs act on cells.",
+         atlas_image, "#structure/4-66" if home else "#benchmarks/openbench",
+         "Rotate ubiquitin in 3D" if home else "Compare model benchmarks",
+         "#network/protein", "View network"),
+        ("receptor-ligand", chapter_urls["receptor-ligand"],
+         "Receptor biology", "Receptor–ligand", "interactions",
+         "Follow a ligand from a binding pocket to a cellular response. Compare molecules that bind equally well but send different signals.",
+         chapter_image("receptor-ligand"), "", "Open the receptor biology course",
+         "#interactive-lab", "Binding models"),
+        ("techbio-economics", chapter_urls["techbio-economics"],
+         "Research decisions", "ML systems and", "TechBio economics",
+         "Choose which molecules to test. Vary the budget, GPU hours and assay capacity to see when a different strategy yields more hits.",
+         chapter_image("techbio-economics"), "", "Open the TechBio economics course",
+         "#interactive-lab", "Budget model"),
+    ]
+    heading, level = ("h1", "h2") if home else ("h2", "h3")
+    articles = []
+    for ident, url, topic, line1, line2, description, image, image_dest, image_label, dest, label_text in cards:
+        articles.append(f'''<article id="{ident}" aria-labelledby="{ident}-title">
+<a class="course-art" href="{url}{image_dest}" aria-label="{e(image_label)}">{image}</a>
+<p class="course-kicker">{e(topic)}</p>
+<{level} class="course-title" id="{ident}-title"><a href="{url}">{e(line1)} <br>{e(line2)}</a></{level}>
+<p class="course-description">{e(description)}</p>
+<div class="course-links"><a class="btn" href="{url}">Open course <span aria-hidden="true">→</span><span class="sr-only"> {e(line1)} {e(line2)}</span></a>
+<a class="secondary" href="{url}{dest}">{e(label_text)} <span aria-hidden="true">↗</span></a></div>
+</article>''')
+    title = "Interactive courses" if home else "Illustrated foundations"
+    return (f'<section class="course-gallery" aria-labelledby="course-gallery-title">'
+            f'<{heading} id="course-gallery-title">{title}</{heading}>'
+            '<div class="course-trio">' + "\n".join(articles) + '</div></section>')
+
+
 def illustrated_feature():
-    return f'''<section class="illustrated-feature" id="molecular-atlas" aria-labelledby="illustrated-title">
-<div class="illustrated-intro"><p class="course-kicker">Featured course · Molecular atlas</p>
-<h1 id="illustrated-title"><a href="{ATLAS}" style="color:inherit;text-decoration:none">From DNA<br>to drug action</a></h1>
-<p class="illustrated-dek">Trace the path from DNA to RNA to protein. Change a codon, explore a folded protein in 3D and see how drugs act on cells.</p>
-<div class="illustrated-actions"><a class="btn" href="{ATLAS}">Open the atlas <span aria-hidden="true">→</span></a>
-<a class="illustrated-secondary" href="{ATLAS}#network/protein">Component network <span aria-hidden="true">↗</span></a></div>
-<p class="illustrated-detail">See also &nbsp; <a href="{BASE}course/receptor-ligand/">Receptor biology</a> &nbsp;·&nbsp; <a href="{BASE}course/techbio-economics/">ML &amp; economics</a></p>
-</div><a href="{ATLAS}#structure/4-66"><figure class="illustrated-preview">
-<img src="{BASE}atlas-preview.svg?v={stamp(SITE/'atlas-preview.svg')}" width="440" height="342" alt="Ubiquitin, PDB 1UBQ. The alpha carbons of Phe4 and Thr66 are 4.52 angstroms apart.">
-<figcaption><span>Rotate the protein in 3D ↗</span></figcaption>
-</figure></a></section>
+    return course_gallery(True) + f'''
 <div class="learning-connections"><a href="{BASE}courses/">Today’s focused lesson <span aria-hidden="true">→</span></a>
 <a href="{BASE}deals/">Apply the course to daily BD &amp; VC deals <span aria-hidden="true">→</span></a>
 <a href="#weekly">Read the weekly briefing <span aria-hidden="true">↓</span></a></div>'''
-
-
-def illustrated_paths():
-    course = read(DATA / "illustrated-course.json")
-    links = "".join(f'<article><p class="course-kicker">{row["section_count"]} illustrated sections</p>'
-                    f'<h3><a href="{row["url"]}">{e(row["title"])}</a></h3>'
-                    f'<p>{e(row["description"])}</p><a href="{row["url"]}">Open illustrated chapter →</a></article>'
-                    for row in course["chapters"])
-    atlas = f'''<article id="central-dogma-reference" style="grid-column:1/-1">
-<p class="course-kicker">Interactive reference · Five views</p>
-<h3><a href="{BASE}course/central-dogma/">From DNA to drug action</a></h3>
-<p>Trace DNA, RNA and proteins through drug mechanisms, computational models and their benchmark evidence.</p>
-<div class="illustrated-actions"><a class="btn" href="{BASE}course/central-dogma/#network/protein">Explore molecular relationships <span aria-hidden="true">→</span></a>
-<a class="illustrated-secondary" href="{BASE}course/central-dogma/#benchmarks/openbench">Read benchmark evidence <span aria-hidden="true">↗</span></a></div>
-</article>'''
-    return '<section class="illustrated-paths" aria-labelledby="illustrated-paths-title"><h2 id="illustrated-paths-title">Illustrated foundations</h2><div class="study-list">'+atlas+links+'</div></section>'
 
 
 def render_issue(issue, current, previous=None):
@@ -256,7 +274,7 @@ def render_issue(issue, current, previous=None):
 <input type="search" id="query" autocomplete="off" autofocus>
 <p role="status"></p><div class="matches"></div></dialog>'''
     return doc("Digital Biology · Illustrated course, research and deals" if current else f'{title} · {label(week)}',
-               'Explore From DNA to drug action, an interactive molecular atlas. Follow gene expression, inspect protein structures and connect drug mechanisms to computational models.' if current else issue["dek"],
+               'Explore three interactive courses on gene expression and drug action, receptor signaling, and the economics of machine learning in drug research.' if current else issue["dek"],
                BASE if current else permalink,body)
 
 
@@ -265,7 +283,7 @@ def courses():
 <div><h1>Digital Biology Open Course</h1><p>Created by Tianjing Zhang</p></div>
 <a class="btn" href="{BASE}course/">Browse all lessons →</a></header>
 <div id="current-course"></div>
-{illustrated_paths()}
+{course_gallery(False)}
 <section class="studies" id="research" aria-labelledby="workspace-heading" tabindex="-1">
 <h2 id="workspace-heading">Computational studies</h2>
 <div class="study-list">

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300" role="img" aria-labelledby="title description">
+<title id="title">Ligand recognition at the cell membrane</title>
+<desc id="description">A gold ligand sits in the pocket of a seven-helix receptor spanning a lipid bilayer. The violet shapes represent an intracellular signaling partner. Conceptual illustration.</desc>
+<defs>
+  <linearGradient id="sky" x2=".8" y2="1">
+    <stop stop-color="#f2faf5"/><stop offset=".6" stop-color="#d7f0ea"/><stop offset="1" stop-color="#b8dfdb"/>
+  </linearGradient>
+  <linearGradient id="core" x2="0" y2="1">
+    <stop stop-color="#91c6ce"/><stop offset=".45" stop-color="#c3e3e1"/><stop offset=".55" stop-color="#d6ede6"/><stop offset="1" stop-color="#89c4cd"/>
+  </linearGradient>
+  <radialGradient id="head" cx=".3" cy=".22" r=".8">
+    <stop stop-color="#f0fffa"/><stop offset=".3" stop-color="#a4dbde"/><stop offset="1" stop-color="#508fa3"/>
+  </radialGradient>
+  <linearGradient id="ribbon" x1="0" x2="1" y2=".19">
+    <stop stop-color="#084756"/><stop offset=".2" stop-color="#107d7e"/><stop offset=".55" stop-color="#48b8a4"/><stop offset=".78" stop-color="#218d87"/><stop offset="1" stop-color="#09636a"/>
+  </linearGradient>
+  <linearGradient id="inside" x1="0" x2=".9" y2=".6">
+    <stop stop-color="#219187"/><stop offset=".5" stop-color="#064755"/><stop offset="1" stop-color="#276678"/>
+  </linearGradient>
+  <linearGradient id="violet" x1=".25" x2=".5" y2="1">
+    <stop stop-color="#c2b4eb"/><stop offset=".5" stop-color="#9685cf"/><stop offset="1" stop-color="#635799"/>
+  </linearGradient>
+  <radialGradient id="gold" cx=".28" cy=".22" r=".83">
+    <stop stop-color="#ffeab0"/><stop offset=".35" stop-color="#ffc45c"/><stop offset=".75" stop-color="#e3812f"/><stop offset="1" stop-color="#a44716"/>
+  </radialGradient>
+  <g id="lipid" stroke-linecap="round">
+    <path d="M-2 6l-2 11 3 5-4 10 1 4 M3 6l2 11-2 6 3 9-1 6" fill="none" stroke="#5b9ea9" stroke-width="2.8"/>
+    <circle r="8" fill="url(#head)" stroke="#599ca6"/>
+  </g>
+  <g id="four"><use href="#lipid"/><use href="#lipid" x="19"/><use href="#lipid" x="38"/><use href="#lipid" x="57"/></g>
+  <g id="leaf"><use href="#four"/><use href="#four" x="76"/><use href="#four" x="152"/><use href="#four" x="228"/><use href="#four" x="304"/><use href="#four" x="380"/><use href="#four" x="456"/></g>
+  <g id="turn">
+    <path d="M-16 2C-5 -8 13 2 16 9L16 19Q6 11 -16 14Z" fill="url(#inside)"/>
+    <path d="M16 8C16 13 -14 15 -16 23L-16 11C-13 4 11 4 15 0Z" fill="url(#ribbon)" stroke="#05555d" stroke-width=".85"/>
+    <path d="M-13 11C-9 7 7 6 12 4" stroke="#b7f3d7" stroke-width="1.5" fill="none" opacity=".65"/>
+  </g>
+  <g id="helix">
+    <rect x="-14" y="6" width="28" height="114" rx="12" fill="#0c5263"/>
+    <use href="#turn"/><use href="#turn" y="18"/><use href="#turn" y="36"/><use href="#turn" y="54"/><use href="#turn" y="72"/><use href="#turn" y="90"/><use href="#turn" y="108"/>
+  </g>
+  <g id="atom"><circle r="10" fill="url(#gold)" stroke="#ae551c" stroke-width="1.3"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0h480v300H0z"/>
+<g fill="none" stroke="#71b5af" opacity=".36">
+  <circle cx="235" cy="98" r="87" stroke-dasharray="3 7"/><circle cx="235" cy="98" r="111"/>
+  <path d="M-5 53Q48 75 89 62T173 -6M335 295Q403 219 495 250" stroke-width="1.2"/>
+</g>
+<g transform="rotate(-5 240 152)">
+  <g opacity=".55" transform="translate(-10 -11)"><use href="#leaf" y="116"/><use href="#leaf" transform="translate(0 200) scale(1 -1)"/></g>
+  <path fill="url(#core)" d="M-35 116H515V200H-35Z"/>
+  <g transform="translate(-9 0)"><use href="#leaf" y="116"/><use href="#leaf" transform="translate(0 200) scale(1 -1)"/></g>
+</g>
+<g stroke-linecap="round" stroke-linejoin="round">
+  <!-- Seven membrane-spanning helices. The binding pocket and partner are schematic. -->
+  <path d="M168 82Q175 40 141 42Q121 43 126 24M167 200C132 257 199 249 205 208M196 96Q207 49 225 91M222 208Q240 249 251 209M259 90Q281 45 296 84M290 199Q320 252 334 190M331 77Q321 31 284 69M275 194Q281 218 313 221" stroke="#166471" stroke-width="10" fill="none"/>
+  <g opacity=".97">
+    <use href="#helix" transform="translate(199 89) rotate(-5) scale(.92 .97)"/>
+    <use href="#helix" transform="translate(230 84) rotate(6) scale(.96 1.02)"/>
+    <use href="#helix" transform="translate(257 78) rotate(2) scale(1.01 1.07)"/>
+    <use href="#helix" transform="translate(293 81) rotate(4)"/>
+  </g>
+  <path d="M192 88Q205 127 242 131T309 84L280 163L217 184Z" fill="#073e4d" opacity=".76"/>
+  <use href="#helix" transform="translate(164 80) rotate(-9) scale(1.1 1.09)"/>
+  <use href="#helix" transform="translate(335 70) rotate(8) scale(1.12 1.07)"/>
+  <use href="#helix" transform="translate(288 69) rotate(9) scale(1.12 1.09)"/>
+  <path d="M180 202Q198 245 224 216T263 210Q280 222 303 217" fill="none" stroke="#167f78" stroke-width="9"/>
+  <path d="M225 237C252 211 284 222 299 236C328 221 354 237 345 260Q340 275 309 271Q291 294 274 279Q264 267 253 271Z" fill="#7060a5" stroke="#514783" stroke-width="2"/>
+  <path d="M215 217C237 200 261 214 259 233C294 248 269 286 239 279C221 300 196 281 193 269C163 264 173 230 192 229Q196 211 215 217Z" fill="url(#violet)" stroke="#594b8f" stroke-width="2"/>
+  <path d="M197 238Q198 220 215 226Q229 211 244 223M314 245Q331 235 338 248" stroke="#dfd3ff" stroke-width="4" fill="none" opacity=".7"/>
+  <path d="M238 85L203 100M259 74L282 88M231 64L197 58M266 52L290 33" stroke="#ab6125" stroke-dasharray="2 6" fill="none" stroke-width="3"/>
+  <path d="M191 39L224 53L247 37L272 51L273 80L249 94L224 81L224 53 M249 94L239 118" fill="none" stroke="#a44915" stroke-width="9"/>
+  <path d="M191 37L224 51L247 35L272 49L273 78L249 92L224 79L224 51 M249 92L239 116" fill="none" stroke="#ffd280" stroke-width="3.6"/>
+  <use href="#atom" x="191" y="39"/><use href="#atom" x="224" y="53"/><use href="#atom" x="247" y="37"/><use href="#atom" x="272" y="51"/>
+  <use href="#atom" x="273" y="80"/><use href="#atom" x="249" y="94"/><use href="#atom" x="224" y="81"/><use href="#atom" x="239" y="118"/>
+</g>
+</svg>

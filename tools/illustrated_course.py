@@ -14,6 +14,11 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site/digital-biology"
+ARTWORK = SITE / "illustrations"
+ART_ALT = {
+    "receptor-ligand": "A gold ligand in a membrane receptor above a violet signaling partner. Schematic.",
+    "techbio-economics": "Five example scores on a processor beside an assay plate. The fourth score is highest.",
+}
 ORIGIN = "https://tianjingsteve123.github.io"
 BASE = "/digital-biology/course/"
 ATLAS_SLUG = "central-dogma"
@@ -34,6 +39,30 @@ CHAPTERS = (
 
 def digest(data):
     return hashlib.sha256(data).hexdigest()
+
+
+def art_url(filename):
+    version = digest((ARTWORK / filename).read_bytes())[:12]
+    return f'/digital-biology/illustrations/{filename}?v={version}'
+
+
+def gallery_styles():
+    return f'<link rel="stylesheet" href="{art_url("courses.css")}">'
+
+
+def chapter_image(slug):
+    return (f'<img src="{art_url(slug + ".svg")}" width="480" height="300" '
+            f'data-figure="{slug}" alt="{escape(ART_ALT[slug], quote=True)}">')
+
+
+def with_chapter_art(page, slug):
+    """Add the cover beside the chapter introduction, outside the teaching material."""
+    before, nav_end, rest = page.partition('</nav>')
+    intro, header_end, body = rest.partition('</header>')
+    if not nav_end or not header_end or 'class="chapter-intro"' in intro:
+        raise ValueError('Expected one unillustrated chapter header')
+    cover = f'<div class="chapter-intro"><div>{intro}</div>{chapter_image(slug)}</div>'
+    return before.replace('</head>', gallery_styles() + '</head>', 1) + nav_end + cover + header_end + body
 
 
 def public_text(text):
@@ -134,12 +163,13 @@ def sync(course_root, export):
                       '<a href="/digital-biology/deals/">Daily BD &amp; VC deals</a></nav>')
         styles = '<style>.public-course-nav{position:static;display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:22px;font-size:14px;line-height:1.6}.public-course-nav a{display:inline-flex;align-items:center;min-height:36px;color:var(--viz-series-1);text-decoration:underline;text-underline-offset:4px}.public-course-nav a[aria-current]{font-weight:650}</style>'
         text = text.replace('</head>', metadata + styles + '</head>', 1).replace('<header>', '<header>' + navigation, 1)
+        text = with_chapter_art(text, slug)
         path = destination / slug / "index.html"
         writes[path] = text.encode("utf-8")
         chapters.append({"slug": slug, "title": title, "description": description, "url": BASE+slug+"/",
                          "section_count": len(entries), "source_sha256": digest((course_root / "course" / filename).read_bytes()),
                          "public_sha256": digest(text.encode())})
-    # Use the existing, checked scientific drawing for the homepage preview.
+    # Preserve the legacy standalone recognition diagram at its public URL.
     figure = course_root / "course/assets/research/section-figures/receptor-03.html"
     preview = re.search(r'<svg\b[\s\S]*?</svg>', figure.read_text())[0]
     colors = '<style>:root{--csf-ink:#193b35;--csf-muted:#526a61;--csf-a:#006a5b;--csf-b:#ad622e;--csf-c:#7661a2;--csf-surface:#eef5ef;--csf-line:#7b9489}text{font-family:system-ui,sans-serif}</style>'

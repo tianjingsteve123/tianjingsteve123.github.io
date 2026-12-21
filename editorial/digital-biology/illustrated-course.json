@@ -9,7 +9,7 @@
       "url": "/digital-biology/course/receptor-ligand/",
       "section_count": 17,
       "source_sha256": "70f0d78e84717d51e3eb43dade9b5bff6d3bea110ffa72adb863092024053173",
-      "public_sha256": "23e372aeba552ccaa8ddabfcbb2ec8fd9acfb9d714415c668262ee28c99d4aca"
+      "public_sha256": "45bbc12ad7992a12129b774a5b0749583b2b61b4968b948b3c9dc801a5a17907"
     },
     {
       "slug": "techbio-economics",
@@ -18,7 +18,7 @@
       "url": "/digital-biology/course/techbio-economics/",
       "section_count": 15,
       "source_sha256": "1edfc2e69222a998db5dc3c5ee02864236fc6a88146b703a8fd317e2e117a18d",
-      "public_sha256": "678d94d1470108840cbfeb28f6bfbc74bf1236c407c268795c5740d44ff65444"
+      "public_sha256": "7cc03e9c63802107515f9eb87398090ca8709fc86e03cbcfbcc4b6e9539092fa"
     }
   ]
 }
