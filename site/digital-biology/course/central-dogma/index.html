@@ -1,0 +1,896 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta property="og:type" content="article">
+<meta property="og:title" content="From DNA to drug action · Digital Biology">
+<meta property="og:description" content="Explore nine molecular pathways, link structural and cellular models, and inspect the evidence behind their predictions.">
+<meta property="og:url" content="https://tianjingsteve123.github.io/digital-biology/course/central-dogma/">
+<title>From DNA to drug action · Digital Biology</title>
+<meta name="description" content="Trace a codon into a protein, explore molecular interactions in 3D and compare what structural and virtual-cell models can predict.">
+<link rel="canonical" href="https://tianjingsteve123.github.io/digital-biology/course/central-dogma/">
+<style>:root{color-scheme:light dark;--ink:#112f30;--muted:#4e6767;--teal:#006b61;--jade:#228a7b;--blue:#325fa0;--amber:#a1491d;--plum:#77509c;--line:#cedbd7;--paper:#f6f8f5;--card:#fff;--tint:#e8f3ed;--wash:#f0f5f4;--inv:#fff;--active:#115749;--serif:"Iowan Old Style",Georgia,"Times New Roman",serif;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+@media(prefers-color-scheme:dark){:root{--ink:#e5f1ed;--muted:#b1c8c6;--teal:#73d9be;--jade:#68c2af;--blue:#99bbf6;--amber:#ffb38c;--plum:#cfabf9;--line:#385451;--paper:#0c191c;--card:#112529;--tint:#163d39;--wash:#1a3236;--inv:#09251e;--active:#92e3c8}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal);text-underline-offset:4px;text-decoration-thickness:1px}
+button,input,select{color:inherit;font:inherit;min-width:0;accent-color:var(--teal)}
+button,select,summary{cursor:pointer}
+a:hover{color:var(--amber)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:4px}
+button,select{background:var(--card);border:1px solid var(--line);border-radius:7px;min-height:42px;padding:7px 13px;max-width:100%}
+button:hover,select:hover{border-color:var(--teal)}
+h1,h2,h3,figure,p,dl,dd,ol{margin:0}
+h1,h2,h3{font-weight:550;text-wrap:balance;line-height:1.16}
+h1,h2{font-family:var(--serif);font-weight:500}
+h1{font-size:clamp(37px,4.3vw,61px);letter-spacing:-.039em;margin-top:6px}
+h2{font-size:clamp(26px,2.5vw,35px);letter-spacing:-.025em}
+h3{font-size:18px;line-height:1.36}
+.skip{position:absolute;top:-100px;background:var(--card);padding:12px}.skip:focus{top:4px}
+.wrap{max-width:1220px;width:92%;margin:auto}
+header{border-bottom:1px solid var(--line);background:var(--card)}
+.mast,.mast nav,.brand,.hero,.tabs,.choices,.refs,.taglist,.topline,.head,.group,.side,.range,.legend,footer{display:flex;align-items:center}
+.mast,.hero,.head,.topline{justify-content:space-between;gap:18px}
+.mast{min-height:63px}
+.brand,.mast nav a,.tabs a,.choices a,.taglist a,.anchor,.nitem,.stage,.linkrow a{color:inherit;text-decoration:none}
+.brand{font-size:20px;font-weight:650;letter-spacing:-.03em;gap:9px}
+.brand svg{stroke:var(--teal);stroke-width:1.7;stroke-linecap:round;fill:none}
+.mast nav{gap:27px;font-size:14px;color:var(--muted);font-weight:520}
+.mast nav a:hover,.tabs a:hover,.taglist a:hover,.linkrow a:hover,.anchor:hover{color:var(--teal);text-decoration:underline}
+.hero{padding:35px 0 28px;align-items:end}
+.hero p{flex:0 1 395px;color:var(--muted);font-size:16px;line-height:1.55;padding-bottom:3px}
+.eyebrow,.minor,.indicator,dt,.tag,.figlabel{font:600 11.5px/1.45 var(--mono);text-transform:uppercase;letter-spacing:.085em;color:var(--teal)}
+.eyebrow span{margin-inline:6px;color:var(--muted)}
+.tabs{gap:clamp(20px,3.1vw,47px);color:var(--muted);border-bottom:1px solid var(--line);scroll-margin-top:8px}
+.tabs a{font-weight:560;font-size:16px;display:grid;place-items:center;min-height:51px;border-bottom:3px solid transparent}
+.tabs [aria-current]{color:var(--teal);border-color:currentColor}
+#view{padding-top:22px}
+.choices,.refs,.taglist,.legend,.group,footer{flex-wrap:wrap;gap:9px}
+.choices{gap:5px;margin:0 0 17px}
+.choices a{font-size:14px;line-height:1.3;font-weight:530;padding:10px 10px;border-radius:24px;display:flex;align-items:center}
+.choices a[aria-current]{background:var(--active);color:var(--inv)}
+.choices a:not([aria-current]):hover{background:var(--tint);color:var(--teal)}
+.plate{background:var(--card);border:1px solid var(--line);border-radius:15px;overflow:hidden}
+.head{align-items:baseline;flex-wrap:wrap;padding:25px 30px 12px;gap:9px}
+.head .minor,.minor,.indicator{color:var(--muted)}
+.fine,figcaption,.legend,.refs,footer{color:var(--muted);font-size:13px;line-height:1.55}
+.notes{display:grid;grid-template-columns:1.14fr 1fr;gap:5.5%;padding:26px 5px 16px}
+.notes h3{margin-bottom:7px;font-size:17px}
+.notes p{font-size:15px;line-height:1.66;max-width:73ch;color:var(--muted)}
+.notes b,.notes strong{color:var(--ink);font-weight:600}
+.refs{gap:6px 18px;margin-top:13px}
+.refs a{overflow-wrap:anywhere}
+code,.mono,pre{font:inherit;font-family:var(--mono);font-size:.94em}
+pre{font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.linkrow{display:flex;flex-wrap:wrap;gap:10px 25px;padding:16px 28px;background:var(--wash);border-top:1px solid var(--line);font-size:14px;align-items:baseline}
+.linkrow a{color:var(--teal);font-weight:560}
+.anchor{font-size:14px;color:var(--teal)}
+footer{border-top:1px solid var(--line);padding:23px 0 37px;margin-top:21px;gap:10px 24px}
+footer span:nth-child(2){margin-right:auto}
+.journey{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:16px 15px 23px;align-items:stretch;position:relative}
+.stage{position:relative;text-align:center;display:grid;grid-template-rows:auto auto 1fr;justify-items:center;align-items:start;padding:5px 8px;min-width:0}
+.stage .art{width:72%;max-width:196px;aspect-ratio:1.42;display:grid;place-items:center}
+.art svg{width:100%;height:auto;display:block;overflow:visible}
+.stage h3{margin:15px 0 4px;font-size:20px;font-weight:600;letter-spacing:-.02em}
+.stage:hover h3,.nitem:hover b{text-decoration:underline;text-underline-offset:4px;color:var(--teal)}
+.stage .desc{font:13px/1.6 var(--mono);color:var(--muted);padding-inline:4px;overflow-wrap:anywhere}
+.join{position:absolute;top:0;right:0;transform:translate(50%,0);width:41%;height:auto;aspect-ratio:.8;display:flex;flex-direction:column;justify-content:center;align-items:center;color:var(--teal);pointer-events:none;font-size:12px;line-height:1.25;font-weight:600;z-index:1}
+.join svg{width:83%;height:16px;margin-top:4px;overflow:visible}
+.join.dashed{color:var(--amber)}
+.join.dashed svg line{stroke-dasharray:4 4}
+.readouts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 15px 18px}
+.readout{padding:0 8px;text-align:center;color:var(--muted);font-size:13px;position:relative}
+.readout:before{content:"";display:block;margin:0 auto 8px;height:23px;width:1px;border-left:1px dashed var(--muted)}
+.readout a{display:inline-block;font-weight:600;text-decoration:none;color:var(--teal);font-size:15px}
+.readout span{display:block;padding-top:3px}
+.readout a:hover{text-decoration:underline}
+.plate figcaption{padding:13px 28px;border-top:1px solid var(--line)}
+.art{--c:var(--teal);--d:var(--blue);--e:var(--amber);--p:var(--plum);--bg:var(--card)}
+.key{border-radius:3px;color:var(--teal);background:var(--tint);font:500 14px/1.5 var(--mono);padding:3px 6px}
+@media(max-width:970px){.hero{display:block;padding:24px 0 18px}.hero p{max-width:72ch;margin-top:11px;font-size:15px}.journey{padding-right:0;padding-left:0}.stage h3{font-size:17px}.readouts{margin-inline:0}.stage .desc,.readout{font-size:12px}.stage .art{width:68%}.join{font-size:11px}.head{padding:21px 22px 13px}.plate figcaption,.linkrow{padding-inline:21px}.readout span{max-width:20ch;margin:auto}}
+@media(max-width:740px){
+.wrap{width:93%}.mast{gap:7px;flex-wrap:wrap}.mast nav{gap:15px}.tabs{gap:5px 18px;flex-wrap:wrap}.tabs a{font-size:14px;min-height:40px}
+.notes{grid-template-columns:minmax(0,1fr);gap:22px;padding:20px 2px}
+.choices{gap:4px}.choices a{padding:8px 11px;font-size:13px;min-height:40px}
+.journey{display:flex;flex-direction:column;gap:46px;padding:12px 12px 18px}
+.stage{grid-template-columns:37% minmax(0,1fr);grid-template-rows:auto auto;text-align:left;align-items:center;justify-items:start;column-gap:15px;padding:0}
+.stage .art{grid-row:1/3;width:100%;max-width:145px;justify-self:center}
+.stage h3{margin:0;align-self:end}.stage .desc{align-self:start;padding:5px 0 0}
+.join{width:100%;height:42px;top:100%;transform:none;display:block;text-align:left;padding-left:calc(37% + 15px);line-height:42px;font-size:12px}
+.join svg{width:37px;position:absolute;transform:translate(-50%,-50%) rotate(90deg);top:50%;left:18.5%;margin:0}
+.readouts{grid-template-columns:1fr 1fr;text-align:left;margin:2px 12px 15px;gap:8px}
+.readout{text-align:left;padding:9px;border-top:1px solid var(--line)}.readout:before{display:none}.readout a{font-size:14px}.readout span{margin:0}
+.head{display:block;padding:19px 16px 8px}.head .minor{display:block;margin-top:8px}.plate figcaption,.linkrow{padding:14px 16px}
+footer{gap:8px 17px}.indicator{letter-spacing:.045em}.brand{font-size:18px}
+}
+@media(max-width:510px){.mast{padding:10px 0 7px;display:block}.mast nav{margin-top:5px;gap:23px}.hero{padding:20px 0 10px}.tabs{gap:0 14px}.tabs a{font-size:13px}.tabs [data-view="network"]{order:4}.tabs [data-view="benchmarks"]{order:5}.hero p{font-size:14px}.eyebrow,.minor,.tag{font-size:11px}#view{padding-top:14px}.linkrow{gap:8px 16px}.choices a{font-size:13px;padding:7px 10px}.brand svg{width:22px;height:25px}.plate{border-radius:10px}}
+@media(pointer:coarse){.tabs a,.choices a,button,select{min-height:44px}}
+@media print{body{background:#fff;color:#132c29}.wrap{width:100%}.mast nav,.tabs a:not([aria-current]),.choices a:not([aria-current]){display:none}.plate,figure{break-inside:avoid}}
+
+.alignment{padding:14px 30px}
+.triplets{display:grid;grid-template-columns:148px 1fr 20px;align-items:center;gap:10px;margin:10px 0}
+.seqname{font-weight:550;display:flex;justify-content:space-between;gap:5px;font-size:14px;align-items:center}
+.seqname span,.seqend{font:13px var(--mono);color:var(--muted)}
+.bases{display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));gap:6px}
+.triplet{background:var(--wash);border-radius:5px;display:grid;grid-auto-flow:column;justify-content:center;align-items:center;min-height:47px;letter-spacing:.04em;font:500 clamp(16px,1.6vw,21px) var(--mono)}
+.triplets:first-child{margin:0 0 18px;padding-bottom:18px;border-bottom:1px solid var(--line);color:var(--muted)}
+.triplets:first-child .triplet{background:none}
+.changed,.stop{background:color-mix(in srgb,var(--amber) 10%,var(--card))}
+.changed b,.stop{color:var(--amber);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.residue{background:var(--tint);color:var(--teal)}.off{background:transparent;color:var(--muted)}
+.product,.pairbar{background:var(--wash);display:flex;padding:16px 28px;gap:12px 22px;align-items:center;font-size:14px;flex-wrap:wrap}
+.product b{font:600 21px var(--mono);color:var(--teal);letter-spacing:.07em}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:10px 24px 21px}
+.panel{min-width:0;padding:10px 16px;display:grid;justify-items:center;grid-template-rows:auto 1fr auto;gap:12px}
+.panel+.panel{border-left:1px solid var(--line)}
+.panel h3{font-size:16px}.panel svg{width:100%;cursor:grab;touch-action:none;align-self:center;max-height:345px}
+.panel svg:active{cursor:grabbing}
+.map{display:grid;grid-template-columns:20px minmax(0,1fr);gap:5px;width:min(100%,335px);align-self:center}
+#distances{width:100%;height:auto;cursor:crosshair;display:block}
+.y-axis,.x-axis{text-align:center;font:12px var(--mono);color:var(--muted);align-self:center}
+.y-axis{writing-mode:vertical-rl;align-self:center}.x-axis{grid-column:2}
+.scale,.range{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.scale{min-height:42px;width:min(100%,240px)}
+.scale i{flex:1;height:9px;background:linear-gradient(90deg,#0b4454,#178586,#7fc2ac,#dee8c3,#f9f7e1)}
+.range{width:100%;max-width:340px}.range input{flex:1;width:0}.range button{font-size:13px;padding:7px 10px}
+.pairbar label,.choose-node label{display:flex;align-items:center;gap:10px;font-weight:550}
+.pairbar output{margin-left:auto;font:600 16px/1.6 var(--mono);color:var(--teal)}
+.choose-node{display:flex;align-items:center;gap:13px 25px;margin-bottom:19px;flex-wrap:wrap;font-size:14px}
+.choose-node select{max-width:min(65vw,270px);color:var(--teal);font-weight:600}
+.choose-node .taglist{flex-basis:100%}
+.itinerary{display:flex;align-items:stretch;padding:18px 28px 24px}
+.station{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;border-radius:10px;text-align:center;background:var(--wash);padding:16px 11px;text-decoration:none;color:var(--ink);font-size:14px;min-width:0;overflow-wrap:anywhere}
+.station strong{color:var(--node);font-size:18px;line-height:1.2}.station .tag{color:var(--node);font-size:11px}
+.station .art{width:min(92%,108px);--bg:var(--wash)}
+.station:hover strong{text-decoration:underline}.station:hover{outline:1px solid var(--node)}
+.bridge{display:grid;place-items:center;color:var(--teal);position:relative;flex:0 0 6%;font:600 13px var(--mono)}
+.bridge span{position:absolute;bottom:calc(50% + 7px)}
+.bridge i{width:100%;height:2px;background:currentColor;position:relative}
+.bridge i:after{content:"";position:absolute;top:50%;right:2px;width:9px;height:9px;border-top:2px solid;border-right:2px solid;transform:translateY(-50%) rotate(45deg)}
+.bridge.reverse i{transform:rotate(180deg)}
+.relations{padding:0 28px 20px;list-style:none;counter-reset:steps}
+.relations li{display:grid;grid-template-columns:24px 148px minmax(0,1fr);align-items:baseline;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.relations li:before{counter-increment:steps;content:counter(steps,decimal-leading-zero);font:600 13px var(--mono);color:var(--teal)}
+.relations div span{color:var(--teal);margin-inline:3px}
+.tall{flex-direction:column}.tall .station{display:grid;grid-template-columns:1fr 1.2fr 2fr;text-align:left;padding-inline:19px}
+.tall .art{display:none}.tall .bridge{flex:0 0 36px;width:100%}.tall .bridge i{width:36px;transform:rotate(90deg)}.tall .bridge.reverse i{transform:rotate(-90deg)}
+.tall .bridge span{bottom:auto;left:calc(50% + 13px)}
+.taglist{gap:6px 16px;font-size:13px;color:var(--muted);font-weight:560}
+.taglist [aria-current]{color:var(--teal);text-decoration:underline}
+.net{position:relative;display:grid;grid-template-columns:1fr 1.14fr 1fr;gap:9%;align-items:center;margin:14px 28px 22px;isolation:isolate}
+#inbound{grid-column:1;grid-row:1}#outbound{grid-column:3;grid-row:1}
+.hub{grid-row:1;grid-column:2;background:var(--wash);padding:21px;border-radius:13px;border:1.5px solid var(--node)}
+.hub h3{font:500 26px/1.17 var(--serif);margin:6px 0 9px}
+.hub p{color:var(--muted);font-size:14px}
+.hub .art{width:105px;margin:auto;--bg:var(--wash)}
+.hub .tag,.nitem .tag{color:var(--node);font-size:11px;letter-spacing:.05em}
+.loop{display:block;font-size:13px;margin-top:12px;color:var(--teal)}
+.net.no-in,.net.no-out{grid-template-columns:1fr 1fr;gap:15%;max-width:820px;margin:18px auto 24px;padding-inline:26px}
+.no-in #inbound,.no-out #outbound{display:none}
+.no-in .hub{grid-column:1}.no-in #outbound{grid-column:2}
+#wires{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible;pointer-events:none}
+.branches{display:grid;gap:10px}
+.nitem{display:grid;gap:2px;padding:11px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);position:relative;line-height:1.35;overflow-wrap:anywhere}
+.nitem b{font-size:15px;font-weight:600}.nitem:hover{border-color:var(--node);color:var(--ink)}
+.edgewords{font-size:13px;color:var(--muted)}
+#netcaption{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}#netcaption button{color:var(--teal);font-weight:600}
+.io{border-top:1px solid var(--line);padding:21px 28px}
+.io dl{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:25px;font-size:14px}
+dd{margin-top:5px}.io .record{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.bench{padding:12px 30px 25px}
+.chartgroup{margin:6px 0 12px}.chartgroup+.chartgroup{margin-top:24px}
+.chartgroup h3{font-size:15px;color:var(--muted);font-weight:550;margin-bottom:14px}
+.barline,.axis{display:grid;grid-template-columns:170px 1fr 85px;align-items:center;gap:18px;min-height:47px}
+.barline b{font:600 17px var(--mono);text-align:right}
+.track{height:18px;background:var(--wash);position:relative;display:flex;border-radius:3px}
+.track i{display:block;background:var(--bar);border-radius:3px;height:100%}
+.axis{font:12px var(--mono);color:var(--muted);min-height:23px}
+.axis span{grid-column:2;display:flex;justify-content:space-between}
+.barline a{font-weight:550;text-decoration:none;font-size:15px}.barline a:hover{text-decoration:underline}
+.deviation{font:600 16px var(--mono);color:var(--teal)}
+@media(max-width:980px){
+.choose-node select{max-width:215px}.choose-node{gap:12px 16px}
+.station{font-size:13px}.station strong{font-size:16px}
+.net{margin:14px 19px;gap:6%}.hub{padding:14px}.nitem{padding:9px}.net.no-in,.net.no-out{gap:9%}
+.triplets{grid-template-columns:130px 1fr 17px;gap:6px}
+.alignment,.bench{padding:14px 19px}.triplet{font-size:16px}
+.compare{margin:8px;gap:3px}.panel{padding:12px}
+}
+@media(max-width:740px){
+.itinerary{flex-direction:column;padding:10px 15px 18px}
+.itinerary .station{display:block;text-align:left;padding:13px}.itinerary .station strong{display:block;margin:3px 0 5px}
+.itinerary .art{width:22%;float:right;margin-left:8px}
+.bridge{flex:0 0 40px;width:100%}.bridge i{width:40px;transform:rotate(90deg)}.bridge.reverse i{transform:rotate(-90deg)}
+.bridge span{bottom:auto;left:calc(50% + 13px)}
+.relations{padding:0 15px 12px}.relations li{grid-template-columns:23px 1fr;gap:4px}
+.relations li div{grid-column:2}
+.alignment{padding:10px}.triplets{display:block;position:relative}.bases{gap:3px}.seqname{justify-content:start;margin-bottom:6px;font-size:13px}.seqend{position:absolute;top:3px;right:0}.triplet{font-size:clamp(11px,3.7vw,16px);letter-spacing:0;min-height:36px}.stop,.off{font-size:11px}.triplets:last-child .triplet{font-size:12px}
+.product,.pairbar,.io{padding:14px;gap:7px 12px}.pairbar output{margin:4px 0 0;font-size:14px}
+.compare{grid-template-columns:minmax(0,1fr);margin-inline:0}.panel+.panel{border-left:none;border-top:1px solid var(--line)}.panel svg{max-width:360px}
+.pairbar label{gap:4px;flex-wrap:wrap;font-size:13px}.pairbar select{padding:5px}
+.net,.net.no-in,.net.no-out{display:flex;gap:12px;flex-direction:column;align-items:stretch;margin:10px 15px;padding:0}
+.hub .art{float:right;width:83px}.hub h3{font-size:22px}
+#wires{display:none}.branches{grid-template-columns:1fr 1fr;gap:7px}
+.net .branches:before{content:attr(data-direction);grid-column:1/-1;font-size:13px;color:var(--muted);font-weight:600}
+.net .nitem{display:flex;flex-direction:column;gap:3px;border-left:3px solid var(--node)}.nitem b{font-size:14px}
+.choose-node label{width:100%}.choose-node select{flex:1;max-width:calc(100% - 88px)}.taglist{gap:6px 13px}.io dl{grid-template-columns:1fr;gap:10px}
+.barline,.axis{grid-template-columns:1fr 68px;gap:4px;min-height:20px;margin-top:15px}
+.barline a{grid-row:1;grid-column:1}.barline b{font-size:15px}.track{grid-row:2;grid-column:1/-1;height:12px}.axis span{grid-column:1/-1}.axis{margin-top:5px}
+}
+@media(max-width:410px){.branches{grid-template-columns:minmax(0,1fr)}.nitem{padding:11px}.pairbar label{display:grid}.pairbar{gap:9px 23px}.choose-node label{font-size:13px}.panel{padding:12px}.map{max-width:245px}.hub .art{float:none}.bench{padding:12px 15px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to atlas</a>
+<header><div class="wrap mast">
+<a class="brand" href="https://tianjingsteve123.github.io/digital-biology/"><svg width="28" height="32" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3c10 1 6 17 16 18M20 3C10 4 14 20 4 21M7 5h10M9 8h6M9 16h6M7 19h10"/></svg>Digital Biology</a>
+<nav aria-label="Course navigation"><a href="https://tianjingsteve123.github.io/digital-biology/courses/">Courses</a><a href="https://tianjingsteve123.github.io/digital-biology/course/#research">Library</a><a href="https://tianjingsteve123.github.io/digital-biology/workspace/">Workspace</a></nav>
+</div></header>
+<main class="wrap" id="content">
+<div class="hero">
+<div><div class="eyebrow">Research archive <span>/</span> Molecular atlas</div>
+<h1>From DNA to drug action</h1></div>
+<p>Which changes survive translation? Follow a sequence into three dimensions, then see what it takes to explain a cell’s response.</p>
+</div>
+<nav class="tabs" aria-label="Atlas views" id="tabs"></nav>
+<div id="view"></div>
+<noscript><section><h2>From three bases to one residue</h2>
+<figure><pre>DNA     ATG GAA TTT GGC AAA TGC TAA
+mRNA    AUG GAA UUU GGC AAA UGC UAA
+Chain    M   E   F   G   K   C  Stop</pre><figcaption>Standard genetic code, synthetic example. Both GAA and GAG encode glutamate.</figcaption></figure>
+<p>The ribosome reads mRNA in groups of three. A change from GAA to UAA ends this example after the first residue. A synonymous change to GAG preserves the chain, while the RNA sequence still differs.</p>
+<p>Enable JavaScript to explore the interactive figures. The component index and its sources are available below.</p></section>
+<details><summary>DNA</summary><p>A DNA sequence can supply a transcription template, while its regulatory context determines when and where that template is used.</p><p>A coding sequence alone does not specify expression, splicing, protein processing, or cell phenotype.</p><a href="https://doi.org/10.1038/227561a0">Crick central dogma</a> · <a href="https://doi.org/10.1016/j.cell.2016.03.014">RNA and protein abundance</a></details>
+<details><summary>RNA</summary><p>RNA participates in information transfer, molecular recognition, catalysis, and regulation. Only its translated coding regions specify protein residue order.</p><p>RNA abundance is neither protein abundance nor a direct measure of protein activity.</p><a href="https://doi.org/10.1038/227561a0">Crick central dogma</a> · <a href="https://doi.org/10.1016/j.cell.2016.03.014">RNA and protein abundance</a></details>
+<details><summary>Protein states</summary><p>One amino acid sequence can occupy multiple conformations, modification states, locations, and complexes, so a static structure captures only part of protein function.</p><p>A confident structure does not establish binding affinity, functional activity, or clinical benefit.</p><a href="https://www.nature.com/articles/s41586-024-07487-w">AlphaFold 3 paper</a> · <a href="https://doi.org/10.1016/j.cell.2016.03.014">RNA and protein abundance</a></details>
+<details><summary>Cells and tissues</summary><p>A cellular response reflects interacting molecular states and cell populations, so a tissue-average RNA change can arise from altered composition as well as altered expression.</p><p>Transcriptomic predictions alone do not reconstruct spatial contacts, immune killing, or whole-cell physics.</p><a href="https://doi.org/10.1016/j.cell.2024.11.015">Virtual cell scientific priorities</a> · <a href="https://doi.org/10.1016/j.cell.2026.08.035">Tahoe-100M research paper</a></details>
+<details><summary>Bases</summary><p>A base is the recognition-bearing part of a nucleotide. The base itself does not include the sugar and phosphate that form a nucleic acid backbone.</p><p>Base identity, a complete nucleotide, and a base pair describe different molecular objects.</p><a href="https://www.genome.gov/genetics-glossary/Base-Pair">NHGRI base pairs</a></details>
+<details><summary>Nucleotides</summary><p>Nucleotides combine a base, a sugar, and phosphate and provide the repeating units whose order stores nucleic acid sequence information.</p><p>A 100-nucleotide single strand is not a 100-base-pair duplex.</p><a href="https://www.genome.gov/genetics-glossary/Base-Pair">NHGRI base pairs</a> · <a href="https://doi.org/10.1038/227561a0">Crick central dogma</a></details>
+<details><summary>Base pairs</summary><p>Complementary base pairing relates two nucleic acid positions, whereas the genetic code relates a coding triplet to a translation outcome.</p><p>Base pairing is not the codon-to-amino-acid mapping. 100 DNA base pairs contain 200 nucleotides.</p><a href="https://www.genome.gov/genetics-glossary/Base-Pair">NHGRI base pairs</a> · <a href="https://www.ncbi.nlm.nih.gov/Taxonomy/Utils/wprintgc.cgi">NCBI genetic codes</a></details>
+<details><summary>Codons</summary><p>In a specified reading frame, three mRNA nucleotides form one codon. The standard code has 61 sense codons and three stop codons.</p><p>Alternative genetic codes and context-dependent recoding exist. Stop codons do not add a stop amino acid.</p><a href="https://www.ncbi.nlm.nih.gov/Taxonomy/Utils/wprintgc.cgi">NCBI genetic codes</a></details>
+<details><summary>Amino acid residues</summary><p>Amino acids become residues when incorporated into a peptide chain, whose chemical identity can later change through processing or modification.</p><p>The standard genetic code does not directly specify every noncanonical residue, stereochemical change, or chemical modification.</p><a href="https://www.ncbi.nlm.nih.gov/Taxonomy/Utils/wprintgc.cgi">NCBI genetic codes</a> · <a href="https://doi.org/10.1038/s41573-020-00135-8">Peptide drug discovery</a></details>
+<details><summary>Polypeptide chains</summary><p>A polypeptide records an N-to-C residue order, while folding, modification, cleavage, and assembly determine which protein forms that chain can produce.</p><p>There is no universal length cutoff that cleanly separates all peptides from proteins.</p><a href="https://doi.org/10.1038/s41573-020-00135-8">Peptide drug discovery</a> · <a href="https://doi.org/10.1016/j.cell.2016.03.014">RNA and protein abundance</a></details>
+<details><summary>Noncoding RNA</summary><p>RNA can contribute directly to translation, structure, or regulation without first being translated into a protein.</p><p>The label noncoding does not establish that every annotated transcript has a demonstrated biological function.</p><a href="https://doi.org/10.1038/227561a0">Crick central dogma</a> · <a href="https://www.ncbi.nlm.nih.gov/Taxonomy/Utils/wprintgc.cgi">NCBI genetic codes</a></details>
+<details><summary>Messenger RNA</summary><p>A mature mRNA supplies both a coding template and regulatory sequence context, allowing synonymous coding changes to affect expression without changing the encoded protein.</p><p>A coding region is only part of an mRNA. Untranslated regions should not be mechanically translated as codons.</p><a href="https://doi.org/10.1038/nrg3051">Synonymous variant review</a> · <a href="https://doi.org/10.1038/nrd.2017.243">mRNA vaccine mechanisms</a></details>
+<details><summary>Transfer RNA</summary><p>Transfer RNAs connect codon recognition to amino acid delivery, making nucleotide recognition and amino acid assignment distinct parts of translation fidelity.</p><p>An anticodon alone does not describe amino acid loading, decoding context, or alternative genetic codes.</p><a href="https://www.ncbi.nlm.nih.gov/Taxonomy/Utils/wprintgc.cgi">NCBI genetic codes</a> · <a href="https://doi.org/10.1038/227561a0">Crick central dogma</a></details>
+<details><summary>Ribosome</summary><p>The ribosome reads an mRNA coding frame and uses charged transfer RNAs to extend a peptide from its N terminus toward its C terminus.</p><p>Ribosome occupancy is not automatically the flux of completed, correctly processed functional protein.</p><a href="https://www.ncbi.nlm.nih.gov/Taxonomy/Utils/wprintgc.cgi">NCBI genetic codes</a> · <a href="https://doi.org/10.1016/j.cell.2016.03.014">RNA and protein abundance</a></details>
+<details><summary>Transcriptome</summary><p>A cell-by-gene count matrix is a sampled observation of RNA, providing model inputs while leaving protein localization, activity, and many spatial interactions unmeasured.</p><p>Sequencing depth, dropout, batch effects, and cell selection affect what a transcriptomic state represents.</p><a href="https://doi.org/10.1016/j.cell.2024.11.015">Virtual cell scientific priorities</a> · <a href="https://doi.org/10.1016/j.cell.2026.08.035">Tahoe-100M research paper</a></details>
+<details><summary>Sequencing reads</summary><p>Sequence reads provide noisy observations from which alignment and variant pipelines infer molecular sequence, rather than directly revealing a complete functional genome.</p><p>Coverage, mapping ambiguity, reference choice, and assay biases constrain downstream inference.</p><a href="https://docs.nvidia.com/clara/parabricks/v4.8.0/about-parabricks">Parabricks 4.8.0 documentation</a></details>
+<details><summary>Variant calls</summary><p>A variant call records a difference supported by reads and a calling model. Determining its biological consequence requires additional contextual evidence.</p><p>Calling a variant does not establish pathogenicity, regulatory mechanism, or therapeutic relevance.</p><a href="https://docs.nvidia.com/clara/parabricks/v4.8.0/about-parabricks">Parabricks 4.8.0 documentation</a> · <a href="https://doi.org/10.1038/nrg3051">Synonymous variant review</a></details>
+<details><summary>Small molecules</summary><p>Small molecules can alter protein activity or nucleic acid processes, so their chemical class does not confine their action to one layer of the central dogma.</p><p>Binding potency alone does not establish selectivity, intracellular exposure, or a therapeutic window.</p><a href="https://doi.org/10.1021/acs.jmedchem.3c00134">Macrocycles in drug discovery</a> · <a href="https://doi.org/10.1021/acsmedchemlett.0c00659">Risdiplam mechanism review</a></details>
+<details><summary>Peptide drugs</summary><p>Peptide drugs combine a residue backbone with chemical engineering that can alter stability and exposure independently of receptor affinity.</p><p>A FASTA sequence may omit noncanonical chemistry. Peptide identity does not guarantee oral or intracellular delivery.</p><a href="https://doi.org/10.1038/s41573-020-00135-8">Peptide drug discovery</a> · <a href="https://doi.org/10.1021/acs.jmedchem.5b00726">Semaglutide discovery paper</a></details>
+<details><summary>Macrocycles</summary><p>A macrocycle is a connectivity feature, commonly a ring of at least twelve non-hydrogen atoms, and can occur in peptide or nonpeptide molecules.</p><p>Macrocycle does not mean macromolecule, and ring closure does not guarantee permeability or oral exposure.</p><a href="https://doi.org/10.1021/acs.jmedchem.3c00134">Macrocycles in drug discovery</a></details>
+<details><summary>Cyclic peptides</summary><p>Cyclization changes a peptide&#x27;s accessible conformations and may alter stability or binding, but its effects depend on the particular ring and chemistry.</p><p>Not every cyclic peptide is a macrocycle. A diketopiperazine ring has only six atoms.</p><a href="https://doi.org/10.1021/acs.jmedchem.3c00134">Macrocycles in drug discovery</a> · <a href="https://doi.org/10.1038/s41573-020-00135-8">Peptide drug discovery</a></details>
+<details><summary>Macrocyclic peptides</summary><p>Medicinal macrocyclic peptides occupy the intersection of peptide chemistry and macrocyclic topology, where solvent-dependent conformations can strongly affect exposed polarity.</p><p>A single predicted structure does not establish chameleonic behavior, permeability, or intracellular target exposure.</p><a href="https://doi.org/10.1021/acs.jmedchem.3c00134">Macrocycles in drug discovery</a> · <a href="https://doi.org/10.1021/acs.jcim.1c00771">Cyclosporin conformational study</a></details>
+<details><summary>Nonpeptide macrocycles</summary><p>Nonpeptide macrocycles show that a large ring can organize a pharmacological binding surface without using a peptide backbone.</p><p>Shared topology does not imply shared targets, biosynthesis, permeability, or pharmacokinetics.</p><a href="https://doi.org/10.1021/acs.jmedchem.3c00134">Macrocycles in drug discovery</a></details>
+<details><summary>Antibody scaffold</summary><p>Antibodies are protein recognition scaffolds whose chain architecture, valency, and Fc content vary across intact immunoglobulins, fragments, and engineered formats.</p><p>Not all antibody formats are 150 kDa, contain Fc, or retain identical effector functions.</p><a href="https://doi.org/10.1073/pnas.1616408114">Antibody biophysical properties</a> · <a href="https://www.pi.amgen.com/united_states/blincyto/blincyto_pi_hcp_english.pdf">BLINCYTO prescribing information</a></details>
+<details><summary>Therapeutic antibodies</summary><p>A therapeutic antibody must combine the intended molecular function with acceptable stability, specificity, manufacturing behavior, and exposure.</p><p>High affinity or structural confidence cannot replace aggregation, viscosity, immunogenicity, and functional measurements.</p><a href="https://doi.org/10.1073/pnas.1616408114">Antibody biophysical properties</a></details>
+<details><summary>Antibody–drug conjugates</summary><p>An ADC couples protein-mediated recognition to a chemical payload, making trafficking, linker processing, and payload properties part of its pharmacology.</p><p>Antigen binding does not guarantee payload release. Payloads differ in targets and bystander behavior.</p><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7e67e73e-ddf4-4e4d-8b50-09d7514910b6">ENHERTU prescribing information</a></details>
+<details><summary>T-cell engagers</summary><p>A T-cell engager redirects immune effector activity by bridging molecular recognition across cells, so productive geometry matters beyond the affinity of either binding arm.</p><p>Not every bispecific antibody is a TCE, and peptide–HLA-targeting TCEs retain HLA dependence.</p><a href="https://doi.org/10.1073/pnas.2425781122">TCE geometry study</a> · <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=24a49f57-d2fc-4ffe-9eb1-fe0460c6b067">KIMMTRAK prescribing information</a></details>
+<details><summary>mRNA therapeutics</summary><p>Therapeutic mRNA supplies a transient coding template whose translated protein, processing, and localization determine the downstream pharmacological role.</p><p>Expression does not require genomic integration. Transient RNA can still produce durable immune or protein-mediated effects.</p><a href="https://doi.org/10.1038/nrd.2017.243">mRNA vaccine mechanisms</a> · <a href="https://doi.org/10.1038/s41578-021-00358-0">Lipid nanoparticle delivery review</a></details>
+<details><summary>Lipid nanoparticles</summary><p>A lipid nanoparticle changes where RNA travels and whether it reaches the cytoplasm, separating delivery performance from the sequence of the encoded protein.</p><p>Cellular uptake and tissue fluorescence do not establish endosomal escape or functional protein expression.</p><a href="https://doi.org/10.1038/s41578-021-00358-0">Lipid nanoparticle delivery review</a></details>
+<details><summary>Antisense oligonucleotides</summary><p>Antisense oligonucleotides recognize RNA through complementarity, while their chemistry and binding site determine whether they promote degradation or alter RNA processing.</p><p>Antisense therapy does not always lower protein. Splice correction can increase a functional product.</p><a href="https://doi.org/10.1038/s41573-021-00162-z">Antisense mechanisms review</a></details>
+<details><summary>Small interfering RNA</summary><p>An siRNA guides an RNA-interference complex toward complementary RNA, linking sequence recognition to reduced target transcript abundance.</p><p>RNA recognition alone does not solve tissue delivery, off-target activity, or durable protein reduction.</p><a href="https://doi.org/10.1038/s41573-019-0017-4">RNA interference therapeutics</a></details>
+<details><summary>Semaglutide</summary><p>Semaglutide illustrates how noncanonical residue chemistry and a lipid side chain can improve peptide stability and exposure without simply maximizing receptor affinity.</p><p>Lipid conjugation is not lipid nanoparticle formulation, and improved exposure is distinct from stronger receptor affinity.</p><a href="https://doi.org/10.1021/acs.jmedchem.5b00726">Semaglutide discovery paper</a></details>
+<details><summary>Cyclosporine A</summary><p>Cyclosporine A is an eleven-residue macrocyclic peptide whose solvent-sensitive conformations illustrate why peptide sequence alone cannot explain membrane permeability.</p><p>Its oral activity cannot be generalized to all cyclic peptides, and one conformation cannot establish its transport mechanism.</p><a href="https://doi.org/10.1021/acs.jmedchem.3c00134">Macrocycles in drug discovery</a> · <a href="https://doi.org/10.1021/acs.jcim.1c00771">Cyclosporin conformational study</a></details>
+<details><summary>Sirolimus</summary><p>Sirolimus, also called rapamycin, is a nonpeptide macrolide whose FKBP12 complex acts on mTOR, connecting macrocyclic chemistry to protein-complex pharmacology.</p><p>A macrocyclic scaffold is not evidence of a peptide backbone or direct ribosomal synthesis.</p><a href="https://doi.org/10.1021/acs.jmedchem.3c00134">Macrocycles in drug discovery</a></details>
+<details><summary>Risdiplam</summary><p>Risdiplam changes SMN2 pre-mRNA splicing to increase full-length SMN protein, demonstrating that a small molecule can intervene at RNA processing.</p><p>This is RNA-processing pharmacology, not genomic sequence correction or a universal small-molecule mechanism.</p><a href="https://doi.org/10.1021/acsmedchemlett.0c00659">Risdiplam mechanism review</a></details>
+<details><summary>Blinatumomab</summary><p>Blinatumomab is a CD19-by-CD3 protein engager that connects target-cell recognition to T-cell effector activity without a conjugated cytotoxic chemical payload.</p><p>Two binding activities do not alone establish productive killing, and its format does not represent every TCE.</p><a href="https://www.pi.amgen.com/united_states/blincyto/blincyto_pi_hcp_english.pdf">BLINCYTO prescribing information</a></details>
+<details><summary>Tebentafusp</summary><p>Tebentafusp links gp100 peptide–HLA-A*02:01 recognition to CD3 engagement, connecting intracellular protein processing with recognition of a displayed cell-surface peptide.</p><p>Source-protein RNA abundance does not establish peptide presentation. This drug does not directly bind intact intracellular gp100.</p><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=24a49f57-d2fc-4ffe-9eb1-fe0460c6b067">KIMMTRAK prescribing information</a></details>
+<details><summary>Trastuzumab deruxtecan</summary><p>T-DXd combines an anti-HER2 antibody with a cleavable linker and a topoisomerase-I-inhibitor payload, coupling recognition, intracellular processing, and DNA-damage pharmacology.</p><p>DNA damage is not precise genome editing, and this mechanism does not describe every ADC.</p><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7e67e73e-ddf4-4e4d-8b50-09d7514910b6">ENHERTU prescribing information</a></details>
+<details><summary>mRNA-1273</summary><p>The original mRNA-1273 vaccine formulation illustrates how an LNP delivers antigen-encoding RNA while the recipient&#x27;s translation machinery produces the antigen.</p><p>This historical formulation example does not establish current product composition, efficacy, or equivalence of other mRNA cargos.</p><a href="https://doi.org/10.1038/s41578-021-00358-0">Lipid nanoparticle delivery review</a></details>
+<details><summary>Parabricks</summary><p>Parabricks 4.8.0 accelerates secondary genomic analysis, converting reads into alignments and workflow-specific variant evidence rather than directly interpreting biological causality.</p><p>The suite is not a foundation model. A valid variant call does not establish pathogenicity.</p><a href="https://docs.nvidia.com/clara/parabricks/v4.8.0/about-parabricks">Parabricks 4.8.0 documentation</a></details>
+<details><summary>CodonFM</summary><p>EnCodon represents framed coding sequences as codon tokens, preserving synonymous information that is lost when both sequences are reduced to the same amino acid string.</p><p>A language-model score is not measured expression. The 5B release and earlier 1B evidence are separate.</p><a href="https://github.com/NVIDIA-BioNeMo/CodonFM">CodonFM official repository</a> · <a href="https://huggingface.co/nvidia/CodonFM-Encodon-5B-v1">EnCodon 5B model card</a></details>
+<details><summary>AlphaFold 3</summary><p>AlphaFold 3 conditions all-atom structure generation on specified molecular identities, using diffusion and confidence estimation to propose a complex rather than infer its biological function.</p><p>Diffusion steps are not physical MD time, and confidence scores are not binding affinities.</p><a href="https://www.nature.com/articles/s41586-024-07487-w">AlphaFold 3 paper</a> · <a href="https://github.com/google-deepmind/alphafold3">AlphaFold 3 repository</a></details>
+<details><summary>Protenix v2</summary><p>Protenix-v2 provides an AF3-like complex-prediction route whose software, checkpoint, input features, and benchmark protocol must be tracked together.</p><p>Version-two weights have separate terms. Repository code licensing does not automatically govern every checkpoint.</p><a href="https://github.com/bytedance/Protenix">Protenix official repository</a> · <a href="https://github.com/bytedance/Protenix/blob/main/docs/PX2.pdf">Protenix v2 report</a></details>
+<details><summary>Boltz-2</summary><p>Boltz-2 separates structural cofolding from a supervised affinity-related prediction task, showing why an affinity output requires its own training and evaluation contract.</p><p>Its affinity task does not convert other models&#x27; ipTM or pLDDT into experimental KD values.</p><a href="https://github.com/jwohlwend/boltz">Boltz official repository</a></details>
+<details><summary>OpenFold3</summary><p>OpenFold3 is an all-atom prediction implementation whose behavior depends on the paired software release and parameter set, including the reviewed OpenBind-0 default.</p><p>An older preview checkpoint and a current default are different scientific objects despite sharing a project name.</p><a href="https://github.com/aqlaboratory/openfold-3">OpenFold3 official repository</a></details>
+<details><summary>OpenDDE v2</summary><p>OpenDDE v2 supports cofolding and conditional design workflows, while public design can use an external inverse-folding model after backbone generation.</p><p>Public weights are distinct from internally post-trained models. Design candidates do not inherit an experimental hit rate.</p><a href="https://github.com/aurekaresearch/OpenDDE">OpenDDE official repository</a> · <a href="https://github.com/aurekaresearch/OpenDDE/blob/bc9ebfa96f775b882e401cec708200b11ecb9588/assets/OpenDDE_v2.pdf">OpenDDE v2 report</a></details>
+<details><summary>RFD4-Proteina</summary><p>RFD4-Proteina jointly proposes residue identities and all-atom coordinates under target or geometry conditions, making generation a different task from predicting a fixed sequence&#x27;s structure.</p><p>A generated structure is a proposal. Recycling, independent refolding, synthesis, and functional validation are distinct stages.</p><a href="https://github.com/RosettaCommons/RFD4-Proteina">RFD4-Proteina official repository</a></details>
+<details><summary>Mol-1</summary><p>Mol-1 combines a Pairmixer–Pairformer trunk with all-atom diffusion, using recycling and confidence ranking to predict complexes from specified molecular components.</p><p>Reference-derived pocket or epitope constraints add information. Constrained and blind predictions cannot be pooled as equal-input comparisons.</p><a href="https://github.com/molence/Mol-1">Mol-1 official repository</a> · <a href="https://arxiv.org/abs/2612.08103">Mol-1 research paper</a></details>
+<details><summary>cuPotential</summary><p>cuPotential evaluates standard molecular-mechanics energy and force terms on GPUs, while a simulation engine supplies the integration and trajectory workflow.</p><p>It is not a learned neural potential. Faster force evaluation does not establish accurate parameters or converged sampling.</p><a href="https://docs.nvidia.com/cuda/cupotential">cuPotential official documentation</a></details>
+<details><summary>OpenMM</summary><p>OpenMM combines a prepared molecular system, force definitions, and an integrator to propagate dynamical states, connecting coordinate models to explicit simulation assumptions.</p><p>A trajectory inherits force-field, integration, and sampling limitations. A plausible movie is not a validated free energy.</p><a href="https://openmm.org/">OpenMM official project</a> · <a href="https://docs.nvidia.com/cuda/cupotential">cuPotential official documentation</a></details>
+<details><summary>State</summary><p>State separates observational cell-state representation from perturbation-response prediction, so selecting a State model means choosing a specific embedding or transition contract.</p><p>State is a framework of distinct models, not a complete physical simulator or one universal checkpoint.</p><a href="https://github.com/arcinstitute/state">State official repository</a> · <a href="https://doi.org/10.1016/j.cell.2026.07.052">State research paper</a></details>
+<details><summary>State Embedding</summary><p>State Embedding learns representations from observed expression, compressing cellular measurements into features that can support downstream transition models.</p><p>A useful embedding does not by itself predict an intervention, and pretraining exposure must be considered when declaring a context unseen.</p><a href="https://github.com/arcinstitute/state">State official repository</a> · <a href="https://doi.org/10.1016/j.cell.2026.07.052">State research paper</a></details>
+<details><summary>State Transition</summary><p>State Transition predicts a perturbed cell-state distribution from control context and intervention information, with checkpoints specialized to datasets and input representations.</p><p>Generalization to a new perturbation, donor, dose, or cell context requires separate tests and matched controls.</p><a href="https://github.com/arcinstitute/state">State official repository</a> · <a href="https://huggingface.co/arcinstitute/ST-SE-Tahoe">State ST-SE-Tahoe model package</a></details>
+<details><summary>Stack</summary><p>Stack models blocks of cell-by-gene measurements with cell-wise and gene-wise attention, allowing the surrounding cell context to influence its representations.</p><p>Cross-cell statistical context is not direct evidence of physical cell contact or causal intercellular signaling.</p><a href="https://github.com/ArcInstitute/stack">Stack official repository</a></details>
+<details><summary>MaxToki</summary><p>MaxToki combines expression-ranked gene tokens with temporal information to learn relationships among cell states and time intervals.</p><p>Gene tokens are not DNA bases or codons, and temporal association does not establish a causal driver.</p><a href="https://github.com/NVIDIA/maxToki">MaxToki official repository</a></details>
+<details><summary>Tahoe-100M</summary><p>Tahoe-100M measures large-scale drug responses across cancer-cell contexts, providing about one hundred million transcriptomes under 1,100 drug–dose conditions.</p><p>A drug–dose condition is not a distinct drug. This dataset does not directly measure TCE immune synapses or LNP escape.</p><a href="https://doi.org/10.1016/j.cell.2026.08.035">Tahoe-100M research paper</a></details>
+<details><summary>Tahoe-x1</summary><p>Tahoe-x1 learns cellular and drug-related representations from expression data, linking a large perturbation resource to task-adapted prediction rather than whole-cell simulation.</p><p>Training scale does not establish transfer to patients, normal tissues, immune cocultures, or unseen mechanisms.</p><a href="https://github.com/tahoebio/tahoe-x1">Tahoe-x1 official repository</a> · <a href="https://doi.org/10.1016/j.cell.2026.08.035">Tahoe-100M research paper</a></details>
+<details><summary>Geneformer</summary><p>Geneformer converts relative gene expression into ranked gene tokens, learning context from their order rather than treating a cell as a nucleotide sequence.</p><p>Token deletion and attention patterns are computational probes, not independently established biological interventions.</p><a href="https://huggingface.co/ctheodoris/Geneformer">Geneformer official model card</a></details>
+<details><summary>scGPT</summary><p>scGPT combines gene identity with expression-value representations, allowing the same gene token to carry different measured abundance in different cells.</p><p>A checkpoint trained on one measurement modality does not automatically observe every molecular layer or predict causal drug response.</p><a href="https://github.com/bowang-lab/scGPT">scGPT official repository</a></details>
+<details><summary>scFoundation</summary><p>scFoundation encodes large expression profiles into cellular and gene representations that can be supplied to separate downstream prediction models.</p><p>A downstream model combined with scFoundation is a pipeline. Its performance cannot be attributed to the embedding alone.</p><a href="https://github.com/biomap-research/scFoundation">scFoundation official repository</a></details>
+<details><summary>cell-eval2</summary><p>cell-eval2 evaluates predicted perturbation responses through a versioned metric protocol, separating scoring infrastructure from the models that generate the predictions.</p><p>Old CellEval results cannot be relabeled as cell-eval2 results without rescoring under the new protocol.</p><a href="https://github.com/ArcInstitute/cell-eval2">cell-eval2 official repository</a></details>
+<details><summary>BindClaw</summary><p>BindClaw turns a biological objective into explicit assay comparisons before coordinating candidate design and evaluation, preserving the distinction between generation and evidence.</p><p>A computational filter can narrow the candidate set. The project page still listed the code as forthcoming at review time.</p><a href="https://research.nvidia.com/labs/dbr/assets/pages/bindclaw/">BindClaw official project</a></details>
+<details><summary>Rosalind Workbench</summary><p>Rosalind Workbench organizes scientific reasoning, connected tools, and research artifacts, while each specialized model or computation retains its own input and evidence contract.</p><p>A workbench brand does not prove a particular integration is available. Model reasoning and executed tool results have separate provenance.</p><a href="https://openai.com/rosalind/">Rosalind official product page</a></details>
+<details><summary>GPT-Rosalind</summary><p>GPT-Rosalind supplies scientific language reasoning within a broader research workflow, while connected domain models perform distinct tasks such as structural prediction or sequencing analysis.</p><p>Language-model output does not establish that a scientific computation or experiment occurred. Public descriptions do not disclose every training detail.</p><a href="https://openai.com/rosalind/">Rosalind official product page</a></details>
+<details><summary>Claude Science</summary><p>Claude Science coordinates scientific tools and configurable compute around persistent research artifacts, distinguishing an agent workbench from a single biomolecular foundation model.</p><p>A reviewer agent does not replace independent method checks, controls, or experimental validation.</p><a href="https://www.anthropic.com/news/claude-science-ai-workbench">Claude Science official announcement</a></details>
+<details><summary>Independent validation</summary><p>Validation asks whether each computational or experimental claim survives a measurement suited to that claim, preserving separate judgments about structure, binding, function, and developability.</p><p>No single confidence score or aggregate benchmark substitutes for biological function, exposure, safety, and clinical outcomes.</p><a href="https://doi.org/10.1073/pnas.1616408114">Antibody biophysical properties</a> · <a href="https://github.com/ArcInstitute/cell-eval2">cell-eval2 official repository</a> · <a href="https://doi.org/10.1073/pnas.2425781122">TCE geometry study</a></details></noscript>
+<footer><span>Digital Biology Open Course · Tianjing Zhang</span><span>Evidence reviewed 21 Dec 2026</span>
+<a href="https://tianjingsteve123.github.io/digital-biology/course/receptor-ligand/">Receptor biology ↗</a>
+<a href="https://tianjingsteve123.github.io/digital-biology/course/techbio-economics/">ML &amp; economics ↗</a></footer>
+</main>
+<script id="atlas-data" type="application/json">{"nodes":[{"id":"dna","label":"DNA","group":"biology","summary":"A DNA sequence can supply a transcription template, while its regulatory context determines when and where that template is used.","input":"Nucleotide sequence, strand identity, and regulatory context","output":"Templates for replication and RNA transcription","limit":"A coding sequence alone does not specify expression, splicing, protein processing, or cell phenotype.","sources":[["Crick central dogma","https://doi.org/10.1038/227561a0"],["RNA and protein abundance","https://doi.org/10.1016/j.cell.2016.03.014"]]},{"id":"rna","label":"RNA","group":"biology","summary":"RNA participates in information transfer, molecular recognition, catalysis, and regulation. Only its translated coding regions specify protein residue order.","input":"Transcribed or supplied ribonucleotides in cellular context","output":"Coding templates, structural components, or regulatory activities","limit":"RNA abundance is neither protein abundance nor a direct measure of protein activity.","sources":[["Crick central dogma","https://doi.org/10.1038/227561a0"],["RNA and protein abundance","https://doi.org/10.1016/j.cell.2016.03.014"]]},{"id":"protein","label":"Protein states","group":"biology","summary":"One amino acid sequence can occupy multiple conformations, modification states, locations, and complexes, so a static structure captures only part of protein function.","input":"Polypeptide chains, modifications, partners, and cellular environment","output":"Context-dependent structures, interactions, and molecular activities","limit":"A confident structure does not establish binding affinity, functional activity, or clinical benefit.","sources":[["AlphaFold 3 paper","https://www.nature.com/articles/s41586-024-07487-w"],["RNA and protein abundance","https://doi.org/10.1016/j.cell.2016.03.014"]]},{"id":"cell","label":"Cells and tissues","group":"biology","summary":"A cellular response reflects interacting molecular states and cell populations, so a tissue-average RNA change can arise from altered composition as well as altered expression.","input":"Molecular states, neighboring cells, perturbations, and exposure","output":"Cellular phenotypes and changing tissue population states","limit":"Transcriptomic predictions alone do not reconstruct spatial contacts, immune killing, or whole-cell physics.","sources":[["Virtual cell scientific priorities","https://doi.org/10.1016/j.cell.2024.11.015"],["Tahoe-100M research paper","https://doi.org/10.1016/j.cell.2026.08.035"]]},{"id":"base","label":"Bases","group":"biology","summary":"A base is the recognition-bearing part of a nucleotide. The base itself does not include the sugar and phosphate that form a nucleic acid backbone.","input":"Nitrogenous bases with defined chemical identity","output":"Sequence identities and complementary pairing interactions","limit":"Base identity, a complete nucleotide, and a base pair describe different molecular objects.","sources":[["NHGRI base pairs","https://www.genome.gov/genetics-glossary/Base-Pair"]]},{"id":"nucleotide","label":"Nucleotides","group":"biology","summary":"Nucleotides combine a base, a sugar, and phosphate and provide the repeating units whose order stores nucleic acid sequence information.","input":"Base, sugar, phosphate, and linkage chemistry","output":"DNA or RNA chains measured in nucleotides","limit":"A 100-nucleotide single strand is not a 100-base-pair duplex.","sources":[["NHGRI base pairs","https://www.genome.gov/genetics-glossary/Base-Pair"],["Crick central dogma","https://doi.org/10.1038/227561a0"]]},{"id":"basepair","label":"Base pairs","group":"biology","summary":"Complementary base pairing relates two nucleic acid positions, whereas the genetic code relates a coding triplet to a translation outcome.","input":"Two appropriately oriented nucleic acid bases","output":"Paired positions within duplexes or RNA structures","limit":"Base pairing is not the codon-to-amino-acid mapping. 100 DNA base pairs contain 200 nucleotides.","sources":[["NHGRI base pairs","https://www.genome.gov/genetics-glossary/Base-Pair"],["NCBI genetic codes","https://www.ncbi.nlm.nih.gov/Taxonomy/Utils/wprintgc.cgi"]]},{"id":"codon_unit","label":"Codons","group":"biology","summary":"In a specified reading frame, three mRNA nucleotides form one codon. The standard code has 61 sense codons and three stop codons.","input":"Three consecutive mRNA nucleotides in one frame","output":"Amino acid assignment or translation termination signal","limit":"Alternative genetic codes and context-dependent recoding exist. Stop codons do not add a stop amino acid.","sources":[["NCBI genetic codes","https://www.ncbi.nlm.nih.gov/Taxonomy/Utils/wprintgc.cgi"]]},{"id":"amino_acid","label":"Amino acid residues","group":"biology","summary":"Amino acids become residues when incorporated into a peptide chain, whose chemical identity can later change through processing or modification.","input":"Amino acids selected by translation or synthesis","output":"Ordered residues joined within a peptide backbone","limit":"The standard genetic code does not directly specify every noncanonical residue, stereochemical change, or chemical modification.","sources":[["NCBI genetic codes","https://www.ncbi.nlm.nih.gov/Taxonomy/Utils/wprintgc.cgi"],["Peptide drug discovery","https://doi.org/10.1038/s41573-020-00135-8"]]},{"id":"polypeptide","label":"Polypeptide chains","group":"biology","summary":"A polypeptide records an N-to-C residue order, while folding, modification, cleavage, and assembly determine which protein forms that chain can produce.","input":"Ordered amino acid residues and peptide bonds","output":"Chains available for folding, processing, and assembly","limit":"There is no universal length cutoff that cleanly separates all peptides from proteins.","sources":[["Peptide drug discovery","https://doi.org/10.1038/s41573-020-00135-8"],["RNA and protein abundance","https://doi.org/10.1016/j.cell.2016.03.014"]]},{"id":"ncrna","label":"Noncoding RNA","group":"biology","summary":"RNA can contribute directly to translation, structure, or regulation without first being translated into a protein.","input":"Transcribed RNAs without a translated coding role","output":"Structural, catalytic, adapter, or regulatory RNA functions","limit":"The label noncoding does not establish that every annotated transcript has a demonstrated biological function.","sources":[["Crick central dogma","https://doi.org/10.1038/227561a0"],["NCBI genetic codes","https://www.ncbi.nlm.nih.gov/Taxonomy/Utils/wprintgc.cgi"]]},{"id":"messenger_rna","label":"Messenger RNA","group":"biology","summary":"A mature mRNA supplies both a coding template and regulatory sequence context, allowing synonymous coding changes to affect expression without changing the encoded protein.","input":"Processed transcript with coding and regulatory regions","output":"Translation templates with context-dependent stability and localization","limit":"A coding region is only part of an mRNA. Untranslated regions should not be mechanically translated as codons.","sources":[["Synonymous variant review","https://doi.org/10.1038/nrg3051"],["mRNA vaccine mechanisms","https://doi.org/10.1038/nrd.2017.243"]]},{"id":"trna","label":"Transfer RNA","group":"biology","summary":"Transfer RNAs connect codon recognition to amino acid delivery, making nucleotide recognition and amino acid assignment distinct parts of translation fidelity.","input":"Charged transfer RNA and matching mRNA codon","output":"An amino acid positioned for chain elongation","limit":"An anticodon alone does not describe amino acid loading, decoding context, or alternative genetic codes.","sources":[["NCBI genetic codes","https://www.ncbi.nlm.nih.gov/Taxonomy/Utils/wprintgc.cgi"],["Crick central dogma","https://doi.org/10.1038/227561a0"]]},{"id":"ribosome","label":"Ribosome","group":"biology","summary":"The ribosome reads an mRNA coding frame and uses charged transfer RNAs to extend a peptide from its N terminus toward its C terminus.","input":"Messenger RNA, charged transfer RNAs, and translation factors","output":"A growing polypeptide and eventual released chain","limit":"Ribosome occupancy is not automatically the flux of completed, correctly processed functional protein.","sources":[["NCBI genetic codes","https://www.ncbi.nlm.nih.gov/Taxonomy/Utils/wprintgc.cgi"],["RNA and protein abundance","https://doi.org/10.1016/j.cell.2016.03.014"]]},{"id":"transcriptome","label":"Transcriptome","group":"evidence","summary":"A cell-by-gene count matrix is a sampled observation of RNA, providing model inputs while leaving protein localization, activity, and many spatial interactions unmeasured.","input":"Sampled cellular RNA with assay and context metadata","output":"Gene-level counts and derived expression state measurements","limit":"Sequencing depth, dropout, batch effects, and cell selection affect what a transcriptomic state represents.","sources":[["Virtual cell scientific priorities","https://doi.org/10.1016/j.cell.2024.11.015"],["Tahoe-100M research paper","https://doi.org/10.1016/j.cell.2026.08.035"]]},{"id":"sequencing_reads","label":"Sequencing reads","group":"evidence","summary":"Sequence reads provide noisy observations from which alignment and variant pipelines infer molecular sequence, rather than directly revealing a complete functional genome.","input":"Sequenced DNA or RNA fragments with quality scores","output":"Read records suitable for reference-based computational analysis","limit":"Coverage, mapping ambiguity, reference choice, and assay biases constrain downstream inference.","sources":[["Parabricks 4.8.0 documentation","https://docs.nvidia.com/clara/parabricks/v4.8.0/about-parabricks"]]},{"id":"variants","label":"Variant calls","group":"evidence","summary":"A variant call records a difference supported by reads and a calling model. Determining its biological consequence requires additional contextual evidence.","input":"Aligned reads, reference sequence, and calling assumptions","output":"Candidate variants with genomic coordinates and confidence annotations","limit":"Calling a variant does not establish pathogenicity, regulatory mechanism, or therapeutic relevance.","sources":[["Parabricks 4.8.0 documentation","https://docs.nvidia.com/clara/parabricks/v4.8.0/about-parabricks"],["Synonymous variant review","https://doi.org/10.1038/nrg3051"]]},{"id":"small","label":"Small molecules","group":"drug","summary":"Small molecules can alter protein activity or nucleic acid processes, so their chemical class does not confine their action to one layer of the central dogma.","input":"Chemical structure, target context, and effective tissue exposure","output":"Changes in molecular activity or nucleic acid processing","limit":"Binding potency alone does not establish selectivity, intracellular exposure, or a therapeutic window.","sources":[["Macrocycles in drug discovery","https://doi.org/10.1021/acs.jmedchem.3c00134"],["Risdiplam mechanism review","https://doi.org/10.1021/acsmedchemlett.0c00659"]]},{"id":"pep","label":"Peptide drugs","group":"drug","summary":"Peptide drugs combine a residue backbone with chemical engineering that can alter stability and exposure independently of receptor affinity.","input":"Residue sequence, chemical modifications, conformation, and exposure","output":"Target engagement and context-dependent pharmacological responses","limit":"A FASTA sequence may omit noncanonical chemistry. Peptide identity does not guarantee oral or intracellular delivery.","sources":[["Peptide drug discovery","https://doi.org/10.1038/s41573-020-00135-8"],["Semaglutide discovery paper","https://doi.org/10.1021/acs.jmedchem.5b00726"]]},{"id":"macrocycle","label":"Macrocycles","group":"drug","summary":"A macrocycle is a connectivity feature, commonly a ring of at least twelve non-hydrogen atoms, and can occur in peptide or nonpeptide molecules.","input":"A molecular graph containing a sufficiently large ring","output":"Restricted but still diverse molecular conformational ensembles","limit":"Macrocycle does not mean macromolecule, and ring closure does not guarantee permeability or oral exposure.","sources":[["Macrocycles in drug discovery","https://doi.org/10.1021/acs.jmedchem.3c00134"]]},{"id":"cyclic_peptide","label":"Cyclic peptides","group":"drug","summary":"Cyclization changes a peptide's accessible conformations and may alter stability or binding, but its effects depend on the particular ring and chemistry.","input":"Peptide backbone with an explicitly defined closure bond","output":"A cyclic peptide with altered conformational preferences","limit":"Not every cyclic peptide is a macrocycle. A diketopiperazine ring has only six atoms.","sources":[["Macrocycles in drug discovery","https://doi.org/10.1021/acs.jmedchem.3c00134"],["Peptide drug discovery","https://doi.org/10.1038/s41573-020-00135-8"]]},{"id":"macrocyclic_peptide","label":"Macrocyclic peptides","group":"drug","summary":"Medicinal macrocyclic peptides occupy the intersection of peptide chemistry and macrocyclic topology, where solvent-dependent conformations can strongly affect exposed polarity.","input":"Residues, stereochemistry, ring connectivity, and chemical modifications","output":"Conformational ensembles relevant to binding and membrane transport","limit":"A single predicted structure does not establish chameleonic behavior, permeability, or intracellular target exposure.","sources":[["Macrocycles in drug discovery","https://doi.org/10.1021/acs.jmedchem.3c00134"],["Cyclosporin conformational study","https://doi.org/10.1021/acs.jcim.1c00771"]]},{"id":"nonpeptide_macrocycle","label":"Nonpeptide macrocycles","group":"drug","summary":"Nonpeptide macrocycles show that a large ring can organize a pharmacological binding surface without using a peptide backbone.","input":"Nonpeptide chemical scaffold containing a macrocyclic ring","output":"Conformation-dependent molecular recognition and pharmacological activity","limit":"Shared topology does not imply shared targets, biosynthesis, permeability, or pharmacokinetics.","sources":[["Macrocycles in drug discovery","https://doi.org/10.1021/acs.jmedchem.3c00134"]]},{"id":"antibody","label":"Antibody scaffold","group":"biology","summary":"Antibodies are protein recognition scaffolds whose chain architecture, valency, and Fc content vary across intact immunoglobulins, fragments, and engineered formats.","input":"Amino acid chains with antibody domain architecture","output":"Folded binding domains and format-dependent molecular assemblies","limit":"Not all antibody formats are 150 kDa, contain Fc, or retain identical effector functions.","sources":[["Antibody biophysical properties","https://doi.org/10.1073/pnas.1616408114"],["BLINCYTO prescribing information","https://www.pi.amgen.com/united_states/blincyto/blincyto_pi_hcp_english.pdf"]]},{"id":"ab","label":"Therapeutic antibodies","group":"drug","summary":"A therapeutic antibody must combine the intended molecular function with acceptable stability, specificity, manufacturing behavior, and exposure.","input":"Antibody scaffold, accessible epitope, formulation, and exposure","output":"Target engagement with format-dependent biological effects","limit":"High affinity or structural confidence cannot replace aggregation, viscosity, immunogenicity, and functional measurements.","sources":[["Antibody biophysical properties","https://doi.org/10.1073/pnas.1616408114"]]},{"id":"adc","label":"Antibody–drug conjugates","group":"drug","summary":"An ADC couples protein-mediated recognition to a chemical payload, making trafficking, linker processing, and payload properties part of its pharmacology.","input":"Targeting antibody, linker, payload, and accessible antigen","output":"Localized payload exposure and downstream cellular effects","limit":"Antigen binding does not guarantee payload release. Payloads differ in targets and bystander behavior.","sources":[["ENHERTU prescribing information","https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7e67e73e-ddf4-4e4d-8b50-09d7514910b6"]]},{"id":"tce","label":"T-cell engagers","group":"drug","summary":"A T-cell engager redirects immune effector activity by bridging molecular recognition across cells, so productive geometry matters beyond the affinity of either binding arm.","input":"Target antigen, engager geometry, and available T cells","output":"Productive immune contacts and context-dependent target-cell killing","limit":"Not every bispecific antibody is a TCE, and peptide–HLA-targeting TCEs retain HLA dependence.","sources":[["TCE geometry study","https://doi.org/10.1073/pnas.2425781122"],["KIMMTRAK prescribing information","https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=24a49f57-d2fc-4ffe-9eb1-fe0460c6b067"]]},{"id":"mrna","label":"mRNA therapeutics","group":"drug","summary":"Therapeutic mRNA supplies a transient coding template whose translated protein, processing, and localization determine the downstream pharmacological role.","input":"Intact therapeutic mRNA delivered to a compatible cytoplasm","output":"Newly synthesized protein followed by biological activity","limit":"Expression does not require genomic integration. Transient RNA can still produce durable immune or protein-mediated effects.","sources":[["mRNA vaccine mechanisms","https://doi.org/10.1038/nrd.2017.243"],["Lipid nanoparticle delivery review","https://doi.org/10.1038/s41578-021-00358-0"]]},{"id":"lnp","label":"Lipid nanoparticles","group":"drug","summary":"A lipid nanoparticle changes where RNA travels and whether it reaches the cytoplasm, separating delivery performance from the sequence of the encoded protein.","input":"RNA cargo, lipid composition, and particle manufacturing state","output":"Protected cargo and context-dependent cellular delivery","limit":"Cellular uptake and tissue fluorescence do not establish endosomal escape or functional protein expression.","sources":[["Lipid nanoparticle delivery review","https://doi.org/10.1038/s41578-021-00358-0"]]},{"id":"aso","label":"Antisense oligonucleotides","group":"drug","summary":"Antisense oligonucleotides recognize RNA through complementarity, while their chemistry and binding site determine whether they promote degradation or alter RNA processing.","input":"Chemically defined oligonucleotide and complementary target RNA","output":"RNA degradation or changed processing and translation","limit":"Antisense therapy does not always lower protein. Splice correction can increase a functional product.","sources":[["Antisense mechanisms review","https://doi.org/10.1038/s41573-021-00162-z"]]},{"id":"sirna","label":"Small interfering RNA","group":"drug","summary":"An siRNA guides an RNA-interference complex toward complementary RNA, linking sequence recognition to reduced target transcript abundance.","input":"Delivered siRNA guide and accessible complementary target RNA","output":"Sequence-directed RNA cleavage and reduced transcript abundance","limit":"RNA recognition alone does not solve tissue delivery, off-target activity, or durable protein reduction.","sources":[["RNA interference therapeutics","https://doi.org/10.1038/s41573-019-0017-4"]]},{"id":"semaglutide","label":"Semaglutide","group":"drug","summary":"Semaglutide illustrates how noncanonical residue chemistry and a lipid side chain can improve peptide stability and exposure without simply maximizing receptor affinity.","input":"Modified GLP-1 analogue reaching its receptor context","output":"GLP-1 receptor activation with prolonged systemic exposure","limit":"Lipid conjugation is not lipid nanoparticle formulation, and improved exposure is distinct from stronger receptor affinity.","sources":[["Semaglutide discovery paper","https://doi.org/10.1021/acs.jmedchem.5b00726"]]},{"id":"cyclosporine_a","label":"Cyclosporine A","group":"drug","summary":"Cyclosporine A is an eleven-residue macrocyclic peptide whose solvent-sensitive conformations illustrate why peptide sequence alone cannot explain membrane permeability.","input":"Chemically defined cyclic peptide in a solvent environment","output":"Conformational changes and intracellular pharmacological target engagement","limit":"Its oral activity cannot be generalized to all cyclic peptides, and one conformation cannot establish its transport mechanism.","sources":[["Macrocycles in drug discovery","https://doi.org/10.1021/acs.jmedchem.3c00134"],["Cyclosporin conformational study","https://doi.org/10.1021/acs.jcim.1c00771"]]},{"id":"sirolimus","label":"Sirolimus","group":"drug","summary":"Sirolimus, also called rapamycin, is a nonpeptide macrolide whose FKBP12 complex acts on mTOR, connecting macrocyclic chemistry to protein-complex pharmacology.","input":"Rapamycin, FKBP12, and a compatible mTOR context","output":"Complex-mediated inhibition of mTOR-associated signaling","limit":"A macrocyclic scaffold is not evidence of a peptide backbone or direct ribosomal synthesis.","sources":[["Macrocycles in drug discovery","https://doi.org/10.1021/acs.jmedchem.3c00134"]]},{"id":"risdiplam","label":"Risdiplam","group":"drug","summary":"Risdiplam changes SMN2 pre-mRNA splicing to increase full-length SMN protein, demonstrating that a small molecule can intervene at RNA processing.","input":"Risdiplam exposure within an SMN2-expressing cellular context","output":"Altered SMN2 splicing and increased full-length SMN","limit":"This is RNA-processing pharmacology, not genomic sequence correction or a universal small-molecule mechanism.","sources":[["Risdiplam mechanism review","https://doi.org/10.1021/acsmedchemlett.0c00659"]]},{"id":"blinatumomab","label":"Blinatumomab","group":"drug","summary":"Blinatumomab is a CD19-by-CD3 protein engager that connects target-cell recognition to T-cell effector activity without a conjugated cytotoxic chemical payload.","input":"Accessible CD19, CD3-positive T cells, and drug exposure","output":"Cross-cell bridging and T-cell-mediated target-cell killing","limit":"Two binding activities do not alone establish productive killing, and its format does not represent every TCE.","sources":[["BLINCYTO prescribing information","https://www.pi.amgen.com/united_states/blincyto/blincyto_pi_hcp_english.pdf"]]},{"id":"tebentafusp","label":"Tebentafusp","group":"drug","summary":"Tebentafusp links gp100 peptide–HLA-A*02:01 recognition to CD3 engagement, connecting intracellular protein processing with recognition of a displayed cell-surface peptide.","input":"Displayed gp100 peptide–HLA-A*02:01 and CD3-positive T cells","output":"HLA-dependent immune recognition and redirected T-cell activity","limit":"Source-protein RNA abundance does not establish peptide presentation. This drug does not directly bind intact intracellular gp100.","sources":[["KIMMTRAK prescribing information","https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=24a49f57-d2fc-4ffe-9eb1-fe0460c6b067"]]},{"id":"tdxd","label":"Trastuzumab deruxtecan","group":"drug","summary":"T-DXd combines an anti-HER2 antibody with a cleavable linker and a topoisomerase-I-inhibitor payload, coupling recognition, intracellular processing, and DNA-damage pharmacology.","input":"HER2-accessible cells, intact conjugate, and intracellular processing","output":"Released DXd payload and downstream DNA-damage responses","limit":"DNA damage is not precise genome editing, and this mechanism does not describe every ADC.","sources":[["ENHERTU prescribing information","https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7e67e73e-ddf4-4e4d-8b50-09d7514910b6"]]},{"id":"mrna_1273","label":"mRNA-1273","group":"drug","summary":"The original mRNA-1273 vaccine formulation illustrates how an LNP delivers antigen-encoding RNA while the recipient's translation machinery produces the antigen.","input":"Lipid-formulated antigen mRNA and recipient cellular machinery","output":"Antigen production followed by an immune response","limit":"This historical formulation example does not establish current product composition, efficacy, or equivalence of other mRNA cargos.","sources":[["Lipid nanoparticle delivery review","https://doi.org/10.1038/s41578-021-00358-0"]]},{"id":"para","label":"Parabricks","group":"tool","summary":"Parabricks 4.8.0 accelerates secondary genomic analysis, converting reads into alignments and workflow-specific variant evidence rather than directly interpreting biological causality.","input":"Sequencing reads, reference genome, and analysis configuration","output":"Alignments and workflow-specific variant or expression-related outputs","limit":"The suite is not a foundation model. A valid variant call does not establish pathogenicity.","sources":[["Parabricks 4.8.0 documentation","https://docs.nvidia.com/clara/parabricks/v4.8.0/about-parabricks"]]},{"id":"codon","label":"CodonFM","group":"model","summary":"EnCodon represents framed coding sequences as codon tokens, preserving synonymous information that is lost when both sequences are reduced to the same amino acid string.","input":"In-frame coding sequence represented as ordered codon tokens","output":"Contextual embeddings and masked-codon probability distributions","limit":"A language-model score is not measured expression. The 5B release and earlier 1B evidence are separate.","sources":[["CodonFM official repository","https://github.com/NVIDIA-BioNeMo/CodonFM"],["EnCodon 5B model card","https://huggingface.co/nvidia/CodonFM-Encodon-5B-v1"]]},{"id":"af3","label":"AlphaFold 3","group":"model","summary":"AlphaFold 3 conditions all-atom structure generation on specified molecular identities, using diffusion and confidence estimation to propose a complex rather than infer its biological function.","input":"Protein and nucleic acid sequences with ligand chemistry","output":"Candidate complex coordinates and model-defined confidence estimates","limit":"Diffusion steps are not physical MD time, and confidence scores are not binding affinities.","sources":[["AlphaFold 3 paper","https://www.nature.com/articles/s41586-024-07487-w"],["AlphaFold 3 repository","https://github.com/google-deepmind/alphafold3"]]},{"id":"protenix2","label":"Protenix v2","group":"model","summary":"Protenix-v2 provides an AF3-like complex-prediction route whose software, checkpoint, input features, and benchmark protocol must be tracked together.","input":"Molecular specifications with compatible alignment and template features","output":"All-atom structure candidates and corresponding confidence outputs","limit":"Version-two weights have separate terms. Repository code licensing does not automatically govern every checkpoint.","sources":[["Protenix official repository","https://github.com/bytedance/Protenix"],["Protenix v2 report","https://github.com/bytedance/Protenix/blob/main/docs/PX2.pdf"]]},{"id":"boltz2","label":"Boltz-2","group":"model","summary":"Boltz-2 separates structural cofolding from a supervised affinity-related prediction task, showing why an affinity output requires its own training and evaluation contract.","input":"Specified molecular partners and supported ligand chemical representations","output":"Complex structures and supported affinity-related prediction outputs","limit":"Its affinity task does not convert other models' ipTM or pLDDT into experimental KD values.","sources":[["Boltz official repository","https://github.com/jwohlwend/boltz"]]},{"id":"openfold3","label":"OpenFold3","group":"model","summary":"OpenFold3 is an all-atom prediction implementation whose behavior depends on the paired software release and parameter set, including the reviewed OpenBind-0 default.","input":"Molecular specification and a compatible pretrained parameter set","output":"Predicted complex structures with model confidence annotations","limit":"An older preview checkpoint and a current default are different scientific objects despite sharing a project name.","sources":[["OpenFold3 official repository","https://github.com/aqlaboratory/openfold-3"]]},{"id":"opendde","label":"OpenDDE v2","group":"model","summary":"OpenDDE v2 supports cofolding and conditional design workflows, while public design can use an external inverse-folding model after backbone generation.","input":"Specified molecular components or target-conditioned design inputs","output":"Complex hypotheses or workflow-dependent molecular design candidates","limit":"Public weights are distinct from internally post-trained models. Design candidates do not inherit an experimental hit rate.","sources":[["OpenDDE official repository","https://github.com/aurekaresearch/OpenDDE"],["OpenDDE v2 report","https://github.com/aurekaresearch/OpenDDE/blob/bc9ebfa96f775b882e401cec708200b11ecb9588/assets/OpenDDE_v2.pdf"]]},{"id":"rfd","label":"RFD4-Proteina","group":"model","summary":"RFD4-Proteina jointly proposes residue identities and all-atom coordinates under target or geometry conditions, making generation a different task from predicting a fixed sequence's structure.","input":"Fixed molecular context, design masks, and geometric conditions","output":"Candidate residue identities and all-atom molecular coordinates","limit":"A generated structure is a proposal. Recycling, independent refolding, synthesis, and functional validation are distinct stages.","sources":[["RFD4-Proteina official repository","https://github.com/RosettaCommons/RFD4-Proteina"]]},{"id":"mol1","label":"Mol-1","group":"model","summary":"Mol-1 combines a Pairmixer–Pairformer trunk with all-atom diffusion, using recycling and confidence ranking to predict complexes from specified molecular components.","input":"Protein, DNA, RNA, ligand, and ion specifications","output":"Candidate all-atom complex structures and confidence scores","limit":"Reference-derived pocket or epitope constraints add information. Constrained and blind predictions cannot be pooled as equal-input comparisons.","sources":[["Mol-1 official repository","https://github.com/molence/Mol-1"],["Mol-1 research paper","https://arxiv.org/abs/2612.08103"]]},{"id":"cup","label":"cuPotential","group":"tool","summary":"cuPotential evaluates standard molecular-mechanics energy and force terms on GPUs, while a simulation engine supplies the integration and trajectory workflow.","input":"Coordinates, topology, force-field parameters, and periodic box settings","output":"Potential energies and forces for supported interactions","limit":"It is not a learned neural potential. Faster force evaluation does not establish accurate parameters or converged sampling.","sources":[["cuPotential official documentation","https://docs.nvidia.com/cuda/cupotential"]]},{"id":"openmm","label":"OpenMM","group":"tool","summary":"OpenMM combines a prepared molecular system, force definitions, and an integrator to propagate dynamical states, connecting coordinate models to explicit simulation assumptions.","input":"Prepared coordinates, topology, parameters, and integrator settings","output":"Time-indexed simulated states, trajectories, and observable estimates","limit":"A trajectory inherits force-field, integration, and sampling limitations. A plausible movie is not a validated free energy.","sources":[["OpenMM official project","https://openmm.org/"],["cuPotential official documentation","https://docs.nvidia.com/cuda/cupotential"]]},{"id":"cellfm","label":"State","group":"model","summary":"State separates observational cell-state representation from perturbation-response prediction, so selecting a State model means choosing a specific embedding or transition contract.","input":"Cellular expression measurements with task and context metadata","output":"Embedding representations or conditional perturbation-response predictions","limit":"State is a framework of distinct models, not a complete physical simulator or one universal checkpoint.","sources":[["State official repository","https://github.com/arcinstitute/state"],["State research paper","https://doi.org/10.1016/j.cell.2026.07.052"]]},{"id":"state_se","label":"State Embedding","group":"model","summary":"State Embedding learns representations from observed expression, compressing cellular measurements into features that can support downstream transition models.","input":"Observed expression profiles in a compatible gene representation","output":"Contextual cell embeddings for downstream modeling tasks","limit":"A useful embedding does not by itself predict an intervention, and pretraining exposure must be considered when declaring a context unseen.","sources":[["State official repository","https://github.com/arcinstitute/state"],["State research paper","https://doi.org/10.1016/j.cell.2026.07.052"]]},{"id":"state_st","label":"State Transition","group":"model","summary":"State Transition predicts a perturbed cell-state distribution from control context and intervention information, with checkpoints specialized to datasets and input representations.","input":"Control-cell representation with perturbation and context conditions","output":"Predicted expression or state distributions after perturbation","limit":"Generalization to a new perturbation, donor, dose, or cell context requires separate tests and matched controls.","sources":[["State official repository","https://github.com/arcinstitute/state"],["State ST-SE-Tahoe model package","https://huggingface.co/arcinstitute/ST-SE-Tahoe"]]},{"id":"stack","label":"Stack","group":"model","summary":"Stack models blocks of cell-by-gene measurements with cell-wise and gene-wise attention, allowing the surrounding cell context to influence its representations.","input":"Expression matrix blocks containing multiple cells and genes","output":"Context-dependent cellular and gene expression representations","limit":"Cross-cell statistical context is not direct evidence of physical cell contact or causal intercellular signaling.","sources":[["Stack official repository","https://github.com/ArcInstitute/stack"]]},{"id":"maxtoki","label":"MaxToki","group":"model","summary":"MaxToki combines expression-ranked gene tokens with temporal information to learn relationships among cell states and time intervals.","input":"Expression-ranked gene tokens with available temporal context","output":"Learned state relationships and temporal prediction outputs","limit":"Gene tokens are not DNA bases or codons, and temporal association does not establish a causal driver.","sources":[["MaxToki official repository","https://github.com/NVIDIA/maxToki"]]},{"id":"tahoe100m","label":"Tahoe-100M","group":"evidence","summary":"Tahoe-100M measures large-scale drug responses across cancer-cell contexts, providing about one hundred million transcriptomes under 1,100 drug–dose conditions.","input":"Drug-treated cancer-cell populations measured by single-cell sequencing","output":"Perturbation-associated expression data across fifty cancer cell lines","limit":"A drug–dose condition is not a distinct drug. This dataset does not directly measure TCE immune synapses or LNP escape.","sources":[["Tahoe-100M research paper","https://doi.org/10.1016/j.cell.2026.08.035"]]},{"id":"tahoex1","label":"Tahoe-x1","group":"model","summary":"Tahoe-x1 learns cellular and drug-related representations from expression data, linking a large perturbation resource to task-adapted prediction rather than whole-cell simulation.","input":"Gene expression with supported cellular and drug context","output":"Cellular embeddings and adapted expression-response predictions","limit":"Training scale does not establish transfer to patients, normal tissues, immune cocultures, or unseen mechanisms.","sources":[["Tahoe-x1 official repository","https://github.com/tahoebio/tahoe-x1"],["Tahoe-100M research paper","https://doi.org/10.1016/j.cell.2026.08.035"]]},{"id":"geneformer","label":"Geneformer","group":"model","summary":"Geneformer converts relative gene expression into ranked gene tokens, learning context from their order rather than treating a cell as a nucleotide sequence.","input":"Normalized expression converted into a ranked gene list","output":"Contextual gene and cell representations for adapted tasks","limit":"Token deletion and attention patterns are computational probes, not independently established biological interventions.","sources":[["Geneformer official model card","https://huggingface.co/ctheodoris/Geneformer"]]},{"id":"scgpt","label":"scGPT","group":"model","summary":"scGPT combines gene identity with expression-value representations, allowing the same gene token to carry different measured abundance in different cells.","input":"Gene identifiers, expression values, and compatible metadata","output":"Cellular embeddings and task-specific expression prediction outputs","limit":"A checkpoint trained on one measurement modality does not automatically observe every molecular layer or predict causal drug response.","sources":[["scGPT official repository","https://github.com/bowang-lab/scGPT"]]},{"id":"scfoundation","label":"scFoundation","group":"model","summary":"scFoundation encodes large expression profiles into cellular and gene representations that can be supplied to separate downstream prediction models.","input":"Mapped gene-expression profiles with compatible preprocessing and depth","output":"Contextual cell embeddings and gene-level representation tensors","limit":"A downstream model combined with scFoundation is a pipeline. Its performance cannot be attributed to the embedding alone.","sources":[["scFoundation official repository","https://github.com/biomap-research/scFoundation"]]},{"id":"celleval2","label":"cell-eval2","group":"tool","summary":"cell-eval2 evaluates predicted perturbation responses through a versioned metric protocol, separating scoring infrastructure from the models that generate the predictions.","input":"Predicted responses, measured controls, and fixed evaluation settings","output":"Versioned response metrics and diagnostic evaluation summaries","limit":"Old CellEval results cannot be relabeled as cell-eval2 results without rescoring under the new protocol.","sources":[["cell-eval2 official repository","https://github.com/ArcInstitute/cell-eval2"]]},{"id":"bind","label":"BindClaw","group":"agent","summary":"BindClaw turns a biological objective into explicit assay comparisons before coordinating candidate design and evaluation, preserving the distinction between generation and evidence.","input":"Biological objective, comparator states, and candidate evidence","output":"Defined assay comparisons and coordinated design-evaluation records","limit":"A computational filter can narrow the candidate set. The project page still listed the code as forthcoming at review time.","sources":[["BindClaw official project","https://research.nvidia.com/labs/dbr/assets/pages/bindclaw/"]]},{"id":"rosa","label":"Rosalind Workbench","group":"agent","summary":"Rosalind Workbench organizes scientific reasoning, connected tools, and research artifacts, while each specialized model or computation retains its own input and evidence contract.","input":"Research questions, local data, and configured scientific tools","output":"Inspectable analyses, research artifacts, and evidence-linked hypotheses","limit":"A workbench brand does not prove a particular integration is available. Model reasoning and executed tool results have separate provenance.","sources":[["Rosalind official product page","https://openai.com/rosalind/"]]},{"id":"gpt_rosalind","label":"GPT-Rosalind","group":"model","summary":"GPT-Rosalind supplies scientific language reasoning within a broader research workflow, while connected domain models perform distinct tasks such as structural prediction or sequencing analysis.","input":"Scientific questions with supplied evidence and available context","output":"Scientific explanations, analysis plans, and reasoned research hypotheses","limit":"Language-model output does not establish that a scientific computation or experiment occurred. Public descriptions do not disclose every training detail.","sources":[["Rosalind official product page","https://openai.com/rosalind/"]]},{"id":"claude","label":"Claude Science","group":"agent","summary":"Claude Science coordinates scientific tools and configurable compute around persistent research artifacts, distinguishing an agent workbench from a single biomolecular foundation model.","input":"Scientific questions, data, skills, and configured compute access","output":"Analysis artifacts, scientific views, and reviewable research history","limit":"A reviewer agent does not replace independent method checks, controls, or experimental validation.","sources":[["Claude Science official announcement","https://www.anthropic.com/news/claude-science-ai-workbench"]]},{"id":"validation","label":"Independent validation","group":"evidence","summary":"Validation asks whether each computational or experimental claim survives a measurement suited to that claim, preserving separate judgments about structure, binding, function, and developability.","input":"Candidates, controls, raw measurements, and prespecified decision criteria","output":"Layer-specific evidence with uncertainty and documented failure cases","limit":"No single confidence score or aggregate benchmark substitutes for biological function, exposure, safety, and clinical outcomes.","sources":[["Antibody biophysical properties","https://doi.org/10.1073/pnas.1616408114"],["cell-eval2 official repository","https://github.com/ArcInstitute/cell-eval2"],["TCE geometry study","https://doi.org/10.1073/pnas.2425781122"]]}],"edges":[{"source":"base","target":"nucleotide","kind":"classification","label":"Contributes the nucleobase"},{"source":"base","target":"basepair","kind":"classification","label":"Participates in complementary pairs"},{"source":"nucleotide","target":"dna","kind":"classification","label":"Forms the repeating units of DNA"},{"source":"nucleotide","target":"rna","kind":"classification","label":"Forms the repeating units of RNA"},{"source":"basepair","target":"dna","kind":"classification","label":"Describes complementary strand contacts"},{"source":"basepair","target":"rna","kind":"classification","label":"Describes paired RNA positions"},{"source":"dna","target":"dna","kind":"sequence","label":"DNA replication"},{"source":"dna","target":"rna","kind":"sequence","label":"Serves as a template for transcription"},{"source":"rna","target":"dna","kind":"sequence","label":"Can serve as a reverse-transcription template"},{"source":"rna","target":"rna","kind":"sequence","label":"RNA replication in specific systems"},{"source":"messenger_rna","target":"rna","kind":"classification","label":"Is a form of"},{"source":"ncrna","target":"rna","kind":"classification","label":"Is a form of"},{"source":"trna","target":"ncrna","kind":"classification","label":"Is a noncoding adapter RNA"},{"source":"messenger_rna","target":"codon_unit","kind":"classification","label":"Contains framed coding triplets"},{"source":"codon_unit","target":"amino_acid","kind":"sequence","label":"Sense codons specify residues"},{"source":"messenger_rna","target":"polypeptide","kind":"sequence","label":"Specifies translated residue order"},{"source":"trna","target":"ribosome","kind":"regulation","label":"Supplies charged translation adapters"},{"source":"ribosome","target":"messenger_rna","kind":"regulation","label":"Reads coding triplets"},{"source":"ribosome","target":"polypeptide","kind":"regulation","label":"Catalyzes peptide chain elongation"},{"source":"amino_acid","target":"polypeptide","kind":"classification","label":"Forms peptide chain residues"},{"source":"polypeptide","target":"protein","kind":"classification","label":"Folds and assembles into"},{"source":"protein","target":"dna","kind":"regulation","label":"Regulates gene transcription"},{"source":"protein","target":"rna","kind":"regulation","label":"Regulates RNA processing"},{"source":"ncrna","target":"messenger_rna","kind":"regulation","label":"Can regulate transcript fate"},{"source":"protein","target":"cell","kind":"regulation","label":"Regulates cellular processes"},{"source":"cell","target":"transcriptome","kind":"measurement","label":"Provides sampled cellular RNA"},{"source":"rna","target":"transcriptome","kind":"measurement","label":"Contributes measured transcript counts"},{"source":"dna","target":"sequencing_reads","kind":"measurement","label":"Provides DNA sequencing templates"},{"source":"rna","target":"sequencing_reads","kind":"measurement","label":"Provides RNA sequencing templates"},{"source":"sequencing_reads","target":"para","kind":"measurement","label":"Supplies raw read evidence"},{"source":"para","target":"variants","kind":"measurement","label":"Infers sequence variant calls"},{"source":"para","target":"transcriptome","kind":"measurement","label":"Supplies splice-aware RNA alignments"},{"source":"variants","target":"dna","kind":"measurement","label":"Describes supported sequence differences"},{"source":"antibody","target":"protein","kind":"classification","label":"Is a scaffold of"},{"source":"ab","target":"antibody","kind":"classification","label":"Uses antibody protein scaffolds"},{"source":"pep","target":"polypeptide","kind":"classification","label":"Uses peptide chain backbones"},{"source":"cyclic_peptide","target":"pep","kind":"classification","label":"Uses cyclic peptide chemistry"},{"source":"macrocyclic_peptide","target":"cyclic_peptide","kind":"classification","label":"Has cyclic peptide backbone"},{"source":"macrocyclic_peptide","target":"macrocycle","kind":"classification","label":"Has macrocyclic ring topology"},{"source":"nonpeptide_macrocycle","target":"macrocycle","kind":"classification","label":"Has nonpeptide macrocyclic topology"},{"source":"nonpeptide_macrocycle","target":"small","kind":"classification","label":"Can occupy small-molecule space"},{"source":"adc","target":"antibody","kind":"classification","label":"Contains a targeting antibody"},{"source":"adc","target":"small","kind":"delivery","label":"Carries chemical payloads"},{"source":"tce","target":"protein","kind":"classification","label":"Uses protein bridging architectures"},{"source":"small","target":"protein","kind":"pharmacology","label":"Modulates protein target activity"},{"source":"small","target":"rna","kind":"pharmacology","label":"Can modify RNA processing"},{"source":"pep","target":"protein","kind":"pharmacology","label":"Modulates receptors or interfaces"},{"source":"ab","target":"protein","kind":"pharmacology","label":"Recognizes accessible protein epitopes"},{"source":"adc","target":"cell","kind":"delivery","label":"Delivers active chemical payloads"},{"source":"tce","target":"cell","kind":"pharmacology","label":"Redirects T cell activity"},{"source":"lnp","target":"mrna","kind":"delivery","label":"Protects therapeutic RNA cargo"},{"source":"lnp","target":"cell","kind":"delivery","label":"Supports cellular cargo delivery"},{"source":"mrna","target":"messenger_rna","kind":"delivery","label":"Supplies cytoplasmic coding templates"},{"source":"mrna","target":"protein","kind":"sequence","label":"Encodes therapeutic protein products"},{"source":"aso","target":"rna","kind":"pharmacology","label":"Changes target RNA fate"},{"source":"sirna","target":"rna","kind":"pharmacology","label":"Directs target RNA cleavage"},{"source":"semaglutide","target":"pep","kind":"classification","label":"Is a modified peptide drug"},{"source":"semaglutide","target":"protein","kind":"pharmacology","label":"Activates GLP-1 receptor signaling"},{"source":"cyclosporine_a","target":"macrocyclic_peptide","kind":"classification","label":"Is a macrocyclic peptide"},{"source":"cyclosporine_a","target":"protein","kind":"pharmacology","label":"Modulates intracellular protein signaling"},{"source":"sirolimus","target":"nonpeptide_macrocycle","kind":"classification","label":"Is a nonpeptide macrolide"},{"source":"sirolimus","target":"protein","kind":"pharmacology","label":"Inhibits mTOR through FKBP12"},{"source":"risdiplam","target":"small","kind":"classification","label":"Is a small-molecule splicing modifier"},{"source":"risdiplam","target":"rna","kind":"pharmacology","label":"Alters precursor RNA splicing"},{"source":"blinatumomab","target":"tce","kind":"classification","label":"Is a CD19–CD3 engager"},{"source":"blinatumomab","target":"cell","kind":"pharmacology","label":"Bridges target and effector"},{"source":"tebentafusp","target":"tce","kind":"classification","label":"Is a peptide–HLA-directed engager"},{"source":"tebentafusp","target":"protein","kind":"pharmacology","label":"Recognizes presented gp100 peptide"},{"source":"tebentafusp","target":"cell","kind":"pharmacology","label":"Recognizes displayed peptide–HLA complexes"},{"source":"tdxd","target":"adc","kind":"classification","label":"Is a HER2-directed conjugate"},{"source":"tdxd","target":"dna","kind":"pharmacology","label":"Induces payload-mediated DNA damage"},{"source":"mrna_1273","target":"mrna","kind":"classification","label":"Is an antigen-encoding mRNA formulation"},{"source":"mrna_1273","target":"lnp","kind":"classification","label":"Uses lipid nanoparticle delivery"},{"source":"dna","target":"codon","kind":"prediction","label":"Provides framed coding sequences"},{"source":"codon","target":"mrna","kind":"design","label":"Scores synonymous coding candidates"},{"source":"codon","target":"variants","kind":"prediction","label":"Supports adapted variant analysis"},{"source":"protein","target":"af3","kind":"prediction","label":"Supplies a protein sequence"},{"source":"rna","target":"af3","kind":"prediction","label":"Supplies RNA partner sequences"},{"source":"dna","target":"af3","kind":"prediction","label":"Supplies DNA partner sequences"},{"source":"small","target":"af3","kind":"prediction","label":"Supplies ligand chemical specifications"},{"source":"af3","target":"protein","kind":"prediction","label":"Predicts specified complex coordinates"},{"source":"protenix2","target":"protein","kind":"prediction","label":"Predicts molecular complex structures"},{"source":"boltz2","target":"protein","kind":"prediction","label":"Predicts specified complex structures"},{"source":"boltz2","target":"small","kind":"prediction","label":"Predicts supported affinity-related outputs"},{"source":"openfold3","target":"protein","kind":"prediction","label":"Predicts all-atom complex coordinates"},{"source":"opendde","target":"protein","kind":"prediction","label":"Predicts specified molecular complexes"},{"source":"opendde","target":"pep","kind":"design","label":"Proposes conditional peptide candidates"},{"source":"rfd","target":"protein","kind":"design","label":"Generates sequence and coordinates"},{"source":"rfd","target":"pep","kind":"design","label":"Proposes constrained molecular candidates"},{"source":"rfd","target":"af3","kind":"prediction","label":"Proposes candidates for refolding"},{"source":"mol1","target":"protein","kind":"prediction","label":"Predicts all-atom complex hypotheses"},{"source":"mol1","target":"antibody","kind":"prediction","label":"Predicts antibody interface geometry"},{"source":"mol1","target":"small","kind":"prediction","label":"Predicts protein-ligand binding poses"},{"source":"af3","target":"openmm","kind":"simulation","label":"Supplies coordinates that require preparation"},{"source":"mol1","target":"openmm","kind":"simulation","label":"Supplies coordinates that require preparation"},{"source":"cup","target":"openmm","kind":"simulation","label":"Computes forces for supported interactions"},{"source":"openmm","target":"protein","kind":"simulation","label":"Propagates prepared molecular states"},{"source":"openmm","target":"macrocyclic_peptide","kind":"simulation","label":"Samples parameterized peptide conformations"},{"source":"openmm","target":"small","kind":"simulation","label":"Samples parameterized molecular conformations"},{"source":"state_se","target":"cellfm","kind":"classification","label":"Encodes cellular states"},{"source":"state_st","target":"cellfm","kind":"classification","label":"Models responses to perturbations"},{"source":"transcriptome","target":"state_se","kind":"prediction","label":"Supplies observed expression profiles"},{"source":"state_se","target":"state_st","kind":"prediction","label":"Supplies compatible state embeddings"},{"source":"transcriptome","target":"state_st","kind":"prediction","label":"Supplies observed control profiles"},{"source":"state_st","target":"cell","kind":"prediction","label":"Predicts conditional response distributions"},{"source":"transcriptome","target":"stack","kind":"prediction","label":"Supplies cell-by-gene matrix blocks"},{"source":"stack","target":"cell","kind":"prediction","label":"Represents cross-cell expression context"},{"source":"transcriptome","target":"maxtoki","kind":"prediction","label":"Supplies ranked gene observations"},{"source":"maxtoki","target":"cell","kind":"prediction","label":"Predicts temporal state relationships"},{"source":"tahoe100m","target":"transcriptome","kind":"classification","label":"Contains measured perturbation transcriptomes"},{"source":"tahoe100m","target":"tahoex1","kind":"prediction","label":"Supplies expression training data"},{"source":"tahoe100m","target":"state_st","kind":"prediction","label":"Supplies drug-response training data"},{"source":"transcriptome","target":"tahoex1","kind":"prediction","label":"Supplies cellular expression observations"},{"source":"tahoex1","target":"cell","kind":"prediction","label":"Predicts adapted cellular responses"},{"source":"transcriptome","target":"geneformer","kind":"prediction","label":"Supplies ranked expression inputs"},{"source":"geneformer","target":"cell","kind":"prediction","label":"Represents observed cellular context"},{"source":"transcriptome","target":"scgpt","kind":"prediction","label":"Supplies gene and value inputs"},{"source":"scgpt","target":"cell","kind":"prediction","label":"Represents measured cellular states"},{"source":"transcriptome","target":"scfoundation","kind":"prediction","label":"Supplies mapped expression profiles"},{"source":"scfoundation","target":"cell","kind":"prediction","label":"Represents observed expression context"},{"source":"state_st","target":"celleval2","kind":"validation","label":"Submits predictions for evaluation"},{"source":"transcriptome","target":"celleval2","kind":"validation","label":"Supplies measured reference responses"},{"source":"celleval2","target":"validation","kind":"validation","label":"Produces versioned evaluation evidence"},{"source":"gpt_rosalind","target":"rosa","kind":"orchestration","label":"Supports scientific reasoning tasks"},{"source":"rosa","target":"validation","kind":"orchestration","label":"Organizes reviewable research evidence"},{"source":"claude","target":"validation","kind":"orchestration","label":"Coordinates analysis and review"},{"source":"bind","target":"validation","kind":"orchestration","label":"Defines assay comparison criteria"},{"source":"bind","target":"rfd","kind":"orchestration","label":"Can coordinate molecular design"},{"source":"rosa","target":"para","kind":"orchestration","label":"Possible sequencing analysis tool"},{"source":"claude","target":"af3","kind":"orchestration","label":"Possible structure prediction tool"},{"source":"ab","target":"validation","kind":"validation","label":"Requires functional evidence"},{"source":"pep","target":"validation","kind":"validation","label":"Requires functional evidence"},{"source":"macrocyclic_peptide","target":"validation","kind":"validation","label":"Requires functional evidence"},{"source":"small","target":"validation","kind":"validation","label":"Requires functional evidence"},{"source":"tce","target":"validation","kind":"validation","label":"Requires functional evidence"},{"source":"adc","target":"validation","kind":"validation","label":"Requires functional evidence"},{"source":"mrna","target":"validation","kind":"validation","label":"Requires functional evidence"},{"source":"lnp","target":"validation","kind":"validation","label":"Requires functional evidence"},{"source":"af3","target":"validation","kind":"validation","label":"Needs an independent check"},{"source":"mol1","target":"validation","kind":"validation","label":"Needs an independent check"},{"source":"rfd","target":"validation","kind":"validation","label":"Needs an independent check"},{"source":"opendde","target":"validation","kind":"validation","label":"Needs an independent check"},{"source":"state_st","target":"validation","kind":"validation","label":"Needs an independent check"},{"source":"tahoex1","target":"validation","kind":"validation","label":"Needs an independent check"},{"source":"stack","target":"validation","kind":"validation","label":"Needs an independent check"},{"source":"maxtoki","target":"validation","kind":"validation","label":"Needs an independent check"},{"source":"geneformer","target":"validation","kind":"validation","label":"Needs an independent check"},{"source":"scgpt","target":"validation","kind":"validation","label":"Needs an independent check"},{"source":"scfoundation","target":"validation","kind":"validation","label":"Needs an independent check"},{"source":"messenger_rna","target":"codon","kind":"prediction","label":"Supplies the in-frame coding region"},{"source":"messenger_rna","target":"transcriptome","kind":"measurement","label":"Contributes to measured gene expression"}],"views":["pathways","codons","structure","network","benchmarks"],"atoms":[[1,"MET",26.266,25.413,2.842],[2,"GLN",26.85,29.021,3.898],[3,"ILE",26.235,30.058,7.497],[4,"PHE",26.772,33.436,9.197],[5,"VAL",28.605,33.965,12.503],[6,"LYS",27.691,37.315,14.143],[7,"THR",30.225,38.643,16.662],[8,"LEU",29.607,41.18,19.467],[9,"THR",31.422,43.94,17.553],[10,"GLY",28.978,43.96,14.678],[11,"LYS",31.191,42.012,12.331],[12,"THR",29.542,39.02,10.653],[13,"ILE",31.72,36.289,9.176],[14,"THR",30.505,33.884,6.512],[15,"LEU",31.677,30.275,6.639],[16,"GLU",31.22,27.341,4.275],[17,"VAL",30.288,24.245,6.193],[18,"GLU",28.468,20.94,5.98],[19,"PRO",25.829,19.825,8.494],[20,"SER",28.054,16.835,9.21],[21,"ASP",30.796,19.083,10.566],[22,"THR",31.398,19.064,14.286],[23,"ILE",31.288,22.201,16.417],[24,"GLU",35.031,21.722,17.069],[25,"ASN",35.59,21.945,13.302],[26,"VAL",33.533,25.097,12.978],[27,"LYS",35.596,26.715,15.736],[28,"ALA",38.794,25.761,13.88],[29,"LYS",37.471,27.391,10.668],[30,"ILE",36.731,30.57,12.645],[31,"GLN",40.269,30.508,14.115],[32,"ASP",41.718,30.022,10.643],[33,"LYS",39.808,32.994,9.233],[34,"GLU",39.676,35.547,12.072],[35,"GLY",42.345,34.269,14.431],[36,"ILE",40.226,33.716,17.509],[37,"PRO",41.461,30.751,19.594],[38,"PRO",38.817,28.02,19.889],[39,"ASP",39.063,28.063,23.695],[40,"GLN",37.738,31.637,23.712],[41,"GLN",34.738,30.875,21.473],[42,"ARG",31.2,30.329,22.78],[43,"LEU",28.762,29.573,19.906],[44,"ILE",25.034,30.17,20.401],[45,"PHE",22.126,29.062,18.183],[46,"ALA",18.443,29.143,19.083],[47,"GLY",19.399,29.894,22.655],[48,"LYS",21.55,26.796,23.133],[49,"GLN",25.349,26.872,23.643],[50,"LEU",26.826,24.521,21.012],[51,"GLU",29.015,21.657,22.288],[52,"ASP",32.262,20.67,20.514],[53,"GLY",31.568,16.962,19.825],[54,"ARG",28.108,17.439,18.276],[55,"THR",27.574,18.192,14.563],[56,"LEU",25.594,21.109,13.072],[57,"SER",22.924,18.583,12.025],[58,"ASP",22.418,17.638,15.693],[59,"TYR",21.079,21.149,16.251],[60,"ASN",19.065,21.352,12.999],[61,"ILE",21.184,24.263,11.69],[62,"GLN",20.081,24.773,8.033],[63,"LYS",21.656,26.847,5.24],[64,"GLU",21.907,30.563,5.881],[65,"SER",21.419,30.253,9.62],[66,"THR",23.212,32.762,11.891],[67,"LEU",25.149,31.609,14.98],[68,"HIS",26.179,34.127,17.65],[69,"LEU",29.801,34.145,18.829],[70,"VAL",30.479,35.369,22.374],[71,"LEU",34.145,35.472,23.481],[72,"ARG",35.161,34.174,26.896],[73,"LEU",38.668,35.502,27.68],[74,"ARG",40.873,33.802,30.253],[75,"GLY",41.845,36.55,32.686],[76,"GLY",40.373,39.813,33.944]],"panels":[{"id":"A","dataset":"OpenBench-AB","metric":"Interface success, DockQ >= 0.23","unit":"percent","models":["OpenDDE-v2","Protenix-v2","ESMFold2"],"values":[65.0,53.8,51.6],"scope":"117 complexes / 223 interfaces; 5 seeds x 5 samples; confidence-ranked top-1; LocalColabFold MSA; no templates or RNA MSA.","time":"PDB 2025-07-01 to 2026-10-07; OpenDDE training cutoff 2025-06-30. Baseline cutoffs differ.","source":"https://github.com/aurekaresearch/OpenDDE/blob/bc9ebfa96f775b882e401cec708200b11ecb9588/assets/OpenDDE_v2.pdf","locator":"pp5-6 Fig.5; p35 Appendix G/Table 9","confidence_interval":null},{"id":"B","dataset":"FoldBench-AB","metric":"Success, DockQ > 0.23","unit":"percent","models":["Protenix-v2","Protenix-v1","AlphaFold 3"],"values":[65.0,52.3,48.8],"scope":"5 seeds; ranked top-1. Fig.2 labels entries/clusters as 104/160; cluster reconstruction not performed.","time":"v1/v2 default training cutoff 2021-09-30. AF3 comparator is imported from the cited benchmark.","source":"https://github.com/bytedance/Protenix/blob/main/docs/PX2.pdf","locator":"Protenix-v2 technical report, p3 Fig.2","confidence_interval":null},{"id":"C","dataset":"RNP: low-similarity pockets","metric":"Ligand RMSD \u003c 2 A AND lDDT-PLI > 0.8","unit":"percent","models":["Mol-1","AlphaFold 3"],"values":[36.1,24.6],"scope":"SuCOS-pocket 0-20% bin; figure shows 57 systems; exact system-ligand-pair denominator not separately reported. Common pair intersection; 5 x 5, confidence top-1; Mol-1 uses 10 cycles.","source":"https://arxiv.org/pdf/2612.08103v1","locator":"p5 section2.2; p6 Fig.3a; pp25-26 Appendix A.2","confidence_interval":null},{"id":"D","dataset":"State: Tahoe zero-shot","metric":"Metric-specific scores","unit":"unitless","models":["ST with X_state","ST with X_hvg"],"metrics":["AUPRC","LFC Spearman"],"values":[[0.5395,0.3004],[0.287,0.4324]],"scope":"Five matched contexts; saved author CellEval v1 runs, 2026-11-12 refresh; recipes not fully controlled. No CellEval2 rescoring.","source":"https://huggingface.co/arcinstitute/ST-SE-Tahoe","locator":"README same-context summary; benchmark/matched_context_metrics.csv","confidence_interval":null}],"arena":[{"start_exclusive":"2025-06-30","end_inclusive":"2026-12-20","panel_n":277,"common_n":277,"mode":"msa","formats":["Fab","VHH"],"models":[{"model":"mol1","n":277,"mean_dockq":0.34882671480144417,"sr_0.23":0.48014440433212996,"sr_0.49":0.37545126353790614,"sr_0.80":0.148014440433213},{"model":"opendde2","n":277,"mean_dockq":0.38692274368231044,"sr_0.23":0.5234657039711191,"sr_0.49":0.4332129963898917,"sr_0.80":0.22021660649819494}]},{"start_exclusive":"2025-12-31","end_inclusive":"2026-12-20","panel_n":159,"common_n":159,"mode":"msa","formats":["Fab","VHH"],"models":[{"model":"mol1","n":159,"mean_dockq":0.3583031446540881,"sr_0.23":0.5031446540880503,"sr_0.49":0.389937106918239,"sr_0.80":0.14465408805031446},{"model":"opendde2","n":159,"mean_dockq":0.33041069182389926,"sr_0.23":0.4716981132075472,"sr_0.49":0.36477987421383645,"sr_0.80":0.15723270440251572}]}],"as_of":"2026-12-21"}</script>
+<script>
+'use strict';
+(() => {
+const data=JSON.parse(document.getElementById('atlas-data').textContent);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nodes=new Map(data.nodes.map(n=>[n.id,n]));
+const external=(name,url)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(name)+' ↗</a>';
+const refs=(list)=>'<div class="refs">'+list.map(x=>external(...x)).join('')+'</div>';
+const link=(key,text)=>'<a href="#network/'+key+'">'+esc(text||nodes.get(key).label)+' ↗</a>';
+const active=(test)=>test?' aria-current="true"':'';
+const opt=(key,label,sel)=>'<option value="'+key+'"'+(key===sel?' selected':'')+'>'+esc(label)+'</option>';
+const views={pathways:'Pathways',codons:'Codons',structure:'3D structure',network:'Component network',benchmarks:'Benchmarks'};
+let onExit=()=>{};
+const lasts={pathways:'expression',codons:'synonymous',structure:'4-66',network:'protein',benchmarks:'openbench'};
+// All vector drawings are schematic except the projection of PDB 1UBQ.
+const C='var(--c)', D='var(--d)', E='var(--e)', P='var(--p)', B='var(--bg)', H='var(--ink)', L='var(--line)';
+const series=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+const tint=(c,f=13)=>'color-mix(in srgb, '+c+' '+f+'%, '+B+')';
+const circle=(x,y,r,col,fill=B,w=1.7)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" stroke="'+col+'" fill="'+fill+'" stroke-width="'+w+'"/>';
+const path=(d,col,w=2,fill='none',more='')=>'<path d="'+d+'" stroke="'+col+'" stroke-width="'+w+'" fill="'+fill+'" '+more+'/>';
+const line=(x1,y1,x2,y2,col,w=2)=>path('M'+x1+' '+y1+'L'+x2+' '+y2,col,w);
+const group=(t,str)=>'<g transform="'+t+'">'+str+'</g>';
+const point=(x,y,l,a)=>[x+l*Math.cos(a),y+l*Math.sin(a)];
+const dots=(n,x,y,r,col)=>series(n,i=>circle(...point(x,y,r*([.56,.85,.71,.44][i%4]),i*2.4),1.6,col,col,0));
+function strand(x,y,n,step=10) {
+  const p=Array.from({length:n},(_,i)=>[x+step*i,y+10*Math.cos(i*.67)]);
+  return path('M'+p.join(' L'),C,2.8)+p.map(([a,b],i)=>line(a,b,a+1,b-10,[D,E,P,C][i%4],3.4)+circle(a,b,2.8,C,B,1.6)).join('');
+}
+function helix(){
+  const at=(i,s)=>[10+i*6.1,55+s*23*Math.sin(i*.357-.53)];
+  const items=[];
+  for(let i=0;i<24;i++) {
+    const [x,y]=at(i,1),[a,b]=at(i,-1);
+    if(Math.abs(y-b)>6)items.push([0,line(x,y,x,55,i%2?E:D,2.1)+line(a,55,a,b,i%2?D:E,2.1)]);
+    if(i===23)break;
+    for(const s of [1,-1]){
+      const z=Math.cos((i+.5)*.357-.53)*s;
+      const color=s===1?C:D;
+      items.push([z,line(...at(i,s),...at(i+1,s),tint(color,78+21*z),5.3+1.4*z)]);
+    }
+  }
+  return items.sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join('');
+}
+function projected(angle,pitch,width,height,pad){
+  const pts=data.atoms.map(([i,aa,x,y,z])=>{
+    const a=x*Math.cos(angle)+z*Math.sin(angle),b=z*Math.cos(angle)-x*Math.sin(angle);
+    return [a,y*Math.cos(pitch)+b*Math.sin(pitch),b*Math.cos(pitch)-y*Math.sin(pitch)];
+  });
+  const ranges=[0,1,2].map(k=>{const p=pts.map(x=>x[k]);return [Math.min(...p),Math.max(...p)]});
+  const [rx,ry]=ranges.map(([a,b])=>b-a),scale=Math.min((width-pad*2)/rx,(height-pad*2)/ry);
+  return pts.map(p=>p.map((x,i)=>i===2?(x-ranges[i][0])/(ranges[i][1]-ranges[i][0]):((x-(ranges[i][1]+ranges[i][0])*.5)*scale+(i?height:width)/2)));
+}
+function backbone(pts,radius) {
+  const strokes=[];
+  for(let i=1;i<pts.length;i++) {
+    const [x,y,a]=pts[i-1], [u,v,b]=pts[i],q=(a+b)/2;
+    const base=i<24?D:i<50?C:P;
+    const c=tint(base,57+q*43), w=radius*(.7+.45*q);
+    strokes.push([q,line(x,y,u,v,B,w+1.5)+line(x,y,u,v,c,w)+line(x,y-1,u,v-1,tint(base,37+32*q),w*.24)]);
+  }
+  return strokes.sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join('');
+}
+function cell(x,y,r,col,dy=0){
+  return circle(x,y,r,col,tint(col,9),2.4)+circle(x,y,r-4,tint(col,53),'none',1)+
+   circle(x-r*.13,y+dy,r*.4,col,tint(col,23),1.5)+dots(13,x,y,r*.96,col)+
+   series(3,i=>group('translate('+(x+r*.38)+' '+(y-r*.38+i*4)+') rotate(20)',path('M-7 1 Q0 -3 7 1',col,1.25)));
+}
+function antibody(x=80,y=58,scale=1,rotation=0,payload=false){
+  return group('translate('+x+' '+y+') rotate('+rotation+') scale('+scale+')',
+    [-1,1].map(s=>group('scale('+s+' 1)',path('M4 38 V8 Q4 3 10 -3 L32 -28',C,7)+line(17,-1,38,-21,D,5.5)+
+      line(26,-21,32,-28,E,7)+line(33,-16,38,-21,E,5.5)+
+      (payload?path('M6 25 L15 25 19 19 M18 -11 L13 -19 19 -25',P,1.6)+circle(20,18,4.8,P,P)+circle(20,-27,4.8,P,P):'')
+    )).join('')+line(-3,10,3,10,D,1.2));
+}
+function bridge(which){
+  const paired=which!=='arms';
+  const r=paired?34:29;
+  let s=cell(39,55,r,D)+cell(121,55,r,E);
+  if(paired){
+    for(const y of [35,55,75]){
+      const edge=39+Math.sqrt(r*r-(55-y)**2);
+      s+=line(edge-2,y,edge+5,y,D,3)+line(160-edge+2,y,155-edge,y,E,3)+
+      path('M'+(edge+5)+' '+y+' Q80 '+(y-6)+' '+(155-edge)+' '+y,C,3)+circle(edge+5,y,3.7,C,C)+circle(155-edge,y,3.7,C,C);
+    }
+    if(which==='kill')s+=series(7,i=>circle(68-i*3.5,55+Math.sin(i*7)*14,2.5,E,E,0));
+  }else s+=line(65,55,71,55,D,4)+line(89,55,95,55,E,4)+path('M72 55 Q80 45 88 55',C,2.8)+circle(73,55,4,C,C)+circle(87,55,4,C,C);
+  return s;
+}
+function vesicle(which){
+  const closed=which!=='escape';
+  const color=which==='lnp'?P:D;
+  return series(closed?31:23,i=>{
+    const a=(i+(closed?0:5))*Math.PI*2/31;
+    const pt=point(73,55,43,a),inward=point(73,55,35,a);
+    return line(...pt,...inward,color,1.7)+circle(...pt,3.3,color,tint(color,16),1.5);
+  })+(which==='adc'?antibody(73,55,.57,28,true):which==='free'?series(7,i=>circle(...point(75,55,23,i*2.6),4,P,P))+line(107,45,124,40,P)+circle(130,37,4,P,P):
+    group('translate(47 38) scale(.69)',strand(0,0,9)+strand(0,23,9)+strand(0,46,9)))+
+    (!closed?strand(96,58,7,8):'');
+}
+function ring(x,y,r,count,col,peptide){
+  const pts=Array.from({length:count},(_,i)=>point(x,y,r*(1+.1*Math.sin(i*2.4)),i*2*Math.PI/count));
+  return path('M'+pts.join(' L')+'Z',col,2.7)+pts.map(([a,b],i)=>line(a,b,x+(a-x)*1.26,y+(b-y)*1.26,col,1.9)+(peptide?circle(a,b,5.6,col,i%3===0?E:B,2.6):'')).join('');
+}
+function matrix(pair){
+  const grid=series(81,i=>{
+    const a=i%9,b=Math.floor(i/9);
+    const k=pair?Math.abs(a-b):Math.abs((i*11)%17-9);
+    return '<rect x="'+(34+10*a)+'" y="'+(10+10*b)+'" width="9" height="9" rx="1.2" fill="'+tint(pair?D:C,13+68*(1-k/9))+'"/>';
+  });
+  return grid+path('M29 10 h-4 v90 h4 M129 10 h4 v90 h-4',H,1.1);
+}
+function reads(which){
+  const aligned=which!=='sequencing_reads';
+  const start=aligned?[0,2,1,4,2,3]:[1,4,1,3,0,2];
+  return (aligned?line(80,7,80,102,E,1.3):'')+series(6,j=>{
+    const glyph=series(8,i=>{
+      const p=i+start[j],accent=aligned&&p===6&&[0,2,4,5].includes(j);
+      const fill=accent?E:which==='variants'?tint(C,15):tint(j%2?D:C,aligned?55+13*(p%4):47+17*((p+j)%4));
+      return '<rect x="'+(9+11*p)+'" y="'+(12+j*15)+'" width="10" height="10" rx="2" fill="'+fill+'"/>';
+    });
+    return aligned?glyph:group('rotate('+[9,-9,4,-7,8,-4][j]+' 80 '+(17+j*15)+')',glyph);
+  });
+}
+function tally(n,denominator){
+  return series(18,k=>{
+    const x=25+(k%6)*22,y=29+Math.floor(k/6)*26;
+    if(k>=denominator)return path('M'+(x-5)+' '+y+'h10',L,2);
+    return k<n?circle(x,y,7,C,tint(C,65),1.7):circle(x,y,7,H,B,1.7);
+  });
+}
+function art(key) {
+  let g='';
+  switch(key){
+    case 'dna':g=helix();break;
+    case 'sequencing_reads':case 'para':case 'variants':g=reads(key);break;
+    case 'cup':g=line(52,55,108,55,H,1.4)+circle(52,55,13,D,tint(D,32),2.5)+circle(108,55,13,P,tint(P,32),2.5)+path('M51 55 H9 m10 -8 -10 8 10 8 M108 55 H151 m-10 -8 10 8 -10 8',E,3.3);break;
+    case 'submitted':g=tally(18,18);break;
+    case 'holo':g=tally(15,18);break;
+    case 'apo':g=tally(13,15);break;
+    case 'bind':case 'rosa':case 'claude':case 'validation':g=path('M26 14 H108 L127 33 V95 H26 Z',D,2,tint(D,8))+path('M108 14 V33 H127',D,2)+series(3,j=>line(45,35+20*j,90,35+20*j,C,3.5))+circle(108,69,20,P,tint(P,16),3)+line(122,83,141,102,P,5);break;
+    case 'rna':g=strand(12,58,15,9.6);break;
+    case 'ribosome':g=path('M35 57 C19 24 55 19 74 27 C88 3 143 21 126 62Z',D,1.6,tint(D,20))+
+      path('M36 69 C39 104 116 104 125 69Z',C,1.6,tint(C,17))+strand(10,64,15)+
+      path('M78 62 V49 L67 43 78 35 87 43 78 49 M78 35 V25',E,3)+series(7,i=>circle(78-i*6,25-14*Math.sin(i*.38),3.7,P,i%2?B:P));break;
+    case 'fold':g=backbone(projected(.6,-.6,160,110,9),4.6);break;
+    case 'lnp':case 'escape':case 'adc':case 'free':g=vesicle(key);break;
+    case 'arms':case 'pair':case 'kill':g=bridge(key);break;
+    case 'cells':g=cell(46,56,36,D)+cell(115,58,30,E);break;
+    case 'antibody':g=antibody();break;
+    case 'payload':g=antibody(80,52,1,180,true)+path('M21 100 Q80 88 139 100',D,3)+path('M112 97 V86 M105 82 L112 86 119 82',D,3);break;
+    case 'damage':g=group('rotate(-16 80 55)',helix())+path('M69 7 L93 43 78 44 95 95 58 50 73 47Z',B,2,E);break;
+    case 'chain':g=series(10,i=>{const xy=j=>[17+j*14,54+17*Math.sin(j*.91)];return(i?line(...xy(i-1),...xy(i),C,3):'')+circle(...xy(i),5.4,C,i%3===0?E:B,2.4)});break;
+    case 'ring':g=ring(80,55,34,11,C,true);break;
+    case 'macro':g=ring(79,54,35,15,D,false);break;
+    case 'ligand':g=path('M15 42 Q32 15 51 49 T97 50 T145 45 L136 84 Q80 112 22 90Z',D,1.6,tint(D,13))+path('M51 27 L64 20 77 27 77 42 64 49 51 42Z M77 42 L89 48 101 38 115 43 M56 30 L64 25 M64 44 L73 40',E,2.7)+circle(115,43,4,P,P);break;
+    case 'features':g=strand(18,29,14,9.5)+group('translate(25 12) scale(.68)',ring(80,83,19,6,P,false))+series(5,i=>circle(36+i*20,94,5.5,D,B,2.5));break;
+    case 'matrix':g=matrix(true);break;
+    case 'counts':g=matrix(false);break;
+    case 'cloud':g=series(94,i=>circle(...point(80,54,8+(i*23%43),i*2.3999),1.4+(i%3)*.7,i%2?D:P,i%2?D:P,0));break;
+    case 'model':g=series(3,i=>group('translate('+(5+25*i)+' '+(17+5*i)+') scale(.6)',backbone(projected(i*.5,-.4,160,110,8),4)));break;
+    case 'states':g=series(3,j=>series(22,i=>circle(...point([41,103,83][j],[46,34,82][j],Math.sqrt(i)*4.8,i*2.4),2.6,[C,D,P][j],[C,D,P][j],0)));break;
+    case 'response':g=line(23,91,144,91,H,1.4)+series(7,i=>line(34+16*i,90,34+16*i,90-[24,54,26,65,43,17,39][i],D,5)+line(40+16*i,90,40+16*i,90-[57,32,30,40,64,18,26][i],E,5));break;
+  }
+  return '<div class="art"><svg viewBox="0 0 160 110" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">'+g+'</svg></div>';
+}
+
+const scenes={
+ expression:{
+  name:'Gene expression',title:'Which information survives translation?',
+  stages:[['dna','Coding DNA','ATG CAA ATT TTT …','dna'],['rna','Mature mRNA','AUG CAA AUU UUU …','messenger_rna'],['ribosome','Polypeptide','Met · Gln · Ile · Phe …','polypeptide'],['fold','Folded ubiquitin','76 residues · 1UBQ','protein']],
+  joins:['Transcription¹','Translation','Folding'],
+  read:[['para','Parabricks','Read alignments and variants'],['codon','CodonFM','Coding sequence context'],['rfd','RFD4-Proteina','Sequence and structure proposals'],['af3','AlphaFold 3','Predicted atomic coordinates']],
+  caption:'¹ Includes processing of the transcript. The illustrative codons encode the first four residues of ubiquitin. The fold uses all 76 experimental Cα positions from PDB 1UBQ. The tools below each stage address separate questions.',
+  detail:['A change that disappears','Replacing CAA with CAG changes the RNA. Both codons specify glutamine, so the second residue stays the same. CodonFM can distinguish those inputs. A model given only the amino acid sequence receives the same letters in both cases.'],
+  limit:['Where the rule ends','A protein can regulate transcription. That feedback changes how much RNA a cell makes. It does not copy the protein’s sequence back into DNA. Reverse transcription transfers sequence from RNA to DNA.'],
+  links:[['codons/synonymous','Try a second coding sequence'],['structure/4-66','Inspect the fold'],['network/protein','Follow protein connections']],
+  refs:[['Standard code','https://www.ncbi.nlm.nih.gov/Taxonomy/Utils/wprintgc.cgi'],['Crick, 1970','https://doi.org/10.1038/227561a0'],['PDB 1UBQ','https://www.rcsb.org/structure/1UBQ']]
+ },
+ lnp:{
+  name:'mRNA delivery',title:'Which RNA reaches a ribosome?',
+  stages:[['lnp','Lipid particle','Encapsulated RNA','lnp'],['escape','Endosome','Membrane escape','lnp'],['rna','Cytosolic mRNA','Intact coding region','messenger_rna'],['ribosome','Translation','Nascent protein','ribosome']],
+  joins:['Uptake','Release','Decoding'],caption:'Schematic of a productive delivery event. Many internalized RNA molecules never reach the cytosol intact. Symbol counts carry no quantitative meaning.',
+  detail:['The missing measurement','A fluorescent lipid can accumulate in a tissue while the RNA remains trapped in endosomes. Protein expression in the intended cell type gives stronger evidence that intact RNA reached the translation machinery.'],
+  limit:['Where sequence models help','CodonFM reads the coding sequence. The cap, untranslated regions, poly(A) tail, RNA chemistry and lipid formulation each introduce additional variables. A secreted protein must also fold and reach its destination.'],
+  links:[['network/lnp','LNP connections'],['network/codon','CodonFM inputs'],['pathways/tce','Compare a protein drug']],
+  refs:[['Lipid nanoparticles for mRNA delivery','https://doi.org/10.1038/s41578-021-00358-0'],['EnCodon 5B','https://huggingface.co/nvidia/CodonFM-Encodon-5B-v1']]
+ },
+ tce:{
+  name:'T-cell engagement',title:'How can binding recruit a second cell?',
+  stages:[['cells','Two cells','Target cell · T cell','cell'],['arms','Recognition','Antigen × CD3','blinatumomab'],['pair','Immune synapse','Membrane contact','tce'],['kill','Effector response','Granule release','validation']],
+  joins:['Recognition','Bridging','Activation'],caption:'A productive CD3 engager is shown in green between the target cell and the T cell. Granule release is one effector mechanism. The drawing is schematic and omits valency and membrane scale.',
+  detail:['The space between membranes','Blinatumomab brings CD19 on one cell close to CD3 on a T cell. Each arm can bind on its own, yet their simultaneous geometry may fail to support signaling. Surface density and T-cell state also change the response.'],
+  limit:['When HLA matters','Tebentafusp recognizes a gp100 peptide presented by HLA-A*02:01. Here an intracellular protein becomes accessible through peptide presentation. Its RNA abundance alone cannot establish how much peptide–HLA reaches the surface.'],
+  links:[['network/tce','Explore TCE links'],['network/tebentafusp','Peptide–HLA recognition'],['pathways/adc','Compare an ADC']],
+  refs:[['Blinatumomab label','https://www.pi.amgen.com/united_states/blincyto/blincyto_pi_hcp_english.pdf'],['TCE geometry','https://doi.org/10.1073/pnas.2425781122'],['Tebentafusp label','https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=24a49f57-d2fc-4ffe-9eb1-fe0460c6b067']]
+ },
+ adc:{
+  name:'Antibody conjugates',title:'How does a surface target lead to DNA damage?',
+  stages:[['payload','HER2 recognition','Antibody + linker + drug','antibody'],['adc','Internalized ADC','Cellular trafficking','adc'],['free','Free DXd','Released payload','tdxd'],['damage','DNA damage','Topoisomerase I','dna']],
+  joins:['Uptake','Processing','Inhibition'],caption:'Trastuzumab deruxtecan (T-DXd), schematic. Purple symbols identify payload positions for illustration. The label reports an average of approximately eight drug molecules per antibody.',
+  detail:['What the antibody supplies','HER2 binding helps localize T-DXd. After uptake, lysosomal processing releases the topoisomerase I inhibitor DXd. Other ADCs carry different payloads, including drugs that affect microtubules.'],
+  limit:['A separate delivery problem','A plausible antibody–antigen interface leaves uptake and release unresolved. Bystander activity also depends on the released species crossing membranes and reaching neighboring cells at an effective concentration.'],
+  links:[['network/adc','Explore ADC links'],['network/antibody','Antibody developability'],['pathways/tce','Compare a TCE']],
+  refs:[['ENHERTU label','https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7e67e73e-ddf4-4e4d-8b50-09d7514910b6'],['Bystander study','https://doi.org/10.1111/cas.12966'],['Antibody biophysics','https://doi.org/10.1073/pnas.1616408114']]
+ },
+ chemistry:{
+  name:'Peptides & rings',title:'Which labels can describe the same drug?',
+  stages:[['chain','Peptide','Residue backbone','pep'],['ring','Macrocyclic peptide','Cyclosporine A','cyclosporine_a'],['macro','Nonpeptide macrocycle','Sirolimus','sirolimus'],['ligand','Small molecule','Risdiplam','risdiplam']],
+  joins:[],caption:'Four chemical categories. The drawings show backbone, ring and molecular recognition schematically. They are neither chemical structures of the named drugs nor steps of a biosynthetic route.',
+  detail:['Composition and topology','A macrocyclic peptide has both a peptide backbone and a large ring. Many medicinal chemists use a ring of at least 12 atoms as a working definition. A six-membered cyclic dipeptide falls below it. Sirolimus has a large ring without a peptide backbone.'],
+  limit:['The drug target is a separate axis','Risdiplam is a small molecule that changes SMN2 pre-mRNA splicing. For a cyclic peptide, the letter sequence leaves ring closure, stereochemistry and chemical modifications unresolved. Even a closed ring can populate multiple conformations.'],
+  links:[['network/macrocycle','Compare ring topologies'],['network/risdiplam','Splicing and small molecules'],['network/openmm','Conformations in MD']],
+  refs:[['Medicinal macrocycles','https://doi.org/10.1021/acs.jmedchem.3c00134'],['Peptide therapeutics','https://doi.org/10.1038/s41573-020-00135-8'],['Risdiplam','https://doi.org/10.1021/acsmedchemlett.0c00659']]
+ },
+ folding:{
+  name:'All-atom prediction',title:'What does an AF3 prediction contain?',
+  stages:[['features','Molecular inputs','N tokens · A atoms','af3'],['matrix','Pairformer','N × N × 128 pair state','af3'],['cloud','Diffusion','A × 3 noisy coordinates','af3'],['model','Structure samples','Coordinates + confidence','protenix2']],
+  joins:['Encoding','Conditioning','Denoising'],caption:'AlphaFold 3 architecture, 2024 paper. The state grid and atom cloud are schematic. The last drawing uses three projections of the same experimental ubiquitin trace to illustrate the output format. No model was run.',
+  detail:['Tokens and atoms count different things','The trunk updates a 384-channel single representation and a 128-channel pair representation through 48 Pairformer blocks. With 76 tokens, one dense pair state holds 76 × 76 × 128 = 739,328 values. A token can represent a whole amino acid, so diffusion needs a separate atom axis.'],
+  limit:['What remains to be measured','Diffusion samples plausible coordinates given the components. Its iterations carry no physical time scale. For molecular dynamics, OpenMM needs the chemical topology and force-field parameters. cuPotential can evaluate forces. A short stable trajectory still leaves binding affinity unresolved.'],
+  links:[['structure/4-66','Distances vs. learned pairs'],['network/rfd~cup','Connect RFD4 and cuPotential'],['benchmarks/openbench','Compare interface results']],
+  refs:[['AF3 paper and supplement','https://www.nature.com/articles/s41586-024-07487-w'],['RFD4-Proteina','https://github.com/RosettaCommons/RFD4-Proteina'],['cuPotential','https://docs.nvidia.com/cuda/cupotential']]
+ },
+ reads:{
+  name:'Genomics',title:'What does a variant call establish?',
+  stages:[['dna','DNA','Sampled molecules','dna'],['sequencing_reads','Sequencing reads','Sequence + quality','sequencing_reads'],['para','Aligned reads','BAM or CRAM','para'],['variants','Variant evidence','VCF record','variants']],
+  joins:['Sequencing','Alignment','Calling'],caption:'One DNA analysis branch. Rows are schematic read fragments. The orange column marks a possible difference from the reference. Four highlighted observations do not determine a genotype or a clinical interpretation.',
+  detail:['Where Parabricks fits','Parabricks accelerates secondary analysis. A caller such as DeepVariant evaluates aligned evidence against a reference. Mapping ambiguity, coverage, sequencing errors and specimen composition all affect what that record can support.'],
+  limit:['The missing link to protein function','A variant’s coding consequence depends on the transcript, strand and reading frame. Even an amino acid substitution leaves the effect on protein abundance or function open. RNA expression analysis uses a separate measurement branch.'],
+  links:[['network/para','Explore Parabricks'],['codons/nonsense','Compare coding consequences'],['pathways/state','Follow the RNA branch']],
+  refs:[['Parabricks 4.8.0','https://docs.nvidia.com/clara/parabricks/v4.8.0/about-parabricks'],['DeepVariant inputs and outputs','https://docs.nvidia.com/clara/parabricks/v4.8.0/tool-reference/tools/deepvariant']]
+ },
+ state:{
+  name:'Virtual cells',title:'What changes after a perturbation?',
+  stages:[['counts','RNA measurements','Cells × genes','transcriptome'],['states','State Embedding','Cell representations','state_se'],['response','State Transition','Conditional response','state_st'],['counts','Held-out data','Expression readout','celleval2']],
+  joins:['Encoding','+ perturbation','Comparison'],caption:'One State workflow using SE features. Matrices, embeddings and bars are schematic. ST can also use highly variable genes. The held-out measurements come from a separate experiment or data split.',
+  detail:['Predicting a population','RNA profiling usually consumes the measured cells. A control population and a treated population therefore provide two samples of a distribution. Matching their expression cannot reconstruct an individual cell’s history.'],
+  limit:['Choose the held-out unit','Holding out random cells can leave the same perturbation and donor in training. An unseen drug, dose or cellular context asks a harder question. On Tahoe, precision–recall for differential expression and the rank correlation of fold changes favor different representations.'],
+  links:[['benchmarks/state','See the metric reversal'],['network/state_st','Explore State'],['network/stack','Compare Stack']],
+  refs:[['State paper','https://doi.org/10.1016/j.cell.2026.07.052'],['Tahoe model collection','https://huggingface.co/arcinstitute/ST-SE-Tahoe'],['Independent comparison','https://doi.org/10.1038/s41592-025-02772-6']]
+ },
+ agents:{
+  name:'Research agents',title:'How many candidates met both criteria?',
+  stages:[['bind','BindClaw','Human-assisted study','bind'],['submitted','18 submitted','Calmodulin study','validation'],['holo','15 of 18','Bound Ca²⁺-loaded CaM','validation'],['apo','13 of 15','No detected apo binding','validation']],
+  joins:['Study set','Holo binding','Apo check'],caption:'Reported counts from the human designer-assisted BindClaw case. Each circle represents one design. Filled circles meet the criterion shown, open circles fall outside it and dashes exclude designs outside the last denominator. Positions do not track design identities.',
+  detail:['Read the denominator twice','The authors reported 15 binders to calcium-loaded calmodulin among 18 submissions. Of those 15, 13 showed no detectable binding to the calcium-free form under the reported conditions. Both criteria held for 13 of the original 18 submissions.'],
+  limit:['What the agent contributed','BindClaw organizes comparisons and candidate evaluation. Rosalind Workbench and Claude Science can coordinate scientific tools and review evidence. Each record still needs a traceable method and controls. This case gives no estimate of fully autonomous performance.'],
+  links:[['network/bind','BindClaw and RFD4'],['network/rosa','Rosalind Workbench'],['network/claude','Claude Science']],
+  refs:[['BindClaw project','https://research.nvidia.com/labs/dbr/assets/pages/bindclaw/'],['Rosalind','https://openai.com/rosalind/'],['Claude Science','https://www.anthropic.com/news/claude-science-ai-workbench']]
+ }
+};
+const choices=(tab,list,key)=>'<nav class="choices" aria-label="Choose a comparison">'+Object.entries(list).map(([id,v])=>'<a href="#'+tab+'/'+id+'"'+active(id===key)+'>'+esc(v.name||v)+'</a>').join('')+'</nav>';
+const actions=links=>'<div class="linkrow">'+links.map(([dest,label])=>'<a href="#'+dest+'">'+esc(label)+' →</a>').join('')+'</div>';
+const notes=(a,b,sources)=>'<div class="notes"><div><h3>'+a[0]+'</h3><p>'+a[1]+'</p>'+refs(sources)+'</div><div><h3>'+b[0]+'</h3><p>'+b[1]+'</p></div></div>';
+function arrow(label,dashed){
+  return '<span class="join'+(dashed?' dashed':'')+'">'+esc(label)+'<svg aria-hidden="true" stroke="currentColor" stroke-width="1.5" fill="none"><line x1="1%" x2="97%" y1="8" y2="8"/><svg x="97%" overflow="visible"><path d="M-7 2 L0 8 -7 14"/></svg></svg></span>';
+}
+function pathways(key){
+  if(!Object.hasOwn(scenes,key))key='expression';
+  const s=scenes[key];
+  const diagram=s.stages.map(([draw,label,sub,node],i)=>'<a class="stage" href="#network/'+node+'">'+art(draw)+'<h3>'+esc(label)+'</h3><span class="desc">'+esc(sub)+'</span>'+(s.joins[i]?arrow(s.joins[i],key==='expression'&&i===2):'')+'</a>').join('');
+  const row=s.read?'<div class="readouts">'+s.read.map(([id,name,desc])=>'<div class="readout">'+link(id,name)+'<span>'+desc+'</span></div>').join('')+'</div>':'';
+  $('view').innerHTML=choices('pathways',scenes,key)+'<section class="plate"><div class="head"><h2>'+s.title+'</h2><span class="minor">Select a component ↗</span></div><figure><div class="journey">'+diagram+'</div>'+row+'<figcaption>'+s.caption+'</figcaption></figure>'+actions(s.links)+'</section>'+notes(s.detail,s.limit,s.refs);
+  return key;
+}
+
+const geneticCode='FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG';
+function decode(c){
+  if(c.length!==3)return '';
+  const n=[...c].reduce((j,b)=>4*j+'UCAG'.indexOf(b),0);
+  return geneticCode[n];
+}
+const mutations={
+ synonymous:['Synonymous','ATGGAGTTTGGCAAATGCTAA','GAA → GAG','One nucleotide changes, but the chain stays MEFGKC.','Both codons recruit glutamate. RNA folding or translation rates could still differ. The direction and size of an expression change require evidence in the relevant cell.'],
+ nonsense:['Early stop','ATGTAATTTGGCAAATGCTAA','GAA → UAA','Translation ends after methionine.','The stop codon occupies a position in the reading frame. A release factor terminates translation without adding a residue. The surrounding transcript would matter for nonsense-mediated decay.'],
+ frameshift:['Frameshift','ATGCGAATTTGGCAAATGCTAA','C inserted after AUG','Every complete triplet after AUG changes.','The last A has no partners to complete a codon. This window contains no in-frame stop after the insertion. Downstream sequence would determine where translation ends.'],
+ reference:['Reference','ATGGAATTTGGCAAATGCTAA','Unchanged','Seven codons encode six residues and a stop.','The coding strand and the RNA have the same order in this continuous segment, with U in place of T. The polymerase reads the complementary template in the opposite direction.']
+};
+function codons(key){
+  if(!Object.hasOwn(mutations,key))key='synonymous';
+  const [_,dna,op,result,why]=mutations[key],ref=mutations.reference[1];
+  const triplets=s=>s.match(/.{1,3}/g);
+  const rna=triplets(dna.replaceAll('T','U')),ori=triplets(ref.replaceAll('T','U'));
+  const template=triplets([...dna].map(n=>({A:'T',T:'A',G:'C',C:'G'}[n])).join(''));
+  const aas=rna.map(decode),stop=aas.indexOf('*');
+  const product=aas.slice(0,stop<0?aas.length:stop).join('');
+  const rows=[['Reference RNA','5′',ori,'3′'],['Coding DNA','5′',triplets(dna),'3′'],['Template DNA','3′',template,'5′'],['mRNA','5′',rna,'3′'],['Translation','N',aas.map((s,i)=>!s?'Tail':stop>=0&&i>stop?'—':s==='*'?'Stop':s),stop<0?'…':'C']];
+  const mark=(i,j)=>key==='frameshift'?i>0:key!=='reference'&&i===1&&(key==='synonymous'?j===2:j===0);
+  const field=(label,dir,items,end,k)=>'<div class="triplets"><div class="seqname">'+label+' <span>'+dir+'</span></div><div class="bases">'+series(rna.length,i=>{
+    const t=items[i]||'';
+    const diff=k&&rna[i]!==ori[i];
+    const cls=k===4?(i===stop?' stop':stop>=0&&i>stop?' off':' residue'):diff?' changed':'';
+    const text=k===4?t:[...t].map((letter,j)=>k&&mark(i,j)?'<b>'+letter+'</b>':letter).join('');
+    return '<span class="triplet'+cls+'">'+text+'</span>';
+  })+'</div><span class="seqend">'+end+'</span></div>';
+  $('view').innerHTML=choices('codons',Object.fromEntries(Object.entries(mutations).map(([k,v])=>[k,v[0]])),key)+
+   '<section class="plate"><div class="head"><h2>'+result+'</h2><span class="key">'+op+'</span></div><figure><div class="alignment" style="--count:'+rna.length+'">'+rows.map((r,k)=>field(...r,k)).join('')+'</div>'+
+   '<div class="product"><b>'+product+'</b><span>'+dna.length+' bp duplex · '+(2*dna.length)+' nucleotides in both strands · '+dna.length+' nt mRNA · '+product.length+' aa in view</span></div>'+
+   '<figcaption>Constructed coding window, standard code. Rows use the same reading frame. Orange marks the changed sequence. A dash means the ribosome has already stopped. The RNA row includes the full window.</figcaption></figure>'+
+   actions([['network/codon','What CodonFM can see'],['network/trna','tRNA and decoding'],['pathways/expression','Return to gene expression']])+'</section>'+
+   notes(['How to read this change',why],['From nucleotides to tokens','Three nucleotides make a codon in a specified frame. EnCodon 5B uses one token per complete triplet plus two boundary tokens. Its 2,048 positions fit 2,046 codons, or 6,138 nt. The model assigns probabilities over a 69-token vocabulary. An expression measurement requires additional data.'],[['NCBI code table 1','https://www.ncbi.nlm.nih.gov/Taxonomy/Utils/wprintgc.cgi'],['Synonymous variants','https://doi.org/10.1038/nrg3051'],['EnCodon 5B configuration','https://huggingface.co/nvidia/CodonFM-Encodon-5B-v1']]);
+  return key;
+}
+
+function structure(key){
+  const atoms=data.atoms, N=atoms.length;
+  const name=i=>atoms[i][1][0]+atoms[i][1].slice(1).toLowerCase()+(i+1);
+  const distance=(i,j)=>Math.hypot(...[2,3,4].map(d=>atoms[i][d]-atoms[j][d]));
+  if(!/^\d{1,2}-\d{1,2}$/.test(key)||key.split('-').some(x=>+x<1||+x>N))key='4-66';
+  let [i,j]=key.split('-').map(x=>Number(x)-1),angle=.6,pitch=-.6,drag;
+  const select=(id,l,k)=>'<label>'+l+' <select id="'+id+'">'+series(N,n=>opt(n,name(n),k))+'</select></label>';
+  $('view').innerHTML='<section class="plate"><div class="head"><h2>One fold, two views of the same pair</h2><span class="minor">PDB 1UBQ · Chain A · 76 Cα atoms</span></div>'+
+    '<figure><div class="compare"><div class="panel"><h3>Ubiquitin backbone</h3><svg class="art" id="molecule" role="img" viewBox="0 0 400 300"></svg><div class="range"><label for="spin">Rotate</label><input id="spin" type="range" min="-180" max="180" value="34"><button id="center">Reset view</button></div></div>'+
+    '<div class="panel"><h3>Cα distance matrix</h3><div class="map"><div class="y-axis">Residue <i>i</i> · 1–76 ↓</div><canvas width="608" height="608" id="distances"></canvas><div class="x-axis">Residue <i>j</i> · 1–76 →</div></div>'+
+    '<div class="scale">0 Å <i></i> ≥ 25 Å</div></div></div>'+
+    '<div class="pairbar">'+select('res-i','Row i',i)+select('res-j','Column j',j)+'<output id="pair" aria-live="polite"></output></div>'+
+    '<figcaption>Choose a matrix position or two residues. Drag the trace to rotate it. Each line joins consecutive Cα atoms. The orange connector marks the selected straight-line distance, even when it passes behind the backbone.</figcaption></figure>'+
+    actions([['pathways/folding','Inside AlphaFold 3'],['network/openmm','OpenMM and forces'],['benchmarks/pockets','Look at ligand poses']])+'</section>'+
+    notes(['Sequence separation and spatial proximity','Phe4 and Thr66 are 62 positions apart, yet their Cα atoms are only '+distance(3,65).toFixed(2)+' Å apart. The calculation uses the square root of the sum of squared x, y and z differences. Rotating the view changes the projection while the distance stays fixed.'],['What the matrix measures','Each square holds a distance computed from the experimental coordinates. In AF3, the pair representation stores learned features with many channels per token pair. Neither a short Cα separation nor a pair feature alone establishes a hydrogen bond or a binding affinity.'],[['RCSB 1UBQ','https://www.rcsb.org/structure/1UBQ'],['Coordinate file','https://files.rcsb.org/download/1UBQ.pdb'],['AF3 architecture','https://www.nature.com/articles/s41586-024-07487-w']]);
+  const cv=$('distances'),ctx=cv.getContext('2d'),svg=$('molecule');
+  const n=8;
+  const rgb=[[11,68,84],[23,133,134],[127,194,172],[222,232,195],[249,247,225]];
+  const matrix=document.createElement('canvas');
+  matrix.width=matrix.height=N*n;
+  const f=matrix.getContext('2d');
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){
+    const a=Math.min(3.999,distance(y,x)/25*4),u=Math.floor(a);
+    f.fillStyle='rgb('+rgb[u].map((v,k)=>Math.round(v+(rgb[u+1][k]-v)*(a-u))).join(',')+')';
+    f.fillRect(x*n,y*n,n,n);
+  }
+  function draw(){
+    const pts=projected(angle,pitch,400,300,22),[x,y]=pts[i],[u,v]=pts[j];
+    const marker=(x,y)=>circle(x,y,7.2,B,E,2.5);
+    svg.innerHTML='<g stroke-linecap="round">'+backbone(pts,10)+path('M'+x+' '+y+' L'+u+' '+v,B,5)+path('M'+x+' '+y+' L'+u+' '+v,E,3,'none','stroke-dasharray="4 4"')+marker(x,y)+marker(u,v)+'</g>';
+    svg.setAttribute('aria-label','Ubiquitin with '+name(i)+' and '+name(j)+' selected');
+  }
+  function update(save){
+    $('res-i').value=i;$('res-j').value=j;
+    const d=distance(i,j).toFixed(2);
+    $('pair').textContent=name(i)+' ↔ '+name(j)+'  ·  '+d+' Å  ·  |i − j| = '+Math.abs(i-j);
+    cv.setAttribute('aria-label','C-alpha distance matrix. Row '+name(i)+', column '+name(j)+', '+d+' angstroms. Select residues using the lists below.');
+    ctx.drawImage(matrix,0,0);
+    const x=(j+.5)*n,y=(i+.5)*n;
+    for(const [color,w] of [['#fff',6],['#ad3811',3]]){
+      ctx.strokeStyle=color;ctx.lineWidth=w;ctx.beginPath();
+      ctx.moveTo(0,y);ctx.lineTo(608,y);ctx.moveTo(x,0);ctx.lineTo(x,608);ctx.stroke();
+      ctx.beginPath();ctx.arc(x,y,13,0,Math.PI*2);ctx.stroke();
+    }
+    draw();
+    if(save){
+      const k=(i+1)+'-'+(j+1);
+      lasts.structure=k;history.replaceState(null,'','#structure/'+k);
+      $('tabs').querySelector('[data-view="structure"]').href='#structure/'+k;
+    }
+  }
+  $('res-i').onchange=e=>{i=+e.target.value;update(true)};
+  $('res-j').onchange=e=>{j=+e.target.value;update(true)};
+  cv.onclick=e=>{const b=cv.getBoundingClientRect();const idx=a=>Math.max(0,Math.min(N-1,Math.floor(a*N)));j=idx((e.clientX-b.left)/b.width);i=idx((e.clientY-b.top)/b.height);update(true)};
+  $('spin').oninput=e=>{angle=+e.target.value*Math.PI/180;draw()};
+  svg.onpointerdown=e=>{drag=[e.clientX,e.clientY,angle,pitch];svg.setPointerCapture(e.pointerId)};
+  svg.onpointermove=e=>{if(!drag)return;angle=drag[2]+(e.clientX-drag[0])*.014;pitch=drag[3]+(e.clientY-drag[1])*.014;$('spin').value=Math.atan2(Math.sin(angle),Math.cos(angle))*180/Math.PI;draw()};
+  svg.onlostpointercapture=()=>{drag=null};
+  $('center').onclick=()=>{angle=.6;pitch=-.6;$('spin').value=34;draw()};
+  update(false);return key;
+}
+
+const families={biology:'Molecular biology',drug:'Therapeutics',model:'Models',tool:'Computation',agent:'Research agents',evidence:'Evidence'};
+const shades={biology:'var(--teal)',drug:'var(--amber)',model:'var(--blue)',tool:'var(--plum)',agent:'var(--plum)',evidence:'var(--ink)'};
+const networkPictures={protein:'fold',polypeptide:'chain',mrna:'rna',messenger_rna:'rna',trna:'ribosome',cell:'cells',tce:'pair',adc:'payload',antibody:'antibody',ab:'antibody',small:'ligand',cyclic_peptide:'ring',macrocycle:'macro',pep:'chain',state_se:'states',state_st:'response',cellfm:'states',transcriptome:'counts',openmm:'fold',codon:'rna',para:'para',af3:'matrix',rfd:'model',mol1:'ligand',opendde:'model',protenix2:'matrix'};
+const modelNotes={
+  codon:'EnCodon 5B-v1 and 5B-CDWT-v1 · 24 layers · 32 attention heads · 4,096 channels. The early paper studied models up to 1B. The 5B configuration comes from the model card.',
+  rfd:'RFD4-Proteina · The paired flow and autoencoder checkpoints were released on 19 October 2026. Each local latent has 32 dimensions. Refolding a proposal gives a computational check. A laboratory outcome requires separate evidence.',
+  af3:'The 2024 architecture uses 48 Pairformer blocks. The v3.0.5 release identifies an implementation. The checkpoint has its own identity and terms.',
+  opendde:'OpenDDE 2.0.0 · 1 December 2026. The public weights use limited experiment-derived structural distillation. The team’s Atlas campaign also involved an internal model and screening.',
+  mol1:'Molence 1.0.0 · approximately 577 million parameters. The trunk combines eight Pairmixer-inspired blocks and 40 Pairformer blocks. The number of recycles changes the inference budget.',
+  protenix2:'Protenix v2 · 8 April 2026 release entry. The v2 weights have separate terms. On the report’s revised ligand validity measure, v2-TFG scored 60.46% and v1-TFG scored 61.11%.',
+  cup:'cuPotential 0.3.5 · early access. The library computes classical force-field interactions on GPUs. The simulation engine advances time.',
+  para:'Parabricks 4.8.0 · a secondary analysis suite. Individual callers such as DeepVariant can use neural networks.',
+  cellfm:'The 12 November 2026 model collection distinguishes SE-100M and SE-600M encoders from transition models fitted for particular datasets and representations.',
+  celleval2:'Version 0.22.0 · The vcc2026 preset has six scored and four diagnostic metrics. The saved Tahoe comparison in this atlas used the earlier CellEval v1.',
+  bind:'In the human-assisted calmodulin study, 15 of 18 submitted designs bound the calcium-loaded form. Of those 15, 13 showed no detectable binding to the calcium-depleted form under the reported conditions.',
+  rosa:'Research preview. The workbench, GPT-Rosalind model and connected scientific tools have distinct roles.',
+  claude:'Beta · 3 December 2026 changelog. A reviewer agent can inspect analysis records. Independent measurements still carry the biological evidence.'
+};
+const targetTabs={para:'pathways/reads',variants:'pathways/reads',bind:'pathways/agents',rosa:'pathways/agents',claude:'pathways/agents',af3:'pathways/folding',opendde:'benchmarks/openbench',mol1:'benchmarks/pockets',protenix2:'benchmarks/foldbench',cellfm:'pathways/state',state_se:'benchmarks/state',state_st:'benchmarks/state',cup:'structure/4-66',openmm:'structure/4-66',protein:'structure/4-66',codon:'codons/synonymous',codon_unit:'codons/reference',dna:'codons/reference',tce:'pathways/tce',adc:'pathways/adc',lnp:'pathways/lnp',mrna:'pathways/lnp',macrocycle:'pathways/chemistry'};
+// Search in both directions, but keep the underlying signed orientation.
+// Prefer a domain link to a shared validation hub or an agent shortcut.
+const adjacent=new Map(data.nodes.map(n=>[n.id,[]]));
+for(const e of data.edges)if(e.source!==e.target){
+  adjacent.get(e.source).push({to:e.target,edge:e});
+  adjacent.get(e.target).push({to:e.source,edge:e});
+}
+function findRoute(start,goal){
+  const best=new Map([[start,0]]),parent=new Map(),pending=new Set([start]);
+  while(pending.size){
+    const at=Array.from(pending).reduce((a,b)=>best.get(a)<=best.get(b)?a:b);
+    if(at===goal)break;
+    pending.delete(at);
+    for(const {to,edge} of adjacent.get(at)){
+      const broad=to==='validation'||nodes.get(to).group==='agent';
+      const cost=best.get(at)+1+(to===goal?0:broad?10:Math.min(adjacent.get(to).length,40)/200);
+      if(!best.has(to)||cost<best.get(to)){
+        best.set(to,cost);parent.set(to,{at,edge});pending.add(to);
+      }
+    }
+  }
+  if(!best.has(goal))return null;
+  const ids=[goal],steps=[];
+  while(ids[0]!==start){
+    const {at,edge}=parent.get(ids[0]);
+    ids.unshift(at);steps.unshift(edge);
+  }
+  return {ids,steps};
+}
+function studyLinks(ids){
+  const links=[];
+  const workspace='https://tianjingsteve123.github.io/digital-biology/workspace/#';
+  if(ids.includes('rfd'))links.push(['Workspace · RFD4 study',workspace+'rfd4']);
+  if(ids.includes('cup')||ids.includes('openmm'))links.push(['Workspace · OpenMM study',workspace+'openmm']);
+  return links;
+}
+function pathFigure(start,goal){
+  const result=findRoute(start,goal);
+  if(!result)return '<p>No connection in this edition.</p>';
+  const {ids,steps}=result;
+  const label=k=>esc(nodes.get(k).label);
+  const strip=ids.map((id,i)=>{
+    const n=nodes.get(id),edge=steps[i],diagram=art(networkPictures[id]||id);
+    const card='<a href="#network/'+id+'" class="station" style="--node:'+shades[n.group]+'"><span class="tag">'+families[n.group]+'</span>'+
+      (diagram.includes('<path')||diagram.includes('<circle')?diagram:'')+'<strong>'+label(id)+'</strong><span>'+esc(n.output)+'</span></a>';
+    if(!edge)return card;
+    const forward=edge.source===id;
+    return card+'<div class="bridge'+(forward?'':' reverse')+'" aria-hidden="true"><span>'+String(i+1).padStart(2,'0')+'</span><i></i></div>';
+  }).join('');
+  const relations=steps.map(e=>'<li data-from="'+e.source+'" data-to="'+e.target+'"><span class="tag">'+esc(e.kind)+'</span><div><b>'+label(e.source)+'</b> <span>→</span> '+esc(e.label)+' <span>→</span> <b>'+label(e.target)+'</b></div></li>').join('');
+  const force=ids.includes('cup')&&ids.includes('openmm');
+  const caution=force?'OpenMM advances time. A compatible cuPotential implementation can supply forces. The arrow points into the simulation engine. Predicted coordinates still require a defined topology and physical parameters.':
+    ids.includes('state_st')&&ids.includes('codon')?'CodonFM represents a coding sequence. State Transition estimates a response in a cell population. Connecting the two questions requires measured expression and a specified perturbation.':
+    ids.some(k=>nodes.get(k).group==='agent')?'Agent links describe possible roles. Available tools depend on configuration. A proposed analysis still needs a check against the underlying evidence.':
+    'Each arrow has its own meaning. A regulatory effect, a measurement and a prediction support different claims. Select any component to read its inputs, limits and sources.';
+  return '<section class="plate"><div class="head"><h2>'+label(start)+' &amp; '+label(goal)+'</h2><span class="minor" aria-live="polite">'+steps.length+(steps.length===1?' relationship':' relationships')+'</span></div>'+
+   '<figure><div class="itinerary'+(ids.length>4?' tall':'')+'">'+strip+'</div><ol class="relations">'+relations+'</ol>'+
+   '<figcaption>'+caution+'</figcaption></figure>'+
+   actions([['network/'+start,'Neighbors of '+label(start)],['network/'+goal,'Neighbors of '+label(goal)],['network/'+goal+'~'+start,'Swap ends']])+'</section>'+
+   '<div class="notes"><div><h3>How to read the arrows</h3><p>Read each numbered line from its source to its target. A connection can run in either direction along the diagram. The chain shows associations, without assuming a working pipeline or a causal effect.</p></div>'+
+   '<div><h3>How the route was chosen</h3><p>The search favors short routes through specific components. It discourages shortcuts through shared validation and research agents. Other connections may exist.</p>'+refs([...new Map(ids.map(id=>nodes.get(id).sources[0])),...studyLinks(ids)])+'</div></div>';
+}
+function network(query){
+  const [raw,dest]=query.split('~'),id=nodes.has(raw)?raw:'protein';
+  const goal=nodes.has(dest)&&dest!==id?dest:'';
+  const node=nodes.get(id);
+  const groups=(selected,omit)=>Object.entries(families).map(([k,v])=>'<optgroup label="'+v+'">'+data.nodes.filter(n=>n.group===k&&n.id!==omit).sort((a,b)=>a.label.localeCompare(b.label)).map(n=>opt(n.id,n.label,selected)).join('')+'</optgroup>').join('');
+  const picks=['protein','codon','af3','state_st','tce','bind','para','rfd~cup','codon~state_st'];
+  const key=id+(goal?'~'+goal:'');
+  const controls='<div class="choose-node"><label for="pick">Component <select id="pick">'+groups(id)+'</select></label><label for="connect">Connect to <select id="connect">'+opt('','Direct neighbors',goal)+groups(goal,id)+'</select></label><div class="taglist">'+picks.map(k=>'<a href="#network/'+k+'"'+active(k===key)+'>'+esc(k==='rfd~cup'?'RFD4 + cuPotential':k==='codon~state_st'?'CodonFM + State':nodes.get(k).label)+'</a>').join('')+'</div></div>';
+  function bindInputs(){
+    $('pick').onchange=e=>{location.hash='network/'+e.target.value+(goal&&e.target.value!==goal?'~'+goal:'')};
+    $('connect').onchange=e=>{location.hash='network/'+id+(e.target.value?'~'+e.target.value:'')};
+  }
+  if(goal){
+    $('view').innerHTML=controls+pathFigure(id,goal);
+    bindInputs();return key;
+  }
+  const edges=data.edges.filter(e=>e.source===id||e.target===id);
+  const isLoop=e=>e.source===e.target;
+  const first=['polypeptide','af3','rfd','tce','state_st','messenger_rna','opendde','mol1','protenix2','cup','para'];
+  const priority=e=>{const j=first.indexOf(e.source===id?e.target:e.source);return j<0?99:j};
+  const incoming=edges.filter(e=>e.target===id&&!isLoop(e)).sort((a,b)=>priority(a)-priority(b));
+  const outgoing=edges.filter(e=>e.source===id&&!isLoop(e)).sort((a,b)=>priority(a)-priority(b));
+  const loops=edges.filter(isLoop);
+  const picture=networkPictures[id]||node.id;
+  const shot=art(picture);
+  const side=(list,dir)=>'<div class="branches '+dir+'" data-direction="'+(dir==='left'?'Incoming → ':'Outgoing from ')+esc(node.label)+'">'+list.map(e=>{
+    const n=nodes.get(dir==='left'?e.source:e.target);
+    const from=nodes.get(e.source).label,to=nodes.get(e.target).label;
+    return '<a class="nitem" style="--node:'+shades[n.group]+'" href="#network/'+n.id+'" aria-label="'+esc(from+' — '+e.label+' → '+to)+'"><span class="tag">'+esc(e.kind)+'</span><b>'+esc(n.label)+'</b><span class="edgewords">'+(dir==='right'?'↳ ':'')+esc(e.label)+(dir==='left'?' →':'')+'</span></a>';
+  }).join('')+'</div>';
+  const destinations=targetTabs[id]?[[targetTabs[id],'Open related figure']]:[];
+  $('view').innerHTML=controls+
+  '<section class="plate"><div class="head"><h2>'+esc(node.label)+'</h2><span class="minor" aria-live="polite">'+edges.length+(edges.length===1?' direct link':' direct links')+' · '+data.nodes.length+' components</span></div>'+
+  '<figure><div class="net" id="net"><svg id="wires" aria-hidden="true"></svg><div class="hub" id="hub" style="--node:'+shades[node.group]+'"><span class="tag">'+families[node.group]+'</span>'+(shot.includes('<path')||shot.includes('<circle')?shot:'')+'<h3>'+esc(node.label)+'</h3><p>'+esc(node.summary)+'</p>'+loops.map(e=>'<span class="loop">↻ '+esc(e.label)+'</span>').join('')+'</div><div id="inbound"></div><div id="outbound"></div></div>'+
+  '<figcaption id="netcaption"></figcaption></figure>'+
+  '<div class="io"><dl>'+[['Input',node.input],['Output',node.output],['Limit',node.limit]].map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+esc(v)+'</dd></div>').join('')+'</dl>'+
+  (modelNotes[id]?'<p class="record">'+esc(modelNotes[id])+'</p>':'')+refs([...node.sources,...studyLinks([id])])+'</div>'+actions([...destinations,['pathways/expression','Gene expression'],['benchmarks/openbench','Model comparisons']])+'</section>';
+  bindInputs();
+  function wire(){
+    const net=$('net'),r=net.getBoundingClientRect(),h=$('hub').getBoundingClientRect();
+    const svg=$('wires');
+    svg.setAttribute('viewBox','0 0 '+r.width+' '+r.height);
+    const content=[];
+    for(const el of net.querySelectorAll('.nitem')){
+      const left=el.closest('.left'), b=el.getBoundingClientRect();
+      const start=(left?b.right:h.right)-r.left+1,end=(left?h.left:b.left)-r.left-3;
+      const from=(left?b:h), to=(left?h:b), y=from.top+from.height/2-r.top,z=to.top+to.height/2-r.top;
+      const a=start+(end-start)*.47,c=end-(end-start)*.47;
+      const col=el.style.getPropertyValue('--node');
+      content.push(path('M'+start+' '+y+' C'+a+' '+y+' '+c+' '+z+' '+end+' '+z,col,1.6)+path('M'+(end-7)+' '+(z-4)+' l7 4 -7 4',col,1.6));
+    }
+    svg.innerHTML=content.join('');
+  }
+  let expanded=false;
+  function paint(){
+    const a=expanded?incoming:incoming.slice(0,4),b=expanded?outgoing:outgoing.slice(0,4);
+    const extra=incoming.length+outgoing.length-a.length-b.length;
+    $('inbound').innerHTML=side(a,'left');$('outbound').innerHTML=side(b,'right');
+    $('net').className='net'+(!a.length?' no-in':'')+(!b.length?' no-out':'');
+    $('netcaption').innerHTML='<span>Arrows follow the named relationship. Select a neighbor to recenter. Connections to workbenches depend on their configuration.</span>'+
+      (extra||expanded?'<button id="more" aria-expanded="'+expanded+'">'+(expanded?'Show fewer':'Show '+extra+' more links')+'</button>':'');
+    if($('more'))$('more').onclick=()=>{expanded=!expanded;paint();$('more')?.focus({preventScroll:true});if(!expanded)$('net').scrollIntoView({block:'nearest'})};
+    wire();
+  }
+  paint();const resize=new ResizeObserver(wire);resize.observe($('net'));onExit=()=>resize.disconnect();return id;
+}
+
+const tests={
+  openbench:{name:'OpenBench-AB',title:'Antibody interfaces on OpenBench-AB',focus:'opendde',unit:'Interface success · DockQ ≥ 0.23',notes:['What counts as success','The authors evaluated 223 interfaces in 117 complexes. They drew five samples from each of five seeds and selected the top confidence-ranked prediction. Each model used common LocalColabFold protein alignments without templates or RNA alignments.'],limit:['What could change the result','The PDB release window runs from 1 July 2025 to 7 October 2026. OpenDDE’s structure training cutoff was 30 June 2025. Baseline training cutoffs differ. Correct interface geometry alone cannot establish experimental binding.']},
+  foldbench:{name:'FoldBench-AB',title:'Antibody interfaces on FoldBench-AB',focus:'protenix2',unit:'Reported success · DockQ > 0.23',notes:['Read the denominator','The Protenix report gives five seeds and a ranked top prediction. Its figure labels the counts as 104 entries and 160 clusters. The paper imports the AF3 result from prior work. It does not specify the number of samples per seed in this figure.'],limit:['Two different 65% results','The 65.0% here belongs to Protenix v2. OpenDDE v2 also reports 65.0% on OpenBench-AB. The two panels use different cases and report different threshold conventions. They cannot establish a tie.']},
+  pockets:{name:'Ligand poses',title:'A low-similarity pocket challenges pose prediction',focus:'mol1',unit:'RNP · ligand RMSD < 2 Å and lDDT-PLI > 0.8',notes:['An 11.5 percentage point difference','The Mol-1 authors selected systems with SuCOS pocket similarity from 0 to 20%. A prediction must recover both the pose and local interactions. The figure labels 57 systems. It does not give the exact number of scored system–ligand pairs for this bin.'],limit:['Condition on the same information','The results use the shared pair intersection and confidence-ranked top prediction from five seeds with five samples each. Mol-1 used ten cycles. Providing a reference pocket or epitope changes the information available to the model.']},
+  state:{name:'State · Tahoe',title:'The preferred representation depends on the readout',focus:'state_st',notes:['Recovering differential expression','DE AUPRC measures how well a ranking retrieves differentially expressed genes. LFC Spearman measures agreement in the rank order of log fold changes. The two endpoints favor different representations in these runs.'],limit:['Five matched contexts','The authors averaged within each context and weighted the five means equally. The 5,684 paired perturbation records include repeated contexts. They cannot be counted as independent experiments or unique drugs. Training recipes differ, so the result cannot isolate a causal effect of the embedding.']},
+  arena:{name:'CoFold Arena',title:'Changing the time window reverses the order',focus:'mol1',notes:['Hold the scoring rule fixed','Both panels use mean DockQ over cases scored for both models, with multiple sequence alignments and Fab or VHH antibodies. The 2026 subset sits inside the larger window. The two results therefore share cases.'],limit:['What the reversal establishes','The mean changes with the case mix. Restricting the dates addresses one source of leakage, but sequence or interface similarity may remain. These descriptive differences have no significance test or recomputed confidence interval.']}
+};
+const compId={'AlphaFold 3':'af3','Protenix-v2':'protenix2','Mol-1':'mol1','OpenDDE-v2':'opendde','ST with X_state':'state_se','ST with X_hvg':'state_st'};
+const compColors={'OpenDDE-v2':'var(--teal)','Protenix-v2':'var(--blue)','Mol-1':'var(--plum)','AlphaFold 3':'var(--muted)','ST with X_state':'var(--teal)','ST with X_hvg':'var(--amber)'};
+function chart(title,names,values,pct,correlation=false){
+ const domain=correlation?[-1,1]:[0,pct?100:1];
+ return '<div class="chartgroup"><h3>'+esc(title)+'</h3>'+names.map((m,i)=>{
+  const val=values[i],num=pct?val.toFixed(1)+'%':val.toFixed(4);
+  const width=100*Math.abs(val)/(domain[1]-domain[0]);
+  const label=compId[m]?link(compId[m],m):esc(m);
+  return '<div class="barline"><span>'+label+'</span><div class="track" aria-hidden="true"><i style="--bar:'+(compColors[m]||'var(--muted)')+';width:'+width+'%;margin-left:'+(correlation?50-Math.max(-val*50,0):0)+'%"></i></div><b>'+num+'</b></div>';
+ }).join('')+'<div class="axis"><span>'+ (correlation?'<i>−1</i><i>0</i><i>1</i>':pct?'<i>0%</i><i>50%</i><i>100%</i>':'<i>0</i><i>0.5</i><i>1</i>')+'</span></div></div>';
+}
+function benchmarks(key){
+  if(!Object.hasOwn(tests,key))key='openbench';
+  const spec=tests[key],p=data.panels[Object.keys(tests).indexOf(key)];
+  let viz,source,caption,kind='Author report';
+  if(key==='arena'){
+    viz=data.arena.map((row,i)=>chart((i?'1 Jan 2026':'1 Jul 2025')+' – 20 Dec 2026 · '+row.common_n+' shared cases · mean DockQ',['Mol-1','OpenDDE-v2'],['mol1','opendde2'].map(m=>row.models.find(entry=>entry.model===m).mean_dockq),false)).join('');
+    source=[['CoFold Arena','https://cofoldarena.ai/'],['Mol-1 paper','https://arxiv.org/abs/2612.08103']];
+    caption='Local aggregation of the 20 December 2026 Arena score snapshot. Mean DockQ uses a 0–1 scale. The published scores were reused without rerunning either model.';
+    kind='Recalculation';
+  }else if(key==='state'){
+    viz=chart('Differential expression · area under the precision–recall curve',p.models,p.values[0],false)+chart('Log fold change · Spearman correlation',p.models,p.values[1],false,true);
+    source=[['Tahoe ST collection',p.source],['Matched contexts · CSV','https://huggingface.co/arcinstitute/ST-SE-Tahoe/blob/cc18b5b489d0ba0a4d1a15e8a36b0a26981e8293/benchmark/matched_context_metrics.csv']];
+    caption='Saved zero-shot CellEval v1 results, 12 November 2026 collection. X_state uses State embeddings. X_hvg uses highly variable genes. These runs were not rescored with cell-eval2.';
+  }else{
+    viz=chart(spec.unit,p.models,p.values,true);
+    source=[[['OpenDDE v2 · Fig. 5 and Appendix G','Protenix v2 · Fig. 2','Mol-1 · Fig. 3a and Appendix A.2'][Object.keys(tests).indexOf(key)],p.source]];
+    caption='Author-reported point estimates in this dataset. Each percentage uses the success criterion above. Higher is better within this panel. No model inference was repeated here.';
+  }
+  $('view').innerHTML=choices('benchmarks',tests,key)+'<section class="plate"><div class="head"><h2>'+spec.title+'</h2><span class="minor">'+kind+'</span></div><figure><div class="bench">'+viz+'</div><figcaption>'+caption+'</figcaption></figure>'+
+    actions([['network/'+spec.focus,'Inspect the model'],[key==='state'?'pathways/state':'pathways/folding','Follow the computation']])+'</section>'+notes(spec.notes,spec.limit,source);
+  return key;
+}
+
+function route() {
+  const parts=location.hash.slice(1).split('/');
+  if(parts[0]==='content'&&$('view').childElementCount)return;
+  onExit(); onExit=()=>{};
+  const tab=Object.hasOwn(views,parts[0])?parts[0]:'pathways';
+  const arg=parts[1]||lasts[tab];
+  const render={pathways,codons,structure,network,benchmarks}[tab];
+  const focused=document.activeElement;
+  const focusKey=focused?.closest('a')?.getAttribute('href');
+  const focusId=focused?.id;
+  const focusWasInside=$('view').contains(focused)||$('tabs').contains(focused);
+  const selected=render(arg);
+  lasts[tab]=selected;
+  $('tabs').innerHTML=Object.entries(views).map(([key,name])=>'<a data-view="'+key+'" href="#'+key+'/'+lasts[key]+'"'+active(tab===key)+'>'+name+'</a>').join('');
+  if(focusWasInside){
+    const replacement=Array.from(document.querySelectorAll('#view a, #tabs a')).find(a=>a.getAttribute('href')===focusKey);
+    (replacement||(focusId&&$(focusId))||$('tabs').querySelector('[aria-current]'))?.focus({preventScroll:true});
+  }
+  if(window.scrollY>$('tabs').offsetTop+10) $('tabs').scrollIntoView({block:'start'});
+}
+window.addEventListener('hashchange',route);
+route();
+})();
+</script>
+</body></html>

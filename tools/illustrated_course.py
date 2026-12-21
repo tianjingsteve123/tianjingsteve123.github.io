@@ -1,11 +1,13 @@
 """Stage reviewed English research chapters and their public discovery metadata.
 
 Usage: python3 tools/illustrated_course.py --course-root PATH --export PATH
+Atlas only: python3 tools/illustrated_course.py --course-root PATH --atlas-only
 Only public course artifacts are copied; private research receipts stay local.
 """
 import argparse
 import hashlib
-from html import escape
+from html import escape, unescape
+from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
@@ -14,6 +16,9 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site/digital-biology"
 ORIGIN = "https://tianjingsteve123.github.io"
 BASE = "/digital-biology/course/"
+ATLAS_SLUG = "central-dogma"
+ATLAS_SOURCE = "central-dogma-atlas.en.html"
+ATLAS_VIEWS = ("pathways", "codons", "structure", "network", "benchmarks")
 # The existing public bridge keeps this exact catalog bookmark at
 # lessons/current.html. It is a navigation document, not a lesson body.
 CATALOG_BOOKMARK = (b'<!doctype html><html lang="en"><meta charset="utf-8">'
@@ -35,6 +40,67 @@ def public_text(text):
     if any(value in text for value in ("/Users/", "file://", "localhost:", "127.0.0.1")):
         raise ValueError("Public artifact contains a local path or endpoint")
     return text
+
+
+class AtlasPageAudit(HTMLParser):
+    """Read the canonical URL and the embedded data used by the five views."""
+
+    def __init__(self):
+        super().__init__()
+        self.canonicals = []
+        self.data_markers = 0
+        self.data_parts = []
+        self.in_data = False
+        self.invalid_data_marker = False
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "link" and "canonical" in attrs.get("rel", "").lower().split():
+            self.canonicals.append(attrs.get("href", ""))
+        if attrs.get("id") == "atlas-data":
+            self.data_markers += 1
+            self.in_data = tag == "script" and attrs.get("type") == "application/json"
+            self.invalid_data_marker |= not self.in_data
+
+    def handle_endtag(self, tag):
+        if tag == "script":
+            self.in_data = False
+
+    def handle_data(self, value):
+        if self.in_data:
+            self.data_parts.append(value)
+
+
+def stage_atlas(course_root):
+    """Copy the reviewed reference without reading or rewriting lesson history."""
+    content = (course_root / "course" / ATLAS_SOURCE).read_bytes()
+    text = content.decode("utf-8")
+    decoded = public_text(unescape(text))
+    if any(value in decoded for value in (
+            "/home/", "Library/Containers", "xwechat_files", ".agents/skills",
+            "BEGIN PRIVATE KEY", "BEGIN RSA PRIVATE KEY", "BEGIN OPENSSH PRIVATE KEY")):
+        raise ValueError("Public atlas contains private/local material")
+    audit = AtlasPageAudit()
+    audit.feed(text)
+    url = ORIGIN + BASE + ATLAS_SLUG + "/"
+    if audit.canonicals != [url]:
+        raise ValueError("Atlas canonical URL is missing, duplicated or incorrect")
+    if audit.data_markers != 1 or audit.invalid_data_marker:
+        raise ValueError("Atlas requires one application/json script with id atlas-data")
+    try:
+        data = json.loads("".join(audit.data_parts))
+    except json.JSONDecodeError as exc:
+        raise ValueError("Atlas data is not valid JSON") from exc
+    views = data.get("views") if isinstance(data, dict) else None
+    if (not isinstance(views, list) or len(views) != len(ATLAS_VIEWS)
+            or any(not isinstance(view, str) for view in views)
+            or set(views) != set(ATLAS_VIEWS)):
+        raise ValueError("Atlas data must declare the five supported view IDs")
+    destination = SITE / "course" / ATLAS_SLUG / "index.html"
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_bytes(content)
+    return {"status": "staged", "url": url, "sha256": digest(content),
+            "bytes": len(content), "views": views}
 
 
 def sync(course_root, export):
@@ -123,9 +189,18 @@ def sync(course_root, export):
     return {"chapters":len(chapters),"illustrated_sections":sum(c['section_count'] for c in chapters),"lesson_history":len(current["lessons"])}
 
 
-if __name__ == "__main__":
+def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("--course-root", type=Path, required=True)
-    parser.add_argument("--export", type=Path, required=True)
-    args = parser.parse_args()
-    print(json.dumps(sync(args.course_root, args.export)))
+    parser.add_argument("--export", type=Path)
+    parser.add_argument("--atlas-only", action="store_true",
+                        help="Stage only the independent central-dogma reference")
+    args = parser.parse_args(argv)
+    if not args.atlas_only and args.export is None:
+        parser.error("--export is required unless --atlas-only is used")
+    report = stage_atlas(args.course_root) if args.atlas_only else sync(args.course_root, args.export)
+    print(json.dumps(report))
+
+
+if __name__ == "__main__":
+    main()

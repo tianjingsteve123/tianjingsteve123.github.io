@@ -1004,6 +1004,13 @@ function home() {
       <div class="panelhead"><h2 id="illustrated-foundations">Illustrated foundations</h2>
         <a class="linkbtn" href="/digital-biology/courses/">Explore the course →</a></div>
       <div class="panelinner grid3">
+        <div style="grid-column:1/-1">
+          <p class="smallnote">Interactive reference · Five views</p>
+          <h3><a href="/digital-biology/course/central-dogma/">From DNA to drug action</a></h3>
+          <p class="smallnote">Trace DNA, RNA and proteins through drug mechanisms, computational models and their benchmark evidence.</p>
+          <div class="actions"><a class="btn primary" href="/digital-biology/course/central-dogma/#network/protein">Explore molecular relationships →</a>
+            <a class="linkbtn" href="/digital-biology/course/central-dogma/#benchmarks/openbench">Read benchmark evidence ↗</a></div>
+        </div>
         <div><h3><a href="/digital-biology/course/receptor-ligand/">Receptor biology →</a></h3>
           <p class="smallnote">Connect molecular recognition, signaling pathways, cellular responses, and disease.</p></div>
         <div><h3><a href="/digital-biology/course/techbio-economics/">ML systems &amp; economics →</a></h3>
@@ -1067,7 +1074,9 @@ function lab() {
 
 function studyHeader(id) {
   return `<div class="study-head">
-    <div class="crumb"><a href="#lab">Research</a> / ${studies[id].label}</div>
+    <div class="crumb"><a href="#lab">Research</a> / ${studies[id].label}
+      · <a href="/digital-biology/course/central-dogma/#network/${id === 'rfd4' ? 'rfd~cup' : 'cup~rfd'}">Molecular atlas</a>
+    </div>
     <div class="topline"><h1>${esc(get(id).title)}</h1>
       ${button('detail','Project notes','book','btn',id)}</div>
   </div>`;

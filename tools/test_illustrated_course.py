@@ -1,5 +1,7 @@
 """Guard publication against partial staging, stale figures and stale aliases."""
 from copy import deepcopy
+from contextlib import redirect_stdout
+from io import StringIO
 import json
 from pathlib import Path
 import tempfile
@@ -139,6 +141,71 @@ class IllustratedCoursePublicationTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "alias does not match"):
                     course.sync(self.source, self.export)
                 self.assertEqual(self.snapshot(), before)
+
+
+class AtlasPublicationTests(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        base = Path(temporary.name)
+        self.source = base / "source"
+        (self.source / "course").mkdir(parents=True)
+        self.site = base / "site/digital-biology"
+        self.destination = self.site / "course"
+        (self.destination / "lessons").mkdir(parents=True)
+        # Deliberately not a valid daily manifest: an atlas-only update never reads it.
+        (self.destination / "current.json").write_bytes(b"Existing daily pointer")
+        (self.destination / "lessons/prior.html").write_bytes(b"Immutable approved lesson")
+        (self.destination / "index.html").write_bytes(b"Existing course library")
+        patcher = patch.object(course, "SITE", self.site)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        self.path = self.source / "course" / course.ATLAS_SOURCE
+        self.target = self.destination / course.ATLAS_SLUG / "index.html"
+        self.page = ('<!doctype html><html lang="en"><head><title>From DNA to drug action</title>'
+                     f'<link rel="canonical" href="{course.ORIGIN}{course.BASE}{course.ATLAS_SLUG}/">'
+                     '</head><body><script id="atlas-data" type="application/json">'
+                     + json.dumps({"views": list(course.ATLAS_VIEWS)}) + '</script></body></html>\n')
+
+    def files(self):
+        return {str(path.relative_to(self.site)): path.read_bytes()
+                for path in self.site.rglob("*") if path.is_file()}
+
+    def test_atlas_only_cli_copies_exact_bytes_without_export_or_history_changes(self):
+        self.path.write_text(self.page, encoding="utf-8")
+        before = self.files()
+        output = StringIO()
+        with redirect_stdout(output), patch.object(course, "sync", side_effect=AssertionError("Full sync called")):
+            course.main(["--course-root", str(self.source), "--atlas-only"])
+        report = json.loads(output.getvalue())
+        self.assertEqual(self.target.read_bytes(), self.path.read_bytes())
+        self.assertEqual(report["sha256"], course.digest(self.path.read_bytes()))
+        after = self.files()
+        self.assertEqual(set(after) - set(before), {"course/central-dogma/index.html"})
+        self.assertEqual({name: after[name] for name in before}, before)
+
+    def test_invalid_public_contract_preserves_previously_staged_atlas(self):
+        self.target.parent.mkdir()
+        self.target.write_bytes(b"Previously reviewed atlas")
+        variants = {
+            "wrong canonical": self.page.replace(course.ORIGIN, "https://other.example"),
+            "duplicate canonical": self.page.replace('</head>', f'<link rel="canonical" href="{course.ORIGIN}{course.BASE}{course.ATLAS_SLUG}/"></head>'),
+            "missing data": self.page.replace('id="atlas-data"', 'id="other-data"'),
+            "wrong data type": self.page.replace('type="application/json"', 'type="text/plain"'),
+            "malformed data": self.page.replace('{"views":', '{"views"'),
+            "missing view": self.page.replace(', "benchmarks"', ''),
+            "duplicate view": self.page.replace('"benchmarks"', '"network"'),
+            "non-string view": self.page.replace('"network"', '{"id":"network"}'),
+            "local path": self.page.replace('</body>', '<p>/Users/private/report.md</p></body>'),
+            "encoded local path": self.page.replace('</body>', '<p>&#47;Users/private/report.md</p></body>'),
+        }
+        before = self.files()
+        for name, text in variants.items():
+            with self.subTest(name=name):
+                self.path.write_text(text)
+                with self.assertRaises(ValueError):
+                    course.stage_atlas(self.source)
+                self.assertEqual(self.files(), before)
 
 
 if __name__ == "__main__":

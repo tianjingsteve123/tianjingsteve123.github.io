@@ -214,7 +214,14 @@ def illustrated_paths():
                     f'<h3><a href="{row["url"]}">{e(row["title"])}</a></h3>'
                     f'<p>{e(row["description"])}</p><a href="{row["url"]}">Open illustrated chapter →</a></article>'
                     for row in course["chapters"])
-    return '<section class="illustrated-paths" aria-labelledby="illustrated-paths-title"><h2 id="illustrated-paths-title">Illustrated foundations</h2><div class="study-list">'+links+'</div></section>'
+    atlas = f'''<article id="central-dogma-reference" style="grid-column:1/-1">
+<p class="course-kicker">Interactive reference · Five views</p>
+<h3><a href="{BASE}course/central-dogma/">From DNA to drug action</a></h3>
+<p>Trace DNA, RNA and proteins through drug mechanisms, computational models and their benchmark evidence.</p>
+<div class="illustrated-actions"><a class="btn" href="{BASE}course/central-dogma/#network/protein">Explore molecular relationships <span aria-hidden="true">→</span></a>
+<a class="illustrated-secondary" href="{BASE}course/central-dogma/#benchmarks/openbench">Read benchmark evidence <span aria-hidden="true">↗</span></a></div>
+</article>'''
+    return '<section class="illustrated-paths" aria-labelledby="illustrated-paths-title"><h2 id="illustrated-paths-title">Illustrated foundations</h2><div class="study-list">'+atlas+links+'</div></section>'
 
 
 def render_issue(issue, current, previous=None):
