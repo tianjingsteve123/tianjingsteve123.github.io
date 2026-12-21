@@ -227,3 +227,9 @@ html:has(#search[open]) {overflow:hidden}
   .cover::before,.network {display:none}
   .story {break-inside:avoid;margin-top:1em}
 }
+
+.weekly-cadence{font:.7rem/1.5 var(--mono);color:var(--sub);margin-top:.7rem}
+.weekly-market-link{font-size:.83rem;color:var(--sub);margin:-.5rem 0 1.5rem}
+.weekly-sections{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;padding:.8rem 0;margin-bottom:1.5rem;border-block:1px solid var(--line);font-size:.8rem;font-weight:600}
+.technology-background{margin:1rem 0 2rem;padding:1.5rem 0;border-top:1px solid var(--line);max-width:85ch}
+.technology-background>h2{font:500 1.8rem/1.2 var(--serif);margin-bottom:1rem}

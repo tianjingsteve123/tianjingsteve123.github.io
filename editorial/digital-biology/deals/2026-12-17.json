@@ -29,14 +29,52 @@
         "rosalind": "A research agent could flag a date mismatch. The November 16 registry entry said recruitment had yet to start. On December 16 the seller reported dosing underway. Neither source reports patient efficacy."
       },
       "references": [
-        ["TCG Labs Soleil · terms and dosing", "https://www.tcglsoleil.com/news/tcg-labs-soleil-enters-agreement-with-gsk-for-acquisition-of-respiratory-disease-focused-portfolio-company-clement-therapeutics/"],
-        ["Phase 1 · NCT07926737", "https://clinicaltrials.gov/study/NCT07926737"],
-        ["ERS · PA372", "https://publications.ersnet.org/content/erj/68/suppl70/pa372"],
-        ["Airway signaling", "https://pubmed.ncbi.nlm.nih.gov/39457624/"],
-        ["Roche · p. 110 (PDF)", "https://assets.roche.com/f/176343/x/75c58a5152/irp260423.pdf#page=110"],
-        ["OBERON and TITANIA", "https://pubmed.ncbi.nlm.nih.gov/42708515/"],
-        ["COURSE", "https://pubmed.ncbi.nlm.nih.gov/39653044/"]
-      ]
+        [
+          "TCG Labs Soleil · terms and dosing",
+          "https://www.tcglsoleil.com/news/tcg-labs-soleil-enters-agreement-with-gsk-for-acquisition-of-respiratory-disease-focused-portfolio-company-clement-therapeutics/"
+        ],
+        [
+          "Phase 1 · NCT07926737",
+          "https://clinicaltrials.gov/study/NCT07926737"
+        ],
+        [
+          "ERS · PA372",
+          "https://publications.ersnet.org/content/erj/68/suppl70/pa372"
+        ],
+        [
+          "Airway signaling",
+          "https://pubmed.ncbi.nlm.nih.gov/39457624/"
+        ],
+        [
+          "Roche · p. 110 (PDF)",
+          "https://assets.roche.com/f/176343/x/75c58a5152/irp260423.pdf#page=110"
+        ],
+        [
+          "OBERON and TITANIA",
+          "https://pubmed.ncbi.nlm.nih.gov/42708515/"
+        ],
+        [
+          "COURSE",
+          "https://pubmed.ncbi.nlm.nih.gov/39653044/"
+        ]
+      ],
+      "map": {
+        "asset": "CMT-133",
+        "modality": "Bispecific antibody",
+        "targets": [
+          "TSLP",
+          "IL-33"
+        ],
+        "stage": "Phase 1 study"
+      },
+      "transaction_type": "acquisition",
+      "economics": {
+        "initial": "Upfront undisclosed within the approximately $1.4B potential acquisition value; agreement signed.",
+        "contingent": "Development, regulatory and commercial milestones included in the approximately $1.4B ceiling; allocation undisclosed.",
+        "royalties": "Additional sales-related payments possible; payment mechanism and rate not separately recorded.",
+        "financing": "Not separately recorded; see analysis",
+        "rights": "Acquisition of Clement Therapeutics and worldwide rights to CMT-133."
+      }
     },
     {
       "id": "argenx-unp",
@@ -63,10 +101,33 @@
         "rosalind": "An agent could connect the November terms to the December closing and keep both in one record. Later, it could check which named programs actually trace back to UNP."
       },
       "references": [
-        ["argenx · closing notice", "https://argenx.com/news/2026/press-release-3423108"],
-        ["argenx · November terms", "https://argenx.com/news/2026/press-release-3398049"],
-        ["PeptiDream · comparable license (PDF)", "https://contents.xj-storage.jp/xcontents/45870/b8ab9717/b757/4778/bf72/bda25a9b1268/20261217083303678s.pdf"]
-      ]
+        [
+          "argenx · closing notice",
+          "https://argenx.com/news/2026/press-release-3423108"
+        ],
+        [
+          "argenx · November terms",
+          "https://argenx.com/news/2026/press-release-3398049"
+        ],
+        [
+          "PeptiDream · comparable license (PDF)",
+          "https://contents.xj-storage.jp/xcontents/45870/b8ab9717/b757/4778/bf72/bda25a9b1268/20261217083303678s.pdf"
+        ]
+      ],
+      "map": {
+        "asset": "UNP discovery platform",
+        "modality": "Macrocyclic peptides",
+        "targets": [],
+        "stage": "Discovery platform; no named program"
+      },
+      "transaction_type": "acquisition",
+      "economics": {
+        "initial": "$550M cash upfront under the November agreement; December announcement confirms acquisition closing.",
+        "contingent": "Up to $595M in development and regulatory milestones.",
+        "royalties": "Not separately recorded; see analysis",
+        "financing": "Not separately recorded; see analysis",
+        "rights": "Acquisition of the remaining shares of Unnatural Products."
+      }
     },
     {
       "id": "lilly-peptidream",
@@ -93,10 +154,34 @@
         "rosalind": "A workbench could track which rights date to 2016 and which changed this December, then link later assets to the correct agreement. That distinction matters when counting pipeline additions."
       },
       "references": [
-        ["PeptiDream · expanded partnership (PDF)", "https://contents.xj-storage.jp/xcontents/45870/b8ab9717/b757/4778/bf72/bda25a9b1268/20261217083303678s.pdf"],
-        ["PeptiDream · investor filing (PDF)", "https://contents.xj-storage.jp/xcontents/45870/1eaf8e83/bd96/4547/a697/fbd1415141e1/140120261217597871.pdf"],
-        ["argenx · acquisition comparison", "https://argenx.com/news/2026/press-release-3423108"]
-      ]
+        [
+          "PeptiDream · expanded partnership (PDF)",
+          "https://contents.xj-storage.jp/xcontents/45870/b8ab9717/b757/4778/bf72/bda25a9b1268/20261217083303678s.pdf"
+        ],
+        [
+          "PeptiDream · investor filing (PDF)",
+          "https://contents.xj-storage.jp/xcontents/45870/1eaf8e83/bd96/4547/a697/fbd1415141e1/140120261217597871.pdf"
+        ],
+        [
+          "argenx · acquisition comparison",
+          "https://argenx.com/news/2026/press-release-3423108"
+        ]
+      ],
+      "map": {
+        "asset": "PDPS discovery platform",
+        "modality": "Macrocyclic peptides",
+        "targets": [],
+        "stage": "Platform access; no new candidate named"
+      },
+      "transaction_type": "bd",
+      "economics": {
+        "initial": "$65M upfront to be received by PeptiDream; receipt timing not separately recorded.",
+        "contingent": "Development payments possible; amount and total deal value not disclosed.",
+        "royalties": "Royalties on certain future products; rates not disclosed.",
+        "financing": "Not separately recorded; see analysis",
+        "rights": "Expanded technology-transfer agreement. The original 2016 license was nonexclusive; the expanded scope is not separately recorded."
+      }
     }
-  ]
+  ],
+  "context_snapshot": "2026-12-07-through-2026-12-13"
 }

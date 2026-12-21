@@ -113,3 +113,7 @@
   #deal-index small {font-size:.8rem}
   .deal-mast .scope {font-size:.9rem}
 }
+
+/* One research destination for transactions, clinical evidence and capital. */
+.deal-sections{display:flex;flex-wrap:wrap;gap:.55rem 1.1rem;margin:1rem 0;padding:.8rem 0;border-block:1px solid var(--line);font-size:.78rem}
+.deal-sections a{font-weight:600;text-underline-offset:4px}

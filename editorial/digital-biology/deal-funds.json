@@ -1,0 +1,166 @@
+{
+  "version": 1,
+  "reviewed": "2026-12-22",
+  "timezone": "Asia/Shanghai",
+  "tracking_started": "2026-12-22",
+  "selection": "Ten investors selected for biotech relevance and complementary company-formation, venture, growth and public-financing perspectives across US and European markets with global portfolios. OrbiMed, a16z and Sequoia are user-requested anchors. This is a monitoring selection, not an AUM, performance or global rank order.",
+  "scope": {
+    "include": [
+      "Human therapeutics, including antibodies and small molecules",
+      "Cell, gene and RNA therapies",
+      "Drug discovery and directly relevant experimental biology or drug R&D platforms"
+    ],
+    "exclude": [
+      "Generic AI and software without a concrete drug-discovery or therapeutic use",
+      "Healthcare IT, insurance, hospitals and healthcare services",
+      "Device-only medtech, agricultural and industrial biotechnology"
+    ]
+  },
+  "access_summary": "Source review: December 22, 2026. Public pages for eight investors were inspected; OrbiMed and ARCH official sites returned HTTP 403. Issuer announcements and regulatory filings were used to verify transactions. A quiet or inaccessible index does not establish that an investor made no deals.",
+  "collection": {
+    "window": "Since the last successful published cutoff, with the prior 48 hours rechecked. Preserve original dates and identify older backfills.",
+    "primary": "Investor news and portfolio indexes discover candidates. Verify each transaction through the issuer/investor announcement or regulator/exchange filing; labeled issuer-release syndication is the same underlying source.",
+    "entity": "Use exact disclosed investing entity and role. Do not infer participation, leadership or a new financing from portfolio membership.",
+    "economics": "Separate venture rounds from registered direct offerings, PIPEs, IPOs, debt and concurrent acquisition financing. Preserve gross/net, signed/closed, round/cumulative and cash/contingent distinctions.",
+    "deduplication": "One transaction remains one case when multiple tracked funds participate. Join company, asset/round, event date, rights, status and original disclosure across daily editions.",
+    "no_news": "No verified new event means no fabricated new issue or refreshed old announcement date. Record the actual scan time and source limitations.",
+    "map": "Only qualifying biotech with case-specific participation evidence gets fund_links; existing portfolio relationships alone stay in narrative. Existing historical records remain intact and the later-added watchlist is labeled."
+  },
+  "funds": [
+    {
+      "id": "orbimed",
+      "name": "OrbiMed",
+      "url": "https://www.orbimed.com/",
+      "updates_urls": [
+        "https://www.orbimed.com/"
+      ],
+      "role": "Global life-sciences investing across private and public companies; a requested anchor for the watchlist.",
+      "identity_rule": "Use the investing entity named by the issuer. Portfolio membership and holdings reports do not prove fresh primary capital.",
+      "last_access": "blocked-403",
+      "access": "Official site was blocked in this review; news and portfolio subpaths were not validated. Discover through public indexes and verify issuer releases or filings."
+    },
+    {
+      "id": "a16z",
+      "name": "a16z",
+      "url": "https://a16z.com/bio-health/",
+      "updates_urls": [
+        "https://a16z.com/bio-health/",
+        "https://a16z.com/news-content/",
+        "https://a16z.com/portfolio/"
+      ],
+      "role": "Biology platforms and drug discovery alongside a broader healthcare practice; retain only qualifying biotech.",
+      "identity_rule": "a16z is the parent brand. Name Bio+Health, Growth or another practice only when the source does so; no automatic relabeling.",
+      "last_access": "public-pages-read",
+      "access": "Bio+Health page and original investment announcements read. Care delivery, generic AI and device-only investments are outside this watch."
+    },
+    {
+      "id": "sequoia",
+      "name": "Sequoia Capital",
+      "url": "https://sequoiacap.com/",
+      "updates_urls": [
+        "https://sequoiacap.com/stories",
+        "https://sequoiacap.com/our-companies"
+      ],
+      "role": "A generalist view of therapeutic discovery and biology companies, including AI drug discovery.",
+      "identity_rule": "Sequoia on sequoiacap.com; do not conflate with HongShan, Peak XV or similarly named investors. Preserve undisclosed legal vehicles.",
+      "last_access": "public-pages-read",
+      "access": "Official homepage, stories and company index read. Most technology investments are outside this biotech scope."
+    },
+    {
+      "id": "ra-capital",
+      "name": "RA Capital Management",
+      "url": "https://www.racap.com/",
+      "updates_urls": [
+        "https://www.racap.com/news-events",
+        "https://www.racap.com/portfolio?domain=healthcare",
+        "https://www.racap.com/rapport"
+      ],
+      "role": "Therapeutic company formation and private/public financing; connects venture decisions with clinical evidence.",
+      "identity_rule": "Use RA Capital Management, L.P. when that entity is disclosed. Exclude planetary-health and device-only holdings.",
+      "last_access": "public-pages-read",
+      "access": "Official news and portfolio read; the news index is sparse. Issuer releases and SEC filings are essential daily sources."
+    },
+    {
+      "id": "arch",
+      "name": "ARCH Venture Partners",
+      "url": "https://www.archventure.com/",
+      "updates_urls": [
+        "https://www.archventure.com/"
+      ],
+      "role": "Biotech company creation and experimental biology platforms; confirmed issuer-level participation in therapeutic R&D tools.",
+      "identity_rule": "Verify the actual participating investor and disclosed role. A tools company must have concrete biology or drug-development relevance.",
+      "last_access": "blocked-403",
+      "access": "Official site was blocked in this review; news and company subpaths were not validated. Individual issuer disclosures remain usable."
+    },
+    {
+      "id": "atlas",
+      "name": "Atlas Venture",
+      "url": "https://atlasventure.com/",
+      "updates_urls": [
+        "https://atlasventure.com/news/",
+        "https://atlasventure.com/portfolio/"
+      ],
+      "role": "Early biotechnology company creation and therapeutic development.",
+      "identity_rule": "Atlas Venture is the biotechnology investor named here; do not match other entities by the word Atlas alone.",
+      "last_access": "public-pages-read",
+      "access": "Homepage and news index read in the normal browser after an initial HTTP 403."
+    },
+    {
+      "id": "flagship",
+      "name": "Flagship Pioneering",
+      "url": "https://www.flagshippioneering.com/",
+      "updates_urls": [
+        "https://www.flagshippioneering.com/news/press-release",
+        "https://www.flagshippioneering.com/companies",
+        "https://www.flagshippioneering.com/pioneering-medicines"
+      ],
+      "role": "Company formation around therapeutic mechanisms and platforms, plus Pioneering Medicines partnerships.",
+      "identity_rule": "Separate Flagship company creation, equity investment and Pioneering Medicines deal roles. Exclude sustainability and general AI.",
+      "last_access": "public-pages-read",
+      "access": "Official homepage and press-release index read; clinical updates alone are not new transactions."
+    },
+    {
+      "id": "sofinnova-partners",
+      "name": "Sofinnova Partners",
+      "url": "https://sofinnovapartners.com/",
+      "updates_urls": [
+        "https://sofinnovapartners.com/news",
+        "https://sofinnovapartners.com/portfolio",
+        "https://sofinnovapartners.com/about"
+      ],
+      "role": "European-origin biotech company formation, venture and later-stage life-science capital.",
+      "identity_rule": "Sofinnova Partners is distinct from Sofinnova Investments. Use the disclosed strategy or vehicle when available.",
+      "last_access": "public-pages-read",
+      "access": "News and About pages read. Agricultural crop protection and industrial biotech are outside this human-therapeutics watch."
+    },
+    {
+      "id": "forbion",
+      "name": "Forbion",
+      "url": "https://forbion.com/",
+      "updates_urls": [
+        "https://forbion.com/news-insights/news/",
+        "https://forbion.com/portfolio/",
+        "https://forbion.com/strategies/#tab-HumanHealth"
+      ],
+      "role": "Human Health company formation, venture and growth capital, with portfolio licensing activity as a BD discovery source.",
+      "identity_rule": "Separate Human Health from Planetary Health/BioEconomy. Portfolio BD does not imply a fresh Forbion investment.",
+      "last_access": "public-pages-read",
+      "access": "News, strategy and portfolio read; dynamic indexes were inspected in the normal browser."
+    },
+    {
+      "id": "novo-holdings",
+      "name": "Novo Holdings",
+      "url": "https://novoholdings.com/",
+      "updates_urls": [
+        "https://novoholdings.com/news",
+        "https://novoholdings.com/investments/life-science",
+        "https://novoholdings.com/investments/seed-investments",
+        "https://novoholdings.com/investments/venture-investments"
+      ],
+      "role": "Seed-to-later-stage life-science capital with therapeutic Seed and Venture strategies.",
+      "identity_rule": "Novo Holdings is not Novo Nordisk. Retain the investing entity and strategy actually disclosed; exclude services, devices-only and planetary health.",
+      "last_access": "public-pages-read",
+      "access": "Official news and Life Science strategy read. Dynamic lists were inspected in the normal browser."
+    }
+  ]
+}

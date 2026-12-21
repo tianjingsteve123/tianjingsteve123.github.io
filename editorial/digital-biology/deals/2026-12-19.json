@@ -55,6 +55,21 @@
         "focus": "function",
         "evidence_gate": "CD122 binding is one step; the unresolved claim is selective immune-cell function and a tolerable human exposure profile.",
         "capital_question": "Keep the all-stock acquisition separate from the pending $80 million private placement. Ask which preclinical and clinical gates the new cash is expected to finance."
+      },
+      "map": {
+        "asset": "VBX-101",
+        "modality": "Antibody",
+        "targets": [
+          "CD122"
+        ],
+        "stage": "Preclinical work planned for Q2 2027"
+      },
+      "economics": {
+        "initial": "All-stock acquisition closed December 18. Former Vibes holders represent approximately 93% of equity on a fully diluted, as-converted basis before financing.",
+        "contingent": "Not separately recorded; see analysis",
+        "royalties": "Not separately recorded; see analysis",
+        "financing": "Separate $80M private placement to fund the combined company; expected to close December 21 subject to conditions. Not acquisition consideration.",
+        "rights": "Acquisition of Vibes by Jupiter; individual program rights not separately recorded."
       }
     },
     {
@@ -104,6 +119,19 @@
         "focus": "capital",
         "evidence_gate": "The first-sale trigger establishes a contractual event, not receipt of cash or a broad clinical advantage beyond the approved indication.",
         "capital_question": "The milestone is earmarked for debt service. Gross proceeds therefore overstate the cash available for another discovery campaign."
+      },
+      "map": {
+        "asset": "Utebzi / tebipenem pivoxil",
+        "modality": "Small-molecule antibiotic",
+        "targets": [],
+        "stage": "First commercial sale reported"
+      },
+      "economics": {
+        "initial": "Not separately recorded; this update concerns a sales milestone under an existing agreement.",
+        "contingent": "$50.756M milestone triggered by the first commercial sale of Utebzi; payment expected in early 2027, not yet reported received.",
+        "royalties": "Not separately recorded; see analysis",
+        "financing": "Existing, separate $105M HealthCare Royalty financing: milestone proceeds are directed toward principal and interest. This is not a newly announced financing.",
+        "rights": "Existing Utebzi agreement with GSK; no new grant of rights recorded in this milestone update."
       }
     },
     {
@@ -153,6 +181,19 @@
         "focus": "capital",
         "evidence_gate": "Regulatory access and hospital demand must be demonstrated market by market; one trial or regional approval cannot fill those gaps.",
         "capital_question": "Compare the cost of registration, supply and launch with realized orders. The ten-year market estimate is not a contracted payment."
+      },
+      "map": {
+        "asset": "Exblifep",
+        "modality": "Fixed-dose antibiotic combination",
+        "targets": [],
+        "stage": "Existing medicine; new territory registrations needed"
+      },
+      "economics": {
+        "initial": "License fee and guaranteed purchases not disclosed. The $31M figure is an estimated ten-year opportunity, not deal consideration.",
+        "contingent": "Not disclosed",
+        "royalties": "Not disclosed",
+        "financing": "Not separately recorded; see analysis",
+        "rights": "Existing Exblifep license expanded to Iraq, Morocco, Egypt, Kenya, Namibia and Mauritius."
       }
     },
     {
@@ -206,6 +247,21 @@
         "focus": "function",
         "evidence_gate": "Separate receptor pharmacology, local drug release and visual outcomes. Fewer planned injections do not establish fewer rescue treatments.",
         "capital_question": "The prior asset purchase and current integration are different events. The next resource commitment is to a defined clinical program, not another payment inferred from the announcement."
+      },
+      "map": {
+        "asset": "Clearside assets, including CLS-AX",
+        "modality": "Small molecule and delivery device",
+        "targets": [
+          "VEGF receptors"
+        ],
+        "stage": "Phase 2b evidence; Phase 3 planned for 2027"
+      },
+      "economics": {
+        "initial": "December integration update gives no new purchase price; core assets were bought June 30.",
+        "contingent": "Not separately recorded; see analysis",
+        "royalties": "Not separately recorded; see analysis",
+        "financing": "Not separately recorded; see analysis",
+        "rights": "Health Ocean Pharma (Eye) bought Clearside's core assets June 30. Health Hope reports their integration; its oral cancer program was acquired separately in 2023."
       }
     },
     {
@@ -251,6 +307,19 @@
         "focus": "capital",
         "evidence_gate": "For this operating-business sale, continuity of product rights, manufacturing and supply is the relevant execution gate.",
         "capital_question": "Distinguish the $40 million enterprise-value terms and adjustments from immediately available cash; the upfront/deferred split remains unknown."
+      },
+      "map": {
+        "asset": "MedQuímica business and plant",
+        "modality": "Commercial medicine portfolio",
+        "targets": [],
+        "stage": "Commercial business; sale approval pending"
+      },
+      "economics": {
+        "initial": "$40M acquisition price on a cash-free, debt-free basis, subject to adjustments. An undisclosed portion is due upfront.",
+        "contingent": "Remaining purchase price payable over two years; split undisclosed. Deferred payment is not stated to depend on development milestones.",
+        "royalties": "Not separately recorded; see analysis",
+        "financing": "Not separately recorded; see analysis",
+        "rights": "Sale of MedQuímica and its plant by two Lupin subsidiaries to Biolab Farma Genéricos."
       }
     },
     {
@@ -296,6 +365,19 @@
         "focus": "learning",
         "evidence_gate": "A useful agent benchmark needs attributable evidence, factual error and total reviewer time on a specified research task. Fluent output alone is not task success.",
         "capital_question": "Ask whether saved scientific time exceeds agent computation, verification and integration costs. No contract value or cost advantage has been disclosed."
+      },
+      "map": {
+        "asset": "Drug-discovery agents collaboration",
+        "modality": "AI research software",
+        "targets": [],
+        "stage": "Research collaboration; no drug named"
+      },
+      "economics": {
+        "initial": "Not disclosed",
+        "contingent": "Not disclosed",
+        "royalties": "Not disclosed",
+        "financing": "Not separately recorded; see analysis",
+        "rights": "Multiyear AI-agent drug-discovery collaboration to develop specialized models and benchmarks; IP allocation, exclusivity and territory not disclosed."
       }
     },
     {
@@ -345,6 +427,21 @@
         "focus": "function",
         "evidence_gate": "A monthly formulation changes exposure. It does not establish better receptor selectivity, tolerability or persistence than an oral regimen.",
         "capital_question": "Separate the undisclosed upfront from the €92 million contingent ceiling and the post-launch profit split; each funds or rewards a different stage."
+      },
+      "map": {
+        "asset": "GB-5001 / monthly donepezil",
+        "modality": "Long-acting small-molecule injection",
+        "targets": [
+          "Acetylcholinesterase"
+        ],
+        "stage": "Published Phase 1 exposure study"
+      },
+      "economics": {
+        "initial": "Upfront undisclosed within the €92M potential total.",
+        "contingent": "Conditional development and sales milestones included within the €92M ceiling; split undisclosed.",
+        "royalties": "After launch, net profit is split 40% to G2GBIO and 60% to G.L. Pharma. This is a profit share, not a stated sales-royalty rate.",
+        "financing": "Not separately recorded; see analysis",
+        "rights": "European license for monthly donepezil injection GB-5001 to G.L. Pharma."
       }
     },
     {
@@ -390,6 +487,21 @@
         "focus": "learning",
         "evidence_gate": "The next independent gate is a named candidate with an intended use and relevant functional evidence, rather than a design score alone.",
         "capital_question": "The initial CARB-X commitment, upfront license payment and contingent milestones are different cash flows. The optimal next experiment depends on the remaining development uncertainty."
+      },
+      "map": {
+        "asset": "Gram-negative antibiotic program",
+        "modality": "Antibacterial drug discovery",
+        "targets": [
+          "tRNA synthetase (unspecified)"
+        ],
+        "stage": "Preclinical; no clinical candidate announced"
+      },
+      "economics": {
+        "initial": "Undisclosed upfront payment to Oxford Drug Design.",
+        "contingent": "Up to $115M in development and commercial milestones, separate from upfront consideration.",
+        "royalties": "Tiered royalties; rates not disclosed.",
+        "financing": "CARB-X separately committed an initial $1.5M to Basilea; a commitment is not confirmation of receipt.",
+        "rights": "Basilea–Oxford Drug Design agreement; territory, exclusivity and precise asset rights not separately recorded in the published terms."
       }
     },
     {
@@ -435,6 +547,19 @@
         "focus": "capital",
         "evidence_gate": "This transaction is primarily about rights transfer and commercial execution. A new molecular-design benchmark would not answer the main acquisition question.",
         "capital_question": "The undisclosed payment schedule and supply transition matter to usable cash and realized product revenue; the headline price alone is insufficient."
+      },
+      "map": {
+        "asset": "Spasfon, Vogalène and Vogalib",
+        "modality": "Commercial medicine portfolio",
+        "targets": [],
+        "stage": "Marketed French brands"
+      },
+      "economics": {
+        "initial": "Approximately €100M transaction value; payment schedule not specified.",
+        "contingent": "Not separately recorded; see analysis",
+        "royalties": "Not separately recorded; see analysis",
+        "financing": "Not separately recorded; see analysis",
+        "rights": "French rights to Spasfon, Vogalène and Vogalib, including marketing authorizations for their different forms."
       }
     },
     {
@@ -484,6 +609,19 @@
         "focus": "learning",
         "evidence_gate": "Evidence from a different cell or particle source cannot substitute for testing the defined product in the proposed biological context.",
         "capital_question": "The memorandum has not secured funding or an exclusive license. Stage spending against a funded plan, product-specific evidence and a definitive agreement."
+      },
+      "map": {
+        "asset": "Graft-versus-host disease research",
+        "modality": "Cell-derived exosomes",
+        "targets": [],
+        "stage": "Preclinical memorandum; final plan and funding open"
+      },
+      "economics": {
+        "initial": "Not separately recorded; research funding remains open.",
+        "contingent": "Favorable research results would provide an exclusive option to negotiate a license; payment obligations not disclosed.",
+        "royalties": "Not separately recorded; no final license recorded.",
+        "financing": "Funding and final research plan remain pending; no committed amount disclosed.",
+        "rights": "Memorandum for preclinical graft-versus-host-disease research. Conditional exclusive option to negotiate a license, not a completed license grant."
       }
     },
     {
@@ -533,7 +671,38 @@
           "Issuer release reproduced by Ritzau · December 17",
           "https://via.ritzau.dk/pressemeddelelse/15358118/airfield-bio-launches-with-dollar285-million-series-a-to-advance-novel-best-in-class-biologic-therapies-in-immunology-and-inflammation?lang=en&publisherId=90456"
         ]
-      ]
+      ],
+      "map": {
+        "asset": "AB-6725",
+        "modality": "Bispecific antibody",
+        "targets": [
+          "TSLP",
+          "IL-33"
+        ],
+        "stage": "Phase 1 in healthy volunteers"
+      },
+      "biotech_scope": "AB-6725 is an investigational TSLP × IL-33 bispecific antibody being developed for inflammatory respiratory diseases.",
+      "fund_links": [
+        {
+          "fund_id": "ra-capital",
+          "entity": "RA Capital Management",
+          "role": "Co-led the $285 million Series A",
+          "reference_index": 1
+        },
+        {
+          "fund_id": "forbion",
+          "entity": "Forbion",
+          "role": "Co-led the $285 million Series A",
+          "reference_index": 1
+        }
+      ],
+      "economics": {
+        "initial": "Not applicable — equity financing; see financing.",
+        "contingent": "Not separately recorded; see analysis",
+        "royalties": "Not applicable to the equity financing; the earlier license is separate.",
+        "financing": "$285M Series A announced, co-led by RA Capital Management and Forbion. Receipt timing, valuation and ownership percentages not disclosed.",
+        "rights": "No new product-rights grant in this financing. The separate September 2026 license covers AB-6725 outside Greater China."
+      }
     },
     {
       "id": "lifearc-jcr",
@@ -582,6 +751,21 @@
         "focus": "function",
         "evidence_gate": "Brain exposure, target engagement and cognition are separate evidence layers. The reported mouse exposure result does not establish patient benefit.",
         "capital_question": "A partner must decide which next measurement could change the development decision before committing to a larger clinical program."
+      },
+      "map": {
+        "asset": "LAC-017",
+        "modality": "Antibody with brain transport platform",
+        "targets": [
+          "Amyloid-beta clusters"
+        ],
+        "stage": "Mouse brain-exposure evidence; no patient results"
+      },
+      "economics": {
+        "initial": "Not disclosed",
+        "contingent": "Not disclosed",
+        "royalties": "Not disclosed",
+        "financing": "Not separately recorded; see analysis",
+        "rights": "Research partnership to develop LAC-017 and seek commercial partners; licensed territory and IP allocation not separately recorded."
       }
     },
     {
@@ -623,6 +807,21 @@
         "focus": "capital",
         "evidence_gate": "Technical handover and acceptance are contractual gates; clinical function and patient benefit require different evidence.",
         "capital_question": "Map the 50%/40%/10% payments to their actual triggers. Do not treat the final acceptance payment as a clinical-success milestone."
+      },
+      "map": {
+        "asset": "NeoAB36",
+        "modality": "Recombinant glycoprotein",
+        "targets": [
+          "Proteases, including trypsin"
+        ],
+        "stage": "Preclinical program"
+      },
+      "economics": {
+        "initial": "RMB 19.9M total technology-transfer fee; 50% due when the agreement takes effect.",
+        "contingent": "40% of the same fee due at handover and 10% after acceptance; these are portions of RMB 19.9M, not additional headline amounts.",
+        "royalties": "Undisclosed share of annual net profit for ten years after launch; not a disclosed sales-royalty rate.",
+        "financing": "Not separately recorded; buyer already owns 27.89% of the seller, a relationship distinct from the transfer fee.",
+        "rights": "Acquisition of NeoAB36 technology by Beijing Science Sun from its 27.89%-owned company; geography not separately recorded."
       }
     },
     {
@@ -676,6 +875,21 @@
         "focus": "function",
         "evidence_gate": "A candidate must show durable, functional factor VIII effects in the relevant context. Generation of a construct is not that endpoint.",
         "capital_question": "An option preserves a later decision. Candidate nomination, option exercise and development spending should remain distinct commitments."
+      },
+      "map": {
+        "asset": "Hemophilia A program",
+        "modality": "Nonviral genomic medicine",
+        "targets": [
+          "Factor VIII restoration"
+        ],
+        "stage": "Early research; no candidate named"
+      },
+      "economics": {
+        "initial": "Option fee not disclosed.",
+        "contingent": "A successful candidate would be subject to Sobi's exclusive license option; contingent payment amounts not disclosed.",
+        "royalties": "Not disclosed",
+        "financing": "Not separately recorded; see analysis",
+        "rights": "Exclusive option to license a successful nonviral genomic-medicine candidate for hemophilia A for development and sale; no candidate named."
       }
     },
     {
@@ -725,6 +939,21 @@
         "focus": "capital",
         "evidence_gate": "Compassionate access is a regulatory pathway, not proof that previous trial conclusions have changed.",
         "capital_question": "Cash receipt, possible refund and revenue recognition are distinct. A refundable payment cannot be treated as unencumbered discovery capital."
+      },
+      "map": {
+        "asset": "Retakubo / emixustat",
+        "modality": "Small molecule",
+        "targets": [
+          "RPE65"
+        ],
+        "stage": "Phase 3 endpoints missed; French access decision pending"
+      },
+      "economics": {
+        "initial": "Initial payment not separately recorded; this update concerns the second payment.",
+        "contingent": "Second payment received after manufacturing began; amount undisclosed. Revenue recognition has further conditions, and refusal of French compassionate access could trigger a refund.",
+        "royalties": "Not separately recorded; see analysis",
+        "financing": "Not separately recorded; see analysis",
+        "rights": "Retakubo tablets for potential compassionate access in France; detailed licensed rights not separately recorded."
       }
     },
     {
@@ -770,6 +999,19 @@
         "focus": "capital",
         "evidence_gate": "Shipment, launch and patient use are different commercial observations. Distribution activity does not establish demand.",
         "capital_question": "Track expected upfront cash, confirmed receipt and sales-based royalties separately before estimating the resources available for follow-on work."
+      },
+      "map": {
+        "asset": "Bondlido / lidocaine patch",
+        "modality": "Topical small-molecule medicine",
+        "targets": [],
+        "stage": "US commercial launch projected before year-end"
+      },
+      "economics": {
+        "initial": "$500,000 expected in 2026 after board approval; receipt not confirmed in the published brief.",
+        "contingent": "Not separately recorded; see analysis",
+        "royalties": "Royalties tied to annual sales; rates not separately recorded.",
+        "financing": "Not separately recorded; see analysis",
+        "rights": "Exclusive US sales license for Terrain, following a May term sheet; Bondlido shipment reported."
       }
     },
     {
@@ -815,8 +1057,22 @@
           "Terray · financing closed and EMMI platform",
           "https://www.terraytx.ai/news/terray-series-c-157million/"
         ]
-      ]
+      ],
+      "map": {
+        "asset": "EMMI discovery platform",
+        "modality": "AI and small-molecule discovery",
+        "targets": [],
+        "stage": "Platform expansion and internal/partnered programs"
+      },
+      "economics": {
+        "initial": "Not applicable — equity financing; see financing.",
+        "contingent": "Not separately recorded; see analysis",
+        "royalties": "Not applicable to the equity financing.",
+        "financing": "$157M Series C closed, led by Apandion with NVIDIA, Jane Street, Perceptive Advisors and other named investors. Valuation and ownership not disclosed; platform/pipeline spending split undisclosed.",
+        "rights": "No new product-rights grant recorded. Proceeds support EMMI and internal and partnered small-molecule programs."
+      }
     }
   ],
-  "editorial_version": 2
+  "editorial_version": 2,
+  "context_snapshot": "2026-12-14-through-2026-12-18"
 }

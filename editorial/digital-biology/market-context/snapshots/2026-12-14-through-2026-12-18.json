@@ -1,0 +1,120 @@
+{
+  "date": "2026-12-14",
+  "coverage_from": "2026-12-13",
+  "through": "2026-12-18",
+  "summary": "Pipeline evidence and investment context from the original weekly briefing. Dates and source claims are retained; these items are not additional daily transactions.",
+  "items": {
+    "pipeline": [
+      {
+        "source_id": "merck",
+        "publisher": "Merck",
+        "date": "2026-12-15",
+        "evidence_type": "Sponsor-reported phase 3 results",
+        "title": "At week 12, remission was 16.8 percentage points higher with tulisokibart",
+        "summary": "In ATLAS-UC Study 1, Merck reported clinical remission in 24.9% of participants on high-dose tulisokibart (n = 373) and 8.1% on placebo (n = 186). The week 12 comparison pools two groups that later received different maintenance doses. The week 52 endpoint is separate. Merck reported p < 0.001 for the week 12 difference and gave no confidence interval for it. Its correction applies only to Study 2.",
+        "references": [
+          {
+            "label": "Merck · revised table",
+            "url": "https://www.merck.com/news/mercks-tulisokibart-met-primary-and-ranked-secondary-endpoints-in-phase-3-atlas-uc-induction-and-maintenance-study-in-patients-with-moderately-to-severely-active-ulcerative-colitis-uc/"
+          },
+          {
+            "label": "Merck FAQ · Study 2 correction",
+            "url": "https://www.merck.com/investor-relations/investor-resources/#mcc_details_id_1"
+          },
+          {
+            "label": "NCT06052059",
+            "url": "https://clinicaltrials.gov/study/NCT06052059"
+          }
+        ]
+      },
+      {
+        "source_id": "merck-moderna",
+        "publisher": "Merck & Moderna",
+        "date": "2026-12-17",
+        "evidence_type": "Sponsor-reported interim decision",
+        "title": "Why INTerpath-005 continues",
+        "summary": "After surgery for high-risk muscle-invasive urothelial cancer, investigators randomly assigned 210 patients to pembrolizumab with either intismeran or placebo. The companies disclosed no estimate of how much the combination changed the risk of recurrence or death. The trial continues to its final analysis.",
+        "references": [
+          {
+            "label": "Joint announcement",
+            "url": "https://www.merck.com/news/merck-and-moderna-announce-phase-2-interpath-005-trial-evaluating-intismeran-autogene-plus-keytruda-pembrolizumab-in-patients-with-radically-resected-high-risk-muscle-invasive-urothelial-cance/"
+          },
+          {
+            "label": "NCT06305767",
+            "url": "https://clinicaltrials.gov/study/NCT06305767"
+          }
+        ]
+      }
+    ],
+    "investment": [
+      {
+        "source_id": "terray-therapeutics",
+        "publisher": "Terray Therapeutics",
+        "date": "2026-12-16",
+        "evidence_type": "Closed financing",
+        "title": "Terray puts its chemistry data to work",
+        "summary": "Apandion led the Series C, with NVIDIA among the investors. Terray says its automated experiments have produced more than 25 billion measurements of interactions between molecules and targets. That figure counts measurements, not distinct compounds or medicines in trials.",
+        "references": [
+          {
+            "label": "Financing announcement",
+            "url": "https://www.terraytx.ai/news/terray-series-c-157million/"
+          }
+        ]
+      },
+      {
+        "source_id": "biopharma-dive",
+        "publisher": "BioPharma Dive",
+        "date": "2026-12-17",
+        "evidence_type": "Issuer disclosure and reporting",
+        "title": "Airfield’s first readout is still ahead",
+        "summary": "RA Capital Management and Forbion co-led the Series A. Airfield’s lead antibody, AB-6725, targets two inflammatory signals, TSLP and IL-33. The company expects results from a phase 1 study in healthy volunteers in 2027 and plans a phase 2b study in chronic obstructive pulmonary disease.",
+        "references": [
+          {
+            "label": "Airfield Bio · Business Wire",
+            "url": "https://via.ritzau.dk/pressemeddelelse/15358118/airfield-bio-launches-with-dollar285-million-series-a-to-advance-novel-best-in-class-biologic-therapies-in-immunology-and-inflammation?lang=en&publisherId=90456"
+          },
+          {
+            "label": "BioPharma Dive · reporting",
+            "url": "https://www.biopharmadive.com/news/airfield-bio-copd-drug-china-il33-tslp/886150/"
+          }
+        ]
+      }
+    ]
+  },
+  "highlights": {
+    "pipeline": {
+      "title": "Two different bars for success",
+      "summary": "Merck reported that tulisokibart met the week 12 and week 52 remission endpoints in a phase 3 ulcerative colitis study. In a separate cancer trial, Merck and Moderna said an interim look at disease-free survival cleared their threshold for expanding the program.",
+      "takeaway": "The ulcerative colitis trial measured remission at two prespecified time points. In the cancer trial, the sponsors made a decision to continue without a formal statistical test. How long patients remain free of recurrence is still an open question.",
+      "references": [
+        {
+          "date": "2026-12-15",
+          "label": "ATLAS-UC",
+          "url": "https://www.merck.com/news/mercks-tulisokibart-met-primary-and-ranked-secondary-endpoints-in-phase-3-atlas-uc-induction-and-maintenance-study-in-patients-with-moderately-to-severely-active-ulcerative-colitis-uc/"
+        },
+        {
+          "date": "2026-12-17",
+          "label": "INTerpath-005",
+          "url": "https://www.merck.com/news/merck-and-moderna-announce-phase-2-interpath-005-trial-evaluating-intismeran-autogene-plus-keytruda-pembrolizumab-in-patients-with-radically-resected-high-risk-muscle-invasive-urothelial-cance/"
+        }
+      ]
+    },
+    "investment": {
+      "title": "What the rounds will pay for",
+      "summary": "Terray closed a $157 million Series C to expand its drug discovery platform and advance its own small molecules. Airfield Bio launched with a $285 million Series A to take an antibody through studies in lung disease.",
+      "takeaway": "Terray’s investors are backing a way to find molecules across many targets. Airfield’s bet depends much more directly on how one antibody performs in patients.",
+      "references": [
+        {
+          "date": "2026-12-16",
+          "label": "Terray",
+          "url": "https://www.terraytx.ai/news/terray-series-c-157million/"
+        },
+        {
+          "date": "2026-12-17",
+          "label": "Airfield Bio",
+          "url": "https://via.ritzau.dk/pressemeddelelse/15358118/airfield-bio-launches-with-dollar285-million-series-a-to-advance-novel-best-in-class-biologic-therapies-in-immunology-and-inflammation?lang=en&publisherId=90456"
+        }
+      ]
+    }
+  }
+}

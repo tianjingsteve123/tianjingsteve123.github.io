@@ -1,0 +1,165 @@
+{
+  "date": "2026-12-07",
+  "coverage_from": "2026-12-07",
+  "through": "2026-12-13",
+  "summary": "Pipeline evidence and investment context from the original weekly briefing. Dates and source claims are retained; these items are not additional daily transactions.",
+  "items": {
+    "pipeline": [
+      {
+        "source_id": "fda-oncology",
+        "date": "2026-12-10",
+        "title": "FDA broadens use of talquetamab in myeloma",
+        "summary": "The FDA approved two combinations for relapsed or refractory multiple myeloma after at least one qualifying line of therapy. It also granted traditional approval for the existing later-line indication.",
+        "references": [
+          {
+            "label": "FDA approval notice",
+            "url": "https://www.fda.gov/drugs/cancer-approvals/fda-approves-two-additional-multiple-myeloma-indications-talquetamab-tgvs"
+          },
+          {
+            "label": "MonumenTAL-3 registration",
+            "url": "https://clinicaltrials.gov/study/NCT05455320"
+          }
+        ],
+        "publisher": "FDA Oncology Approval Notifications"
+      },
+      {
+        "source_id": "biopharma-dive-clinical",
+        "date": "2026-12-10",
+        "title": "Voyager discontinues its anti-tau antibody VY7523",
+        "summary": "Voyager said its early Alzheimer’s study met the primary safety endpoint but missed a key secondary endpoint: tau accumulation measured by PET.",
+        "references": [
+          {
+            "label": "BioPharma Dive reporting",
+            "url": "https://www.biopharmadive.com/news/voyager-discontinue-alzheimers-tau-antibody-gene-therapy/876965/"
+          },
+          {
+            "label": "Voyager · SEC filing",
+            "url": "https://www.sec.gov/Archives/edgar/data/1640266/000119312526492671/d70198d8k.htm"
+          }
+        ],
+        "publisher": "BioPharma Dive · Clinical Trials"
+      },
+      {
+        "source_id": "clinicaltrials",
+        "date": "2026-12-11",
+        "title": "What RASonate 312 will measure",
+        "summary": "BeOne plans to compare a first-line zoldonrasib combination with chemotherapy-based care in about 520 adults with metastatic RAS G12D colorectal cancer. The registry lists progression-free survival and objective response rate as primary endpoints.",
+        "references": [
+          {
+            "label": "ClinicalTrials.gov · NCT07989293",
+            "url": "https://clinicaltrials.gov/study/NCT07989293"
+          },
+          {
+            "label": "Structured trial record",
+            "url": "https://clinicaltrials.gov/api/v2/studies/NCT07989293"
+          }
+        ],
+        "publisher": "ClinicalTrials.gov"
+      }
+    ],
+    "investment": [
+      {
+        "source_id": "biopharma-dive",
+        "date": "2026-12-11",
+        "title": "Niroda launches with $195 million in funding",
+        "summary": "Niroda says it raised the funds in two rounds, Series A and Series B, to support clinical development of its non-opioid pain medicines.",
+        "references": [
+          {
+            "label": "Niroda financing announcement",
+            "url": "https://nirodatx.com/news/niroda-therapeutics-launches-to-lead-a-new-era-of-non-opioid-pain-medicine/"
+          },
+          {
+            "label": "BioPharma Dive",
+            "url": "https://www.biopharmadive.com/news/niroda-pain-sodium-ion-channels-clive-meanwell/876987/"
+          },
+          {
+            "label": "STAT coverage",
+            "url": "https://www.statnews.com/2026/12/11/niroda-therapeutics-non-opioid-pain-drugs-rival-vertex-journavx/"
+          }
+        ],
+        "published_at": "2026-12-11T11:30:00Z",
+        "evidence_type": "Issuer disclosure",
+        "publisher": "BioPharma Dive"
+      },
+      {
+        "source_id": "pharmaphorum",
+        "date": "2026-12-08",
+        "title": "Vivace closes a $140 million Series E",
+        "summary": "On December 8, Vivace announced the close of a $140 million Series E led by Frazier Life Sciences. The funding will support phase 3 development of VT3989 for mesothelioma.",
+        "references": [
+          {
+            "label": "Vivace financing announcement",
+            "url": "https://vivacetherapeutics.com/vivace-therapeutics-closes-oversubscribed-140-million-series-e-financing-to-advance-vt3989-into-phase-3-development-for-mesothelioma-and-to-fund-opportunities-for-indication-expansion/"
+          },
+          {
+            "label": "pharmaphorum weekly roundup",
+            "url": "https://pharmaphorum.com/news/which-biotechs-have-raised-new-vc-financing-week-2"
+          }
+        ],
+        "published_at": "2026-12-08",
+        "evidence_type": "Issuer disclosure and weekly coverage",
+        "publisher": "pharmaphorum"
+      },
+      {
+        "source_id": "biotechtv",
+        "date": "2026-12-10",
+        "title": "When does OrbiMed lead a round?",
+        "summary": "In a December 10 interview, Carl Gordon explained how OrbiMed decides whether to lead a deal or join a syndicate. The $3 billion in commitments he discussed came from two funds announced in October.",
+        "references": [
+          {
+            "label": "BiotechTV interview",
+            "url": "https://www.biotechtv.com/post/orbimed-carl-gordon-december-10-2026"
+          },
+          {
+            "label": "OrbiMed · October 15",
+            "url": "https://www.orbimed.com/orbimed-raises-3-billion-across-global-and-asia-private-equity-funds/"
+          }
+        ],
+        "published_at": "2026-12-10T05:00:00Z",
+        "evidence_type": "Investor interview",
+        "publisher": "BiotechTV"
+      }
+    ]
+  },
+  "highlights": {
+    "pipeline": {
+      "title": "A trial, a filing, and an approval",
+      "summary": "BeOne registered a phase 3 colorectal cancer trial before enrollment began. Alumis submitted its psoriasis drug envudeucitinib for FDA review. The FDA expanded the use of talquetamab in multiple myeloma.",
+      "takeaway": "Only the third changed an approved indication. Both talquetamab combinations improved progression-free survival, but it was too early to tell whether patients lived longer.",
+      "references": [
+        {
+          "date": "2026-12-11",
+          "label": "Trial registry",
+          "url": "https://clinicaltrials.gov/study/NCT07989293"
+        },
+        {
+          "date": "2026-12-09",
+          "label": "Alumis",
+          "url": "https://www.biospace.com/press-releases/alumis-announces-u-s-nda-submission-for-envudeucitinib-in-moderate-to-severe-plaque-psoriasis-and-strategic-reorganization"
+        },
+        {
+          "date": "2026-12-10",
+          "label": "FDA",
+          "url": "https://www.fda.gov/drugs/cancer-approvals/fda-approves-two-additional-multiple-myeloma-indications-talquetamab-tgvs"
+        }
+      ]
+    },
+    "investment": {
+      "title": "Who benefited from the IPO rebound?",
+      "summary": "BioPharma Dive counted 30 biotech IPOs raising $8.2 billion this year through December 11, the most listings since 2021. In a separate review through December 4, Atlas Venture’s Aimee Raleigh found that all 30 companies in her tally had reached clinical trials.",
+      "takeaway": "An open IPO market for clinical-stage companies says little about how easily a startup can raise money before its first human study.",
+      "references": [
+        {
+          "date": "2026-12-11",
+          "label": "BioPharma Dive",
+          "url": "https://www.biopharmadive.com/news/biotech-charts-2026-deals-ipos-mergers-acquisitions/876598/"
+        },
+        {
+          "date": "2026-12-08",
+          "label": "LifeSciVC",
+          "url": "https://lifescivc.com/2026/12/2026-predictions-recap-what-a-time-to-be-alive/"
+        }
+      ]
+    }
+  }
+}

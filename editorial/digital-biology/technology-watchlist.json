@@ -1,0 +1,455 @@
+{
+  "version": 1,
+  "updated": "2026-12-22",
+  "title": "Technology watch",
+  "summary": "Six research tracks connect model releases, experimental evidence, reproducible engineering and laboratory automation. Original source dates and pending version checks remain visible.",
+  "scope": "Technical research, models, weights, software, workflows, scientific-agent applications, laboratory automation and reproducibility. Transactions, financing, regulatory and clinical pipeline events belong in Deals.",
+  "record_fields": [
+    "Original source",
+    "Source publication date",
+    "Checked date",
+    "Material change",
+    "Reproduction value"
+  ],
+  "tracks": [
+    {
+      "id": "folding",
+      "name": "Structure prediction & evaluation",
+      "subtitle": "CoFold Arena / FoldBench",
+      "focus": "Compare common targets, training cutoffs, MSA and template inputs, sampling budgets and failed-target coverage. Separate structural accuracy from GPU efficiency.",
+      "items": [
+        {
+          "id": "af3",
+          "name": "AF3",
+          "type": "Structure-prediction model",
+          "status": "Latest version not yet verified",
+          "version": "Latest model, weights and service versions require verification.",
+          "evidence": "Keep the AF3 entry separate from the unresolved isdde name. Model weights and hosted services need their own version records.",
+          "focus": "Task coverage, weights and services, task-specific benchmarks and inference cost.",
+          "checked_on": null,
+          "change": "Watchlist integrated on December 22; no new release or measured improvement is asserted by this entry.",
+          "reproduction_value": "Re-run a matched target set with fixed MSA, templates and sampling budget.",
+          "references": []
+        },
+        {
+          "id": "isdde",
+          "name": "isdde",
+          "type": "User-specified entry; identity unresolved",
+          "status": "Identity / version pending",
+          "version": "Official identity and version not yet established.",
+          "evidence": "The saved name has not been mapped to a confirmed model, service or platform.",
+          "focus": "Publishing organization, relationship to AF3, interfaces and independent evaluation.",
+          "checked_on": null,
+          "change": "Watchlist integrated on December 22; no new release or measured improvement is asserted by this entry.",
+          "reproduction_value": "Resolve the project identity before selecting an implementation.",
+          "references": []
+        },
+        {
+          "id": "openddev2",
+          "name": "openddev2",
+          "type": "Structure-prediction candidate",
+          "status": "Identity / version pending",
+          "version": "The v2 suffix is a user-supplied label, not a verified release.",
+          "evidence": "Keep the original spelling until an official source establishes the name, weights and version.",
+          "focus": "Antibody–antigen tasks, Fab/VHH evidence, new weights and equal-budget evaluation.",
+          "checked_on": null,
+          "change": "Watchlist integrated on December 22; no new release or measured improvement is asserted by this entry.",
+          "reproduction_value": "Match the tested checkpoint to public artifacts before reproducing a benchmark.",
+          "references": []
+        },
+        {
+          "id": "mol1",
+          "name": "Mol-1",
+          "type": "Structure-prediction candidate",
+          "status": "Latest version not yet verified",
+          "version": "Latest checkpoint and benchmarked version not yet verified.",
+          "evidence": "The entry is retained from the research watchlist; it is not a current leaderboard claim.",
+          "focus": "Task coverage, missing predictions, structural quality and GPU cost.",
+          "checked_on": null,
+          "change": "Watchlist integrated on December 22; no new release or measured improvement is asserted by this entry.",
+          "reproduction_value": "Establish common targets and failure denominators before comparing scores.",
+          "references": []
+        },
+        {
+          "id": "ofoldx",
+          "name": "ofoldx",
+          "type": "User-specified entry; identity unresolved",
+          "status": "Identity / version pending",
+          "version": "Official name, publisher and version not yet established.",
+          "evidence": "Code and weight provenance remain unresolved.",
+          "focus": "Capabilities, public artifacts, evaluation coverage and reproduction requirements.",
+          "checked_on": null,
+          "change": "Watchlist integrated on December 22; no new release or measured improvement is asserted by this entry.",
+          "reproduction_value": "Verify identity and license before choosing an executable baseline.",
+          "references": []
+        }
+      ],
+      "references": [
+        {
+          "label": "CoFold Arena methodology; inspect the live snapshot date",
+          "url": "https://cofoldarena.ai/methodology"
+        },
+        {
+          "label": "FoldBench code and task definitions",
+          "url": "https://github.com/BEAM-Labs/FoldBench"
+        }
+      ]
+    },
+    {
+      "id": "design",
+      "name": "Generative protein design",
+      "subtitle": "RFD4-like models & design workflows",
+      "focus": "Track sequence–structure and all-atom design, independent refolding, and expression, binding, specificity, function and developability. Preserve denominators at every screening stage.",
+      "items": [
+        {
+          "id": "rfd4",
+          "name": "RFD4-Proteina",
+          "type": "Generative design model",
+          "status": "Latest version not yet verified",
+          "version": "Latest model, weights and code need a fresh release check.",
+          "evidence": "Existing project work does not establish that its checkpoint is still the latest public version.",
+          "focus": "Design constraints, joint generation, independent refolding, wet-lab evidence and sampling cost.",
+          "checked_on": null,
+          "change": "Watchlist integrated on December 22; no new release or measured improvement is asserted by this entry.",
+          "reproduction_value": "Lock the exact checkpoint and measure accepted designs per complete compute and assay budget.",
+          "references": [
+            {
+              "label": "Model-card source lead; latest version pending",
+              "url": "https://huggingface.co/nvidia/RFD4-Proteina"
+            }
+          ]
+        },
+        {
+          "id": "bindcraftv2",
+          "name": "bindcraftv2",
+          "type": "User-specified design workflow",
+          "status": "Identity / version pending",
+          "version": "The v2 suffix needs confirmation from the publisher.",
+          "evidence": "Workflow releases and underlying model versions must be recorded separately.",
+          "focus": "Design and filtering steps, binding and specificity assays, and success-rate denominators.",
+          "checked_on": null,
+          "change": "Watchlist integrated on December 22; no new release or measured improvement is asserted by this entry.",
+          "reproduction_value": "Reproduce the full selection process, including rejected designs and compute cost.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "id": "simulation",
+      "name": "Simulation & scientific computing",
+      "subtitle": "cuPotential / cuEST / OpenMM / GROMACS / AMBER",
+      "focus": "Check releases, dependencies, hardware support, numerical agreement and end-to-end performance. Distinguish community activity from a resolved technical problem.",
+      "items": [
+        {
+          "id": "cupotential",
+          "name": "cuPotential",
+          "type": "Scientific-computing toolchain",
+          "status": "Latest version not yet verified",
+          "version": "Current release, preview status and exact commit need verification.",
+          "evidence": "The imported watchlist keeps earlier work separate from a current-version claim.",
+          "focus": "API changes, dependencies, hardware, energy/force checks and integration feedback.",
+          "checked_on": null,
+          "change": "Watchlist integrated on December 22; no new release or measured improvement is asserted by this entry.",
+          "reproduction_value": "Compare correctness first, then steady-state and complete workflow time on matched systems.",
+          "references": [
+            {
+              "label": "Official releases; current version check pending",
+              "url": "https://github.com/NVIDIA/cuPotential/releases/latest"
+            },
+            {
+              "label": "Package source lead",
+              "url": "https://pypi.org/project/nv-openmm-plugin/"
+            },
+            {
+              "label": "Official documentation",
+              "url": "https://docs.nvidia.com/cuda/cupotential"
+            }
+          ]
+        },
+        {
+          "id": "cuest",
+          "name": "cuEST",
+          "type": "Scientific-computing toolchain candidate",
+          "status": "Latest version not yet verified",
+          "version": "Release, API/SDK version and task coverage need verification.",
+          "evidence": "The name is preserved from the supplied watchlist; this entry makes no unverified feature or performance claim.",
+          "focus": "Algorithms, numerical precision, hardware compatibility, examples and developer feedback.",
+          "checked_on": null,
+          "change": "Watchlist integrated on December 22; no new release or measured improvement is asserted by this entry.",
+          "reproduction_value": "Identify the supported workload and environment before a matched correctness/performance test.",
+          "references": []
+        },
+        {
+          "id": "openmm",
+          "name": "OpenMM",
+          "type": "Molecular-simulation software and API",
+          "status": "Latest version not yet verified",
+          "version": "Current release, plugins and dependency versions need verification.",
+          "evidence": "No new performance run was performed while integrating this catalog.",
+          "focus": "API/plugin compatibility, GPU backends, numerical quality, issues and pull requests.",
+          "checked_on": null,
+          "change": "Watchlist integrated on December 22; no new release or measured improvement is asserted by this entry.",
+          "reproduction_value": "Lock the system, force field, integrator, precision and timing boundaries.",
+          "references": [
+            {
+              "label": "Official documentation",
+              "url": "https://docs.openmm.org/latest/userguide/theory/01_introduction.html"
+            }
+          ]
+        },
+        {
+          "id": "gromacs",
+          "name": "GROMACS",
+          "type": "Molecular-simulation software",
+          "status": "Latest version not yet verified",
+          "version": "Current release and GPU/parallel support need verification.",
+          "evidence": "Performance comparisons require the same system, parameters and hardware.",
+          "focus": "Multi-GPU performance, numerical agreement, build compatibility and community maintenance.",
+          "checked_on": null,
+          "change": "Watchlist integrated on December 22; no new release or measured improvement is asserted by this entry.",
+          "reproduction_value": "Separate kernel changes from changes in system settings and parallel configuration.",
+          "references": []
+        },
+        {
+          "id": "amber",
+          "name": "AMBER",
+          "type": "Molecular-simulation suite",
+          "status": "Latest version not yet verified",
+          "version": "Verify each relevant component and its release separately.",
+          "evidence": "Component, release and license changes were not rechecked during catalog integration.",
+          "focus": "GPU performance, force fields, supported functions, compatibility and user practice.",
+          "checked_on": null,
+          "change": "Watchlist integrated on December 22; no new release or measured improvement is asserted by this entry.",
+          "reproduction_value": "Reproduce a named component in its supported environment before comparing timings.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "id": "agents",
+      "name": "Scientific agents",
+      "subtitle": "BindClaw / Rosalind / Claude Science",
+      "focus": "Distinguish models, services, platforms and applications. Trace tool calls, independent validation, human intervention, recovery, experimental feedback and full task cost.",
+      "items": [
+        {
+          "id": "bindclaw",
+          "name": "BindClaw",
+          "type": "Scientific-agent candidate",
+          "status": "Latest version not yet verified",
+          "version": "Code, model and service versions need separate checks.",
+          "evidence": "The publisher, available capabilities and release state need original-source verification.",
+          "focus": "Scientific tasks, tool workflow, application papers, validation, experiment feedback and cost.",
+          "checked_on": null,
+          "change": "Watchlist integrated on December 22; no new release or measured improvement is asserted by this entry.",
+          "reproduction_value": "Run an auditable held-out task with explicit failure and human-intervention records.",
+          "references": []
+        },
+        {
+          "id": "rosalind",
+          "name": "Rosalind",
+          "type": "Scientific model/service and workbench",
+          "status": "Latest version not yet verified",
+          "version": "Model ID, service and application releases need separate checks.",
+          "evidence": "A model capability is not evidence of an agent completing a research task.",
+          "focus": "Official releases, scientific applications, tool calls, external evaluations and failures.",
+          "checked_on": null,
+          "change": "Watchlist integrated on December 22; no new release or measured improvement is asserted by this entry.",
+          "reproduction_value": "Compare complete tasks with the same tools, evidence and human-review budget.",
+          "references": [
+            {
+              "label": "Workbench source lead; current release check pending",
+              "url": "https://developers.openai.com/blog/rosalind-workbench"
+            }
+          ]
+        },
+        {
+          "id": "claude-sciences",
+          "name": "Claude Science",
+          "type": "User-specified scientific product family",
+          "status": "Identity / version pending",
+          "version": "Confirm the official product name and model/platform versions.",
+          "evidence": "The saved alias “Claude sciences” is retained for identity checking.",
+          "focus": "Scientific applications, tool integration, reproducible cases, human review, recovery and cost.",
+          "checked_on": null,
+          "change": "Watchlist integrated on December 22; no new release or measured improvement is asserted by this entry.",
+          "reproduction_value": "Reproduce a specified application with complete prompts, tools and acceptance criteria.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "id": "developability",
+      "name": "Antibody developability",
+      "subtitle": "AbLab & related research",
+      "focus": "Follow joint predictions of expression, solubility, stability, aggregation, viscosity and nonspecific interactions. Check family-separated generalization, missing labels, uncertainty and prospective experiments.",
+      "items": [
+        {
+          "id": "ablab",
+          "name": "AbLab",
+          "type": "Antibody-developability model lead",
+          "status": "Latest version not yet verified",
+          "version": "Paper, methods, results and open artifacts still need full-text verification.",
+          "evidence": "The saved record identifies “AbLab: A Multi-Instance, Multi-Task Model for Antibody Developability Predictions”. Its DOI was recorded as a bioRxiv lead; full text and performance remain unverified.",
+          "focus": "Multi-instance and multi-task learning, external generalization, independent experiments and open resources.",
+          "checked_on": null,
+          "change": "Watchlist integrated on December 22; no new release or measured improvement is asserted by this entry.",
+          "reproduction_value": "Check code, weights, data splits, missing-label handling and experimentally measured properties.",
+          "references": [
+            {
+              "label": "Saved paper lead; full-text check pending",
+              "url": "https://doi.org/10.64898/2026.12.16.773401"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lab-automation",
+      "name": "Lab automation",
+      "subtitle": "Lila Sciences / Opentrons / Eli Lilly · global software and hardware co-design",
+      "focus": "Follow the complete experimental loop: instrument and robot interfaces, orchestration, measurement and QC, traceable data, model or experiment updates, and human intervention. Expand through European interoperability and China cloud-lab deployments; distinguish physical results, simulation, roadmaps and demonstrations.",
+      "items": [
+        {
+          "id": "lila-sciences-autonomous-labs",
+          "name": "Lila Sciences · AI Science Factories",
+          "type": "Autonomous workcells and experimental-learning systems",
+          "status": "Recent vendor technical report; physical and simulated evidence separated",
+          "version": "AI NanoScientist / Lila-QD reports, December 18, 2026; no downloadable implementation version pinned",
+          "source_date": "2026-12-18",
+          "geography": "United States; ARIA-supported research connection to the United Kingdom",
+          "evidence": "The official NanoScientist report describes 29,000 physical quantum-dot experiments over nine months, approximately 200 experiments per operating day, and about US$2 per experiment in reagents and consumables. Humans defined objectives and bounds, prepared and stocked reagents, and reviewed conclusions. A robotic workcell synthesized samples and optical instruments measured them; an optimizer selected subsequent experiments. A separate digital-twin comparison reached a direct-proposal model's final performance with 58% of its experiments, but that comparison was simulated. The companion report describes a 96-well cycle of about 90 minutes; more than 1,500 syntheses per day is an extrapolation to a continuous operating regime being pursued, not the reported sustained daily output of the nine-month campaign.",
+          "focus": "Co-design of robotic plate handling, liquid handling, mixing and optical measurement with an orchestration/optimization agent; traceable experiment histories; measurement selection and human intervention.",
+          "checked_on": "2026-12-22",
+          "change": "December 18 reports expose concrete system boundaries: measured campaigns, digital-twin optimization, and scientist-selected aging experiments. Stability feedback had not yet been fully closed into the next autonomous campaign; prospective wet-lab validation of the simulated optimizer comparison remained future work. These are materials experiments, not evidence of a therapeutic effect. The older August 28 RNA platform report is separately dated and company-reported; it is not today's update or proof of clinical benefit.",
+          "reproduction_value": "Useful for an architecture and measurement audit: compare completed valid experiments per elapsed day, repeat/failure rates, human intervention minutes, and full cost including equipment, labor, compute and consumables. US$2 consumables is not full cost; token price is not experiment cost. Reproducing the physical performance or model superiority requires the full workcell specification, data splits, control baselines and runnable artifacts, which were not established by these inspected articles. No physical experiment was run.",
+          "references": [
+            {
+              "label": "Lila · AI NanoScientist technical report · December 18, 2026",
+              "url": "https://www.lila.ai/news/building-the-ai-nanoscientist"
+            },
+            {
+              "label": "Lila · physical-to-digital learning loop · December 18, 2026",
+              "url": "https://www.lila.ai/news/how-lilas-ai-learns-to-design-quantum-dots"
+            },
+            {
+              "label": "Lila · RNA discovery deployment claims · August 28, 2026 background",
+              "url": "https://www.lila.ai/news/inside-lilas-rna-discovery-engine"
+            }
+          ]
+        },
+        {
+          "id": "opentrons-flex-software-hardware",
+          "name": "Opentrons · Flex robot stack and Protocol API",
+          "type": "Open robot software, liquid handling and module integration",
+          "status": "Versioned software release and detailed hardware/API documentation read",
+          "version": "Robot stack v10.2.0; current vacuum-module documentation specifies Protocol API 2.31",
+          "source_date": "2026-12-14T18:57:37Z",
+          "source_date_note": "December 15, 2026 at 02:57:37 Shanghai. An earlier release reviewed on December 22; outside this issue’s December 17–21 news interval.",
+          "geography": "United States; globally available open repository and documentation",
+          "evidence": "The official release record lists changes to report vacuum pressure from sensor B rather than averaging sensors A and B, allow setup to pass only after target pressure is reached, publish engine state from a background task, and improve recovery from tip-pickup and residual-vacuum states. Current documentation describes a physical vacuum module, gripper-compatible collar/plate movement, pressure feedback, background Task operations, and synchronization before moving labware. Spacers still require manual placement/removal. This is source-level and documented behavior, not an independent assay-performance benchmark.",
+          "focus": "Hardware state and software state must agree: sensor choice, pressure completion, gripper interlocks, concurrent scheduling, recovery semantics, and remaining manual setup.",
+          "checked_on": "2026-12-22",
+          "change": "The December 14 UTC v10.2.0 release is earlier evidence reviewed on December 22. It supplies a concrete software/hardware integration change set. The most relevant signal is deterministic state handling and recoverability around a filtration workflow. No measured end-to-end increase in valid biological results per hour or decrease in total assay cost was disclosed in the inspected release.",
+          "reproduction_value": "High for a code/documentation review: pin the v10.2.0 release and inspect the linked changes, protocol analysis and simulated task ordering without a connected robot. Track simulation/physical divergence and recovery behavior separately. Wet-lab volume accuracy, sample recovery, carryover and assay acceptance require independent measurements; no hardware or physical protocol was executed here.",
+          "references": [
+            {
+              "label": "Opentrons · robot stack v10.2.0 release · December 14 UTC",
+              "url": "https://github.com/Opentrons/opentrons/releases/tag/v10.2.0"
+            },
+            {
+              "label": "Opentrons · Vacuum Module API and hardware constraints",
+              "url": "https://docs.opentrons.com/python-api/modules/vacuum/"
+            },
+            {
+              "label": "Opentrons · Python Protocol API",
+              "url": "https://docs.opentrons.com/python-api/"
+            }
+          ]
+        },
+        {
+          "id": "eli-lilly-lab-in-the-loop",
+          "name": "Eli Lilly · agentic wet labs and computational dry labs",
+          "type": "Pharma deployment architecture and scientific workflow integration",
+          "status": "Required deployment watch; older dated primary disclosures, no verified seven-day technical update",
+          "version": "January 12 co-innovation architecture; June 23 BioNeMo Agent Toolkit adoption disclosure; no public robot-stack version identified",
+          "source_date": "2026-06-23",
+          "geography": "United States; global pharmaceutical research operations",
+          "evidence": "The January 12 official joint announcement, fully readable on NVIDIA's newsroom, proposes a scientist-in-the-loop continuous learning system connecting Lilly's agentic wet labs and computational dry labs. BioNeMo, AI compute, robotics and manufacturing digital twins are named. The June 23 official BioNeMo Agent Toolkit announcement identifies Lilly as using the toolkit for repeatable scientific workflows. Neither inspected source supplies an instrument-level deployment bill of materials, a completed workflow benchmark, assay QC/failure distributions, intervention logs or measured all-in cost per valid experiment.",
+          "focus": "Separate compute/model infrastructure from functioning physical workcells. Watch instrument interfaces, scheduler/agent authority, validated assay handoffs, operational staffing, and whether experimental data actually changes subsequent design or model parameters.",
+          "checked_on": "2026-12-22",
+          "change": "No new technical release in the last seven days was verified in this bounded pass. Retain January 12 and June 23 as background dates. The January document's 24/7 AI-assisted experimentation is an objective; it does not establish unattended 24/7 operation, better clinical outcomes or a demonstrated discovery-productivity gain. Investment size and commercial partnership terms belong in Deals rather than serving as technical evidence.",
+          "reproduction_value": "Currently an evidence-gathering target, not a reproducible end-to-end system. Useful next evidence would be a named assay and instrument chain, versioned orchestration/driver interfaces, repeatability and intervention measurements, complete timing/cost accounting, and independently inspectable results. An open BioNeMo toolkit does not make Lilly's proprietary wet-lab deployment reproducible.",
+          "references": [
+            {
+              "label": "NVIDIA and Eli Lilly · official co-innovation lab announcement · January 12, 2026",
+              "url": "https://nvidianews.nvidia.com/news/nvidia-and-lilly-announce-co-innovation-lab-to-reinvent-drug-discovery-in-the-age-of-ai"
+            },
+            {
+              "label": "NVIDIA · BioNeMo Agent Toolkit adoption, including Lilly · June 23, 2026",
+              "url": "https://nvidianews.nvidia.com/news/nvidia-launches-bionemo-agent-toolkit-giving-ai-agents-the-tools-to-accelerate-scientific-discovery"
+            }
+          ]
+        },
+        {
+          "id": "sila2-interoperability",
+          "name": "SiLA 2 · laboratory interoperability",
+          "type": "Open instrument communication standard and implementation health",
+          "status": "Technical baseline; legacy Python implementation explicitly unmaintained",
+          "version": "SiLA 2 specification v1.1; legacy sila2 Python documentation 0.14.0",
+          "source_date": null,
+          "geography": "Switzerland / Europe; international standard and implementers",
+          "evidence": "The official standards page documents feature-based Commands and Properties, HTTP/2, Protocol Buffers/gRPC, and the v1.1 server-initiated connection method for cloud or separated lab networks. The official Python implementation documentation displays 'Project Status: Unmaintained' and points to UniteLabs alternatives. Those alternatives were linked, not fully evaluated in this pass. The standards homepage's latest dated news inspected was November 9, 2026, about conference recordings; that is not a new standard release.",
+          "focus": "Interoperability contracts, observable long-running commands, device discovery, method/result data transfer, version compatibility, and the distinction between a standard and maintained production drivers.",
+          "checked_on": "2026-12-22",
+          "change": "No versioned standard change within the last seven days was verified. Maintenance status is a consequential baseline finding: a SiLA-compatible architecture does not imply every reference package or hardware driver is current or validated.",
+          "reproduction_value": "Suitable for a later simulated client/server conformance check with explicit implementation versions and no connected equipment. Compare command lifecycle, typed outputs, interrupted-job recovery and result provenance. A successful API round trip cannot validate liquid-handling accuracy, biological assay quality or cross-vendor end-to-end throughput.",
+          "references": [
+            {
+              "label": "SiLA · official standard and v1.1 architecture",
+              "url": "https://sila-standard.com/standards/"
+            },
+            {
+              "label": "SiLA Python reference documentation · unmaintained notice",
+              "url": "https://sila2.gitlab.io/sila_python/"
+            }
+          ]
+        },
+        {
+          "id": "megarobo-megalaxy-lab",
+          "name": "MegaRobo · Megalaxy Lab",
+          "type": "China cloud-lab interface and automated biological characterization",
+          "status": "Undated vendor platform baseline; public API examples are demonstrations",
+          "version": "Megalaxy Lab public interface; no production API version or dated release identified",
+          "source_date": null,
+          "geography": "China",
+          "evidence": "The official MegaRobo site links to Megalaxy Lab. Its platform describes sequence submission, expression/purification, SPR and thermal-stability services with structured results. Crucially, the /api page says its examples are demonstration content, not a formal API contract, and uses api.example.com. Its sample project dates, sequence counts and KD/kinetic values are synthetic demonstration content rather than verified completed experiments. Homepage claims about turnaround, scale and automated operation are vendor statements without a dated technical validation record in the pages inspected.",
+          "focus": "Connecting model-designed candidates to real biological measurements: experiment lifecycle, result schema, units, replicates, QC/provenance, and ingestion of both successful and failed measurements into the next design round.",
+          "checked_on": "2026-12-22",
+          "change": "No dated last-seven-day technical update was verified. Preserve this as a China monitoring baseline. The demo shows the intended software/physical-lab boundary; it does not prove a production API is generally available, that all stages are unattended, or that sample demonstration affinities were measured.",
+          "reproduction_value": "Useful for reviewing an interface/data contract and identifying missing validation evidence. The example endpoint is illustrative and was not executed. A technical assessment of production operation needs the actual versioned contract, raw assay controls and replicate data, intervention/error records, measured turnaround and full service-cost boundaries.",
+          "references": [
+            {
+              "label": "Megalaxy Lab · official developer API demonstration and limitations",
+              "url": "https://www.megalaxylab.com/api"
+            },
+            {
+              "label": "Megalaxy Lab · platform and workflow claims",
+              "url": "https://www.megalaxylab.com/#platform"
+            },
+            {
+              "label": "MegaRobo · Scilia technical/commercial positioning",
+              "url": "https://www.megarobo.com/scilia"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "evaluation_rules": [
+    "Keep tested and latest available versions separate. Record stable, preview and development-branch status.",
+    "Match datasets, target subsets, training cutoffs, MSA/templates, sample budgets and failure denominators.",
+    "Separate computational scores, developer experiments, independent validation and patient outcomes.",
+    "Measure numerical correctness before performance; report hardware, dependencies and end-to-end timing.",
+    "No verified update and inaccessible source are different outcomes. Do not label an old snapshot live."
+  ]
+}

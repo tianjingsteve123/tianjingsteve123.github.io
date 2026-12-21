@@ -1,0 +1,117 @@
+{
+  "checked_on": "2026-12-22",
+  "cutoff": "2026-12-22T02:02:05+08:00",
+  "review_window": "Rolling seven days ending at the cutoff; retain original source date and timezone. This is a bounded public-source review, not comprehensive global coverage.",
+  "source_catalog": [
+    {
+      "id": "lila-official",
+      "priority": 1,
+      "region": "US",
+      "official_url": "https://www.lila.ai/",
+      "updates_urls": [
+        "https://www.lila.ai/news",
+        "https://www.lila.ai/news/rss.xml"
+      ],
+      "access": "Homepage and the two December 18 technical reports read in full, HTTP 200. RSS URL is linked by the official articles; feed itself not inspected.",
+      "use": "Track dated experimental architecture/results and disclosed failure boundaries; distinguish physical campaigns, simulated benchmarks and future targets."
+    },
+    {
+      "id": "opentrons-code-docs",
+      "priority": 1,
+      "region": "US/global",
+      "official_url": "https://opentrons.com/",
+      "updates_urls": [
+        "https://github.com/Opentrons/opentrons/releases",
+        "https://docs.opentrons.com/python-api/"
+      ],
+      "access": "Marketing homepage returned 403. Official GitHub public releases API returned 200; v10.2.0 full release text read. Current official API/module documentation returned 200.",
+      "use": "Prefer release tags, exact patches, API-version requirements and hardware restrictions over marketing release summaries."
+    },
+    {
+      "id": "eli-lilly-official",
+      "priority": 1,
+      "region": "US/global",
+      "official_url": "https://www.lilly.com/",
+      "updates_urls": [
+        "https://www.lilly.com/news",
+        "https://investor.lilly.com/news-releases",
+        "https://nvidianews.nvidia.com/search?q=lilly"
+      ],
+      "access": "Lilly homepage, sitemap and investor index/RSS were blocked in this pass. Two exact official joint/partner releases on NVIDIA Newsroom were fully read, HTTP 200. A February 26 AI-factory article was discovered in the official search index but its body was not readable; no claims are based on that unread body.",
+      "use": "Require a named assay, software/hardware implementation and measured workflow outcome before labeling pharma lab deployment validated."
+    },
+    {
+      "id": "sila-official",
+      "priority": 2,
+      "region": "Europe/global",
+      "official_url": "https://sila-standard.com/",
+      "updates_urls": [
+        "https://sila-standard.com/news-and-events/",
+        "https://gitlab.com/SiLA2",
+        "https://sila2.gitlab.io/sila_python/"
+      ],
+      "access": "Homepage, standard overview and Python documentation read, HTTP 200. Active alternatives are linked at https://gitlab.com/unitelabs/cdk/python-cdk and https://gitlab.com/unitelabs/sila2/sila-python but were not audited.",
+      "use": "Monitor standards, implementation maintenance, observable command semantics and instrument-driver interoperability."
+    },
+    {
+      "id": "megarobo-official",
+      "priority": 2,
+      "region": "China",
+      "official_url": "https://www.megarobo.com/",
+      "updates_urls": [
+        "https://www.megalaxylab.com/api",
+        "https://www.megarobo.com/scilia",
+        "https://www.megalaxylab.com/#platform"
+      ],
+      "access": "Official homepage (including browser rendering), Scilia, Megalaxy homepage and API page read, HTTP 200. megarobo.tech redirected to megarobo.com. No dated release index was established.",
+      "use": "Separate platform/interface demonstrations and pricing claims from actual raw assay results and sustained autonomous production."
+    },
+    {
+      "id": "automata-official",
+      "priority": 2,
+      "region": "UK/Europe",
+      "official_url": "https://www.automata.tech/",
+      "updates_urls": [
+        "https://www.automata.tech/resources",
+        "https://www.automata.tech/company-news/automata-and-cellvoyant-announce-strategic-partnership-to-deliver-ai-powered-closed-loop-cell-culture-workflows",
+        "https://www.automata.tech/case-studies/reducing-human-interaction-in-a-genomics-testing-system/"
+      ],
+      "access": "Homepage read, HTTP 200. It describes LINQ Python SDK, Canvas, hybrid static/dynamic scheduling, digital-workcell simulation, driver/engine version control, MCP and REST integration. Listed detail pages were discovered from official links but not fully read in this bounded pass.",
+      "use": "Next-cycle priority: obtain dated CellVoyant/Crick/Royal Marsden deployment methods, actual operator interactions, assay acceptance, queue time and end-to-end throughput. Homepage multipliers alone are insufficient."
+    },
+    {
+      "id": "tecan-official",
+      "priority": 3,
+      "region": "Switzerland/global",
+      "official_url": "https://www.tecan.com/",
+      "updates_urls": [
+        "https://www.tecan.com/news-archive",
+        "https://www.tecan.com/blog",
+        "https://lifesciences.tecan.com/fluent-laboratory-automation-workstation"
+      ],
+      "access": "Homepage read, HTTP 200; official links to FluentControl, Veya, reader software and technical literature found. Detailed release pages not reviewed.",
+      "use": "Watch named hardware/software integration releases and application validation; commercial purchase or distribution announcements go to Deals."
+    },
+    {
+      "id": "aria-ai-scientists",
+      "priority": 3,
+      "region": "UK/research",
+      "official_url": "https://aria.org.uk/ai-in-science/exploring-ai-in-science",
+      "updates_urls": [
+        "https://aria.org.uk/ai-in-science/exploring-ai-in-science"
+      ],
+      "access": "Official funder page returned HTTP 200 but only a minimal rendered-text shell in requests. Lila explicitly links it as the supporting research program; no independent validation inferred.",
+      "use": "Follow program-linked scientific methods, publications and independent demonstrations. Seek academic raw data and reproducible workflows, beyond vendor reports."
+    }
+  ],
+  "daily_priorities": [
+    "Check Lila, Opentrons and Eli Lilly first, but publish only a dated technical change or a clearly labeled no-verified-change status. Preserve original publication/version dates independently of checked_on.",
+    "For each change, connect the physical components to the software layer: instrument/robot/driver, scheduler or agent, assay/QC, human intervention, data model and feedback update.",
+    "Prefer release notes and code, public methods, raw results and independent institute deployments. Label vendor technical reports, commercial claims, roadmap announcements and simulated examples explicitly.",
+    "Measure valid completed experiments over total elapsed time. Include failed/repeated runs, setup/reagent loading, cleaning, maintenance, queueing, operator effort and analysis. Do not substitute theoretical well capacity or token price for end-to-end performance and cost.",
+    "Require biological evidence for biological deployment. Quantum-dot and materials results may inform automation design but do not establish therapeutic discovery performance or clinical success.",
+    "Use Europe and China sources to test interoperability and deployment claims; expand to Hamilton/Biosero and academic self-driving labs when a specific dated technical artifact is found, rather than treating a longer source list as better evidence.",
+    "Commercial financing, acquisitions, distribution and partnership economics go to Deals unless the announcement discloses a separable material technical implementation; crosslink rather than duplicate transaction counts."
+  ],
+  "scope": "Global technical discovery catalog for the daily Lab automation track. Source access is a dated snapshot; new checks must record current access and publication dates. Financing and transaction terms belong in Deals."
+}

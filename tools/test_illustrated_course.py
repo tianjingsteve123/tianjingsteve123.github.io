@@ -31,7 +31,7 @@ class AtlasHomepageTests(unittest.TestCase):
             self.assertIn(weekly.gallery_styles(), listing)
         self.assertIn('#structure/4-66', feature)
         self.assertIn('#benchmarks/openbench', weekly.courses())
-        self.assertIn('Weekly briefing', briefing)
+        self.assertIn('>Technology</h2>', briefing)
         self.assertNotIn('id="molecular-atlas"', weekly.render_issue(issue, False))
 
     def test_chapter_covers_keep_the_existing_lesson_body_and_figure_counts(self):

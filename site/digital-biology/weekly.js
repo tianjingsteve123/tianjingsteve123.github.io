@@ -58,6 +58,12 @@
   // Keep bookmarks from the single-page workspace working.
   function route() {
     const hash = clean(location.hash.slice(1));
+    if (['pipeline', 'investment'].includes(hash)) {
+      const archived = location.pathname.match(/\/weeks\/(\d{4}-\d{2}-\d{2})\//);
+      const target = archived ? '/digital-biology/deals/context/' + archived[1] + '/' : '/digital-biology/deals/';
+      location.replace(target + '#' + hash);
+      return;
+    }
     if (['lab/lesson', 'lab/今日课程', 'course', 'lesson'].includes(hash)) {
       location.replace('/digital-biology/courses/#lab/lesson');
       return;

@@ -1,0 +1,141 @@
+{
+  "date": "2026-12-22",
+  "cutoff": "2026-12-22T01:47:31+08:00",
+  "editorial_version": 2,
+  "headline": "Two ways to fund the next clinical test",
+  "summary": "Sana signs an approximately $100 million equity offering with RA Capital participating. cAMPfield licenses worldwide rights to an oral IBD candidate for $45 million in upfront and near-term payments, with most headline value conditional. Both announcements are dated December 21. The new investor watch follows ten selected firms, with biotech-only participation filters.",
+  "coverage_note": "This edition covers two newly verified events found in the ten-investor source review after the December 21 brief, with a 48-hour overlap. Public pages for eight firms were inspected; OrbiMed and ARCH official sites returned HTTP 403. Sana financing terms were read in a labeled syndication of the issuer release. cAMPfield is a Forbion portfolio company, but this license does not disclose a new Forbion investment. No new venture round was verified in this review; this is not an exhaustive count of global transactions.",
+  "cases": [
+    {
+      "id": "campfield-salubris",
+      "parties": "cAMPfield Therapeutics × Salubris",
+      "event_date": "2026-12-21",
+      "transaction_type": "bd",
+      "status": "Exclusive worldwide license",
+      "amount": "US$45M upfront and near-term; up to US$825M total plus royalties",
+      "title": "cAMPfield adds a second mechanism to its oral IBD pipeline",
+      "terms": "Salubris granted cAMPfield exclusive worldwide development and commercialization rights to SAL0117, renamed CAMP002. The $45 million payment bundle combines upfront and near-term payments; the pure upfront amount is undisclosed. Development, regulatory and commercial milestones could bring total deal value to $825 million, with tiered royalties additional.",
+      "rationale": "CAMP002 would add an oral inhibitor of α4β7-mediated immune-cell trafficking to cAMPfield’s PDE4B program, prifemilast. The two assets address IBD through different mechanisms. The announcement describes no combination regimen. Forbion lists cAMPfield as a current portfolio company with an investment year of 2026; this license announces no new Forbion investment.",
+      "competition": "Approved α4β7-targeted therapy establishes a clinical precedent for the target and uses intravenous or subcutaneous administration. An oral drug could offer convenience, but no CAMP002 human results or comparative efficacy data were disclosed.",
+      "risk": "Target validation does not establish this molecule’s selectivity, absorption or tolerability. An oral dose must produce enough sustained biological activity to control gut inflammation without unacceptable adverse effects. The company’s other clinical program cannot answer those questions for CAMP002.",
+      "watch": "CAMP002 is preclinical, with a Phase 1 start expected in 2027. Watch for trial registration, first dosing, and human exposure, safety and target-engagement data. The company’s Phase 2 plans concern prifemilast. Patent claims and freedom to operate remain unassessed.",
+      "anatomy": {
+        "target": "The α4β7 integrin helps direct inflammatory immune cells to the gut. Inhibiting this trafficking pathway is an established therapeutic approach in IBD.",
+        "epitope": "The announcement gives no precise binding-site map. A shared target does not establish a shared binding mode with an approved antibody.",
+        "scaffold": "CAMP002 is described as an oral inhibitor. The inspected disclosures do not identify its chemical structure or scaffold; oral dosing alone does not establish a molecular subtype.",
+        "binder": "No quantitative affinity, selectivity or human target-engagement results for CAMP002 were disclosed in the license announcement.",
+        "format": "The intended oral formulation could reduce administration burden. Convenience and pharmacological activity must each be demonstrated; the announcement does not establish clinical superiority."
+      },
+      "tools": {
+        "rfd4": "The parties disclose an existing oral asset and no protein-design task or use of RFD4.",
+        "md": "A molecular model might help examine an experimentally supported binding hypothesis. It cannot establish oral exposure, safe dosing or clinical benefit.",
+        "rosalind": "Keep CAMP002 evidence separate from prifemilast, trace each payment to its condition, and retain the original announcement date when carrying this discovery into the next daily issue."
+      },
+      "course_lens": {
+        "focus": "function",
+        "evidence_gate": "Does the first human study show tolerable exposure and meaningful target engagement? Later IBD studies must establish inflammatory control and sustained patient benefit.",
+        "capital_question": "How much funding must cAMPfield commit before human proof of mechanism, given that $45 million combines upfront and near-term obligations and the remaining headline value depends on milestones?"
+      },
+      "references": [
+        [
+          "cAMPfield and Salubris license announcement · December 21",
+          "https://campfieldtx.com/news/salubris-license-camp002"
+        ],
+        [
+          "cAMPfield pipeline · CAMP002 preclinical; Phase 1 expected in 2027",
+          "https://campfieldtx.com/#pipeline"
+        ],
+        [
+          "Forbion portfolio · current holding; investment year 2026",
+          "https://forbion.com/portfolio/campfield-therapeutics/"
+        ],
+        [
+          "Forbion republication of the company announcement",
+          "https://forbion.com/news-insights/news/campfield-therapeutics-and-salubris-announce-exclusive-worldwide-license-for-oral-%CE%B14%CE%B27-integrin-inhibitor/"
+        ]
+      ],
+      "map": {
+        "asset": "CAMP002 (SAL0117)",
+        "modality": "Oral integrin inhibitor; scaffold undisclosed",
+        "targets": [
+          "α4β7 integrin"
+        ],
+        "stage": "Preclinical; Phase 1 start expected in 2027"
+      },
+      "economics": {
+        "initial": "US$45M upfront plus near-term payments; the upfront component is not separately disclosed",
+        "contingent": "Up to US$825M total potential value, inclusive of the US$45M bundle; development, regulatory and commercial milestones",
+        "royalties": "Tiered royalties are additional; rates undisclosed",
+        "financing": "No new equity financing announced",
+        "rights": "Exclusive worldwide development and commercialization rights to SAL0117 / CAMP002"
+      }
+    },
+    {
+      "id": "sana-registered-direct",
+      "parties": "Sana Biotechnology · RA Capital · Sirenia Capital",
+      "event_date": "2026-12-21",
+      "transaction_type": "financing",
+      "status": "Registered direct offering signed",
+      "amount": "≈$100M gross expected",
+      "title": "Sana signs an offering as its islet-cell program clears the IND gate",
+      "terms": "Sana entered a securities purchase agreement for a registered direct offering: 29,735,314 common shares at $2.26 and 14,513,114 pre-funded warrants at $2.2599, with a $0.0001 exercise price. It expects about $100 million before expenses and closing on or about December 22, subject to conditions. RA Capital Management, L.P. and Sirenia Capital Management LP are named participants. No lead investor or allocation by investor is disclosed.",
+      "rationale": "A separate same-day SEC filing says the FDA cleared an investigational new drug application for a Phase 1/2 trial of SC451 in type 1 diabetes and the first US trial site has opened. It also anticipates initial clinical data for SG293 in 2027. These disclosures identify upcoming development questions; the financing release does not earmark proceeds for either program or provide a cash-runway forecast.",
+      "competition": "The clinical filing reports trial readiness for SC451, without comparative patient outcomes. It cannot establish an advantage over another cell therapy or existing diabetes care.",
+      "risk": "Closing remains conditional and gross proceeds exceed the cash available after expenses. Entering a trial does not establish how long the cell therapy will work or whether patients will tolerate it.",
+      "watch": "Confirm closing, the prospectus supplement and disclosed net proceeds. Separately watch for first-patient dosing and reported outcomes in the SC451 trial; an open site is not a treated participant.",
+      "anatomy": {
+        "target": "SC451 is a pancreatic islet cell therapy for type 1 diabetes. The separate SG293 program targets CD8 cells for delivery and supplies genetic material to make CAR T cells directed at CD19. Those are distinct roles in different products.",
+        "epitope": "The filing identifies CD8 and CD19 without describing contact surfaces. It supplies no binding-site comparison.",
+        "scaffold": "SC451 consists of hypoimmune-modified, induced pluripotent stem cell-derived pancreatic islet cells. SG293 is described as a fusosome carrying genetic material.",
+        "binder": "SG293 uses CD8 targeting to deliver a CAR program whose resulting cells target CD19. Delivery targeting, production of functional CAR T cells and patient benefit require separate evidence.",
+        "format": "These are cell and genetic-material delivery approaches. The December 21 filing does not report a clinical comparison or establish durable benefit for SC451."
+      },
+      "tools": {
+        "rfd4": "Protein design could address a defined binding component once its requirements are public. It does not establish the function or durability of an engineered islet-cell product.",
+        "md": "A molecular simulation cannot establish immune tolerance, cell persistence or clinical benefit from the terms of an equity offering.",
+        "rosalind": "A research agent could reconcile the financing release with the separate clinical filing, then check closing, first dosing and results without treating those events as interchangeable."
+      },
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "For financing, the next observable gate is a completed offering and disclosed net proceeds. For SC451, distinguish site opening, first dosing and patient outcomes.",
+        "capital_question": "Which clinical and manufacturing milestones can the net cash support? The inspected financing announcement leaves the program allocation and runway undisclosed."
+      },
+      "references": [
+        [
+          "Sana issuer financing release · GlobeNewswire text syndicated by BioSpace · December 21",
+          "https://www.biospace.com/press-releases/sana-biotechnology-announces-execution-of-100-million-equity-financing"
+        ],
+        [
+          "Sana SEC 8-K · separate SC451 and SG293 clinical update · December 21",
+          "https://www.sec.gov/Archives/edgar/data/1770121/000119312526504334/sana-20261221.htm"
+        ]
+      ],
+      "map": {
+        "asset": "Sana · SC451 / SG293",
+        "modality": "Engineered cell therapies and genetic-material delivery",
+        "targets": [
+          "CD8 (SG293 delivery)",
+          "CD19 (SG293 CAR target)"
+        ],
+        "stage": "SC451 IND cleared; first US site open; offering closing pending"
+      },
+      "biotech_scope": "The issuer develops engineered cell therapies, including an islet-cell program for type 1 diabetes and a program delivering genetic material to generate CAR T cells. The transaction is equity financing of a biotechnology company, with no program-specific allocation disclosed.",
+      "fund_links": [
+        {
+          "fund_id": "ra-capital",
+          "entity": "RA Capital Management, L.P.",
+          "role": "Participated in the registered direct offering; no lead investor disclosed",
+          "reference_index": 0
+        }
+      ],
+      "economics": {
+        "initial": "Not applicable to the equity offering",
+        "contingent": "Closing is subject to customary conditions; no contingent asset payments disclosed",
+        "royalties": "Not applicable to the equity offering",
+        "financing": "Approximately US$100M gross expected; registered direct offering signed, closing pending. Net proceeds and investor allocations undisclosed.",
+        "rights": "Public equity financing; no product or territorial license disclosed"
+      }
+    }
+  ],
+  "context_snapshot": "2026-12-14-through-2026-12-18"
+}

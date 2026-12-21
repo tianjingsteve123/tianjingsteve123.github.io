@@ -40,7 +40,20 @@
           "BD announcement via PR Newswire",
           "https://www.prnewswire.com/apac/news-releases/becton-dickinson-and-wuxi-biologics-deepen-strategic-partnership-to-accelerate-innovative-product-development-and-expand-global-collaboration-302972208.html"
         ]
-      ]
+      ],
+      "map": {
+        "asset": "Development and manufacturing partnership",
+        "modality": "Drug delivery and manufacturing",
+        "targets": [],
+        "stage": "Preferred-partner agreement; no order disclosed"
+      },
+      "economics": {
+        "initial": "Not disclosed",
+        "contingent": "Not disclosed",
+        "royalties": "Not disclosed",
+        "financing": "Not separately recorded; see analysis",
+        "rights": "Preferred development/manufacturing partner recommendation; no minimum order or exclusivity announced."
+      }
     },
     {
       "id": "aurobindo-lightning",
@@ -77,7 +90,20 @@
           "Aurobindo filing · BSE, pp. 3–4",
           "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=19af989e-0959-4e98-b7c4-5dbc7a5a652c.pdf"
         ]
-      ]
+      ],
+      "map": {
+        "asset": "US consumer health business",
+        "modality": "Vitamins, minerals and supplements",
+        "targets": [],
+        "stage": "Commercial business"
+      },
+      "economics": {
+        "initial": "US$115.5M cash for 70%; acquisition closed. US$165M enterprise value is a separate valuation measure.",
+        "contingent": "Separate US$7M milestone; Gauge Capital retains a put option at a fixed 6% internal rate of return.",
+        "royalties": "Not applicable",
+        "financing": "Not separately recorded; see analysis",
+        "rights": "Vespyr Brands acquired 70% of Lightning Intermediate I; sellers retained 30%."
+      }
     },
     {
       "id": "biowings-seed",
@@ -122,7 +148,20 @@
           "Biowings release via PR Newswire",
           "https://www.prnewswire.com/news-releases/biowings-therapeutics-raises-over-rmb-100-million-in-seed-financing-to-develop-better-medicines-through-ai-protein-engineering-302971322.html"
         ]
-      ]
+      ],
+      "map": {
+        "asset": "Protein discovery programs",
+        "modality": "AI protein design",
+        "targets": [],
+        "stage": "Discovery programs; lead candidate undisclosed"
+      },
+      "economics": {
+        "initial": "Not applicable; financing only",
+        "contingent": "Not applicable",
+        "royalties": "Not applicable",
+        "financing": "More than RMB 100M seed completed; Qiming led. Valuation undisclosed.",
+        "rights": "Equity financing; returning investor and incubator Matwings retains control."
+      }
     },
     {
       "id": "noetik-intermountain",
@@ -163,7 +202,20 @@
           "Noetik newsroom · December 18",
           "https://www.noetik.ai/news"
         ]
-      ]
+      ],
+      "map": {
+        "asset": "Patient records, images and specimens",
+        "modality": "Clinical data and AI models",
+        "targets": [],
+        "stage": "Data collaboration; licensed subset undisclosed"
+      },
+      "economics": {
+        "initial": "Not disclosed",
+        "contingent": "Not disclosed",
+        "royalties": "Not disclosed",
+        "financing": "Not separately recorded; see analysis",
+        "rights": "Access to selected de-identified records, pathology images and specimens; covered quantity not disclosed."
+      }
     },
     {
       "id": "qyuns-zhongmei",
@@ -204,7 +256,22 @@
           "Qyuns · October 2 Phase 3 presentation",
           "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1002/2026100200049.pdf"
         ]
-      ]
+      ],
+      "map": {
+        "asset": "Oturkibart / QX005N",
+        "modality": "Monoclonal antibody",
+        "targets": [
+          "IL-4 receptor alpha"
+        ],
+        "stage": "Chinese application accepted; approval pending"
+      },
+      "economics": {
+        "initial": "About RMB 103.2M owed for fees/expenses through September 30, including interest at 5% annually.",
+        "contingent": "Costs from October onward still require reconciliation; amount not disclosed.",
+        "royalties": "Not separately recorded; see analysis",
+        "financing": "Not applicable; termination settlement",
+        "rights": "Ends Zhongmei Huadong's joint development rights, promotion option and first refusal on a marketing-authorization transfer."
+      }
     },
     {
       "id": "silence-astrazeneca",
@@ -245,7 +312,20 @@
           "Filing copy · s6y",
           "https://s6y.io/c/sln/0001193125-26-503222/d143072d8k.htm"
         ]
-      ]
+      ],
+      "map": {
+        "asset": "siRNA collaboration, including SLN312",
+        "modality": "siRNA",
+        "targets": [],
+        "stage": "Collaboration ending; SLN312 not advanced beyond Phase 1"
+      },
+      "economics": {
+        "initial": "No early termination penalty",
+        "contingent": "Not separately recorded; see analysis",
+        "royalties": "Not separately recorded; see analysis",
+        "financing": "Not applicable; termination notice",
+        "rights": "Termination effective December 21; Silence had already regained exclusive worldwide SLN312 rights after the March decision."
+      }
     },
     {
       "id": "indaptus-blue-lake",
@@ -286,7 +366,20 @@
           "Financing and cooperation · filing copy",
           "https://s6y.io/c/indp/0001493152-26-057404/form8-ka.htm"
         ]
-      ]
+      ],
+      "map": {
+        "asset": "Convertible note and preferred shares",
+        "modality": "Financial investment; immune research framework",
+        "targets": [],
+        "stage": "Agreements signed; no licensed research program"
+      },
+      "economics": {
+        "initial": "Not applicable; investment commitments shown under financing",
+        "contingent": "US$2M preferred-share purchase has closing conditions; December 18 amendment adds no commitment.",
+        "royalties": "Not applicable",
+        "financing": "US$3.5M committed: US$1.5M Blue Lake convertible note plus US$2M of existing preferred shares; share purchase conditional.",
+        "rights": "Convertible note and existing preferred-share interests; amendment changes who may carry a future transfer obligation."
+      }
     },
     {
       "id": "sarcomatrix-seed-plus",
@@ -331,7 +424,22 @@
           "Sarcomatrix offering via Newswire",
           "https://www.newswire.com/newsroom/en/business-and-professional-services/sarcomatrix-therapeutics-opens-5-million-series-seed-round-to-carry-s-1555848"
         ]
-      ]
+      ],
+      "map": {
+        "asset": "S-969",
+        "modality": "Small molecule",
+        "targets": [
+          "Alpha-7 beta-1 integrin upregulation (direct binding unproven)"
+        ],
+        "stage": "Preclinical; IND preparation"
+      },
+      "economics": {
+        "initial": "Not applicable; financing only",
+        "contingent": "Not applicable; offering goals are not milestone proceeds",
+        "royalties": "Not applicable",
+        "financing": "Open Seed+ offering at US$2.50/share; US$5M minimum target and US$7.5M ceiling. Amount raised undisclosed.",
+        "rights": "Convertible preferred shares offered to accredited investors."
+      }
     },
     {
       "id": "case45-seed",
@@ -380,7 +488,20 @@
           "CATALINA · independent validation study",
           "https://pmc.ncbi.nlm.nih.gov/articles/PMC13644576/"
         ]
-      ]
+      ],
+      "map": {
+        "asset": "Tumor-response prediction platform",
+        "modality": "AI pathology software",
+        "targets": [],
+        "stage": "Retrospective evidence; prospective clinical comparison needed"
+      },
+      "economics": {
+        "initial": "Not applicable; financing only",
+        "contingent": "Not applicable",
+        "royalties": "Not applicable",
+        "financing": "US$7.4M seed announced; Modi Ventures led; receipt timing undisclosed. More than US$8M total also includes non-dilutive awards.",
+        "rights": "Not applicable; financing only"
+      }
     },
     {
       "id": "egle-investors",
@@ -421,7 +542,22 @@
           "EU trial 2025-521658-40-00",
           "https://euclinicaltrials.eu/ctis-public/view/2025-521658-40-00"
         ]
-      ]
+      ],
+      "map": {
+        "asset": "EGL-003",
+        "modality": "Modified IL-2 protein",
+        "targets": [
+          "IL-2 receptor"
+        ],
+        "stage": "Phase 1b; first patient treated"
+      },
+      "economics": {
+        "initial": "Not applicable; financing only",
+        "contingent": "Tranche amounts and subsequent payment schedule not disclosed.",
+        "royalties": "Not applicable",
+        "financing": "About €20M announced from existing investors; first tranche closed in September, amount undisclosed. About €70M cumulative.",
+        "rights": "Not applicable; financing only"
+      }
     },
     {
       "id": "immunai-ibd-plexus",
@@ -458,7 +594,20 @@
           "Immunai release via WebWire",
           "https://www.webwire.com/ViewPressRel.asp?aId=365622"
         ]
-      ]
+      ],
+      "map": {
+        "asset": "IBD Plexus tissue and outcome research",
+        "modality": "Immune data and AI models",
+        "targets": [],
+        "stage": "Research collaboration"
+      },
+      "economics": {
+        "initial": "Not disclosed",
+        "contingent": "Not disclosed",
+        "royalties": "Not disclosed",
+        "financing": "Not separately recorded; see analysis",
+        "rights": "Research collaboration linking adult IBD Plexus intestinal tissue to de-identified treatment histories and outcomes."
+      }
     },
     {
       "id": "oqd-nyb",
@@ -495,7 +644,20 @@
           "NYB.AI release via Business Wire · full text",
           "https://business.times-online.com/times-online/article/bizwire-2026-12-17-open-quantum-design-and-nybai-partner-to-accelerate-drug-discovery-using-canadian-quantum-technology-and-singaporean-ai"
         ]
-      ]
+      ],
+      "map": {
+        "asset": "Molecular-design research program",
+        "modality": "Quantum computing and automated laboratories",
+        "targets": [],
+        "stage": "Memorandum; no committed financing or drug result"
+      },
+      "economics": {
+        "initial": "Not disclosed",
+        "contingent": "Not separately recorded; see analysis",
+        "royalties": "Not disclosed",
+        "financing": "Up to C$10M contemplated for a multiyear research effort; no committed financing disclosed.",
+        "rights": "Memorandum to explore a Canadian and Singaporean research program; asset rights not separately recorded."
+      }
     },
     {
       "id": "ose-bi-770371",
@@ -536,7 +698,22 @@
           "Trial record · NCT06806852",
           "https://clinicaltrials.gov/study/NCT06806852"
         ]
-      ]
+      ],
+      "map": {
+        "asset": "BI 770371",
+        "modality": "Monoclonal antibody",
+        "targets": [
+          "SIRPα"
+        ],
+        "stage": "Phase 1b oncology program stopped; reason undisclosed"
+      },
+      "economics": {
+        "initial": "No new payment disclosed",
+        "contingent": "OSE expected no BI 770371 milestone in its 2026–2028 plan; next contractual steps remain to be discussed.",
+        "royalties": "Not separately recorded; see analysis",
+        "financing": "Not applicable; program discontinuation",
+        "rights": "Oncology development stopped; next steps under the global agreement remain unresolved."
+      }
     },
     {
       "id": "polyphron-series-a",
@@ -581,7 +758,20 @@
           "Polyphron · Series A announcement",
           "https://www.polyphron.com/news-and-updates/polyphrons-82m-series-a"
         ]
-      ]
+      ],
+      "map": {
+        "asset": "Human tissue-model platform",
+        "modality": "Tissue models and laboratory automation",
+        "targets": [],
+        "stage": "Platform expansion; output target not actual production"
+      },
+      "economics": {
+        "initial": "Not applicable; financing only",
+        "contingent": "Not applicable",
+        "royalties": "Not applicable",
+        "financing": "US$82M Series A announced; Oak HC/FT led; disbursement schedule undisclosed. US$101M cumulative funding.",
+        "rights": "Not applicable; financing only"
+      }
     },
     {
       "id": "xtalpi-jw",
@@ -622,7 +812,20 @@
           "XtalPi · original Chinese release",
           "https://www.xtalpi.com/xtalpi-jwholdings-strategic-cooperation-202612/"
         ]
-      ]
+      ],
+      "map": {
+        "asset": "Automated laboratories and AI software",
+        "modality": "Laboratory automation",
+        "targets": [],
+        "stage": "Five-year South Korea distribution agreement"
+      },
+      "economics": {
+        "initial": "Not disclosed",
+        "contingent": "Not disclosed",
+        "royalties": "Not disclosed",
+        "financing": "Not separately recorded; see analysis",
+        "rights": "Five-year exclusive South Korea distribution of XtalPi automated laboratories, analytical instruments and AI software."
+      }
     },
     {
       "id": "onyx-gsk",
@@ -659,7 +862,20 @@
           "Onyx · GSK license",
           "https://onyx.bio/news/onyx-partners-with-gsk"
         ]
-      ]
+      ],
+      "map": {
+        "asset": "Immune data and software platform",
+        "modality": "Longitudinal data and software",
+        "targets": [],
+        "stage": "Platform and data license"
+      },
+      "economics": {
+        "initial": "Not disclosed",
+        "contingent": "Not disclosed",
+        "royalties": "Not disclosed",
+        "financing": "Not separately recorded; see analysis",
+        "rights": "Onyx platform and de-identified data licensed for immune research; licensed subset and exclusivity unspecified."
+      }
     },
     {
       "id": "foghorn-lilly",
@@ -700,7 +916,22 @@
           "Filing copy · s6y",
           "https://s6y.io/c/fhtx/0001628280-26-079689/fhtx-20261214.htm"
         ]
-      ]
+      ],
+      "map": {
+        "asset": "Oncology and discovery collaboration",
+        "modality": "Small-molecule inhibitor and degrader programs",
+        "targets": [
+          "SMARCA2"
+        ],
+        "stage": "Termination notice; program-specific status differs"
+      },
+      "economics": {
+        "initial": "Historical US$300M upfront from the original 2021 agreement; no new upfront recorded.",
+        "contingent": "Not separately recorded; see analysis",
+        "royalties": "Not separately recorded; see analysis",
+        "financing": "Historical US$80M equity investment from the original 2021 agreement; no new financing recorded.",
+        "rights": "Termination without cause effective February 12, 2027; agreement covered two joint oncology and three discovery programs."
+      }
     },
     {
       "id": "slate-fulcrum",
@@ -752,7 +983,48 @@
         [
           "Australian trial ACTRN12626000899347",
           "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=392104"
+        ],
+        [
+          "Slate closing release republished by Forbion · financing participants",
+          "https://forbion.com/news-insights/news/slate-medicines-announces-closing-of-merger-with-fulcrum-therapeutics-and-previously-announced-concurrent-245-million-private-placement-financing/"
         ]
+      ],
+      "map": {
+        "asset": "SLTE-1009",
+        "modality": "Monoclonal antibody",
+        "targets": [
+          "PACAP",
+          "VIP"
+        ],
+        "stage": "Phase 1 findings expected in mid-2027"
+      },
+      "economics": {
+        "initial": "Merger share exchange; consideration not separately quantified in the published brief.",
+        "contingent": "Not separately recorded; see analysis",
+        "royalties": "Not applicable",
+        "financing": "US$245M gross share placement completed immediately before the merger; separate from merger consideration.",
+        "rights": "Merger closed through an exchange of shares between Slate and Fulcrum."
+      },
+      "biotech_scope": "Slate develops therapeutic antibodies for migraine, including the Phase 1 SLTE-1009 program; these fund roles concern its separate concurrent private placement.",
+      "fund_links": [
+        {
+          "fund_id": "forbion",
+          "entity": "Forbion",
+          "role": "Participated in the separate $245 million private placement completed immediately before the merger; not a disclosed acquirer",
+          "reference_index": 5
+        },
+        {
+          "fund_id": "ra-capital",
+          "entity": "RA Capital Management",
+          "role": "Participated in the separate $245 million private placement completed immediately before the merger; not a disclosed acquirer",
+          "reference_index": 5
+        },
+        {
+          "fund_id": "orbimed",
+          "entity": "OrbiMed",
+          "role": "Participated in the separate $245 million private placement completed immediately before the merger; not a disclosed acquirer",
+          "reference_index": 5
+        }
       ]
     },
     {
@@ -806,7 +1078,21 @@
           "a16z · investment rationale",
           "https://a16z.com/announcement/investing-in-tacit-labs/"
         ]
-      ]
+      ],
+      "map": {
+        "asset": "Scientific agent evaluations",
+        "modality": "AI evaluation environments",
+        "targets": [],
+        "stage": "Platform development; no therapeutic target announced"
+      },
+      "economics": {
+        "initial": "Not applicable; financing only",
+        "contingent": "Not applicable",
+        "royalties": "Not applicable",
+        "financing": "US$48M Series A announced; Sequoia and Andreessen Horowitz led; receipt schedule and valuation undisclosed.",
+        "rights": "Not applicable; financing only"
+      }
     }
-  ]
+  ],
+  "context_snapshot": "2026-12-14-through-2026-12-18"
 }

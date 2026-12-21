@@ -86,7 +86,9 @@ class DealEvidenceTests(unittest.TestCase):
         for index, issue in enumerate(editions):
             rendered = pages[f'site/deals/{issue["date"]}/index.html']
             markup = Elements(rendered)
-            options = markup.attributes('option')
+            # The investor selector has its own options; this assertion covers dated editions.
+            options = [option for option in markup.attributes('option')
+                       if option.get('value', '').startswith(deals.BASE) and '/context/' not in option['value']]
             self.assertEqual([option['value'] for option in options],
                              [f'{deals.BASE}{day}/' for day in days])
             self.assertEqual([option['value'] for option in options if 'selected' in option],
@@ -102,7 +104,7 @@ class DealEvidenceTests(unittest.TestCase):
             for relation, neighbor in [('prev', index + 1), ('next', index - 1)]:
                 expected = [f'{deals.BASE}{days[neighbor]}/'] if 0 <= neighbor < len(days) else []
                 self.assertEqual([anchor['href'] for anchor in anchors if anchor.get('rel') == relation], expected)
-            self.assertEqual({article['id'] for article in markup.attributes('article')},
+            self.assertEqual({article['id'] for article in markup.attributes('article') if article.get('class') == 'deal'},
                              {row['id'] for row in issue['cases']})
             self.assertLess(rendered.index('class="deal-archive"'), rendered.index('id="deal-list"'))
 

@@ -29,11 +29,37 @@
         "rosalind": "A workbench could track the transfer of each medicine and site separately. Regulatory records alone cannot confirm pharmacy stocks."
       },
       "references": [
-        ["Sanofi · signed terms", "https://www.sanofi.com/en/media-room/press-releases/2026/2026-12-17-17-00-00-3423931"],
-        ["Cheplapharm · September proposal", "https://www.cheplapharm.com/en/press-news/news-detail/sanofi-and-cheplapharm-to-create-new-strategic-partnership-in-mature-medicines/"],
-        ["EMA · Inhixa and Clexane", "https://www.ema.europa.eu/en/medicines/human/EPAR/inhixa"],
-        ["Antithrombin binding study", "https://pubmed.ncbi.nlm.nih.gov/11287128/"]
-      ]
+        [
+          "Sanofi · signed terms",
+          "https://www.sanofi.com/en/media-room/press-releases/2026/2026-12-17-17-00-00-3423931"
+        ],
+        [
+          "Cheplapharm · September proposal",
+          "https://www.cheplapharm.com/en/press-news/news-detail/sanofi-and-cheplapharm-to-create-new-strategic-partnership-in-mature-medicines/"
+        ],
+        [
+          "EMA · Inhixa and Clexane",
+          "https://www.ema.europa.eu/en/medicines/human/EPAR/inhixa"
+        ],
+        [
+          "Antithrombin binding study",
+          "https://pubmed.ncbi.nlm.nih.gov/11287128/"
+        ]
+      ],
+      "map": {
+        "asset": "Established medicines and manufacturing sites",
+        "modality": "Commercial medicine portfolio",
+        "targets": [],
+        "stage": "Commercial portfolio; transfer approvals pending"
+      },
+      "transaction_type": "acquisition",
+      "economics": {
+        "initial": "€3B valuation includes inventory. Consideration combines a 26.4% stake in Cheplapharm with payments over five years; allocation undisclosed and approvals pending.",
+        "contingent": "Not separately recorded; the five-year payment schedule does not itself establish milestone conditions.",
+        "royalties": "Not separately recorded; see analysis",
+        "financing": "Not separately recorded; the 26.4% equity stake is part of transaction consideration.",
+        "rights": "Transfer of 20 established medicines and three manufacturing sites to Cheplapharm."
+      }
     },
     {
       "id": "rosemont-aytu",
@@ -60,12 +86,41 @@
         "rosalind": "A review could separate placebo comparisons from trials against other antidepressants. The results cannot predict which patients will switch."
       },
       "references": [
-        ["Aytu · SEC closing notice", "https://www.sec.gov/Archives/edgar/data/1385818/000143774926040098/ex_1059802.htm"],
-        ["Rosemont · US expansion", "https://www.globenewswire.com/news-release/2026/12/17/3423598/0/en/rosemont-pharmaceuticals-completes-acquisition-of-aytu-biopharma-to-accelerate-us-expansion.html"],
-        ["FDA · Exxua label (PDF)", "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/021164s000lbl.pdf"],
-        ["Randomized trial", "https://pubmed.ncbi.nlm.nih.gov/18373383/"],
-        ["FDA · active comparators (PDF)", "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2023/021164Orig1s000StatR.pdf"]
-      ]
+        [
+          "Aytu · SEC closing notice",
+          "https://www.sec.gov/Archives/edgar/data/1385818/000143774926040098/ex_1059802.htm"
+        ],
+        [
+          "Rosemont · US expansion",
+          "https://www.globenewswire.com/news-release/2026/12/17/3423598/0/en/rosemont-pharmaceuticals-completes-acquisition-of-aytu-biopharma-to-accelerate-us-expansion.html"
+        ],
+        [
+          "FDA · Exxua label (PDF)",
+          "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/021164s000lbl.pdf"
+        ],
+        [
+          "Randomized trial",
+          "https://pubmed.ncbi.nlm.nih.gov/18373383/"
+        ],
+        [
+          "FDA · active comparators (PDF)",
+          "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2023/021164Orig1s000StatR.pdf"
+        ]
+      ],
+      "map": {
+        "asset": "Aytu portfolio, including Exxua",
+        "modality": "Commercial medicine portfolio",
+        "targets": [],
+        "stage": "Established ADHD products and US antidepressant"
+      },
+      "transaction_type": "acquisition",
+      "economics": {
+        "initial": "Acquisition completed at $2.70 per share in cash.",
+        "contingent": "Not separately recorded; see analysis",
+        "royalties": "Not separately recorded; see analysis",
+        "financing": "Not separately recorded; see analysis",
+        "rights": "Acquisition of Aytu BioPharma, now a wholly owned subsidiary of Rosemont."
+      }
     },
     {
       "id": "climb-crh",
@@ -92,14 +147,51 @@
         "rosalind": "A review could flag any comparison that equates an immune response at week 12 with kidney remission at week 104. It cannot replace follow-up."
       },
       "references": [
-        ["SEC · December amendment", "https://www.sec.gov/Archives/edgar/data/1768446/000119312526500304/clym-20261214.htm"],
-        ["SEC · prior license", "https://www.sec.gov/Archives/edgar/data/1768446/000119312526336774/R14.htm"],
-        ["PrisMN · trial registry", "https://clinicaltrials.gov/study/NCT07096843"],
-        ["Climb · week 12 data", "https://ir.climbbio.com/news-releases/news-release-details/climb-bio-presents-initial-prismn-phase-2-data-budoprutug-pmn"],
-        ["MAJESTY · trial registry", "https://clinicaltrials.gov/study/NCT04629248"],
-        ["Roche · US approval", "https://www.roche.com/media/releases/med-cor-2026-11-16"],
-        ["MAJESTY · randomized trial", "https://pubmed.ncbi.nlm.nih.gov/42246654/"]
-      ]
+        [
+          "SEC · December amendment",
+          "https://www.sec.gov/Archives/edgar/data/1768446/000119312526500304/clym-20261214.htm"
+        ],
+        [
+          "SEC · prior license",
+          "https://www.sec.gov/Archives/edgar/data/1768446/000119312526336774/R14.htm"
+        ],
+        [
+          "PrisMN · trial registry",
+          "https://clinicaltrials.gov/study/NCT07096843"
+        ],
+        [
+          "Climb · week 12 data",
+          "https://ir.climbbio.com/news-releases/news-release-details/climb-bio-presents-initial-prismn-phase-2-data-budoprutug-pmn"
+        ],
+        [
+          "MAJESTY · trial registry",
+          "https://clinicaltrials.gov/study/NCT04629248"
+        ],
+        [
+          "Roche · US approval",
+          "https://www.roche.com/media/releases/med-cor-2026-11-16"
+        ],
+        [
+          "MAJESTY · randomized trial",
+          "https://pubmed.ncbi.nlm.nih.gov/42246654/"
+        ]
+      ],
+      "map": {
+        "asset": "Budoprutug",
+        "modality": "Monoclonal antibody",
+        "targets": [
+          "CD19"
+        ],
+        "stage": "Phase 2 in primary membranous nephropathy"
+      },
+      "transaction_type": "bd",
+      "economics": {
+        "initial": "£100,000 upfront agreed under the license amendment; receipt not confirmed in the published brief.",
+        "contingent": "Milestone cap reduced from £106.8M to £53.6M. The £53.2M reduction affects potential future payments, not current cash proceeds.",
+        "royalties": "Mid to high single-digit royalties remain, with new deductions.",
+        "financing": "Not separately recorded; see analysis",
+        "rights": "Amendment to the existing budoprutug license with Cancer Research Technology (CRH); geography not separately recorded."
+      }
     },
     {
       "id": "iambic-takeda",
@@ -126,11 +218,37 @@
         "rosalind": "A review could reconcile the $1 million and $4 million triggers with the original agreement. It cannot infer the confidential criteria or the date cash arrived."
       },
       "references": [
-        ["Iambic · milestone announcement", "https://www.globenewswire.com/news-release/2026/12/17/3423456/0/en/iambic-achieves-second-preclinical-milestone-in-ai-driven-collaboration-with-takeda-triggering-4-million-payment.html"],
-        ["SEC · Takeda agreement, p. 162", "https://www.sec.gov/Archives/edgar/data/1997038/000119312526422865/iambic_inception_424b4.htm"],
-        ["SEC · first milestone", "https://www.sec.gov/Archives/edgar/data/1997038/000119312526462184/iam-ex99_1.htm"],
-        ["Recursion · Sanofi option", "https://ir.recursion.com/news-releases/news-release-details/recursion-announces-sanofi-options-potential-first-class"]
-      ]
+        [
+          "Iambic · milestone announcement",
+          "https://www.globenewswire.com/news-release/2026/12/17/3423456/0/en/iambic-achieves-second-preclinical-milestone-in-ai-driven-collaboration-with-takeda-triggering-4-million-payment.html"
+        ],
+        [
+          "SEC · Takeda agreement, p. 162",
+          "https://www.sec.gov/Archives/edgar/data/1997038/000119312526422865/iambic_inception_424b4.htm"
+        ],
+        [
+          "SEC · first milestone",
+          "https://www.sec.gov/Archives/edgar/data/1997038/000119312526462184/iam-ex99_1.htm"
+        ],
+        [
+          "Recursion · Sanofi option",
+          "https://ir.recursion.com/news-releases/news-release-details/recursion-announces-sanofi-options-potential-first-class"
+        ]
+      ],
+      "map": {
+        "asset": "Small-molecule discovery collaboration",
+        "modality": "Small molecules",
+        "targets": [],
+        "stage": "Preclinical milestone; candidate undisclosed"
+      },
+      "transaction_type": "bd",
+      "economics": {
+        "initial": "Historical $27M upfront paid under the February agreement; not new cash in this milestone announcement.",
+        "contingent": "$4M milestone triggered after a prior $1M trigger; receipt of the latest payment unconfirmed. Potential milestones across all targets could exceed $1.7B.",
+        "royalties": "Royalties on qualifying sales; rates not separately recorded.",
+        "financing": "Not separately recorded; see analysis",
+        "rights": "Milestone under the existing February Takeda agreement; licensed territory and precise scope not separately recorded in the published terms."
+      }
     },
     {
       "id": "werewolf-ambros",
@@ -157,12 +275,41 @@
         "rosalind": "A review could compare eligibility criteria across the stopped trials and CRPS-RISE. Only prospective results can test the subgroup hypothesis."
       },
       "references": [
-        ["Werewolf · vote", "https://www.sec.gov/Archives/edgar/data/1785530/000119312526501361/d160993dex991.htm"],
-        ["Merger and financing terms", "https://www.sec.gov/Archives/edgar/data/1785530/000119312526360059/d102535dex991.htm"],
-        ["SEC · prior trials and risks", "https://www.sec.gov/Archives/edgar/data/1785530/000114036126043455/ny20081588x7_424b3.htm"],
-        ["CRPS-RISE · registry", "https://clinicaltrials.gov/study/NCT07210515"],
-        ["Earlier randomized study", "https://pubmed.ncbi.nlm.nih.gov/23204550/"]
-      ]
+        [
+          "Werewolf · vote",
+          "https://www.sec.gov/Archives/edgar/data/1785530/000119312526501361/d160993dex991.htm"
+        ],
+        [
+          "Merger and financing terms",
+          "https://www.sec.gov/Archives/edgar/data/1785530/000119312526360059/d102535dex991.htm"
+        ],
+        [
+          "SEC · prior trials and risks",
+          "https://www.sec.gov/Archives/edgar/data/1785530/000114036126043455/ny20081588x7_424b3.htm"
+        ],
+        [
+          "CRPS-RISE · registry",
+          "https://clinicaltrials.gov/study/NCT07210515"
+        ],
+        [
+          "Earlier randomized study",
+          "https://pubmed.ncbi.nlm.nih.gov/23204550/"
+        ]
+      ],
+      "map": {
+        "asset": "Neridronate",
+        "modality": "Small-molecule bisphosphonate",
+        "targets": [],
+        "stage": "Phase 3 CRPS-RISE trial"
+      },
+      "transaction_type": "acquisition",
+      "economics": {
+        "initial": "Proposed all-stock merger approved by shareholders; closing expected around December 28 subject to remaining conditions.",
+        "contingent": "Werewolf shareholders could receive proceeds from older assets; amount and conditions not separately recorded.",
+        "royalties": "Not separately recorded; see analysis",
+        "financing": "Separate $150M private placement would fund the combined company; not acquisition consideration or confirmed cash receipt.",
+        "rights": "Proposed merger of Werewolf and Ambros; treatment of individual program rights not separately recorded."
+      }
     },
     {
       "id": "tanner-us-worldmeds",
@@ -189,14 +336,51 @@
         "rosalind": "A workbench could match the US name Iwilfin to Ifinwil and flag different local labels. A license announcement cannot establish a launch date."
       },
       "references": [
-        ["Joint license announcement", "https://www.businesswire.com/news/home/20261217222663/en/US-WorldMeds-and-Tanner-Pharma-Enter-Exclusive-License-and-Supply-Agreement-for-IFINWIL-eflornithine-in-Australia-New-Zealand-and-Switzerland"],
-        ["Australia · approved indication", "https://www.tga.gov.au/resources/prescription-medicines-registrations/ifinwil-norgine-pty-ltd"],
-        ["FDA · pharmacology (PDF)", "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/215500s001lbl.pdf"],
-        ["FDA · external control", "https://www.fda.gov/drugs/cancer-approvals/fda-approves-eflornithine-adult-and-pediatric-patients-high-risk-neuroblastoma"],
-        ["Study 3b · registry", "https://clinicaltrials.gov/study/NCT02395666"],
-        ["Published comparison", "https://pubmed.ncbi.nlm.nih.gov/37883734/"],
-        ["MSK · vaccine trial", "https://www.mskcc.org/cancer-care/clinical-trials/23-198"]
-      ]
+        [
+          "Joint license announcement",
+          "https://www.businesswire.com/news/home/20261217222663/en/US-WorldMeds-and-Tanner-Pharma-Enter-Exclusive-License-and-Supply-Agreement-for-IFINWIL-eflornithine-in-Australia-New-Zealand-and-Switzerland"
+        ],
+        [
+          "Australia · approved indication",
+          "https://www.tga.gov.au/resources/prescription-medicines-registrations/ifinwil-norgine-pty-ltd"
+        ],
+        [
+          "FDA · pharmacology (PDF)",
+          "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/215500s001lbl.pdf"
+        ],
+        [
+          "FDA · external control",
+          "https://www.fda.gov/drugs/cancer-approvals/fda-approves-eflornithine-adult-and-pediatric-patients-high-risk-neuroblastoma"
+        ],
+        [
+          "Study 3b · registry",
+          "https://clinicaltrials.gov/study/NCT02395666"
+        ],
+        [
+          "Published comparison",
+          "https://pubmed.ncbi.nlm.nih.gov/37883734/"
+        ],
+        [
+          "MSK · vaccine trial",
+          "https://www.mskcc.org/cancer-care/clinical-trials/23-198"
+        ]
+      ],
+      "map": {
+        "asset": "Ifinwil / eflornithine",
+        "modality": "Small molecule",
+        "targets": [
+          "Ornithine decarboxylase"
+        ],
+        "stage": "Approved in Australia and Switzerland; New Zealand pending"
+      },
+      "transaction_type": "bd",
+      "economics": {
+        "initial": "Not disclosed",
+        "contingent": "Not disclosed",
+        "royalties": "Not disclosed",
+        "financing": "Not separately recorded; see analysis",
+        "rights": "Exclusive registration, import, distribution and sale rights to Ifinwil in Australia, New Zealand and Switzerland."
+      }
     },
     {
       "id": "menarini-hk-innon",
@@ -223,11 +407,39 @@
         "rosalind": "A review could reconcile the rounded press figure with the Korean filing and track each country’s launch. The individual payment triggers remain confidential."
       },
       "references": [
-        ["Menarini · rights by territory", "https://www.menarini.com/en-us/news/news-detail/hk-inno-n-and-menarini-group-sign-licensing-agreement-for-tegoprazan.html"],
-        ["Korean DART · payment terms", "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261217900104&dcmNo=11710530&eleId=0&offset=0&length=0&dtd=HTML"],
-        ["Phase 3 · healing at eight weeks", "https://pubmed.ncbi.nlm.nih.gov/30843245/"],
-        ["Pharmacology study", "https://pubmed.ncbi.nlm.nih.gov/29180359/"]
-      ]
+        [
+          "Menarini · rights by territory",
+          "https://www.menarini.com/en-us/news/news-detail/hk-inno-n-and-menarini-group-sign-licensing-agreement-for-tegoprazan.html"
+        ],
+        [
+          "Korean DART · payment terms",
+          "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261217900104&dcmNo=11710530&eleId=0&offset=0&length=0&dtd=HTML"
+        ],
+        [
+          "Phase 3 · healing at eight weeks",
+          "https://pubmed.ncbi.nlm.nih.gov/30843245/"
+        ],
+        [
+          "Pharmacology study",
+          "https://pubmed.ncbi.nlm.nih.gov/29180359/"
+        ]
+      ],
+      "map": {
+        "asset": "Tegoprazan",
+        "modality": "Small molecule",
+        "targets": [
+          "Gastric acid pump"
+        ],
+        "stage": "Marketed in South Korea; local approvals needed"
+      },
+      "transaction_type": "bd",
+      "economics": {
+        "initial": "Not separately recorded; the published filing places the entire €529.5M ceiling in milestones.",
+        "contingent": "Up to €529.5M entirely in milestone payments; not paid consideration.",
+        "royalties": "Separate net-sales royalties; rates not separately recorded.",
+        "financing": "Not separately recorded; see analysis",
+        "rights": "Registration and commercial rights to tegoprazan in 47 countries across Europe, Türkiye and selected CIS markets; effective December 16."
+      }
     },
     {
       "id": "boehringer-myrio",
@@ -254,9 +466,29 @@
         "rosalind": "A review could distinguish a precedent like Kimmtrak from evidence for a Myrio product. No registry can identify an undisclosed program with confidence."
       },
       "references": [
-        ["Myrio · collaboration terms", "https://www.myriotx.com/myrio-therapeutics-and-boehringer-ingelheim-collaborate/"],
-        ["EMA · Kimmtrak mechanism (PDF)", "https://www.ema.europa.eu/en/documents/product-information/kimmtrak-epar-product-information_en.pdf"]
-      ]
+        [
+          "Myrio · collaboration terms",
+          "https://www.myriotx.com/myrio-therapeutics-and-boehringer-ingelheim-collaborate/"
+        ],
+        [
+          "EMA · Kimmtrak mechanism (PDF)",
+          "https://www.ema.europa.eu/en/documents/product-information/kimmtrak-epar-product-information_en.pdf"
+        ]
+      ],
+      "map": {
+        "asset": "Solid-tumor antibody discovery programs",
+        "modality": "Antibody discovery",
+        "targets": [],
+        "stage": "Discovery; no clinical candidate named"
+      },
+      "transaction_type": "bd",
+      "economics": {
+        "initial": "Upfront payment to Myrio; amount not disclosed.",
+        "contingent": "Development, regulatory and commercial milestones possible; amounts not disclosed.",
+        "royalties": "Sales royalties; rates not disclosed.",
+        "financing": "Not separately recorded; see analysis",
+        "rights": "Up to five solid-tumor discovery programs; detailed license scope and territory not disclosed."
+      }
     },
     {
       "id": "bayer-ribo",
@@ -283,10 +515,33 @@
         "rosalind": "A workbench could keep the two active programs separate from the six options. Public records cannot divide the €34 million between upfront and later payments."
       },
       "references": [
-        ["Bayer · global agreement", "https://www.bayer.com/media/en-us/bayer-strengthens-cardiovascular-pipeline-through-collaboration-with-ribo/"],
-        ["Ribo · HKEX filing (PDF)", "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1216/2026121600037.pdf"],
-        ["Bayer · January collaboration", "https://www.bayer.com/media/en-us/bayer-and-souffle-therapeutics-announce-strategic-collaboration-to-advance-cell-specific-heart-targeted-sirna-therapy/"]
-      ]
+        [
+          "Bayer · global agreement",
+          "https://www.bayer.com/media/en-us/bayer-strengthens-cardiovascular-pipeline-through-collaboration-with-ribo/"
+        ],
+        [
+          "Ribo · HKEX filing (PDF)",
+          "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1216/2026121600037.pdf"
+        ],
+        [
+          "Bayer · January collaboration",
+          "https://www.bayer.com/media/en-us/bayer-and-souffle-therapeutics-announce-strategic-collaboration-to-advance-cell-specific-heart-targeted-sirna-therapy/"
+        ]
+      ],
+      "map": {
+        "asset": "Heart-directed RNA programs",
+        "modality": "siRNA",
+        "targets": [],
+        "stage": "Research programs; target transcripts undisclosed"
+      },
+      "transaction_type": "bd",
+      "economics": {
+        "initial": "€34M combined upfront and near-term payments for the two initial programs; pure upfront not separately disclosed.",
+        "contingent": "Up to €1B in milestones for the two initial programs. An option covers six more programs on similar terms; no aggregate across optional programs is calculated.",
+        "royalties": "Tiered royalties from single digits to low double digits.",
+        "financing": "Not separately recorded; see analysis",
+        "rights": "Global research and license agreement covering two initial programs, with Bayer options for six additional programs."
+      }
     },
     {
       "id": "harmony-neurelis",
@@ -313,13 +568,48 @@
         "rosalind": "A review could separate sales milestones from the post-generic payment. It cannot establish when a qualifying generic will enter."
       },
       "references": [
-        ["Harmony · agreement", "https://www.sec.gov/Archives/edgar/data/1802665/000110465926137591/hrmy-ex99d1.htm"],
-        ["SEC · payment conditions", "https://www.sec.gov/Archives/edgar/data/1802665/000110465926137591/hrmy-20261215x8k.htm"],
-        ["FDA · Valtoco (PDF)", "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/211635Orig1s012corrected_lbl.pdf"],
-        ["FDA · Nayzilam (PDF)", "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/211321s008lbl.pdf"],
-        ["Safety study · registry", "https://clinicaltrials.gov/study/NCT02721069"],
-        ["Published safety results", "https://pubmed.ncbi.nlm.nih.gov/34418086/"]
-      ]
+        [
+          "Harmony · agreement",
+          "https://www.sec.gov/Archives/edgar/data/1802665/000110465926137591/hrmy-ex99d1.htm"
+        ],
+        [
+          "SEC · payment conditions",
+          "https://www.sec.gov/Archives/edgar/data/1802665/000110465926137591/hrmy-20261215x8k.htm"
+        ],
+        [
+          "FDA · Valtoco (PDF)",
+          "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/211635Orig1s012corrected_lbl.pdf"
+        ],
+        [
+          "FDA · Nayzilam (PDF)",
+          "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/211321s008lbl.pdf"
+        ],
+        [
+          "Safety study · registry",
+          "https://clinicaltrials.gov/study/NCT02721069"
+        ],
+        [
+          "Published safety results",
+          "https://pubmed.ncbi.nlm.nih.gov/34418086/"
+        ]
+      ],
+      "map": {
+        "asset": "Valtoco / diazepam",
+        "modality": "Nasal small-molecule medicine",
+        "targets": [
+          "GABA-A receptor"
+        ],
+        "stage": "Commercial medicine"
+      },
+      "transaction_type": "acquisition",
+      "economics": {
+        "initial": "$585M cash at closing, subject to adjustments. Closing expected in Q1 2027; not reported as paid.",
+        "contingent": "Up to $550M additional milestones. A separate payment linked to sales after generic entry could bring total consideration above $1.135B.",
+        "royalties": "Separate post-generic-entry sales-linked payment disclosed; mechanism and rate not separately recorded.",
+        "financing": "Not separately recorded; see analysis",
+        "rights": "Acquisition of Neurelis; detailed retained or licensed-out program rights not separately recorded."
+      }
     }
-  ]
+  ],
+  "context_snapshot": "2026-12-14-through-2026-12-18"
 }

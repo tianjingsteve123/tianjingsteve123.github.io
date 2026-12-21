@@ -35,7 +35,7 @@ def validate(framework, catalog):
             raise ValueError("Every worked example needs a known reference")
 
 
-def render(framework, catalog):
+def render(framework, catalog, fund_catalog=None):
     validate(framework, catalog)
     refs = {r["id"]: r for r in framework["references"]}
 
@@ -59,6 +59,38 @@ def render(framework, catalog):
     source_rows = "".join(f'<li><a href="{escape(s["url"], quote=True)}" rel="noreferrer">{escape(s["name"])}</a><span>{escape(s["role"])}</span></li>'
                           for s in [catalog["anchor"], *catalog["peers"]])
     contents = "".join(f'<li><a href="#{s["id"]}">{escape(s["title"])}</a></li>' for s in framework["steps"])
+    fund_section = ''
+    fund_navigation = ''
+    if fund_catalog is not None:
+        funds = fund_catalog.get("funds", [])
+        if len(funds) != 10 or len({fund.get("id") for fund in funds}) != 10:
+            raise ValueError("Investor coverage requires ten distinct funds")
+        selection = fund_catalog.get("selection")
+        scope = fund_catalog.get("scope", {})
+        if not isinstance(selection, str) or not selection.strip():
+            raise ValueError("Investor coverage needs a selection rationale")
+        for field in ["include", "exclude"]:
+            values = scope.get(field)
+            if not isinstance(values, list) or not values or any(not isinstance(value, str) or not value.strip() for value in values):
+                raise ValueError("Investor coverage needs explicit biotech inclusion and exclusion scope")
+        fund_rows = []
+        for fund in funds:
+            if any(not isinstance(fund.get(field), str) or not fund[field].strip() for field in ["id", "name", "url", "role"]):
+                raise ValueError("Each tracked fund needs an identity, source and coverage rationale")
+            parsed = urlsplit(fund["url"])
+            if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
+                raise ValueError("Investor coverage needs public HTTPS sources")
+            fund_rows.append(f'<li><a href="{escape(fund["url"], quote=True)}" rel="noreferrer">{escape(fund["name"])}</a><span>{escape(fund["role"])}</span></li>')
+        access_summary = fund_catalog.get("access_summary", "")
+        access_note = ('<p class="framework-note">' + escape(access_summary) + '</p>') if access_summary else ""
+        fund_navigation = '<a href="#biotech-investors">Biotech investor coverage</a>'
+        fund_section = f'''<section class="framework-section" id="biotech-investors"><h2>Ten biotech investors we follow</h2>
+<p>{escape(selection)}</p><p>Therapeutics, discovery and biotech platforms; excludes healthcare IT, services and device-only companies.</p>
+<p><strong>Included in coverage.</strong> {escape('; '.join(scope['include']))}</p>
+<p><strong>Outside this coverage.</strong> {escape('; '.join(scope['exclude']))}</p>
+<ul class="framework-sources">{''.join(fund_rows)}</ul>
+{access_note}<p class="framework-note">These are coverage choices, not an AUM or performance ranking. A fund appears in a case filter only when the cited disclosure establishes its participation in that specific biotechnology-related transaction. A concurrent financing does not make its investors the acquirers. An empty daily result does not establish that a fund is inactive.</p>
+<a class="framework-back" href="/digital-biology/deals/#deal-map">Explore verified investor participation in the daily map →</a></section>'''
     reviewed = date.fromisoformat(framework["updated"])
     return f'''<header class="deal-mast framework-mast">
 <div class="deal-dateline"><span>{escape(framework['subtitle'])}</span> Updated <time datetime="{reviewed}">{reviewed:%b} {reviewed.day}, {reviewed.year}</time></div>
@@ -66,7 +98,7 @@ def render(framework, catalog):
 <a class="framework-back" href="/digital-biology/deals/">← Read the daily deals and choose an earlier day</a></header>
 <div class="framework-layout"><aside class="framework-index"><nav aria-label="Analysis framework">
 <h2>Seven questions</h2><ol>{contents}</ol><a href="#patent-lens">The patent-map test</a>
-<a href="#comparables">Historical deal examples</a><a href="#daily-review">Daily review &amp; sources</a></nav></aside>
+<a href="#comparables">Historical deal examples</a><a href="#daily-review">Daily review &amp; sources</a>{fund_navigation}</nav></aside>
 <div class="framework-copy"><p class="framework-thesis">{escape(framework['thesis'])}</p>{steps}
 <section class="framework-section" id="patent-lens"><h2>{escape(patent['title'])}</h2>
 {''.join('<p>'+escape(p)+'</p>' for p in patent['paragraphs'])}{citations(patent['references'])}
@@ -80,12 +112,14 @@ def render(framework, catalog):
 <ul class="framework-sources">{source_rows}</ul>
 <p class="framework-note">Access varies by article. Endpoints and Fierce Biotech could not be read during the December 22 source check. Public indexes for the other four publications were inspected; that does not imply access to their subscription articles. The historical examples above use the linked original disclosures, including a labeled syndicated issuer release.</p>
 <a class="framework-back" href="/digital-biology/deals/">Apply the framework to the daily brief →</a></section>
-</div></div>'''
+{fund_section}</div></div>'''
 
 
 def publish(data, site, doc, save):
     framework = json.loads((data / "deal-analysis-framework.json").read_text())
     catalog = json.loads((data / "deal-sources.json").read_text())
+    fund_path = data / "deal-funds.json"
+    fund_catalog = json.loads(fund_path.read_text()) if fund_path.exists() else None
     page = doc(framework["title"] + " · Deal analysis framework", framework["summary"], BASE,
-               render(framework, catalog), section="deals")
+               render(framework, catalog, fund_catalog), section="deals")
     save(site / "deals/framework/index.html", page)

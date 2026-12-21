@@ -181,5 +181,6 @@
         }
       ]
     }
-  }
+  },
+  "technology_dek": "Google DeepMind reports that changing the sequence alignments supplied to AlphaFold 3 raised the mean TM-score from 0.66 to 0.84 on 15 CASP17 targets. That score measures how closely a prediction matches one reference structure. A new Nature paper asks which other shapes the same protein can adopt."
 }

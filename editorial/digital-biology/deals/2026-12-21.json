@@ -44,7 +44,24 @@
           "Daraxonrasib phase 3 · NCT06625320",
           "https://clinicaltrials.gov/study/NCT06625320"
         ]
-      ]
+      ],
+      "map": {
+        "asset": "Puhe pipeline, including PH033",
+        "modality": "Small-molecule discovery portfolio",
+        "targets": [
+          "RAS (PH033)",
+          "MAT2A (early program)",
+          "STAT6 (early program)"
+        ],
+        "stage": "PH033 nearing first clinical application; other programs earlier"
+      },
+      "economics": {
+        "initial": "Planned RMB 1.5B cash acquisition of all Puhe; closing not reported in the published brief.",
+        "contingent": "Additional payments tied to future licensing revenue; amount undisclosed.",
+        "royalties": "Not separately recorded; see analysis",
+        "financing": "Not separately recorded; see analysis",
+        "rights": "All of Puhe; Bayer already holds exclusive worldwide PH020 development, manufacturing and sales rights."
+      }
     },
     {
       "id": "clarity-uniquest",
@@ -81,7 +98,20 @@
           "Clarity license announcement",
           "https://www.claritypharmaceuticals.com/news/alpha-chelator-license/"
         ]
-      ]
+      ],
+      "map": {
+        "asset": "Alpha-isotope chelator technology",
+        "modality": "Radiopharmaceutical chemistry",
+        "targets": [],
+        "stage": "Research technology; no candidate named"
+      },
+      "economics": {
+        "initial": "Not disclosed",
+        "contingent": "Not disclosed",
+        "royalties": "Not disclosed",
+        "financing": "Not separately recorded; see analysis",
+        "rights": "Exclusive worldwide license to a chelator for alpha-emitting isotopes."
+      }
     },
     {
       "id": "avecho-placement",
@@ -126,7 +156,20 @@
           "Insomnia study · NCT05840822",
           "https://clinicaltrials.gov/study/NCT05840822"
         ]
-      ]
+      ],
+      "map": {
+        "asset": "TPM cannabidiol capsule",
+        "modality": "Small-molecule formulation",
+        "targets": [],
+        "stage": "Phase 3; registry and company recruitment updates differ"
+      },
+      "economics": {
+        "initial": "Not applicable; financing only",
+        "contingent": "A$1.44M requires shareholder approval; vote expected in February 2027.",
+        "royalties": "Not applicable",
+        "financing": "A$5.5M gross placement commitments at A$0.007/share; A$4.06M expected to settle December 30; balance subject to approval.",
+        "rights": "Equity placement; overseas licensing talks are separate and ongoing."
+      }
     },
     {
       "id": "ignota-partex",
@@ -163,7 +206,20 @@
           "Ignota partnership announcement",
           "https://www.ignotalabs.ai/news/ignota-labs-and-partex-ai-form-strategic-partnership-to-expand-ai-driven-drug-rescue"
         ]
-      ]
+      ],
+      "map": {
+        "asset": "SAFEPATH and Asset Exchange collaboration",
+        "modality": "AI small-molecule safety review",
+        "targets": [],
+        "stage": "Asset review collaboration; no purchase announced"
+      },
+      "economics": {
+        "initial": "Not disclosed",
+        "contingent": "Not disclosed",
+        "royalties": "Not disclosed",
+        "financing": "Not separately recorded; see analysis",
+        "rights": "Nonexclusive collaboration reviewing shelved drugs and assessing indications/licensing opportunities; no purchase announced."
+      }
     },
     {
       "id": "revive-liver-safety",
@@ -200,7 +256,20 @@
           "InSphero project announcement",
           "https://insphero.com/insphero-joins-revive-ai-drug-development-project/"
         ]
-      ]
+      ],
+      "map": {
+        "asset": "REVIVE liver-safety research",
+        "modality": "AI and human tissue models",
+        "targets": [],
+        "stage": "Research planned for May 2027; grant decisions pending"
+      },
+      "economics": {
+        "initial": "Not applicable; research project budget",
+        "contingent": "National grant decisions pending; project start expected in May 2027.",
+        "royalties": "Not separately recorded; see analysis",
+        "financing": "€2.3M three-year project budget; Eurostars approved REVIVE on December 1, while national grant decisions remain pending.",
+        "rights": "Three-year Swiss-German research collaboration led by InVirtuoLabs."
+      }
     },
     {
       "id": "eledon-breakthrough-t1d",
@@ -245,7 +314,22 @@
           "University study · NCT06305286",
           "https://clinicaltrials.gov/study/NCT06305286"
         ]
-      ]
+      ],
+      "map": {
+        "asset": "Tegoprubart for islet transplantation",
+        "modality": "Monoclonal antibody",
+        "targets": [
+          "CD40 ligand"
+        ],
+        "stage": "Company clinical trial planned; earlier university study separate"
+      },
+      "economics": {
+        "initial": "US$2M grant received upfront",
+        "contingent": "Further grant payments depend on development milestones within US$20M total. Approval/sales milestones could trigger up to US$80M paid back to Breakthrough T1D.",
+        "royalties": "Not separately recorded; see analysis",
+        "financing": "Research grant capped at US$20M total, including US$2M already received.",
+        "rights": "Not separately recorded; see analysis"
+      }
     },
     {
       "id": "serapha-boundless",
@@ -285,8 +369,34 @@
         [
           "Phase 2/3 record · NCT07989332",
           "https://clinicaltrials.gov/study/NCT07989332"
+        ],
+        [
+          "Serapha issuer closing release syndicated by BioSpace (original December 18)",
+          "https://www.biospace.com/press-releases/serapha-bio-completes-closing-of-merger-with-boundless-bio-and-previously-announced-230m-private-financings"
         ]
-      ]
+      ],
+      "map": {
+        "asset": "SERP-01",
+        "modality": "Genetic medicine",
+        "targets": [],
+        "stage": "Phase 1 findings; Phase 2/3 screening reported"
+      },
+      "biotech_scope": "SERP-01 is an investigational genetic medicine for severe alpha-1 antitrypsin deficiency.",
+      "fund_links": [
+        {
+          "fund_id": "ra-capital",
+          "entity": "RA Capital Management",
+          "role": "Co-led the separate, concurrent private financings; not a disclosed acquirer in the merger",
+          "reference_index": 2
+        }
+      ],
+      "economics": {
+        "initial": "Merger consideration not separately recorded; see analysis",
+        "contingent": "Not separately recorded; see analysis",
+        "royalties": "Not applicable",
+        "financing": "About US$230M gross private financings closed, co-led by RTW Investments and RA Capital; separate from merger consideration.",
+        "rights": "Serapha merger with Boundless completed."
+      }
     },
     {
       "id": "monod-intuitive",
@@ -327,7 +437,20 @@
           "Intuitive Biosciences announcement",
           "https://intuitiveev.com/intuitive-biosciences-licenses-monod-bios-ai-designed-luxsit-pro-biosensor-system-for-its-evsure-extracellular-vesicle-quantification-platform/"
         ]
-      ]
+      ],
+      "map": {
+        "asset": "LuxSit Pro and EVsure",
+        "modality": "Protein biosensor research tool",
+        "targets": [],
+        "stage": "Research and manufacturing use; diagnostic performance unproven"
+      },
+      "economics": {
+        "initial": "Not disclosed",
+        "contingent": "Not disclosed",
+        "royalties": "Not disclosed",
+        "financing": "Not separately recorded; see analysis",
+        "rights": "LuxSit Pro reporter licensed for Intuitive's EVsure research platform; exclusivity undisclosed."
+      }
     },
     {
       "id": "pillar-spt",
@@ -368,7 +491,20 @@
           "SPT Labtech announcement",
           "https://www.sptlabtech.com/news/pillar-biosciences-and-spt-labtech-collaborate-to-automate-kitted-ngs-workflows-on-the-firefly-platform"
         ]
-      ]
+      ],
+      "map": {
+        "asset": "oncoReveal and firefly workflows",
+        "modality": "Sequencing panels and laboratory automation",
+        "targets": [],
+        "stage": "Research-use development and co-marketing"
+      },
+      "economics": {
+        "initial": "Not disclosed; no equipment orders announced",
+        "contingent": "Not disclosed",
+        "royalties": "Not disclosed",
+        "financing": "Not separately recorded; see analysis",
+        "rights": "Development/co-marketing agreement to evaluate selected oncoReveal panels on firefly; research use only."
+      }
     },
     {
       "id": "foxconn-rakuten",
@@ -405,7 +541,20 @@
           "Rakuten Medical announcement",
           "https://rakuten-med.com/us/news/press-releases/2026/12/17/8086/"
         ]
-      ]
+      ],
+      "map": {
+        "asset": "Photoimmunotherapy planning software",
+        "modality": "Medical imaging software",
+        "targets": [],
+        "stage": "Development; medical-device software approval planned"
+      },
+      "economics": {
+        "initial": "Not disclosed",
+        "contingent": "Not disclosed",
+        "royalties": "Not disclosed",
+        "financing": "Not separately recorded; see analysis",
+        "rights": "Joint development of patient-specific 3D imaging software; Japan/Taiwan regulatory applications are intended."
+      }
     },
     {
       "id": "astrazeneca-rhythm",
@@ -442,7 +591,22 @@
           "Rhythm and AstraZeneca release via GlobeNewswire",
           "https://www.globenewswire.com/news-release/2026/12/15/3421308/0/en/astrazeneca-to-acquire-rhythm-pharmaceuticals-expanding-its-rare-disease-platform-to-rare-obesity.html"
         ]
-      ]
+      ],
+      "map": {
+        "asset": "Setmelanotide and rare-obesity pipeline",
+        "modality": "Peptide medicine and investigational programs",
+        "targets": [
+          "MC4 receptor"
+        ],
+        "stage": "Approved treatment plus investigational pipeline"
+      },
+      "economics": {
+        "initial": "US$128/share, about US$10.1B cash at closing; H1 2027 closing expected, subject to approvals.",
+        "contingent": "Conditional US$14/share, about US$1.1B, through contingent value rights tied to a regulatory milestone.",
+        "royalties": "Not applicable",
+        "financing": "Not separately recorded; see analysis",
+        "rights": "Definitive acquisition agreement; shareholder and regulatory approvals remain conditions to closing."
+      }
     },
     {
       "id": "chugai-frontier",
@@ -479,7 +643,20 @@
           "Chugai license agreement",
           "https://www.chugai-pharm.co.jp/english/news/detail/20261214210000_1314.html?category=&year=2026"
         ]
-      ]
+      ],
+      "map": {
+        "asset": "CovalentAI collaboration",
+        "modality": "Covalent small-molecule discovery",
+        "targets": [],
+        "stage": "Research; target proteins undisclosed"
+      },
+      "economics": {
+        "initial": "US$20M upfront agreed; payment receipt not separately recorded.",
+        "contingent": "Up to US$1.026B in additional milestone payments.",
+        "royalties": "Sales royalties; rate not disclosed",
+        "financing": "Chugai to fund research and development; budget not disclosed.",
+        "rights": "Exclusive worldwide rights to research, develop and sell licensed products against several proteins."
+      }
     },
     {
       "id": "neion-bio",
@@ -524,7 +701,20 @@
           "Neion Bio release via GlobeNewswire",
           "https://www.globenewswire.com/news-release/2026/12/11/3419865/0/en/neion-bio-raises-25-million-to-expand-into-innovative-biologics-development.html"
         ]
-      ]
+      ],
+      "map": {
+        "asset": "Raptor production platform",
+        "modality": "Biologic drug manufacturing",
+        "targets": [],
+        "stage": "Platform expansion; lead product undisclosed"
+      },
+      "economics": {
+        "initial": "Not applicable; financing only",
+        "contingent": "Not applicable",
+        "royalties": "Not applicable",
+        "financing": "US$25M new financing announced, Addition-led; payment schedule undisclosed. About US$60M cumulative; June's US$23M Series A is separate.",
+        "rights": "Not applicable; financing only"
+      }
     },
     {
       "id": "sun-organon-close",
@@ -569,7 +759,20 @@
           "Sun Pharma signing terms · PDF",
           "https://sunpharma.com/wp-content/uploads/2026/04/Press-Release-Sun-Pharma-signs-Definitive-Agreement-to-Acquire-Organon.pdf"
         ]
-      ]
+      ],
+      "map": {
+        "asset": "Organon commercial portfolio",
+        "modality": "Medicines and biosimilars",
+        "targets": [],
+        "stage": "Commercial portfolio; acquisition closed"
+      },
+      "economics": {
+        "initial": "US$14/share cash; acquisition closed. US$11.75B quoted at signing was enterprise value, not aggregate shareholder proceeds.",
+        "contingent": "Not separately recorded; see analysis",
+        "royalties": "Not applicable",
+        "financing": "Not separately recorded; see analysis",
+        "rights": "Sun Pharma acquired all outstanding Organon shares."
+      }
     },
     {
       "id": "valkai-series-c",
@@ -626,7 +829,21 @@
           "Sequoia on the seed and Series A",
           "https://sequoiacap.com/article/partnering-with-valkai-closing-the-gap-between-discovery-and-patients"
         ]
-      ]
+      ],
+      "map": {
+        "asset": "Clinical and regulatory document agents",
+        "modality": "AI document software",
+        "targets": [],
+        "stage": "Public launch; independent workflow comparisons needed"
+      },
+      "economics": {
+        "initial": "Not applicable; financing only",
+        "contingent": "Not applicable",
+        "royalties": "Not applicable",
+        "financing": "Series C amount undisclosed; Andreessen Horowitz led. More than US$250M is cumulative across rounds; settlement date undisclosed.",
+        "rights": "Not applicable; financing only"
+      }
     }
-  ]
+  ],
+  "context_snapshot": "2026-12-14-through-2026-12-18"
 }

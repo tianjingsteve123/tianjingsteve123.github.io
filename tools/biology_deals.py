@@ -2,8 +2,13 @@
 from datetime import date, datetime, timedelta
 from html import escape as esc
 import json
+from pathlib import Path
 import re
 from urllib.parse import urlsplit
+
+from deal_map_data import build_map_data
+from deal_map_view import render_map
+import deal_context
 
 BASE = "/digital-biology/deals/"
 ANATOMY = {"target": "Target & pathway", "epitope": "Epitope", "scaffold": "Scaffold",
@@ -63,7 +68,7 @@ def load_deals(folder):
             for title, url in refs:
                 parsed = urlsplit(url)
                 if (not title.strip() or parsed.scheme != "https" or not parsed.hostname
-                        or parsed.username or parsed.password or not parsed.path.strip("/")):
+                        or parsed.username or parsed.password or (not parsed.path.strip("/") and not parsed.fragment)):
                     raise ValueError("Expected a labeled, direct HTTPS reference")
             event = (row["id"], row["event_date"])
             primary = refs[0][1].split("#")[0].rstrip("/")
@@ -147,7 +152,7 @@ def edition_navigation(day, editions):
 </nav>'''
 
 
-def brief(issue, previous, editions=None):
+def brief(issue, previous, editions=None, funds=None, contexts=None, context_cutoff=None, frozen_context=None):
     rows = issue["cases"]
     items = "".join(f'''<li><a href="#{row['id']}"><span>{i:02d}</span>
 <div><strong>{esc(row["parties"])}</strong><small>{(esc(TRANSACTIONS[row['transaction_type']]) + ' · ') if row.get('transaction_type') else ''}{esc(row["status"])}</small></div></a></li>'''
@@ -160,25 +165,25 @@ def brief(issue, previous, editions=None):
     scope = ("Announcement dates belong to each event. Round size, valuation, upfront cash and potential milestones are different quantities. Tool use is attributed only when disclosed."
              if modern else "I consider where RFD4, molecular dynamics and a Rosalind-style review could help. The companies’ use of these tools is unconfirmed.")
     collection_note = ('<p>The daily review includes BD agreements, licenses, acquisitions and venture financings. It retains older dates when no new event is verified. Company-reported platform scale is not an independent measure of clinical success; undisclosed valuations, capital efficiency and causal advantages remain unknown.</p>' if modern else '')
+    if issue.get("coverage_note"):
+        collection_note += '<p><strong>Coverage for this edition.</strong> ' + esc(issue["coverage_note"]) + '</p>'
     coverage = ""
     if modern:
-        counts = []
-        for key, label in TRANSACTIONS.items():
-            subset = [row for row in rows if row["transaction_type"] == key]
-            if subset:
-                counts.append(f'<a href="#{subset[0]["id"]}"><strong>{len(subset)}</strong> {label}</a>')
         lenses = "".join(f'<a href="{url}"><strong>{esc(title)}</strong><span>{esc(question)}</span></a>' for title, url, question in COURSE_LENSES.values())
-        coverage = ('<div class="deal-types" aria-label="Transaction types in this edition">' + "".join(counts) + '</div>'
-                    '<section class="course-reading" aria-labelledby="course-reading-title"><h2 id="course-reading-title">Read the deal through the science</h2>'
+        coverage = ('<section class="course-reading" aria-labelledby="course-reading-title"><h2 id="course-reading-title">Read the deal through the science</h2>'
                     '<p>Use the course to separate a binding claim, a learning system and the evidence a financing or partnership can buy.</p>'
                     f'<div class="deal-lenses">{lenses}</div></section>')
+    context = deal_context.render(contexts, context_cutoff or issue["date"], editions or [issue], frozen_context) if contexts else ""
+    section_links = ('<nav class="deal-sections" aria-label="Deals research"><a href="#deal-map">Transactions &amp; comparison</a><a href="#pipeline">Pipeline evidence</a><a href="#investment">Investment context</a></nav>' if contexts else '')
     return f'''<header class="deal-mast">
 <div class="deal-dateline"><span>{cadence}</span> {time_label(issue["date"])} · {checked}{cutoff:%H:%M} Shanghai</div>
 <h1>{esc(issue["headline"])}</h1><p>{esc(issue["summary"])}</p>
 {edition_navigation(issue["date"], editions or [issue])}
+{section_links}
 <a class="deal-framework-link" href="{BASE}framework/">How we analyze deals →</a>
 <p class="scope">{scope}</p>
 </header>
+{render_map(build_map_data(issue, funds))}
 {coverage}
 <div class="deal-layout" id="deal-list" tabindex="-1">
 <aside id="deal-index" tabindex="-1"><nav aria-label="Deals in this edition">
@@ -193,17 +198,28 @@ def brief(issue, previous, editions=None):
 A research environment such as <a href="https://developers.openai.com/blog/rosalind-workbench">OpenAI’s Rosalind Workbench</a> can connect documents, analyses and their provenance.</p>
 <p>Announcement dates follow each issuer. No molecule was designed or simulated for this brief. The independent <a href="/digital-biology/workspace/#rfd4">RFD4 runs</a> and <a href="/digital-biology/rbfe/">OpenMM study</a> illustrate the methods and their limits.</p>
 {collection_note}
-</section></div></div>'''
+</section></div></div>
+{context}'''
 
 
 def publish(editions, site, doc, save):
+    catalog_path = Path(__file__).resolve().parents[1] / "editorial/digital-biology/deal-funds.json"
+    funds = json.loads(catalog_path.read_text())["funds"] if catalog_path.exists() else None
+    context_folder = catalog_path.parent / "market-context"
+    contexts = [json.loads(path.read_text()) for path in sorted(context_folder.glob("*.json"))]
     # Date-specific pages never pull future deals into a past issue.
     for i, issue in enumerate(editions):
         day = issue["date"]
         older = editions[i+1:i+2]
         previous = (f'<a href="{BASE}{older[0]["date"]}/">Previous brief</a>' if older else "")
-        content = brief(issue, previous, editions)
+        frozen_context = deal_context.load_snapshot(issue, context_folder / "snapshots") if contexts else None
+        content = brief(issue, previous, editions, funds, contexts, frozen_context=frozen_context)
         page = doc(issue["headline"] + " · Daily deals", issue["summary"], BASE + day + "/", content, section="deals")
         save(site / "deals" / day / "index.html", page)
         if i == 0:
-            save(site / "deals/index.html", doc(issue["headline"] + " · Daily BD & VC deals", issue["summary"], BASE, content, section="deals"))
+            # Current context can advance on a quiet transaction day. Dated briefs remain historical snapshots.
+            latest_cutoff = max([issue["date"], *[row["through"] for row in contexts]])
+            latest_content = brief(issue, previous, editions, funds, contexts, latest_cutoff)
+            save(site / "deals/index.html", doc(issue["headline"] + " · Daily BD & VC deals", issue["summary"], BASE, latest_content, section="deals"))
+    if contexts:
+        deal_context.publish(contexts, site, doc, save, editions)

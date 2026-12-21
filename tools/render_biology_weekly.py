@@ -8,6 +8,7 @@ from urllib.parse import urlsplit
 
 import biology_deals
 import deal_framework
+import technology_watch
 from illustrated_course import chapter_image, gallery_styles
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -48,6 +49,28 @@ def timetag(day):
 
 
 def validate(catalog, issues):
+    def optional_date(value, field):
+        if value is None:
+            return None
+        if not isinstance(value, str):
+            raise ValueError(f"{field} must be an ISO date or null")
+        try:
+            return date.fromisoformat(value)
+        except ValueError as error:
+            raise ValueError(f"{field} must be an ISO date or null") from error
+
+    def check_observation_dates(row, source_date, reviewed, context):
+        if source_date is not None and reviewed is not None and source_date > reviewed:
+            raise ValueError(f"{context}: source date is after the issue check")
+        for field in ("checked_on", "discovered_on"):
+            observed = optional_date(row.get(field), f"{context} {field}")
+            if observed is None:
+                continue
+            if source_date is not None and observed < source_date:
+                raise ValueError(f"{context}: {field} is before the source date")
+            if reviewed is not None and observed > reviewed:
+                raise ValueError(f"{context}: {field} is after the issue check")
+
     if list(catalog) != list(TRACKS):
         raise ValueError("Expected the three editorial tracks in reading order")
     all_sources = set()
@@ -77,6 +100,7 @@ def validate(catalog, issues):
         start = date.fromisoformat(issue["week"])
         cutoff = date.fromisoformat(issue["through"])
         coverage_from = date.fromisoformat(issue["coverage_from"])
+        reviewed = optional_date(issue.get("checked_on"), "Issue checked_on")
         if start.weekday() != 0 or not 0 <= (cutoff-start).days <= 6 or start in weeks:
             raise ValueError("Invalid or duplicate weekly edition date")
         if coverage_from > cutoff:
@@ -98,25 +122,39 @@ def validate(catalog, issues):
                 link(ref["url"], ref["label"])
                 if not ref["label"].strip() or ref["url"].rstrip("/") in landing_pages:
                     raise ValueError(f"{name}: cite a specific article or record")
-                if not coverage_from <= date.fromisoformat(ref["date"]) <= cutoff:
+                source_date = date.fromisoformat(ref["date"])
+                if not coverage_from <= source_date <= cutoff:
                     raise ValueError(f"{name}: highlight citation outside this issue")
+                check_observation_dates(ref, source_date, reviewed, f"{name} highlight citation")
         citations = set()
         for name, rows in issue["items"].items():
             for row in rows:
                 if not row["source_id"] or not row["publisher"] or not row["title"] or not row["summary"]:
                     raise ValueError(f"{name}: incomplete story")
-                if not coverage_from <= date.fromisoformat(row["date"]) <= cutoff or not row["references"]:
+                source_date = date.fromisoformat(row["date"])
+                if not coverage_from <= source_date <= cutoff or not row["references"]:
                     raise ValueError(f"{name}: unreferenced story or date outside this edition")
+                check_observation_dates(row, source_date, reviewed, f"{name} story")
                 for ref in row["references"]:
                     link(ref["url"], ref["label"])
                 first = row["references"][0]["url"]
                 if first in citations:
                     raise ValueError(f"Duplicate lead reference: {first}")
                 citations.add(first)
+        for metric in issue.get("technical_metrics", []):
+            source_date = optional_date(metric.get("source_date"), "Technical metric source_date")
+            if source_date is not None and source_date > cutoff:
+                raise ValueError("Technical metric source date is after the issue coverage")
+            check_observation_dates(metric, source_date, reviewed, "Technical metric")
+        for row in issue.get("prior_background", []):
+            source_date = optional_date(row.get("date"), "Prior background date")
+            if source_date is None or source_date >= coverage_from:
+                raise ValueError("Prior background source date must precede the coverage window")
+            check_observation_dates(row, source_date, reviewed, "Prior background")
 
 
 def header(section):
-    links = [("weekly", BASE+"#weekly", "Weekly"), ("deals", BASE+"deals/", "Deals"),
+    links = [("weekly", BASE+"#weekly", "Technology"), ("deals", BASE+"deals/", "Deals"),
              ("workspace", BASE+"workspace/", "Workspace"), ("courses", BASE+"courses/", "Courses")]
     active = ' aria-current="page"'
     nav = "".join(f'<a href="{path}"{active if section == key else ""}>{name}</a>'
@@ -138,6 +176,12 @@ def doc(title, desc, canonical, body, section="weekly"):
           "weekly": ["weekly.js"], "deals": ["deals-archive.js"]}[section]
     if canonical == deal_framework.BASE:
         css = [*css, "deal-framework.css"]
+    elif section == "deals":
+        css = [*css, "deal-map.css", "deal-context.css"]
+        js = [*js, "deal-map.js", "deal-context.js"]
+    elif section == "weekly":
+        css = [*css, "technology-watch.css"]
+        js = [*js, "technology-watch.js"]
     assets = "\n".join([f'<link rel="stylesheet" href="{BASE}{name}?v={stamp(SITE/name)}">' for name in css]
                        + [f'<script defer src="{BASE}{name}?v={stamp(SITE/name)}"></script>' for name in js])
     if canonical in (BASE, BASE+"courses/"):
@@ -242,7 +286,7 @@ def illustrated_feature():
     return course_gallery(True) + f'''
 <div class="learning-connections"><a href="{BASE}courses/">Today’s focused lesson <span aria-hidden="true">→</span></a>
 <a href="{BASE}deals/">Apply the course to daily BD &amp; VC deals <span aria-hidden="true">→</span></a>
-<a href="#weekly">Read the weekly briefing <span aria-hidden="true">↓</span></a></div>'''
+<a href="#weekly">Read the technology briefing <span aria-hidden="true">↓</span></a></div>'''
 
 
 def render_issue(issue, current, previous=None):
@@ -252,8 +296,8 @@ def render_issue(issue, current, previous=None):
         interval = f"{first.strftime('%B')} {first.day}–{last.day}, {last.year}"
     else:
         interval = f"{label(issue['coverage_from'], first.year != last.year)} – {label(issue['through'])}"
-    title = "Digital Biology Weekly"
-    beats = [key for key in TRACKS if issue["items"][key]]
+    title = "Digital Biology · Technology"
+    beats = [key for key in ("aidd",) if issue["items"][key]]
     columns = "\n".join(column(key, issue["highlights"][key], issue["items"][key]) for key in beats)
     short = {"aidd": "AI discovery", "pipeline": "Pipelines", "investment": "Investment"}
     jumps = "".join(f'<a href="#{key}"><span aria-hidden="true">{n:02d}</span>{short[key]}</a>'
@@ -265,19 +309,31 @@ def render_issue(issue, current, previous=None):
     date_text = (f'<a class="date" href="{permalink}" rel="bookmark" aria-label="Permanent link for {interval}">{interval}</a>'
                  if current else f'<span class="date">{interval}</span>')
     heading = "h2" if current else "h1"
+    tracker = technology_watch.render(read(DATA / "technology-watchlist.json")) if current else ""
+    metrics = technology_watch.render_metrics(issue.get("technical_metrics", [])) if issue.get("technical_metrics") else ""
+    evidence_link = '<a href="#technology-evidence">Evidence in numbers</a>' if metrics else ''
+    background = ('<section class="technology-background" aria-labelledby="background-title"><h2 id="background-title">Earlier evidence revisited</h2><p class="weekly-market-link">Original dates are retained; these are background findings, not new announcements in this issue.</p>' + ''.join(story(row) for row in issue.get("prior_background", [])) + '</section>') if issue.get("prior_background") else ''
+    technical_dek = issue.get("technology_dek", issue["highlights"].get("aidd", {}).get("summary", "Technical research and reproducibility updates."))
+    archive_context = BASE + "deals/context/" + week + "/"
+    context_link = (archive_context if (DATA / "market-context" / (week + ".json")).exists() else BASE + "deals/")
     body = f'''{illustrated_feature() if current else ""}<div id="weekly">
 <header class="edition">
-<div>{date_text}<{heading}>Weekly briefing</{heading}></div>
-<p class="dek">{e(issue["dek"])}</p></header>
+<div>{date_text}<{heading}>Technology</{heading}><p class="weekly-cadence">Daily research briefing · Archived by week</p></div>
+<p class="dek">{e(technical_dek)}</p></header>
+<p class="weekly-market-link">Clinical and capital research now lives in <a href="{context_link}">Deals →</a></p>
+<nav class="weekly-sections" aria-label="Technology briefing">{evidence_link}<a href="#aidd">Research notes</a><a href="{'' if current else BASE}#technology-watch">Research watch</a></nav>
+{metrics}
 {jump_nav}
 <div class="tracks" id="sources">{columns}</div>
+{background}
+{tracker}
 {older}</div>
 <dialog id="search" aria-labelledby="search-title">
 <form method="dialog"><label id="search-title" for="query">Search this issue</label><button aria-label="Close search">×</button></form>
 <input type="search" id="query" autocomplete="off" autofocus>
 <p role="status"></p><div class="matches"></div></dialog>'''
     return doc("Digital Biology · Illustrated course, research and deals" if current else f'{title} · {label(week)}',
-               'Explore three interactive courses on gene expression and drug action, receptor signaling, and the economics of machine learning in drug research.' if current else issue["dek"],
+               'Interactive courses and a daily-updated technology briefing on structure prediction, protein design, simulation, scientific agents, antibody developability and laboratory automation.' if current else technical_dek,
                BASE if current else permalink,body)
 
 

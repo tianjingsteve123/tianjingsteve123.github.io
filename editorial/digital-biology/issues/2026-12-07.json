@@ -225,5 +225,6 @@
         }
       ]
     }
-  }
+  },
+  "technology_dek": "In Google DeepMind’s tests, AlphaFold Kinome typically ranked a known kinase among the top 12 candidates, compared with the top 33 in peptide screens. OpenAI and Ligo Biosciences tested a different skill: on three standard cryo-EM specimens, GPT‑6.2 Astra came within 0.1 Å of the deposited map resolution."
 }

@@ -1,0 +1,230 @@
+{
+  "week": "2026-12-21",
+  "coverage_from": "2026-12-17",
+  "through": "2026-12-21",
+  "dek": "A CUDA graph fix, an explicit scoring denominator, and two new protein-design studies show why reproducibility depends on the exact run, test set and biological endpoint.",
+  "technology_dek": "A CUDA graph fix, a transparent scoring denominator and two protein-design studies sharpen the evidence behind model results. Lila’s new workcell report applies the same scrutiny to physical experiments, simulated optimization and remaining human work.",
+  "items": {
+    "aidd": [
+      {
+        "source_id": "colabfold-cuda",
+        "publisher": "ColabFold-CUDA maintainers",
+        "date": "2026-12-21",
+        "evidence_type": "Source-code change; maintainer-reported failure",
+        "title": "A weight conversion can first appear during graph capture",
+        "summary": "Commit c820358 changes the K-major weight-conversion path used by the sm_100 pair-track implementation. Under memory pressure, block sizes can change between passes, so graph capture may encounter a weight that has not yet been converted. The previous path then performed a blocking host copy and allocation inside capture. The patch detects capture, uses a separate nonblocking stream for the copies, waits for completion and temporarily relaxes the thread's capture mode. The commit cites a related Hopper-branch failure for Boltz-2 on 9g2g with --memory=14; it does not establish a speedup or a regression pass across GPU architectures. The UTC commit time is December 20, 22:13, or December 21, 06:13 in Shanghai. Independent GPU testing remains open.",
+        "references": [
+          {
+            "label": "Exact commit · change and failure context",
+            "url": "https://github.com/sokrypton/colabfold-cuda/commit/c820358ccbe137e3abc75a4e3f3710c140a668a7"
+          }
+        ]
+      },
+      {
+        "source_id": "colabfold-cuda",
+        "publisher": "ColabFold-CUDA maintainers",
+        "date": "2026-12-20",
+        "evidence_type": "Benchmark harness and developer-reported baseline",
+        "title": "150 completed targets still need a scoring denominator",
+        "summary": "The new harness draws a fixed, task-stratified 150-target subset from FoldBench's 1,522 assemblies and scores each target's top-ranked sample with FoldBench's evaluation code. The maintainer reports that Protenix-2 completed all 150 targets in 55.5 minutes on an A100 40 GB, using seed 42, ten recycles, five samples and 200 steps. Yet only 25 of 27 antibody–antigen interfaces could be scored; 56% of those passed. Five interfaces across three tasks were unscorable even when the experimental structure was supplied in the form an AF3-family model writes. The harness reports those separately from a model's failure to finish. Its lists and code are public, but the 656 MB of searched inputs are not checked in. One seed and separate ColabFold alignments also prevent a direct comparison with the five-seed FoldBench leaderboard. An earlier OpenADMET result illustrates a related problem: its November 5 final structure ranking changed both test coverage and participant eligibility, so rank movement cannot be assigned to either change alone.",
+        "references": [
+          {
+            "label": "December 20 harness · exact commit",
+            "url": "https://github.com/sokrypton/colabfold-cuda/commit/f8b69b5d335a4274649c045e21068398e0413ab3"
+          },
+          {
+            "label": "Pinned README · baseline and coverage",
+            "url": "https://github.com/sokrypton/colabfold-cuda/blob/f8b69b5d335a4274649c045e21068398e0413ab3/bench/foldbench/README.md"
+          },
+          {
+            "label": "OpenADMET · November 5 background",
+            "url": "https://openadmet.ghost.io/take-me-heme-binding-modes-wrapping-up-the-cyp-inhibition-challenge/"
+          }
+        ]
+      },
+      {
+        "source_id": "latent-labs",
+        "publisher": "Latent Labs",
+        "date": "2026-12-17",
+        "evidence_type": "Developer preprint with in-vitro experiments",
+        "title": "A bispecific needs both binding sites to remain accessible",
+        "summary": "Latent-X3's December 17 preprint tests independently designed binding regions after assembly into intact bispecifics. Across six target pairs and three formats, 40 of 52 constructs produced affinity fits for both intended targets: 14 of 16 knobs-into-holes antibodies, all 16 arm-swap bispecifics and 10 of 20 IgG–scFv fusions. In sequential-binding BLI, 37 of those 40 produced a second-antigen response in both orders of antigen addition; three did so in one order. Testing both orders exposes accessibility problems that separate binding measurements can miss. These developer experiments support joint engagement in the tested constructs. They do not establish functional synergy, in-vivo efficacy or an independent success rate across target pairs. The paper points to hosted model access; no local model run or independent experimental reproduction was performed for this brief.",
+        "references": [
+          {
+            "label": "Latent-X3 v1 · Section 2.3, Figure 3 and Supplement S4",
+            "url": "https://arxiv.org/html/2612.28900v1"
+          }
+        ]
+      },
+      {
+        "source_id": "complexmpnn",
+        "publisher": "ComplexMPNN authors",
+        "date": "2026-12-17",
+        "evidence_type": "Preprint; selected computational comparison",
+        "title": "ComplexMPNN's RMSD gain depends on the selected complexes",
+        "summary": "ComplexMPNN designs protein sequences with nucleic-acid partners held fixed. On the full LigandMPNN benchmark, the methods had similar AlphaFold 3 refolding RMSD. After selecting complexes whose native-sequence AlphaFold 3 predictions had ipTM at least 0.6, median RMSD was 1.05 Å for ComplexMPNN and 1.44 Å for LigandMPNN. That conditional gain should remain attached to its selection rule. FineBio-Inv contains 145,494 structures: 129,524 for training, 11,272 for validation and 4,698 for testing. Its split combines a January 1, 2022 deposition cutoff with sequence-homology filtering. Public code documents a released checkpoint, test environment and input/output conventions, giving an independent run a concrete starting point. The reported RMSD measures structural agreement after computational refolding; it is not an experimental binding-affinity measurement. This brief inspected the paper and repository documentation but did not run the model or verify every dataset artifact.",
+        "references": [
+          {
+            "label": "ComplexMPNN v1 · Figure 3 and Methods 4.1",
+            "url": "https://arxiv.org/html/2612.27676v1"
+          },
+          {
+            "label": "Author repository · environment and checkpoint documentation",
+            "url": "https://github.com/OpenRaiser/ComplexMPNN"
+          }
+        ]
+      },
+      {
+        "source_id": "lila-sciences",
+        "publisher": "Lila Sciences",
+        "date": "2026-12-18",
+        "evidence_type": "Vendor technical reports; physical campaign and simulated comparison",
+        "title": "Lila’s experimental loop has measurable output—and visible boundaries",
+        "summary": "Lila’s December 18 reports describe a robotic quantum-dot workcell that completed 29,000 physical experiments over nine months, approximately 200 per operating day. Humans set the objectives and bounds, stocked reagents and reviewed conclusions; robotics handled synthesis and optical instruments supplied measurements for subsequent experiment selection. This is a concrete software/hardware co-design example, with boundaries still visible. A digital-twin comparison matched a direct-proposal model’s final performance with 58% of its experiments; that comparison was simulated, with prospective wet-lab validation still ahead. The companion report’s 96-well cycle takes about 90 minutes, while more than 1,500 syntheses per day is an extrapolation to continuous operation being pursued. About US$2 per experiment covers reagents and consumables, not equipment, labor or compute. Stability feedback was not yet fully closed into the next autonomous campaign. These materials results help assess workcell design, but do not establish biological assay performance or therapeutic discovery gains. A reproducible comparison would need the runnable controller, experiment data, matched baselines, failures, intervention time and full elapsed cost.",
+        "references": [
+          {
+            "label": "Lila · AI NanoScientist technical report · December 18, 2026",
+            "url": "https://www.lila.ai/news/building-the-ai-nanoscientist"
+          },
+          {
+            "label": "Lila · physical-to-digital learning loop · December 18, 2026",
+            "url": "https://www.lila.ai/news/how-lilas-ai-learns-to-design-quantum-dots"
+          }
+        ]
+      }
+    ],
+    "pipeline": [],
+    "investment": []
+  },
+  "highlights": {
+    "aidd": {
+      "title": "What counts as a result?",
+      "summary": "ColabFold-CUDA's new harness reports that Protenix-2 finished all 150 selected targets, then separates successful predictions from interfaces its scorer could not evaluate. Latent-X3 takes a different step: it tests whether intact bispecific constructs can engage both antigens after their binding regions are combined.",
+      "takeaway": "Keep the evidence attached to the claim. A run that finishes still needs coverage and accuracy checks. A dual-binding construct still needs evidence for the intended biological effect. ComplexMPNN adds a third lesson: preserve the test-set filter when reporting an improvement, because its lower RMSD appears in a selected subset while the full comparator set has similar RMSD.",
+      "references": [
+        {
+          "date": "2026-12-20",
+          "label": "FoldBench subset harness",
+          "url": "https://github.com/sokrypton/colabfold-cuda/commit/f8b69b5d335a4274649c045e21068398e0413ab3"
+        },
+        {
+          "date": "2026-12-17",
+          "label": "Latent-X3",
+          "url": "https://arxiv.org/html/2612.28900v1"
+        },
+        {
+          "date": "2026-12-17",
+          "label": "ComplexMPNN",
+          "url": "https://arxiv.org/html/2612.27676v1"
+        }
+      ]
+    }
+  },
+  "prior_background": [
+    {
+      "source_id": "openadmet",
+      "publisher": "OpenADMET challenge organizers",
+      "date": "2026-11-05",
+      "discovered_on": "2026-12-21",
+      "evidence_type": "Organizer's final benchmark report; historical background",
+      "title": "CYP3A4 rankings changed as the evaluation population changed",
+      "summary": "The final structure track used 20 cryo-EM protein–ligand complexes, versus ten on the live leaderboard. Only five of the live top-ten entries remained in the final top ten. Final eligibility also required valid model reports and Hugging Face usernames and excluded disallowed multiple-account entries. Because the evaluation set and eligible entries changed together, the ranking shift cannot be attributed to test-set expansion alone. The organizer links the unblinded dataset for post-hoc analysis. This is a November 5 result backfilled on December 21, not a new event in the December 17–21 monitoring interval.",
+      "references": [
+        {
+          "label": "Organizer report · published November 5",
+          "url": "https://openadmet.ghost.io/take-me-heme-binding-modes-wrapping-up-the-cyp-inhibition-challenge/"
+        }
+      ]
+    },
+    {
+      "source_id": "opentrons",
+      "publisher": "Opentrons maintainers",
+      "date": "2026-12-14",
+      "discovered_on": "2026-12-22",
+      "evidence_type": "Versioned release and module documentation; earlier evidence",
+      "title": "Opentrons ties software completion to physical pressure state",
+      "summary": "Robot-stack v10.2.0 was published December 14 at 18:57 UTC, or December 15 at 02:57 in Shanghai. It reports vacuum pressure from sensor B rather than averaging sensors, gates setup completion on target pressure, publishes engine state from a background task and improves recovery from tip-pickup and residual-vacuum states. The documented Vacuum Module workflow links pressure feedback, background tasks and synchronized gripper movement; spacer placement and removal remain manual. These changes make instrument state and software orchestration more inspectable. The release does not disclose a measured gain in valid biological results per hour or total assay cost. Protocol/API review is possible from the pinned source and documentation; no robot or wet-lab protocol was run for this report. This is an earlier release reviewed on December 22, outside the December 17–21 news interval.",
+      "references": [
+        {
+          "label": "Opentrons · robot stack v10.2.0 release · December 14 UTC",
+          "url": "https://github.com/Opentrons/opentrons/releases/tag/v10.2.0"
+        },
+        {
+          "label": "Opentrons · Vacuum Module API and hardware constraints",
+          "url": "https://docs.opentrons.com/python-api/modules/vacuum/"
+        }
+      ]
+    }
+  ],
+  "checked_on": "2026-12-22",
+  "technical_metrics": [
+    {
+      "id": "latent-x3-binding",
+      "title": "From constructs to binding in both orders",
+      "unit": "Constructs",
+      "kind": "funnel",
+      "series": [
+        {
+          "label": "Constructs tested",
+          "value": 52
+        },
+        {
+          "label": "Affinity fits for both targets",
+          "value": 40
+        },
+        {
+          "label": "Second binding response in both orders",
+          "value": 37
+        }
+      ],
+      "max_value": 52,
+      "conditions": "52 constructs across six target pairs and three formats. Sequential BLI was evaluated for the 40 with dual-target fits: 37 responded in both antigen-addition orders and three in one order. These are nested stages of this experiment, not a field-wide success rate.",
+      "evidence": "Developer in-vitro experiments. Joint engagement does not establish functional synergy, in-vivo efficacy or independent replication.",
+      "url": "https://arxiv.org/html/2612.28900v1",
+      "source_date": "2026-12-17",
+      "checked_on": "2026-12-22"
+    },
+    {
+      "id": "foldbench-coverage",
+      "title": "Completing a run does not guarantee a score",
+      "unit": "Antibody–antigen interfaces",
+      "series": [
+        {
+          "label": "Interfaces in the subset",
+          "value": 27
+        },
+        {
+          "label": "Interfaces that could be scored",
+          "value": 25
+        }
+      ],
+      "max_value": 27,
+      "conditions": "The maintainer reports 150/150 targets completed, but only 25/27 antibody–antigen interfaces were scorable. The reported 56% success uses those 25 as its denominator. A100 40 GB; Protenix-2; one seed, ten recycles, five samples, 200 steps.",
+      "evidence": "Developer-reported baseline, not an independent rerun. Single-seed results and separate ColabFold MSAs are not directly comparable with the full five-seed FoldBench leaderboard.",
+      "url": "https://github.com/sokrypton/colabfold-cuda/blob/f8b69b5d335a4274649c045e21068398e0413ab3/bench/foldbench/README.md",
+      "source_date": "2026-12-20",
+      "checked_on": "2026-12-22"
+    },
+    {
+      "id": "complexmpnn-selected",
+      "title": "A lower RMSD within a selected subset",
+      "unit": "Median RMSD (Å; lower is better)",
+      "series": [
+        {
+          "label": "LigandMPNN",
+          "value": 1.44
+        },
+        {
+          "label": "ComplexMPNN",
+          "value": 1.05
+        }
+      ],
+      "max_value": 1.6,
+      "conditions": "Only complexes whose native-sequence AlphaFold 3 predictions had ipTM ≥ 0.6 enter this comparison. The full LigandMPNN benchmark had similar RMSD. Partners are fixed nucleic acids; scores come from computational refolding.",
+      "evidence": "Author-reported computational result. It is not a measured binding-affinity improvement or an independent reproduction.",
+      "url": "https://arxiv.org/html/2612.27676v1",
+      "source_date": "2026-12-17",
+      "checked_on": "2026-12-22"
+    }
+  ]
+}
