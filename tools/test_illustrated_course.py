@@ -9,6 +9,22 @@ import unittest
 from unittest.mock import patch
 
 import illustrated_course as course
+import render_biology_weekly as weekly
+
+
+class AtlasHomepageTests(unittest.TestCase):
+    def test_current_issue_features_the_atlas_before_the_briefing(self):
+        issue = weekly.read(max((weekly.DATA / "issues").glob("*.json")))
+        page = weekly.render_issue(issue, True)
+        feature, briefing = page.split('<div id="weekly">', 1)
+        url = '/digital-biology/course/central-dogma/'
+        self.assertIn(f'<a class="btn" href="{url}">', feature)
+        self.assertIn(f'href="{url}#network/protein"', feature)
+        self.assertIn(f'href="{url}#structure/4-66"', feature)
+        for slug in ('receptor-ligand', 'techbio-economics'):
+            self.assertIn(f'href="/digital-biology/course/{slug}/"', feature)
+        self.assertIn('Weekly briefing', briefing)
+        self.assertNotIn('id="molecular-atlas"', weekly.render_issue(issue, False))
 
 
 class IllustratedCoursePublicationTests(unittest.TestCase):

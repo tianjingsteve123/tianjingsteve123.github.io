@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "editorial/digital-biology"
 SITE = ROOT / "site/digital-biology"
 BASE = "/digital-biology/"
+ATLAS = BASE + "course/central-dogma/"
 ORIGIN = "https://tianjingsteve123.github.io"
 TRACKS = {"aidd": "AI drug discovery", "pipeline": "Drug pipelines", "investment": "Biotech investment"}
 
@@ -191,18 +192,17 @@ def column(key, lead, rows):
 
 
 def illustrated_feature():
-    course = read(DATA / "illustrated-course.json")
-    return f'''<section class="illustrated-feature" aria-labelledby="illustrated-title">
-<div class="illustrated-intro"><p class="course-kicker">The illustrated Digital Biology course</p>
-<h1 id="illustrated-title">From molecules<br>to decisions.</h1>
-<p class="illustrated-dek">Follow receptor binding into signaling and biological response. Then connect the evidence to molecular design, ML systems and capital allocation.</p>
-<div class="illustrated-actions"><a class="btn" href="{BASE}course/receptor-ligand/">Start with receptor biology <span aria-hidden="true">→</span></a>
-<a class="illustrated-secondary" href="{BASE}course/techbio-economics/">Study ML &amp; economics <span aria-hidden="true">↗</span></a></div>
-<p class="illustrated-detail">{course["section_count"]} illustrated sections · Interactive models · Worked examples</p>
-</div><figure class="illustrated-preview">
-<img src="{BASE}course/recognition-preview.svg?v={stamp(SITE/'course/recognition-preview.svg')}" width="320" height="300" alt="Schematic ligand approaching a receptor pocket in water, showing orientation and solvent as parts of molecular recognition.">
-<figcaption><span>Binding</span><b aria-hidden="true">→</b><span>Signaling</span><b aria-hidden="true">→</b><span>Response</span></figcaption>
-</figure></section>
+    return f'''<section class="illustrated-feature" id="molecular-atlas" aria-labelledby="illustrated-title">
+<div class="illustrated-intro"><p class="course-kicker">Featured course · Molecular atlas</p>
+<h1 id="illustrated-title"><a href="{ATLAS}" style="color:inherit;text-decoration:none">From DNA<br>to drug action</a></h1>
+<p class="illustrated-dek">Trace the path from DNA to RNA to protein. Change a codon, explore a folded protein in 3D and see how drugs act on cells.</p>
+<div class="illustrated-actions"><a class="btn" href="{ATLAS}">Open the atlas <span aria-hidden="true">→</span></a>
+<a class="illustrated-secondary" href="{ATLAS}#network/protein">Component network <span aria-hidden="true">↗</span></a></div>
+<p class="illustrated-detail">See also &nbsp; <a href="{BASE}course/receptor-ligand/">Receptor biology</a> &nbsp;·&nbsp; <a href="{BASE}course/techbio-economics/">ML &amp; economics</a></p>
+</div><a href="{ATLAS}#structure/4-66"><figure class="illustrated-preview">
+<img src="{BASE}atlas-preview.svg?v={stamp(SITE/'atlas-preview.svg')}" width="440" height="342" alt="Ubiquitin, PDB 1UBQ. The alpha carbons of Phe4 and Thr66 are 4.52 angstroms apart.">
+<figcaption><span>Rotate the protein in 3D ↗</span></figcaption>
+</figure></a></section>
 <div class="learning-connections"><a href="{BASE}courses/">Today’s focused lesson <span aria-hidden="true">→</span></a>
 <a href="{BASE}deals/">Apply the course to daily BD &amp; VC deals <span aria-hidden="true">→</span></a>
 <a href="#weekly">Read the weekly briefing <span aria-hidden="true">↓</span></a></div>'''
@@ -256,7 +256,7 @@ def render_issue(issue, current, previous=None):
 <input type="search" id="query" autocomplete="off" autofocus>
 <p role="status"></p><div class="matches"></div></dialog>'''
     return doc("Digital Biology · Illustrated course, research and deals" if current else f'{title} · {label(week)}',
-               f'Explore receptor biology, molecular design and ML-system economics through {read(DATA/"illustrated-course.json")["section_count"]} illustrated sections, then apply the ideas to daily BD and VC deals.' if current else issue["dek"],
+               'Explore From DNA to drug action, an interactive molecular atlas. Follow gene expression, inspect protein structures and connect drug mechanisms to computational models.' if current else issue["dek"],
                BASE if current else permalink,body)
 
 
