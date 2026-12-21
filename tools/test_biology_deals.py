@@ -1,5 +1,6 @@
 """Guard the distinction between venture rounds, deal terms and course analysis."""
 from copy import deepcopy
+from html.parser import HTMLParser
 import json
 from pathlib import Path
 import tempfile
@@ -8,6 +9,19 @@ import unittest
 import biology_deals as deals
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+class Elements(HTMLParser):
+    def __init__(self, markup):
+        super().__init__()
+        self.tags = []
+        self.feed(markup)
+
+    def handle_starttag(self, tag, attrs):
+        self.tags.append((tag, dict(attrs)))
+
+    def attributes(self, tag):
+        return [attrs for name, attrs in self.tags if name == tag]
 
 
 class DealEvidenceTests(unittest.TestCase):
@@ -59,6 +73,51 @@ class DealEvidenceTests(unittest.TestCase):
         self.assertNotIn('terray-series-c', rendered)
         self.assertNotIn('airfield-series-a', rendered)
         self.assertNotIn('course-reading', rendered)
+
+    def test_every_published_page_has_complete_archive_and_correct_neighbors(self):
+        editions = deals.load_deals(ROOT / 'editorial/digital-biology/deals')
+        days = [issue['date'] for issue in editions]
+        self.assertTrue(set(f'2026-12-{day}' for day in range(17, 22)).issubset(days))
+        pages = {}
+        deals.publish(editions, Path('site'),
+                      lambda title, desc, canonical, content, **kwargs: content,
+                      lambda path, content: pages.__setitem__(str(path), content))
+        self.assertEqual(pages['site/deals/index.html'], pages[f'site/deals/{days[0]}/index.html'])
+        for index, issue in enumerate(editions):
+            rendered = pages[f'site/deals/{issue["date"]}/index.html']
+            markup = Elements(rendered)
+            options = markup.attributes('option')
+            self.assertEqual([option['value'] for option in options],
+                             [f'{deals.BASE}{day}/' for day in days])
+            self.assertEqual([option['value'] for option in options if 'selected' in option],
+                             [f'{deals.BASE}{issue["date"]}/'])
+            anchors = markup.attributes('a')
+            hrefs = {anchor['href'] for anchor in anchors}
+            # Real links keep the entire archive reachable without JavaScript.
+            self.assertTrue({option['value'] for option in options}.issubset(hrefs))
+            self.assertIn(deals.BASE, hrefs)
+            self.assertIn(deals.BASE + 'framework/', hrefs)
+            self.assertEqual([anchor['href'] for anchor in anchors if anchor.get('aria-current') == 'page'],
+                             [f'{deals.BASE}{issue["date"]}/'])
+            for relation, neighbor in [('prev', index + 1), ('next', index - 1)]:
+                expected = [f'{deals.BASE}{days[neighbor]}/'] if 0 <= neighbor < len(days) else []
+                self.assertEqual([anchor['href'] for anchor in anchors if anchor.get('rel') == relation], expected)
+            self.assertEqual({article['id'] for article in markup.attributes('article')},
+                             {row['id'] for row in issue['cases']})
+            self.assertLess(rendered.index('class="deal-archive"'), rendered.index('id="deal-list"'))
+
+    def test_archive_uses_only_valid_dates_and_keeps_editorial_text_escaped(self):
+        issue = deepcopy(self.latest)
+        issue['headline'] = '<img src=x onerror="alert(1)">'
+        other = {'date': '2026-12-21', 'headline': 'FUTURE PRIVATE HEADLINE', 'cases': []}
+        rendered = deals.brief(issue, '', [issue, other])
+        self.assertIn('&lt;img src=x onerror=&quot;alert(1)&quot;&gt;', rendered)
+        self.assertNotIn('<img src=x', rendered)
+        self.assertNotIn(other['headline'], rendered)
+        self.assertIn('for="deal-edition-date"', rendered)
+        self.assertIn('type="submit">Open brief', rendered)
+        with self.assertRaises(ValueError):
+            deals.brief(issue, '', [{'date': '2026-12-21" onfocus="alert(1)'}])
 
 
 if __name__ == '__main__':

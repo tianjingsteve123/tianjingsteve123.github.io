@@ -7,6 +7,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 import biology_deals
+import deal_framework
 from illustrated_course import chapter_image, gallery_styles
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -134,7 +135,9 @@ def doc(title, desc, canonical, body, section="weekly"):
     css = {"courses": ["course-bridge.css", "weekly.css"], "weekly": ["weekly.css"],
            "deals": ["weekly.css", "deals.css"]}[section]
     js = {"courses": ["course-bridge.js", "courses.js"],
-          "weekly": ["weekly.js"], "deals": []}[section]
+          "weekly": ["weekly.js"], "deals": ["deals-archive.js"]}[section]
+    if canonical == deal_framework.BASE:
+        css = [*css, "deal-framework.css"]
     assets = "\n".join([f'<link rel="stylesheet" href="{BASE}{name}?v={stamp(SITE/name)}">' for name in css]
                        + [f'<script defer src="{BASE}{name}?v={stamp(SITE/name)}"></script>' for name in js])
     if canonical in (BASE, BASE+"courses/"):
@@ -314,6 +317,7 @@ def main():
     validate(catalog, issues)
     daily = biology_deals.load_deals(DATA / "deals")
     biology_deals.publish(daily, SITE, doc, save)
+    deal_framework.publish(DATA, SITE, doc, save)
     save(SITE/"courses/index.html", courses())
     for i, issue in enumerate(issues):
         previous = issues[i+1] if i+1 < len(issues) else None

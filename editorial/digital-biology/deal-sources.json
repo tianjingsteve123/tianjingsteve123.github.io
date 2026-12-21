@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "reviewed": "2026-12-22",
+  "timezone": "Asia/Shanghai",
+  "selection": "Endpoints plus five editorially selected peers for daily BD, M&A and VC monitoring; not a traffic ranking.",
+  "anchor": {
+    "id": "endpoints",
+    "name": "Endpoints News",
+    "url": "https://endpoints.news/",
+    "updates_urls": [
+      "https://endpoints.news/"
+    ],
+    "role": "Biopharma company strategy, transactions and clinical developments.",
+    "access": "Subscription and public material; original site returned HTTP 403 during the December 22 review. Do not infer full-article access from a headline.",
+    "last_access": "blocked-403",
+    "aliases": [
+      "https://endpts.com/"
+    ]
+  },
+  "peers": [
+    {
+      "id": "fierce-biotech",
+      "name": "Fierce Biotech",
+      "url": "https://www.fiercebiotech.com/",
+      "updates_urls": [
+        "https://www.fiercebiotech.com/"
+      ],
+      "role": "Fast transaction and R&D reporting; useful for candidate discovery and clinical context.",
+      "access": "Read public articles where available; HTTP 403 observed in this review.",
+      "last_access": "blocked-403"
+    },
+    {
+      "id": "biopharma-dive",
+      "name": "BioPharma Dive",
+      "url": "https://www.biopharmadive.com/",
+      "updates_urls": [
+        "https://www.biopharmadive.com/topic/deals/",
+        "https://www.biopharmadive.com/feeds/news/",
+        "https://www.biopharmadive.com/news/biotech-pharma-deals-merger-acquisitions-tracker/604262/",
+        "https://www.biopharmadive.com/news/china-biotech-drug-licensing-deals-pipeline/758283/"
+      ],
+      "role": "Accessible deal reporting and trackers for M&A, licensing and China-origin assets.",
+      "access": "Public homepage and deal links inspected. Tracker membership is not the entire transaction market.",
+      "last_access": "public-index-read"
+    },
+    {
+      "id": "biocentury",
+      "name": "BioCentury",
+      "url": "https://www.biocentury.com/",
+      "updates_urls": [
+        "https://www.biocentury.com/home"
+      ],
+      "role": "Strategy, financing, partnering and competitive-landscape analysis.",
+      "access": "Public index inspected; substantial analysis and data require a subscription. Do not depend on unavailable paid databases.",
+      "last_access": "public-index-read"
+    },
+    {
+      "id": "scrip",
+      "name": "Scrip / Citeline",
+      "url": "https://insights.citeline.com/scrip/",
+      "updates_urls": [
+        "https://insights.citeline.com/scrip/business/deals/",
+        "https://insights.citeline.com/scrip/business/deals/deal-watch/",
+        "https://insights.citeline.com/scrip/"
+      ],
+      "role": "Global transactions, regional industry context and Deal Watch.",
+      "access": "Public index inspected; full stories may require a subscription. Canonical site redirects from scrip.citeline.com.",
+      "last_access": "public-index-read",
+      "aliases": [
+        "https://scrip.citeline.com/"
+      ]
+    },
+    {
+      "id": "stat",
+      "name": "STAT",
+      "url": "https://www.statnews.com/",
+      "updates_urls": [
+        "https://www.statnews.com/category/biotech/",
+        "https://www.statnews.com/category/pharma/",
+        "https://www.statnews.com/"
+      ],
+      "role": "Biotech strategy, clinical interpretation, financing and critical reporting.",
+      "access": "Public homepage and category destinations inspected; distinguish public reporting from STAT+ content.",
+      "last_access": "public-index-read"
+    }
+  ],
+  "collection": {
+    "window": "Since last successful published cutoff; overlap the preceding 48 hours; date older backfills explicitly.",
+    "discovery": "Search each named publication and issuer aliases. Public search/news indexes are discovery only; open the underlying source before relying on it.",
+    "primary": "Company and investor announcements, SEC/HKEX/other exchange filings, regulators, specific trial records, original papers and patents.",
+    "access": "Record full, partial, metadata-only, blocked or failed per source. Do not bypass subscriptions or treat snippets as independently read reporting. Use an accessible primary disclosure and expose remaining gaps.",
+    "deduplication": "Normalize company and asset aliases; join parties, asset/round, rights, stage and original URL. A syndicated press release is the same source as its issuer.",
+    "coverage": "Search BD/M&A and VC separately and include material non-antibody/TechBio events. Six publications are a monitoring set, not evidence of exhaustive global coverage."
+  }
+}

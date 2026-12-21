@@ -1,5 +1,24 @@
 /* A separate reading column and a short index for the daily analysis. */
 .deal-dateline {display:flex;align-items:center;flex-wrap:wrap}
+.deal-archive{margin:1.25rem 0 1rem;padding:1rem 1.1rem;border:1px solid #c9dbd4;border-radius:.65rem;background:#f5faf7}
+.edition-picker{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem 1rem}
+.edition-picker[hidden]{display:none}
+.edition-picker label{font-weight:620;color:var(--ink);font-size:.95rem}
+.edition-controls{display:flex;align-items:stretch;gap:.5rem;flex-wrap:wrap;min-width:0}
+.edition-controls select,.edition-controls button{min-height:2.75rem;border:1px solid #90ada1;border-radius:.3rem;font:inherit;font-size:.95rem}
+.edition-controls select{min-width:0;max-width:100%;padding:.45rem 2rem .45rem .7rem;color:var(--ink);background:white}
+.edition-controls button{padding:.45rem .85rem;color:white;background:#205e4e;border-color:#205e4e;cursor:pointer}
+.edition-controls button:hover{background:#164b3d}
+.edition-adjacent{display:flex;flex-wrap:wrap;gap:.4rem 1.25rem;margin-top:.7rem;font-size:.9rem}
+.edition-adjacent a,.deal-framework-link{color:var(--leaf);text-underline-offset:3px}
+.edition-adjacent [aria-disabled]{color:var(--sub);opacity:.7}
+.edition-dates{margin-top:.75rem;font-size:.9rem}
+.edition-dates summary{cursor:pointer;color:var(--leaf);padding:.25rem 0;width:fit-content}
+.edition-dates ul{display:flex;flex-wrap:wrap;gap:.4rem .6rem;list-style:none;margin:.6rem 0 0;padding:0}
+.edition-dates a{display:block;padding:.4rem .6rem;border:1px solid var(--rule);border-radius:.25rem;text-underline-offset:3px}
+.edition-dates a[aria-current]{font-weight:650;background:#e0eee6;border-color:#90ada1}
+.deal-framework-link{display:inline-block;padding:.3rem 0;font-size:.95rem;font-weight:600}
+.edition-controls :focus-visible,.edition-dates :focus-visible,.edition-adjacent a:focus-visible,.deal-framework-link:focus-visible{outline:2px solid #205e4e;outline-offset:3px}
 .deal-label,#deal-index h2,.deal-dateline span,.deal-refs h3 {
   display:block;color:var(--leaf);font:600 .77rem/1.55 var(--mono);letter-spacing:.07em;text-transform:uppercase
 }
@@ -76,6 +95,11 @@
   #deal-index li a {padding:.42rem 0}
 }
 @media(max-width:45rem) {
+  .deal-archive{padding:.85rem;margin-top:1rem}
+  .edition-picker{display:block}
+  .edition-controls{margin-top:.5rem}
+  .edition-controls select{flex:1}
+  .edition-adjacent{gap:.4rem .8rem}
   .deal-lenses{grid-template-columns:minmax(0,1fr);gap:.9rem}
   .course-reading{padding:1.2rem 0}
   .deal-types{gap:.3rem 1rem}

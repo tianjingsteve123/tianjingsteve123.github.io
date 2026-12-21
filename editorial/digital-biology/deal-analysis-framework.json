@@ -1,0 +1,245 @@
+{
+  "version": 1,
+  "updated": "2026-12-22",
+  "title": "What is the buyer paying to learn?",
+  "subtitle": "A framework for reading daily BD and VC deals",
+  "summary": "A useful deal analysis connects the rights being transferred, the evidence behind a product and the next decision the capital can fund. A target pair, a headline price or a famous investor is only the start.",
+  "thesis": "We look for an identifiable asset, a credible reason for this buyer to own or fund it, and a test that could change the investment case. The same framework covers licensing, acquisitions and venture rounds; their economics remain distinct.",
+  "steps": [
+    {
+      "id": "rights",
+      "title": "Identify the asset and the rights",
+      "question": "What exactly changes hands, and what remains with someone else?",
+      "analysis": "Name the molecule or platform, aliases, modality, indication and development stage at signing. Map the seller, current owner, licensed territories, field of use, exclusivity, sublicensing, existing obligations and control over data and manufacturing. Distinguish an announced agreement from a completed acquisition.",
+      "gate": "A target combination is not a transferable product. An acquisition can include a team, several programs and a platform; a regional license can leave much of the commercial opportunity outside the deal.",
+      "fields": [
+        "terms",
+        "anatomy",
+        "references"
+      ]
+    },
+    {
+      "id": "economics",
+      "title": "Reconstruct the actual economic commitment",
+      "question": "How much is committed, what is conditional, and who pays to reach the next milestone?",
+      "analysis": "Separate upfront cash, fixed deferred payments, contingent development and sales milestones, royalties, profit sharing, equity investment and development-cost obligations. Compare rights, stage, asset count and currency before using another deal as a benchmark. Fixed future payments still have timing and contractual risk; contingent maxima are not cash received or present value.",
+      "gate": "For VC, report the specific round, new capital, closing status, disclosed valuation and intended use of proceeds. Investor names do not reveal dilution, runway or technical validation. Assess whether funded work can reach a decision before the next financing.",
+      "fields": [
+        "amount",
+        "terms",
+        "funding",
+        "course_lens.capital_question"
+      ]
+    },
+    {
+      "id": "buyer",
+      "title": "Explain why this buyer wants this asset now",
+      "question": "Which portfolio gap or development constraint does the transaction address?",
+      "analysis": "Test whether the buyer is adding a new indication, a combination partner, a differentiated mechanism, an engineering capability or control over future programs. Link the thesis to disclosed strategy and the buyer’s assets. Compare licensing with building internally, choosing a rival asset or delaying the decision.",
+      "gate": "A plausible strategic fit is an interpretation unless management or contract disclosures establish it. Do not infer a competitive auction, defensive motive or price premium from the deal size alone.",
+      "fields": [
+        "rationale",
+        "competition"
+      ]
+    },
+    {
+      "id": "biology",
+      "title": "Follow the evidence from binding to patient benefit",
+      "question": "Which step in the causal chain has actually been measured?",
+      "analysis": "Trace target engagement, cellular function, tissue exposure, dose and safety, then clinical outcomes. Keep a prediction, a binding assay, a patient-derived sample, an animal result and a patient outcome separate. Name the tested product: two monoclonal antibodies given together do not automatically validate a proposed bispecific. Cross-trial comparisons must account for differences in indication, treatment line, population, comparator, endpoint and follow-up; they cannot establish comparative superiority on their own.",
+      "gate": "For a multispecific, ask what putting the functions in one molecule adds over a single agent or a combination. Consider spatial co-localization, receptor geometry, valency, conditional activation and exposure. Engineering differences matter only when linked to an observable advantage. PFS and overall survival answer different questions; refresh both when dated results change.",
+      "fields": [
+        "anatomy",
+        "risk",
+        "course_lens.evidence_gate"
+      ]
+    },
+    {
+      "id": "competition",
+      "title": "Separate patent density from product differentiation",
+      "question": "What protects this product, and what could substitute for it?",
+      "analysis": "Join the patent record to a named molecule, current ownership, clinical evidence and licensed rights. Record the dataset cutoff, target aliases, family definition, jurisdictions and claim scope. Compare relevant marketed and investigational alternatives, including other modalities. A crowded target pair can contain distinct products; a sparse pair can lack convincing biology.",
+      "gate": "Neither few patent families nor a new target pair establishes freedom to operate, enforceable exclusivity, clinical success or commercial demand. Expression atlases and pathway annotations generate hypotheses; they do not prove that two targets can be safely modulated together.",
+      "fields": [
+        "competition",
+        "anatomy",
+        "risk",
+        "references"
+      ]
+    },
+    {
+      "id": "execution",
+      "title": "Check whether the evidence can become a product",
+      "question": "What could prevent a promising mechanism from delivering useful treatment?",
+      "analysis": "Examine therapeutic window, immunogenicity, exposure, route and dosing burden, manufacturing yield, stability, aggregation, scale-up and trial feasibility when disclosed. For AI or laboratory platforms, evaluate independent functional results, prospective decision value, assay throughput and complete compute, laboratory and review costs. Do not substitute generation counts or model confidence for validated output.",
+      "gate": "Separate tool relevance from documented adoption. Protein design may help an early antibody problem; it may contribute little to the immediate question in a late clinical trial or a small-molecule transaction. No simulation, experiment or company tool use is implied by this analysis.",
+      "fields": [
+        "risk",
+        "tools",
+        "course_lens"
+      ]
+    },
+    {
+      "id": "decision",
+      "title": "End with a falsifiable next decision",
+      "question": "What result would strengthen the thesis, weaken it or stop further spending?",
+      "analysis": "State the strongest alternative explanation and the next observable clinical, functional, manufacturing or contractual milestone. Explain how the outcome would change the assessment. Separate published facts, company assertions, analytical judgments and missing evidence. Use a qualitative watch, investigate or defer conclusion only with a stated reason.",
+      "gate": "A signed deal records willingness to take risk, not proof that the risk has been resolved. Avoid numerical scores or valuation estimates whose inputs are unavailable. Quiet days can have no new verified transaction.",
+      "fields": [
+        "watch",
+        "risk",
+        "course_lens.evidence_gate"
+      ]
+    }
+  ],
+  "patent_lens": {
+    "title": "A long patent tail is a research lead, not a valuation",
+    "paragraphs": [
+      "Wang and colleagues report 20,347 patent publications, 1,850 core families, 462 targets and 947 target combinations, using a June 1, 2026 cutoff. Their abstract reports that 71.8% of combinations appear in one family and 2.6% in at least ten. The paper was published online on December 18, 2026; its assigned journal issue is 2027.",
+      "The live MsAb-PatKG homepage inspected on December 22, 2026 shows 948 combinations, while retaining the same June data cutoff. The one-combination difference from the paper remains unresolved. The platform’s BCMA/CD3 report gives 664 publications and 31 families. Publication counts, family counts and independent competing products are different quantities.",
+      "This supports two search directions: new mechanisms and new combinations around established targets. It does not identify 947 licensable assets. The useful sequence is target combination → concrete molecule → ownership and rights → product-specific evidence → competing treatments → transaction economics. Public patent records can lag research activity; the access date does not extend the dataset’s coverage."
+    ],
+    "references": [
+      "map",
+      "kg"
+    ],
+    "cases": [
+      {
+        "title": "PAD2 × PAD4: a clinical hypothesis with a traceable test",
+        "body": "AZD1163 inhibited PAD activity in samples from people with rheumatoid arthritis, including serum and synovial fluid, in a preclinical study. These were ex vivo measurements, not evidence that treating patients improves disease. In the registry record updated December 15, 2026 and inspected December 22, LaunchPAD-RA was recruiting for phase 2; its registered primary endpoint was change in DAS28-CRP at week 12. The decision-relevant question is whether target modulation yields meaningful clinical benefit with acceptable safety.",
+        "references": [
+          "pad",
+          "ra"
+        ]
+      },
+      {
+        "title": "LILRB3 × LILRB2: inspect the exact experimental object",
+        "body": "WO2025128830A1 describes LILRB3 agonism and LILRB2 antagonism for neurological disease. Its evidence includes genetic mouse models, monoclonal-antibody combinations and a proposed bispecific fusion, HMR301. Some HMR301 advantages are framed as expectations. Those categories must not be collapsed into demonstrated efficacy of the final bispecific. The next question is what has been measured for that exact product, including brain exposure and a suitable functional comparison.",
+        "references": [
+          "lilr"
+        ]
+      }
+    ],
+    "limit": "The landscape’s metadata, indexed original abstract and live platform were inspected. Its full text and supplementary methods were inaccessible in this review; the complete family bins and partner-growth counts were not independently reproduced. These observations support a screening framework, not a legal freedom-to-operate opinion."
+  },
+  "comparables": {
+    "title": "Historical agreements show different kinds of commitment",
+    "intro": "These are selected examples at the original signing date, not today’s pipeline status, a complete market sample or comparable single-asset valuations. All amounts are US dollars.",
+    "rows": [
+      {
+        "deal": "Summit / Akeso · December 2022",
+        "asset": "Ivonescimab, PD-1 × VEGF; phase 3 studies in China at signing. Original license covered the US, Canada, Europe and Japan.",
+        "economics": "$500M upfront; up to $5B total including contingent milestones; low-double-digit royalties.",
+        "interpretation": "A regional license prices a specified territory and development commitment. The headline maximum is not the value of all worldwide rights.",
+        "references": [
+          "summit"
+        ]
+      },
+      {
+        "deal": "Pfizer / 3SBio · May 2025",
+        "asset": "SSGJ-707, PD-1 × VEGF; phase 3 planned in China in 2025 at signing. Rights outside China, with an option for commercialization in China.",
+        "economics": "$1.25B upfront; up to $4.8B milestones; tiered double-digit royalties. A separate $100M equity investment was also announced.",
+        "interpretation": "Keep the share purchase separate from license consideration and retain the territorial option. Clinical stage and rights must match before comparing prices.",
+        "references": [
+          "pfizer"
+        ]
+      },
+      {
+        "deal": "BMS / BioNTech · June 2025",
+        "asset": "BNT327, PD-L1 × VEGF-A; global phase 3 trials ongoing at signing. Global co-development and commercialization.",
+        "economics": "$1.5B upfront + $2B fixed anniversary payments through 2028 = $3.5B fixed nominal payments; up to $7.6B additional milestones. Global profits/losses split equally; joint development and manufacturing costs shared 50:50, subject to exceptions.",
+        "interpretation": "The seller retains substantial upside and spending obligations. The $2B deferred commitment is additional to the upfront; $3.5B is their combined total, not another payment.",
+        "references": [
+          "bnt"
+        ]
+      },
+      {
+        "deal": "J&J / Proteologix · May 2024",
+        "asset": "Company acquisition. PX128, IL-13 × TSLP, was preparing for phase 1; PX130, IL-13 × IL-22, was preclinical. Additional programs and capabilities were included.",
+        "economics": "$850M cash plus a potential additional milestone payment of undisclosed amount.",
+        "interpretation": "This is a counterexample to a rule that only clinical proof earns a large commitment. It also cannot be assigned entirely to one antibody or used as a general preclinical valuation multiple.",
+        "references": [
+          "jnj"
+        ]
+      },
+      {
+        "deal": "Sanofi / Dren-0201 · March 2025",
+        "asset": "Acquisition of the affiliate holding DR-0201, a CD20-directed bispecific myeloid-cell engager in two phase 1 studies. Dren Bio itself remained independent.",
+        "economics": "$600M upfront plus up to $1.3B in development and launch milestones.",
+        "interpretation": "The disclosed biology concerns deep B-cell depletion. Durable disease control and safety remain separate clinical questions; the notice did not identify the second binding target.",
+        "references": [
+          "dren"
+        ]
+      }
+    ],
+    "takeaway": "These cases support an analytical distinction, not a causal price model: buyers may pay for evidence, portfolio fit, development speed and future control. Public announcements do not reveal the separate price contribution of each. A successful license or acquisition cannot establish eventual clinical or commercial success."
+  },
+  "daily_rule": {
+    "title": "How each daily brief applies the framework",
+    "body": "Start with events since the last published cutoff, overlap the preceding 48 hours for delayed disclosures and preserve each issuer’s original announcement date. Search BD/M&A and VC separately. Deduplicate by parties, asset or round, rights and transaction stage. Verify material terms in original releases, exchange or regulatory filings; check trial claims in the specific registry and original results. Link each finding to its evidence and state what would change the judgment.",
+    "quiet": "If no new event is verified, keep the latest issue and its true date. Historical briefs remain dated snapshots. A later result or closing should be identified as an update; do not silently rewrite an earlier state of knowledge."
+  },
+  "sources_intro": "Endpoints is the anchor publication. Five complementary publications were selected for their BD usefulness, rather than a claim about global traffic or a quantitative ranking. Their roles overlap; syndicated releases and common source material are counted once. Reporting supplies leads and context. Original disclosures establish the transaction terms.",
+  "references": [
+    {
+      "id": "map",
+      "label": "Wang et al. · multispecific antibody patent landscape · online December 18, 2026",
+      "url": "https://doi.org/10.1080/19420862.2026.2779555",
+      "access": "Metadata and indexed original abstract read; publisher full text and supplementary methods were inaccessible."
+    },
+    {
+      "id": "kg",
+      "label": "MsAb-PatKG · author database · data cutoff June 1, 2026",
+      "url": "https://msab-patkg.org/",
+      "access": "Live homepage and BCMA/CD3 report inspected December 22, 2026, Shanghai time."
+    },
+    {
+      "id": "pad",
+      "label": "Sims et al. · AZD1163 preclinical characterization · April 15, 2026",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13085943/",
+      "access": "Full original preclinical paper read."
+    },
+    {
+      "id": "ra",
+      "label": "LaunchPAD-RA · NCT07276581 · record updated December 15, 2026",
+      "url": "https://clinicaltrials.gov/study/NCT07276581",
+      "access": "Structured trial record read; recruitment and endpoints are registry statements, not trial results."
+    },
+    {
+      "id": "lilr",
+      "label": "WO2025128830A1 · LILRB regulation · published June 19, 2025",
+      "url": "https://patents.google.com/patent/WO2025128830A1/en",
+      "access": "Patent text read through Google Patents. National legal status and freedom to operate were not determined."
+    },
+    {
+      "id": "bnt",
+      "label": "BioNTech / BMS · original agreement announcement · June 2, 2025",
+      "url": "https://www.biontech.com/int/en/home/mediaroom/news/press-releases/2025/06/biontech-and-bristol-myers-squibb-announce-global-strategic.html",
+      "access": "Full company announcement read."
+    },
+    {
+      "id": "pfizer",
+      "label": "Pfizer / 3SBio · May 19, 2025 issuer release, republished by BioSpace May 20",
+      "url": "https://www.biospace.com/press-releases/pfizer-enters-into-exclusive-licensing-agreement-with-3sbio",
+      "access": "Full syndicated Business Wire issuer release read; not independent BioSpace reporting."
+    },
+    {
+      "id": "summit",
+      "label": "Akeso / Summit · original license announcement · December 6, 2022",
+      "url": "https://www.akesobio.com/en/media/akeso-news/20221206/",
+      "access": "Full original announcement read; territories below describe the original agreement."
+    },
+    {
+      "id": "jnj",
+      "label": "J&J / Proteologix · acquisition announcement · May 16, 2024",
+      "url": "https://www.jnj.com/media-center/press-releases/johnson-johnson-to-acquire-proteologix-inc-to-lead-in-atopic-dermatitis-treatment",
+      "access": "Full company announcement read."
+    },
+    {
+      "id": "dren",
+      "label": "Sanofi / Dren-0201 · original agreement announcement · March 20, 2025",
+      "url": "https://www.drenbio.com/assets/pdf/Sanofi_Dren%20Bio_Press%20Release_20Mar2025.pdf",
+      "access": "Three-page original announcement PDF read."
+    }
+  ]
+}

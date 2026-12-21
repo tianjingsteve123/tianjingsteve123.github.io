@@ -121,7 +121,33 @@ def article(row, index, day):
 </article>'''
 
 
-def brief(issue, previous):
+def edition_navigation(day, editions):
+    """Share archive dates across editions without importing another day's cases."""
+    dates = sorted({date.fromisoformat(edition["date"]).isoformat()
+                    for edition in editions} | {date.fromisoformat(day).isoformat()}, reverse=True)
+    position = dates.index(day)
+    options = "".join(
+        f'<option value="{BASE}{value}/"{" selected" if value == day else ""}>{date.fromisoformat(value):%b %d, %Y}</option>'
+        for value in dates)
+    links = "".join(
+        f'<li><a href="{BASE}{value}/"' + (' aria-current="page"' if value == day else '')
+        + f'>{time_label(value)}</a></li>'
+        for value in dates)
+    older = (f'<a href="{BASE}{dates[position + 1]}/" rel="prev">← Previous brief</a>'
+             if position + 1 < len(dates) else '<span aria-disabled="true">← Previous brief</span>')
+    newer = (f'<a href="{BASE}{dates[position - 1]}/" rel="next">Next brief →</a>'
+             if position else '<span aria-disabled="true">Next brief →</span>')
+    return f'''<nav class="deal-archive" aria-label="Deal editions">
+<form class="edition-picker" data-deal-edition-picker hidden>
+<label for="deal-edition-date">Browse daily briefs</label>
+<div class="edition-controls"><select id="deal-edition-date" name="edition">{options}</select>
+<button type="submit">Open brief</button></div></form>
+<div class="edition-adjacent"><a href="{BASE}">Latest brief</a>{older}{newer}</div>
+<details class="edition-dates"><summary>All published dates ({len(dates)})</summary><ul>{links}</ul></details>
+</nav>'''
+
+
+def brief(issue, previous, editions=None):
     rows = issue["cases"]
     items = "".join(f'''<li><a href="#{row['id']}"><span>{i:02d}</span>
 <div><strong>{esc(row["parties"])}</strong><small>{(esc(TRANSACTIONS[row['transaction_type']]) + ' · ') if row.get('transaction_type') else ''}{esc(row["status"])}</small></div></a></li>'''
@@ -149,6 +175,8 @@ def brief(issue, previous):
     return f'''<header class="deal-mast">
 <div class="deal-dateline"><span>{cadence}</span> {time_label(issue["date"])} · {checked}{cutoff:%H:%M} Shanghai</div>
 <h1>{esc(issue["headline"])}</h1><p>{esc(issue["summary"])}</p>
+{edition_navigation(issue["date"], editions or [issue])}
+<a class="deal-framework-link" href="{BASE}framework/">How we analyze deals →</a>
 <p class="scope">{scope}</p>
 </header>
 {coverage}
@@ -174,7 +202,7 @@ def publish(editions, site, doc, save):
         day = issue["date"]
         older = editions[i+1:i+2]
         previous = (f'<a href="{BASE}{older[0]["date"]}/">Previous brief</a>' if older else "")
-        content = brief(issue, previous)
+        content = brief(issue, previous, editions)
         page = doc(issue["headline"] + " · Daily deals", issue["summary"], BASE + day + "/", content, section="deals")
         save(site / "deals" / day / "index.html", page)
         if i == 0:
