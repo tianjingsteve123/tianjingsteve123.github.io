@@ -19,6 +19,12 @@ The two viewers embed the full JSON. The smaller starter.py exports four traces 
 * To illustrate registration sensitivity, translate the sites along X and choose the nearest mesh vertex by Euclidean distance. The assignments change for 86 of 132 sites at +2 native units. This synthetic perturbation is independent of [Anser EMT](https://github.com/AnserEMT) and of device accuracy. See the [calibration guide](https://github.com/AnserEMT/Qt-Anser/blob/master/Anser_Manual.pdf) and [distortion study](https://pmc.ncbi.nlm.nih.gov/articles/PMC9463348/).
 * For the ARGO graph, Dijkstra gives 314 distinct site pairs at edge-path length below 7 in native units. Exclude eight timing ties. Direct each remaining pair from the earlier published map LAT to the later one. The inclusive ratio range 0.2 to 2 keeps 197 edges touching 100 sites. These teaching thresholds have no established clinical meaning. The source tables omit units. The display assumes conventional mV and ms. A strict time order cannot form a directed cycle. Signals were collected during sinus rhythm.
 
+### Check the interactive examples
+
+* [Compare P71 with P1003](https://tianjingsteve123.github.io/demos/cardiac-eam/?record=71&compare=1003&window=80&map=pp#lab). Each row uses the same mV scale for both traces. The dashed trace is the reference. At 80 ms, subtracting the reference peak-to-peak voltage from the selected recording gives 0.453 − 0.540 = −0.087 mV. At 300 ms the difference is +0.849 mV. The two recordings are aligned by elapsed time since each recording began. This comparison cannot establish a conduction delay.
+* [Trace a two-edge path](https://tianjingsteve123.github.io/demos/cardiac-eam/?view=graph&record=500&path=2737-2736-1040#lab). The displayed 6.83 ms is the absolute difference in published LAT between vertices 2737 and 1040, rounded after summing the two steps. Undo retraces visits. Increasing the lower threshold can remove a link and clear the path.
+* Copy a view link to restore the selected records, cursor, measurement window, camera and graph path. The time in the activation replay refers to the map reference beat. The waveform cursor refers to the recording start.
+
 ## AugmentA geometry
 
 Run `python3 atrial_check.py` online to read the pinned [left atrial example](https://github.com/KIT-IBT/AugmentA/blob/54e4abe92a4fa9f1b918479c5f1cc97c31d896e8/mesh/LA_EAM.vtp) into memory. This independent reader verifies 15,629 points, 31,314 polygons and four field ranges. It does not run modeling or pass a left ventricle into an atrial workflow. See the [paper](https://doi.org/10.1016/j.compmedimag.2023.102265) and [Academic Public License](https://github.com/KIT-IBT/AugmentA/blob/main/LICENSE.md) before using AugmentA.
@@ -105,6 +111,12 @@ At an exact cutoff, precision matters. The [complex stores phase as float16](htt
 .ring/bin/python -B -c 'from ring import run; run(14); run(15); run(16)'
 ```
 
-The observed cycle lengths were [8], [] and [] respectively. The main comparison uses 0 and 16 ms to avoid this rounding boundary.
+The observed cycle lengths were [8], [] and [] respectively. Compare the [15 ms boundary](https://tianjingsteve123.github.io/demos/cardiac-eam/?delay=15#cycle) against all 17 settings in the same environment.
+
+```sh
+.ring/bin/python -B ring.py --sweep
+```
+
+On the pinned build, OpenDGM found a cycle for delays 0–14 ms. The browser uses integer timing inputs and keeps the cycle for 0–15 ms. Both drop the 3 → 4 edge at 16 ms. An excluded edge does not demonstrate physiological block. The main comparison uses 0 and 16 ms to avoid this rounding boundary.
 
 The [research group](https://opendgm.ugent.be/) and [repository license](https://gitlab.com/opendgm/opendgm/-/blob/398b66873718307e18cc71125120327884619f35/LICENSE) identify OpenDGM as GPLv3. Its wheel includes that license, despite a conflicting “Other/Proprietary” metadata classifier. The script imports the separately installed package.

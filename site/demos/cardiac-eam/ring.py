@@ -1,4 +1,5 @@
 """An eight-site synthetic control for OpenDGM 0.5.2. No patient data."""
+import argparse
 from importlib.metadata import version
 
 import numpy as np
@@ -36,10 +37,31 @@ def run(delay_ms):
     return edges, lengths
 
 
-if __name__ == "__main__":
-    print("OpenDGM", version("opendgm"))
+def compare(delays):
+    """Compare the browser's nominal delays with the library's measured graph."""
     ring = [(i, (i + 1) % 8) for i in range(8)]
-    complete = run(0)
-    delayed = run(16)
-    assert complete == (ring, [8])
-    assert delayed == ([edge for edge in ring if edge != (3, 4)], [])
+    broken = [edge for edge in ring if edge != (3, 4)]
+    rows = []
+    for delay in delays:
+        edges, lengths = run(delay)
+        # In this example only the 3 -> 4 edge can exceed the cutoff.
+        ratio = 10 / (20 - delay)
+        direct = int(0.2 <= ratio <= 2.0)
+        observed = int((3, 4) in edges)
+        if edges != (ring if observed else broken) or lengths != ([8] if observed else []):
+            raise ValueError(f"Unexpected graph at {delay} ms: {edges}, {lengths}")
+        rows.append((delay, ratio, direct, len(lengths)))
+    print("delay_ms   nominal_mm/ms   nominal_cycles   OpenDGM_cycles")
+    for delay, ratio, direct, measured in rows:
+        print(f"{delay:8d}   {ratio:13.6f}   {direct:14d}   {measured:14d}")
+    return rows
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--sweep", action="store_true",
+                        help="Compare all 17 delays in the interactive ring experiment.")
+    args = parser.parse_args()
+    print("OpenDGM", version("opendgm"))
+    results = compare(range(17) if args.sweep else (0, 16))
+    assert results[0][3] == 1 and results[-1][3] == 0
