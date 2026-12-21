@@ -101,3 +101,9 @@ The owner requested small refinements inspired by engineering blogs. The rendere
 - `site/assets/kilauea-640.jpg`, `-960`, `-1280` and `-1644`; `site/coffee/coffee-setup-640.jpg`, `-960` and `-1280`; `site/assets/research/fold-cp-240.jpg` and `-360`; `site/assets/research/biomolecular-interactions-240.jpg` and `-360`: resized copies of the originals beside them, made for `srcset`. No cropping or retouching.
 - `site/assets/og-card.jpg`: the 1200 × 630 link-preview card. A browser capture of the homepage masthead and introduction, using the author’s portrait and the site’s typography.
 - `site/favicon.svg` and `site/apple-touch-icon.png`: the “TZ” monogram, drawn for this site.
+
+## Luv(sic) Part 3, December 2026
+
+The [Chinese essay](../site/luv-sic/index.html) and [English edition](../site/luv-sic/en/index.html) open with the existing homepage player caption. The personal reflection on digital biology, brain–computer interfaces and MRI comes from the author. Both editions link to Shing02’s lyrics, the Japanese translation, his remembrance of Nujabes and the three parts of the ARBAN interview. The listening cues use the three-verse recording on the official Nujabes channel. The site hosts no audio from either release.
+
+The listening room and path on the [cover](../site/luv-sic/cover.jpg) are an original AI-generated illustration made for this essay with OpenAI image generation. The JPEG and three AVIF sizes use the same artwork.
