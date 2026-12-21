@@ -5,7 +5,7 @@
   const closeButton = music.querySelector('[data-music-close]');
   const reopenButton = music.querySelector('[data-music-reopen]');
   const status = music.querySelector('[data-music-status]');
-  const recordings = document.querySelectorAll('[data-gallery-recording]');
+  const recordings = document.querySelectorAll('#gallery video');
   const native = music.querySelector('[data-music-embed]');
   if (!native || !playButton || !closeButton || !reopenButton || !status) return;
   const widgetOrigin = 'https://w.soundcloud.com';
@@ -39,6 +39,8 @@
 
   const preference = getPreference();
   let wantsPlayback = preference !== 'paused' && preference !== 'closed';
+  let gesturePending = wantsPlayback;
+  let resumeAfter = null;
 
   function setStatus(message = '') {
     if (status.textContent !== message) status.textContent = message;
@@ -89,59 +91,70 @@
     setStatus('Player unavailable. Try SoundCloud.');
   }
 
+  function requestNativePlay(explicit) {
+    setPlaying(false);
+    setStatus(explicit ? 'Tap play in SoundCloud.' : '');
+    if (explicit) showNative(true);
+  }
+
   function startPlayer(player, explicit) {
     if (!player.ready || !wantsPlayback) return;
-    if (explicit) {
-      clearTimeout(player.startTimer);
-      player.startTimer = setTimeout(() => {
-        if (instance !== player || !wantsPlayback) return;
-        setPlaying(false);
-        setStatus('Press play in the SoundCloud player.');
-        showNative(true);
-      }, 1800);
+    if (document.hidden) {
+      player.resumeOnVisible = true;
+      return;
     }
+    clearTimeout(player.startTimer);
+    player.startTimer = setTimeout(() => {
+      if (instance !== player || !wantsPlayback) return;
+      requestNativePlay(explicit);
+    }, 5000);
     command(player, 'play');
   }
 
   function mountPlayer(explicit = false) {
+    if (instance || !wantsPlayback || document.hidden) return;
     const frame = document.createElement('iframe');
     frame.title = 'Luv(sic.) pt3 by Nujabes featuring Shing02';
     frame.allow = 'autoplay';
     frame.referrerPolicy = 'origin';
     frame.tabIndex = -1;
     const url = new URL('/player/', widgetOrigin);
-    url.search = new URLSearchParams({ url: track, ...playerOptions, auto_play: wantsPlayback && !document.hidden });
+    url.search = new URLSearchParams({ url: track, ...playerOptions, auto_play: true });
     frame.src = url.href;
     const player = { frame, explicit, ready: false, hasPlayed: false, duration: 0 };
     instance = player;
     showNative(false);
     native.replaceChildren(frame);
-    if (explicit) setStatus('Loading music…');
+    setStatus('Loading music…');
     player.readyTimer = setTimeout(() => playerUnavailable(player), 12000);
   }
 
   function repeat(player) {
     if (!wantsPlayback || player.replayPending) return;
     player.replayPending = true;
+    // Finish the whole track. A seek acknowledgement alone does not
+    // establish that the stream is advancing again.
     command(player, 'seekTo', 0);
     command(player, 'play');
-    // Some streams finish before the seek arrives. Reopen the same track once.
     player.repeatTimer = setTimeout(() => {
       if (instance !== player || !wantsPlayback) return;
       removePlayer();
       mountPlayer(true);
-    }, 4000);
+    }, 3000);
   }
 
   function onProgress(player, position) {
     if (!wantsPlayback || !Number.isFinite(position) || position <= 0) return;
+    if (player.replayPending) {
+      if (position < 250 || (player.duration && position >= player.duration / 2)) return;
+      cancelReplay(player);
+    }
     player.hasPlayed = true;
     clearTimeout(player.startTimer);
     if (!playButton.hasAttribute('data-playing')) setPlaying(true);
     if (!status.hidden) setStatus();
     if (native.hasAttribute('data-visible')) showNative(false);
-    if (player.duration && position >= player.duration - 450) repeat(player);
-    else if (player.replayPending) cancelReplay(player);
+    gesturePending = false;
   }
 
   window.addEventListener('message', event => {
@@ -158,19 +171,27 @@
         clearTimeout(player.readyTimer);
         for (const name of ['play', 'pause', 'playProgress', 'finish', 'error']) command(player, 'addEventListener', name);
         command(player, 'getDuration');
-        if (!document.hidden || player.explicit) startPlayer(player, player.explicit);
+        if (wantsPlayback) startPlayer(player, player.explicit);
+        else command(player, 'pause');
         break;
       case 'getDuration':
         if (Number.isFinite(value) && value > 0) player.duration = value;
         break;
       case 'play':
         if (!wantsPlayback) command(player, 'pause');
+        else player.playRequested = true;
         break;
       case 'playProgress':
         onProgress(player, value?.currentPosition);
         break;
       case 'pause':
         if (!player.replayPending) setPlaying(false);
+        // WebKit can accept the widget command and then deny playback inside
+        // the frame. Let the next tap reach the actual provider control.
+        if (wantsPlayback && player.playRequested && !player.hasPlayed && !document.hidden) {
+          clearTimeout(player.startTimer);
+          requestNativePlay(player.explicit);
+        }
         break;
       case 'finish':
         repeat(player);
@@ -182,9 +203,15 @@
   });
 
   function pause(rememberPreference = true) {
+    gesturePending = false;
     wantsPlayback = false;
-    if (rememberPreference) savePreference('paused');
+    if (rememberPreference) {
+      resumeAfter = null;
+      savePreference('paused');
+    }
+    if (instance && !instance.hasPlayed) removePlayer();
     if (instance) {
+      instance.resumeOnVisible = false;
       clearTimeout(instance.startTimer);
       cancelReplay(instance);
       command(instance, 'pause');
@@ -200,6 +227,8 @@
       return;
     }
 
+    resumeAfter = null;
+    gesturePending = false;
     recordings.forEach(recording => recording.pause());
     wantsPlayback = true;
     savePreference('enabled');
@@ -210,6 +239,7 @@
 
     instance.explicit = true;
     if (native.hasAttribute('data-visible')) {
+      command(instance, 'play');
       instance.frame.focus({ preventScroll: true });
       return;
     }
@@ -218,19 +248,25 @@
   });
 
   recordings.forEach(recording => {
-    const disclosure = recording.closest('details');
-    disclosure?.addEventListener('toggle', () => {
-      if (!disclosure.open) recording.pause();
-    });
     recording.addEventListener('play', () => {
+      if (resumeAfter || playButton.hasAttribute('data-playing')) resumeAfter = recording;
       if (wantsPlayback) pause(false);
       recordings.forEach(other => {
         if (other !== recording) other.pause();
       });
     });
+    recording.addEventListener('ended', () => {
+      if (resumeAfter !== recording) return;
+      resumeAfter = null;
+      wantsPlayback = true;
+      if (instance) startPlayer(instance, false);
+      else tryAutoplay();
+    });
   });
 
   closeButton.addEventListener('click', () => {
+    gesturePending = false;
+    resumeAfter = null;
     wantsPlayback = false;
     savePreference('closed');
     removePlayer();
@@ -256,19 +292,53 @@
         // audible autoplay policy before we make a third-party connection.
         const probe = new Audio('data:audio/wav;base64,UklGRnQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YVAAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==');
         try { await probe.play(); }
-        catch (error) { if (error.name === 'NotAllowedError') return; }
+        catch { return; }
         finally { probe.pause(); }
       }
       if (wantsPlayback && !instance && !document.hidden) mountPlayer();
+    } catch {
+      // Some embedded browsers expose the API but reject policy queries.
+      // Keep the one interaction retry and the explicit control available.
     } finally {
       checkingAutoplay = false;
     }
   }
 
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) return;
+  // A real tap on the reading surface gives the browser another opportunity
+  // to authorize playback. Scrolling, links, controls and key presses do not.
+  function retryOnTap(event) {
+    if (!gesturePending || !wantsPlayback || document.hidden || !event.isTrusted ||
+        event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey ||
+        event.altKey || event.shiftKey || window.getSelection()?.isCollapsed === false) return;
+    if (event.type === 'pointerup' && (event.pointerType !== 'touch' || !event.isPrimary)) return;
+    if (event.type === 'click' && !event.detail) return;
+    const target = event.target;
+    if (!(target instanceof Element) || !target.closest('main') || target.closest(
+      'a, button, input, textarea, select, label, video, audio, summary, dialog, [contenteditable], [role="button"]'
+    )) return;
+
+    gesturePending = false;
+    if (!instance) mountPlayer(true);
+    else if (!instance.hasPlayed) {
+      instance.explicit = true;
+      startPlayer(instance, true);
+    }
+  }
+
+  document.addEventListener('click', retryOnTap);
+  document.addEventListener('pointerup', retryOnTap, { passive: true });
+
+  function onVisible() {
+    if (document.hidden || !wantsPlayback) return;
     if (!instance) tryAutoplay();
-    else if (instance.ready && !instance.hasPlayed) startPlayer(instance, instance.explicit);
+    else if (instance.ready && (!instance.hasPlayed || instance.resumeOnVisible)) {
+      instance.resumeOnVisible = false;
+      startPlayer(instance, instance.explicit);
+    }
+  }
+  document.addEventListener('visibilitychange', onVisible);
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) onVisible();
   });
 
   playButton.hidden = false;
