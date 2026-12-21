@@ -1,0 +1,315 @@
+{
+  "date": "2026-12-21",
+  "start": "2026-12-20 09:10",
+  "cutoff": "2026-12-21 09:13",
+  "scope": "北京时间 12 月 20 日 09:13 至 21 日 09:13，另补查上次截止后 09:10 至 09:13 的 3 分钟。实际产业核查 21 日 09:13–09:15。",
+  "lead": "中国移动第二批超节点采购公布中标结果，剑桥科技把光芯片保供延长到 2028 年。两项进展分别降低了整机供货方和光芯片来源的不确定性，实际验收量仍待披露。",
+  "lesson": {
+    "id": "serve",
+    "episode": 1,
+    "title": "并发从 1 提到 8，为什么每秒输出更多 token，达标请求反而可能更少？",
+    "body": "对应第 2 集（索引 1）部署，教材 Part 0.2 与第 5 章。昨天看单个内核的搬运与计算重叠，今天把计时边界移到客户端。请求排队后，GPU 在预填充阶段读取权重、生成并写入 KV，解码阶段逐步读取历史 KV。合批能让更多请求共用一次权重读取，也可能拉长排队或解码间隔。TTFT 是发出请求到首个有效文本块的时间。输出 64 token，首块 200 ms、请求完成 1460 ms，则 TPOT 为 (1460−200)/63=20 ms。原生客户端按每个后续流式块的新增 token 数均摊块间隔来估计 ITL。",
+    "task": "Linux 单张 H100 80 GB，独占测试实例，固定模型快照与驱动。安装 python -m pip install sglang==1.0.0 。终端 A 运行 sglang serve --model-path Qwen/Qwen2.5-1.5B-Instruct --host 127.0.0.1 --port 30000 。单记启动到就绪时间。终端 B 运行以下 Bash 命令，清缓存仅用于该独占实例。for c in 1 8; do python -m sglang.benchmark.serving --backend sglang --host 127.0.0.1 --port 30000 --model Qwen/Qwen2.5-1.5B-Instruct --dataset-name random-ids --tokenize-prompt --random-input-len 512 --random-output-len 64 --random-range-ratio 1 --num-prompts 200 --warmup-requests 8 --flush-cache --seed 42 --request-rate inf --max-concurrency \"$c\" --goodput ttft:500 tpot:50 --output-details --output-file \"run-$c.jsonl\"; done 。再反序复测。每轮核对 200 次成功、12,800 个输出 token，记录输出吞吐、p95 TTFT、p95 ITL、TPOT 和 goodput。每条请求同时满足首块不超过 500 ms、TPOT 不超过 50 ms 才算达标。若达标请求数除以测量秒数下降，即使 token/s 上升也不扩大并发。模拟算例中，100 条请求各输出 64 token，A 用 20 秒、95 条达标，B 用 15 秒、60 条达标，吞吐从 320 升至 426.7 token/s，goodput 从 4.75 降至 4.00 请求/秒。CPU 已核算，GPU 待实测。",
+    "refs": [
+      [
+        "工程精读 · Serving",
+        "https://tianjingsteve123.github.io/computer-science/#notes/serve"
+      ],
+      [
+        "第 2 集 · 部署",
+        "https://tianjingsteve123.github.io/computer-science/#course/1"
+      ],
+      [
+        "教材 Part 0.2",
+        "https://zero-to-sglang.datawhale.cc/ch/part0/Part0-%E9%83%A8%E7%BD%B2%E4%BD%A0%E7%9A%84%E7%AC%AC%E4%B8%80%E4%B8%AASGLang%E6%9C%8D%E5%8A%A1.html"
+      ],
+      [
+        "教材第 5 章 Benchmark",
+        "https://zero-to-sglang.datawhale.cc/ch/part1/%E7%AC%AC5%E7%AB%A0_Benchmark%E5%85%A5%E9%97%A8.html"
+      ],
+      [
+        "SGLang 1.0.0",
+        "https://pypi.org/project/sglang/1.0.0/"
+      ],
+      [
+        "模型卡",
+        "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct"
+      ],
+      [
+        "服务压测指南",
+        "https://docs.sglang.io/docs/developer_guide/server_traffic"
+      ],
+      [
+        "原生流式计时",
+        "https://github.com/sgl-project/sglang/blob/v1.0.0/python/sglang/benchmark/serving.py#L779-L800"
+      ],
+      [
+        "达标吞吐计算",
+        "https://github.com/sgl-project/sglang/blob/v1.0.0/python/sglang/benchmark/goodput.py#L22-L49"
+      ],
+      [
+        "随机输入长度",
+        "https://github.com/sgl-project/sglang/blob/v1.0.0/python/sglang/benchmark/datasets/common.py#L56-L64"
+      ],
+      [
+        "SGLang 论文",
+        "https://arxiv.org/abs/2312.07104"
+      ],
+      [
+        "CUDA 性能指南",
+        "https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html"
+      ],
+      [
+        "Nsight Systems",
+        "https://docs.nvidia.com/nsight-systems/UserGuide/index.html"
+      ]
+    ]
+  },
+  "events": [
+    {
+      "kind": "当日新增",
+      "tag": "国产 AI 加速器",
+      "company": "中国移动",
+      "title": "第二批超节点集采从候选人公示推进到中标结果公示",
+      "date": "2026-12-20",
+      "fact": "已确认公示进展｜12 月 20 日结果转载页列出四川华鲲振宇、宝德计算机、百信信息、浙江华启智慧、武汉长江计算、北京神州鲲泰，另一个名称被省略。12 月 15 日候选公示对应的采购规模为 52,160 卡。",
+      "impact": "分析｜整机商可据中标结果安排备货。候选阶段的 30 天交货承诺不能从公示日直接起算。实际订货、组网联调和验收决定运营商何时能交付训练集群或推理服务。暂不据计划卡数推算 GPU 替代量。",
+      "refs": [
+        [
+          "12 月 20 日中标结果公示转载",
+          "https://www.ulilink.com/newDetailsView?id=e08e35c885ac3bf6b7b95584d20eb6b7342275ec685952c76efaf8fb4d65f2e4"
+        ],
+        [
+          "12 月 15 日候选人公示转载",
+          "https://m.bidcenter.com.cn/news-4-460144269.html"
+        ],
+        [
+          "12 月 16 日财新核对采购规模",
+          "https://www.caixin.com/2026-12-16/102516070.html"
+        ]
+      ]
+    },
+    {
+      "kind": "当日新增",
+      "tag": "数据中心光互连",
+      "company": "剑桥科技 / 苏州鼎芯 / 永鼎股份",
+      "title": "光芯片保供延长至 2028 年，股权交易中与业绩及保供挂钩的对价增至 4.56 亿元",
+      "date": "2026-12-21",
+      "fact": "已确认条款｜12 月 20 日签署股权转让补充协议，当晚已有公开报道，A 股公告日期为 12 月 21 日。总对价仍为 15.2 亿元，固定部分从 13 亿元降至 10.64 亿元。苏州鼎芯已承诺 2028 年供货量与 2027 年一致。",
+      "impact": "分析｜若 2027、2028 年经审计合并营收分别超过 12 亿、15 亿元且履行相应优先保供义务，剑桥科技将分别支付 3.04 亿、1.52 亿元。这是付款条件。供货优先权可降低模块厂缺料风险，实际可交付端口仍取决于光芯片良率和模块客户验收。",
+      "refs": [
+        [
+          "12 月 21 日剑桥科技补充协议公告",
+          "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12771887&stockid=603083"
+        ],
+        [
+          "12 月 20 日问询回复转载",
+          "https://www.cfi.net.cn/p20261220000299.html"
+        ],
+        [
+          "12 月 20 日证券时报首晚报道",
+          "https://www.stcn.com/article/detail/4388559.html"
+        ]
+      ]
+    },
+    {
+      "kind": "较早补录",
+      "tag": "光互连资本开支",
+      "company": "德科立",
+      "title": "拟将 10 亿元募集资金投向无锡光连接项目",
+      "date": "2026-12-19",
+      "fact": "已确认披露｜12 月 18 日晚披露预案，公告日期 12 月 19 日，12 月 20 日媒体跟进。公司计划｜可转债拟募资不超过 12 亿元，其中 10 亿元拟投向总投资 12 亿元的项目，另 2 亿元拟补充流动资金。",
+      "impact": "分析｜36 个月建设期覆盖数据中心互连设备、高速光模块和光路交换机生产线。若融资落实，设备到场和客户认证将决定何时形成可用产能。当前不能把预案计入当季 1.6T 出货。",
+      "refs": [
+        [
+          "12 月 19 日募集资金可行性报告",
+          "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12771384&stockid=688205"
+        ],
+        [
+          "12 月 20 日证券时报",
+          "https://egs.stcn.com/news/detail/2375594.html"
+        ]
+      ]
+    }
+  ],
+  "watch": [
+    {
+      "text": "中国移动下一次正式采购或验收公告，核对已下单、验收卡数与 52,160 卡计划之比，分别记录。",
+      "refs": [
+        [
+          "12 月 20 日中标结果公示转载",
+          "https://www.ulilink.com/newDetailsView?id=e08e35c885ac3bf6b7b95584d20eb6b7342275ec685952c76efaf8fb4d65f2e4"
+        ]
+      ]
+    },
+    {
+      "text": "剑桥科技后续定期报告跟踪保供履约量、客户认证及采购单价。德科立下一步查发行结果和设备投资进度。",
+      "refs": [
+        [
+          "12 月 21 日剑桥科技补充协议公告",
+          "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12771887&stockid=603083"
+        ],
+        [
+          "12 月 19 日募集资金可行性报告",
+          "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12771384&stockid=688205"
+        ]
+      ]
+    }
+  ],
+  "gap": "中国移动原站结果全文未取得，转载页有一处名称缺失。未查到可交叉核实的海外 GPU 与专用 ASIC 新增交付量、HBM 良率或先进封装产能修订。未取得相关投行预测原文，未采用二手预测数字。",
+  "communities": [
+    {
+      "project": "SGLang",
+      "articles": [
+        {
+          "id": "cs-1221-0",
+          "status": "当日新增 · 中国移动",
+          "sourceDate": "2026-12-20",
+          "title": "第二批超节点集采从候选人公示推进到中标结果公示",
+          "body": "已确认公示进展｜12 月 20 日结果转载页列出四川华鲲振宇、宝德计算机、百信信息、浙江华启智慧、武汉长江计算、北京神州鲲泰，另一个名称被省略。12 月 15 日候选公示对应的采购规模为 52,160 卡。",
+          "implication": "分析｜整机商可据中标结果安排备货。候选阶段的 30 天交货承诺不能从公示日直接起算。实际订货、组网联调和验收决定运营商何时能交付训练集群或推理服务。暂不据计划卡数推算 GPU 替代量。",
+          "refs": [
+            [
+              "12 月 20 日中标结果公示转载",
+              "https://www.ulilink.com/newDetailsView?id=e08e35c885ac3bf6b7b95584d20eb6b7342275ec685952c76efaf8fb4d65f2e4"
+            ],
+            [
+              "12 月 15 日候选人公示转载",
+              "https://m.bidcenter.com.cn/news-4-460144269.html"
+            ],
+            [
+              "12 月 16 日财新核对采购规模",
+              "https://www.caixin.com/2026-12-16/102516070.html"
+            ]
+          ]
+        },
+        {
+          "id": "cs-1221-1",
+          "status": "当日新增 · 剑桥科技 / 苏州鼎芯 / 永鼎股份",
+          "sourceDate": "2026-12-21",
+          "title": "光芯片保供延长至 2028 年，股权交易中与业绩及保供挂钩的对价增至 4.56 亿元",
+          "body": "已确认条款｜12 月 20 日签署股权转让补充协议，当晚已有公开报道，A 股公告日期为 12 月 21 日。总对价仍为 15.2 亿元，固定部分从 13 亿元降至 10.64 亿元。苏州鼎芯已承诺 2028 年供货量与 2027 年一致。",
+          "implication": "分析｜若 2027、2028 年经审计合并营收分别超过 12 亿、15 亿元且履行相应优先保供义务，剑桥科技将分别支付 3.04 亿、1.52 亿元。这是付款条件。供货优先权可降低模块厂缺料风险，实际可交付端口仍取决于光芯片良率和模块客户验收。",
+          "refs": [
+            [
+              "12 月 21 日剑桥科技补充协议公告",
+              "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12771887&stockid=603083"
+            ],
+            [
+              "12 月 20 日问询回复转载",
+              "https://www.cfi.net.cn/p20261220000299.html"
+            ],
+            [
+              "12 月 20 日证券时报首晚报道",
+              "https://www.stcn.com/article/detail/4388559.html"
+            ]
+          ]
+        },
+        {
+          "id": "cs-1221-2",
+          "status": "较早补录 · 德科立",
+          "sourceDate": "2026-12-19",
+          "title": "拟将 10 亿元募集资金投向无锡光连接项目",
+          "body": "已确认披露｜12 月 18 日晚披露预案，公告日期 12 月 19 日，12 月 20 日媒体跟进。公司计划｜可转债拟募资不超过 12 亿元，其中 10 亿元拟投向总投资 12 亿元的项目，另 2 亿元拟补充流动资金。",
+          "implication": "分析｜36 个月建设期覆盖数据中心互连设备、高速光模块和光路交换机生产线。若融资落实，设备到场和客户认证将决定何时形成可用产能。当前不能把预案计入当季 1.6T 出货。",
+          "refs": [
+            [
+              "12 月 19 日募集资金可行性报告",
+              "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12771384&stockid=688205"
+            ],
+            [
+              "12 月 20 日证券时报",
+              "https://egs.stcn.com/news/detail/2375594.html"
+            ]
+          ]
+        },
+        {
+          "id": "cs-1221-watch",
+          "status": "跟踪与核查范围",
+          "title": "从中标到验收，从保供到交货",
+          "body": "中国移动下一次正式采购或验收公告，核对已下单、验收卡数与 52,160 卡计划之比，分别记录。 剑桥科技后续定期报告跟踪保供履约量、客户认证及采购单价。德科立下一步查发行结果和设备投资进度。",
+          "implication": "中国移动原站结果全文未取得，转载页有一处名称缺失。未查到可交叉核实的海外 GPU 与专用 ASIC 新增交付量、HBM 良率或先进封装产能修订。未取得相关投行预测原文，未采用二手预测数字。",
+          "refs": [
+            [
+              "12 月 20 日中标结果公示转载",
+              "https://www.ulilink.com/newDetailsView?id=e08e35c885ac3bf6b7b95584d20eb6b7342275ec685952c76efaf8fb4d65f2e4"
+            ],
+            [
+              "12 月 21 日剑桥科技补充协议公告",
+              "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12771887&stockid=603083"
+            ],
+            [
+              "12 月 19 日募集资金可行性报告",
+              "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12771384&stockid=688205"
+            ]
+          ]
+        },
+        {
+          "id": "cs-1221-serve",
+          "status": "SGLang 每日一课",
+          "title": "并发从 1 提到 8，为什么每秒输出更多 token，达标请求反而可能更少？",
+          "body": "对应第 2 集（索引 1）部署，教材 Part 0.2 与第 5 章。昨天看单个内核的搬运与计算重叠，今天把计时边界移到客户端。请求排队后，GPU 在预填充阶段读取权重、生成并写入 KV，解码阶段逐步读取历史 KV。合批能让更多请求共用一次权重读取，也可能拉长排队或解码间隔。TTFT 是发出请求到首个有效文本块的时间。输出 64 token，首块 200 ms、请求完成 1460 ms，则 TPOT 为 (1460−200)/63=20 ms。原生客户端按每个后续流式块的新增 token 数均摊块间隔来估计 ITL。",
+          "implication": "Linux 单张 H100 80 GB，独占测试实例，固定模型快照与驱动。安装 python -m pip install sglang==1.0.0 。终端 A 运行 sglang serve --model-path Qwen/Qwen2.5-1.5B-Instruct --host 127.0.0.1 --port 30000 。单记启动到就绪时间。终端 B 运行以下 Bash 命令，清缓存仅用于该独占实例。for c in 1 8; do python -m sglang.benchmark.serving --backend sglang --host 127.0.0.1 --port 30000 --model Qwen/Qwen2.5-1.5B-Instruct --dataset-name random-ids --tokenize-prompt --random-input-len 512 --random-output-len 64 --random-range-ratio 1 --num-prompts 200 --warmup-requests 8 --flush-cache --seed 42 --request-rate inf --max-concurrency \"$c\" --goodput ttft:500 tpot:50 --output-details --output-file \"run-$c.jsonl\"; done 。再反序复测。每轮核对 200 次成功、12,800 个输出 token，记录输出吞吐、p95 TTFT、p95 ITL、TPOT 和 goodput。每条请求同时满足首块不超过 500 ms、TPOT 不超过 50 ms 才算达标。若达标请求数除以测量秒数下降，即使 token/s 上升也不扩大并发。模拟算例中，100 条请求各输出 64 token，A 用 20 秒、95 条达标，B 用 15 秒、60 条达标，吞吐从 320 升至 426.7 token/s，goodput 从 4.75 降至 4.00 请求/秒。CPU 已核算，GPU 待实测。",
+          "refs": [
+            [
+              "工程精读 · Serving",
+              "https://tianjingsteve123.github.io/computer-science/#notes/serve"
+            ],
+            [
+              "第 2 集 · 部署",
+              "https://tianjingsteve123.github.io/computer-science/#course/1"
+            ],
+            [
+              "教材 Part 0.2",
+              "https://zero-to-sglang.datawhale.cc/ch/part0/Part0-%E9%83%A8%E7%BD%B2%E4%BD%A0%E7%9A%84%E7%AC%AC%E4%B8%80%E4%B8%AASGLang%E6%9C%8D%E5%8A%A1.html"
+            ],
+            [
+              "教材第 5 章 Benchmark",
+              "https://zero-to-sglang.datawhale.cc/ch/part1/%E7%AC%AC5%E7%AB%A0_Benchmark%E5%85%A5%E9%97%A8.html"
+            ],
+            [
+              "SGLang 1.0.0",
+              "https://pypi.org/project/sglang/1.0.0/"
+            ],
+            [
+              "模型卡",
+              "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct"
+            ],
+            [
+              "服务压测指南",
+              "https://docs.sglang.io/docs/developer_guide/server_traffic"
+            ],
+            [
+              "原生流式计时",
+              "https://github.com/sgl-project/sglang/blob/v1.0.0/python/sglang/benchmark/serving.py#L779-L800"
+            ],
+            [
+              "达标吞吐计算",
+              "https://github.com/sgl-project/sglang/blob/v1.0.0/python/sglang/benchmark/goodput.py#L22-L49"
+            ],
+            [
+              "随机输入长度",
+              "https://github.com/sgl-project/sglang/blob/v1.0.0/python/sglang/benchmark/datasets/common.py#L56-L64"
+            ],
+            [
+              "SGLang 论文",
+              "https://arxiv.org/abs/2312.07104"
+            ],
+            [
+              "CUDA 性能指南",
+              "https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html"
+            ],
+            [
+              "Nsight Systems",
+              "https://docs.nvidia.com/nsight-systems/UserGuide/index.html"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "communityBrief": {
+    "lead": "中国移动第二批超节点采购公布中标结果，剑桥科技把光芯片保供延长到 2028 年。两项进展分别降低了整机供货方和光芯片来源的不确定性，实际验收量仍待披露。 北京时间 12 月 20 日 09:13 至 21 日 09:13，另补查上次截止后 09:10 至 09:13 的 3 分钟。实际产业核查 21 日 09:13–09:15。",
+    "cutoff": "2026-12-21 09:13"
+  }
+}
