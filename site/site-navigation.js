@@ -129,7 +129,7 @@
     openSearch();
   });
   document.addEventListener('keydown', event => {
-    if (dialog.open || event.defaultPrevented || event.isComposing || event.shiftKey || event.altKey) return;
+    if (document.querySelector('dialog[open]') || event.defaultPrevented || event.isComposing || event.shiftKey || event.altKey) return;
     if (!(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== 'k') return;
     if (event.target.isContentEditable || event.target.matches('input, textarea, select')) return;
     event.preventDefault();
@@ -161,5 +161,65 @@
       event.preventDefault();
       results.firstElementChild?.click();
     }
+  });
+})();
+
+// Keep each photo link usable without the viewer, including in a new tab.
+(() => {
+  const dialog = document.getElementById('photo-viewer');
+  const photos = [...document.querySelectorAll('#days-off .photo-strip a')];
+  if (!dialog?.showModal || !photos.length) return;
+
+  const stage = dialog.querySelector('.photo-stage');
+  const status = dialog.querySelector('[role="status"]');
+  let current, opener, touch;
+
+  function show(index) {
+    current = (index + photos.length) % photos.length;
+    const link = photos[current];
+    // Keep the preview visible while the original loads, even on a slow connection.
+    const preview = link.querySelector('img').cloneNode();
+    preview.loading = 'eager';
+    stage.replaceChildren(preview);
+    const image = new Image();
+    image.alt = preview.alt;
+    image.onload = () => preview.replaceWith(image);
+    image.src = link.href;
+    status.textContent = (current + 1) + ' / ' + photos.length;
+  }
+
+  photos.forEach((link, index) => {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      opener = link;
+      show(index);
+      dialog.showModal();
+    });
+  });
+  dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
+  dialog.querySelector('[data-previous]').addEventListener('click', () => show(current - 1));
+  dialog.querySelector('[data-next]').addEventListener('click', () => show(current + 1));
+  dialog.addEventListener('keydown', event => {
+    if (event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    if (event.key === 'ArrowLeft') show(current - 1);
+    if (event.key === 'ArrowRight') show(current + 1);
+  });
+  stage.addEventListener('touchstart', event => {
+    touch = event.touches.length === 1 ? event.touches[0] : null;
+  }, { passive: true });
+  stage.addEventListener('touchend', event => {
+    if (!touch || window.visualViewport?.scale > 1) return;
+    const end = event.changedTouches[0];
+    const dx = end.clientX - touch.clientX;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(end.clientY - touch.clientY)) {
+      show(current + (dx < 0 ? 1 : -1));
+    }
+    touch = null;
+  });
+  dialog.addEventListener('close', () => {
+    stage.replaceChildren();
+    opener.focus({ preventScroll: true });
   });
 })();

@@ -15,6 +15,12 @@ async function save(image, dest) {
 }
 
 async function previews() {
+  // Equal-height thumbnails retain the framing of the seven originals.
+  for (const name of ['noodles', 'chillies', 'cheese', 'soup', 'documentary', 'hopico', 'five-little-monkeys']) {
+    const base = 'assets/gallery/days-off/' + name;
+    await save(open(base + '.jpg').resize({ height: 248 }).webp({ quality: 80, effort: 5 }), base + '.webp');
+  }
+
   // Screenshot of the weekly feature at 2x pixel density.
   const cover = 'assets/demos/weekly-cover';
   for (const width of [620, 1032]) {

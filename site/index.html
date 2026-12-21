@@ -15,10 +15,10 @@
   <meta name="author" content="Tianjing Zhang">
   <link rel="stylesheet" href="styles.css?v=26068d03e3ba">
   <link rel="stylesheet" href="proposal.css?v=5cd11093100b">
-  <link rel="stylesheet" href="workspace-feature.css?v=69abc8441a6f">
+  <link rel="stylesheet" href="workspace-feature.css?v=97a7d507a9f3">
   <script src="demo-motion.js?v=c68e36d41006" defer></script>
   <script src="site-music.js?v=e4abe060f899" defer></script>
-  <script src="site-navigation.js?v=e3c6e8dd3e2c" defer></script>
+  <script src="site-navigation.js?v=aab9606fdee1" defer></script>
   <script src="site-visits.js?v=2876a27964b4" defer></script>
   <meta property="og:type" content="website">
   <meta property="og:title" content="Tianjing Zhang — Digital Biology & AI">
@@ -85,6 +85,16 @@
       <input type="search" autofocus enterkeyhint="search" aria-label="Search this homepage" placeholder="Try Fold-CP or coffee" autocomplete="off" spellcheck="false">
       <p role="status"></p>
       <div class="matches"></div>
+    </dialog>
+
+    <dialog id="photo-viewer" aria-labelledby="days-off-title">
+      <div class="photo-controls">
+        <button type="button" data-previous aria-label="Previous photo">←</button>
+        <span role="status" aria-atomic="true"></span>
+        <button type="button" data-next aria-label="Next photo">→</button>
+        <button type="button" data-close aria-label="Close photos" autofocus>×</button>
+      </div>
+      <div class="photo-stage"></div>
     </dialog>
 
     <main id="main" tabindex="-1">
@@ -375,6 +385,40 @@
           <h2 id="gallery-heading">Gallery</h2>
         </div>
         <div class="section-content gallery-grid">
+          <figure class="gallery-feature" id="days-off">
+            <figcaption>
+              <strong id="days-off-title">A Little Duo of Our Own</strong>
+              <p>I’ve been spending my days off trying new places to eat and watching a documentary featuring Wang Yibo. An episode of <em>HOPICO</em> about musical duos really moved me. I’ve been listening to more JS during the day ever since.</p>
+              <p>At home, my daughter and I have been practicing “Five Little Monkeys Jumping on the Bed” for her English competition. I love having that time with her.</p>
+            </figcaption>
+            <div class="photo-strip">
+              <div>
+                <a href="assets/gallery/days-off/noodles.jpg">
+                  <img src="assets/gallery/days-off/noodles.webp?v=16ee1e9483f7" width="186" height="248" loading="lazy" decoding="async" alt="Wide noodles with a fried egg and sprigs of cilantro">
+                </a>
+                <a href="assets/gallery/days-off/chillies.jpg">
+                  <img src="assets/gallery/days-off/chillies.webp?v=7563e4883424" width="331" height="248" loading="lazy" decoding="async" alt="A plate of golden fried bites topped with sliced red and green chilies">
+                </a>
+                <a href="assets/gallery/days-off/cheese.jpg">
+                  <img src="assets/gallery/days-off/cheese.webp?v=1a5782a9be68" width="186" height="248" loading="lazy" decoding="async" alt="Melted cheese browned on top in a black bowl">
+                </a>
+                <a href="assets/gallery/days-off/soup.jpg">
+                  <img src="assets/gallery/days-off/soup.webp?v=3e5d4260a40a" width="186" height="248" loading="lazy" decoding="async" alt="A ladle resting in a bowl of broth">
+                </a>
+              </div>
+              <div>
+                <a href="assets/gallery/days-off/documentary.jpg">
+                  <img src="assets/gallery/days-off/documentary.webp?v=60d3b41576c1" width="331" height="248" loading="lazy" decoding="async" alt="A hiker crossing a steep green slope in the Wang Yibo documentary on TV">
+                </a>
+                <a href="assets/gallery/days-off/hopico.jpg">
+                  <img src="assets/gallery/days-off/hopico.webp?v=5679f780f705" width="331" height="248" loading="lazy" decoding="async" alt="The HOPICO host at a microphone beside a turntable">
+                </a>
+                <a href="assets/gallery/days-off/five-little-monkeys.jpg">
+                  <img src="assets/gallery/days-off/five-little-monkeys.webp?v=f2e6732dee12" width="441" height="248" loading="lazy" decoding="async" alt="An illustrated Five Little Monkeys practice slide with a girl beside the bed">
+                </a>
+              </div>
+            </div>
+          </figure>
           <figure class="gallery-feature gallery-recordings" id="a-few-songs-i-sang">
             <figcaption>
               <strong>A Few Songs I Sang</strong>
