@@ -1,11 +1,80 @@
 {
   "week": "2026-12-21",
   "coverage_from": "2026-12-17",
-  "through": "2026-12-21",
-  "dek": "A CUDA graph fix, an explicit scoring denominator, and two new protein-design studies show why reproducibility depends on the exact run, test set and biological endpoint.",
-  "technology_dek": "A CUDA graph fix, a transparent scoring denominator and two protein-design studies sharpen the evidence behind model results. Lila’s new workcell report applies the same scrutiny to physical experiments, simulated optimization and remaining human work.",
+  "through": "2026-12-22",
+  "dek": "What happens when the top prediction has no score? Two changes to FoldBench evaluation give different answers. This week also covers GPU correctness, protein design and a lab’s distinction between simulated and physical results.",
+  "technology_dek": "What happens when the top prediction has no score? Two changes to FoldBench evaluation give different answers. This week also covers GPU correctness, protein design and a lab’s distinction between simulated and physical results.",
   "items": {
     "aidd": [
+      {
+        "source_id": "foldbench",
+        "publisher": "BEAM Labs",
+        "date": "2026-12-22",
+        "checked_on": "2026-12-22",
+        "evidence_type": "Scoring code and upstream CPU CI",
+        "title": "FoldBench now defaults to scored interfaces",
+        "summary": "In ranked mode, FoldBench selects the prediction with the highest ranking score first. If that prediction has no finite DockQ, a lower-ranked prediction cannot take its place. The default rate drops the unscored interface from the denominator. The --success-denominator all-targets option keeps every requested target. A separate fix keeps two monomer chains from the same PDB entry distinct. The maintainers’ CPU regression suite passed on 97ce797, including the 8E3R launcher example. That checks the evaluator, not the predictive quality of any model.",
+        "references": [
+          {
+            "label": "de7d884 · denominator",
+            "url": "https://github.com/BEAM-Labs/FoldBench/commit/de7d884b63ef58c2e04575b667086ff430c4eada"
+          },
+          {
+            "label": "a5e3486 · chain identifiers",
+            "url": "https://github.com/BEAM-Labs/FoldBench/commit/a5e3486743fde229046b9211a796fa68a62b33c1"
+          },
+          {
+            "label": "97ce797 · summary code",
+            "url": "https://github.com/BEAM-Labs/FoldBench/blob/97ce797e7ad8bd44835392d6f0b4fea5557453b6/task_score_summary.py"
+          },
+          {
+            "label": "CPU regression run",
+            "url": "https://github.com/BEAM-Labs/FoldBench/actions/runs/51000451910"
+          }
+        ]
+      },
+      {
+        "source_id": "ofoldx",
+        "publisher": "OTeam-AI4S",
+        "date": "2026-12-22",
+        "checked_on": "2026-12-22",
+        "evidence_type": "Implementation and documented budget",
+        "title": "OFoldX separates inference from scoring",
+        "summary": "With commit d49662f, an analyst can rescore saved predictions without another GPU inference run. Its standard FoldBench v1.0 setup requests five seeds with five samples each, ten recycles and 200 diffusion steps. The report separates confidence-ranked Top1 from the best sample for each metric. In incomplete runs, an unreadable top prediction still counts against DockQ success if the reference is usable and has native contacts. References without native contacts drop out. That differs from both a scored-only rate and a rate over every request. To compare evaluators, reuse one prediction manifest and reconcile exclusions by target ID. No head-to-head rerun has established that the scorers agree.",
+        "references": [
+          {
+            "label": "d49662f · source change",
+            "url": "https://github.com/OTeam-AI4S/OFoldX/commit/d49662f43953b50877c0f56380c8e594e96a8762"
+          },
+          {
+            "label": "Sampling and scoring rules",
+            "url": "https://github.com/OTeam-AI4S/OFoldX/blob/d49662f43953b50877c0f56380c8e594e96a8762/ofoldx/benchmarks/README.md"
+          },
+          {
+            "label": "Target aggregation",
+            "url": "https://github.com/OTeam-AI4S/OFoldX/blob/d49662f43953b50877c0f56380c8e594e96a8762/ofoldx/benchmarks/foldbench/suite.py"
+          }
+        ]
+      },
+      {
+        "source_id": "cofold-arena",
+        "publisher": "CoFold Arena",
+        "date": "2026-12-20",
+        "checked_on": "2026-12-22",
+        "evidence_type": "Dated external leaderboard snapshot",
+        "title": "The top two models can trade places when the panel changes",
+        "summary": "With antibody MSAs enabled and both Fab and VHH selected, the December 20 Unseen panel contained 277 structures. OpenDDE-v2 and Mol-1 both had a displayed score for every row. Their mean DockQ differed by 0.038, but each model’s paired bootstrap rank interval spanned first and second. Resampling the same targets for both models measures sensitivity to the panel. It cannot tell us how another seed would change the result. The leaderboard lists training cutoffs of June 30, 2025 and September 30, 2021 respectively. The dates and filters matter when revisiting a live table.",
+        "references": [
+          {
+            "label": "Antibody–antigen leaderboard · live",
+            "url": "https://cofoldarena.ai/"
+          },
+          {
+            "label": "Panel, ranking and uncertainty",
+            "url": "https://cofoldarena.ai/methodology"
+          }
+        ]
+      },
       {
         "source_id": "colabfold-cuda",
         "publisher": "ColabFold-CUDA maintainers",
@@ -91,6 +160,21 @@
             "url": "https://www.lila.ai/news/how-lilas-ai-learns-to-design-quantum-dots"
           }
         ]
+      },
+      {
+        "source_id": "gromacs",
+        "publisher": "GROMACS developers",
+        "date": "2026-12-17",
+        "checked_on": "2026-12-22",
+        "evidence_type": "Patch notes; earlier release revisited",
+        "title": "A changing box can leave a GPU kernel one step behind",
+        "summary": "In the December 17 maintenance release for the 2025 series, GROMACS fixed a race in simulations that combine domain decomposition, GPU nonbonded forces, GPU coordinate buffers and a changing box. A nonlocal kernel could use the previous step’s periodic shifts and calculate incorrect forces across a boundary. A separate graph synchronization bug could leave stale coordinates or velocities in trajectory output. A timing comparison would miss both. Check forces and saved frames separately on a matched run before comparing speed. These are the developers’ fixes in 2025.6, not a measured performance gain or a claim about the latest 2026 build.",
+        "references": [
+          {
+            "label": "GROMACS 2025.6 · issues 5724 and 5833",
+            "url": "https://manual.gromacs.org/documentation/2025.6/release-notes/2025/2025.6.html"
+          }
+        ]
       }
     ],
     "pipeline": [],
@@ -98,10 +182,20 @@
   },
   "highlights": {
     "aidd": {
-      "title": "What counts as a result?",
-      "summary": "ColabFold-CUDA's new harness reports that Protenix-2 finished all 150 selected targets, then separates successful predictions from interfaces its scorer could not evaluate. Latent-X3 takes a different step: it tests whether intact bispecific constructs can engage both antigens after their binding regions are combined.",
-      "takeaway": "Keep the evidence attached to the claim. A run that finishes still needs coverage and accuracy checks. A dual-binding construct still needs evidence for the intended biological effect. ComplexMPNN adds a third lesson: preserve the test-set filter when reporting an improvement, because its lower RMSD appears in a selected subset while the full comparator set has similar RMSD.",
+      "title": "Fourteen successes. Out of how many?",
+      "summary": "In a Protenix-2 test, 14 antibody–antigen interfaces passed out of 25 scored. Two more had no score. That makes 56.0% among scored interfaces, or 51.9% across all 27 requested. Only the denominator changed.",
+      "takeaway": "The December 20 subset run used the earlier FoldBench revision 4273f68. On December 22, FoldBench and OFoldX published different counting rules. Keep the first-ranked prediction fixed and report the requested, eligible, scored and passing counts before comparing runs.",
       "references": [
+        {
+          "date": "2026-12-22",
+          "label": "FoldBench scoring",
+          "url": "https://github.com/BEAM-Labs/FoldBench/commit/de7d884b63ef58c2e04575b667086ff430c4eada"
+        },
+        {
+          "date": "2026-12-22",
+          "label": "OFoldX protocol",
+          "url": "https://github.com/OTeam-AI4S/OFoldX/blob/d49662f43953b50877c0f56380c8e594e96a8762/ofoldx/benchmarks/README.md"
+        },
         {
           "date": "2026-12-20",
           "label": "FoldBench subset harness",
@@ -128,7 +222,7 @@
       "discovered_on": "2026-12-21",
       "evidence_type": "Organizer's final benchmark report; historical background",
       "title": "CYP3A4 rankings changed as the evaluation population changed",
-      "summary": "The final structure track used 20 cryo-EM protein–ligand complexes, versus ten on the live leaderboard. Only five of the live top-ten entries remained in the final top ten. Final eligibility also required valid model reports and Hugging Face usernames and excluded disallowed multiple-account entries. Because the evaluation set and eligible entries changed together, the ranking shift cannot be attributed to test-set expansion alone. The organizer links the unblinded dataset for post-hoc analysis. This is a November 5 result backfilled on December 21, not a new event in the December 17–21 monitoring interval.",
+      "summary": "The final structure track used 20 cryo-EM protein–ligand complexes, versus ten on the live leaderboard. Only five of the live top-ten entries remained in the final top ten. Final eligibility also required valid model reports and Hugging Face usernames and excluded disallowed multiple-account entries. Because the evaluation set and eligible entries changed together, the ranking shift cannot be attributed to test-set expansion alone. The organizer links the unblinded dataset for post-hoc analysis. This is a November 5 result backfilled on December 21, before this issue’s coverage window.",
       "references": [
         {
           "label": "Organizer report · published November 5",
@@ -143,7 +237,7 @@
       "discovered_on": "2026-12-22",
       "evidence_type": "Versioned release and module documentation; earlier evidence",
       "title": "Opentrons ties software completion to physical pressure state",
-      "summary": "Robot-stack v10.2.0 was published December 14 at 18:57 UTC, or December 15 at 02:57 in Shanghai. It reports vacuum pressure from sensor B rather than averaging sensors, gates setup completion on target pressure, publishes engine state from a background task and improves recovery from tip-pickup and residual-vacuum states. The documented Vacuum Module workflow links pressure feedback, background tasks and synchronized gripper movement; spacer placement and removal remain manual. These changes make instrument state and software orchestration more inspectable. The release does not disclose a measured gain in valid biological results per hour or total assay cost. Protocol/API review is possible from the pinned source and documentation; no robot or wet-lab protocol was run for this report. This is an earlier release reviewed on December 22, outside the December 17–21 news interval.",
+      "summary": "Robot-stack v10.2.0 was published December 14 at 18:57 UTC, or December 15 at 02:57 in Shanghai. It reports vacuum pressure from sensor B rather than averaging sensors, gates setup completion on target pressure, publishes engine state from a background task and improves recovery from tip-pickup and residual-vacuum states. The documented Vacuum Module workflow links pressure feedback, background tasks and synchronized gripper movement; spacer placement and removal remain manual. These changes make instrument state and software orchestration more inspectable. The release does not disclose a measured gain in valid biological results per hour or total assay cost. Protocol/API review is possible from the pinned source and documentation; no robot or wet-lab protocol was run for this report. This is an earlier release reviewed on December 22, before this issue’s coverage window.",
       "references": [
         {
           "label": "Opentrons · robot stack v10.2.0 release · December 14 UTC",
@@ -158,6 +252,28 @@
   ],
   "checked_on": "2026-12-22",
   "technical_metrics": [
+    {
+      "id": "arena-dec20-dockq",
+      "title": "Both rank intervals span first and second",
+      "unit": "Mean DockQ",
+      "kind": "bars",
+      "series": [
+        {
+          "label": "OpenDDE-v2",
+          "value": 0.387
+        },
+        {
+          "label": "Mol-1",
+          "value": 0.349
+        }
+      ],
+      "max_value": 1,
+      "conditions": "CoFold Arena, Dec 20 snapshot. Unseen: July 1, 2025 to Dec 20, 2026. Fab and VHH with antibody MSAs, 277/277 scores displayed for each model. One seed, ten trunk passes, five samples for AF3-style models, top one by confidence. Model releases: Dec 1 and Oct 27, 2026, respectively.",
+      "evidence": "Arena reports 95% paired bootstrap uncertainty across 1,000 resamples: 0.387 ± 0.042 and 0.349 ± 0.040. Lineage ranking enabled. These are structural scores, not binding measurements. The live panel can change.",
+      "url": "https://cofoldarena.ai/",
+      "source_date": "2026-12-20",
+      "checked_on": "2026-12-22"
+    },
     {
       "id": "latent-x3-binding",
       "title": "From constructs to binding in both orders",
@@ -199,7 +315,7 @@
         }
       ],
       "max_value": 27,
-      "conditions": "The maintainer reports 150/150 targets completed, but only 25/27 antibody–antigen interfaces were scorable. The reported 56% success uses those 25 as its denominator. A100 40 GB; Protenix-2; one seed, ten recycles, five samples, 200 steps.",
+      "conditions": "The maintainer reports 150/150 targets completed, but only 25/27 antibody–antigen interfaces were scorable. The reported 56% success uses those 25 as its denominator. A100 40 GB; Protenix-2; one seed, ten recycles, five samples, 200 steps. Seed 42, FoldBench 4273f68, top-ranked DockQ ≥ 0.23. The reported 56.0% implies 14 passes; two interfaces from 8f60 had no score.",
       "evidence": "Developer-reported baseline, not an independent rerun. Single-seed results and separate ColabFold MSAs are not directly comparable with the full five-seed FoldBench leaderboard.",
       "url": "https://github.com/sokrypton/colabfold-cuda/blob/f8b69b5d335a4274649c045e21068398e0413ab3/bench/foldbench/README.md",
       "source_date": "2026-12-20",
@@ -226,5 +342,6 @@
       "source_date": "2026-12-17",
       "checked_on": "2026-12-22"
     }
-  ]
+  ],
+  "checked_at": "2026-12-22T10:21:39Z"
 }

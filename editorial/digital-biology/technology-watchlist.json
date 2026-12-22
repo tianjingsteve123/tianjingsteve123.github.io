@@ -21,67 +21,113 @@
         {
           "id": "af3",
           "name": "AF3",
-          "type": "Structure-prediction model",
-          "status": "Latest version not yet verified",
-          "version": "Latest model, weights and service versions require verification.",
-          "evidence": "Keep the AF3 entry separate from the unresolved isdde name. Model weights and hosted services need their own version records.",
+          "type": "Structure prediction",
+          "status": "Release notes",
+          "version": "AlphaFold 3 code v3.0.5 · Oct 30, 2026",
+          "evidence": "The upstream release covers preprocessing, CPU search and input handling. It does not identify a new checkpoint or server deployment.",
           "focus": "Task coverage, weights and services, task-specific benchmarks and inference cost.",
-          "checked_on": null,
-          "change": "Watchlist integrated on December 22; no new release or measured improvement is asserted by this entry.",
-          "reproduction_value": "Re-run a matched target set with fixed MSA, templates and sampling budget.",
-          "references": []
+          "checked_on": "2026-12-22",
+          "change": "The maintainers changed MSA processing, CPU threading and validation of chain identifiers. No newer release appeared on the release endpoint.",
+          "reproduction_value": "Compare preprocessing and GPU inference separately. Keep the MSA inputs and model parameters fixed.",
+          "references": [
+            {
+              "label": "DeepMind · v3.0.5",
+              "url": "https://github.com/google-deepmind/alphafold3/releases/tag/v3.0.5"
+            }
+          ],
+          "source_date": "2026-10-30"
         },
         {
           "id": "isdde",
           "name": "isdde",
-          "type": "User-specified entry; identity unresolved",
-          "status": "Identity / version pending",
-          "version": "Official identity and version not yet established.",
-          "evidence": "The saved name has not been mapped to a confirmed model, service or platform.",
+          "type": "Unresolved label",
+          "status": "Identity pending",
+          "version": "No verified version for this spelling.",
+          "evidence": "Isomorphic Labs described IsoDDE on Feb 10, 2026. The article does not establish that the label isdde refers to that engine.",
           "focus": "Publishing organization, relationship to AF3, interfaces and independent evaluation.",
-          "checked_on": null,
-          "change": "Watchlist integrated on December 22; no new release or measured improvement is asserted by this entry.",
-          "reproduction_value": "Resolve the project identity before selecting an implementation.",
-          "references": []
+          "checked_on": "2026-12-22",
+          "change": "The similar spelling is a lead only. No AF3 release or benchmark score is assigned to this record.",
+          "reproduction_value": "Check the original publisher and model identifier before attributing a run.",
+          "references": [
+            {
+              "label": "Isomorphic Labs · separate name, Feb 10",
+              "url": "https://www.isomorphiclabs.com/articles/the-isomorphic-labs-drug-design-engine-unlocks-a-new-frontier"
+            }
+          ],
+          "source_date": null
         },
         {
           "id": "openddev2",
           "name": "openddev2",
-          "type": "Structure-prediction candidate",
-          "status": "Identity / version pending",
-          "version": "The v2 suffix is a user-supplied label, not a verified release.",
-          "evidence": "Keep the original spelling until an official source establishes the name, weights and version.",
+          "type": "Structure prediction",
+          "status": "Code and external panel",
+          "version": "OpenDDE 2.0.0 · Dec 1, 2026",
+          "evidence": "Aureka’s release separates the cofold-only weights from the combined checkpoint. The Arena identifies its entry as OpenDDE-v2, but the leaderboard row does not establish the file digest.",
           "focus": "Antibody–antigen tasks, Fab/VHH evidence, new weights and equal-budget evaluation.",
-          "checked_on": null,
-          "change": "Watchlist integrated on December 22; no new release or measured improvement is asserted by this entry.",
-          "reproduction_value": "Match the tested checkpoint to public artifacts before reproducing a benchmark.",
-          "references": []
+          "checked_on": "2026-12-22",
+          "change": "The Dec 20 antibody panel reports 0.387 mean DockQ across 277 structures with MSAs. The Dec 10 repository snapshot bc9ebfa edits documentation.",
+          "reproduction_value": "Match the exact weight file, cutoff and panel before attributing any difference to the checkpoint. Check the v2 license separately.",
+          "references": [
+            {
+              "label": "Aureka · pinned release notes",
+              "url": "https://github.com/aurekaresearch/OpenDDE/blob/bc9ebfa96f775b882e401cec708200b11ecb9588/README.md"
+            },
+            {
+              "label": "CoFold Arena · live panel",
+              "url": "https://cofoldarena.ai/"
+            }
+          ],
+          "source_date": "2026-12-01"
         },
         {
           "id": "mol1",
           "name": "Mol-1",
-          "type": "Structure-prediction candidate",
-          "status": "Latest version not yet verified",
-          "version": "Latest checkpoint and benchmarked version not yet verified.",
-          "evidence": "The entry is retained from the research watchlist; it is not a current leaderboard claim.",
+          "type": "Structure prediction",
+          "status": "Code and external panel",
+          "version": "Molence Bio Mol-1 · 442a4df, Dec 11, 2026",
+          "evidence": "The Arena lists the model release as Oct 27, 2026. The Dec 11 code snapshot updates the citation, not the weights.",
           "focus": "Task coverage, missing predictions, structural quality and GPU cost.",
-          "checked_on": null,
-          "change": "Watchlist integrated on December 22; no new release or measured improvement is asserted by this entry.",
-          "reproduction_value": "Establish common targets and failure denominators before comparing scores.",
-          "references": []
+          "checked_on": "2026-12-22",
+          "change": "The Dec 20 antibody panel reports 0.349 mean DockQ across 277 structures with MSAs. The panel is newer than the repository edit.",
+          "reproduction_value": "Use the same date range and antibody formats. A repository SHA does not establish the Arena’s checkpoint digest.",
+          "references": [
+            {
+              "label": "Molence Bio · citation commit",
+              "url": "https://github.com/molence/Mol-1/commit/442a4df50f0b299c52dc89d0fd30491cae39f0a8"
+            },
+            {
+              "label": "CoFold Arena · live panel",
+              "url": "https://cofoldarena.ai/"
+            }
+          ],
+          "source_date": "2026-12-11"
         },
         {
           "id": "ofoldx",
           "name": "ofoldx",
-          "type": "User-specified entry; identity unresolved",
-          "status": "Identity / version pending",
-          "version": "Official name, publisher and version not yet established.",
-          "evidence": "Code and weight provenance remain unresolved.",
-          "focus": "Capabilities, public artifacts, evaluation coverage and reproduction requirements.",
-          "checked_on": null,
-          "change": "Watchlist integrated on December 22; no new release or measured improvement is asserted by this entry.",
-          "reproduction_value": "Verify identity and license before choosing an executable baseline.",
-          "references": []
+          "type": "Evaluation software",
+          "status": "Source revision",
+          "version": "OFoldX d49662f · Dec 22, 2026",
+          "evidence": "OTeam’s PyTorch library now separates FoldBench prediction and scoring. The data release is v1.0. The repository showed no tagged release on its Releases page.",
+          "focus": "Which targets count when the top prediction cannot be read?",
+          "checked_on": "2026-12-22",
+          "change": "With incomplete inputs allowed, DockQ success still counts a missing prediction when the reference has native contacts. Means use observed scores. A change of denominator can change a score without changing the model.",
+          "reproduction_value": "Compare n_expected, n_scored and n_no_native_contacts for the same predictions. Keep Top1 separate from metric-specific Best.",
+          "references": [
+            {
+              "label": "Commit · inference and scoring",
+              "url": "https://github.com/OTeam-AI4S/OFoldX/commit/d49662f43953b50877c0f56380c8e594e96a8762"
+            },
+            {
+              "label": "Target aggregation",
+              "url": "https://github.com/OTeam-AI4S/OFoldX/blob/d49662f43953b50877c0f56380c8e594e96a8762/ofoldx/benchmarks/foldbench/suite.py"
+            },
+            {
+              "label": "Protocol",
+              "url": "https://github.com/OTeam-AI4S/OFoldX/blob/d49662f43953b50877c0f56380c8e594e96a8762/ofoldx/benchmarks/README.md"
+            }
+          ],
+          "source_date": "2026-12-22"
         }
       ],
       "references": [
@@ -92,6 +138,14 @@
         {
           "label": "FoldBench code and task definitions",
           "url": "https://github.com/BEAM-Labs/FoldBench"
+        },
+        {
+          "label": "FoldBench · Dec 22 change to the default denominator",
+          "url": "https://github.com/BEAM-Labs/FoldBench/commit/de7d884b63ef58c2e04575b667086ff430c4eada"
+        },
+        {
+          "label": "CoFold Arena · antibody panel, last updated Dec 20",
+          "url": "https://cofoldarena.ai/"
         }
       ]
     },
@@ -104,33 +158,48 @@
         {
           "id": "rfd4",
           "name": "RFD4-Proteina",
-          "type": "Generative design model",
-          "status": "Latest version not yet verified",
-          "version": "Latest model, weights and code need a fresh release check.",
-          "evidence": "Existing project work does not establish that its checkpoint is still the latest public version.",
+          "type": "Generative model",
+          "status": "Model card",
+          "version": "RFD4-Proteina · Oct 19 release, Nov 13 snapshot 5ec66c3",
+          "evidence": "NVIDIA describes the native and Diffusers bundles as different layouts of the same tensors. The repository timestamp dates the snapshot, not a retraining run.",
           "focus": "Design constraints, joint generation, independent refolding, wet-lab evidence and sampling cost.",
-          "checked_on": null,
-          "change": "Watchlist integrated on December 22; no new release or measured improvement is asserted by this entry.",
-          "reproduction_value": "Lock the exact checkpoint and measure accepted designs per complete compute and assay budget.",
+          "checked_on": "2026-12-22",
+          "change": "No new native checkpoint was established in this window. Repackaging does not provide independent validation.",
+          "reproduction_value": "Distinguish the code revision from the weights. Preserve generated, scored and tested counts, computational budget and assay denominators separately.",
           "references": [
             {
-              "label": "Model-card source lead; latest version pending",
+              "label": "NVIDIA · pinned native model card",
+              "url": "https://huggingface.co/nvidia/RFD4-Proteina/tree/5ec66c399bf0b48727ab24e6b298dcf33864fa07"
+            },
+            {
+              "label": "NVIDIA · model card",
               "url": "https://huggingface.co/nvidia/RFD4-Proteina"
             }
-          ]
+          ],
+          "source_date": "2026-10-19"
         },
         {
           "id": "bindcraftv2",
           "name": "bindcraftv2",
-          "type": "User-specified design workflow",
-          "status": "Identity / version pending",
-          "version": "The v2 suffix needs confirmation from the publisher.",
-          "evidence": "Workflow releases and underlying model versions must be recorded separately.",
+          "type": "Design workflow",
+          "status": "Release notes",
+          "version": "Pacesa Lab BindCraft2 v1.0.4 · Oct 19, 2026",
+          "evidence": "BindCraft2 is the project name. Its workflow release, predictor weights and filtering settings have separate identities.",
           "focus": "Design and filtering steps, binding and specificity assays, and success-rate denominators.",
-          "checked_on": null,
-          "change": "Watchlist integrated on December 22; no new release or measured improvement is asserted by this entry.",
-          "reproduction_value": "Reproduce the full selection process, including rejected designs and compute cost.",
-          "references": []
+          "checked_on": "2026-12-22",
+          "change": "The release changed how confidence enters the scoring of structural differences. The Dec 14 installer merge on main is distinct from that release. Neither establishes a gain in measured binding.",
+          "reproduction_value": "Read acceptance counts alongside the number of candidates evaluated. A change in the screening budget confounds comparisons of pass rates.",
+          "references": [
+            {
+              "label": "Pacesa Lab · BindCraft2 v1.0.4",
+              "url": "https://github.com/PacesaLab/BindCraft2/releases/tag/v1.0.4"
+            },
+            {
+              "label": "Code history",
+              "url": "https://github.com/PacesaLab/BindCraft2/commits/main/"
+            }
+          ],
+          "source_date": "2026-10-19"
         }
       ]
     },
@@ -143,85 +212,121 @@
         {
           "id": "cupotential",
           "name": "cuPotential",
-          "type": "Scientific-computing toolchain",
-          "status": "Latest version not yet verified",
-          "version": "Current release, preview status and exact commit need verification.",
-          "evidence": "The imported watchlist keeps earlier work separate from a current-version claim.",
+          "type": "OpenMM plugin",
+          "status": "Release and user report",
+          "version": "v0.3.5 · Nov 15 tag, Nov 16 wheel, 2026",
+          "evidence": "PyPI metadata requires OpenMM with CUDA 13, at least 8.4 and below 8.5. OpenMM 8.6.1 falls outside this range. The C API is experimental.",
           "focus": "API changes, dependencies, hardware, energy/force checks and integration feedback.",
-          "checked_on": null,
-          "change": "Watchlist integrated on December 22; no new release or measured improvement is asserted by this entry.",
-          "reproduction_value": "Compare correctness first, then steady-state and complete workflow time on matched systems.",
+          "checked_on": "2026-12-22",
+          "change": "Issue 13 (Dec 14) reports an energy accumulator overflow during cross-state evaluations with a custom cutoff. It remains a user report, not a confirmed fix or evidence that all calculations fail.",
+          "reproduction_value": "Compare energies with a reference implementation before interpreting timing. Record plugin, OpenMM and runtime versions together. No GPU rerun here.",
           "references": [
             {
-              "label": "Official releases; current version check pending",
-              "url": "https://github.com/NVIDIA/cuPotential/releases/latest"
+              "label": "NVIDIA · tag v0.3.5",
+              "url": "https://github.com/NVIDIA/cuPotential/releases/tag/v0.3.5"
             },
             {
-              "label": "Package source lead",
-              "url": "https://pypi.org/project/nv-openmm-plugin/"
+              "label": "Wheel metadata · exact version",
+              "url": "https://pypi.org/pypi/nv-openmm-plugin/0.3.5/json"
             },
             {
-              "label": "Official documentation",
-              "url": "https://docs.nvidia.com/cuda/cupotential"
+              "label": "Developer report · issue 13",
+              "url": "https://github.com/NVIDIA/cuPotential/issues/13"
+            },
+            {
+              "label": "NVIDIA · API status",
+              "url": "https://github.com/NVIDIA/cuPotential/blob/main/README.md"
             }
-          ]
+          ],
+          "source_date": "2026-11-15"
         },
         {
           "id": "cuest",
           "name": "cuEST",
-          "type": "Scientific-computing toolchain candidate",
-          "status": "Latest version not yet verified",
-          "version": "Release, API/SDK version and task coverage need verification.",
-          "evidence": "The name is preserved from the supplied watchlist; this entry makes no unverified feature or performance claim.",
+          "type": "Electronic structure library",
+          "status": "Release notes",
+          "version": "cuEST 0.3.0 · CUDA 13 Python wheel, Nov 13, 2026",
+          "evidence": "NVIDIA documents direct Coulomb and exchange operations and Grid-K. The initial implementations target data-center GPUs with full-rate FP64. The date here refers to the package upload.",
           "focus": "Algorithms, numerical precision, hardware compatibility, examples and developer feedback.",
-          "checked_on": null,
-          "change": "Watchlist integrated on December 22; no new release or measured improvement is asserted by this entry.",
-          "reproduction_value": "Identify the supported workload and environment before a matched correctness/performance test.",
-          "references": []
+          "checked_on": "2026-12-22",
+          "change": "This version expands the building blocks for electronic structure calculations. Release notes alone do not measure time to convergence in a full calculation.",
+          "reproduction_value": "Compare energies and gradients with a reference at matched precision. Report the full solver time separately from an integral kernel.",
+          "references": [
+            {
+              "label": "NVIDIA · release notes",
+              "url": "https://docs.nvidia.com/cuda/cuest/release-notes.html"
+            },
+            {
+              "label": "PyPI · CUDA 13 bindings",
+              "url": "https://pypi.org/project/nvidia-cuest-cu13/0.3.0/"
+            }
+          ],
+          "source_date": "2026-11-13"
         },
         {
           "id": "openmm",
           "name": "OpenMM",
-          "type": "Molecular-simulation software and API",
-          "status": "Latest version not yet verified",
-          "version": "Current release, plugins and dependency versions need verification.",
-          "evidence": "No new performance run was performed while integrating this catalog.",
+          "type": "Simulation engine",
+          "status": "Release and open PR",
+          "version": "8.6.1 · Sep 11, 2026; PR 5680 open",
+          "evidence": "The release fixes PythonForce and CustomNonbondedForce issues among others. CUDA allocation diagnostics are a separate proposal from Dec 19.",
           "focus": "API/plugin compatibility, GPU backends, numerical quality, issues and pull requests.",
-          "checked_on": null,
-          "change": "Watchlist integrated on December 22; no new release or measured improvement is asserted by this entry.",
-          "reproduction_value": "Lock the system, force field, integrator, precision and timing boundaries.",
+          "checked_on": "2026-12-22",
+          "change": "PR 5680 proposes showing requested bytes, device ID and memory availability on allocation failure. It does not increase memory capacity.",
+          "reproduction_value": "Distinguish the released error message from any development build and compare memory snapshots under the same workload.",
           "references": [
             {
-              "label": "Official documentation",
-              "url": "https://docs.openmm.org/latest/userguide/theory/01_introduction.html"
+              "label": "OpenMM · 8.6.1",
+              "url": "https://github.com/openmm/openmm/releases/tag/8.6.1"
+            },
+            {
+              "label": "Proposed CUDA diagnostics",
+              "url": "https://github.com/openmm/openmm/pull/5680"
             }
-          ]
+          ],
+          "source_date": "2026-09-11"
         },
         {
           "id": "gromacs",
           "name": "GROMACS",
-          "type": "Molecular-simulation software",
-          "status": "Latest version not yet verified",
-          "version": "Current release and GPU/parallel support need verification.",
-          "evidence": "Performance comparisons require the same system, parameters and hardware.",
+          "type": "Simulation engine",
+          "status": "Release notes",
+          "version": "2025.6 maintenance release · Dec 17, 2026",
+          "evidence": "The release notes separate an outdated periodic shift vector in the force kernel from stale coordinate or velocity output after graph execution.",
           "focus": "Multi-GPU performance, numerical agreement, build compatibility and community maintenance.",
-          "checked_on": null,
-          "change": "Watchlist integrated on December 22; no new release or measured improvement is asserted by this entry.",
-          "reproduction_value": "Separate kernel changes from changes in system settings and parallel configuration.",
-          "references": []
+          "checked_on": "2026-12-22",
+          "change": "This older maintenance branch fixes races in GPU simulations. No inference about an unreleased branch or throughput follows from the notes.",
+          "reproduction_value": "Check force and trajectory agreement separately, with the GPU backend, decomposition and graph mode recorded.",
+          "references": [
+            {
+              "label": "GROMACS · 2025 series",
+              "url": "https://manual.gromacs.org/documentation/2025.6/release-notes/2025/2025.6.html"
+            }
+          ],
+          "source_date": "2026-12-17"
         },
         {
           "id": "amber",
           "name": "AMBER",
-          "type": "Molecular-simulation suite",
-          "status": "Latest version not yet verified",
-          "version": "Verify each relevant component and its release separately.",
-          "evidence": "Component, release and license changes were not rechecked during catalog integration.",
+          "type": "Simulation suite",
+          "status": "Patch index",
+          "version": "AmberTools26 update.5 · pmemd26 update.6",
+          "evidence": "The two official patch lists identify April 2026 as the series date. Neither index gives an exact publication date for its final patch.",
           "focus": "GPU performance, force fields, supported functions, compatibility and user practice.",
-          "checked_on": null,
-          "change": "Watchlist integrated on December 22; no new release or measured improvement is asserted by this entry.",
-          "reproduction_value": "Reproduce a named component in its supported environment before comparing timings.",
-          "references": []
+          "checked_on": "2026-12-22",
+          "change": "AmberTools lists an integer overflow fix for sander. The pmemd notes separately describe numerical problems in systems with millions of atoms. Neither can be dated to this review window.",
+          "reproduction_value": "Record each executable’s update level. A pmemd fix does not identify the version of sander that generated a reference.",
+          "references": [
+            {
+              "label": "AmberTools · updates",
+              "url": "https://ambermd.org/ATPatches.php"
+            },
+            {
+              "label": "pmemd · updates",
+              "url": "https://ambermd.org/AmberPatches.php"
+            }
+          ],
+          "source_date": null
         }
       ]
     },
@@ -234,46 +339,67 @@
         {
           "id": "bindclaw",
           "name": "BindClaw",
-          "type": "Scientific-agent candidate",
-          "status": "Latest version not yet verified",
-          "version": "Code, model and service versions need separate checks.",
-          "evidence": "The publisher, available capabilities and release state need original-source verification.",
+          "type": "Scientific workflow",
+          "status": "Developer report",
+          "version": "NVIDIA technical report · Oct 28, 2026",
+          "evidence": "The authors describe a human-assisted campaign. They distinguish computational assessments from the subsequent physical measurements.",
           "focus": "Scientific tasks, tool workflow, application papers, validation, experiment feedback and cost.",
-          "checked_on": null,
-          "change": "Watchlist integrated on December 22; no new release or measured improvement is asserted by this entry.",
-          "reproduction_value": "Run an auditable held-out task with explicit failure and human-intervention records.",
-          "references": []
+          "checked_on": "2026-12-22",
+          "change": "The project page still lists code as forthcoming. Neither a release tag nor a fully autonomous system can be inferred from the reported case.",
+          "reproduction_value": "Separate human decisions, model calls and assay results. The report does not supply an independently replayed workload with complete costs and failure logs.",
+          "references": [
+            {
+              "label": "NVIDIA · dated report",
+              "url": "https://research.nvidia.com/labs/dbr/assets/pages/bindclaw/assets/bindclaw-paper.pdf"
+            },
+            {
+              "label": "NVIDIA · project status",
+              "url": "https://research.nvidia.com/labs/dbr/assets/pages/bindclaw/"
+            }
+          ],
+          "source_date": "2026-10-28"
         },
         {
           "id": "rosalind",
           "name": "Rosalind",
-          "type": "Scientific model/service and workbench",
-          "status": "Latest version not yet verified",
-          "version": "Model ID, service and application releases need separate checks.",
-          "evidence": "A model capability is not evidence of an agent completing a research task.",
+          "type": "Model and workbench",
+          "status": "Official documentation",
+          "version": "GPT-Rosalind-6 · Oct 30 system card; Workbench described Aug 28, 2026",
+          "evidence": "OpenAI documents a life-sciences model and an environment that connects guided tasks, tools and scientific viewers. The two have different publication records.",
           "focus": "Official releases, scientific applications, tool calls, external evaluations and failures.",
-          "checked_on": null,
-          "change": "Watchlist integrated on December 22; no new release or measured improvement is asserted by this entry.",
-          "reproduction_value": "Compare complete tasks with the same tools, evidence and human-review budget.",
+          "checked_on": "2026-12-22",
+          "change": "The model card does not pin the backend of a particular Workbench session. No new service build is established here.",
+          "reproduction_value": "Record the model, application, permitted tools and human reviews independently. Check whether the output can be traced to evidence after an interruption.",
           "references": [
             {
-              "label": "Workbench source lead; current release check pending",
+              "label": "OpenAI · system card",
+              "url": "https://deploymentsafety.openai.com/gpt-rosalind-6"
+            },
+            {
+              "label": "OpenAI · Workbench overview",
               "url": "https://developers.openai.com/blog/rosalind-workbench"
             }
-          ]
+          ],
+          "source_date": "2026-10-30"
         },
         {
           "id": "claude-sciences",
           "name": "Claude Science",
-          "type": "User-specified scientific product family",
-          "status": "Identity / version pending",
-          "version": "Confirm the official product name and model/platform versions.",
-          "evidence": "The saved alias “Claude sciences” is retained for identity checking.",
+          "type": "Science applications",
+          "status": "Application evidence",
+          "version": "Claude Conjectures · Dec 17, 2026; umbrella label unresolved",
+          "evidence": "Anthropic describes human curation of leads from analyses of public data. The dated catalog is an application, not a release called Claude Science.",
           "focus": "Scientific applications, tool integration, reproducible cases, human review, recovery and cost.",
-          "checked_on": null,
-          "change": "Watchlist integrated on December 22; no new release or measured improvement is asserted by this entry.",
-          "reproduction_value": "Reproduce a specified application with complete prompts, tools and acceptance criteria.",
-          "references": []
+          "checked_on": "2026-12-22",
+          "change": "No new model ID follows from this publication. The selected examples lack a representative denominator for estimating the discovery rate.",
+          "reproduction_value": "Distinguish the total candidate pool from the curated subset and independently confirmed claims. Review labor, failed attempts and complete cost remain unclear.",
+          "references": [
+            {
+              "label": "Anthropic · Claude Conjectures",
+              "url": "https://www.anthropic.com/conjectures"
+            }
+          ],
+          "source_date": "2026-12-17"
         }
       ]
     },
@@ -286,20 +412,25 @@
         {
           "id": "ablab",
           "name": "AbLab",
-          "type": "Antibody-developability model lead",
-          "status": "Latest version not yet verified",
-          "version": "Paper, methods, results and open artifacts still need full-text verification.",
-          "evidence": "The saved record identifies “AbLab: A Multi-Instance, Multi-Task Model for Antibody Developability Predictions”. Its DOI was recorded as a bioRxiv lead; full text and performance remain unverified.",
+          "type": "Antibody developability study",
+          "status": "Full text unavailable",
+          "version": "Preprint posted Dec 17, 2026 · DOI metadata only",
+          "evidence": "Crossref confirms the title and posting date. The full text was rate-limited. We could not verify the methods, model revision or experiments.",
           "focus": "Multi-instance and multi-task learning, external generalization, independent experiments and open resources.",
-          "checked_on": null,
-          "change": "Watchlist integrated on December 22; no new release or measured improvement is asserted by this entry.",
-          "reproduction_value": "Check code, weights, data splits, missing-label handling and experimentally measured properties.",
+          "checked_on": "2026-12-22",
+          "change": "No performance estimate has been added. The date embedded in the DOI is not the posting date.",
+          "reproduction_value": "A useful review needs the family and assay splits, treatment of missing labels, per-task transfer effects and calibration, independent measurements, artifacts and GPU cost.",
           "references": [
             {
-              "label": "Saved paper lead; full-text check pending",
+              "label": "Crossref · posting metadata",
+              "url": "https://api.crossref.org/works/10.64898/2026.12.16.773401"
+            },
+            {
+              "label": "AbLab · article record",
               "url": "https://doi.org/10.64898/2026.12.16.773401"
             }
-          ]
+          ],
+          "source_date": "2026-12-17"
         }
       ]
     },
@@ -342,9 +473,9 @@
           "name": "Opentrons · Flex robot stack and Protocol API",
           "type": "Open robot software, liquid handling and module integration",
           "status": "Versioned software release and detailed hardware/API documentation read",
-          "version": "Robot stack v10.2.0; current vacuum-module documentation specifies Protocol API 2.31",
+          "version": "Robot stack v10.2.0 (2b1f7fd) · Dec 14 UTC; Vacuum Module docs: Protocol API 2.31",
           "source_date": "2026-12-14T18:57:37Z",
-          "source_date_note": "December 15, 2026 at 02:57:37 Shanghai. An earlier release reviewed on December 22; outside this issue’s December 17–21 news interval.",
+          "source_date_note": "December 15 in Shanghai; background release reviewed on December 22.",
           "geography": "United States; globally available open repository and documentation",
           "evidence": "The official release record lists changes to report vacuum pressure from sensor B rather than averaging sensors A and B, allow setup to pass only after target pressure is reached, publish engine state from a background task, and improve recovery from tip-pickup and residual-vacuum states. Current documentation describes a physical vacuum module, gripper-compatible collar/plate movement, pressure feedback, background Task operations, and synchronization before moving labware. Spacers still require manual placement/removal. This is source-level and documented behavior, not an independent assay-performance benchmark.",
           "focus": "Hardware state and software state must agree: sensor choice, pressure completion, gripper interlocks, concurrent scheduling, recovery semantics, and remaining manual setup.",
@@ -370,14 +501,14 @@
           "id": "eli-lilly-lab-in-the-loop",
           "name": "Eli Lilly · agentic wet labs and computational dry labs",
           "type": "Pharma deployment architecture and scientific workflow integration",
-          "status": "Required deployment watch; older dated primary disclosures, no verified seven-day technical update",
+          "status": "Deployment details pending",
           "version": "January 12 co-innovation architecture; June 23 BioNeMo Agent Toolkit adoption disclosure; no public robot-stack version identified",
           "source_date": "2026-06-23",
           "geography": "United States; global pharmaceutical research operations",
           "evidence": "The January 12 official joint announcement, fully readable on NVIDIA's newsroom, proposes a scientist-in-the-loop continuous learning system connecting Lilly's agentic wet labs and computational dry labs. BioNeMo, AI compute, robotics and manufacturing digital twins are named. The June 23 official BioNeMo Agent Toolkit announcement identifies Lilly as using the toolkit for repeatable scientific workflows. Neither inspected source supplies an instrument-level deployment bill of materials, a completed workflow benchmark, assay QC/failure distributions, intervention logs or measured all-in cost per valid experiment.",
           "focus": "Separate compute/model infrastructure from functioning physical workcells. Watch instrument interfaces, scheduler/agent authority, validated assay handoffs, operational staffing, and whether experimental data actually changes subsequent design or model parameters.",
           "checked_on": "2026-12-22",
-          "change": "No new technical release in the last seven days was verified in this bounded pass. Retain January 12 and June 23 as background dates. The January document's 24/7 AI-assisted experimentation is an objective; it does not establish unattended 24/7 operation, better clinical outcomes or a demonstrated discovery-productivity gain. Investment size and commercial partnership terms belong in Deals rather than serving as technical evidence.",
+          "change": "The Dec 22 news index check did not establish a new technical release. The January and June announcements describe architecture and adoption. Neither documents uninterrupted operation or cost per valid result.",
           "reproduction_value": "Currently an evidence-gathering target, not a reproducible end-to-end system. Useful next evidence would be a named assay and instrument chain, versioned orchestration/driver interfaces, repeatability and intervention measurements, complete timing/cost accounting, and independently inspectable results. An open BioNeMo toolkit does not make Lilly's proprietary wet-lab deployment reproducible.",
           "references": [
             {
@@ -442,6 +573,16 @@
             }
           ]
         }
+      ],
+      "references": [
+        {
+          "label": "Tecan · audit logs and policy controls, Dec 1 background",
+          "url": "https://www.tecan.com/customer-news/tecan-advances-secure-agentic-control-of-lab-automation-with-nvidia-openshell-2413"
+        },
+        {
+          "label": "Automata · UK case study, expected capacity rather than an independently timed run",
+          "url": "https://www.automata.tech/case-studies/reducing-human-interaction-in-a-genomics-testing-system/"
+        }
       ]
     }
   ],
@@ -451,5 +592,6 @@
     "Separate computational scores, developer experiments, independent validation and patient outcomes.",
     "Measure numerical correctness before performance; report hardware, dependencies and end-to-end timing.",
     "No verified update and inaccessible source are different outcomes. Do not label an old snapshot live."
-  ]
+  ],
+  "reviewed_at": "2026-12-22T10:21:39Z"
 }

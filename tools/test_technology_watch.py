@@ -316,7 +316,10 @@ class TechnologyWatchTests(unittest.TestCase):
         weekly.validate(self.source_catalog, self.issues)
         self.assertTrue(any("checked_on" not in issue for issue in self.issues))
         late_check = deepcopy(self.issue)
-        self.assertGreater(late_check["checked_on"], late_check["through"])
+        # The daily edition can be checked on its last reporting day. Exercise
+        # a later check independently of when the live edition was updated.
+        reviewed = late_check.get("checked_on") or late_check["through"]
+        late_check["checked_on"] = (date.fromisoformat(reviewed) + timedelta(days=1)).isoformat()
         # Checking a source after the coverage window does not make its
         # original publication date a new event.
         late_check["technical_metrics"][0]["checked_on"] = late_check["checked_on"]

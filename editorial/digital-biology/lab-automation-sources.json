@@ -1,7 +1,7 @@
 {
   "checked_on": "2026-12-22",
-  "cutoff": "2026-12-22T02:02:05+08:00",
-  "review_window": "Rolling seven days ending at the cutoff; retain original source date and timezone. This is a bounded public-source review, not comprehensive global coverage.",
+  "cutoff": "2026-12-22T10:21:39Z",
+  "review_window": "Follow-up since the previous check, with a 48-hour lookback. Older evidence keeps its original publication date. Access notes below distinguish the earlier review from the follow-up.",
   "source_catalog": [
     {
       "id": "lila-official",
@@ -13,7 +13,9 @@
         "https://www.lila.ai/news/rss.xml"
       ],
       "access": "Homepage and the two December 18 technical reports read in full, HTTP 200. RSS URL is linked by the official articles; feed itself not inspected.",
-      "use": "Track dated experimental architecture/results and disclosed failure boundaries; distinguish physical campaigns, simulated benchmarks and future targets."
+      "use": "Track dated experimental architecture/results and disclosed failure boundaries; distinguish physical campaigns, simulated benchmarks and future targets.",
+      "follow_up_on": "2026-12-22",
+      "follow_up": "News index still features the Dec 18 research. No newer technical workcell record verified."
     },
     {
       "id": "opentrons-code-docs",
@@ -25,7 +27,9 @@
         "https://docs.opentrons.com/python-api/"
       ],
       "access": "Marketing homepage returned 403. Official GitHub public releases API returned 200; v10.2.0 full release text read. Current official API/module documentation returned 200.",
-      "use": "Prefer release tags, exact patches, API-version requirements and hardware restrictions over marketing release summaries."
+      "use": "Prefer release tags, exact patches, API-version requirements and hardware restrictions over marketing release summaries.",
+      "follow_up_on": "2026-12-22",
+      "follow_up": "Release page still marks v10.2.0 latest. REST release endpoint returned 403. No physical run."
     },
     {
       "id": "eli-lilly-official",
@@ -38,7 +42,9 @@
         "https://nvidianews.nvidia.com/search?q=lilly"
       ],
       "access": "Lilly homepage, sitemap and investor index/RSS were blocked in this pass. Two exact official joint/partner releases on NVIDIA Newsroom were fully read, HTTP 200. A February 26 AI-factory article was discovered in the official search index but its body was not readable; no claims are based on that unread body.",
-      "use": "Require a named assay, software/hardware implementation and measured workflow outcome before labeling pharma lab deployment validated."
+      "use": "Require a named assay, software/hardware implementation and measured workflow outcome before labeling pharma lab deployment validated.",
+      "follow_up_on": "2026-12-22",
+      "follow_up": "Lilly news landing page readable. No dated instrument-level evidence established there; investor coverage remains incomplete."
     },
     {
       "id": "sila-official",
@@ -51,7 +57,9 @@
         "https://sila2.gitlab.io/sila_python/"
       ],
       "access": "Homepage, standard overview and Python documentation read, HTTP 200. Active alternatives are linked at https://gitlab.com/unitelabs/cdk/python-cdk and https://gitlab.com/unitelabs/sila2/sila-python but were not audited.",
-      "use": "Monitor standards, implementation maintenance, observable command semantics and instrument-driver interoperability."
+      "use": "Monitor standards, implementation maintenance, observable command semantics and instrument-driver interoperability.",
+      "follow_up_on": "2026-12-22",
+      "follow_up": "Homepage lists Nov 9 conference recordings. No new version established."
     },
     {
       "id": "megarobo-official",
@@ -64,7 +72,9 @@
         "https://www.megalaxylab.com/#platform"
       ],
       "access": "Official homepage (including browser rendering), Scilia, Megalaxy homepage and API page read, HTTP 200. megarobo.tech redirected to megarobo.com. No dated release index was established.",
-      "use": "Separate platform/interface demonstrations and pricing claims from actual raw assay results and sustained autonomous production."
+      "use": "Separate platform/interface demonstrations and pricing claims from actual raw assay results and sustained autonomous production.",
+      "follow_up_on": "2026-12-22",
+      "follow_up": "API page still marks examples as demonstrations. No dated production interface verified."
     },
     {
       "id": "automata-official",
@@ -77,7 +87,9 @@
         "https://www.automata.tech/case-studies/reducing-human-interaction-in-a-genomics-testing-system/"
       ],
       "access": "Homepage read, HTTP 200. It describes LINQ Python SDK, Canvas, hybrid static/dynamic scheduling, digital-workcell simulation, driver/engine version control, MCP and REST integration. Listed detail pages were discovered from official links but not fully read in this bounded pass.",
-      "use": "Next-cycle priority: obtain dated CellVoyant/Crick/Royal Marsden deployment methods, actual operator interactions, assay acceptance, queue time and end-to-end throughput. Homepage multipliers alone are insufficient."
+      "use": "Next-cycle priority: obtain dated CellVoyant/Crick/Royal Marsden deployment methods, actual operator interactions, assay acceptance, queue time and end-to-end throughput. Homepage multipliers alone are insufficient.",
+      "follow_up_on": "2026-12-22",
+      "follow_up": "Resources index and UK genomics case page accessible. Projected capacity cannot stand in for measured end-to-end throughput."
     },
     {
       "id": "tecan-official",
@@ -87,10 +99,13 @@
       "updates_urls": [
         "https://www.tecan.com/news-archive",
         "https://www.tecan.com/blog",
-        "https://lifesciences.tecan.com/fluent-laboratory-automation-workstation"
+        "https://lifesciences.tecan.com/fluent-laboratory-automation-workstation",
+        "https://www.tecan.com/customer-news/tecan-advances-secure-agentic-control-of-lab-automation-with-nvidia-openshell-2413"
       ],
       "access": "Homepage read, HTTP 200; official links to FluentControl, Veya, reader software and technical literature found. Detailed release pages not reviewed.",
-      "use": "Watch named hardware/software integration releases and application validation; commercial purchase or distribution announcements go to Deals."
+      "use": "Watch named hardware/software integration releases and application validation; commercial purchase or distribution announcements go to Deals.",
+      "follow_up_on": "2026-12-22",
+      "follow_up": "Read Dec 1 OpenShell report: access controls and logs, not a measured closed-loop assay. No newer technical release established in the archive."
     },
     {
       "id": "aria-ai-scientists",
@@ -101,7 +116,9 @@
         "https://aria.org.uk/ai-in-science/exploring-ai-in-science"
       ],
       "access": "Official funder page returned HTTP 200 but only a minimal rendered-text shell in requests. Lila explicitly links it as the supporting research program; no independent validation inferred.",
-      "use": "Follow program-linked scientific methods, publications and independent demonstrations. Seek academic raw data and reproducible workflows, beyond vendor reports."
+      "use": "Follow program-linked scientific methods, publications and independent demonstrations. Seek academic raw data and reproducible workflows, beyond vendor reports.",
+      "follow_up_on": "2026-12-22",
+      "follow_up": "No extractable article body; no update inferred."
     }
   ],
   "daily_priorities": [
@@ -113,5 +130,6 @@
     "Use Europe and China sources to test interoperability and deployment claims; expand to Hamilton/Biosero and academic self-driving labs when a specific dated technical artifact is found, rather than treating a longer source list as better evidence.",
     "Commercial financing, acquisitions, distribution and partnership economics go to Deals unless the announcement discloses a separable material technical implementation; crosslink rather than duplicate transaction counts."
   ],
-  "scope": "Global technical discovery catalog for the daily Lab automation track. Source access is a dated snapshot; new checks must record current access and publication dates. Financing and transaction terms belong in Deals."
+  "scope": "Global technical discovery catalog for the daily Lab automation track. Source access is a dated snapshot; new checks must record current access and publication dates. Financing and transaction terms belong in Deals.",
+  "previous_cutoff": "2026-12-22T02:02:05+08:00"
 }
