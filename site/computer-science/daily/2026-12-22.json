@@ -1,12 +1,62 @@
 {
   "date": "2026-12-22",
-  "start": "2026-12-21 09:24",
-  "cutoff": "2026-12-22 09:24",
-  "lead": "All 206 requests succeeded, yet InferenceX withdrew the rerun after KV transfers fell back to TCP. Teams deploying Transformers Serve should also check how it handles sampling by default. Dates follow Beijing time.",
+  "start": "2026-12-21 10:55",
+  "cutoff": "2026-12-22 10:02",
+  "lead": "Mistral 5 Nano took the lead on Hugging Face Trending. A vLLM fix helped Nano accept longer drafts on DGX Spark. In the latest InferenceX test, Kimi K3.1 Pro answered sooner at 512 sessions, but each GPU generated 22% fewer tokens per second.",
   "communities": [
     {
       "project": "vLLM",
       "articles": [
+        {
+          "id": "pr-75718",
+          "status": "Merged · developer test",
+          "sourceDate": "2026-12-22",
+          "title": "Mistral 5 Nano accepts longer drafts on DGX Spark",
+          "body": "Nano’s draft model needs a copy of the input before attention. A fused operation overwrote it too early. vLLM now keeps a separate copy. On a GB10, the author tested Mistral 5 Nano Preview with three draft tokens, greedy decoding and eight concurrent requests. Mean acceptance length on 100 GSM8K questions rose from 2.53–2.55 to 2.74 tokens per step.",
+          "implication": "Across four runs per version, the author reports 5–7% more output tokens per second. Both versions scored 85/100 on a simple answer check. The Flash checkpoint skips this shortcut.",
+          "refs": [
+            [
+              "PR #75718",
+              "https://github.com/vllm-project/vllm/pull/75718"
+            ],
+            [
+              "Nano · tested weights",
+              "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/tree/8b1fcd46eae2d962c3ccdab0d1dc929990ac2a07"
+            ]
+          ]
+        },
+        {
+          "id": "pr-76099",
+          "status": "Merged · developer test",
+          "sourceDate": "2026-12-21",
+          "title": "Glimmer’s video encoder saves 3.67 GiB at peak",
+          "body": "The video encoder now uses a fused normalization kernel that avoids two temporary FP32 tensors. The author profiled Muse Glimmer 1.5 30B NVFP4 on one B300 with default compilation, a 131,072-token limit and up to eight sequences.",
+          "implication": "Peak activation memory fell 43.8%. The measurement covers startup profiling. It leaves open how quickly a user would get an answer to a video prompt.",
+          "refs": [
+            [
+              "PR #76099",
+              "https://github.com/vllm-project/vllm/pull/76099"
+            ],
+            [
+              "Meta weights",
+              "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-NVFP4"
+            ]
+          ],
+          "chart": {
+            "label": "Peak activation memory · one B300",
+            "unit": "GiB",
+            "rows": [
+              [
+                "Before",
+                8.37
+              ],
+              [
+                "Fused",
+                4.7
+              ]
+            ]
+          }
+        },
         {
           "id": "pr-76171",
           "status": "Merged · release unverified",
@@ -53,6 +103,42 @@
               ]
             ]
           }
+        },
+        {
+          "id": "pr-58071",
+          "status": "Merged · developer test",
+          "sourceDate": "2026-12-21",
+          "title": "Mistral Large 4 gains more on a single stream",
+          "body": "SGLang fused draft operations and added a circular cache for DSpark. In a December 19 streaming test on four B300s, the author compared builds fa1f045f05 and 1f5ab3e1c6 of SGLang with Mistral Large 4 1T A52B NVFP4. At temperature 0.7, one stream rose from 268.55 to 293.81 output tokens/s. At 128 concurrent requests, total output rose from 5,495 to 5,703 tokens/s.",
+          "implication": "The gain shrank from 9.4% to 3.8% under load. Each setting ran once with real draft acceptance. An earlier build lost 5.7% at the same concurrency, so the revision matters.",
+          "refs": [
+            [
+              "PR #58071",
+              "https://github.com/sgl-project/sglang/pull/58071"
+            ],
+            [
+              "Model card",
+              "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B-NVFP4"
+            ]
+          ]
+        },
+        {
+          "id": "pr-59636",
+          "status": "Merged · feature branch",
+          "sourceDate": "2026-12-21",
+          "title": "Why Glimmer can still run out of memory with a smaller cache",
+          "body": "On the muse-glimmer-1.5 branch, SGLang can store the KV cache for 13 global attention layers in NVFP4. The 39 sliding-window layers and five DFlash-2 draft layers stay in BF16. On a 32 GiB RTX 5090, the global pool for Muse Glimmer 1.5 30B shrank from 832.81 to 234.23 MiB at the same token capacity.",
+          "implication": "A 4,710-token prompt still ran out of memory with either cache at a static memory fraction of 0.90. Both worked at 0.86. The developer reported no speed measurement.",
+          "refs": [
+            [
+              "PR #59636",
+              "https://github.com/sgl-project/sglang/pull/59636"
+            ],
+            [
+              "Meta cache specification",
+              "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-NVFP4/blob/main/qat_quantization_spec.json#L103-L114"
+            ]
+          ]
         }
       ]
     },
@@ -74,6 +160,10 @@
             [
               "7c98495",
               "https://github.com/Niko1221/Strata/commit/7c98495a367b22cd968bb46f0a474058dbaf377b"
+            ],
+            [
+              "Qwen weights",
+              "https://huggingface.co/Qwen/Qwen4-35B-A3B"
             ]
           ]
         }
@@ -82,6 +172,58 @@
     {
       "project": "Hugging Face",
       "articles": [
+        {
+          "id": "actionmesh-v2",
+          "status": "Weights released",
+          "sourceDate": "2026-12-21",
+          "title": "Meta releases ActionMeshV2 for animating 3D models",
+          "body": "Meta released the weights on December 21. The authors submitted the paper to arXiv on December 17. ActionMeshV2 learns to separate shape from pose through self-supervision. Given a video, its diffusion model predicts how 128 surface points move in each frame. The model reuses the original shape throughout the sequence.",
+          "implication": "The same model animates meshes and 3D Gaussians. Artists can keep a mesh’s topology and textures. The reference code requires an NVIDIA GPU, and the FAIR license limits the weights to noncommercial research.",
+          "refs": [
+            [
+              "Model card",
+              "https://huggingface.co/facebook/ActionMeshV2"
+            ],
+            [
+              "Dec 21 weights",
+              "https://huggingface.co/facebook/ActionMeshV2/commit/d0f256c0a93793548ccaf161bd32991d4a3b49fc"
+            ],
+            [
+              "Paper · Dec 17",
+              "https://arxiv.org/abs/2612.29558"
+            ],
+            [
+              "License",
+              "https://huggingface.co/facebook/ActionMeshV2/blob/main/LICENSE.txt"
+            ]
+          ]
+        },
+        {
+          "id": "nano-index-update",
+          "status": "Model card correction",
+          "sourceDate": "2026-12-21",
+          "title": "Mistral revises Nano’s Intelligence Index score",
+          "body": "Mistral changed the Artificial Analysis Intelligence Index total for Mistral 5 Nano Preview at maximum reasoning effort from 35.7 to 35.6. The December 21 edit changed only the model card. Mistral and NVIDIA jointly pretrained the vision and language model announced on December 17. It activates 6.7 billion of its 95.2 billion parameters per token.",
+          "implication": "The same preview weights now lead Trending. Anyone citing the benchmark should use the corrected figure. Mistral requires a separate license for model service providers and groups exceeding $1 billion in revenue over 12 consecutive months.",
+          "refs": [
+            [
+              "Mistral 5",
+              "https://mistral.ai/news/mistral-5/"
+            ],
+            [
+              "Nano preview",
+              "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
+            ],
+            [
+              "Score edit",
+              "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/commit/001e8a39c5a0559a4da5683056bcc5547f0a2a18"
+            ],
+            [
+              "License",
+              "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/main/LICENSE.md"
+            ]
+          ]
+        },
         {
           "id": "pr-49732",
           "status": "Merged · release unverified",
@@ -110,18 +252,63 @@
             ]
           ]
         }
-      ]
+      ],
+      "trending": {
+        "observedAt": "2026-12-22T10:02:07+08:00",
+        "models": [
+          "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+          "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+          "meta-models/Muse-Glimmer-1.5-30B",
+          "Qwen/Qwen4-35B-A3B",
+          "mistralai/NemoChonk-Flash-422B-A24B-Preview"
+        ]
+      },
+      "note": "Since the 01:26 Beijing snapshot, Mistral 5 Nano Preview moved from second to first and DeepSeek V4.1 Flash 1214 slipped to second. Muse Glimmer 1.5 30B, Qwen4-35B-A3B and Mistral 5 Flash Preview held third through fifth. Trending measures interest. It says little about which model will do best on a given task."
     },
     {
       "project": "InferenceX",
       "articles": [
         {
+          "id": "kimi-k31-gb300",
+          "status": "InferenceX · Optimization",
+          "sourceDate": "2026-12-21",
+          "title": "Kimi responds sooner at 512 sessions as output per GPU drops 22%",
+          "body": "On December 21, InferenceX reported 18% higher peak throughput for Kimi K3.1 Pro FP4 with TokenSpeed and DSpark on GB300 NVL72. The December 15 and 21 AgentX curves peak at 61,029 and 71,992 input plus output tokens/s per GPU. Those peaks used 32 GPUs at 512 sessions and 48 GPUs at 960 sessions, respectively. The power logs date the measurements to December 14 and 20 UTC.",
+          "implication": "At 512 sessions, prefill stayed at 16 GPUs while decode doubled from 16 to 32. The p90 wait for the first token fell from 13.56 to 9.08 seconds. The p90 gap between tokens fell from 13.45 to 9.68 ms, but generated tokens/s per GPU fell from 474 to 368. The TokenSpeed and FlashInfer versions changed along with prompt lengths. The runs cannot isolate the effect of either update.",
+          "refs": [
+            [
+              "Dec 21 analysis",
+              "https://inferencex.semianalysis.com/news/2026-12-21-kimi-k31-pro-gb300-tokenspeed"
+            ],
+            [
+              "Dec 15 data",
+              "https://inferencex.semianalysis.com/api/v1/benchmarks?model=Kimi-K3.1-Pro&runId=49196020839&exactRun=true"
+            ],
+            [
+              "Dec 21 data",
+              "https://inferencex.semianalysis.com/api/v1/benchmarks?model=Kimi-K3.1-Pro&runId=50494313748&exactRun=true"
+            ],
+            [
+              "Dec 15 setup",
+              "https://github.com/SemiAnalysisAI/InferenceX/commit/c30aa55948e2122c871f76ba279fa7c00f5179c1"
+            ],
+            [
+              "Dec 21 setup",
+              "https://github.com/SemiAnalysisAI/InferenceX/commit/e33c32e9e0bc2219bb4c56c994754e1d62bff761"
+            ],
+            [
+              "Kimi K3.1 Pro",
+              "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
+            ]
+          ]
+        },
+        {
           "id": "pr-5877",
           "status": "Reverted · maintainer report",
           "sourceDate": "2026-12-22",
           "title": "InferenceX withdraws the GLM-5.3 rerun and keeps the original result",
-          "body": "TileRT completed all 206 AgentX requests without errors in run 50716537662 for GLM-5.3 FP8 on MI355X. The maintainers report that the decode image detected zero RDMA devices after a driver update, so KV transfers fell back to TCP. Mean wire_wait reached 7.4 seconds. Median time to first token was 8.9 seconds, up from 1.0 second in the published result.",
-          "implication": "The team reverted the router image change in #5853 from 0.1.6.post4 to 0.1.6.post3. Check that the decoder can see the RDMA devices before rerunning. GPU count, trace length, concurrency and latency constraints remain only partly verified, so the rerun cannot support a change in performance or cost rankings.",
+          "body": "TileRT completed all 206 AgentX requests without errors in the December 21 rerun for GLM-5.3 FP8 on MI355X. The maintainers report that the decode image detected zero RDMA devices after a driver update, so KV transfers fell back to TCP. Mean wire_wait reached 7.4 seconds. Median time to first token was 8.9 seconds, up from 1.0 second in the published result.",
+          "implication": "On December 22 the team removed the rerun from the dashboard and restored router version 0.1.6.post3. The October 7 result still stands. The maintainers traced the slowdown to a driver mismatch.",
           "refs": [
             [
               "PR #5877",
@@ -134,6 +321,10 @@
             [
               "Run 50716537662",
               "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/50716537662"
+            ],
+            [
+              "Dashboard removal",
+              "https://github.com/SemiAnalysisAI/InferenceX-app/pull/2314"
             ]
           ]
         }
