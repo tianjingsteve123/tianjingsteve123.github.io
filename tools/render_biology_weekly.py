@@ -9,6 +9,7 @@ from urllib.parse import urlsplit
 import biology_deals
 import deal_framework
 import deal_essays
+import deal_i18n
 import technology_watch
 from illustrated_course import chapter_image, gallery_styles
 
@@ -179,6 +180,8 @@ def doc(title, desc, canonical, body, section="weekly"):
         css = [*css, "deal-framework.css"]
     elif canonical.startswith(deal_essays.BASE):
         css = ["weekly.css", "deal-essays.css"]
+        if 'class="clinical-overview"' in body:
+            css.append("clinical-top10.css")
         js = []
     elif section == "deals":
         css = [*css, "deal-map.css", "deal-context.css"]
@@ -188,6 +191,9 @@ def doc(title, desc, canonical, body, section="weekly"):
     elif section == "weekly":
         css = [*css, "technology-watch.css"]
         js = [*js, "technology-watch.js"]
+    if section == "deals":
+        css = [*css, "deals-language.css"]
+        js = [*js, "deals-language.js"]
     assets = "\n".join([f'<link rel="stylesheet" href="{BASE}{name}?v={stamp(SITE/name)}">' for name in css]
                        + [f'<script defer src="{BASE}{name}?v={stamp(SITE/name)}"></script>' for name in js])
     if canonical in (BASE, BASE+"courses/"):
@@ -196,7 +202,7 @@ def doc(title, desc, canonical, body, section="weekly"):
     image = ROOT/("site/assets/demos/digital-biology-illustrated-course.png" if canonical == BASE
                   else "site/assets/demos/digital-biology-course-desktop.png")
     image_alt = "The illustrated Digital Biology course: molecular recognition, signaling and research decisions" if canonical == BASE else "Desktop edition of Digital Biology Weekly"
-    return f'''<!doctype html>
+    page = f'''<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#153d36">
 <title>{e(title)} · Tianjing Zhang</title><meta name="description" content="{e(desc)}">
@@ -209,6 +215,7 @@ def doc(title, desc, canonical, body, section="weekly"):
 <main id="main" tabindex="-1">{body}</main>
 {footer}</div></body></html>
 '''
+    return deal_i18n.decorate(page) if section == "deals" else page
 
 
 def story(row):

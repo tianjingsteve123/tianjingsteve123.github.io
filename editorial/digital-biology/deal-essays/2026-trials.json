@@ -34,7 +34,11 @@
       ],
       "status": "Survival benefit · US approval",
       "group": "Oncology",
-      "short_status": "US approval"
+      "short_status": "US approval",
+      "related": [
+        "2026-practice-changing-pipelines/#rasolute-302",
+        "See the updated survival analysis and the 2026 Top 10 →"
+      ]
     },
     {
       "id": "harmoni-3",

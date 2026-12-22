@@ -1,0 +1,817 @@
+{
+  "date": "2026-12-23",
+  "original": true,
+  "source_title": "2026 clinical competition review",
+  "category": "clinical",
+  "topic": "Top 10 · Clinical evidence",
+  "title": "Ten drugs that changed the competition in 2026",
+  "summary": "What daraxonrasib changed in pancreatic cancer and where nine other programs set a tougher clinical benchmark.",
+  "lead": "After pancreatic cancer progresses on chemotherapy, what should a new drug have to beat? Daraxonrasib changed my answer. Across ten programs, the same question exposes where a competitor still has room to improve.",
+  "intro": "I ranked drug–indication pairs with a pivotal result or US decision in 2026, through December 23. I gave the most weight to outcomes patients can feel or live longer to see, the strength of the comparator and the ability to change a treatment decision today. The last two raise the bar for development while US use in the setting studied remains investigational. The order reflects judgment across selected programs. Hazard ratios from different diseases cannot rank drugs.",
+  "decision": "For a licensing decision I would name the treatment a new drug could displace, count only the patients who resemble those enrolled and ask what evidence a rival could deliver first. In pancreatic cancer, durable control after a RAS inhibitor could be more valuable than another response rate in people who have never taken one. In psoriasis, a year of sustained clearance with fewer treatment interruptions might matter more than winning another placebo comparison.",
+  "credit": "Sources include regulator reviews, trial records, publications and company disclosures. All within-trial differences use the reported estimates, with the study treatment given first.",
+  "sections": [
+    {
+      "id": "rasolute-302",
+      "nav": "Daraxonrasib",
+      "title": "Daraxonrasib changes what comes after chemotherapy",
+      "status": "RASolute 302 · Metastatic pancreatic ductal adenocarcinoma",
+      "workflow_title": "From target to clinical effect",
+      "workflow": [
+        [
+          "Active RAS",
+          "RAS bound to GTP"
+        ],
+        [
+          "Drug + cyclophilin A",
+          "Bind active RAS together"
+        ],
+        [
+          "Effector binding falls",
+          "Less RAF–MEK–ERK signaling"
+        ],
+        [
+          "Tumor growth",
+          "Can slow in RAS-dependent cells"
+        ]
+      ],
+      "paragraphs": [
+        "The old choice was often which chemotherapy to try next. After a fluoropyrimidine regimen, a physician might switch to gemcitabine plus nab-paclitaxel. After gemcitabine, the choice might be liposomal irinotecan with fluorouracil and leucovorin. A single oral drug now has randomized survival data against that switching strategy."
+      ],
+      "blocks": [
+        {
+          "heading": "Why this target reaches so many patients",
+          "paragraphs": [
+            "About 90–95% of pancreatic ductal adenocarcinomas carry a KRAS mutation. G12D and G12V were the most common variants in this trial. Mutant RAS can stay active, passing growth signals to RAF and other partners. Daraxonrasib recruits cyclophilin A to block those interactions across several forms of active RAS. This broadens the population beyond any single variant.",
+            "Of 500 people randomized, 459 had a RAS G12 mutation. The remaining 41 are too few to estimate benefit reliably in each rarer subgroup. The US label requires no specific RAS variant. That leaves far more uncertainty for an individual without G12 than the overall average suggests."
+          ]
+        },
+        {
+          "heading": "Who entered the comparison",
+          "paragraphs": [
+            "Investigators screened 687 adults. The open-label phase 3 trial (NCT06625320) required metastatic disease progressing after one prior line, documented RAS status and an ECOG performance score of 0 or 1, meaning patients could still manage light activity. Prior direct RAS therapy was excluded. Randomization assigned 248 to daraxonrasib and 252 to a physician’s choice of four active regimens, which also included modified FOLFIRINOX and FOLFOX.",
+            "The two primary endpoints were overall survival (OS) and independently reviewed progression-free survival (PFS) in the G12 group. OS and PFS in all 500 patients were key secondary endpoints. In the G12 group, median OS was 13.2 versus 6.6 months. The often quoted 6.7 months is the control median for all patients."
+          ]
+        },
+        {
+          "heading": "How much of the survival gain held up?",
+          "paragraphs": [
+            "In February the estimated median for daraxonrasib depended on the last observed death, when only seven people remained at risk. The survival curve was clearly separating, but the precise median was fragile. Four more months of follow-up brought the difference between medians from 6.5 to 5.6 months. The direction held."
+          ],
+          "bars": {
+            "caption": "Median overall survival in all 500 patients · months",
+            "values": [
+              [
+                "Feb · Daraxonrasib",
+                13.2,
+                "drug"
+              ],
+              [
+                "Feb · Chemotherapy",
+                6.7,
+                "control"
+              ],
+              [
+                "Jun · Daraxonrasib",
+                12.4,
+                "drug"
+              ],
+              [
+                "Jun · Chemotherapy",
+                6.8,
+                "control"
+              ]
+            ],
+            "note": "Same patients, two cutoffs. The FDA review reports 294 deaths overall at the June update, including 270 in the G12 group."
+          }
+        },
+        {
+          "heading": "What the hazard ratio means",
+          "paragraphs": [
+            "At the February 10 cutoff the hazard ratio for death was 0.40 (95% CI 0.30–0.53, P<0.0001). The FDA’s descriptive June 15 update gave 0.49 (0.38–0.62). This estimates a roughly 51% lower hazard of death over follow-up. Subtracting the medians cannot tell us how much longer any one person lived.",
+            "At nine months the estimated proportions alive were 67.9% and 38.4%, a gap of 29.5 percentage points at the first analysis. Median PFS was 7.2 versus 3.6 months (HR 0.49, 95% CI 0.38–0.64). The response comparison is harder to interpret because 29% of chemotherapy patients could not be evaluated for response and counted as nonresponders."
+          ]
+        },
+        {
+          "heading": "Where the comparison could mislead",
+          "paragraphs": [
+            "Some patients never started their assigned treatment, 2.8% on daraxonrasib versus 15.1% on chemotherapy. The open design makes that imbalance worth examining. The intention-to-treat analysis kept everyone in their original groups, FDA sensitivity analyses supported the survival finding, and no patient crossed over before the June cutoff.",
+            "Grade 3 or worse adverse events occurred in 61.8% versus 69.6% of treated patients. Treatment-related events led 1.2% versus 11.2% to stop treatment. Oral treatment still took work. In the EMA review, 69.3% on daraxonrasib interrupted dosing because of adverse events and 37.3% reduced their dose. Rash, diarrhea and mouth inflammation were common."
+          ]
+        },
+        {
+          "heading": "The consequence for the next licensing deal",
+          "paragraphs": [
+            "On August 26 the FDA approved daraxonrasib for adults with metastatic pancreatic adenocarcinoma who had received prior systemic therapy or could not receive multiagent systemic therapy. That second route extends beyond the randomized comparison. A frail patient unable to tolerate combination therapy is underrepresented in a trial built around ECOG 0–1.",
+            "Revolution Medicines reported more than 5,000 US patients receiving commercial supply and $197.6 million in net product revenue by September 30, about five weeks after launch. Expanded-access transitions, waiting patients and initial inventory all contributed. I would look at new starts by treatment line and repeat prescriptions before estimating sustained market share.",
+            "A buyer now has three distinct opportunities. A competing second-line drug needs a persuasive comparison against an active RAS inhibitor where it is available. A drug for patients progressing on daraxonrasib needs data in previously exposed patients. A first-line program has to show its own benefit. RASolute 303 is testing monotherapy and a chemotherapy combination against gemcitabine plus nab-paclitaxel. A second-line result cannot settle that contest."
+          ]
+        }
+      ],
+      "references": [
+        [
+          "FDA · RASolute 302",
+          "https://www.fda.gov/drugs/cancer-approvals/fda-approves-daraxonrasib-metastatic-pancreatic-adenocarcinoma"
+        ],
+        [
+          "FDA · June follow-up, p. 131",
+          "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2026/220910Orig1s000MultidisciplineR.pdf#page=131"
+        ],
+        [
+          "EMA · Trial limitations, pp. 141–143",
+          "https://www.ema.europa.eu/en/documents/assessment-report/rasonque-epar-public-assessment-report_en.pdf#page=141"
+        ],
+        [
+          "NEJM · Phase 3",
+          "https://doi.org/10.1056/NEJMoa2605555"
+        ],
+        [
+          "Nature · RAS signaling",
+          "https://www.nature.com/articles/s41586-024-08283-2"
+        ],
+        [
+          "Trial · NCT06625320",
+          "https://clinicaltrials.gov/study/NCT06625320"
+        ],
+        [
+          "Revolution Medicines · Q3 2026",
+          "https://ir.revmed.com/news-releases/news-release-details/revolution-medicines-reports-third-quarter-2026-financial"
+        ],
+        [
+          "RASolute 303 · NCT07491445",
+          "https://clinicaltrials.gov/study/NCT07491445"
+        ]
+      ],
+      "rank": 1
+    },
+    {
+      "id": "teclistamab",
+      "nav": "Teclistamab + daratumumab",
+      "title": "Teclistamab moves T-cell engagement to first relapse",
+      "workflow_title": "From target to clinical effect",
+      "workflow": [
+        [
+          "BCMA × CD3",
+          "Bridge two cells"
+        ],
+        [
+          "T-cell receptor",
+          "CD3 activates T cells"
+        ],
+        [
+          "Myeloma",
+          "Immune cell killing"
+        ]
+      ],
+      "status": "MajesTEC-3 · Relapsed multiple myeloma",
+      "paragraphs": [
+        "Teclistamab binds BCMA on myeloma cells and CD3 on T cells, bringing the two cells together. CD3 signaling activates the T cell to kill its target. Daratumumab recruits another immune attack through CD38, a separate surface protein on the malignant plasma cell."
+      ],
+      "blocks": [
+        {
+          "heading": "Who entered the trial",
+          "paragraphs": [
+            "The phase 3 MajesTEC-3 trial (NCT05083169) randomized 587 patients with relapsed or refractory multiple myeloma after one to three prior lines. Both arms received daratumumab. Investigators added teclistamab for 291 patients. The other 296 received dexamethasone and either pomalidomide or bortezomib. Prior BCMA therapy and resistance to anti-CD38 therapy were exclusion criteria."
+          ]
+        },
+        {
+          "heading": "Benefit and tolerability",
+          "paragraphs": [
+            "At 36 months, an estimated 83.4% versus 29.7% were alive without progression, a 53.7 percentage point difference. Independent review gave a hazard ratio of 0.17 for progression or death (95% CI 0.12–0.23). Overall survival at 36 months was 83.3% versus 65.0% (death HR 0.46, 95% CI 0.32–0.65).",
+            "Infections occurred in 96.5% versus 84.1% of treated patients. Grade 1 or 2 cytokine release syndrome affected 60.1% on the new combination. A center considering earlier use needs to factor infection surveillance and the resources to manage these reactions into its assessment.",
+            "The society reports separate estimates for progression-free and overall survival. Their 0.1-point inversion in the study arm is a reminder that these are time-to-event estimates. They cannot be subtracted to count people who progressed and survived."
+          ]
+        },
+        {
+          "heading": "What a competitor must show",
+          "paragraphs": [
+            "On March 5, 2026, the FDA approved the combination after at least one prior line including a proteasome inhibitor and an immunomodulatory agent. A competitor aiming at first relapse now has to explain how it improves on a regimen that beat two established daratumumab combinations in a randomized comparison.",
+            "Only 5% had received an anti-CD38 antibody. For a patient who progressed on frontline daratumumab, the striking trial average is a weak guide. The more relevant competitive question is how well a new option works specifically after resistance to that drug."
+          ]
+        }
+      ],
+      "references": [
+        [
+          "FDA · March 5, 2026",
+          "https://www.fda.gov/drugs/cancer-approvals/fda-approves-teclistamab-combination-daratumumab-hyaluronidase-fihj-relapsed-or-refractory-multiple"
+        ],
+        [
+          "ASH · 36-month outcomes",
+          "https://www.hematology.org/news-and-media/press-releases/2025/lba-6"
+        ],
+        [
+          "FDA · MajesTEC-3 eligibility",
+          "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761291s018lbl.pdf"
+        ],
+        [
+          "Trial · NCT05083169",
+          "https://clinicaltrials.gov/study/NCT05083169"
+        ]
+      ],
+      "rank": 2
+    },
+    {
+      "id": "t-dxd",
+      "nav": "T-DXd",
+      "title": "T-DXd challenges T-DM1 after surgery",
+      "workflow_title": "From target to clinical effect",
+      "workflow": [
+        [
+          "HER2",
+          "Antibody enters the cell"
+        ],
+        [
+          "DXd payload",
+          "Topoisomerase I is inhibited"
+        ],
+        [
+          "DNA damage",
+          "Tumor cells can die"
+        ]
+      ],
+      "status": "DESTINY-Breast05 · HER2-positive residual breast cancer",
+      "paragraphs": [
+        "The antibody binds HER2 and carries its payload inside the cancer cell. Lysosomal enzymes release DXd, which inhibits topoisomerase I, damages DNA and can trigger cell death. The comparator, T-DM1, also targets HER2 but delivers a microtubule inhibitor. That makes this a test of two ways to exploit the same target."
+      ],
+      "blocks": [
+        {
+          "heading": "Who entered the trial",
+          "paragraphs": [
+            "Phase 3 DESTINY-Breast05 (NCT04622319) randomized 1,635 patients with residual invasive HER2-positive breast cancer after neoadjuvant therapy. They had positive lymph nodes at surgery or inoperable disease at diagnosis. After surgery, 818 received assignment to T-DXd and 817 to T-DM1 for up to 14 cycles."
+          ]
+        },
+        {
+          "heading": "Benefit and tolerability",
+          "paragraphs": [
+            "Three-year invasive disease-free survival reached 92.4% with T-DXd versus 83.7% with T-DM1. The 8.7 percentage point difference reflects invasive recurrence, a new invasive cancer in the opposite breast or death (HR 0.47, 95% CI 0.34–0.66). Only 47 deaths had occurred across both arms at this analysis.",
+            "An independent panel attributed interstitial lung disease to treatment in 9.6% versus 1.6% of patients. Two affected patients on T-DXd died. In a postoperative population that may already be cured, pulmonary toxicity can change how much extra protection from recurrence is worth."
+          ]
+        },
+        {
+          "heading": "What a competitor must show",
+          "paragraphs": [
+            "The FDA approved adjuvant T-DXd on May 15, 2026, for residual HER2-positive invasive disease after trastuzumab and taxane-based neoadjuvant treatment. For a high-risk patient still facing recurrence after surgery, the evidence supports a different choice between two antibody-drug conjugates already directed at HER2.",
+            "The study selected higher-risk patients. Its absolute benefit may shrink when baseline recurrence risk is lower. A competing conjugate could still earn a place by preserving recurrence control with substantially less lung toxicity. Longer follow-up is needed to establish the effect on overall survival."
+          ]
+        }
+      ],
+      "references": [
+        [
+          "FDA · May 15, 2026",
+          "https://www.fda.gov/drugs/cancer-approvals/fda-approves-two-separate-indications-fam-trastuzumab-deruxtecan-nxki-her2-positive-early-stage"
+        ],
+        [
+          "NEJM · DESTINY-Breast05",
+          "https://doi.org/10.1056/NEJMoa2514661"
+        ],
+        [
+          "FDA · T-DXd mechanism",
+          "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761139s041s043lbl.pdf"
+        ],
+        [
+          "Trial · NCT04622319",
+          "https://clinicaltrials.gov/study/NCT04622319"
+        ]
+      ],
+      "rank": 3
+    },
+    {
+      "id": "sibeprenlimab",
+      "nav": "Sibeprenlimab",
+      "title": "Sibeprenlimab takes the IgA debate beyond proteinuria",
+      "workflow_title": "From target to clinical effect",
+      "workflow": [
+        [
+          "APRIL blockade",
+          "Less support for IgA production"
+        ],
+        [
+          "Abnormal IgA1",
+          "Less substrate for immune complexes"
+        ],
+        [
+          "Glomeruli",
+          "Track filtration over time"
+        ]
+      ],
+      "status": "VISIONARY · Primary IgA nephropathy",
+      "paragraphs": [
+        "In IgA nephropathy, immune complexes containing galactose-deficient IgA1 collect in the kidneys and can inflame the filters that clear waste. The antibody sibeprenlimab blocks APRIL, a signal that encourages production of this abnormal IgA1. The clinical test is whether reducing that supply preserves filtration."
+      ],
+      "blocks": [
+        {
+          "heading": "Who entered the trial",
+          "paragraphs": [
+            "The double-blind phase 3 VISIONARY trial (NCT05248646) enrolled 510 adults with biopsy-confirmed primary IgA nephropathy, persistent proteinuria despite supportive therapy and an estimated glomerular filtration rate (eGFR) of at least 30 mL/min/1.73 m². Every four weeks, 259 received sibeprenlimab and 251 received placebo."
+          ]
+        },
+        {
+          "heading": "Benefit and tolerability",
+          "paragraphs": [
+            "At month nine, urinary protein relative to creatinine fell 50% versus a 2% rise in the 320-person interim analysis. In the full trial, the key secondary endpoint was the annual eGFR slope over two years. It averaged +0.3 versus −4.2 mL/min/1.73 m² per year, a difference of 4.5 (95% CI 3.6–5.4, P<0.001).",
+            "Over two years, 51.4% on sibeprenlimab and 51.0% on placebo reported infections or infestations. Serious infections occurred in 1.9% and 4.0%, respectively. The small number of serious events limits any inference that treatment protects against infection."
+          ]
+        },
+        {
+          "heading": "What a competitor must show",
+          "paragraphs": [
+            "The FDA granted accelerated approval in November 2025 on proteinuria data. In December 2026, Otsuka announced priority review for traditional approval, with an April 6, 2027 target date. A rival targeting APRIL or related B-cell signals now faces a more demanding question. Can it also preserve kidney function over two years?",
+            "One treated patient and 28 controls reached a composite of kidney function decline or kidney failure (0.4% vs. 11.2%). With only 29 events, I would give the eGFR trajectory more weight. An active comparison would help establish where this antibody belongs alongside other kidney therapies."
+          ]
+        }
+      ],
+      "references": [
+        [
+          "FDA · VOYXACT",
+          "https://www.fda.gov/drugs/drug-trials-snapshots/drug-trials-snapshots-voyxact"
+        ],
+        [
+          "NEJM · VISIONARY",
+          "https://www.nejm.org/doi/abs/10.1056/NEJMoa2609127"
+        ],
+        [
+          "Otsuka · 24-month safety",
+          "https://www.otsuka-us.com/news/otsuka-presents-final-phase-3-visionary-results"
+        ],
+        [
+          "Otsuka · FDA priority review",
+          "https://www.otsuka-us.com/news/voyxact-sbla-filing-acceptance-update"
+        ],
+        [
+          "Trial · NCT05248646",
+          "https://clinicaltrials.gov/study/NCT05248646"
+        ]
+      ],
+      "rank": 4
+    },
+    {
+      "id": "icotrokinra",
+      "nav": "Icotrokinra",
+      "title": "Icotrokinra sets a new target for oral psoriasis drugs",
+      "workflow_title": "From target to clinical effect",
+      "workflow": [
+        [
+          "IL-23 receptor",
+          "Oral peptide blocks binding"
+        ],
+        [
+          "Th17 cells",
+          "Less IL-17 signaling"
+        ],
+        [
+          "Skin lesions",
+          "Measure clearance"
+        ]
+      ],
+      "status": "ICONIC-ADVANCE 1 & 2 · Moderate to severe plaque psoriasis",
+      "paragraphs": [
+        "Icotrokinra is an oral peptide that blocks interleukin-23 (IL-23) from binding its receptor. In psoriasis, IL-23 sustains Th17 immune signals that drive inflammation in the skin. Exploratory studies found lower circulating IL-17A and IL-17F and weaker expression of inflammatory genes in plaques."
+      ],
+      "blocks": [
+        {
+          "heading": "Who entered the trial",
+          "paragraphs": [
+            "The double-blind phase 3 ICONIC-ADVANCE 1 and 2 trials (NCT06143878 and NCT06220604) randomized 774 and 731 adults with plaque psoriasis to icotrokinra, placebo or the oral TYK2 inhibitor deucravacitinib. Plaques covered at least 10% of body surface and the Psoriasis Area and Severity Index (PASI) was at least 12."
+          ]
+        },
+        {
+          "heading": "Benefit and tolerability",
+          "paragraphs": [
+            "Both trials met both week 16 endpoints against placebo. In ADVANCE 1, 68% versus 11% achieved clear or nearly clear skin with a two-grade improvement. PASI fell at least 90% in 55% versus 4%, a 51-point difference (95% CI 44–57). At week 24, 66% versus 41% achieved PASI 90 against deucravacitinib (adjusted P<0.001).",
+            "Across both trials through week 24, 359 of 632 people on icotrokinra (57%) and 411 of 634 on deucravacitinib (65%) reported an adverse event. These figures include events of any severity. A six-month comparison gives limited information on rare infections during long-term treatment."
+          ]
+        },
+        {
+          "heading": "What a competitor must show",
+          "paragraphs": [
+            "On March 17, 2026, the FDA approved ICOTYDE for eligible patients aged 12 and older weighing at least 40 kg who need systemic therapy or phototherapy. The adult trials give prescribers a direct comparison between two tablets. In ADVANCE 1, about 25 more patients per 100 reached PASI 90 at week 24 with icotrokinra.",
+            "The comparison with deucravacitinib was a secondary endpoint. Participants assigned to that drug switched to icotrokinra after 24 weeks. I would look for year-long comparisons with injectable IL-23 antibodies to see how many people stay on treatment and keep their skin clear."
+          ]
+        }
+      ],
+      "references": [
+        [
+          "FDA · ICOTYDE",
+          "https://www.fda.gov/drugs/drug-trials-snapshots/drug-trials-snapshots-icotyde"
+        ],
+        [
+          "FDA · IL-23 pathway",
+          "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/220149Orig1s000lbl.pdf#page=7"
+        ],
+        [
+          "The Lancet · ICONIC-ADVANCE",
+          "https://pubmed.ncbi.nlm.nih.gov/40976249/"
+        ],
+        [
+          "EMA · table 2",
+          "https://www.ema.europa.eu/en/documents/product-information/icotyde-epar-product-information_en.pdf#page=7"
+        ],
+        [
+          "Trial · NCT06143878",
+          "https://clinicaltrials.gov/study/NCT06143878"
+        ],
+        [
+          "Trial · NCT06220604",
+          "https://clinicaltrials.gov/study/NCT06220604"
+        ]
+      ],
+      "rank": 5
+    },
+    {
+      "id": "giredestrant",
+      "nav": "Giredestrant",
+      "title": "Giredestrant competes for the first endocrine prescription",
+      "workflow_title": "From target to clinical effect",
+      "workflow": [
+        [
+          "ERα",
+          "Bind and degrade the receptor"
+        ],
+        [
+          "Transcription",
+          "Less estrogen-driven growth"
+        ],
+        [
+          "After surgery",
+          "Track invasive recurrence"
+        ]
+      ],
+      "status": "lidERA · ER-positive early breast cancer",
+      "paragraphs": [
+        "Estrogen receptor alpha regulates genes that sustain tumor growth. Aromatase inhibitors lower the supply of estrogen. Giredestrant binds the receptor itself, blocks its activity and promotes its degradation. The clinical question is whether attacking the receptor more directly can prevent invasive recurrence after surgery."
+      ],
+      "blocks": [
+        {
+          "heading": "Who entered the trial",
+          "paragraphs": [
+            "The open-label phase 3 lidERA study (NCT04961996) enrolled 4,170 adults with stage I–III ER-positive, HER2-negative breast cancer at intermediate or high risk of recurrence. After surgery, 2,084 were assigned giredestrant and 2,086 were assigned tamoxifen or an aromatase inhibitor. Planned treatment lasted five years."
+          ]
+        },
+        {
+          "heading": "Benefit and tolerability",
+          "paragraphs": [
+            "At the prespecified interim analysis, estimated three-year invasive disease-free survival was 92.4% versus 89.6% (HR 0.70, 95% CI 0.57–0.87). That translates to about three more patients per hundred alive without an invasive event at three years. The effect on overall survival was still uncertain.",
+            "Adverse events caused 5.3% of participants on giredestrant and 8.2% on standard therapy to stop treatment. Musculoskeletal pain and slow heart rate merit attention. For a five-year course, persistence outside a trial may matter as much for adoption as the initial efficacy signal.",
+            "The 92.4% figure also appears in DESTINY-Breast05. The comparison groups tell different stories. One started at 89.6%, the other at 83.7%, in different biological subtypes and risk groups. The matching headline percentages tell us nothing about which drug works better."
+          ]
+        },
+        {
+          "heading": "What a competitor must show",
+          "paragraphs": [
+            "On November 23, 2026, the FDA approved giredestrant alone for this adjuvant setting. The drug now competes for the first endocrine prescription after surgery. That is a much earlier decision than choosing a new agent after metastatic disease has developed resistance.",
+            "The control group received endocrine therapy alone. For patients eligible for an adjuvant CDK4/6 inhibitor, this trial leaves a choice unresolved. How does the new single agent compare with an established endocrine drug plus a CDK4/6 inhibitor, particularly in groups with the highest risk of recurrence?"
+          ]
+        }
+      ],
+      "references": [
+        [
+          "FDA · November 23, 2026",
+          "https://www.fda.gov/drugs/cancer-approvals/fda-approves-giredestrant-adjuvant-treatment-er-positive-her2-negative-stage-i-ii-and-iii-breast"
+        ],
+        [
+          "NSABP · lidERA outcomes",
+          "https://www.nsabp.org/wp-content/uploads/2026/11/NSABP-Press-Release_NSABP-B-61-lidERA_FINAL-25NOV26.pdf"
+        ],
+        [
+          "FDA · Giredestrant mechanism",
+          "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/221325Orig1s000lbl.pdf"
+        ],
+        [
+          "Trial · NCT04961996",
+          "https://clinicaltrials.gov/study/NCT04961996"
+        ]
+      ],
+      "rank": 6
+    },
+    {
+      "id": "camizestrant",
+      "nav": "Camizestrant",
+      "title": "Camizestrant brings the decision forward to a blood test",
+      "workflow_title": "From target to clinical effect",
+      "workflow": [
+        [
+          "Plasma DNA",
+          "Detect an ESR1 mutation"
+        ],
+        [
+          "Estrogen receptor",
+          "Switch the endocrine drug"
+        ],
+        [
+          "CDK4/6",
+          "Keep cell-cycle inhibition"
+        ]
+      ],
+      "status": "SERENA-6 · Advanced breast cancer with emerging ESR1 mutations",
+      "paragraphs": [
+        "An acquired ESR1 mutation can keep the estrogen receptor active even as aromatase inhibition lowers estrogen levels. Camizestrant blocks the receptor and promotes its degradation. Continuing the CDK4/6 inhibitor maintains pressure on cell-cycle progression while the endocrine component changes."
+      ],
+      "blocks": [
+        {
+          "heading": "Who entered the trial",
+          "paragraphs": [
+            "Phase 3 SERENA-6 (NCT04964934) randomized 315 people with ER-positive, HER2-negative advanced breast cancer after at least six months of first-line aromatase inhibition plus CDK4/6 inhibition. Blood testing detected an ESR1 mutation before clinical progression. Patients switched to camizestrant or continued the aromatase inhibitor, keeping the same CDK4/6 inhibitor."
+          ]
+        },
+        {
+          "heading": "Benefit and tolerability",
+          "paragraphs": [
+            "Starting at randomization after mutation detection, median progression-free survival was 16.0 versus 9.2 months (HR 0.44, 95% CI 0.31–0.60). That 6.8-month difference applies to patients with a positive blood test who had yet to progress. Overall survival was immature at this analysis.",
+            "The US label reports bradycardia in 8% and QTc prolongation in 2.6% of patients receiving camizestrant with a CDK4/6 inhibitor. A boxed warning highlights arrhythmia risk when camizestrant is combined with other drugs that prolong QTc. These risks matter when patients still feel well."
+          ]
+        },
+        {
+          "heading": "What a competitor must show",
+          "paragraphs": [
+            "On September 4, 2026, the FDA granted accelerated approval and authorized Guardant360 CDx for patient selection. Treatment can change when circulating tumor DNA reveals resistance, before progression appears on scans. The practical advantage depends on repeat testing, prompt results and access to the new drug.",
+            "The comparator continued the original regimen. The trial did not randomize everyone to the same drug given either immediately or at progression. The harder question for confirmatory studies is whether switching early improves the entire treatment sequence, including survival and quality of life."
+          ]
+        }
+      ],
+      "references": [
+        [
+          "FDA · September 4, 2026",
+          "https://www.fda.gov/drugs/cancer-approvals/fda-grants-accelerated-approval-camizestrant-cdk46-inhibitor-esr1-mutated-hr-positive-her2-negative"
+        ],
+        [
+          "DailyMed · Safety and mechanism",
+          "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c54223d3-f3c7-4186-afa0-429d84805826"
+        ],
+        [
+          "Trial · NCT04964934",
+          "https://clinicaltrials.gov/study/NCT04964934"
+        ]
+      ],
+      "rank": 7
+    },
+    {
+      "id": "orforglipron",
+      "nav": "Orforglipron",
+      "title": "Orforglipron changes the daily routine of weight treatment",
+      "workflow_title": "From target to clinical effect",
+      "workflow": [
+        [
+          "GLP-1 receptor",
+          "Nonpeptide oral agonist"
+        ],
+        [
+          "Appetite",
+          "Food intake can fall"
+        ],
+        [
+          "Weight",
+          "Measure change at 72 weeks"
+        ]
+      ],
+      "status": "ATTAIN-1 · Chronic weight management",
+      "paragraphs": [
+        "Orforglipron is a small molecule that partially activates the GLP-1 receptor. This pathway helps regulate appetite and food intake. The drug also slows stomach emptying, especially early in treatment. Its nonpeptide formulation lets people take a tablet with or without food."
+      ],
+      "blocks": [
+        {
+          "heading": "Who entered the trial",
+          "paragraphs": [
+            "The double-blind phase 3 ATTAIN-1 study (NCT05869903) randomized 3,127 adults without diabetes to three oral dose groups or placebo alongside lifestyle support. Participants had a body mass index (BMI) of at least 30, or at least 27 with a weight-related condition such as hypertension or sleep apnea."
+          ]
+        },
+        {
+          "heading": "Benefit and tolerability",
+          "paragraphs": [
+            "The primary endpoint was percentage weight change at 72 weeks. At the highest dose, the FDA label’s analysis of all randomized patients estimated 11.1% weight loss versus 2.1% on placebo. The difference was 9.0 percentage points (95% CI 8.1–10.0). The sponsor’s treatment-regimen analysis estimated 11.2% versus 2.1%, including treatment discontinuation.",
+            "In ATTAIN-1, 33.7% of people in the highest dose group reported nausea versus 10.4% on placebo. Adverse events led 10.3% versus 2.7% to stop treatment. The December US label also warns about a rare optic nerve disorder that can cause sudden vision loss."
+          ]
+        },
+        {
+          "heading": "What a competitor must show",
+          "paragraphs": [
+            "On April 1, 2026, the FDA approved Foundayo for chronic weight management in eligible adults. A tablet without fasting restrictions gives patients who want to avoid injections another choice. For a competing pill, I would compare how readily people start treatment, how long they stay on it and what they pay each month.",
+            "The FDA analysis used imputation because week 72 weights were missing for 15% of the highest dose group and 24% on placebo. The sponsor’s separate 12.4% figure assumes continued treatment without prohibited weight therapies. ATTAIN-1 cannot establish superiority over another oral GLP-1 drug or a weekly injection."
+          ]
+        }
+      ],
+      "references": [
+        [
+          "FDA · April 1 approval",
+          "https://www.fda.gov/news-events/press-announcements/fda-approves-first-new-molecular-entity-under-national-priority-voucher-program"
+        ],
+        [
+          "FDA · table 7",
+          "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/220934s008lbl.pdf#page=18"
+        ],
+        [
+          "NEJM · ATTAIN-1",
+          "https://www.nejm.org/doi/full/10.1056/NEJMoa2511774"
+        ],
+        [
+          "Lilly · ATTAIN-1 analyses",
+          "https://investor.lilly.com/node/52896/pdf"
+        ],
+        [
+          "FDA · December safety update",
+          "https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-new-oral-glp-1-treatment-type-2-diabetes-mellitus"
+        ],
+        [
+          "Trial · NCT05869903",
+          "https://clinicaltrials.gov/study/NCT05869903"
+        ]
+      ],
+      "rank": 8
+    },
+    {
+      "id": "ivonescimab",
+      "nav": "Ivonescimab",
+      "title": "Ivonescimab takes on pembrolizumab plus chemotherapy",
+      "workflow_title": "From target to clinical effect",
+      "workflow": [
+        [
+          "PD-1",
+          "Release an immune brake"
+        ],
+        [
+          "VEGF",
+          "Limit new blood vessels"
+        ],
+        [
+          "Dual targeting",
+          "Test both actions with chemotherapy"
+        ]
+      ],
+      "status": "HARMONi-3 · First-line metastatic squamous lung cancer",
+      "paragraphs": [
+        "Ivonescimab combines two binding activities. Blocking PD-1 can relieve inhibitory signals on T cells. Binding VEGF can suppress tumor blood vessel formation. The clinical comparison tests whether combining these activities in one antibody improves outcomes over a PD-1 antibody when both are given with chemotherapy."
+      ],
+      "blocks": [
+        {
+          "heading": "Who entered the trial",
+          "paragraphs": [
+            "Global phase 3 HARMONi-3 (NCT05899608) randomized patients to ivonescimab or pembrolizumab, each with chemotherapy. This analysis covers 603 patients with previously untreated metastatic squamous non-small cell lung cancer, ECOG performance status 0–1 and any PD-L1 level. The trial excluded known actionable alterations with approved first-line targeted options."
+          ]
+        },
+        {
+          "heading": "Benefit and tolerability",
+          "paragraphs": [
+            "On November 30, 2026, Summit reported a progression-free survival HR of 0.70 by independent review. A December 1 filing put median progression-free survival at 10.4 versus 6.4 months. The initial announcements gave no confidence interval for that HR. Overall survival, the other primary endpoint, showed a favorable interim trend.",
+            "Investigators attributed serious adverse events to the study antibodies in 30.6% versus 23.1% of treated patients. Antibody-related fatal events occurred in 5.1% versus 4.1% (15 versus 12 people). These figures concern attribution to the antibodies and exclude events attributed solely to chemotherapy."
+          ]
+        },
+        {
+          "heading": "What a competitor must show",
+          "paragraphs": [
+            "For a buyer evaluating a PD-1 and VEGF bispecific, the trial supplies a direct comparison against pembrolizumab with chemotherapy in an international population. That raises the bar for competing licenses built on single-arm tumor response data. The combination remained investigational in the US at the announcement.",
+            "The four-month improvement in median progression-free survival could influence trial design before it changes prescribing. Mature overall survival and a detailed breakdown of serious toxicity will determine how persuasive the trade-off is. The nonsquamous cohort has a separate statistical analysis."
+          ]
+        }
+      ],
+      "references": [
+        [
+          "NCI · HARMONi-3 eligibility",
+          "https://www.cancer.gov/research/participate/clinical-trials-search/v?id=NCT05899608"
+        ],
+        [
+          "Summit · November 30 disclosure",
+          "https://www.sec.gov/Archives/edgar/data/1599298/000159929826000097/a2026_prx1130xharmoni-3s.htm"
+        ],
+        [
+          "SEC · December 1 medians",
+          "https://www.sec.gov/Archives/edgar/data/1599298/000159929826000099/smmt-20261130.htm"
+        ],
+        [
+          "Trial · NCT05899608",
+          "https://clinicaltrials.gov/study/NCT05899608"
+        ]
+      ],
+      "rank": 9
+    },
+    {
+      "id": "retatrutide",
+      "nav": "Retatrutide",
+      "title": "Retatrutide tests the price of additional weight loss",
+      "workflow_title": "From target to clinical effect",
+      "workflow": [
+        [
+          "GIP + GLP-1",
+          "Appetite regulation"
+        ],
+        [
+          "Glucagon receptor",
+          "Adds a third signal"
+        ],
+        [
+          "Weight and tolerability",
+          "Compare with tirzepatide"
+        ]
+      ],
+      "status": "TRIUMPH-5 · Obesity with BMI of 35 or above",
+      "paragraphs": [
+        "Both retatrutide and tirzepatide activate the GIP and GLP-1 receptors. Retatrutide also activates the glucagon receptor. In mice, that third signal increased energy expenditure alongside lower calorie intake. The human trial compared two whole drugs, so it cannot isolate how much the extra receptor contributed."
+      ],
+      "blocks": [
+        {
+          "heading": "Who entered the trial",
+          "paragraphs": [
+            "The double-blind phase 3 TRIUMPH-5 trial (NCT06662383) randomized 863 adults with BMI of at least 35 in equal proportions to weekly retatrutide or tirzepatide at the highest dose they tolerated. About half had type 2 diabetes. The primary endpoint compared percentage weight change over 80 weeks."
+          ]
+        },
+        {
+          "heading": "Benefit and tolerability",
+          "paragraphs": [
+            "On December 7, 2026, Lilly reported mean weight loss of 25.7% versus 20.3%, a difference of 5.4 percentage points. This estimate assumes everyone stayed on treatment without adding prohibited weight therapies. Among participants without diabetes, the figures were 28.9% versus 23.5%. With diabetes, they were 22.8% versus 17.3%.",
+            "Adverse events led 7.9% on retatrutide and 3.9% on tirzepatide to discontinue treatment. Altered skin sensation occurred in 9.1% versus 2.6%, and vomiting in 18.6% versus 13.7%. For every 100 people treated, roughly four more stopped because of side effects on retatrutide."
+          ]
+        },
+        {
+          "heading": "What a competitor must show",
+          "paragraphs": [
+            "Tirzepatide was the active comparator. Half the retatrutide group reached a BMI below 30 versus 32.7% on tirzepatide under the same assumptions. A challenger targeting people with more severe obesity now has a direct benchmark for both the added weight loss and the cost in tolerability.",
+            "Retatrutide remained investigational at the December cutoff. The announcement gave no confidence interval for the 5.4-point difference. I would look for an analysis that includes people who stopped treatment, plus longer follow-up on cardiovascular events and whether the weight loss persists."
+          ]
+        }
+      ],
+      "references": [
+        [
+          "Lilly · TRIUMPH-5 results",
+          "https://investor.lilly.com/node/55396/pdf"
+        ],
+        [
+          "TRIUMPH-5 · NCT06662383",
+          "https://trials.lilly.com/en-US/trial/549215"
+        ],
+        [
+          "Cell Metabolism · mechanism",
+          "https://pubmed.ncbi.nlm.nih.gov/35985340/"
+        ],
+        [
+          "Phase 2 · appetite",
+          "https://pubmed.ncbi.nlm.nih.gov/40916752/"
+        ],
+        [
+          "Trial · NCT06662383",
+          "https://clinicaltrials.gov/study/NCT06662383"
+        ]
+      ],
+      "rank": 10
+    }
+  ],
+  "overview": [
+    {
+      "id": "rasolute-302",
+      "drug": "Daraxonrasib",
+      "shift": "Pancreatic cancer after chemotherapy",
+      "evidence": "US approval · OS"
+    },
+    {
+      "id": "teclistamab",
+      "drug": "Teclistamab + daratumumab",
+      "shift": "Relapsed multiple myeloma",
+      "evidence": "US approval · PFS and OS"
+    },
+    {
+      "id": "t-dxd",
+      "drug": "T-DXd",
+      "shift": "HER2-positive residual breast cancer",
+      "evidence": "US approval · Invasive disease-free survival"
+    },
+    {
+      "id": "sibeprenlimab",
+      "drug": "Sibeprenlimab",
+      "shift": "Primary IgA nephropathy",
+      "evidence": "Accelerated approval · Two-year kidney data"
+    },
+    {
+      "id": "icotrokinra",
+      "drug": "Icotrokinra",
+      "shift": "Moderate to severe plaque psoriasis",
+      "evidence": "US approval · Active oral comparator"
+    },
+    {
+      "id": "giredestrant",
+      "drug": "Giredestrant",
+      "shift": "ER-positive early breast cancer",
+      "evidence": "US approval · Fewer invasive events"
+    },
+    {
+      "id": "camizestrant",
+      "drug": "Camizestrant",
+      "shift": "Advanced breast cancer with emerging ESR1 mutations",
+      "evidence": "Accelerated approval · Confirmation pending"
+    },
+    {
+      "id": "orforglipron",
+      "drug": "Orforglipron",
+      "shift": "Chronic weight management",
+      "evidence": "US approval · Oral treatment"
+    },
+    {
+      "id": "ivonescimab",
+      "drug": "Ivonescimab",
+      "shift": "First-line metastatic squamous lung cancer",
+      "evidence": "Phase 3 · Overall survival pending"
+    },
+    {
+      "id": "retatrutide",
+      "drug": "Retatrutide",
+      "shift": "Obesity with BMI of 35 or above",
+      "evidence": "Phase 3 · Company results"
+    }
+  ]
+}

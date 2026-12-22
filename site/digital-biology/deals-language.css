@@ -1,0 +1,11 @@
+.deals-language{display:flex;justify-content:flex-end;align-items:center;gap:.75rem;margin:1.15rem 0 .25rem;min-height:44px;font:500 .82rem/1.5 system-ui,sans-serif;color:var(--sub,#48655f)}
+.deals-language[hidden]{display:none}
+.deals-language-buttons{display:inline-flex;gap:2px;border:1px solid var(--rule,#cbdad3);border-radius:6px;padding:2px;background:var(--paper,#fff)}
+.deals-language button{cursor:pointer;border:0;border-radius:4px;background:transparent;color:inherit;padding:.5rem .8rem;min-height:38px;font:inherit}
+.deals-language button[aria-pressed="true"]{background:#1d574a;color:#fff}
+.deals-language button:focus-visible{outline:2px solid #a75022;outline-offset:3px}
+html[data-deals-language="zh"] .essay-lead,html[data-deals-language="zh"] .essay-body p{line-height:1.85}
+html[data-deals-language="zh"] .deal-essay h1{line-height:1.25;letter-spacing:0}
+html[data-deals-language="zh"] .dm-compare-table{font-size:.9rem}
+@media(max-width:39rem){.deals-language{margin-top:.65rem;flex-wrap:wrap;gap:.3rem;font-size:.78rem}.deals-language button{padding:.5rem .75rem}.deals-language>span{max-width:14rem}.deals-language+[class*="mast"]{padding-top:1.5rem}}
+@media print{.deals-language{display:none}}

@@ -2,6 +2,7 @@
 from datetime import date
 from html import escape
 import json
+import math
 import re
 from urllib.parse import urlsplit
 
@@ -48,6 +49,20 @@ def load(folder):
                 raise ValueError("Each section needs a heading, analysis and evidence")
             for ref in item["references"]:
                 _link(*ref)
+            for block in item.get("blocks", []):
+                if not block.get("heading") or not block.get("paragraphs"):
+                    raise ValueError("Each clinical section needs a heading and analysis")
+                if "bars" in block:
+                    bars = block["bars"]["values"]
+                    if not bars or any(tone not in ("drug", "control") or not label or
+                                       not isinstance(value, (float, int)) or not math.isfinite(value)
+                                       or value <= 0 for label, value, tone in bars):
+                        raise ValueError("Invalid clinical chart")
+        if row.get("overview"):
+            order = [s["id"] for s in row["sections"]]
+            if [card["id"] for card in row["overview"]] != order or any(
+                    s.get("rank") != i for i, s in enumerate(row["sections"], 1)):
+                raise ValueError("Clinical index and section order disagree")
         essays.append(row)
     return sorted(essays, key=lambda row: row["date"], reverse=True)
 
@@ -90,13 +105,35 @@ def _table(table):
 
 def _section(item):
     blocks = [f'<p>{escape(p)}</p>' for p in item["paragraphs"]]
+    if item.get("workflow"):
+        steps = "".join(f'<li><strong>{escape(step[0])}</strong><span>{escape(step[1])}</span></li>'
+                        for step in item["workflow"])
+        blocks.insert(0, f'<figure class="clinical-workflow"><figcaption>{escape(item["workflow_title"])}</figcaption><ol>{steps}</ol></figure>')
+    for block in item.get("blocks", []):
+        content = "".join(f'<p>{escape(p)}</p>' for p in block.get("paragraphs", []))
+        if block.get("table"):
+            content += _table(block["table"])
+        if block.get("bars"):
+            chart = block["bars"]
+            maximum = max(value for _, value, _ in chart["values"])
+            rows = "".join(f'<div class="clinical-bar"><span>{escape(label)}</span><div><i class="{tone}" style="width:{value/maximum*100:.3f}%"></i></div><b>{value:g}</b></div>'
+                           for label, value, tone in chart["values"])
+            content += f'<figure class="clinical-chart"><figcaption>{escape(chart["caption"])}</figcaption>{rows}<p class="essay-note">{escape(chart["note"])}</p></figure>'
+        blocks.append(f'<div class="clinical-block"><h3>{escape(block["heading"])}</h3>{content}</div>')
     if item.get("table"):
         blocks.insert(1, _table(item["table"]))
     if item.get("calculation"):
         blocks.insert(1, f'<p class="essay-math">{escape(item["calculation"])}</p>')
     if item.get("status"):
         blocks.insert(0, f'<p class="essay-status">{escape(item["nav"])} · {escape(item["status"])}</p>')
+    if item.get("related"):
+        target, label = item["related"]
+        if not re.fullmatch(r"[a-z0-9-]+/#[a-z0-9-]+", target):
+            raise ValueError("Invalid essay cross-link")
+        blocks.append(f'<p><a href="{BASE}{target}">{escape(label)}</a></p>')
     refs = "".join(_link(*ref) for ref in item["references"])
+    if item.get("rank"):
+        blocks.append('<a class="back-to-index" href="#clinical-index">Back to the ten drugs ↑</a>')
     return (f'<section id="{item["id"]}" tabindex="-1"><h2>{escape(item["title"])}</h2>'
             + "".join(blocks) + f'<div class="essay-refs" role="group" aria-label="Sources">{refs}</div></section>')
 
@@ -120,15 +157,22 @@ def article(row):
     if row.get("publisher"):
         credit = escape(row["publisher"]) + " · " + credit
     introduction = f'<p class="essay-note">{escape(row["intro"])}</p>' if row.get("intro") else ""
+    if row.get("overview"):
+        cards = "".join(f'<li><a href="#{card["id"]}"><span class="clinical-rank">{i:02d}</span><div><strong>{escape(card["drug"])}</strong><span>{escape(card["shift"])}</span><small>{escape(card["evidence"])}</small></div></a></li>' for i, card in enumerate(row["overview"], 1))
+        links = f'<ol>{cards}</ol>'
+    credit_text = (escape(row["credit"]) if row.get("original") else f'In response to the Chinese essay <cite>{credit}</cite>. Sources for this independent analysis appear alongside each section.')
     nav_class = "long-index" if len(row["sections"]) > 7 else "short-index"
+    nav_attrs = f'class="{nav_class}" aria-label="In this essay"'
+    if row.get("overview"):
+        nav_attrs = 'class="clinical-overview" id="clinical-index" tabindex="-1" aria-label="Ten pipelines"'
     return f'''<article class="deal-essay">
 <header><a href="{INDEX}">← Deals</a>
 <p class="essay-topic">{escape(row["topic"])} · {_time(row)}</p>
 <h1>{escape(row["title"])}</h1><p class="essay-lead">{escape(row["lead"])}</p></header>
-<div class="essay-layout"><nav class="{nav_class}" aria-label="In this essay">{links}<a href="#decision">Investment view</a></nav>
+<div class="essay-layout"><nav {nav_attrs}>{links}<a href="#decision">Investment view</a></nav>
 <div class="essay-body">{introduction}{sections}
 <section id="decision" tabindex="-1"><h2>Investment view</h2><p>{escape(row["decision"])}</p></section>
-<p class="essay-credit">In response to the Chinese essay <cite>{credit}</cite>. Sources for this independent analysis appear alongside each section.</p>
+<p class="essay-credit">{credit_text}</p>
 <a href="{INDEX}">All deals and analysis →</a></div></div></article>'''
 
 

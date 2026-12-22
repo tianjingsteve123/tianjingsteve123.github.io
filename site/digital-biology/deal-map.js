@@ -98,8 +98,13 @@
       detail.scrollIntoView({block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
     }
   };
-  const searchable = new Map(payload.cases.map(row => [row.id,
-    [row.parties, row.title, row.asset, row.modality, ...row.targets, row.target_context, row.stage].join(' ').toLocaleLowerCase()]));
+  // Search either language, including after the reader switches with a filter active.
+  const labels = JSON.parse(document.querySelector('[data-deals-translations]')?.textContent || '{}');
+  const searchable = new Map(payload.cases.map(row => {
+    const fields = [row.parties, row.title, row.asset, row.modality, ...row.targets,
+      row.target_context, row.stage, row.status, row.evidence_gate, row.watch].filter(Boolean);
+    return [row.id, fields.flatMap(value => [value, labels[value] || '']).join(' ').toLocaleLowerCase()];
+  }));
   const updateComparison = () => {
     const order = sortSelect.value;
     visibleRows.sort((a, b) => {
@@ -208,7 +213,8 @@
         economics.financing || economicsMissing, row.primary_source.url,
         new URL(row.permalink || row.anchor, window.location.href).href, payload.edition_date, payload.cutoff];
     });
-    const csv = '\ufeff' + [headers, ...records].map(record => record.map(csvCell).join(',')).join('\r\n') + '\r\n';
+    const csv = '\ufeff' + [headers, ...records].map(record => record.map(value => csvCell(
+      typeof value === 'string' && window.DealsLanguage ? window.DealsLanguage.translate(value) : value)).join(',')).join('\r\n') + '\r\n';
     const url = URL.createObjectURL(new Blob([csv], {type: 'text/csv;charset=utf-8;'}));
     const link = document.createElement('a');
     link.href = url;

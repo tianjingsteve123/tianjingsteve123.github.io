@@ -1,0 +1,63 @@
+/* The index doubles as the reading navigation for all ten programs. */
+.deal-essay{max-width:72rem}
+.essay-layout{grid-template-columns:minmax(16rem,1fr) minmax(0,2.4fr);gap:clamp(2rem,5vw,4.2rem)}
+.essay-layout .clinical-overview{display:block;max-height:calc(100vh - 2.5rem);overflow:auto;scrollbar-width:thin;scrollbar-color:#9db8ad transparent}
+.clinical-overview ol{margin:0;padding:0;list-style:none}
+.clinical-overview li a{display:grid;grid-template-columns:1.6rem minmax(0,1fr);align-items:start;gap:.4rem;padding:.7rem .35rem .7rem 0}
+.clinical-overview li a:hover,.clinical-overview li a:focus-visible{background:#eff5f1;text-decoration:none}
+.clinical-overview .clinical-rank{font:500 .81rem/1.6 var(--mono);color:#82501d}
+.essay-layout .clinical-overview li strong{display:block;font:640 .98rem/1.35 system-ui,sans-serif;text-transform:none;letter-spacing:0;margin:0 0 .12rem}
+.clinical-overview a div>span,.clinical-overview a small{display:block;font-size:.855rem;line-height:1.42;color:var(--ink)}
+.clinical-overview a small{font-size:.765rem;color:#46645b;margin-top:.14rem}
+.clinical-overview>a{font-weight:600}
+.clinical-workflow,.clinical-chart{margin:1.4rem 0;padding:1.1rem 1.2rem;background:#eff5f1;border-block:1px solid #cbded4}
+.essay-body figcaption{font-weight:650;font-size:.9rem;color:var(--leaf);line-height:1.5}
+.clinical-workflow ol{padding:0;margin:1rem 0 .15rem;display:flex;list-style:none}
+.clinical-workflow li{position:relative;flex:1;min-width:0}
+.clinical-workflow li+li{margin-left:1.7rem}
+.clinical-workflow li+li:before{content:"→";position:absolute;left:-1.4rem;top:-.18rem;color:#458171;font-weight:600}
+.clinical-workflow li strong,.clinical-workflow li span{display:block;line-height:1.4;font-size:.91rem}
+.clinical-workflow li span{font-size:.85rem;color:#35554b;margin-top:.25rem}
+.clinical-block h3{margin:1.65rem 0 .7rem;font:620 1.13rem/1.4 system-ui,sans-serif;letter-spacing:-.009em}
+.clinical-block h3+p{margin-top:0}
+.clinical-chart figcaption{margin-bottom:1rem}
+.clinical-bar{display:grid;grid-template-columns:9rem 1fr 2.4rem;align-items:center;gap:.75rem;margin:.55rem 0;font-size:.87rem;font-variant-numeric:tabular-nums}
+.clinical-bar:nth-child(4){border-top:1px solid #cbded4;padding-top:.75rem;margin-top:.75rem}
+.clinical-bar>div{height:.72rem;background:#dfe9e3}
+.clinical-bar i{display:block;height:100%;background:#146751}
+.clinical-bar i.control{background:#9b6227}
+.clinical-bar b{white-space:nowrap;text-align:right;font-size:.95rem}
+.essay-body .clinical-chart .essay-note{margin:1rem 0 0}
+.back-to-index{display:inline-flex;align-items:center;min-height:44px;font-size:.87rem;color:var(--leaf);margin:.65rem 0 0}
+.essay-body section{scroll-margin-top:1.2rem}
+.essay-body section:target h2{color:var(--leaf)}
+html[lang="zh-CN"] .essay-body h2{line-height:1.36;letter-spacing:0}
+html[lang="zh-CN"] .essay-body .essay-status{line-height:1.6;font-size:.84rem}
+@media(max-width:54rem){
+.essay-layout{display:block}
+.essay-layout .clinical-overview{max-height:none;overflow:visible;margin-bottom:1.6rem}
+.clinical-overview ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1.15rem}
+.clinical-overview li{border-bottom:1px solid var(--rule)}
+.essay-layout .clinical-overview li a{border:none;height:100%;grid-template-columns:1.3rem 1fr;text-decoration:none}
+.essay-body{max-width:100%}
+}
+@media(max-width:39rem){
+.clinical-workflow,.clinical-chart{padding:.95rem .85rem}
+.clinical-workflow ol{display:block;margin-top:.65rem}
+.clinical-workflow li{padding-left:1.4rem}
+.clinical-workflow li+li{margin:.7rem 0 0}
+.clinical-workflow li+li:before{content:"↓";left:.1rem;top:-.28rem}
+.clinical-workflow li span{margin-top:.06rem}
+.clinical-bar{grid-template-columns:minmax(0,6.6rem) minmax(1rem,1fr) 2.6rem;gap:.4rem;font-size:.79rem}
+.clinical-overview ol{display:block}
+.essay-layout .clinical-overview li a{padding:.56rem 0;grid-template-columns:1.45rem 1fr}
+.essay-layout .clinical-overview li strong{font-size:.93rem}
+.clinical-overview a div>span,.clinical-overview a small{display:inline;font-size:.8rem}
+.clinical-overview a small:before{content:" · "}
+}
+@media print{.clinical-chart,.clinical-workflow{break-inside:avoid}.clinical-overview,.back-to-index{display:none!important}}
+
+:is(#ivonescimab,#retatrutide) .clinical-workflow li:nth-child(2):before{content:"+"}
+html[lang="zh-CN"] .deal-essay h1{max-width:100%;font-size:clamp(2.06rem,4.1vw,3.48rem);line-height:1.28}
+html[lang="zh-CN"] .clinical-overview li a{line-height:1.48}
+html[lang="zh-CN"] .clinical-block h3{font-weight:650}

@@ -8,6 +8,7 @@ import unittest
 
 import biology_deals
 import deal_essays
+import deal_i18n
 import render_biology_weekly as site
 
 
@@ -47,12 +48,41 @@ class DealEssays(unittest.TestCase):
             self.assertIn(f'href="{site.ORIGIN}{deal_essays.BASE}{row["slug"]}/"', text)
             self.assertIn(f'href="{deal_essays.INDEX}"', text)
             self.assertNotIn('data-deal-map-payload', text)
-            self.assertNotIn('<script', text)
+            self.assertNotIn('src="/digital-biology/deal-map.js', text)
+            self.assertIn('data-deals-language-control', text)
+            self.assertIn('data-deals-translations', text)
+            self.assertEqual(text.count('<script defer src='), 1)
+            self.assertIn('src="/digital-biology/deals-language.js', text)
             for item in row['sections']:
                 self.assertEqual(text.count(f'id="{item["id"]}"'), 1)
                 self.assertIn(f'href="#{item["id"]}"', text)
                 for _, url in item["references"]:
                     self.assertIn('href="' + escape(url) + '"', text)
+
+    def test_bilingual_clinical_sections(self):
+        # A changed source paragraph must also update its exact translation key.
+        translations, _ = deal_i18n.catalog()
+        for row in self.rows:
+            for value in (row['title'], row['lead'], row['decision'], row.get('intro')):
+                if value:
+                    self.assertIn(deal_i18n.normalize(value), translations)
+            for section in row['sections']:
+                paragraphs = list(section['paragraphs'])
+                for block in section.get('blocks', []):
+                    paragraphs.extend(block['paragraphs'])
+                for text in paragraphs:
+                    self.assertIn(deal_i18n.normalize(text), translations)
+        ranked = next(row for row in self.rows if row['slug'] == '2026-practice-changing-pipelines')
+        self.assertEqual(len(ranked['sections']), 10)
+        for item in ranked['sections']:
+            self.assertGreaterEqual(len(item['workflow']), 3)
+            self.assertGreaterEqual(len(item['references']), 2)
+        with TemporaryDirectory() as directory:
+            sample = deepcopy(ranked)
+            sample['overview'][1]['id'] = sample['overview'][0]['id']
+            (Path(directory) / 'ranking.json').write_text(json.dumps(sample))
+            with self.assertRaisesRegex(ValueError, 'order'):
+                deal_essays.load(Path(directory))
 
     def test_invalid_input_and_escaping(self):
         sample = deepcopy(self.rows[0])
