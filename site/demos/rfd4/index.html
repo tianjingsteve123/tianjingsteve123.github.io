@@ -293,7 +293,18 @@ header .stamp b{color:var(--ink);font-weight:400}
 .preview-mode #shot{display:none}
 .preview-mode main{display:block;height:100%}
 .preview-mode #stage{height:100%;grid-template-rows:minmax(0,1fr) auto}
-.preview-mode #scene{pointer-events:none;cursor:default}
+.capture-mode #scene{pointer-events:none;cursor:default}
+.preview-mode #scene:focus-visible{outline-offset:-4px}
+.replay-refs{font:inherit;white-space:normal}
+.replay-refs a{display:inline-block;color:#9dccf0;text-underline-offset:.2em}
+.replay-refs a:hover{color:#fff}
+.preview-description .replay-refs{display:inline-block;margin-left:1em;font-size:12px}
+#designs [role=option]:focus-visible{outline:2px solid var(--accent-2)}
+@media(max-width:640px){
+ .preview-description .replay-refs{display:block;margin:3px 0 0}
+ .replay-refs a{padding-block:4px}
+ html:not(.preview-mode) body{overflow:auto}
+}
 .preview-heading{position:absolute;z-index:1;top:15px;left:18px;right:18px;
   display:flex;align-items:center;justify-content:space-between;gap:12px;
   color:#d5e1ec;font:11px/1.5 var(--mono);letter-spacing:.08em}
@@ -334,7 +345,8 @@ header .stamp b{color:var(--ink);font-weight:400}
     <aside class="rail">
       <section class="sec">
         <h2>设计 / designs</h2>
-        <div class="dz" id="designs" role="listbox"></div>
+        <div class="dz" id="designs" role="listbox" aria-label="设计 / designs"></div>
+        <p class="note">切换时保留进度与视角，按 C 对比上一组。<br><span class="replay-refs">参考 · <a href="https://web.rfd4-proteina.org/" rel="noopener noreferrer" target="_blank">AtomWorks Studio ↗</a> · <a href="https://www.youtube.com/watch?v=pVfDxmH0awY&amp;t=3930s" rel="noopener noreferrer" target="_blank">YouTube · 1:05:30 ↗</a></span></p>
       </section>
       <section class="sec">
         <h2>显示 / display</h2>
@@ -884,8 +896,31 @@ function renderList(){
     <div class="d-item" role="option" data-i="${i}" aria-selected="${i===S.design}">
       <span class="nm">${d.id}</span><span class="len">${d.n_tokens} aa</span>
       <span class="ss">${ssBar(d.secondary_structure)}</span></div>`).join("");
-  for(const el of document.querySelectorAll(".d-item"))
-    el.onclick=()=>{S.design=+el.dataset.i;S.frame=dg().coords.length-1;S.hover=-1;syncDesign();};
+  const items=[...document.querySelectorAll(".d-item")];
+  for(const el of items){
+    el.onclick=()=>chooseFull(+el.dataset.i);
+    el.onkeydown=e=>{
+      const i=+el.dataset.i;
+      const next={ArrowDown:i+1,ArrowUp:i-1,Home:0,End:items.length-1,Enter:i," ":i}[e.key];
+      if(next===undefined)return;
+      e.preventDefault();e.stopPropagation();
+      chooseFull(clamp(next,0,items.length-1));
+      items[S.design].focus();
+    };
+  }
+}
+let previousDesign=null;
+function switchDesign(i){
+  if(i===S.design||!D.designs[i])return false;
+  previousDesign=S.design;S.design=i;S.hover=-1;S.vx=S.vy=0;
+  return true;
+}
+function chooseFull(i){
+  if(!switchDesign(i))return;
+  if(S.playing)$("#play").click();
+  if(S.autoSpin)$("#spin").click();
+  $("#tip").style.display="none";
+  syncDesign();
 }
 function frameMetrics(){
   const d=dg(),i=clamp(S.frame,0,d.coords.length-1),cl=d.clashes?.[i]??0;
@@ -1178,8 +1213,11 @@ function syncDesign(){
   const d=dg();
   $("#scrub").max=d.coords.length-1;
   S.frame=clamp(S.frame,0,d.coords.length-1);
-  for(const el of document.querySelectorAll(".d-item"))
-    el.setAttribute("aria-selected",(+el.dataset.i===S.design));
+  for(const el of document.querySelectorAll(".d-item")){
+    const selected=+el.dataset.i===S.design;
+    el.setAttribute("aria-selected",selected);
+    el.tabIndex=selected?0:-1;
+  }
   // runPanel 也要跟着切：结构产物那一栏显示的是**当前设计**的 .pdb / .cif。
   // runPanel follows the selection: the structures block lists the CURRENT design's files.
   validation(); runPanel(); ssStrip(); syncFrame();
@@ -1217,6 +1255,9 @@ function charts(){
 /* ══════════════════════════════════════════════════════════════════════════
    8. 交互 / interaction
    ══════════════════════════════════════════════════════════════════════════ */
+// The compact replay has its own camera. Do not double-handle pointer events.
+if(!RFD_EMBED)bindDetailCamera();
+function bindDetailCamera(){
 scene.addEventListener("pointerdown",e=>{
   S.drag=true;S.autoSpin=false;$("#spin").setAttribute("aria-pressed","false");
   S.lx=e.clientX;S.ly=e.clientY;S.vx=S.vy=0;
@@ -1253,6 +1294,7 @@ scene.addEventListener("pointercancel",endDrag);
 scene.addEventListener("pointerleave",()=>{S.hover=-1;$("#tip").style.display="none";S.dirty=true;});
 scene.addEventListener("wheel",e=>{e.preventDefault();S.zoom=clamp(S.zoom*(e.deltaY<0?1.1:.9),.25,7);S.dirty=true;},{passive:false});
 
+}
 $("#ssbar").addEventListener("mousemove",e=>{
   const r=e.target.getBoundingClientRect(), n=(dg().secondary_structure||"").length||1;
   S.hover=clamp(Math.floor((e.clientX-r.left)/r.width*n),0,n-1);
@@ -1399,9 +1441,14 @@ $("#dlPdb").onclick=()=>saveBlob(`${dg().id}.pdb`,
   new Blob([toPDB(dg())],{type:"chemical/x-pdb"}));
 $("#dlCif").onclick=()=>saveBlob(`${dg().id}.cif`,
   new Blob([toCIF(dg())],{type:"chemical/x-cif"}));
-window.addEventListener("resize",()=>{charts();contacts();ssStrip();S.dirty=true;});
+if(!RFD_EMBED)window.addEventListener("resize",()=>{charts();contacts();ssStrip();S.dirty=true;});
 document.addEventListener("keydown",e=>{
-  if(RFD_EMBED) return;
+  if(RFD_EMBED||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.target.closest("input,button,select,a"))return;
+  if(e.key.toLowerCase()==="c"&&previousDesign!==null){
+    chooseFull(previousDesign);
+    if(e.target.closest("#designs"))$("#designs [aria-selected=true]").focus();
+    return;
+  }
   const n=dg().coords.length;
   if(e.key==="ArrowRight"){S.frame=clamp(S.frame+1,0,n-1);syncFrame();}
   else if(e.key==="ArrowLeft"){S.frame=clamp(S.frame-1,0,n-1);syncFrame();}
@@ -1445,7 +1492,7 @@ function startPreview(){
   $("#viewport").append(heading);
   const transport=document.createElement("div");
   transport.className="preview-transport";
-  transport.innerHTML='<div class="preview-controls"><button type="button" id="preview-play">Play</button><input id="preview-scrub" type="range" min="0" max="1" step="0.01" value="0" aria-label="Flow time in recorded denoising replay"><output id="preview-time" for="preview-scrub">t 0.00</output></div><p class="preview-description">Recorded frames · interpolated playback · not physical time</p>';
+  transport.innerHTML='<div class="preview-controls"><button type="button" id="preview-play">Play</button><input id="preview-scrub" type="range" min="0" max="1" step="0.01" value="0" aria-label="Flow time in recorded denoising replay"><output id="preview-time" for="preview-scrub">t 0.00</output></div><p class="preview-description">Recorded frames · interpolated playback · not physical time. Drag to rotate · Pinch or scroll to zoom · Double-click to reset · C to compare. <span class="replay-refs">Refs · <a href="https://web.rfd4-proteina.org/" rel="noopener noreferrer" target="_blank">AtomWorks Studio ↗</a> · <a href="https://www.youtube.com/watch?v=pVfDxmH0awY&amp;t=3930s" rel="noopener noreferrer" target="_blank">YouTube · 1:05:30 ↗</a></span></p>';
   $("#stage").append(transport);
   const play=$("#preview-play"),scrub=$("#preview-scrub"),time=$("#preview-time");
   const motion=matchMedia("(prefers-reduced-motion: reduce)");
@@ -1453,6 +1500,12 @@ function startPreview(){
   let requested=RFD_PARAMS.get("autoplay")!=="0"&&!motion.matches;
   let visible=window.parent===window,clock=requested?0:8500,raf=0,last=0,lastDraw=0;
   const active=()=>requested&&visible&&!document.hidden;
+  const picker=heading.querySelector("select");
+  // A manual pose survives seeking and switching between recorded designs.
+  let fixedView=false;
+  function resetView(){
+    fixedView=false;S.zoom=1;render(clock);
+  }
 
   function measureExtent(){
     previewExtent=0;
@@ -1470,7 +1523,8 @@ function startPreview(){
     const u=clamp((t-times[i])/Math.max(times[i+1]-times[i],1e-8),0,1);
     previewPoints=d.coords[i].map((p,j)=>p.map((v,k)=>lerp(v,d.coords[i+1][j][k],u)));
     S.frame=u===1?i+1:i;
-    S.yaw=.6+phase*.00012;S.pitch=-.22;S.zoom=1;S.hover=-1;
+    if(!fixedView){S.yaw=.6+phase*.00012;S.pitch=-.22;}
+    S.hover=-1;
     draw();
     const opacity=phase<500?phase/500:phase>11500?(12000-phase)/500:1;
     if(opacity<1){
@@ -1503,15 +1557,79 @@ function startPreview(){
     else stopLoop();
   }
   function pause(){requested=false;reconcile();}
-  play.onclick=()=>{requested=!requested;reconcile();};
-  scrub.oninput=()=>{pause();clock=1500+Number(scrub.value)*7000;render(clock);};
-  heading.querySelector("select").onchange=e=>{
-    S.design=Number(e.target.value);measureExtent();clock=requested?0:8500;render(clock);
+  function choose(i){
+    if(!switchDesign(i))return;
+    pause();fixedView=true;picker.value=String(i);
+    measureExtent();render(clock);
+  }
+  function seek(t){pause();clock=1500+clamp(t,0,1)*7000;render(clock);}
+  play.onclick=()=>{
+    if(!requested&&clock>=8500){clock=1500;render(clock);}
+    requested=!requested;reconcile();
   };
-  document.addEventListener("keydown",e=>{
-    if(e.code!=="Space"||e.target.closest("button,input,select,a")) return;
-    e.preventDefault();play.click();
-  });
+  scrub.oninput=()=>seek(Number(scrub.value));
+  picker.onchange=()=>choose(Number(picker.value));
+  if(!RFD_CAPTURE){
+    scene.tabIndex=0;
+    scene.setAttribute("aria-description","Drag or use arrow keys to rotate. Pinch, scroll or use plus and minus to zoom. Press zero to reset. Press C to switch back to the last design.");
+    const points=new Map();
+    let lastTap=null,touchStart=null;
+    const gap=()=>{const [a,b]=points.values();return Math.hypot(a.x-b.x,a.y-b.y);};
+    function adjust(dx,dy,factor=1){
+      fixedView=true;
+      S.yaw+=dx;S.pitch=clamp(S.pitch+dy,-1.45,1.45);
+      S.zoom=clamp(S.zoom*factor,.35,5);
+      draw();
+    }
+    scene.addEventListener("pointerdown",e=>{
+      if(e.button!==0||points.size>=2)return;
+      scene.setPointerCapture(e.pointerId);points.set(e.pointerId,{x:e.clientX,y:e.clientY});
+      touchStart=points.size===1&&e.pointerType==="touch"?{x:e.clientX,y:e.clientY}:null;
+      scene.classList.add("drag");pause();
+    });
+    scene.addEventListener("pointermove",e=>{
+      const p=points.get(e.pointerId);
+      if(!p)return;
+      const dist=points.size===2?gap():0;
+      points.set(e.pointerId,{x:e.clientX,y:e.clientY});
+      if(points.size===2){if(dist>2)adjust(0,0,gap()/dist);}
+      else adjust((e.clientX-p.x)*.008,(e.clientY-p.y)*.008);
+    });
+    for(const type of ["pointerup","pointercancel","lostpointercapture"]){
+      scene.addEventListener(type,e=>{
+        if(type==="pointerup"&&touchStart&&Math.hypot(e.clientX-touchStart.x,e.clientY-touchStart.y)<8){
+          if(lastTap&&e.timeStamp-lastTap.time<350&&Math.hypot(e.clientX-lastTap.x,e.clientY-lastTap.y)<25){
+            resetView();lastTap=null;
+          }else lastTap={...touchStart,time:e.timeStamp};
+        }
+        touchStart=null;
+        points.delete(e.pointerId);
+        if(!points.size)scene.classList.remove("drag");
+      });
+    }
+    scene.addEventListener("wheel",e=>{
+      if(e.ctrlKey||e.metaKey||!e.deltaY)return;
+      e.preventDefault();adjust(0,0,e.deltaY<0?1.1:1/1.1);
+    },{passive:false});
+    scene.addEventListener("dblclick",resetView);
+    document.addEventListener("keydown",e=>{
+      if(e.ctrlKey||e.metaKey||e.altKey||e.defaultPrevented)return;
+      if(e.key.toLowerCase()==="c"&&previousDesign!==null){
+        e.preventDefault();if(!e.repeat)choose(previousDesign);return;
+      }
+      if(e.target.closest("button,input,select,a"))return;
+      if(e.code==="Space"){e.preventDefault();if(!e.repeat)play.click();return;}
+      if(e.target!==scene)return;
+      const turn={ArrowLeft:[-.13,0],ArrowRight:[.13,0],ArrowUp:[0,-.13],ArrowDown:[0,.13]}[e.key];
+      if(turn)adjust(...turn);
+      else if(e.key==="+"||e.key==="=")adjust(0,0,1.1);
+      else if(e.key==="-")adjust(0,0,1/1.1);
+      else if(e.key==="0")resetView();
+      else if(e.key==="Home"||e.key==="End")seek(e.key==="Home"?0:1);
+      else return;
+      e.preventDefault();
+    });
+  }
   document.addEventListener("visibilitychange",reconcile);
   window.addEventListener("message",e=>{
     if(e.origin!==location.origin||e.source!==parent||e.data?.type!=="demo-visibility"||typeof e.data.visible!=="boolean") return;
@@ -1523,7 +1641,7 @@ function startPreview(){
   // freezes the live clock; it does not alter or export the source coordinates.
   window.rfd4Preview=Object.freeze({
     duration,
-    renderAt(ms){pause();clock=Number(ms)||0;render(clock);},
+    renderAt(ms){pause();clock=Number(ms)||0;resetView();},
     play(){requested=true;reconcile();},
     pause,
     getState(){return{clock,requested,visible,active:active(),frame:S.frame,design:S.design};}
@@ -1532,10 +1650,13 @@ function startPreview(){
   if(parent!==window) parent.postMessage({type:"demo-ready"},location.origin);
 }
 
-statics(); oosPanel(); renderList();
 S.frame=dg().coords.length-1;
-syncDesign();
-if(RFD_EMBED) startPreview(); else requestAnimationFrame(tick);
+if(RFD_EMBED) startPreview();
+else {
+  statics();oosPanel();renderList();syncDesign();
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)$("#spin").click();
+  requestAnimationFrame(tick);
+}
 </script>
 </body>
 </html>

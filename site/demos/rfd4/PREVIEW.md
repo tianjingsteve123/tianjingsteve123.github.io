@@ -49,3 +49,16 @@ hold; 1.5–8.5 s denoising; 8.5–11.5 s final hold; 11.5–12 s fade out. Came
 is fixed across all frames of a design. Flow time advances uniformly and stored
 frames are linearly interpolated in coordinate space. No source coordinates are
 changed. At 30 fps, capture 360 frames at `frame * 1000 / 30`.
+
+## Replay controls and references
+
+The [English replay](./?embed=1&autoplay=0) supports dragging to turn the camera,
+scrolling or pinching to zoom and double-clicking to reset. With the canvas focused,
+use the arrow keys, +/−, 0 and Home/End. Pick a different design to pause at the
+same flow time and camera pose. Press C to switch back and forth between the last
+two selections. The detailed viewer keeps the selected frame across designs.
+
+Interaction references include [AtomWorks Studio](https://web.rfd4-proteina.org/)
+and the [web demo at 1:05:30](https://www.youtube.com/watch?v=pVfDxmH0awY&t=3930s)
+in the RFD4-Proteina authors’ talk, especially the [review of multiple outputs](https://www.youtube.com/watch?v=pVfDxmH0awY&t=4232s).
+The viewer uses only the existing local recording. These links load on demand.

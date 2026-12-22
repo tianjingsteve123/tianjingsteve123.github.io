@@ -422,7 +422,7 @@ details[open]>summary::after {content:"−"}
             <div class="project-intro">
               <div class="discipline">Protein design</div>
               <h2><a href="/demos/rfd4/?embed=1&amp;autoplay=0">RFD4-Proteina</a></h2>
-              <p>Replay six designs from a small reference model trained on synthetic protein backbones.</p>
+              <p>Replay six designs from a small reference model trained on synthetic protein backbones. <span class="references">References · <a href="https://web.rfd4-proteina.org/" rel="noopener noreferrer" target="_blank">AtomWorks Studio ↗</a> · <a href="https://www.youtube.com/watch?v=pVfDxmH0awY" rel="noopener noreferrer" target="_blank">YouTube ↗</a></span></p>
               <div class="project-links">
                 <a class="btn primary viewer" href="/demos/rfd4/?embed=1&amp;autoplay=0">Replay six designs</a>
                 <a class="linkbtn source" href="https://github.com/tianjingsteve123/digital-bio/tree/aee2d097e2df240fd4112a3235498a9184c1a62f/projects/26-rfd4-proteina" aria-label="RFD4-Proteina source code on GitHub">Code <span aria-hidden="true">↗</span></a>
@@ -1042,6 +1042,7 @@ function rfd4() {
      <td>${memory.map(x=>x.toLocaleString('en-US')).join(' / ')}</td></tr>`).join('');
   return studyHeader('rfd4') + `<article class="study-report">
     <p class="lead">The official 435M checkpoint completed all ten generation runs on one RTX 5000 Ada laptop GPU with 16 GB of memory.</p>
+    <p>Interface references · <a href="https://web.rfd4-proteina.org/" rel="noopener noreferrer" target="_blank">AtomWorks Studio ↗</a> · <a href="https://www.youtube.com/watch?v=pVfDxmH0awY&amp;t=3930s" rel="noopener noreferrer" target="_blank">YouTube · 1:05:30 ↗</a></p>
     <h2>Single-GPU feasibility</h2>
     <p>Nine runs used the same 250-residue input, 60 steps, mixed BF16 precision, a batch of one and seed 42. The tenth run used a 100-residue input.</p>
     <div class="tablewrap"><table>
