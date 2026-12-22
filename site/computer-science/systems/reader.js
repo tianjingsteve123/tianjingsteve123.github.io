@@ -2040,6 +2040,411 @@ function renderCase(id) {
   
 }
 
+// Public networking companion. The diagrams model a write, not a hardware trace.
+const networkPages = [
+  {id:'rdma', tab:'IB 与 RoCE', title:'一次 RDMA 写入，两种网络路径',
+    lead:'服务器 A 要把 1 KiB 数据写进服务器 B 的内存。原生 InfiniBand（IB）和以太网上的 RoCEv2 都能完成这次远程直接内存访问（RDMA）。切换网络，看看哪些报头变了，哪些字段仍由网卡处理。',
+    terms:'InfiniBand RoCEv2 RDMA Write QP CQ ACK rkey SM LID UDP 4791 BTH 以太网 网卡 ConnectX GPUDirect ibv_devinfo',
+    links:['INFRA-001','INFRA-023'], sources:['verbs','ibta','roce3','headers','gdr','nv']},
+  {id:'traffic', tab:'拥塞控制', title:'两台服务器都发 800G，出口会怎样？',
+    lead:'两条流同时汇入同一个端口，这种多对一通信叫作 incast。把发送速率调低，观察队列何时停止增长，再比较 IB 和 RoCEv2 怎样把压力传回去。',
+    terms:'IB InfiniBand RoCEv2 ECN CNP PFC credit VL 信用 流控 丢包 DCQCN Spectrum-X 自适应路由',
+    links:['INFRA-005','INFRA-008'], sources:['ibta','dcqcn','pfc','qos','congestion','ib']},
+  {id:'products', tab:'产品与架构', title:'读懂 NVIDIA 的 800G 网络架构',
+    lead:'同一代网卡能接入两种计算网络。沿着 DGX Vera Rubin NVL72 的一个 800G 端口往外看，先辨认网卡和交换机，再算一台交换机能接多少条这样的链路。',
+    terms:'IB InfiniBand RoCEv2 RDMA Quantum-X800 Q3400-RA Q3450-LD XDR CPO Spectrum-X Spectrum-6 SN6000 SN6600 SN6810-LD SN6800-LD ConnectX-8 ConnectX-9 CX8 CX9 SuperNIC BlueField-4 DPU Vera Rubin NVL72 LinkX SHARP 交换机 光模块 leaf spine 胖树 fat-tree',
+    links:['INFRA-004','INFRA-006','INFRA-010','INFRA-013'], sources:['nv','ibspec','sn6pdf','cx8','cx9','rubin','dpu','cable','manual','stack']},
+  {id:'serdes', tab:'SerDes', title:'SerDes 怎样用一对线传送八位数据？',
+    lead:'芯片每隔 1 ns 同时交出八位数据。串行器（Serializer）把它们依次发出去，解串器（Deserializer）再把它们拼回一个字节。点逐位播放，看看接收端怎样读出连续的两个 1。',
+    terms:'物理层 串行器 解串器 采样 波形 NRZ PAM4 CDR lane XDR 差分线 以太网 800G',
+    links:['CODE03','INFRA-009'], sources:['serdes','cdr','pam','cable']}
+];
+const networkSources = {
+  dcqcn:['NVIDIA DOCA · DCQCN 的标记、反馈和逐流调速','https://networking-docs.nvidia.com/doca/archive/3-6-1/dcqcn-cc-algorithm'],
+  pfc:['NVIDIA Cumulus Linux 5.19 · PFC 暂停与背压传播','https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-519/Layer-1-and-Switch-Ports/Quality-of-Service/#priority-flow-control-pfc'],
+  verbs:['NVIDIA DOCA 3.6.1 · RDMA 操作、内存注册与完成队列','https://networking-docs.nvidia.com/doca/archive/3-6-1/rdma-aware-networks-programming-guide'],
+  ibta:['Mellanox · Introduction to InfiniBand，第 14–15 页的交换、流控与传输层','https://network.nvidia.com/pdf/whitepapers/IB_Intro_WP_190.pdf#page=14'],
+  roce3:['NVIDIA DOCA 3.6.1 · RoCEv1 和 RoCEv2 的协议栈','https://networking-docs.nvidia.com/doca/archive/3-6-1/rdma-over-converged-ethernet'],
+  headers:['NVIDIA Holoscan · 单包写入的 BTH 与 RETH 字段（文档以 UC 为例）','https://docs.nvidia.com/holoscan/sensor-bridge/fpga-ip/dataplane#roce'],
+  gdr:['NVIDIA DOCA GPUNetIO · 网卡队列、GPU 显存与同步','https://developer.nvidia.com/blog/unlocking-gpu-accelerated-rdma-with-nvidia-doca-gpunetio/'],
+  qos:['NVIDIA Cumulus Linux 5.19 · RoCE 的 ECN、PFC 和有损配置','https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-519/Layer-1-and-Switch-Ports/Quality-of-Service/RDMA-over-Converged-Ethernet-RoCE/'],
+  congestion:['NVIDIA · Spectrum-X 的自适应路由、端点拥塞和多平面负载均衡','https://developer.nvidia.com/blog/giga-scale-ai-ethernet-evolution-spectrum-x-ethernet-rewrites-rules/'],
+  ib:['NVIDIA Quantum-X800 · 自适应路由、遥测与 SHARP v4','https://www.nvidia.com/en-us/networking/products/infiniband/quantum-x800/'],
+  nv:['NVIDIA Networking · 计算网络与基础设施网络','https://www.nvidia.com/en-us/networking/'],
+  ibspec:['Quantum-X800 交换机规格表 · 第 2–3 页，端口与连接器','https://dam-cdn.nvd.orangelogic.com/AssetLink/35m40gksfm2l23257j071cjd655b37w0.pdf#page=2'],
+  sn6pdf:['Spectrum SN6000 规格表 · 第 3、5 页，交换芯片与端口组合','https://dam-cdn.nvd.orangelogic.com/AssetLink/1o25xh0a04ml72827g2bh1s3nywv47tc.pdf#page=3'],
+  cx8:['ConnectX-8 SuperNIC · 第 2 页，IB 和以太网的端口配置','https://dam-cdn.nvd.orangelogic.com/AssetLink/335j4q8w18mbs6q3b21kxph7nu74d1sr.pdf#page=2'],
+  cx9:['ConnectX-9 SuperNIC · 第 2 页，端口速率与 RoCEv2 加速','https://dam-cdn.nvd.orangelogic.com/AssetLink/1xajom0f4mf51d306ki5kj3686wi5575.pdf#page=2'],
+  rubin:['DGX Vera Rubin NVL72 · GPU、ConnectX-9 与 BlueField-4 数量','https://www.nvidia.com/en-us/data-center/dgx-vera-rubin-nvl72/'],
+  dpu:['BlueField-4 DPU · 网络、存储和安全卸载','https://www.nvidia.com/en-us/networking/products/data-processing-unit/'],
+  manual:['Q32xx 与 Q34xx 用户手册 · 第 43–44 页，Q3450 CPO 光路两端','https://docs.nvidia.com/networking/display/nvidia-q32xx-and-q34xx-xdr-800gb-s-infiniband-switch-systems-user-manual.pdf#page=43'],
+  stack:['Spectrum-X 验证组合 · Vera Rubin NVL72，2026 年 12 月 v3.1.0','https://networking-docs.nvidia.com/software/spectrumx-solution-stack'],
+  cable:['NVIDIA LinkX · XDR 的 200G PAM4 信号与光纤连接','https://www.nvidia.com/en-us/networking/interconnect/'],
+  serdes:['新思科技 · 串行器、解串器和引脚数量','https://www.synopsys.com/zh-cn/glossary/what-is-serdes.html'],
+  cdr:['MathWorks · 怎样根据边沿调整采样时钟','https://www.mathworks.com/help/serdes/ug/clock-data-recovery-in-serdes-system.html'],
+  pam:['Synopsys · NRZ 与 PAM4 的符号率','https://www.synopsys.com/articles/pam4-400g-ethernet.html']
+};
+const netRef = (key,label) => publicLink(networkSources[key][1],label || networkSources[key][0]);
+function networkLessonLink(id) {
+  const page=networkPages.find(p=>p.links.includes(id));
+  if(!page)return '';
+  const note=id==='INFRA-006'?`<p>读图时留意光路的两端。${netRef('manual','Q3450 的连接清单')}把 1.6T 双端口模块放在对端的可插拔交换机上。Q3450-LD 自身采用共封装光学，每个数据端口仍为 800 Gb/s。</p>`:'';
+  return note+`<a class="gpu-lesson-link" href="#network/${page.id}">网络图解 · ${page.title} →</a>`;
+}
+function renderNetwork(key) {
+  const page=networkPages.find(p=>p.id===key) || networkPages[0];
+  const next=networkPages[(networkPages.indexOf(page)+1)%networkPages.length];
+  document.title=page.title+' · 计算机体系课程';
+  $('#reader').innerHTML=`<article class="gpu network" data-topic="${page.id}">
+    <div class="breadcrumb"><a href="#map/cluster">GPU 集群</a> / 网络图解 <span>${networkPages.indexOf(page)+1} / 4</span></div>
+    <nav class="gpu-tabs" aria-label="网络图解">${networkPages.map(p=>`<a href="#network/${p.id}" ${page===p?'aria-current="page"':''}>${p.tab}</a>`).join('')}</nav>
+    <header class="hero" id="net-start" data-nav="${page.tab}"><h1>${page.title.replace('，','，<wbr>')}</h1><p class="question">${page.lead}</p></header>
+    <div id="network-content"></div>
+    <section class="section" id="net-refs" data-nav="原始资料"><h2>原始资料</h2>
+      <div class="field-hint">核对日期 2026 年 12 月 22 日 · 仅列本篇使用的章节与规格</div>
+      <ul class="sources">${page.sources.map(k=>`<li>${netRef(k)}</li>`).join('')}</ul>
+    </section>
+    <section id="net-related" data-nav="关联课程"><h2>关联课程</h2>${unitChips(page.links)}</section>
+    <nav class="sequence" aria-label="专题导航"><a href="#network/${next.id}">${next.id==='rdma'?'回到起点':'下一篇'} · ${next.title} →</a>
+    <a href="#map/cluster">回到 GPU 集群课程 →</a></nav></article>`;
+  const mount={rdma:mountRdma,traffic:mountTraffic,products:mountProducts,serdes:mountSerdes};
+  mount[page.id]($('#network-content'));
+}
+function netChoices(name,options,active=0) {
+  return `<div class="net-choices" role="group" aria-label="${name}">${options.map((item,i)=>
+    `<button type="button" value="${i}" aria-pressed="${i===active}">${item}</button>`).join('')}</div>`;
+}
+function netSelect(group,fn) {
+  group.addEventListener('click',event=>{
+    const button=event.target.closest('button');
+    if(!button)return;
+    group.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    fn(Number(button.value));
+  });
+}
+function netCheck(question,answer) {
+  return `<details class="answer"><summary>${question}</summary><div>${paras(answer)}</div></details>`;
+}
+
+// One RC Write Only packet, no optional headers or link trailers drawn.
+function mountRdma(host) {
+  const steps=['提交','封包','转发','写入','确认'];
+  host.innerHTML=`<figure class="net-figure" aria-label="同一条可靠连接写请求的两种封装">
+    <div class="row">${netChoices('承载网络',['InfiniBand','RoCEv2'])}<span class="net-hint">RC · RDMA Write · 1 KiB</span></div>
+    <div id="net-route"></div>
+    <div class="net-wire" id="net-wire"></div>
+    <div class="net-steps">${netChoices('写入步骤',steps.map((s,i)=>(i+1)+' '+s),2)}</div>
+    <figcaption id="net-step" aria-live="polite"></figcaption>
+    </figure>
+    <section class="section explanation" id="net-queue" data-nav="两端如何协作">
+    <h2>写到哪里，由谁决定？</h2>
+    <p>把 B 上的一段数组想成目的地。B 先向网卡注册这块内存，划定可写的范围，得到一个内存区域（Memory Region，MR）。B 通过控制通道把起始地址和远端访问键 <code>rkey</code> 告诉 A。假如 B 授权了 4 KiB，A 从偏移 1 KiB 处写 1 KiB，写到的是第 1024 至 2047 号字节，编号从 0 开始。</p>
+    <p>两端各有一对队列（Queue Pair，QP），一条负责发送，一条负责接收。这里选用可靠连接（Reliable Connection，RC），把 A 和 B 的 QP 配成一对。A 把写请求交给网卡，网卡直接从已注册的源缓冲区取数。B 的网卡核对权限和范围后，通过直接内存访问（DMA）把数据放到指定位置。这就是远程直接内存访问（Remote Direct Memory Access，RDMA）。</p>
+    <p>普通 Write 的目的地址已经写在请求里，B 的程序无需为这次写入预先排一条接收请求。若改成 Send，B 就得先提供接收缓冲区。CPU 仍负责建连、授权和应用同步。硬件卸载省去了每个数据包都要经过操作系统网络栈和对端应用搬运的步骤。</p>
+    ${netCheck('把起始偏移改到 3584 字节，还能写入 1 KiB 吗？','不能。3584 + 1024 = 4608，超过了这块 MR 的 4096 字节上限。即使交换机正确送达、rkey 也匹配，接收网卡仍会拒绝越界访问。')}
+    </section>
+    <section class="section explanation" id="net-layers" data-nav="封装与转发">
+    <h2>交换机找端口，网卡找队列和内存</h2>
+    <p>停在第 3 步切换网络。图里橙色部分是负责投递的外层报头。原生 IB 子网由子网管理器（Subnet Manager，SM）给端口分配本地标识符（LID），计算并下发表项。交换机读取本地路由头（LRH）里的目的 LID，找到通往 B 的出口。</p>
+    <p>RoCE 是在以太网上承载 RDMA（RDMA over Converged Ethernet）的方法。早期的 RoCEv1 限于二层。RoCEv2 在传输报头外加上 UDP 和 IP，目的 UDP 端口为 4791。以太网交换机按 MAC 地址做二层转发，跨子网时路由设备根据目的 IP 选下一跳。这里用不到 IB 子网的 LID。</p>
+    <p>两条路径都保留了基本传输头（BTH）。其中的目的 QP 号把包交给对应连接，包序号（PSN）帮助网卡识别顺序和缺口。这里假设路径允许一个包携带 1 KiB 数据。写入包还带扩展头（RETH），包含远端地址、rkey 和长度。大块写入可以分包，这些字段随首包传输。图中省略了可选字段、校验和链路尾部。</p>
+    ${netCheck('UDP 本身不重传，为什么这里的 RoCEv2 仍能可靠传输？','本例选了 RC。两端网卡在 RDMA 传输层维护序号和确认状态，必要时重试，超过重试限制会报错。UDP 负责封装。换成不可靠连接 UC，就不能沿用 RC 的交付保证。')}
+    </section>
+    <section class="section explanation" id="net-completion" data-nav="完成的含义">
+    <h2>写操作成功后，B 的程序知道吗？</h2>
+    <p>本例要求网卡报告完成（signaled）。A 轮询完成队列（Completion Queue，CQ），从完成项（CQE）读到成功，就可以复用这次发送的源缓冲区。B 的应用仍可能在等通知。普通 Write 不会在对端自动产生接收完成项。若约定使用 Write with Immediate，B 要预先提交接收请求，随后可以从接收完成项取得通知。</p>
+    <p>换到 GPU 服务器，支持 GPUDirect RDMA 的网卡可以在合适的 PCIe 拓扑和驱动配置下直接访问已注册的显存，省去经主机内存中转的步骤。GPU 开始读取这批数据前，程序仍须按平台要求完成同步，确保写入对 GPU 可见。</p>
+    </section>
+    <section class="section explanation" id="net-identify" data-nav="辨认实际网络">
+    <h2>看到 ConnectX，能判断走的是哪张网吗？</h2>
+    <p>同一款 ConnectX 网卡可以有不同的端口配置。判断一次写入走哪张网，先找到作业所用的设备和端口，再核对链路类型与转发方式。</p>
+    <table><caption>同一次 RC 写入经过的两种网络</caption>
+      <thead><tr><th scope="col">检查对象</th><th scope="col">原生 IB</th><th scope="col">RoCEv2</th></tr></thead>
+      <tbody><tr><th scope="row">链路类型</th><td>InfiniBand</td><td>Ethernet</td></tr>
+      <tr><th scope="row">包往哪走</th><td>子网内按目的 LID 转发</td><td>二层看 MAC，三层看 IP</td></tr>
+      <tr><th scope="row">写入哪块内存</th><td colspan="2">目的 QP 标识连接，网卡按地址、长度和 rkey 核对访问范围</td></tr>
+      <tr><th scope="row">产品示例</th><td>Quantum-X800</td><td>Spectrum-X 以太网</td></tr></tbody>
+    </table>
+    <p>在装有 RDMA 工具的 Linux 主机上，可以用 <code>ibv_devinfo</code> 只读查询。假设在作业使用的端口下看到以下两行。</p>
+    <pre><code>state:      PORT_ACTIVE (4)
+link_layer: Ethernet</code></pre>
+    ${netCheck('工具名里有 ib，这个端口正在使用原生 IB 吗？','这个端口已激活，链路层是以太网。工具名沿用了 IB verbs 接口的名字。仅凭这两行还不能断定作业正在使用 RoCEv2，需要继续核对作业所选的地址类型和实际流量。')}
+    </section>`;
+  let fabric=0, step=2;
+  function draw(){
+    const ib=fabric===0;
+    const labels=['A 内存','A 网卡',ib?'IB 交换机':'IP 路由','B 网卡','B 内存'];
+    const active=[0,1,2,4,1][step];
+    const values=['1 KiB',step===4?'CQE':'QP 7',ib?'LID 42':'10.0.2.8','QP 9',step>=3?'1 KiB':'待写入'];
+    const details=[
+      'A 将一条工作请求放进 QP 7 的发送队列，指定本地源地址、长度、远端地址和 rkey，随后通知网卡取走请求。',
+      ib?'A 的网卡读出 1024 字节，写入目的 QP 号 9 和本次写入的地址等字段。外层的目的 LID 42 标识 B 的 IB 端口。':'A 的网卡取出同样的 1024 字节和写入参数，封装成目的 IP 为 10.0.2.8、UDP 目的端口为 4791 的以太网帧。',
+      ib?'IB 交换机用目的 LID 42 查转发表。它只需找到下一跳，目标数组在 B 的哪个地址由接收网卡处理。':'图中选取跨子网的一跳。路由设备根据目的 IP 10.0.2.8 查表，更新下一跳的以太网头。目的 QP 9 和写入地址保持不变。',
+      'B 的网卡定位 QP 9，核对包序号、rkey、写权限及地址范围，将 1024 字节放入已授权的内存。普通 Write 不消耗 B 的接收请求。',
+      'B 的网卡返回 RC 确认（ACK）。A 的网卡为这条要求报告完成的请求生成成功 CQE。此时仍不知道 B 的程序是否读过这些数据。'
+    ];
+    $('#net-route').innerHTML=`<div class="net-path ${step===4?'net-return':''}">${labels.map((label,i)=>
+      `<div class="endpoint ${i===active?'active':''}"><b>${label}</b>${netIcon(i)}<span>${values[i]}</span></div>`).join('')}</div>`;
+    const outer=ib?['LRH · LID 42']:['Ethernet','IP · 10.0.2.8','UDP · 4791'];
+    $('#net-wire').innerHTML=`<div class="net-hint">${step===4?'确认沿反向返回 · 下方保留原始写入包':'写入包的主要字段 · 按封装顺序排列'}</div>
+      <div class="net-fields">${outer.map(t=>`<span>${t}</span>`).join('')}
+      <b>BTH · QP 9</b><b>RETH · 地址与 rkey</b><i>1 KiB</i></div>`;
+    $('#net-step').innerHTML=`<strong>${step+1} / 5　${steps[step]}</strong> ${details[step]}`;
+  }
+  netSelect(host.querySelector('.net-choices'),n=>{fabric=n;draw();});
+  netSelect(host.querySelector('.net-steps .net-choices'),n=>{step=n;draw();});
+  draw();
+}
+function netIcon(i) {
+  const shape=i===0||i===4?
+    '<rect x="8" y="5" width="44" height="32" rx="4"/><path d="M16 13h28M16 21h28M16 29h28"/><path stroke-width="5" d="M18 21h15"/>':
+    i===2?'<rect x="3" y="8" width="54" height="26" rx="4"/><path d="M11 16h38M11 23v4m6-4v4m6-4v4m6-4v4m6-4v4m6-4v4m6-4v4"/>':
+    '<rect x="7" y="4" width="46" height="31" rx="3"/><path d="M15 35v4h23v-4M7 12h7v14H7m18-12h12v12H25zM37 17h8M37 23h8M28 10v4m6-4v4M28 26v5m6-5v5"/>';
+  return `<svg aria-hidden="true" viewBox="0 0 60 42" stroke="currentColor" fill="none" stroke-width="2" stroke-linejoin="round">${shape}</svg>`;
+}
+
+function mountTraffic(host) {
+  host.innerHTML=`<figure class="net-figure" aria-label="两台发送端共用一个 800G 出口">
+    <div class="row"><label for="net-rate">每台发送速率</label><output id="net-rate-value" for="net-rate"></output></div>
+    <input type="range" id="net-rate" min="200" max="800" step="100" value="800">
+    <div class="net-flow"><div><span id="net-a"></span><span id="net-b"></span></div>
+      <svg viewBox="0 0 48 74" aria-hidden="true"><path d="M0 14H9Q17 14 21 26T35 37H46M0 60H9Q17 60 21 48T35 37M39 31L46 37 39 43"/></svg>
+      <div><strong>交换机</strong><small id="net-offered"></small></div><b>→</b>
+      <div><strong>接收端</strong><small>上限 800G</small></div></div>
+    <div class="net-hint">从空队列开始，在最初 10 μs 内到达的数据</div>
+    <div class="net-track" aria-hidden="true"><span id="net-sent"></span><span id="net-backlog"></span></div>
+    <div class="row net-amounts"><span id="net-through"></span><span id="net-wait"></span></div>
+    <figcaption id="net-total" aria-live="polite"></figcaption>
+    </figure>
+    <section class="section explanation" id="net-buffer" data-nav="队列怎么算">
+    <h2>多出来的字节去了哪里？</h2>
+    <p>两台各发 800 Gb/s，一秒钟合计到达 1600 Gb，出口最多送走 800 Gb。把差额换算成字节，每微秒就多出 100 kB。即使只持续 10 μs，也要给这次突发多留 1 MB 缓存。若持续 100 μs，所需空间还会增加到 10 MB。</p>
+    <p>图中把速率看成连续流量，假定反馈尚未生效、缓存足够、无丢包，忽略包头开销。这里用十进制，1 kB 是 1000 字节。真实设备会在缓存耗尽前尝试限流，实际上能排多少数据取决于缓存配置。</p>
+    ${netCheck('队列里已经有 1 MB，两端各降到 400G，能排空吗？','各发 400G 时总输入刚好等于输出，已有的 1 MB 会留下。两端若都降到 200G，出口每秒可多送走 400 Gb，即每微秒 50 kB，排空 1 MB 需要 20 μs。')}
+    </section>
+    <section class="section explanation" id="net-credit" data-nav="IB 信用流控">
+    <h2>InfiniBand 怎样避免下一跳收不下？</h2>
+    <p>同一条物理链路上可以划分多个虚拟通道（Virtual Lane，VL）。对普通数据 VL，下游端口通告自己能接收多少数据，上游据此记下可用的信用额度（credit）。发送一个包前，上游先检查该 VL 的额度够不够。额度用尽就等待，等下游释放接收缓存并更新额度再继续发。</p>
+    <p>这个许可能管到相邻端口。若最后一个出口一直忙，上游也会逐级等候，形成背压。它和接收网卡返回的 RC 确认不同，拿到一跳的信用只能说明下一跳有缓存可用。Quantum-X800 还支持根据遥测调速和自适应选路，用来减轻持续拥塞。</p>
+    </section>
+    <section class="section explanation" id="net-feedback" data-nav="RoCE 拥塞反馈">
+    <h2>RoCEv2 怎样让发送端慢下来？</h2>
+    <p>以数据中心量化拥塞通知（DCQCN）为例。交换机看到出口队列增长，按策略在支持显式拥塞通知（ECN）的 IP 包上标记 CE。目的网卡收到带标记的包后，向源网卡回送拥塞通知包（CNP）。源网卡根据反馈降低对应 QP 的发送速率，随后在拥塞消退时逐步恢复。</p>
+    <div class="net-feedback" aria-label="ECN 和 CNP 的反馈路径"><span>交换机<br><b>标记 CE</b></span><i>→</i><span>目的网卡<br><b>发回 CNP</b></span><i>→</i><span>源网卡<br><b>调低速率</b></span></div>
+    <p>另一种信号只传一跳。启用优先级流控（Priority Flow Control，PFC）后，接收缓存紧张的端口可以让邻居暂停某个优先级的流量。共享这个优先级的其他流也可能一起等，背压还可能向上游扩散。NVIDIA Cumulus Linux 5.19 既有 PFC 配合 ECN 的无损配置，也提供使用 ECN、不开 PFC 的有损配置。看到 RoCEv2 这个名字，仍须检查实际配置。</p>
+    </section>
+    <section class="section explanation" id="net-routing" data-nav="自适应路由">
+    <h2>换一条路能解决吗？</h2>
+    <p>如果两台叶交换机之间有多条上行路径，自适应路由可以把包送去相对空闲的出口。Spectrum-X 还让 SuperNIC 结合往返时间（RTT）与拥塞标记调速，并在多个独立网络平面之间分配流量。前面的 DCQCN 例子只说明一种反馈机制，具体算法随平台和配置而变。</p>
+    <p>回到图中的接收端。无论中间经过哪台交换机，两个发送端最终都要共用同一条 800G 链路。要让队列不再增长，需要把两条流的总速率压到 800G 以内，或让接收端真正用上更多链路。</p>
+    </section>`;
+  const slider=$('#net-rate');
+  function update(){
+    const r=slider.valueAsNumber, input=r*2, sent=Math.min(input,800), excess=input-sent;
+    const sentKB=sent*10/8, waitKB=excess*10/8;
+    $('#net-rate-value').textContent=r+' Gb/s';
+    slider.setAttribute('aria-valuetext',r+' Gb/s');
+    $('#net-a').textContent='A · '+r+'G';
+    $('#net-b').textContent='B · '+r+'G';
+    $('#net-offered').textContent='流入 '+input+'G';
+    $('#net-sent').style.width=(sent/16)+'%';
+    $('#net-backlog').style.width=(excess/16)+'%';
+    $('#net-through').textContent='已转发 '+sentKB+' kB';
+    $('#net-wait').textContent='仍排队 '+waitKB+' kB';
+    $('#net-total').textContent=input>800?
+      `每秒多到达 ${excess} Gb。10 μs 内需要额外缓存 ${waitKB} kB。`:
+      input===800?'收发刚好平衡。新到达的数据不再增加排队量，原有积压也不会减少。':
+      `输入低于出口上限。若已有排队数据，10 μs 内最多还可以送走 ${1000-sentKB} kB。`;
+  }
+  slider.oninput=update;
+  update();
+}
+
+function mountProducts(host) {
+  const models=[
+    {name:'Q3400-RA', family:'Quantum-X800', protocol:'InfiniBand XDR', cages:72, ref:'ibspec'},
+    {name:'SN6600', family:'Spectrum-6', protocol:'Ethernet · RoCEv2', cages:64, ref:'sn6pdf'}
+  ];
+  host.innerHTML=`<figure class="net-figure" aria-label="从单条通道换算到交换机端口">
+    <div class="row">${netChoices('选择交换机',['IB · Q3400-RA','以太网 · SN6600'])}<span class="net-hint">2026-12-22 核对</span></div>
+    <div id="net-hardware"></div>
+    <figcaption id="net-capacity" aria-live="polite"></figcaption>
+    </figure>
+    <section class="section explanation" id="net-chassis" data-nav="机架与网卡">
+    <h2>单口 800G，为什么每块 GPU 有 1.6T？</h2>
+    <p>${netRef('rubin','DGX Vera Rubin NVL72 的规格表')}把三种连接分开列。机架内的 72 块 Rubin GPU 通过 NVLink 交换系统互连。跨机架的计算网络有 144 个单端口 ConnectX-9 VPI 接口，每个 800 Gb/s。另列的 18 个双端口 BlueField-4 用于基础设施服务，下面单算计算网络。</p>
+    <p>144 个端口除以 72 块 GPU，平均每块对应两个端口。每块 GPU 的标称连接带宽就是 2 × 800 Gb/s = 1.6 Tb/s。只用其中一条 800G 链路，单向上限换成字节是 800 ÷ 8 = 100 GB/s。要接近两条链路的总和，还要看 GPU 到网卡的拓扑、流量分配以及接收端的能力。</p>
+    <p>网卡的 VPI（Virtual Protocol Interconnect）表示可按支持的模式接入 IB 或以太网。同一个端口一次选一种链路协议，切换模式后端口上限仍是 800 Gb/s。部署时网卡、线缆、交换端口和软件必须配套。</p>
+    <table><caption>主机端器件与配置示例</caption><thead><tr><th scope="col">器件</th><th scope="col">读规格时关注什么</th></tr></thead><tbody>
+      <tr><th scope="row">${netRef('cx8','ConnectX-8')}</th><td>这版 SuperNIC 规格列出 IB 可用 1 × 800G，双口以太网为 2 × 400G，两者总上限均为 800 Gb/s。</td></tr>
+      <tr><th scope="row">${netRef('cx9','ConnectX-9')}</th><td>IB 或以太网可用 1 × 800G 或 2 × 400G，支持 RoCEv2 和 GPUDirect RDMA。单个器件合计最高 800 Gb/s。</td></tr>
+      <tr><th scope="row">${netRef('dpu','BlueField-4 DPU')}</th><td>数据处理器承担网络、存储和安全服务卸载，平台最高 800 Gb/s。上述 DGX 的规格写作双端口、每口 400 Gb/s。</td></tr>
+    </tbody></table>
+    </section>
+    <section class="section explanation" id="net-fabric" data-nav="交换网络">
+    <h2>两套交换网络各做了什么？</h2>
+    <p>采用 InfiniBand 时，ConnectX 作为主机通道适配器（HCA）接入 Quantum-X800。子网管理器负责发现拓扑和建立转发表。对受支持的集合通信，SHARP v4 可以让交换机参与归约。例如两条下行分支分别贡献 3 和 5，交换机能先合成部分和 8，再把这个结果送上去。这需要通信库和网络共同启用，普通 RDMA Write 会原样传送数据。</p>
+    <p>采用 RoCEv2 时，ConnectX 在以太网模式下接入 Spectrum 交换机。Spectrum-X 指这套由网卡、交换机和软件协同工作的以太网平台，Spectrum-6 是交换芯片，SN6600 是采用该芯片的交换机型号。交换机观察出口拥塞并选择路径，网卡结合反馈控制注入网络的流量。实际搭建时可查${netRef('stack','Spectrum-X 验证组合')}，其中 2026 年 12 月的 Vera Rubin NVL72 v3.1.0 条目把 ConnectX-9 固件、Cumulus Linux、DOCA Host 与 NCCL 版本列在一起。</p>
+    </section>
+    <section class="section explanation" id="net-spine" data-nav="叶脊拓扑">
+    <h2>从一台交换机扩到两层网络</h2>
+    <p>服务器先接叶交换机（leaf），不同叶交换机通过脊交换机（spine）互连。在下面这个小网络里，A 和 B 分属两台叶交换机。试着换一台脊交换机，看看哪几段链路仍然共用。</p>
+    <figure class="net-figure net-fabric" aria-label="两台叶交换机和两台脊交换机之间的两条可选路径">
+      ${netChoices('选择中间路径',['经过脊交换机 1','经过脊交换机 2'])}
+      <svg viewBox="0 0 320 162" role="img" aria-label="A 接入左侧叶交换机，B 接入右侧叶交换机。左右叶交换机都连接两台脊交换机。">
+        <path d="M76 138V82H76V26L244 82V26L76 82M244 82V138" fill="none" stroke="#91aba2" stroke-width="2"/>
+        <path id="net-highlight" fill="none" stroke="#ad542e" stroke-width="4" stroke-linejoin="round"/>
+        ${['脊交换机 1','脊交换机 2','叶交换机 A','叶交换机 B','主机 A','主机 B'].map((label,j)=>
+          `<g transform="translate(${j%2?244:76} ${26+56*Math.floor(j/2)})"><rect x="-48" y="-14" width="96" height="28" rx="5" fill="${j<4?'#126b5c':'#d7ebe3'}"/>
+          <text y="5" text-anchor="middle" font-size="14" fill="${j<4?'white':'#125144'}">${label}</text></g>`).join('')}
+      </svg>
+      <figcaption id="net-via" aria-live="polite"></figcaption>
+    </figure>
+    <p>再把端口数放大。用 144 口的 Q3400-RA 搭一张单平面、上下行等带宽的两层胖树（fat-tree）。每台叶交换机留 72 口接主机，其余 72 口各连一台脊交换机。每台脊交换机能接 144 台叶交换机，整张网最多接 144 × 72 = 10,368 个主机端口。这里假定每条链路等速，每对叶、脊之间只连一条线，且没有预留端口。若一台服务器占用多个端口，服务器数量就会相应减少。</p>
+    ${netCheck('SN6600 留一半 800G 端口作上行，还能接多少个单口主机？','128 个数据口里有 64 个上行，另 64 个可接主机，每侧各 51.2 Tb/s。若用 96 个口接主机、只留 32 个上行，跨叶流量的下行与上行带宽比是 3∶1。')}
+    </section>
+    <section class="section explanation" id="net-optics" data-nav="光模块与 CPO">
+    <h2>光引擎挪到了哪里？</h2>
+    <p>在上图两款可插拔机型中，高速电信号从交换芯片沿电路板走到面板的 OSFP 插槽。使用光模块时，光电转换发生在模块里。共封装光学（Co-Packaged Optics，CPO）把光引擎移到交换芯片的封装内，缩短高速电通路。光引擎位置变了，单口速率可以保持不变。</p>
+    <table><caption>按厂商规格列出的共封装光学机型</caption><thead><tr><th scope="col">机型</th><th scope="col">数据端口与交换容量</th></tr></thead><tbody>
+      <tr><th scope="row">${netRef('ibspec','Q3450-LD')}</th><td>Quantum-X Photonics，144 × 800G IB，合计 115.2 Tb/s。对端若是可插拔交换机，${netRef('manual','组网清单')}中的双端口 1.6T 模块装在对端。</td></tr>
+      <tr><th scope="row">${netRef('sn6pdf','SN6810-LD')}</th><td>一颗 Spectrum-6，128 × 800GbE，合计 102.4 Tb/s。</td></tr>
+      <tr><th scope="row">${netRef('sn6pdf','SN6800-LD')}</th><td>四颗 Spectrum-6，合计 409.6 Tb/s。每个光连接器的四条 200G 通道分接四颗芯片。规格表列出 2048 × 200GbE，800G 数据口一栏为空。</td></tr>
+    </tbody></table>
+    <p>这些是官网和规格表列出的配置。兼容性要回到具体料号、固件和介质核对。标称速率不含对应用有效吞吐的承诺，也无法说明某个集群已经部署了哪套设备。</p>
+    </section>`;
+  function draw(i){
+    const model=models[i], ports=model.cages*2, total=ports*800/1000;
+    $('#net-hardware').innerHTML=`<div class="net-system">
+      <div>${netIcon(1)}<b>ConnectX-9</b><small>单口 800G</small></div>
+      <div class="net-lanes"><b>4 × 200G</b><svg viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true">
+        ${[3,10,17,24].map(y=>`<path d="M0 ${y}H99m-4 -2.5 4 2.5 -4 2.5"/>`).join('')}</svg><small>${model.protocol}</small></div>
+      <div>${netIcon(2)}<b>${model.name}</b><small>${model.family}</small></div></div>
+      <div class="row net-hint"><span>${model.name} · ${model.cages} 个 OSFP 数据插槽</span><span>每格两行，各代表 1 个 800G 口</span></div>
+      <div class="net-cages" aria-hidden="true">${'<i></i>'.repeat(model.cages)}</div>`;
+    $('#net-capacity').innerHTML=`<strong>${model.cages} × 2 = ${ports} 个数据端口</strong>　${ports} × 800 Gb/s = ${total} Tb/s。${netRef(model.ref,model.name+' 规格表')}中一个双端口插槽就能接两条上图的 800G 链路。`;
+  }
+  netSelect(host.querySelector('.net-choices'),draw);
+  draw(0);
+  function via(index) {
+    $('#net-highlight').setAttribute('d',`M76 138V82L${index?244:76} 26 244 82V138`);
+    $('#net-via').textContent=`A → 叶 A → 脊 ${index+1} → 叶 B → B。改道能避开拥塞的上行链路，两端主机接入的链路仍然是原来的两条。`;
+  }
+  netSelect(host.querySelector('.net-fabric .net-choices'),via);
+  via(0);
+}
+
+function mountSerdes(host) {
+  host.innerHTML=`<figure class="net-figure net-scope" aria-label="八位数据的串行和并行转换">
+    <div class="row">${netChoices('信号编码',['NRZ','PAM4'])}<span class="net-hint" id="net-baud"></span></div>
+    <svg id="net-wave" role="img"></svg>
+    <div class="row net-hint"><span class="net-key">串行信号</span><span class="net-sample">采样点</span><span id="net-interval"></span></div>
+    <div class="net-play">
+      <button type="button" id="net-play"></button>
+      <div><div class="row"><label for="net-progress" id="net-count"></label><output for="net-progress" id="net-byte"></output></div>
+      <input type="range" min="0" max="8" value="8" step="1" id="net-progress"></div>
+    </div>
+    <figcaption id="net-observation"></figcaption>
+    </figure>
+    <section class="section explanation" id="net-sample-time" data-nav="采样时钟">
+    <h2>电压没有跳变，怎样知道收到了两位？</h2>
+    <p>先选两电平的不归零编码（NRZ）。这里按从左到右的顺序发送 <code>10110010</code>，一个符号携带一位，1 ns 内要发八个符号。一个符号占 125 ps。第 3 位和第 4 位都是 1，于是高电平从 250 ps 一直保持到 500 ps。两个橙点分别落在 312.5 ps 和 437.5 ps，两次采样都读到 1。</p>
+    <p>接收端用信号的跳变来校正本地时钟。在短暂没有跳变的区间，时钟仍按已经恢复的节拍工作。这个过程叫时钟与数据恢复（Clock and Data Recovery，CDR）。找准采样点后，接收端还要确定哪些位属于同一组。图中预先给定了字节边界，并假设时钟已经锁定。</p>
+    </section>
+    <section class="section explanation" id="net-pam" data-nav="PAM4 与通道">
+    <h2>四个电平怎样传两位？</h2>
+    <p>把上方切换到四电平脉冲幅度调制（PAM4）。本例从低到高把电平标成 <code>00、01、11、10</code>，相邻电平的编码只差一位。原来的八位分成 <code>10、11、00、10</code>，四次采样就够了。在同样的 8 Gb/s 下，符号率从每秒 80 亿次（8 GBd）降到每秒 40 亿次（4 GBd）。</p>
+    <p>若电压摆幅相同，四个等距电平之间的间隔只有两电平时的三分之一。噪声、信道衰减和相邻符号相互干扰都会让判决更困难。真实链路需要均衡、时钟恢复和纠错，图中的方波只演示符号与比特的关系。</p>
+    <p>在${netRef('cable','NVIDIA XDR')}上，一条高速通道（lane）使用 200G 级 PAM4。把四条这样的通道并在一起，就有一个 800 Gb/s 端口。端口标称速率和实际线路上的编码速率口径不同，精确波特率还需要查编码和前向纠错开销。图中只画单向传输，全双工电链路另有反向通道。</p>
+    ${netCheck('如果固定的是每秒 80 亿个符号，换成 PAM4 会怎样？','每个符号可传两位，理想原始比特率变成 16 Gb/s。这个字节只占 4 个符号，发送时间变成 0.5 ns。图上固定的是比特率，所以切换编码时两条时间轴都保留 1 ns。')}
+    </section>`;
+  const svg=$('#net-wave'), slider=$('#net-progress'), play=$('#net-play');
+  const bits='10110010';
+  let group=1, count=8, timer=null, frame;
+  function plot(){
+    const w=Math.floor(svg.getBoundingClientRect().width);
+    if(!w)return;
+    const narrow=w<470, side=Math.min(116,Math.round(w*.17)), col=narrow?20:30;
+    const step=narrow?22:25, top=34, cy=top+step*4, bottom=top+step*8;
+    const symbols=8/group, unit=(w-side*2)/symbols;
+    const levels=group===1?['0','1']:['00','01','11','10'];
+    const value=i=>bits.slice(i*group,(i+1)*group);
+    const y=i=>cy+33-66*levels.indexOf(value(i))/(levels.length-1);
+    const x=i=>side+unit*i;
+    const text=(a,b,t,size=13,c='#263e39')=>`<text x="${a}" y="${b}" fill="${c}" font-size="${size}" text-anchor="middle">${t}</text>`;
+    const path=(d,c,width=1,fill='none',dash='none')=>`<path d="${d}" stroke="${c}" stroke-width="${width}" fill="${fill}" stroke-linejoin="round" stroke-dasharray="${dash}"/>`;
+    svg.setAttribute('viewBox',`0 0 ${w} ${bottom+31}`);
+    svg.setAttribute('aria-label',`${group===1?'NRZ':'PAM4'}，输入 ${bits}。已采样 ${count} 个符号，得到 ${bits.slice(0,count*group)||'空'}。`);
+    let out=text(w/2,18,'串行传输 · 8 Gb/s',narrow?12:14);
+    for(const send of [true,false]){
+      const flip=a=>send?a:w-a, color=send?'#096658':'#a3471b';
+      const a=col+(narrow?9:18),b=side-(narrow?9:16);
+      out+=text(flip(side/2),18,send?(narrow?'输入':'并行输入'):count===symbols?(narrow?'输出':'并行输出'):(narrow?'接收':'接收缓存'),narrow?12:14);
+      out+=path(`M${flip(a)} ${top+2}L${flip(b)} ${cy-13}v26L${flip(a)} ${bottom-2}Z`,color,1,send?'#d8eee6':'#f9e4d6');
+      for(let i=0;i<8;i++){
+        const yy=top+(i+.5)*step, show=send||i<count*group;
+        const active=count<symbols&&Math.floor(i/group)===count-1;
+        const shade=active?color:!show?'#e7eeeb':send?'#d6ebe3':'#f8e5d7';
+        out+=path(`M${flip(col+1)} ${yy}H${flip(a)}`+(active?`L${flip(b)} ${cy}`:''),active?color:'#adbfba',active?2:1);
+        out+=`<rect x="${send?1:w-1-col}" y="${yy-step/2+1}" width="${col}" height="${step-2}" rx="4" fill="${shade}"/>`;
+        out+=text(flip(col/2+1),yy+5,show?bits[i]:'·',14,active?'#fff':'#192b2a');
+      }
+      out+=path(`M${send?flip(b):flip(side-1)} ${cy}H${send?flip(side-1):flip(b)}m-4 -3l4 3 -4 3`,color,1.6);
+      out+=text(flip(side/2),bottom+20,send?'串行器':'解串器',narrow?12:14);
+    }
+    for(let i=0;i<=symbols;i++){
+      out+=path(`M${x(i)} ${cy-47}v94`,'#c5d5cf',1,'none','3 4');
+      if(i<symbols)out+=text(x(i+.5),cy-57,value(i),narrow?14:16,i<count?'#152d29':'#61736f');
+    }
+    if(group===2)for(let j=0;j<4;j++)out+=path(`M${side} ${cy+33-j*22}H${w-side}`,'#dbe2de');
+    for(let i=0;i<symbols;i++){
+      out+=path(`M${x(i)} ${i?y(i-1):y(i)}V${y(i)}H${x(i+1)}`,i<count?'#096658':'#9cadab',2.5);
+      if(i<count)out+=`<circle cx="${x(i+.5)}" cy="${y(i)}" r="5" fill="#b9521b" stroke="white" stroke-width="1.5"/>`;
+    }
+    out+=path(`M${side} ${cy+52}H${w-side}`,'#94aaa3');
+    for(let i=0;i<=symbols;i++)out+=path(`M${x(i)} ${cy+52}v5`,'#94aaa3');
+    out+=text(side,cy+72,'0',12)+text(w/2,cy+72,'500 ps',12)+text(w-side,cy+72,'1 ns',12);
+    svg.innerHTML=out;
+  }
+  function show(){
+    slider.max=String(8/group);
+    slider.value=String(count);
+    $('#net-baud').textContent=8/group+' GBd · 每符号 '+group+' 位';
+    $('#net-count').textContent='已采样 '+count+' / '+slider.max+' 次';
+    $('#net-byte').textContent=bits.slice(0,count*group)+'·'.repeat(8-count*group);
+    $('#net-interval').textContent='间隔 '+group*125+' ps';
+    $('#net-observation').textContent=group===1?
+      '第 3、4 位共用一段连续的高电平，接收端按时钟在这段高电平上读了两次。':
+      '同一字节按 10、11、00、10 分组。每个符号携带两位，四个采样点就能还原八位数据。';
+    play.textContent=timer!==null?'暂停':count>0&&count<8/group?'继续':group===1?'逐位播放':'逐符号播放';
+    plot();
+  }
+  function stop(){clearInterval(timer);timer=null;}
+  function pause(){if(timer!==null){stop();show();}}
+  play.onclick=()=>{
+    if(timer!==null)return pause();
+    if(count===8/group)count=0;
+    timer=setInterval(()=>{
+      if(document.hidden||!svg.isConnected)return pause();
+      count++;
+      if(count===8/group)stop();
+      show();
+    },670);
+    show();
+  };
+  slider.oninput=()=>{stop();count=slider.valueAsNumber;show();};
+  netSelect(host.querySelector('.net-choices'),i=>{stop();group=i+1;count=8/group;show();});
+  const resize=new ResizeObserver(()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(plot);});
+  resize.observe(svg);
+  const visible=new IntersectionObserver(entries=>{if(!entries[0].isIntersecting)pause();});
+  visible.observe(svg);
+  const listener=new AbortController();
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();},{signal:listener.signal});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')pause();},{signal:listener.signal});
+  releaseMotion=()=>{stop();listener.abort();resize.disconnect();visible.disconnect();cancelAnimationFrame(frame);releaseMotion=null;};
+  show();
+}
+
 const foundations = [
   ['data','程序与数据','从一次 print 调用开始，看看同一串比特怎样表示整数、地址和浮点数。'],
   ['machine','指令与电路','跟踪一条指令如何取数，再拆开加法器和寄存器，看看电路怎样配合。'],
@@ -2118,6 +2523,11 @@ function renderMap(filter='all',example) {
       <path d="M4 42L45 5H76V42Z" fill="#d5ede3"/><path d="M4 42L45 5H76" fill="none" stroke="currentColor" stroke-width="2.5"/>
       <path d="M28 20V42" stroke="#ad542e" stroke-dasharray="3 2"/><circle cx="28" cy="20" r="4" fill="#ad542e"/>
     </svg><span><b>现代 GPU 编程</b><small>四张交互图 · Roofline、异步搬运、GEMM 和注意力</small></span><span>→</span></a>
+    <a class="gpu-banner net-banner" href="#network/rdma"><svg width="80" height="46" viewBox="0 0 80 46" aria-hidden="true">
+      <path d="M9 35 24 11 40 35 56 11 71 35M9 35 56 11M24 11 71 35" fill="none" stroke="#8fb5a9" stroke-width="1.5"/>
+      <path d="M9 35 24 11 71 35" stroke="#ad542e" stroke-width="2.6" fill="none"/>
+      <path d="M2 30h14v10H2zM33 30h14v10H33zM64 30h14v10H64zM15 6h18v10H15zM47 6h18v10H47z" fill="currentColor"/>
+    </svg><span><b>InfiniBand 与 RoCEv2</b><small>追踪一次 RDMA 写入 · 拥塞控制、NVIDIA 产品架构与 SerDes</small></span><span>→</span></a>
     <div id="map-tools">
       <nav class="chapter-tabs" aria-label="按主题筛选">
         <div>${overview.map(tabLink).join('')}${engineering.map(tabLink).join('')}${tabLink(['cases','系统设计题'])}</div>
@@ -2173,8 +2583,13 @@ function renderMap(filter='all',example) {
         </a></article>`).join('')}</details></section>`;
     }).join('');
     const cases = exercises.filter(c => match(mapText([c.title,c.id,c.question,'系统设计题'].join(' '))));
-    $('#match-count').textContent = [count || !cases.length ? `${count} 节课` : '', cases.length ? `${cases.length} 道题` : ''].filter(Boolean).join(' · ');
-    $('#matches').innerHTML = (sections + (cases.length ? `<section id="challenges" data-nav="系统设计题" class="case-links">
+    const network = ['all','cluster'].includes(active) ? networkPages.filter(p =>
+      match(mapText([p.title,p.tab,p.terms,'网络图解 GPU 集群'].join(' ')))) : [];
+    const feature = network.length && (active === 'cluster' || terms.some(Boolean)) ?
+      `<section id="net-results" class="case-links" data-nav="网络图解"><h2>网络图解</h2>
+       ${network.map(p=>`<a href="#network/${p.id}">${p.title}<span>→</span></a>`).join('')}</section>` : '';
+    $('#match-count').textContent = [count || (!cases.length && !feature) ? `${count} 节课` : '', feature ? `${network.length} 篇图解` : '', cases.length ? `${cases.length} 道题` : ''].filter(Boolean).join(' · ');
+    $('#matches').innerHTML = (feature + sections + (cases.length ? `<section id="challenges" data-nav="系统设计题" class="case-links">
       <h2>系统设计题</h2>${cases.map(c => `<a href="#case/${esc(c.id)}">${esc(c.title)} <span>→</span></a>`).join('')}</section>` : '')) ||
       `<p class="public-notes">当前范围没有匹配的内容。${active!=='all'?'<a href="#map/all" id="widen-search">在全部课程中搜索</a>':'请试试更短的关键词。'}</p>`;
     buildSectionNav();
@@ -2187,7 +2602,8 @@ function renderLibrary() {
   document.title='教材与作业 · 计算机体系课程';
   $('#reader').innerHTML=`<header class="hero"><div class="breadcrumb"><a href="#map">课程目录</a> / 参考资料</div>
     <h1>教材与作业</h1><p class="question">六本书按主题选读。原书、讲义和代码各自的授权以发布方说明为准。</p>
-    <a href="#gpu/path">查看现代 GPU 编程的阅读路线与作业 →</a></header>
+    <a href="#gpu/path">查看现代 GPU 编程的阅读路线与作业 →</a><br>
+    <a href="#network/products">NVIDIA 网络产品、规格表与架构资料 →</a></header>
     <section class="public-notes" id="shelf" data-nav="基础教材">
       ${data.books.map(b=>`<article><h3>${esc(b.zh_title)} · 第 ${esc(b.edition)} 版</h3><p>${esc(b.title)}</p>${paras(b.purpose)}</article>`).join('')}</section>
     ${[['guides','大学课程与作业'],['open_books','公开教材与源码'],['articles','核心文章']].map(([key,label])=>
@@ -2213,6 +2629,7 @@ function renderLesson(lesson) {
     </header>
     ${tracePanel(lesson,diagram)}<section class="explanation">
       <div id="mechanism" data-nav="原理详解">${lessonParagraphs(paragraphs)}${more}
+        ${networkLessonLink(id)}
         ${id==='INFRA-034'?'<p><a href="../kv-cache/" hreflang="en">英文图解练习 · 从每个头的 128 维算到每个 token 的 128 KiB →</a></p>':''}</div>
     </section>
     <section class="section public-experiment lab-card" id="exercise" data-nav="动手实验"><h2>动手实验</h2>
@@ -2242,13 +2659,14 @@ function route() {
   const [area,key,example] = location.hash.slice(1).split('/');
   const withinMap = area === 'map' && key && $('#map-tools');
   const priorQuery = withinMap ? $('#query').value : '';
-  const nav=['gpu','library'].includes(area)?area:'map';
+  const nav=['gpu','library','network'].includes(area)?area:'map';
   document.querySelectorAll('.topbar nav a').forEach(a=>{
     a.classList.toggle('active',a.id==='nav-'+nav);
     if(a.classList.contains('active')) a.setAttribute('aria-current','page');
     else a.removeAttribute('aria-current');
   });
   if(area==='gpu') renderGpu(key);
+  else if(area==='network') renderNetwork(key);
   else if(area==='case') renderCase(key);
   else if(area==='library') renderLibrary();
   else if(area==='lesson' && lessonFor(key))renderLesson(lessonFor(key));

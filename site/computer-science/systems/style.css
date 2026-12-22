@@ -698,3 +698,127 @@ th { background: var(--tint); font-weight: 600; }
  .gpu-banner small { font-size: 13px; }
 }
 @media (max-width: 355px) { .return-home {display:none} }
+
+/* Network diagrams use the course typography, teal data paths and copper highlights. */
+.gpu-banner + .net-banner { border-top:0; padding-top:0; margin-top:-4px; }
+.network .gpu-tabs { display:flex; justify-content:space-between; gap:0 10px; }
+.network .gpu-tabs a { white-space:nowrap; }
+.network .gpu-tabs a[aria-current] { font-weight:650; }
+.network .hero { margin-bottom:20px; }
+.network .section { margin-block:34px; }
+.network .answer { font-size:var(--text); }
+.network .section table { margin:18px 0 22px; font-size:calc(var(--text) - 1px); letter-spacing:normal; }
+.network caption { text-align:left; color:var(--muted); margin-bottom:8px; font-size:14px; }
+.network th, .network td { vertical-align:top; padding:12px; }
+.network tbody th { width:26%; font-size:.94em; font-weight:500; background:transparent; }
+.network .sources { line-height:1.8; padding-left:1.2em; }
+.network .sources li { margin-top:6px; }
+.net-figure { border:1px solid #cadfd6; border-radius:12px; padding:20px 24px; background:#f4f8f5; font-size:15px; line-height:1.65; font-variant-numeric:tabular-nums; }
+.net-figure figcaption { border-top:1px solid #d5e4dc; padding-top:14px; margin-top:16px; color:var(--body); line-height:1.8; font-size:calc(var(--text) - 1px); }
+.net-figure strong, .net-figure output { color:var(--teal); font-weight:600; }
+.net-hint { font-size:13px; color:#50645e; }
+.net-choices { display:flex; gap:5px; }
+.net-choices button, #net-play { background:white; color:var(--teal); font-weight:550; padding:7px 14px; border:1px solid #c3d9cf; border-radius:7px; font-size:14px; min-height:40px; }
+#net-play { color:white; background:var(--teal); min-width:94px; }
+.net-path { display:grid; grid-template-columns:repeat(5,1fr); align-items:center; margin:22px 0 16px; }
+.endpoint { position:relative; min-width:0; text-align:center; color:var(--teal); }
+.endpoint + .endpoint::before { content:''; position:absolute; top:50%; right:calc(50% + 36px); height:1.5px; width:calc(100% - 72px); background:#82a99a; }
+.endpoint + .endpoint::after { content:''; position:absolute; top:calc(50% - 3px); right:calc(50% + 36px); width:6px; height:6px; border-top:2px solid #568979; border-right:2px solid #568979; transform:rotate(45deg); }
+.net-return .endpoint + .endpoint::after { right:calc(150% - 44px); transform:rotate(225deg); }
+.endpoint svg { width:60px; height:42px; display:block; margin:9px auto; }
+.endpoint b, .endpoint span { display:block; font-size:14px; color:var(--body); line-height:22px; }
+.endpoint span { font:13px/22px var(--mono); }
+.endpoint.active, .endpoint.active b, .endpoint.active span { color:var(--copper); font-weight:650; }
+.endpoint.active svg { background:#ffebd9; border-radius:4px; outline:4px solid #ffebd9; }
+.net-fields { display:flex; gap:3px; line-height:1.65; font-size:13px; margin:6px 0 20px; flex-wrap:wrap; }
+.net-fields > * { padding:7px 5px; flex:1 auto; text-align:center; border-radius:4px; white-space:nowrap; }
+.net-fields span { color:#873b19; background:#f9e4d6; }
+.net-fields b { color:#105647; background:#d9ede6; font-weight:500; }
+.net-fields i { font-style:normal; background:#e1e8e6; }
+.net-steps .net-choices button { flex:1; }
+.net-figure input[type=range] { display:block; width:100%; margin:4px 0 0; height:32px; cursor:pointer; }
+.net-flow, .net-feedback, .net-system { display:flex; gap:10px; justify-content:space-around; align-items:center; text-align:center; }
+.net-flow, .net-system { margin:20px 0 24px; }
+.net-flow > div { flex:1; display:grid; gap:6px; }
+.net-flow > div:first-child span { padding:6px 0; border-radius:5px; color:var(--teal); background:#ddeee7; }
+.net-flow small, .net-system small { font-size:13px; color:var(--muted); }
+.net-flow svg { width:44px; }
+.net-flow path, .net-system path { fill:none; stroke:var(--teal); stroke-width:1.8; }
+.net-flow > b, .net-feedback i { color:var(--teal); font-size:22px; font-weight:400; font-style:normal; }
+.net-track { display:flex; margin:8px 0; background:#e3eae5; overflow:hidden; height:22px; border-radius:4px; }
+#net-sent { background:var(--teal); }
+#net-backlog { background:repeating-linear-gradient(115deg,#a74d25 0 5px,#c96c3b 5px 9px); }
+.net-amounts { font-weight:550; font-size:14px; color:var(--teal); }
+#net-wait { color:var(--copper); }
+.net-feedback { line-height:1.75; color:var(--teal); padding:20px 12px; background:var(--tint); border-radius:8px; font-size:15px; margin:18px 0; }
+.net-feedback b { font-weight:600; }
+.net-system > div { display:grid; justify-items:center; color:var(--teal); }
+.net-system svg { width:68px; height:50px; margin-bottom:6px; }
+.net-system .net-lanes { flex:1; max-width:42%; color:var(--copper); font:13px/1.8 var(--mono); }
+.net-system .net-lanes svg { width:100%; height:27px; }
+.net-lanes path { stroke:currentColor; vector-effect:non-scaling-stroke; }
+.net-cages { display:grid; grid-template-columns:repeat(18,1fr); gap:5px; background:#e0ebe5; padding:10px; border-radius:6px; margin-top:8px; }
+.net-cages:has(i:last-child:nth-child(64)) { grid-template-columns:repeat(16,1fr); }
+.net-cages i { height:15px; border-radius:2px; background:linear-gradient(#328575 0 40%,#e0ebe5 40% 60%,#328575 60%); }
+.net-cages i:first-child { background:linear-gradient(#ad542e 0 40%,#e0ebe5 40% 60%,#328575 60%); }
+#net-wave { display:block; width:100%; margin:18px 0 10px; }
+.net-key::before, .net-sample::before { content:''; display:inline-block; margin-right:6px; vertical-align:middle; }
+.net-key::before { width:18px; height:3px; background:var(--teal); }
+.net-sample::before { width:9px; height:9px; border-radius:50%; background:#b9521b; }
+.net-play { display:flex; gap:16px; margin-top:18px; align-items:center; }
+.net-play > div { flex:1; min-width:0; font-size:14px; }
+.net-play output { font:600 15px var(--mono); }
+@media (min-width:701px) and (max-width:960px) {
+  .topbar nav { gap:16px; }
+  .brand { letter-spacing:0; font-size:15px; }
+}
+@media (max-width:630px) {
+  .net-figure { padding:14px 12px; font-size:14px; }
+  .net-figure .row { gap:6px; }
+  .net-choices { gap:4px; }
+  .net-choices button, #net-play { padding:6px 9px; min-height:44px; font-size:13px; }
+  .net-steps .net-choices button { padding:5px 0; }
+  .net-play { gap:10px; }
+  .net-play > div { font-size:12px; }
+  .net-play output { font-size:13px; }
+  #net-play { min-width:76px; }
+  .net-path { margin:16px -4px; }
+  .endpoint svg { width:32px; height:27px; }
+  .endpoint + .endpoint::before { right:calc(50% + 19px); width:calc(100% - 38px); }
+  .endpoint + .endpoint::after { right:calc(50% + 19px); width:4px; height:4px; top:calc(50% - 2px); }
+  .net-return .endpoint + .endpoint::after { right:calc(150% - 25px); }
+  .endpoint b, .endpoint span { font-size:11px; }
+  .endpoint span { font-family:inherit; }
+  .net-fields { font-size:12px; margin-bottom:14px; }
+  .net-fields > * { padding:5px 3px; }
+  .net-system, .net-flow, .net-feedback { gap:4px; font-size:13px; }
+  .net-system small, .net-flow small, .net-system .net-lanes, .net-amounts, .net-hint { font-size:12px; }
+  .net-flow svg { width:27px; }
+  .net-feedback { padding:14px 4px; }
+  .net-feedback i { font-size:16px; }
+  .net-cages, .net-cages:has(i:last-child:nth-child(64)) { grid-template-columns:repeat(8,1fr); gap:4px; }
+  .net-cages i { height:11px; }
+  .network th, .network td { padding:9px 5px; }
+  .network tbody th { width:32%; }
+  .network .gpu-tabs { gap:4px; }
+  .network .gpu-tabs a { font-size:13px; }
+  .network .hero h1 { font-size:25px; }
+}
+@media (max-width:375px) {
+  .topbar nav { padding:0; gap:6px; }
+  .topbar nav a { font-size:13px; }
+  .network .gpu-tabs a { font-size:12px; }
+  .net-choices button { font-size:12px; padding:6px; }
+  .net-figure { padding-inline:9px; }
+  .net-steps .net-choices button { font-size:12px; }
+  .net-figure .row { gap:4px; }
+  .net-flow, .net-feedback { font-size:12px; }
+}
+.net-fabric { margin:16px 0 22px; }
+.net-fabric .net-choices { justify-content:center; }
+.net-fabric svg { display:block; width:min(100%, 460px); margin:16px auto 0; }
+.network .hero h1 { text-wrap:pretty; }
+@media (max-width:375px) {
+  .network .hero h1 { font-size:23px; }
+  .net-fabric .net-choices button { letter-spacing:normal; padding:5px 8px; }
+}
