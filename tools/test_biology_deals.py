@@ -82,9 +82,21 @@ class DealEvidenceTests(unittest.TestCase):
         deals.publish(editions, Path('site'),
                       lambda title, desc, canonical, content, **kwargs: content,
                       lambda path, content: pages.__setitem__(str(path), content))
-        self.assertEqual(pages['site/deals/index.html'], pages[f'site/deals/{days[0]}/index.html'])
+        # Current market coverage can advance independently of a frozen daily brief.
+        folder = ROOT / 'editorial/digital-biology/market-context'
+        contexts = [json.loads(p.read_text()) for p in folder.glob('*.json')]
+        current = pages['site/deals/index.html']
+        cutoff = max([days[0], *[c['through'] for c in contexts]])
+        live = deals.deal_context.render(contexts, cutoff, editions)
+        self.assertTrue(current.endswith(live))
+        transactions = current[:-len(live)]
         for index, issue in enumerate(editions):
             rendered = pages[f'site/deals/{issue["date"]}/index.html']
+            frozen = deals.deal_context.load_snapshot(issue, folder / 'snapshots')
+            archived = deals.deal_context.render(contexts, issue['date'], editions, frozen)
+            self.assertTrue(rendered.endswith(archived))
+            if index == 0:
+                self.assertEqual(rendered, transactions + archived)
             markup = Elements(rendered)
             # The investor selector has its own options; this assertion covers dated editions.
             options = [option for option in markup.attributes('option')

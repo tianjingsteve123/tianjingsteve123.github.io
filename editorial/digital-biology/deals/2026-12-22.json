@@ -1,11 +1,260 @@
 {
   "date": "2026-12-22",
-  "cutoff": "2026-12-22T01:47:31+08:00",
+  "cutoff": "2026-12-22T11:07:57+08:00",
   "editorial_version": 2,
-  "headline": "Two ways to fund the next clinical test",
-  "summary": "Sana signs an approximately $100 million equity offering with RA Capital participating. cAMPfield licenses worldwide rights to an oral IBD candidate for $45 million in upfront and near-term payments, with most headline value conditional. Both announcements are dated December 21. The new investor watch follows ten selected firms, with biotech-only participation filters.",
-  "coverage_note": "This edition covers two newly verified events found in the ten-investor source review after the December 21 brief, with a 48-hour overlap. Public pages for eight firms were inspected; OrbiMed and ARCH official sites returned HTTP 403. Sana financing terms were read in a labeled syndication of the issuer release. cAMPfield is a Forbion portfolio company, but this license does not disclose a new Forbion investment. No new venture round was verified in this review; this is not an exhaustive count of global transactions.",
+  "headline": "Amgen’s RNA deal, AbbVie’s obesity license and Fosun’s Alzheimer’s option",
+  "summary": "Amgen’s $500 million upfront payment depends on the collaboration taking effect. AbbVie needs approvals for its obesity license. Fosun exercised an option after a mixed Alzheimer’s trial, with the first $20 million still due. The three announcements illustrate how much can remain open after a deal is signed.",
+  "coverage_note": "This update extends the December 22 review from 01:47 to 11:07 Beijing time and rechecks the preceding 48 hours. Sixteen cases concern December 21 disclosures. Pheno’s December 9 Series A first close is an earlier addition. We verified no fresh venture round in this window. The review covered ten biotech investors. Nine had at least some public information, including OrbiMed. ARCH, Endpoints and Fierce Biotech restricted access. Some other publications had only public listings, and direct access to some SEC filings varied. This selection cannot establish total market activity.",
   "cases": [
+    {
+      "id": "amgen-souffle",
+      "parties": "Amgen × Soufflé Therapeutics",
+      "event_date": "2026-12-21",
+      "transaction_type": "bd",
+      "status": "Signed, subject to antitrust clearance",
+      "amount": "US$500M upfront, up to US$6.35B in milestones and a separate conditional US$150M–200M investment",
+      "title": "Amgen commits $500 million to RNA delivery beyond the liver, subject to clearance",
+      "terms": "Amgen and Soufflé signed on December 19 and announced the collaboration on December 21. The $500 million falls due within 30 days of effectiveness. The $7.1 billion headline includes the full milestone ceiling and the maximum equity investment. That investment depends in part on a separate financing milestone.",
+      "rationale": "The five-year collaboration gives Amgen access to Soufflé’s REMEDY platform for delivering RNA medicines beyond the liver. Both companies can select programs. Cardiac and skeletal muscle cells, certain targets and existing partner commitments are excluded.",
+      "competition": "An existing treatment that acts on the same disease could be a better investment than a new delivery system. No indication is public yet. Patent claims and regulatory exclusivity can affect royalty duration, but the filing provides no product-level patent comparison.",
+      "risk": "A medicine can reach a tissue without changing enough of the relevant gene activity to improve symptoms. Each company bears the cost of developing its own programs after the joint research phase.",
+      "watch": "First look for clearance and a named program. Evidence in one tissue would leave the value of the other programs open.",
+      "anatomy": {
+        "target": "A cell receptor would provide access to the cell. The siRNA would act on a separate RNA target. Neither is named.",
+        "epitope": "The partners disclosed no receptor binding site.",
+        "scaffold": "An antibody is one possible carrier. No final carrier is specified.",
+        "binder": "The carrier recognizes the cell. Binding alone cannot establish an effect on RNA.",
+        "format": "The proposed conjugate couples a targeting component to siRNA. No patient data for a collaboration product were reported."
+      },
+      "tools": {
+        "rfd4": "Protein design concerns possible carriers. It cannot establish that an RNA medicine reaches its intended cells.",
+        "md": "A molecular interaction model would leave tissue exposure and clinical effect unresolved.",
+        "rosalind": "Separate the joint program list from Soufflé’s retained programs and track rights as each project moves into independent development."
+      },
+      "course_lens": {
+        "focus": "function",
+        "evidence_gate": "Does a named program show a sustained change in the intended tissue at tolerable exposure?",
+        "capital_question": "How many programs can advance once the selecting company must pay for development on its own?"
+      },
+      "references": [
+        [
+          "Joint announcement · December 21",
+          "https://www.amgen.com/newsroom/press-releases/2026/12/amgen-and-souffl-therapeutics-announce-broad-strategic-collaboration-to-advance-sirna-medicines"
+        ],
+        [
+          "Amgen Form 8-K · signed December 19, filed December 21",
+          "https://www.sec.gov/Archives/edgar/data/318154/000119312526504465/amgn-20261219.htm"
+        ]
+      ],
+      "map": {
+        "asset": "REMEDY collaboration",
+        "modality": "Targeted siRNA conjugates",
+        "targets": [],
+        "stage": "Discovery partnership"
+      },
+      "economics": {
+        "initial": "US$500M due within 30 days of effectiveness",
+        "contingent": "Up to US$6.35B in research, regulatory and sales milestones",
+        "royalties": "Each developer owes royalties on its own products. Rates undisclosed.",
+        "financing": "Separate conditional US$150M–200M common stock investment",
+        "rights": "The selecting party gains exclusive worldwide product rights after joint research and the start of independent development, subject to carve-outs."
+      }
+    },
+    {
+      "id": "abbvie-raynovent",
+      "parties": "AbbVie × Guangdong Raynovent Biotech",
+      "event_date": "2026-12-21",
+      "transaction_type": "bd",
+      "status": "Signed, shareholder and regulatory approvals pending",
+      "amount": "US$150M upfront on effectiveness, up to US$2.05B in milestones plus royalties",
+      "title": "Can an obesity injection every two weeks compete with weekly treatment?",
+      "terms": "AbbVie announced the December 19 agreement on December 21. The license covers a group of peptides including RAY1225. AbbVie would control development, manufacturing and sales outside mainland China, Hong Kong, Macao and Taiwan. Raynovent’s parent says effectiveness requires shareholder and regulatory approvals.",
+      "rationale": "RAY1225 would give AbbVie an obesity candidate with human data alongside its investigational amylin analogue ABBV-295. AbbVie has discussed combining them. No combination outcome was reported.",
+      "competition": "Weekly tirzepatide provides a practical benchmark. REBUILDING-2 compared RAY1225 with placebo. It cannot rank the drugs against each other. The license territory alone tells us little about patent protection in each market.",
+      "risk": "AbbVie reported mean weight loss at week 52 of 22.24% at 9 mg versus 1.79% with placebo in China. At that dose, 24.8% reported nausea and 21.7% vomiting. A longer interval between injections may matter less if side effects limit long-term use.",
+      "watch": "Look for the full trial analysis, discontinuations and evidence in the licensed markets. The registry lists 641 participants and had no posted results when checked. The percentages come from AbbVie.",
+      "anatomy": {
+        "target": "RAY1225 activates the GLP-1 and GIP receptors, which help regulate metabolism. The clinical outcome here is weight change.",
+        "epitope": "No detailed receptor contact map was disclosed.",
+        "scaffold": "One investigational peptide acts on both receptors.",
+        "binder": "AbbVie describes a preference for one GLP-1 signaling pathway, cAMP. Its contribution to weight loss remains uncertain.",
+        "format": "The trial used injections every two weeks. Monthly maintenance remains a proposal."
+      },
+      "tools": {
+        "rfd4": "The licensed peptide has already reached Phase 3. Protein design does little to answer the comparative clinical question.",
+        "md": "A receptor model cannot predict whether patients will stay on treatment.",
+        "rosalind": "Check population, follow-up, missing data and discontinuations before comparing results across obesity trials."
+      },
+      "course_lens": {
+        "focus": "function",
+        "evidence_gate": "Would an active-comparator study show that fewer injections improve persistence while preserving weight loss and tolerability?",
+        "capital_question": "What regional clinical studies and manufacturing commitments would AbbVie need to fund before launch? The cost split is undisclosed."
+      },
+      "references": [
+        [
+          "AbbVie · licensing terms and Phase 3 topline results · December 21",
+          "https://news.abbvie.com/2026-12-21-AbbVie-Enters-into-Exclusive-Licensing-Agreement-with-Raynovent,-Expanding-Obesity-Pipeline"
+        ],
+        [
+          "Zhongsheng Pharma · filing 2026-082, approval conditions on page 3",
+          "https://static.cninfo.com.cn/finalpage/2026-12-22/1225737627.PDF"
+        ],
+        [
+          "ClinicalTrials.gov · NCT06893016, updated December 11",
+          "https://clinicaltrials.gov/api/v2/studies/NCT06893016"
+        ],
+        [
+          "SURMOUNT-1 · weekly tirzepatide, original study abstract",
+          "https://pubmed.ncbi.nlm.nih.gov/35658024/"
+        ]
+      ],
+      "map": {
+        "asset": "RAY1225 and related peptides",
+        "modality": "Dual receptor agonist peptides",
+        "targets": [
+          "GLP-1 receptor",
+          "GIP receptor"
+        ],
+        "stage": "RAY1225 obesity Phase 3 completed in China"
+      },
+      "economics": {
+        "initial": "US$150M upon effectiveness",
+        "contingent": "Up to US$2.05B in development, regulatory and commercial milestones",
+        "royalties": "Tiered rates up to double-digit percentages of net sales in licensed markets",
+        "financing": "No separate financing announced",
+        "rights": "Exclusive development, manufacturing and commercialization outside mainland China, Hong Kong, Macao and Taiwan"
+      }
+    },
+    {
+      "id": "fosun-aribio",
+      "parties": "Fosun Pharma × AriBio",
+      "event_date": "2026-12-21",
+      "transaction_type": "bd",
+      "status": "Option exercised, license pending first payment",
+      "amount": "US$20M first installment due within 30 days of notice",
+      "title": "Fosun exercises its option after a mixed Alzheimer’s trial",
+      "terms": "Fosun exercised its AR1001 option on December 21. The license takes effect when Fosun pays the first $20 million. Payment was still pending and is due within 30 days of delivery of the exercise notice. AriBio also stands to earn double-digit royalties. The additional territories include the US, Europe and Japan. Mainland China, Hong Kong, Macao and ten Southeast Asian countries were already covered. The filing excludes 22 other markets, including South Korea and Brazil.",
+      "rationale": "The May agreement let Fosun review Phase 3 results before committing to broader rights. A once-daily pill would expand its neurology portfolio. The commercial case depends on which patients regulators would consider eligible.",
+      "competition": "POLARIS-AD compared AR1001 with placebo. It cannot establish superiority over an active treatment. The licensing summaries leave country-specific patent coverage unresolved.",
+      "risk": "At 52 weeks, AriBio reported 31% slower decline on the CDR-SB scale in the prespecified monotherapy group of 604 people. The difference was −0.44 points versus placebo (p=0.0266, threshold 0.03). Across all 1,535 participants the difference was −0.11 points (p=0.4015, threshold 0.02). Only the first analysis met its threshold.",
+      "watch": "Look for payment confirmation and a regulator’s view of the monotherapy evidence. The study could meet its stated objective in either population. That does not establish a statistically significant benefit in the overall study population.",
+      "anatomy": {
+        "target": "AR1001 inhibits PDE5, an enzyme that breaks down the signaling molecule cGMP. AriBio reported higher cGMP in cerebrospinal fluid in both populations. The clinical results differed.",
+        "epitope": "An antibody epitope does not apply. The disclosures give no detailed binding-site data.",
+        "scaffold": "Mirodenafil is a small molecule.",
+        "binder": "The drug acts on PDE5. A biomarker shift cannot tell us how well someone will manage daily activities.",
+        "format": "The trial studied a once-daily oral treatment. Its use for Alzheimer’s disease remains investigational."
+      },
+      "tools": {
+        "rfd4": "Protein design has little bearing on the clinical interpretation of this existing small molecule.",
+        "md": "A model of enzyme binding cannot explain the different outcomes across trial populations.",
+        "rosalind": "Compare the two registered primary analyses with the reported effects and separate the original option fee from the later payment trigger."
+      },
+      "course_lens": {
+        "focus": "function",
+        "evidence_gate": "Would the observed difference translate into a meaningful and durable improvement in daily function for people on monotherapy?",
+        "capital_question": "Would additional trials be needed before local approval, and who would pay for them? The public summaries leave that budget open."
+      },
+      "references": [
+        [
+          "Fosun Pharma · exercise notice, December 21",
+          "https://www.fosunpharma.com/content/details37_18361.html"
+        ],
+        [
+          "Fosun Pharma · territory exclusions and payment status, filing reproduced by CFi",
+          "https://www.cfi.cn/p20261221000716.html"
+        ],
+        [
+          "AriBio · December 21 royalty terms via EIN Presswire",
+          "https://investing.einnews.com/pr_news/964033265/aribio-announces-fosun-pharma-s-notice-to-exercise-exclusive-global-option-for-ar1001-for-alzheimer-s-disease"
+        ],
+        [
+          "Fosun Pharma · original option, May 13",
+          "https://www.fosunpharma.com/content/details37_16336.html"
+        ],
+        [
+          "Fosun Pharma · AriBio’s Phase 3 results, November 17",
+          "https://www.fosunpharma.com/content/details37_17126.html"
+        ],
+        [
+          "ClinicalTrials.gov · NCT05531526, registered populations and endpoints",
+          "https://clinicaltrials.gov/api/v2/studies/NCT05531526"
+        ]
+      ],
+      "map": {
+        "asset": "AR1001 (mirodenafil)",
+        "modality": "Oral small molecule",
+        "targets": [
+          "PDE5"
+        ],
+        "stage": "Phase 3 results reported in early Alzheimer’s disease"
+      },
+      "economics": {
+        "initial": "US$60M option fee agreed in May. US$20M first license installment due within 30 days of delivery of the exercise notice.",
+        "contingent": "The May terms capped the combined upfront and regulatory payments at US$180M, including the initial installment. Sales milestones start at US$2.5B in annual net sales.",
+        "royalties": "AriBio reports double-digit royalties on net sales in licensed territories",
+        "financing": "No equity financing announced",
+        "rights": "Exclusive development, registration, manufacturing and commercial rights for Alzheimer’s disease in additional territories, subject to payment and geographic exclusions"
+      }
+    },
+    {
+      "id": "ipsen-corellia",
+      "parties": "Ipsen × Corellia AI",
+      "event_date": "2026-12-21",
+      "transaction_type": "bd",
+      "status": "Exclusive global license",
+      "amount": "Upfront undisclosed, up to US$880M including milestones plus royalties",
+      "title": "Ipsen’s $45 million figure combines an upfront payment and a milestone",
+      "terms": "Corellia AI, a Champions Oncology subsidiary, signed on December 18. Its parent disclosed on December 21 that the nonrefundable upfront payment and the first development milestone would together reach $45 million only if that milestone is met. Both fit inside the $880 million ceiling.",
+      "rationale": "Ipsen adds a preclinical antibody-drug conjugate for blood cancers and takes responsibility for further development. Corellia credits patient-derived data, AI and experiments. The agreement supplies no comparison showing that this approach shortened development.",
+      "competition": "The target remains unnamed. That prevents a reliable comparison with other conjugates or an assessment of overlapping patent claims. The commercial test is whether the drug offers a meaningful advantage over available blood cancer treatments.",
+      "risk": "The antibody could recognize the target yet expose healthy tissue to too much drug. A claim of improved safety needs evidence from the complete product.",
+      "watch": "The first development milestone would clarify how much Ipsen owes. Its trigger remains undisclosed. Clinical safety data would help judge the therapeutic margin of the complete conjugate.",
+      "anatomy": {
+        "target": "The target and precise blood cancer indication are undisclosed.",
+        "epitope": "No binding site is public.",
+        "scaffold": "An antibody carries a drug. The parties did not specify the linker or payload.",
+        "binder": "Neither affinity nor selectivity data were included.",
+        "format": "The whole conjugate determines exposure. The issuer reported no human outcomes."
+      },
+      "tools": {
+        "rfd4": "Corellia disclosed AI use without naming a protein design model. No RFD4 use is documented.",
+        "md": "Structural simulations cannot establish the clinical margin between benefit and harm.",
+        "rosalind": "An evidence review could trace each claim to the exact conjugate and compare prospective decisions with the earlier process. The companies disclose no agent workflow or evidence of reinforcement learning."
+      },
+      "course_lens": {
+        "focus": "learning",
+        "evidence_gate": "Would a prospective comparison show that the discovery platform makes better decisions than an alternative process? The companies did not disclose how experimental feedback changed the model.",
+        "capital_question": "Did the platform shorten a decision or reduce failed experiments? A fair comparison includes computing, laboratory equipment and throughput, recurring assay costs, agent costs if any, and human review. The license price gives no such breakdown."
+      },
+      "references": [
+        [
+          "Ipsen · development responsibilities, December 21",
+          "https://www.ipsen.com/press-release/ipsen-strengthens-oncology-pipeline-through-exclusive-licensing-agreement-with-corellia-to-advance-differentiated-antibody-drug-conjugate-3424868/"
+        ],
+        [
+          "Champions Oncology Form 8-K · December 21, Item 1.01",
+          "https://www.sec.gov/Archives/edgar/data/771856/000162828026080560/csbr-20261218.htm"
+        ],
+        [
+          "Champions Oncology · Corellia AI announcement, December 21",
+          "https://www.newswire.com/newsroom/en/healthcare-and-pharmaceutical/champions-oncology-announces-corellia-ais-exclusive-licensing-agreement-wit-1555803"
+        ]
+      ],
+      "map": {
+        "asset": "Corellia blood cancer program",
+        "modality": "Antibody-drug conjugate",
+        "targets": [],
+        "stage": "Preclinical"
+      },
+      "economics": {
+        "initial": "Nonrefundable upfront amount undisclosed",
+        "contingent": "Upfront plus first milestone could reach US$45M. Up to US$880M total including all milestones.",
+        "royalties": "Tiered single-digit royalties on net sales, subject to adjustments",
+        "financing": "No separate financing announced",
+        "rights": "Exclusive worldwide development and commercialization rights to the licensed program"
+      }
+    },
     {
       "id": "campfield-salubris",
       "parties": "cAMPfield Therapeutics × Salubris",
@@ -71,6 +320,534 @@
       }
     },
     {
+      "id": "veraxa-janssen",
+      "parties": "VERAXA × Johnson & Johnson",
+      "event_date": "2026-12-21",
+      "transaction_type": "bd",
+      "status": "Research and license agreement signed",
+      "amount": "US$35M including research funding, up to US$1.112B in milestones plus royalties",
+      "title": "Janssen backs a two-component T-cell engager while VERAXA retains its pipeline",
+      "terms": "VERAXA Biotech GmbH signed with Janssen Biotech, a Johnson & Johnson subsidiary, on December 18. The December 21 filing covers multiple research programs. The $35 million upfront already includes research funding. VERAXA retains its existing drugs, including its lead T-cell engager.",
+      "rationale": "The partners want to restrict immune activation to diseased tissue. That could matter if current treatments also affect healthy cells. No clinical benefit has been shown for a product from this collaboration.",
+      "competition": "A two-component treatment needs a clear advantage over simpler alternatives. Without named disease targets or a specific product, the patent landscape cannot establish relevant families, jurisdictions or freedom to operate.",
+      "risk": "The two components may reach different concentrations in patients. Their combined safety and manufacturing burden could outweigh any improvement in selectivity.",
+      "watch": "Watch for a named candidate and evidence specific to that product. Results from a retained VERAXA program would answer a separate question.",
+      "anatomy": {
+        "target": "CD3 participates in T-cell activation. The disease targets and indications for individual programs remain undisclosed.",
+        "epitope": "No product-specific binding sites were identified.",
+        "scaffold": "The BiTAC platform uses two separate molecules.",
+        "binder": "The announcement describes conditional recognition without reporting quantitative binding for a partnered candidate.",
+        "format": "Both components are intended to contribute to immune activation. Their combined effect in patients is unknown."
+      },
+      "tools": {
+        "rfd4": "No protein design software is identified. A proposed structure would provide little evidence about clinical selectivity.",
+        "md": "A molecular simulation cannot establish the safety of the two components together.",
+        "rosalind": "Check ownership and distinguish the exact partnered candidate from earlier platform examples before attributing any trial or patent to Janssen."
+      },
+      "course_lens": {
+        "focus": "function",
+        "evidence_gate": "Will a named product show patient benefit with fewer serious adverse effects than a simpler alternative?",
+        "capital_question": "What will it cost to manufacture and clinically evaluate both components? The partners disclosed no program-level budget."
+      },
+      "references": [
+        [
+          "VERAXA · December 21 issuer announcement via GlobeNewswire",
+          "https://rss.globenewswire.com/news-release/2026/12/21/3425034/0/en/veraxa-biotech-enters-into-first-strategic-t-cell-engager-collaboration.html"
+        ],
+        [
+          "VERAXA Form 6-K · December 21, agreement signed December 18",
+          "https://www.sec.gov/Archives/edgar/data/2079109/000182912626013635/veraxabiotechag_6k.htm"
+        ],
+        [
+          "VERAXA · Exhibit 99.1, collaboration scope and retained rights",
+          "https://www.sec.gov/Archives/edgar/data/2079109/000182912626013635/veraxabiotechag_ex99-1.htm"
+        ]
+      ],
+      "map": {
+        "asset": "BiTAC research programs",
+        "modality": "Two-component T-cell engagers",
+        "targets": [
+          "CD3 (T-cell component)"
+        ],
+        "stage": "Research collaboration"
+      },
+      "economics": {
+        "initial": "US$35M including R&D funding",
+        "contingent": "Up to US$1.112B in development, regulatory and commercial milestones",
+        "royalties": "Royalties on worldwide net sales of resulting products, rates undisclosed",
+        "financing": "No separate equity financing announced",
+        "rights": "Multiple research programs. License territory and exclusivity undisclosed. VERAXA retains its existing pipeline."
+      }
+    },
+    {
+      "id": "biocytogen-pharmaessentia",
+      "parties": "Biocytogen × PharmaEssentia",
+      "event_date": "2026-12-21",
+      "transaction_type": "bd",
+      "status": "Exclusive worldwide license signed",
+      "amount": "Upfront fee, milestone amounts and royalty rate undisclosed",
+      "title": "PharmaEssentia licenses a single antibody domain for solid tumors",
+      "terms": "From December 21, PharmaEssentia has exclusive worldwide rights to research, develop, manufacture and sell a fully human VHH antibody from Biocytogen. The license runs until ten years after the first commercial sale or the expiry of the last relevant patent, whichever comes later. Biocytogen will receive an upfront fee, with additional payments tied to research, regulatory and commercial milestones and royalties on net sales.",
+      "rationale": "PharmaEssentia wants to expand into solid tumors by bringing an early antibody into its own development program. It is considering combinations with existing treatments. The partners have yet to name the tumor type or a combination partner.",
+      "competition": "The filing identifies no patent families, jurisdictions or target. That leaves the competing drugs and the scope of patent protection unclear.",
+      "risk": "A molecule that binds well could still have too little exposure in tumors. If PharmaEssentia pursues a combination, a response could come from the existing treatment alone.",
+      "watch": "Look for a named candidate, an indication and the first registered human study. PharmaEssentia described first-in-human testing as a goal.",
+      "anatomy": {
+        "target": "The tumor target and biological pathway remain undisclosed.",
+        "epitope": "The companies have not identified the part of the target that the antibody recognizes.",
+        "scaffold": "A VHH is the compact binding domain of an antibody composed only of heavy chains.",
+        "binder": "Biocytogen discovered the molecule with RenNano. It disclosed no measurements of binding strength or selectivity.",
+        "format": "The final drug format is unknown. Use alongside another therapy would not establish that the molecule itself binds multiple targets."
+      },
+      "tools": {
+        "rfd4": "Biocytogen credits its RenNano discovery platform. It names no computational protein design model.",
+        "md": "A simulation of molecular contacts could not establish exposure or antitumor activity in a patient.",
+        "rosalind": "Keep evidence for this specific molecule separate from claims about the size of Biocytogen’s antibody library."
+      },
+      "course_lens": {
+        "focus": "function",
+        "evidence_gate": "If the program advances as a combination, will the new drug improve outcomes over the existing treatment alone at a tolerable dose?",
+        "capital_question": "Licensing an existing molecule saves a discovery step. What will manufacturing and clinical development cost before the first evidence in patients? The parties disclosed no budget."
+      },
+      "references": [
+        [
+          "Biocytogen · December 21 issuer release via Business Wire and BioSpace",
+          "https://www.biospace.com/press-releases/biocytogen-enters-into-a-global-exclusive-license-agreement-with-pharmaessentia-for-a-fully-human-vhh-antibody-to-support-innovative-drug-development-in-oncology"
+        ],
+        [
+          "PharmaEssentia · December 21 issuer release via Business Wire and FinancialContent",
+          "https://mtrustcompany.marketminute.com/article/bizwire-2026-12-21-pharmaessentia-corporation-enters-exclusive-global-licensing-agreement-with-biocytogen-to-expand-oncology-pipeline"
+        ],
+        [
+          "PharmaEssentia · December 21 filing reproduced by Global Bio & Investment, sections 4–5",
+          "https://news.gbimonthly.com/tw/invest/show.php?kind=21&num=92254"
+        ]
+      ],
+      "map": {
+        "asset": "Fully human VHH antibody",
+        "modality": "Single-domain antibody",
+        "targets": [],
+        "stage": "Early development, human testing proposed"
+      },
+      "economics": {
+        "initial": "Upfront fee agreed, amount undisclosed",
+        "contingent": "R&D, regulatory and commercial milestones, amounts undisclosed",
+        "royalties": "Royalties on net sales, rate undisclosed",
+        "financing": "No separate equity financing announced",
+        "rights": "Exclusive worldwide research, development, manufacturing and commercial rights to one VHH antibody"
+      }
+    },
+    {
+      "id": "adagene-conjugatebio",
+      "parties": "Adagene × ConjugateBio",
+      "event_date": "2026-12-21",
+      "transaction_type": "acquisition",
+      "status": "Antibody sold under a buyout agreement",
+      "amount": "US$8M sale price",
+      "title": "Adagene trades future ADC royalties for an $8 million sale",
+      "terms": "ConjugateBio bought the antibody it had obtained access to in July 2025. The buyout replaces the earlier agreement and ends Adagene’s eligibility for milestones and royalties. Adagene previously retained rights outside antibody–drug conjugates (ADCs). The new announcement leaves their status, territorial terms and payment timing unclear.",
+      "rationale": "ConjugateBio secures a component for a bispecific ADC. Adagene says the proceeds will support its own clinical pipeline without issuing shares. The trade gives Adagene a fixed price today in exchange for uncertain future payments.",
+      "competition": "Neither the antibody nor its target pair is named. The June 1, 2026 cutoff of MsAb-PatKG predates the sale. Without a product identifier or target pair, no defensible match to a patent family, jurisdiction or competing ADC is possible.",
+      "risk": "The component may have value even if the finished ADC proves difficult to manufacture or poorly tolerated. Clinical findings from Adagene’s separate muzastotug program cannot resolve those risks.",
+      "watch": "Look for a named ADC, its indication and evidence specific to the finished product. Until then the sale tells us more about the contract than the medicine.",
+      "anatomy": {
+        "target": "The partners disclosed neither target, disease nor signaling pathway.",
+        "epitope": "The antibody’s contact site remains undisclosed.",
+        "scaffold": "ConjugateBio plans a bispecific ADC. Its architecture and payload remain undisclosed.",
+        "binder": "Adagene discovered the antibody internally. The release gives no binding or selectivity results.",
+        "format": "The purchase covers a component. The release gives no development stage or patient data for the finished ADC."
+      },
+      "tools": {
+        "rfd4": "RFD4 cannot identify an unnamed antibody or establish what rights changed hands.",
+        "md": "With no disclosed structure, a simulation cannot resolve the product’s behavior.",
+        "rosalind": "An evidence review can compare the two agreements and keep unrelated clinical programs out of the assessment."
+      },
+      "course_lens": {
+        "focus": "function",
+        "evidence_gate": "Does evidence on the complete ADC support a clinical use at a tolerable exposure? The sale supplies no such result.",
+        "capital_question": "The fixed price supports Adagene’s pipeline. How much development time it buys depends on payment timing and program costs."
+      },
+      "references": [
+        [
+          "Adagene · December 21 issuer release via BioSpace",
+          "https://www.biospace.com/press-releases/adagene-announces-sale-of-proprietary-antibody-to-conjugatebio-for-development-of-bispecific-antibody-drug-conjugate"
+        ],
+        [
+          "Adagene and ConjugateBio · July 2025 agreement via BioSpace",
+          "https://www.biospace.com/press-releases/adagene-and-conjugatebio-partner-to-develop-novel-antibody-drug-conjugate"
+        ],
+        [
+          "Wang et al. · MsAb-PatKG patent data through June 1, 2026",
+          "https://pubmed.ncbi.nlm.nih.gov/43209001/"
+        ]
+      ],
+      "map": {
+        "asset": "Adagene antibody for a bispecific ADC",
+        "modality": "Antibody component",
+        "targets": [],
+        "stage": "ADC stage undisclosed"
+      },
+      "economics": {
+        "initial": "US$8M fixed sale price. Payment timing undisclosed.",
+        "contingent": "The buyout ends the prior milestone entitlement.",
+        "royalties": "Adagene’s prior royalty entitlement ends.",
+        "financing": "No separate financing disclosed.",
+        "rights": "Antibody sold to ConjugateBio for a bispecific ADC program. Current non-ADC and territorial rights unclear."
+      }
+    },
+    {
+      "id": "peptidream-msd",
+      "parties": "PeptiDream × MSD",
+      "event_date": "2026-12-21",
+      "transaction_type": "bd",
+      "status": "Expansion of a 2022 agreement",
+      "amount": "Expansion milestone undisclosed, further milestones and royalties possible",
+      "title": "MSD expands a peptide agreement without naming a drug",
+      "terms": "PeptiDream announced the expansion on December 21. MSD, known as Merck & Co. in the US and Canada, retains exclusive rights to attach cytotoxic payloads to the selected peptides. MSD takes responsibility for all development of the resulting drugs.",
+      "rationale": "MSD gains continued access to PeptiDream’s discovery platform while retaining control over product development. The milestone pays for an expansion of the relationship. Its amount and payment date are undisclosed.",
+      "competition": "Antibody-based conjugates offer another way to deliver a drug. No target, indication or patent family was named, so a direct comparison would be premature.",
+      "risk": "Recognition of a target by the peptide alone says little about the safety or exposure of the finished drug. Development could stop before a candidate reaches the clinic.",
+      "watch": "Look for a named product, its indication and its development status. The current announcement reports no clinical results.",
+      "anatomy": {
+        "target": "MSD selects the targets. No target or pathway was disclosed.",
+        "epitope": "The announcement identifies no binding site.",
+        "scaffold": "PeptiDream supplies peptide discovery expertise through its PDPS platform.",
+        "binder": "The partners did not name a peptide or report binding measurements.",
+        "format": "The research concerns peptide-drug conjugates. No final product was described."
+      },
+      "tools": {
+        "rfd4": "PeptiDream names PDPS. It does not report using RFD4.",
+        "md": "No product-specific structural evidence was provided for interpreting a simulation.",
+        "rosalind": "Distinguish this expansion from the original 2022 agreement and from PeptiDream’s separate partnerships."
+      },
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "Will the collaboration advance a named candidate beyond discovery?",
+        "capital_question": "Which development costs will MSD assume as work moves beyond discovery? The budget and research cost split are unknown."
+      },
+      "references": [
+        [
+          "PeptiDream · December 21 issuer notice via TDnet, Japanese PDF",
+          "https://tdnet-pdf.kabutan.jp/20261221/140120261217598405.pdf"
+        ]
+      ],
+      "map": {
+        "asset": "MSD discovery expansion",
+        "modality": "Peptide-drug conjugates",
+        "targets": [],
+        "stage": "Discovery"
+      },
+      "economics": {
+        "initial": "Expansion milestone payable, amount undisclosed",
+        "contingent": "Further development, approval and sales milestones possible, amounts undisclosed",
+        "royalties": "Sales royalties, rate undisclosed",
+        "financing": "No new financing announced",
+        "rights": "MSD holds exclusive rights to conjugate selected peptides to cytotoxic payloads and handles development. Territory undisclosed."
+      }
+    },
+    {
+      "id": "engitix-takeda",
+      "parties": "Engitix × Takeda",
+      "event_date": "2026-12-21",
+      "transaction_type": "bd",
+      "status": "Discovery milestone under a 2022 agreement",
+      "amount": "Current payment undisclosed",
+      "title": "Which changes in the gut drive scarring?",
+      "terms": "On December 21, Engitix reported an early milestone for an unnamed target in inflammatory bowel disease. Takeda already holds exclusive rights to develop and sell certain candidates from the collaboration. The announcement identifies no new license or payment amount. The roughly $300 million ceiling dates to 2022 and spans the partnership.",
+      "rationale": "Inflammation and scarring pose different problems. In fibrostenotic disease, scar tissue can narrow the bowel. Engitix studies the material surrounding cells to understand which changes might drive that narrowing.",
+      "competition": "The question is whether a future treatment could reduce the burden of strictures beyond what control of inflammation achieves. The partners disclosed no product, competing drug comparison or patent claims for this target.",
+      "risk": "A signal associated with damaged tissue could be a consequence of scarring. The milestone alone cannot establish that changing the signal would prevent a stricture.",
+      "watch": "Watch for a named target and a clear account of which finding justified further spending. A reduction in the need for procedures would be a later clinical question.",
+      "anatomy": {
+        "target": "The partners study the extracellular matrix, the support network around cells. They did not name the target or its pathway.",
+        "epitope": "No binding site was reported.",
+        "scaffold": "No drug structure or molecular class was disclosed.",
+        "binder": "The release provides no binding data for a candidate.",
+        "format": "A route of administration and dosing schedule would be premature at this stage."
+      },
+      "tools": {
+        "rfd4": "The announcement concerns a target. It identifies no protein design project.",
+        "md": "No molecular interaction has been disclosed that could resolve the link between this target and scarring.",
+        "rosalind": "Separate observations in human tissue from evidence that an intervention changes disease. The company names computational analyses but gives no account of model retraining."
+      },
+      "course_lens": {
+        "focus": "learning",
+        "evidence_gate": "What finding would distinguish a driver of fibrosis from a marker of existing damage?",
+        "capital_question": "Which discovery decisions justified the cost of tissue analysis, computation and laboratory review? The release gives no project-level spending figures."
+      },
+      "references": [
+        [
+          "Engitix · December 21 update and original agreement economics",
+          "https://engitix.com/news-events/engitix-announces-achievement-of-early-discovery-milestone-in-collaboration-with-takeda-in-inflammatory-bowel-disease"
+        ],
+        [
+          "Engitix · original IBD collaboration and milestone ceiling, April 12, 2022",
+          "https://engitix.com/news-events/engitix-announces-expanded-collaboration-and-licensing-agreement-with-takeda-to-develop-new-anti-fibrotic-therapies-in-inflammatory-bowel-disease"
+        ]
+      ],
+      "map": {
+        "asset": "Fibrostenotic IBD program",
+        "modality": "Target discovery in human tissue",
+        "targets": [],
+        "stage": "Early discovery milestone"
+      },
+      "economics": {
+        "initial": "Original upfront payment received under the 2022 agreement. Current payment undisclosed.",
+        "contingent": "The existing partnership allows up to approximately US$300M in milestones over its lifetime. No increase was announced.",
+        "royalties": "Royalties on sales of commercialized products, rates undisclosed",
+        "financing": "No new financing announced",
+        "rights": "Takeda retains exclusive development and commercial rights to certain resulting candidates. Territory undisclosed."
+      }
+    },
+    {
+      "id": "nanoform-biologics",
+      "parties": "Nanoform Finland × undisclosed US partner",
+      "event_date": "2026-12-21",
+      "transaction_type": "bd",
+      "status": "Exclusive global collaboration and license signed",
+      "amount": "Upfront undisclosed, milestones potentially in the high tens of millions of US dollars",
+      "title": "What must Nanoform deliver before the license earns revenue?",
+      "terms": "On December 21, Nanoform announced an exclusive global license with its US partner for one receptor program. In May, the partner agreed to a $1 million fee for one year of exclusivity. Nanoform now forecasts more than €3 million in revenue over 12 months, excluding clinical milestones. That forecast tells us neither the upfront fee for the new license nor cash received.",
+      "rationale": "The partner wants to give a biologic under the skin. If a smaller injection can deliver enough medicine, patients may spend less time receiving treatment. The companies have yet to show that benefit for this product.",
+      "competition": "Other formulations and delivery devices could address the same burden. Neither the molecule nor the relevant patent claims were identified, so a direct comparison remains out of reach.",
+      "risk": "Clinical supply must meet manufacturing standards. Even if it does, the partner could stop development before sales begin. The announcement ties potential payments to progress on both fronts.",
+      "watch": "Look for confirmation of clinical supply and a product-specific study. Separate revenue from manufacturing services from payments triggered by a clinical result.",
+      "anatomy": {
+        "target": "Nanoform says the receptor has clinical precedent. The receptor, indication and biological pathway remain undisclosed.",
+        "epitope": "The announcement gives no binding site.",
+        "scaffold": "The company describes a formulation technology for biologics without identifying the drug’s molecular class.",
+        "binder": "No binding measurements for the licensed program were released.",
+        "format": "The proposed injection would go under the skin. Whether patients achieve adequate exposure and tolerate it remains open."
+      },
+      "tools": {
+        "rfd4": "No change to the protein itself was disclosed. The immediate question is formulation and supply.",
+        "md": "Molecular dynamics cannot establish reliable production or how much medicine reaches a patient’s circulation.",
+        "rosalind": "Track each revenue source against its contractual trigger and distinguish platform claims from evidence about the licensed product."
+      },
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "Can the partners supply clinical material and demonstrate acceptable exposure and tolerability with the intended injection?",
+        "capital_question": "How much manufacturing investment and recurring supply cost must Nanoform carry before orders cover those costs? The cost split remains undisclosed."
+      },
+      "references": [
+        [
+          "Nanoform Finland · December 21 regulated disclosure via MFN",
+          "https://www.mfn.se/a/nanoform-finland/inside-information-nanoform-converts-first-biologics-exclusivity-agreement-into-global-licensing-partnership"
+        ],
+        [
+          "Nanoform · original exclusivity agreement, May 12, 2026",
+          "https://www.nanoform.com/en/inside-information-nanoform-signs-first-exclusivity-agreement-for-ultra-high-concentration-subcutaneous-delivery/"
+        ]
+      ],
+      "map": {
+        "asset": "Subcutaneous biologics license",
+        "modality": "Biologic formulation",
+        "targets": [],
+        "stage": "License signed, clinical stage undisclosed"
+      },
+      "economics": {
+        "initial": "December upfront undisclosed. The US$1M fee was for May’s exclusivity agreement.",
+        "contingent": "The December license retains May’s milestone ceiling in the high tens of millions of US dollars. Service and supply fees are separate.",
+        "royalties": "Tiered low- to mid-single-digit royalties on product sales",
+        "financing": "No separate financing announced",
+        "rights": "Exclusive worldwide collaboration and license for the disclosed receptor program, partner and receptor unnamed"
+      }
+    },
+    {
+      "id": "calidi-biogencell",
+      "parties": "Calidi Biotherapeutics × BioGenCell",
+      "event_date": "2026-12-21",
+      "transaction_type": "bd",
+      "status": "License signed, effectiveness pending · separate PIPE priced",
+      "amount": "US$3M and up to 2,672,748 shares due on effectiveness",
+      "title": "Calidi signs for a cell therapy and prices a separate $20 million PIPE",
+      "terms": "Calidi signed for exclusive worldwide rights to develop, manufacture and sell BGC101, now CLD-001. If the license takes effect, BioGenCell will receive $3 million and up to 2,672,748 restricted shares. Calidi will also assume minimum spending obligations. Separately, Liberty Bio and affiliates led a public-company private placement expected to raise about $20 million gross. Closing was expected around December 22, subject to conditions.",
+      "rationale": "The license gives Calidi a path to a pivotal study in people with chronic limb-threatening ischemia who have no further option to restore blood flow surgically or by catheter. The financing would support trial preparations and general expenses.",
+      "competition": "The relevant comparison is against care available to patients who cannot undergo revascularization. Worldwide license rights alone tell us little about competing treatments or patent protection.",
+      "risk": "Calidi cites better amputation-free survival in a randomized Phase 2 study. The registry lists 12-month outcomes but posts no results. The release gives no arm-level event counts. An effect on the composite could arise from fewer amputations, fewer deaths or both.",
+      "watch": "Look for confirmation of each closing condition and a pivotal trial registration. Calidi plans to start in the first half of 2027. Separate death and major amputation counts would make the result easier to judge.",
+      "anatomy": {
+        "target": "Poor blood flow puts the limb at risk. The clinical question is whether patients survive without a major amputation.",
+        "epitope": "No specific protein binding site is part of the disclosed treatment.",
+        "scaffold": "The treatment uses cells from the patient’s own blood, including endothelial progenitor cells.",
+        "binder": "The product is a cell preparation with no separate binding molecule identified.",
+        "format": "A single treatment still requires reliable manufacturing for each patient. The announcement provides no manufacturing success rate."
+      },
+      "tools": {
+        "rfd4": "The agreement covers a cell therapy with no disclosed protein design task.",
+        "md": "A molecular simulation cannot determine whether this treatment prevents limb loss.",
+        "rosalind": "An evidence review could compare the registered endpoints with the conference report and flag missing event counts."
+      },
+      "course_lens": {
+        "focus": "function",
+        "evidence_gate": "Would a pivotal study show fewer major amputations without a rise in deaths?",
+        "capital_question": "What cash remains for trial sites and patient-specific production after fees, the license payment and minimum spending commitments?"
+      },
+      "references": [
+        [
+          "Calidi issuer release via GlobeNewswire · license and financing · December 21",
+          "https://rss.globenewswire.com/news-release/2026/12/21/3425094/0/en/calidi-biotherapeutics-announces-pricing-of-20-million-private-placement-and-signing-of-a-concurrent-licensing-agreement-for-phase-iii-ready-bgc101-in-chronic-limb-threatening-isch.html"
+        ],
+        [
+          "ClinicalTrials.gov · NCT02805023 · registered endpoints",
+          "https://clinicaltrials.gov/study/NCT02805023"
+        ],
+        [
+          "BioGenCell · Phase 2 study and registry identifier",
+          "https://www.biogencell.net/clinical-trials/"
+        ]
+      ],
+      "map": {
+        "asset": "BGC101 / CLD-001",
+        "modality": "Autologous cell therapy",
+        "targets": [],
+        "stage": "Phase 2 reported · Phase 3 planned"
+      },
+      "economics": {
+        "initial": "US$3M cash and up to 2,672,748 restricted shares due if the license takes effect",
+        "contingent": "Milestones possible, amounts undisclosed. Minimum spending obligations also apply.",
+        "royalties": "Net sales royalties and a share of sublicense proceeds, rates undisclosed",
+        "financing": "Separate PIPE priced at approximately US$20M gross, closing conditional and net proceeds undisclosed",
+        "rights": "Exclusive worldwide development, manufacturing and commercial rights to BGC101 subject to effectiveness"
+      }
+    },
+    {
+      "id": "ani-egetis-offer",
+      "parties": "ANI Pharmaceuticals × Egetis Therapeutics",
+      "event_date": "2026-12-21",
+      "transaction_type": "acquisition",
+      "status": "Offer unconditional, initial settlement pending",
+      "amount": "SEK 11.25 per share · ≈SEK 5.304B full offer",
+      "title": "ANI clears the 90% threshold for Egetis",
+      "terms": "By December 18, holders had tendered 92.086% of outstanding shares, the convertible loan and all warrants. ANI declared the offer unconditional on December 21. Initial settlement should begin around December 29. Remaining shareholders can tender through January 15, 2027.",
+      "rationale": "Egetis announced US availability of Emcitate on October 27. ANI brings a rare disease sales and reimbursement team that could help more eligible patients obtain treatment and reduce the need for Egetis to build that infrastructure alone.",
+      "competition": "Egetis describes Emcitate as the first US approval for this indication. Its intellectual property overview covers several programs and gives no product-specific US patent expiry. Diagnosis and insurance coverage may constrain uptake even with limited direct competition.",
+      "risk": "A small eligible population can make a nationwide launch expensive. Lower blood thyroid hormone levels alone cannot establish neurological recovery.",
+      "watch": "Confirm settlement, the final tender count and the proposed compulsory redemption. Then look for sustained treatment starts and reimbursement coverage in the US.",
+      "anatomy": {
+        "target": "MCT8 deficiency disrupts thyroid hormone transport. Excess circulating T3 can harm tissues outside the brain.",
+        "epitope": "Antibody epitopes do not apply to this hormone analogue.",
+        "scaffold": "Emcitate contains tiratricol, a small molecule similar to T3.",
+        "binder": "Tiratricol activates thyroid hormone receptors and can enter cells without MCT8.",
+        "format": "The oral treatment addresses peripheral thyrotoxicosis. EMA reports that mean blood T3 fell from 4.97 to 1.82 nmol/L over 12 months in a 46-person study without a control arm."
+      },
+      "tools": {
+        "rfd4": "Protein design does not address the immediate challenge of access to an approved oral medicine.",
+        "md": "Molecular dynamics cannot establish patient uptake or coverage.",
+        "rosalind": "An evidence review can distinguish regulatory approval, commercial availability, offer acceptance and cash settlement."
+      },
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "After settlement, sustained reimbursed treatment starts would test ANI’s case for using its existing rare disease network.",
+        "capital_question": "Can ANI reach more patients at a lower incremental cost than a separate commercial team would incur?"
+      },
+      "references": [
+        [
+          "ANI · December 21 unconditional offer via Cision",
+          "https://news.cision.com/ani-pharmaceuticals--inc-/r/ani-pharmaceuticals-declares-its-recommended-public-cash-offer-regarding-egetis-therapeutics-uncondi%2Cc4439819"
+        ],
+        [
+          "ANI · November 5 offer value and financing via Cision",
+          "https://news.cision.com/ani-pharmaceuticals--inc-/r/ani-pharmaceuticals-announces-a-recommended-cash-offer-to-the-shareholders-and-to-the-holder-of-the-%2Cc4420354"
+        ],
+        [
+          "Egetis · October 27 US launch",
+          "https://www.egetis.com/news/egetis-therapeutics-announces-u-s-launch-of-emcitate-for-patients-with-mct8-deficiency-2/"
+        ],
+        [
+          "EMA · Emcitate clinical assessment",
+          "https://www.ema.europa.eu/en/medicines/human/EPAR/emcitate"
+        ],
+        [
+          "Triac trial · NCT02060474",
+          "https://clinicaltrials.gov/api/v2/studies/NCT02060474"
+        ],
+        [
+          "Egetis · intellectual property overview",
+          "https://www.egetis.com/science-pipeline/patents-intellectual-property/"
+        ]
+      ],
+      "map": {
+        "asset": "Egetis Therapeutics · Emcitate",
+        "modality": "Thyroid hormone analogue",
+        "targets": [
+          "Thyroid hormone receptors"
+        ],
+        "stage": "Emcitate marketed in the US. Tender settlement pending."
+      },
+      "economics": {
+        "initial": "SEK 11.25 per share, SEK 65,750,817 for the convertible and SEK 6.99 per warrant. The November 5 offer valued all securities at about SEK 5.304B.",
+        "contingent": "No contingent consideration disclosed. Initial settlement expected around December 29.",
+        "royalties": "No royalty component in the cash offer.",
+        "financing": "ANI disclosed cash on hand and debt financing from JPMorgan Chase Bank, N.A.",
+        "rights": "Company takeover. 92.086% of shares, the convertible and all warrants tendered in the initial period."
+      }
+    },
+    {
+      "id": "bridgebio-omers",
+      "parties": "BridgeBio × OMERS Life Sciences",
+      "event_date": "2026-12-21",
+      "transaction_type": "financing",
+      "status": "Royalty interest purchase announced",
+      "amount": "US$25M for conditional royalty receipts",
+      "title": "When does BridgeBio start collecting acoramidis royalties?",
+      "terms": "A BridgeBio affiliate is paying OMERS $25 million for future payments after OMERS earns a specified annualized return in the high single digits. In a separate purchase effective from October 1, OMERS gets all the existing worldwide royalty until cumulative payments reach $440 million, then just over 0.5% of worldwide net sales. The underlying license rate stays unchanged.",
+      "rationale": "BridgeBio expects OMERS to reach its return threshold shortly before the $440 million mark. If that happens, BridgeBio collects the remaining full payments to that mark and the smaller stream thereafter. The timing depends on sales.",
+      "competition": "Tafamidis also stabilizes transthyretin. The acoramidis trial compared it with placebo, leaving relative uptake uncertain. The royalty purchase confers no additional patent protection.",
+      "risk": "Slower adoption or lower net prices could delay the first receipt and shorten the remaining collection period. The exact hurdle and OMERS purchase price are undisclosed, so the public terms cannot establish a payback date.",
+      "watch": "Track worldwide net sales and confirmation that OMERS has reached its return threshold. A strong quarter alone cannot establish when payments switch recipients.",
+      "anatomy": {
+        "target": "Unstable transthyretin (TTR) can form deposits that stiffen the heart in ATTR cardiomyopathy.",
+        "epitope": "An antibody epitope is inapplicable. Acoramidis binds TTR directly.",
+        "scaffold": "Acoramidis is an oral small molecule.",
+        "binder": "Binding helps keep TTR intact, limiting the formation of misfolded protein.",
+        "format": "The 632-participant ATTRibute-CM trial favored acoramidis over placebo on a 30-month composite of death, cardiovascular hospitalization, cardiac stress and walking distance. The win ratio of about 1.77 applies to that composite."
+      },
+      "tools": {
+        "rfd4": "Protein design has little bearing on an approved small molecule’s royalty stream.",
+        "md": "Binding simulations cannot predict reimbursement or sales.",
+        "rosalind": "An evidence review can reconcile reported sales, contractual thresholds and the dates each party receives payments."
+      },
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "The first payment to BridgeBio would establish that the return threshold has been crossed. Recovery of the $25 million is a separate question.",
+        "capital_question": "How much cash can BridgeBio recapture during the royalty term after committing $25 million today?"
+      },
+      "references": [
+        [
+          "BridgeBio · December 21 issuer release via GlobeNewswire",
+          "https://rss.globenewswire.com/news-release/2026/12/21/3425115/0/en/bridgebio-acquires-long-term-interest-in-uncapped-worldwide-acoramidis-royalty.html"
+        ],
+        [
+          "EMA · acoramidis clinical assessment",
+          "https://www.ema.europa.eu/en/medicines/human/EPAR/beyonttra"
+        ],
+        [
+          "ATTRibute-CM · NCT03860935",
+          "https://clinicaltrials.gov/api/v2/studies/NCT03860935"
+        ],
+        [
+          "EMA · tafamidis indications",
+          "https://www.ema.europa.eu/en/medicines/human/EPAR/vyndaqel"
+        ]
+      ],
+      "map": {
+        "asset": "Acoramidis royalty interest",
+        "modality": "Oral TTR stabilizer",
+        "targets": [
+          "Transthyretin (TTR)"
+        ],
+        "stage": "Approved for ATTR cardiomyopathy"
+      },
+      "economics": {
+        "initial": "US$25M payable by a BridgeBio affiliate to OMERS.",
+        "contingent": "Receipts begin only after OMERS earns a high-single-digit internal rate of return. The $440M threshold changes the royalty share.",
+        "royalties": "OMERS buys 100% of the existing royalty up to $440M in cumulative payments, then just over 0.5% of worldwide net sales. BridgeBio receives that stream after the return hurdle.",
+        "financing": "Separate royalty purchase by OMERS from the existing holder. Its price is undisclosed.",
+        "rights": "Conditional interest in worldwide acoramidis royalties. No change to the underlying license rate."
+      }
+    },
+    {
       "id": "sana-registered-direct",
       "parties": "Sana Biotechnology · RA Capital · Sirenia Capital",
       "event_date": "2026-12-21",
@@ -79,7 +856,7 @@
       "amount": "≈$100M gross expected",
       "title": "Sana signs an offering as its islet-cell program clears the IND gate",
       "terms": "Sana entered a securities purchase agreement for a registered direct offering: 29,735,314 common shares at $2.26 and 14,513,114 pre-funded warrants at $2.2599, with a $0.0001 exercise price. It expects about $100 million before expenses and closing on or about December 22, subject to conditions. RA Capital Management, L.P. and Sirenia Capital Management LP are named participants. No lead investor or allocation by investor is disclosed.",
-      "rationale": "A separate same-day SEC filing says the FDA cleared an investigational new drug application for a Phase 1/2 trial of SC451 in type 1 diabetes and the first US trial site has opened. It also anticipates initial clinical data for SG293 in 2027. These disclosures identify upcoming development questions; the financing release does not earmark proceeds for either program or provide a cash-runway forecast.",
+      "rationale": "Sana disclosed FDA clearance for a Phase 1/2 trial of SC451 in type 1 diabetes and the opening of its first US site. It expects initial clinical data for a separate program, SG293, in 2027. Sana projects that its cash will last into 2028. It gave no program-level allocation of the offering proceeds.",
       "competition": "The clinical filing reports trial readiness for SC451, without comparative patient outcomes. It cannot establish an advantage over another cell therapy or existing diabetes care.",
       "risk": "Closing remains conditional and gross proceeds exceed the cash available after expenses. Entering a trial does not establish how long the cell therapy will work or whether patients will tolerate it.",
       "watch": "Confirm closing, the prospectus supplement and disclosed net proceeds. Separately watch for first-patient dosing and reported outcomes in the SC451 trial; an open site is not a treated participant.",
@@ -98,7 +875,7 @@
       "course_lens": {
         "focus": "capital",
         "evidence_gate": "For financing, the next observable gate is a completed offering and disclosed net proceeds. For SC451, distinguish site opening, first dosing and patient outcomes.",
-        "capital_question": "Which clinical and manufacturing milestones can the net cash support? The inspected financing announcement leaves the program allocation and runway undisclosed."
+        "capital_question": "Which trial and manufacturing milestones can Sana reach before its projected runway ends in 2028? The answer depends on net proceeds, spending and enrollment."
       },
       "references": [
         [
@@ -108,6 +885,10 @@
         [
           "Sana SEC 8-K · separate SC451 and SG293 clinical update · December 21",
           "https://www.sec.gov/Archives/edgar/data/1770121/000119312526504334/sana-20261221.htm"
+        ],
+        [
+          "Sana · clinical program and cash forecast via GlobeNewswire · December 21",
+          "https://rss.globenewswire.com/news-release/2026/12/21/3425119/0/en/sana-biotechnology-announces-fda-clearance-of-investigational-new-drug-application-for-sc451-a-hypoimmune-pancreatic-islet-cell-therapy-activation-of-first-clinical-site-initiation.html"
         ]
       ],
       "map": {
@@ -134,6 +915,138 @@
         "royalties": "Not applicable to the equity offering",
         "financing": "Approximately US$100M gross expected; registered direct offering signed, closing pending. Net proceeds and investor allocations undisclosed.",
         "rights": "Public equity financing; no product or territorial license disclosed"
+      }
+    },
+    {
+      "id": "jaguar-pipe",
+      "parties": "Jaguar Health × existing investor",
+      "event_date": "2026-12-21",
+      "transaction_type": "financing",
+      "status": "PIPE closed December 18 · announced December 21",
+      "amount": "Approximately US$2M gross",
+      "title": "Jaguar closes a private placement ahead of a planned filing for intestinal failure",
+      "terms": "Jaguar announced on December 21 that a long-standing investor bought 45,000 shares and pre-funded warrants covering up to 217,398 shares. The December 18 closing brought in about $2 million before expenses. The company listed working capital and general corporate purposes.",
+      "rationale": "Jaguar is preparing a possible mid-2027 US filing for oral crofelemer in microvillus inclusion disease, a rare cause of intestinal failure. It disclosed no dedicated budget for that filing.",
+      "competition": "Families rely on intravenous fluids and nutrition. An oral adjunct would matter if children safely needed less of that support. The financing grants no product rights and establishes no patent advantage.",
+      "risk": "The pediatric crossover study enrolled six participants. The registry lists weight-adjusted support volume as a secondary measure and posts no results. Company reports on longer treatment cannot by themselves establish a placebo-controlled effect.",
+      "watch": "Look for individual treatment and placebo periods, hydration and safety data, followed by confirmation of any filing.",
+      "anatomy": {
+        "target": "Crofelemer inhibits intestinal chloride channels, which can reduce fluid secretion. How much that changes the need for intravenous support is a separate question.",
+        "epitope": "The financing gives no binding-site details.",
+        "scaffold": "Crofelemer is a plant-derived mixture.",
+        "binder": "The active ingredient acts on channels without a separate antibody component.",
+        "format": "The investigational powder makes an oral solution. The approved tablet label describes a different formulation and indication."
+      },
+      "tools": {
+        "rfd4": "No protein design program is part of the placement.",
+        "md": "A channel model cannot establish a reduction in intravenous support.",
+        "rosalind": "A review could separate controlled study periods from the extension and trace each claim to a specific formulation."
+      },
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "Does the controlled comparison show a sustained drop in intravenous support with stable hydration?",
+        "capital_question": "Can available working capital carry the program to submission? The gross proceeds alone cannot answer that."
+      },
+      "references": [
+        [
+          "Jaguar · ACCESS Newswire issuer release via FinancialContent · December 21",
+          "https://markets.financialcontent.com/prnews.pre/article/accwirecq-2026-12-21-jaguar-health-announces-closing-of-private-placement-priced-at-42-premium-to-market-as-company-continues-focus-on-planned-2027-nda-filing"
+        ],
+        [
+          "Jaguar issuer release filed with the SEC · December 21",
+          "https://www.sec.gov/Archives/edgar/data/1585608/000119312526504423/d203590dex991.htm"
+        ],
+        [
+          "ClinicalTrials.gov · NCT06721871 · pediatric crossover study",
+          "https://clinicaltrials.gov/study/NCT06721871"
+        ],
+        [
+          "DailyMed · crofelemer tablet label · mechanism only",
+          "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=consumer&setid=45584fba-8081-4cd1-a21e-3ea8237f62ff"
+        ]
+      ],
+      "map": {
+        "asset": "Crofelemer oral solution",
+        "modality": "Botanical drug",
+        "targets": [
+          "Intestinal chloride channels"
+        ],
+        "stage": "Phase 2/3 pediatric study · filing planned"
+      },
+      "economics": {
+        "initial": "No asset purchase",
+        "contingent": "No asset milestones",
+        "royalties": "No licensing royalties",
+        "financing": "PIPE closed December 18, approximately US$2M gross, net proceeds undisclosed",
+        "rights": "Equity and warrants, no product rights transferred"
+      }
+    },
+    {
+      "id": "pheno-series-a",
+      "parties": "Pheno Therapeutics · LifeArc Ventures · Advent Life Sciences",
+      "event_date": "2026-12-09",
+      "transaction_type": "venture",
+      "status": "Series A first close · December 9 backfill",
+      "amount": "US$24M (£18M) first close",
+      "title": "Pheno funds two drugs that share one bet on myelin repair",
+      "terms": "This earlier financing surfaced in the overlap review. Pheno announced this first close on December 9. LifeArc Ventures and Advent Life Sciences participated. Pheno left the round open to additional investors. The $24 million and £18 million figures describe the same capital.",
+      "rationale": "The financing supports a Phase 1 study of PTD802 in healthy volunteers and earlier work on PTD939. Two compounds spread some drug-specific risk, but both depend on the same hypothesis about GPR17.",
+      "competition": "Current multiple sclerosis treatments can control inflammation. Pheno aims to repair damaged insulation around nerves. It reports UK patents on a crystal form of PTD802 and on PTD939 itself. Those claims differ in scope and do not establish market exclusivity.",
+      "risk": "A dose that healthy volunteers tolerate might still provide too little exposure in the central nervous system. Even adequate exposure would leave the effect on myelin and disability unresolved.",
+      "watch": "Look for the safety and exposure results of PTD802 before assuming it can reach useful levels in patients. There is no patient efficacy result in the financing announcement.",
+      "anatomy": {
+        "target": "Pheno aims to block GPR17 so cells that produce myelin can help restore insulation around damaged nerves.",
+        "epitope": "The release does not identify a binding pocket on the receptor.",
+        "scaffold": "PTD802 is an oral small molecule licensed from UCB.",
+        "binder": "Both candidates are GPR17 antagonists. The announcement supplies no direct comparison of binding or functional activity.",
+        "format": "An oral drug must reach the relevant tissue at a tolerated dose. A second molecule gives Pheno another chance to meet that constraint."
+      },
+      "tools": {
+        "rfd4": "The disclosed candidates are small molecules. Pheno reports no role for RFD4.",
+        "md": "A model of receptor binding cannot show whether myelin repairs in patients.",
+        "rosalind": "A review could distinguish patent claims, permission to start a trial and actual human results."
+      },
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "Can PTD802 reach a tolerable exposure that justifies a patient study?",
+        "capital_question": "Can the first close carry PTD802 through Phase 1 while paying for PTD939 to reach clinical readiness?"
+      },
+      "references": [
+        [
+          "Pheno · first close · December 9",
+          "https://phenotherapeutics.com/pheno-therapeutics-secures-24-million-in-series-a-first-close-to-advance-gpr17-antagonist-pipeline-for-the-treatment-of-neurological-disease/"
+        ],
+        [
+          "Pheno · reported UK patents GB2642355 and GB2700773 · November 18",
+          "https://phenotherapeutics.com/pheno-therapeutics-granted-two-key-patents-protecting-its-selective-gpr17-antagonist-pipeline-targeting-neurological-diseases/"
+        ],
+        [
+          "Pheno · PTD802 US trial clearance · June 22",
+          "https://phenotherapeutics.com/pheno-therapeutics-granted-fda-ind-clearance-for-lead-multiple-sclerosis-therapeutic-candidate-ptd802/"
+        ]
+      ],
+      "funding": {
+        "round": "Series A first close",
+        "lead_investors": "Undisclosed. LifeArc Ventures and Advent Life Sciences participated.",
+        "financing_status": "First close announced December 9, round open to additional investors",
+        "amount_raised": "US$24M (£18M) at first close",
+        "valuation": "Undisclosed",
+        "use_of_proceeds": "Complete PTD802 Phase 1 and support IND-enabling studies for PTD939"
+      },
+      "map": {
+        "asset": "PTD802 and PTD939",
+        "modality": "Small-molecule antagonists",
+        "targets": [
+          "GPR17"
+        ],
+        "stage": "PTD802 Phase 1 program · PTD939 preclinical"
+      },
+      "economics": {
+        "initial": "No acquisition or license payment in this round",
+        "contingent": "No transaction milestones disclosed",
+        "royalties": "No royalties disclosed for this financing",
+        "financing": "US$24M (£18M) first close, final round amount and valuation undisclosed",
+        "rights": "No new product rights announced. PTD802 already held under an exclusive worldwide UCB license."
       }
     }
   ],

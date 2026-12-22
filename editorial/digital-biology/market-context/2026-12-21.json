@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-21",
+  "coverage_from": "2026-12-21",
+  "through": "2026-12-22",
+  "summary": "Two announcements illustrate the distance between a formal decision and what happens next. EU authorization leaves national access open. A financing forecast still depends on closing and spending.",
+  "items": {
+    "pipeline": [
+      {
+        "source_id": "hansoh-eu",
+        "publisher": "Hansoh Pharmaceutical",
+        "date": "2026-12-22",
+        "evidence_type": "Regulatory disclosure",
+        "title": "The European Commission authorizes aumolertinib for two patient groups",
+        "summary": "Hansoh reported on December 22 that the European Commission granted approval on December 21. The monotherapy indication covers adults with advanced non-small cell lung cancer. First-line use requires an EGFR exon 19 deletion or exon 21 L858R substitution. The other indication covers EGFR T790M-positive disease. The filing gives no country-level reimbursement decisions or new survival comparison.",
+        "references": [
+          {
+            "label": "Hansoh · Hong Kong exchange filing",
+            "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1222/2026122200017.pdf"
+          }
+        ]
+      }
+    ],
+    "investment": [
+      {
+        "source_id": "sana-runway",
+        "publisher": "Sana Biotechnology",
+        "date": "2026-12-21",
+        "evidence_type": "Company forecast",
+        "title": "What a projected cash runway into 2028 buys Sana",
+        "summary": "Sana expects initial SG293 data in 2027 and has opened a US site for its separate SC451 study. If the offering closes as planned, the company expects to fund operations into 2028. Whether it reaches those clinical milestones within that window depends on enrollment and manufacturing costs. The company did not publish a budget by program.",
+        "references": [
+          {
+            "label": "Sana · clinical and financial update",
+            "url": "https://rss.globenewswire.com/news-release/2026/12/21/3425119/0/en/sana-biotechnology-announces-fda-clearance-of-investigational-new-drug-application-for-sc451-a-hypoimmune-pancreatic-islet-cell-therapy-activation-of-first-clinical-site-initiation.html"
+          }
+        ]
+      }
+    ]
+  },
+  "highlights": {}
+}
