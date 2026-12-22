@@ -9,6 +9,7 @@ from urllib.parse import urlsplit
 from deal_map_data import build_map_data
 from deal_map_view import render_map
 import deal_context
+import deal_essays
 
 BASE = "/digital-biology/deals/"
 ANATOMY = {"target": "Target & pathway", "epitope": "Epitope", "scaffold": "Scaffold",
@@ -152,7 +153,7 @@ def edition_navigation(day, editions):
 </nav>'''
 
 
-def brief(issue, previous, editions=None, funds=None, contexts=None, context_cutoff=None, frozen_context=None):
+def brief(issue, previous, editions=None, funds=None, contexts=None, context_cutoff=None, frozen_context=None, essays=()):
     rows = issue["cases"]
     items = "".join(f'''<li><a href="#{row['id']}"><span>{i:02d}</span>
 <div><strong>{esc(row["parties"])}</strong><small>{(esc(TRANSACTIONS[row['transaction_type']]) + ' · ') if row.get('transaction_type') else ''}{esc(row["status"])}</small></div></a></li>'''
@@ -175,14 +176,25 @@ def brief(issue, previous, editions=None, funds=None, contexts=None, context_cut
                     f'<div class="deal-lenses">{lenses}</div></section>')
     context = deal_context.render(contexts, context_cutoff or issue["date"], editions or [issue], frozen_context) if contexts else ""
     section_links = ('<nav class="deal-sections" aria-label="Deals research"><a href="#deal-map">Transactions &amp; comparison</a><a href="#pipeline">Pipeline evidence</a><a href="#investment">Investment context</a></nav>' if contexts else '')
-    return f'''<header class="deal-mast">
+    archive = edition_navigation(issue["date"], editions or [issue])
+    if essays:
+        mast = f'''<header class="deal-mast deals-front">
+<div class="deals-title"><h1>Biopharma deals</h1><div class="deal-dateline">
+<span>{cadence}</span> {time_label(issue["date"])} · {checked}{cutoff:%H:%M} Shanghai</div></div>
+<h2>{esc(issue["headline"])}</h2><p>{esc(issue["summary"])}</p>
+{deal_essays.listing(essays, len(rows))}
+{archive}</header>'''
+        collection_note += f'<p class="scope">{scope}</p>'
+    else:
+        mast = f'''<header class="deal-mast">
 <div class="deal-dateline"><span>{cadence}</span> {time_label(issue["date"])} · {checked}{cutoff:%H:%M} Shanghai</div>
 <h1>{esc(issue["headline"])}</h1><p>{esc(issue["summary"])}</p>
-{edition_navigation(issue["date"], editions or [issue])}
+{archive}
 {section_links}
 <a class="deal-framework-link" href="{BASE}framework/">How we analyze deals →</a>
 <p class="scope">{scope}</p>
-</header>
+</header>'''
+    return f'''{mast}
 {render_map(build_map_data(issue, funds))}
 {coverage}
 <div class="deal-layout" id="deal-list" tabindex="-1">
@@ -202,7 +214,7 @@ A research environment such as <a href="https://developers.openai.com/blog/rosal
 {context}'''
 
 
-def publish(editions, site, doc, save):
+def publish(editions, site, doc, save, essays=()):
     catalog_path = Path(__file__).resolve().parents[1] / "editorial/digital-biology/deal-funds.json"
     funds = json.loads(catalog_path.read_text())["funds"] if catalog_path.exists() else None
     context_folder = catalog_path.parent / "market-context"
@@ -219,7 +231,7 @@ def publish(editions, site, doc, save):
         if i == 0:
             # Current context can advance on a quiet transaction day. Dated briefs remain historical snapshots.
             latest_cutoff = max([issue["date"], *[row["through"] for row in contexts]])
-            latest_content = brief(issue, previous, editions, funds, contexts, latest_cutoff)
-            save(site / "deals/index.html", doc(issue["headline"] + " · Daily BD & VC deals", issue["summary"], BASE, latest_content, section="deals"))
+            latest_content = brief(issue, previous, editions, funds, contexts, latest_cutoff, essays=essays)
+            save(site / "deals/index.html", doc("Biopharma deals · Daily BD & VC deals" if essays else issue["headline"] + " · Daily BD & VC deals", issue["summary"], BASE, latest_content, section="deals"))
     if contexts:
         deal_context.publish(contexts, site, doc, save, editions)

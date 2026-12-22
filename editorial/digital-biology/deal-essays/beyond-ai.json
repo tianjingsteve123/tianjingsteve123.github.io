@@ -1,0 +1,145 @@
+{
+  "category": "clinical",
+  "date": "2026-12-22",
+  "source_title": "What Matters Beyond AI",
+  "topic": "Clinical evidence",
+  "title": "What AI can miss in a trial readout",
+  "summary": "A stroke trial, a remission rate and a hair count show how much a deal can turn on who was measured.",
+  "lead": "One of the most interesting numbers in Absci’s hair loss study was 2. That was the number of placebo participants behind a comparison that made the headlines. It is the sort of detail I want on the first page of an investment memo.",
+  "sections": [
+    {
+      "id": "stroke",
+      "nav": "Milvexian and stroke",
+      "title": "How much of a failed trial can a buyer explain?",
+      "paragraphs": [
+        "On December 14, Johnson & Johnson reported that milvexian, taken twice daily at 25 mg alongside antiplatelet therapy, failed to show superiority over placebo in preventing recurrent stroke. The company reported a numerical reduction but gave no effect estimate or confidence interval in the announcement.",
+        "There is a reason to keep studying factor XIa. In the separate OCEANIC-STROKE trial, ischemic stroke occurred in 6.2% of patients on asundexian and 8.4% on placebo. The cause-specific hazard ratio was 0.74, with a 95% confidence interval of 0.65 to 0.84. That is evidence for one drug in one setting. The trials never randomized patients between the two drugs.",
+        "The tempting explanation is that milvexian exposure was too low. The frequently cited 92% trough and 94% peak inhibition figures for asundexian came from PACIFIC-AF, an atrial fibrillation study. Milvexian’s earlier stroke study found no significant dose response on a different composite endpoint. Neither an enzyme assay nor a longer clotting time tells us how many strokes or major bleeds to expect.",
+        "Bristol Myers Squibb and Janssen split global development costs equally. Before assigning value to a rescue plan, I would ask for the exposure data alongside recurrent strokes and bleeding, with uncertainty for each group. A new study would also need a budget and agreement on who would fund it."
+      ],
+      "references": [
+        [
+          "J&J · LIBREXIA Stroke",
+          "https://www.jnj.com/media-center/press-releases/update-on-librexia-stroke-trial"
+        ],
+        [
+          "OCEANIC-STROKE",
+          "https://pubmed.ncbi.nlm.nih.gov/41985132/"
+        ],
+        [
+          "PACIFIC-AF",
+          "https://pubmed.ncbi.nlm.nih.gov/35385695/"
+        ],
+        [
+          "AXIOMATIC-SSP",
+          "https://pubmed.ncbi.nlm.nih.gov/38101902/"
+        ],
+        [
+          "BMS · alliance terms",
+          "https://www.sec.gov/Archives/edgar/data/14272/000001427226000004/R10.htm"
+        ]
+      ]
+    },
+    {
+      "id": "remission",
+      "nav": "Tulisokibart and remission",
+      "title": "Who counts at week 52?",
+      "paragraphs": [
+        "Merck paid about $10.8 billion in equity value for Prometheus Biosciences in 2023. The purchase included tulisokibart, an antibody against TL1A. A superficial comparison of its ulcerative colitis results with another drug’s maintenance results could make that purchase look worse than the data warrant.",
+        "In ATLAS-UC Study 1, patients kept their original assignment whether or not they had responded by week 12. The risankizumab trial COMMAND started a new clock when responders entered maintenance. Its placebo arm therefore included people who had already responded to active treatment. A patient deciding whether to start a drug and one deciding whether to stay on it are asking different questions.",
+        "Imagine 100 people start treatment. Sixty respond early and 40% of those responders are in remission later. That accounts for 24 people. If four of the other 40 enter remission later, the total becomes 28. Multiplying the two rates captures only the first 24. These are illustrative counts. A separate risankizumab study documents delayed responses.",
+        "A buyer still needs to know which patients would switch. I would look for durable, steroid-free remission in comparable patients with prior treatment failures, measured from the same starting date. These two percentages alone cannot establish a winner or equivalence."
+      ],
+      "table": {
+        "caption": "Clinical remission in ulcerative colitis",
+        "head": [
+          "Trial and group",
+          "Active",
+          "Control"
+        ],
+        "rows": [
+          [
+            "ATLAS-UC · high then low",
+            "24.1% (187)",
+            "7.5% (186)"
+          ],
+          [
+            "COMMAND · 180 mg",
+            "40.2% (179)",
+            "25.1% (183)"
+          ]
+        ],
+        "note": "Numbers in parentheses are group sizes. ATLAS-UC counts 52 weeks from initial randomization. COMMAND counts 52 weeks from maintenance randomization among induction responders. Each row shows one regimen and its own control."
+      },
+      "references": [
+        [
+          "Merck · Prometheus acquisition",
+          "https://www.merck.com/news/merck-completes-acquisition-of-prometheus-biosciences-inc/"
+        ],
+        [
+          "Merck · ATLAS-UC, Dec 15",
+          "https://www.merck.com/news/mercks-tulisokibart-met-primary-and-ranked-secondary-endpoints-in-phase-3-atlas-uc-induction-and-maintenance-study-in-patients-with-moderately-to-severely-active-ulcerative-colitis-uc/"
+        ],
+        [
+          "ATLAS-UC registry",
+          "https://clinicaltrials.gov/study/NCT06052059"
+        ],
+        [
+          "COMMAND · JAMA",
+          "https://pubmed.ncbi.nlm.nih.gov/39037800/"
+        ],
+        [
+          "Delayed response",
+          "https://pubmed.ncbi.nlm.nih.gov/40953785/"
+        ]
+      ]
+    },
+    {
+      "id": "hair-count",
+      "nav": "ABS-201 and uncertainty",
+      "title": "How much weight can two placebo observations carry?",
+      "paragraphs": [
+        "On December 15, Absci reported interim results for ABS-201, an antibody targeting the prolactin receptor, in pattern hair loss. The company highlighted a difference of 30.6 non-vellus hairs per square centimeter. Slide 18 lets us reconstruct it.",
+        "The two day-176 placebo changes were −4 and +1. Their mean was −1.5. Subtracting it from +29.1 gives +30.6. At day 134 the difference went the other way. The people contributing at the two visits may differ. A line between the means cannot tell us how any one person’s hair changed.",
+        "The group size also changed at 600 mg. The mean moved from −2.0 at day 92 with 24 observations to +19.0 at day 134 with two. The plot shows no confidence intervals around those means. A dose ranking would be premature.",
+        "Safety and tolerability are primary endpoints. Hair counts are secondary. I would want to see the distribution of individual changes, how many people reached each visit, and whether patients can see and value the difference. For a treatment people might use for years, discontinuations and adverse events could change the commercial case even if the counts hold up."
+      ],
+      "table": {
+        "caption": "Mean change in non-vellus hairs per cm²",
+        "head": [
+          "Visit",
+          "300 mg",
+          "Pooled placebo"
+        ],
+        "rows": [
+          [
+            "Day 134",
+            "+7.2 (26)",
+            "+9.4 (13)"
+          ],
+          [
+            "Day 176",
+            "+29.1 (7)",
+            "−1.5 (2)"
+          ]
+        ],
+        "note": "Parentheses show the number assessed at each visit. The interim report does not establish why the counts differ between visits."
+      },
+      "references": [
+        [
+          "Absci · interim release",
+          "https://www.sec.gov/Archives/edgar/data/1672688/000167268826000156/exhibit991-26x12x15pr.htm"
+        ],
+        [
+          "Slide 18 · visit counts",
+          "https://www.sec.gov/Archives/edgar/data/1672688/000167268826000156/finalabsciheadlineinteri018.jpg"
+        ],
+        [
+          "HEADLINE · trial registry",
+          "https://clinicaltrials.gov/study/NCT07317544"
+        ]
+      ]
+    }
+  ],
+  "decision": "If AI makes it cheaper to propose another molecule, I expect the harder decisions to move closer to the patient. I would ask an investigator who would actually switch treatments, a trial team how it would measure that difference, and the finance team whether the company can afford to wait for the answer. For these three assets, I would tie the next payment to clinical evidence on bleeding and stroke, sustained remission, or visible regrowth with acceptable tolerability. Each requires a different kind of proof."
+}

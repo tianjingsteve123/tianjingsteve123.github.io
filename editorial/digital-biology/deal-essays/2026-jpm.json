@@ -1,0 +1,192 @@
+{
+  "category": "investment",
+  "date": "2026-12-22",
+  "source_title": "2026 JPM Takeaways",
+  "topic": "J.P. Morgan Healthcare Conference · January to December",
+  "title": "Which JPM predictions held up?",
+  "summary": "What a faster FDA review, cheaper alternatives and Chinese licensing deals changed for the next company in line.",
+  "lead": "One question from January’s J.P. Morgan Healthcare Conference still shapes how I read a licensing deal. How long will a drug have the market to itself? A faster FDA decision can bring a launch forward. A new competitor, a cheaper biologic or an insurer’s coverage rule can change how much that lead is worth.",
+  "sections": [
+    {
+      "id": "voucher",
+      "nav": "FDA review",
+      "title": "What does a faster review buy?",
+      "paragraphs": [
+        "The January thesis was that a faster review could force later entrants to rethink the comparator in a pivotal trial. Daraxonrasib gives us a real case. On August 26 the FDA approved it for metastatic pancreatic cancer about six and a half months ahead of its goal date. The application used the Commissioner’s National Priority Voucher pilot, Real-Time Oncology Review and Project Orbis.",
+        "The voucher pilot targets roughly one to two months for application review after preparatory work. The FDA can extend that period. Time saved against a goal date cannot tell us how much the voucher alone contributed. The agency still required evidence of benefit.",
+        "A competitor designing its next study should ask when physicians will start offering the new drug to eligible patients. That could change enrollment and the relevance of a chemotherapy control. There is no automatic rule that the next entrant must run a head-to-head trial."
+      ],
+      "references": [
+        [
+          "FDA · voucher pilot FAQ",
+          "https://www.fda.gov/news-events/press-announcements/faqs-commissioners-national-priority-voucher-pilot-program"
+        ],
+        [
+          "FDA · daraxonrasib decision",
+          "https://www.fda.gov/drugs/cancer-approvals/fda-approves-daraxonrasib-metastatic-pancreatic-adenocarcinoma"
+        ]
+      ]
+    },
+    {
+      "id": "access",
+      "nav": "Biosimilars and coverage",
+      "title": "Where could a cheaper biologic change the price?",
+      "paragraphs": [
+        "The FDA approved Yesafili and Opuviz as interchangeable biosimilars to Eylea in 2024. That gives a buyer two concrete alternatives to investigate. Their approval alone tells us little about which product an insurer favors, what a clinic pays or whether a patient switches.",
+        "Under Medicare Advantage, plans may apply step therapy to new administrations of Part B drugs subject to safeguards. The rule includes a lookback of at least 365 days, notice and review by a pharmacy and therapeutics committee. It leaves real choices to plans. Applying that assumption to every existing patient or every US prescription would overstate the exposure.",
+        "For a longer-acting competitor I would model two scenarios. In one, avoided visits save the payer enough to offset a premium. In the other, the plan asks patients to try the cheaper drug first. The numbers that distinguish them are the net cost per treated year, actual visit frequency and the proportion of patients who can start on the new drug."
+      ],
+      "references": [
+        [
+          "FDA · Eylea biosimilars",
+          "https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-first-interchangeable-biosimilars-eylea-treat-macular-degeneration-and-other-eye"
+        ],
+        [
+          "Medicare Advantage · 42 CFR 422.136",
+          "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-422/subpart-C/section-422.136"
+        ],
+        [
+          "CMS · scope of step therapy",
+          "https://www.cms.gov/newsroom/fact-sheets/medicare-advantage-and-part-d-drug-pricing-final-rule-cms-4180-f"
+        ]
+      ]
+    },
+    {
+      "id": "china",
+      "nav": "China-origin licenses",
+      "title": "What did Summit buy from Akeso?",
+      "paragraphs": [
+        "The original 2022 agreement for ivonescimab covered the US, Canada, Europe and Japan. The widely quoted $5 billion combined $500 million upfront with up to $4.5 billion in regulatory and commercial milestones. Akeso also stood to receive royalties. Subsequent amendments expanded the territory.",
+        "In 2026 the same molecule produced two very different pieces of news. The US application following EGFR inhibitor treatment received a complete response letter. The global HARMONi-3 squamous cohort showed four extra months of median progression-free survival against pembrolizumab, each given with chemotherapy. The first decision concerns a different treatment setting. The second still needs mature overall survival data.",
+        "A larger pool of potential sellers can improve a buyer’s bargaining position. This one license cannot establish how much prices fell or whether a country has a durable lead in oncology. I would compare the rights, development stage and remaining trial costs at signing across competing offers. Only then would I compare upfront prices."
+      ],
+      "references": [
+        [
+          "Summit · 2022 license",
+          "https://www.sec.gov/Archives/edgar/data/1599298/000159929822000136/smmt-20221205.htm"
+        ],
+        [
+          "Summit · amendments",
+          "https://www.sec.gov/Archives/edgar/data/1599298/000159929826000068/smmt-20260630.htm"
+        ],
+        [
+          "HARMONi · regulatory letter",
+          "https://www.sec.gov/Archives/edgar/data/1599298/000159929826000092/ivonescimabcrlscenariopr.htm"
+        ],
+        [
+          "HARMONi-3 · squamous cohort",
+          "https://www.sec.gov/Archives/edgar/data/1599298/000159929826000097/a2026_prx1130xharmoni-3s.htm"
+        ]
+      ]
+    },
+    {
+      "id": "recruitment",
+      "nav": "Recruitment and APOL1",
+      "title": "How much time would a second team need to catch up?",
+      "paragraphs": [
+        "Consider APOL1-mediated kidney disease. Vertex and Maze describe eligibility using specific high-risk genotypes and clinical criteria. A passport or a racial category cannot substitute for a test result. Country-level population counts tell a buyer very little about the number of eligible patients at an individual site.",
+        "Vertex’s AMPLITUDE trial illustrates a second constraint. A 48-week urine protein measure and a longer assessment of kidney function answer different questions. The final analysis of the kidney function slope requires at least two years of data. A faster start does little to shorten that observation period.",
+        "I would ask each site for the number screened, the reasons people were excluded, how many accepted randomization and how many stayed through follow-up. Those figures can reveal a real advantage. They can also undo an assumption that another team could never catch up."
+      ],
+      "references": [
+        [
+          "Vertex · AMPLITUDE",
+          "https://clinicaltrials.gov/study/NCT05312879"
+        ],
+        [
+          "Vertex · AMPLIFIED",
+          "https://clinicaltrials.gov/study/NCT06794996"
+        ],
+        [
+          "Maze · MZE829",
+          "https://clinicaltrials.gov/study/NCT06830629"
+        ]
+      ]
+    },
+    {
+      "id": "companies",
+      "nav": "Kymera, Ionis and Liquidia",
+      "title": "Which part of the business already works?",
+      "paragraphs": [
+        "Kymera reported that 62% of participants on the middle dose of oral STAT6 degrader KT-621 reached EASI-75 at week 16, versus 22% on placebo. That means a reduction of at least 75% on an eczema severity scale. BROADEN2 had no dupilumab arm. To estimate the value of an oral option, I would want to know who switches, who stays and at what net price.",
+        "Ionis reported $68 million in third-quarter worldwide WAINUA sales and $7 million in royalties to Ionis. Those figures belong to the existing neuropathy business. In cardiomyopathy, CARDIO-TTRansform missed its primary endpoint of cardiovascular death and recurrent cardiovascular events. The rate ratio was 0.89 with a 95% confidence interval of 0.73 to 1.09. A forecast needs separate assumptions for the two indications.",
+        "Liquidia reported $222.7 million in third-quarter YUTREPIA net sales. Its October settlement preserved commercial activity in pulmonary arterial hypertension while ending promotion for pulmonary hypertension associated with interstitial lung disease. A past quarter’s sales cannot tell us how much demand remains within the narrower promotional scope."
+      ],
+      "references": [
+        [
+          "Kymera · BROADEN2",
+          "https://investors.kymeratx.com/news-releases/news-release-details/kymera-therapeutics-announces-positive-results-broaden2-phase-2b"
+        ],
+        [
+          "Ionis · third quarter",
+          "https://ir.ionis.com/node/35201"
+        ],
+        [
+          "CARDIO-TTRansform",
+          "https://pubmed.ncbi.nlm.nih.gov/42663301/"
+        ],
+        [
+          "Liquidia · net sales",
+          "https://www.liquidia.com/news-releases/news-release-details/liquidia-corporation-reports-third-quarter-2026-financial"
+        ],
+        [
+          "Liquidia · settlement",
+          "https://liquidia.com/news-releases/news-release-details/liquidia-announces-global-settlement-resolving-all-pending"
+        ]
+      ]
+    },
+    {
+      "id": "disclosures",
+      "nav": "Biohaven and Edgewise",
+      "title": "Who carries the risk after the deal closes?",
+      "paragraphs": [
+        "Biohaven’s January update singled out a reduction of more than 60% in urine protein in the second patient treated with BHV-1400. A later report described a roughly 70% mean decline in a different measure, galactose-deficient IgA1, by the first month. The two numbers cannot form a trend. I would look for the full distribution of proteinuria changes and controlled evidence that kidney function holds up over time.",
+        "In July, Servier bought Edgewise’s muscular dystrophy business for $1.55 billion upfront, including escrow, with up to $1.1 billion contingent. In November, Servier reported that sevasemten failed to show a statistically significant benefit on ambulatory function in GRAND CANYON in Becker muscular dystrophy.",
+        "The buyer had already committed most of the maximum consideration when the result arrived. The seller retained exposure through the contingent payments. Revaluing the deal requires checking which events trigger those payments and what else the buyer acquired. A single missed endpoint does not put a price on the rest of the portfolio."
+      ],
+      "references": [
+        [
+          "Biohaven · January disclosure",
+          "https://ir.biohaven.com/news-releases/news-release-details/biohaven-highlights-portfolio-progress-positive-early-patient"
+        ],
+        [
+          "Biohaven · October filing",
+          "https://www.sec.gov/Archives/edgar/data/1935979/000193597926000092/bhvn-20260930.htm"
+        ],
+        [
+          "Servier · purchase terms",
+          "https://servier.com/en/newsroom/acquisition-edgewise-therapeuticsmuscular-dystrophy-business/"
+        ],
+        [
+          "Edgewise · SEC filing",
+          "https://www.sec.gov/Archives/edgar/data/1710072/000110465926122653/ewtx-20260930x10q.htm"
+        ],
+        [
+          "Servier · GRAND CANYON",
+          "https://servier.com/en/newsroom/topline-pivotal-results-sevasemten-becker/"
+        ]
+      ]
+    },
+    {
+      "id": "psychiatry",
+      "nav": "Definium and clinic capacity",
+      "title": "How many people can a clinic treat in a day?",
+      "paragraphs": [
+        "Definium reported that DT120 reduced anxiety scores by 5.4 points more than placebo in Voyage and 5.1 points more in Panorama at week 12. In Emerge, the company reported an 8.1-point difference on a separate depression scale at week six. Those scales measure different symptoms, so the numbers cannot rank the indications.",
+        "In Panorama’s primary active arm, 68% reported illusions and 37% reported nausea on the dosing day. The study required at least eight hours of observation. Infrequent administration can still occupy a room and staff for most of a working day. Those were trial conditions. Any future label, reimbursement and real-world capacity remain open questions.",
+        "The strongest evidence against a capacity constraint would be durable benefit with limited repeat visits and a workable staffing model. I would look for those data before projecting how many patients a clinic could serve in a year."
+      ],
+      "references": [
+        [
+          "Definium · third-quarter filing",
+          "https://ir.definiumtx.com/sec-filings/all-sec-filings/content/0001193125-26-453626/dftx-20260930.htm"
+        ],
+        [
+          "Panorama · trial conditions",
+          "https://ir.definiumtx.com/news-events/press-releases/detail/251/definium-therapeutics-announces-positive-topline-results-from-phase-3-panorama-study-of-dt120-odt-in-generalized-anxiety-disorder"
+        ]
+      ]
+    }
+  ],
+  "decision": "Before the next conference, I would write down the comparator a competing trial will need, the number of eligible patients a site can enroll and the share of prescriptions a payer is likely to cover. Then I would give each assumption a date and name the disclosure that could prove it wrong. That creates a record of judgment a year of confident presentations cannot provide."
+}

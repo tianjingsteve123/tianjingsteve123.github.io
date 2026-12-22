@@ -1,0 +1,77 @@
+.deals-front{padding-bottom:0}
+.deals-front .deals-title{display:flex;align-items:baseline;justify-content:space-between;gap:.25rem 1.4rem;flex-wrap:wrap;padding-bottom:.8rem;border-bottom:1px solid var(--ink)}
+.deals-title h1{margin:0}
+.deals-front>h2{font:500 clamp(1.45rem,2.45vw,2.05rem)/1.2 var(--serif);letter-spacing:-.025em;margin:1.25rem 0 .65rem}
+.deals-front>p{font-size:1rem;max-width:92ch}
+.deals-front .deal-archive{display:flex;gap:.5rem 1.6rem;align-items:center;flex-wrap:wrap;padding:.95rem 0;background:none;border:0;margin:0}
+.deals-front .edition-adjacent,.deals-front .edition-dates{margin:0}
+.deals-front .edition-dates[open]{width:100%}
+.deals-front .edition-adjacent [aria-disabled],.deals-front .edition-adjacent a:first-child{display:none}
+.essay-shelf{display:grid;grid-template-columns:.8fr 1fr 1fr;gap:1.6rem;margin-top:1.4rem;border-block:1px solid var(--rule);padding:1.12rem 0;overflow-wrap:anywhere}
+.essay-shelf>div{display:flex;flex-direction:column;min-width:0}
+.essay-shelf>div+div{padding-left:1.6rem;border-left:1px solid var(--rule)}
+.essay-shelf h3,.deal-essay .essay-topic,.essay-layout nav strong,.essay-body .essay-status{font:600 .76rem/1.55 var(--mono);color:var(--leaf);letter-spacing:.06em;text-transform:uppercase;margin-bottom:.35rem}
+.essay-shelf ul{list-style:none;margin:0;padding:0}
+.essay-shelf a{display:flex;align-items:center;min-height:2.5rem;padding:.33rem 0;color:var(--ink);font-weight:540;line-height:1.4;text-decoration:none}
+.essay-shelf a.essay-context{font-size:.9rem;color:var(--leaf);margin-top:auto;padding-bottom:0}
+.essay-shelf a:is(:focus-visible,:hover){text-decoration:underline;text-underline-offset:.2em;color:var(--leaf)}
+.essay-layout nav.long-index{position:static}
+.essay-layout nav strong:not(:first-child){margin-top:1.2rem}
+.essay-body .essay-status{margin:.8rem 0 .1rem;letter-spacing:.03em}
+.deal-essay{max-width:65rem;margin:0 auto 2.2rem;overflow-wrap:anywhere}
+.deal-essay header>a,.essay-body>a{display:inline-flex;font-size:.94rem;min-height:44px;align-items:center}
+.deal-essay header{border-bottom:1px solid var(--ink);padding-bottom:1.7rem}
+.deal-essay .essay-topic{margin:1.15rem 0 .7rem}
+.deal-essay h1{max-width:25ch;text-wrap:balance;font-size:clamp(2.28rem,5.2vw,4.4rem)}
+.deal-essay .essay-lead{font:400 clamp(1.15rem,2.1vw,1.5rem)/1.46 var(--serif);max-width:63ch;color:#35544d;margin-top:1.15rem}
+.essay-layout{display:grid;grid-template-columns:minmax(12rem,1fr) minmax(0,3fr);gap:clamp(1.5rem,5vw,4.2rem);padding-top:2rem}
+.essay-layout nav{align-self:start;position:sticky;top:1rem;display:grid}
+.essay-layout nav a{display:flex;align-items:center;min-height:44px;padding:.64rem 0;border-bottom:1px solid var(--rule);font-size:.9rem;line-height:1.35;text-decoration:none}
+.essay-layout nav a:hover{text-decoration:underline}
+.essay-body{max-width:44rem;min-width:0}
+.essay-body section{padding-bottom:1.75rem;border-bottom:1px solid var(--rule)}
+.essay-body section+section{margin-top:1.7rem}
+.essay-body h2{font:500 clamp(1.65rem,3vw,2.22rem)/1.14 var(--serif);letter-spacing:-.025em;text-wrap:balance}
+.essay-body p{font-size:1.055rem;line-height:1.72;margin-top:.95rem}
+.essay-body table{width:100%;table-layout:fixed;margin:1.45rem 0 .2rem;border-collapse:collapse;font-size:.95rem;font-variant-numeric:tabular-nums}
+.essay-body caption{font-weight:620;color:var(--leaf);text-align:left;margin-bottom:.55rem}
+.essay-body th,.essay-body td{text-align:right;vertical-align:middle;line-height:1.42;padding:.68rem .5rem;border-bottom:1px solid var(--rule)}
+.essay-body th:first-child{width:39%;text-align:left}
+.essay-body thead th{border-top:1px solid var(--ink);background:#eaf3ee;font-weight:620}
+.essay-body tbody th{font-weight:500}
+.essay-body .essay-note,.essay-body .essay-credit{color:var(--sub);font-size:.873rem;line-height:1.55;margin:.56rem 0 1.2rem}
+.essay-body .essay-credit{margin:1.25rem 0 .5rem}
+.essay-body .essay-math{background:#eaf3ee;border-left:3px solid #277560;padding:1rem 1.15rem;font:500 1.17rem/1.55 var(--serif)}
+.essay-refs{display:flex;flex-wrap:wrap;column-gap:1.15rem;margin-top:.75rem;font-size:.875rem;line-height:1.42}
+.essay-refs a{display:inline-flex;align-items:center;padding:.47rem 0;min-height:2.35rem}
+.essay-body #decision{border-bottom:1px solid var(--ink)}
+@media(max-width:54rem){
+.essay-layout{grid-template-columns:minmax(0,1fr);gap:.6rem}
+.essay-shelf{gap:1rem}
+.essay-shelf>div+div{padding-left:1rem}
+.essay-shelf a{font-size:.95rem;min-height:44px}
+.essay-layout nav strong{width:100%;grid-column:1/-1}
+.essay-layout{padding-top:.7rem;gap:1.5rem}
+.essay-layout nav{position:static;display:flex;flex-wrap:wrap;column-gap:1.25rem}
+.essay-layout nav a{border-bottom:none;text-decoration:underline;padding:.45rem 0}
+.essay-refs a{min-height:44px}
+}
+@media(max-width:39rem){
+ .essay-shelf{grid-template-columns:minmax(0,1fr);gap:.8rem}
+.essay-shelf>div+div{padding:1rem 0 0;border-left:0;border-top:1px solid var(--rule)}
+.deals-title .deal-dateline{margin-top:.6rem;font-size:.84rem}
+.essay-shelf a.essay-context{padding:.25rem 0}
+.essay-body table{font-size:.87rem}
+.essay-body th,.essay-body td{padding:.58rem .28rem}
+.essay-body th:first-child{width:34%}
+.essay-body p{font-size:1rem}
+.essay-layout nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1rem}
+.essay-layout nav a{border-bottom:1px solid var(--rule);font-size:.85rem;text-decoration:none}
+}
+@media print{.essay-layout{display:block}.essay-layout nav,.deal-essay header>a,.essay-body>a{display:none}.essay-body table{break-inside:avoid}}
+
+.essay-layout nav.long-index a{flex-direction:column;align-items:flex-start;justify-content:center;font-weight:600;overflow-wrap:anywhere}
+.essay-layout nav a small{font-size:.78rem;color:var(--sub);font-weight:400;line-height:1.35;margin-top:.14rem}
+.essay-body>.essay-note:first-child{margin-top:0;border-left:2px solid var(--rule);padding-left:.95rem}
+@media(min-width:54.01rem) and (max-height:34rem){.essay-layout nav{position:static}}
+@media(max-width:54rem){.essay-layout nav.long-index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1rem}}

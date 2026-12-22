@@ -8,6 +8,7 @@ from urllib.parse import urlsplit
 
 import biology_deals
 import deal_framework
+import deal_essays
 import technology_watch
 from illustrated_course import chapter_image, gallery_styles
 
@@ -176,9 +177,14 @@ def doc(title, desc, canonical, body, section="weekly"):
           "weekly": ["weekly.js"], "deals": ["deals-archive.js"]}[section]
     if canonical == deal_framework.BASE:
         css = [*css, "deal-framework.css"]
+    elif canonical.startswith(deal_essays.BASE):
+        css = ["weekly.css", "deal-essays.css"]
+        js = []
     elif section == "deals":
         css = [*css, "deal-map.css", "deal-context.css"]
         js = [*js, "deal-map.js", "deal-context.js"]
+        if canonical == biology_deals.BASE:
+            css.append("deal-essays.css")
     elif section == "weekly":
         css = [*css, "technology-watch.css"]
         js = [*js, "technology-watch.js"]
@@ -372,7 +378,9 @@ def main():
         raise ValueError("Missing weekly edition")
     validate(catalog, issues)
     daily = biology_deals.load_deals(DATA / "deals")
-    biology_deals.publish(daily, SITE, doc, save)
+    essays = deal_essays.load(DATA / "deal-essays")
+    biology_deals.publish(daily, SITE, doc, save, essays=essays)
+    deal_essays.publish(essays, SITE, doc, save)
     deal_framework.publish(DATA, SITE, doc, save)
     save(SITE/"courses/index.html", courses())
     for i, issue in enumerate(issues):

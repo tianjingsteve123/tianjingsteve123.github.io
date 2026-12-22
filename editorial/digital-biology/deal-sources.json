@@ -91,5 +91,48 @@
     "access": "Record full, partial, metadata-only, blocked or failed per source. Do not bypass subscriptions or treat snippets as independently read reporting. Use an accessible primary disclosure and expose remaining gaps.",
     "deduplication": "Normalize company and asset aliases; join parties, asset/round, rights, stage and original URL. A syndicated press release is the same source as its issuer.",
     "coverage": "Search BD/M&A and VC separately and include material non-antibody/TechBio events. Six publications are a monitoring set, not evidence of exhaustive global coverage."
-  }
+  },
+  "commentary": [
+    {
+      "id": "waveandparticle",
+      "name": "WaveAndParticle",
+      "channel": "WeChat Official Account",
+      "account_biz": "MzI0MzAwODI2Mg==",
+      "url": "https://bydrug.pharmcube.com/news/summary/source/WaveAndParticle",
+      "role": "Find and independently examine each essay. This secondary index is incomplete. Check WeChat originals, accessible public copies and new reader-supplied articles. Verify clinical, regulatory and deal claims separately.",
+      "checked": "2026-12-22",
+      "pending": [
+        {
+          "index_date": "2026-10-31",
+          "title": "COINS，ESMO及其他",
+          "url": "https://mp.weixin.qq.com/s?__biz=MzI0MzAwODI2Mg==&mid=2649047127&idx=1&sn=f25a26f5d6741ecdf0b96dec98c3a24c",
+          "access": "excerpt-only"
+        },
+        {
+          "index_date": "2026-09-29",
+          "title": "AI如何影响制药",
+          "url": "https://mp.weixin.qq.com/s?__biz=MzI0MzAwODI2Mg==&mid=2649047098&idx=1&sn=5166c6ba2979f8b800dd645c2805d278",
+          "access": "excerpt-only"
+        },
+        {
+          "index_date": "2026-08-18",
+          "title": "港股biotech向何处去？",
+          "url": "https://mp.weixin.qq.com/s?__biz=MzI0MzAwODI2Mg==&mid=2649047017&idx=1&sn=6477f28f2dc8b42cf1003762929690f1",
+          "access": "excerpt-only"
+        },
+        {
+          "index_date": "2026-08-04",
+          "title": "BMS和AZ？",
+          "url": "https://mp.weixin.qq.com/s?__biz=MzI0MzAwODI2Mg==&mid=2649047007&idx=1&sn=54662b683334ea9272ad6734889acafb",
+          "access": "excerpt-only"
+        },
+        {
+          "index_date": "2026-07-11",
+          "title": "MA的规律-从Apogee的收购说起",
+          "url": "https://mp.weixin.qq.com/s?__biz=MzI0MzAwODI2Mg==&mid=2649046990&idx=1&sn=3ac6a1ac23979689262a16261fccf49c",
+          "access": "excerpt-only"
+        }
+      ]
+    }
+  ]
 }

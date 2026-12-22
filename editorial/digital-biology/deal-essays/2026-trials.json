@@ -1,0 +1,366 @@
+{
+  "date": "2026-12-22",
+  "source_title": "Which clinical trials should we watch in 2026?",
+  "source_url": "https://xueqiu.com/2823127513/370530991/392365331",
+  "publisher": "WaveAndParticle, as attributed in a January 13 repost",
+  "category": "clinical",
+  "topic": "Year in review",
+  "title": "Which trials changed the outlook in 2026?",
+  "summary": "A year-end review of the survival data, setbacks and outstanding questions behind a 2026 clinical watchlist.",
+  "lead": "I would start with three trials. RASolute 302 changed the treatment options for pancreatic cancer. HARMONi-3 put a new lung cancer combination up against a strong comparator. Lp(a)HORIZON showed how far a blood test can move while the risk that matters to patients barely changes.",
+  "sections": [
+    {
+      "id": "rasolute-302",
+      "nav": "RASolute 302",
+      "title": "A survival gain changes the benchmark in pancreatic cancer",
+      "paragraphs": [
+        "Revolution Medicines’ RASolute 302 enrolled 500 patients whose metastatic pancreatic adenocarcinoma had progressed after one line of systemic therapy. In the full study population, median overall survival was 13.2 months with daraxonrasib versus 6.7 months with chemotherapy (hazard ratio 0.40, 95% confidence interval 0.30–0.53). Median progression-free survival was 7.2 versus 3.6 months.",
+        "On August 26, the FDA approved daraxonrasib for adults with metastatic pancreatic adenocarcinoma who had received at least one prior systemic therapy or were ineligible for multiagent systemic therapy. The US indication extends beyond the second-line population in the randomized trial.",
+        "This changes what a buyer should ask of another RAS inhibitor. How well does it work after daraxonrasib? A result against chemotherapy in the second line cannot settle the separate question of first-line benefit."
+      ],
+      "references": [
+        [
+          "FDA · Approval and full-population outcomes",
+          "https://www.fda.gov/drugs/cancer-approvals/fda-approves-daraxonrasib-metastatic-pancreatic-adenocarcinoma"
+        ],
+        [
+          "NEJM · RASolute 302",
+          "https://doi.org/10.1056/NEJMoa2605555"
+        ],
+        [
+          "RASolute 302 · Trial record",
+          "https://clinicaltrials.gov/study/NCT06625320"
+        ]
+      ],
+      "status": "Survival benefit · US approval",
+      "group": "Oncology",
+      "short_status": "US approval"
+    },
+    {
+      "id": "harmoni-3",
+      "nav": "HARMONi-3",
+      "title": "Ivonescimab extends median progression-free survival by four months",
+      "paragraphs": [
+        "On November 30, Summit reported results for 603 patients with previously untreated metastatic squamous non-small cell lung cancer. With chemotherapy in both arms, ivonescimab, licensed from Akeso, extended median progression-free survival by 4.0 months over pembrolizumab (hazard ratio 0.70). Interim overall survival showed a favorable trend. Summit described a consistent progression-free survival effect across Asian and Western sites. That observation does not establish equal benefit across populations. The nonsquamous cohort has its own analysis.",
+        "The choice of comparator makes this a real test of whether clinicians will switch. Serious events attributed to the study antibodies occurred in 30.6% versus 23.1% of patients. I would weigh that difference against mature survival data.",
+        "Summit reported three lung cancer indications in China. The US application that received a complete response letter in November concerned the separate HARMONi trial after EGFR inhibitor treatment. HARMONi-3 has yet to establish a US first-line indication."
+      ],
+      "references": [
+        [
+          "Summit · Squamous cohort results",
+          "https://www.sec.gov/Archives/edgar/data/1599298/000159929826000097/a2026_prx1130xharmoni-3s.htm"
+        ],
+        [
+          "Summit · Separate FDA decision",
+          "https://www.sec.gov/Archives/edgar/data/1599298/000159929826000092/ivonescimabcrlscenariopr.htm"
+        ],
+        [
+          "HARMONi-3 · Trial record",
+          "https://clinicaltrials.gov/study/NCT05899608"
+        ],
+        [
+          "Akeso · original Summit license",
+          "https://www.sec.gov/Archives/edgar/data/1599298/000159929822000136/smmt-20221205.htm"
+        ]
+      ],
+      "status": "Squamous cohort · Progression-free survival improved, overall survival interim",
+      "group": "Oncology",
+      "short_status": "Survival follow-up"
+    },
+    {
+      "id": "sac-tmt",
+      "nav": "TroFuse-011",
+      "title": "What China’s OptiTROP-Breast03 tells us about global TroFuse-011",
+      "paragraphs": [
+        "On December 9, investigators reported Kelun’s Chinese OptiTROP-Breast03 trial in untreated advanced triple-negative breast cancer. Of 537 participants, 536 had a PD-L1 combined positive score below 10. Median progression-free survival was 12.1 months with sacituzumab tirumotecan (sac-TMT) versus 6.0 months with chemotherapy (hazard ratio 0.41). Overall survival was immature. A score below 10 includes some tumors that express PD-L1.",
+        "Merck’s multinational TroFuse-011 was still recruiting on December 22. It tests sac-TMT alone and with pembrolizumab, each against physician’s choice of chemotherapy. The trial excludes tumors with an evaluable PD-L1 score of 10 or higher.",
+        "The China results strengthen the case for the drug on its own. A buyer valuing the combination should examine what pembrolizumab adds to patient outcomes, toxicity and cost. Beating chemotherapy in both arms would leave the incremental benefit uncertain."
+      ],
+      "references": [
+        [
+          "NEJM · OptiTROP-Breast03 interim analysis",
+          "https://www.nejm.org/doi/full/10.1056/NEJMoa2611997"
+        ],
+        [
+          "Kelun · China trial",
+          "https://clinicaltrials.gov/study/NCT06279364"
+        ],
+        [
+          "Merck · TroFuse-011",
+          "https://clinicaltrials.gov/study/NCT06841354"
+        ]
+      ],
+      "status": "Progression-free survival improved in China · Global trial ongoing",
+      "group": "Oncology",
+      "short_status": "China data only"
+    },
+    {
+      "id": "pionera",
+      "nav": "pionERA",
+      "title": "Can an oral drug replace fulvestrant after early relapse?",
+      "paragraphs": [
+        "Roche’s pionERA trial studies the first treatment for advanced ER-positive, HER2-negative breast cancer that returned during adjuvant endocrine therapy or within a year of completing it. Patients receive giredestrant or fulvestrant, each paired with a CDK4/6 inhibitor. The December 14 registry update lists the trial as active, with recruitment closed and no results posted.",
+        "The primary analyses examine progression-free survival in patients with ESR1 mutations and in the full study population. Roche’s December breast cancer update described separate approvals for giredestrant as a single agent. The combination still has to prove its value against fulvestrant.",
+        "An oral option could spare patients repeat injections. For a buyer, the size of that opportunity depends on whether benefit extends beyond the mutation-defined group and how long patients can stay on treatment."
+      ],
+      "references": [
+        [
+          "pionERA · Endpoints and status",
+          "https://clinicaltrials.gov/study/NCT06065748"
+        ],
+        [
+          "Roche · Trial population",
+          "https://forpatients.roche.com/en/studies/cancer/bc/a-study-to-evaluate-efficacy-and-safety-of-giredestrant-50902.html"
+        ],
+        [
+          "Roche · December 8 update",
+          "https://www.roche.com/media/releases/med-cor-2026-12-08"
+        ]
+      ],
+      "status": "Progression-free survival results pending",
+      "group": "Oncology",
+      "short_status": "Awaiting data"
+    },
+    {
+      "id": "avanzar",
+      "nav": "AVANZAR",
+      "title": "A tumor test could narrow the market for a lung cancer combination",
+      "paragraphs": [
+        "AstraZeneca’s third-quarter update places AVANZAR among the results expected in the first half of 2027. The global first-line trial compares datopotamab deruxtecan, durvalumab and carboplatin with pembrolizumab plus platinum chemotherapy in advanced non-small cell lung cancer without actionable genomic alterations.",
+        "The trial measures both progression-free and overall survival in two overlapping groups. One includes patients with nonsquamous tumors. The other includes only those whose nonsquamous tumors also test positive for the TROP2 biomarker. The October 9 registry update contained no results.",
+        "If the benefit concentrates in the smaller group, the commercial question becomes practical. How often can a hospital obtain a usable result from the original biopsy before the first treatment decision? I would look for the proportion of samples successfully tested alongside survival by group."
+      ],
+      "references": [
+        [
+          "AstraZeneca · 2027 outlook, page 5",
+          "https://www.astrazeneca.com/content/dam/az/PDF/2026/AZN-PostQ3-Aide-memoire-2026.pdf#page=5"
+        ],
+        [
+          "AstraZeneca · AVANZAR design",
+          "https://www.astrazenecaclinicaltrials.com/study/D926NC00001/"
+        ],
+        [
+          "AVANZAR · Primary populations",
+          "https://clinicaltrials.gov/study/NCT05687266"
+        ]
+      ],
+      "status": "Sponsor expects results in H1 2027",
+      "group": "Oncology",
+      "short_status": "Expected H1 2027"
+    },
+    {
+      "id": "lp-a-horizon",
+      "nav": "Lp(a)HORIZON",
+      "title": "Pelacarsen lowered Lp(a) without a clear reduction in cardiovascular events",
+      "paragraphs": [
+        "On September 4, Novartis reported that Lp(a)HORIZON missed its primary endpoint. The November 7 paper shows how far the laboratory and clinical results diverged. At one year, lipoprotein(a) levels were 64.4 nmol/L with pelacarsen, an antisense oligonucleotide, and 233.4 nmol/L with placebo.",
+        "Over a median 4.7 years, 12.3% and 12.1% of patients, respectively, experienced cardiovascular death, a nonfatal heart attack or stroke, or urgent coronary revascularization. The hazard ratio was 1.02 (95% CI 0.90–1.15). Even among patients starting at 90 mg/dL or higher, both groups recorded 12.3%.",
+        "For a buyer evaluating an Lp(a) siRNA, a larger fall in the biomarker still leaves the central question open. How many cardiovascular events can the drug prevent in people who already have cardiovascular disease?"
+      ],
+      "references": [
+        [
+          "Novartis · Sep 4",
+          "https://www.novartis.com/news/media-releases/novartis-announces-lpahorizon-phase-iii-topline-results-pelacarsen-patients-elevated-lpa-and-established-cardiovascular-disease-cvd"
+        ],
+        [
+          "HORIZON results · Nov 7",
+          "https://pubmed.ncbi.nlm.nih.gov/43001734/"
+        ]
+      ],
+      "status": "Primary endpoint missed",
+      "group": "Cardiovascular",
+      "short_status": "Endpoint missed"
+    },
+    {
+      "id": "prevail",
+      "nav": "PREVAIL",
+      "title": "What could an interim decision tell us about obicetrapib?",
+      "paragraphs": [
+        "NewAmsterdam enrolled more than 9,500 people with established atherosclerotic cardiovascular disease whose LDL cholesterol remained high despite treatment. PREVAIL compares obicetrapib with placebo on a composite of cardiovascular death, nonfatal heart attack, stroke and coronary revascularization.",
+        "In its November 4 update, the company expected an independent monitoring board’s recommendation in the first quarter of 2027. The board can recommend stopping early for benefit or futility, or continuing to the target event count. A decision to continue would leave the treatment effect undisclosed.",
+        "CETP inhibition already has a precedent. In 2017, REVEAL reported major coronary events in 10.8% on anacetrapib versus 11.8% on placebo over a median 4.1 years. PREVAIL uses a broader endpoint. The value of any benefit will depend on which events it prevents."
+      ],
+      "references": [
+        [
+          "NewAmsterdam · Nov 4",
+          "https://ir.newamsterdampharma.com/news-releases/news-release-details/newamsterdam-pharma-provides-corporate-update-and-reports-8"
+        ],
+        [
+          "Interim decision rules · Form 10-Q",
+          "https://www.sec.gov/Archives/edgar/data/1936258/000119312526446228/nams-20260930.htm"
+        ],
+        [
+          "REVEAL · 2017",
+          "https://pubmed.ncbi.nlm.nih.gov/28847206/"
+        ]
+      ],
+      "status": "Interim decision expected in Q1 2027",
+      "group": "Cardiovascular",
+      "short_status": "Interim Q1 2027"
+    },
+    {
+      "id": "level-ph-hfpef",
+      "nav": "LEVEL",
+      "title": "Tenax’s LEVEL trial found a 3.5-meter difference overall and 26.3 meters in one subgroup",
+      "paragraphs": [
+        "On August 10, Tenax reported results from 241 patients with pulmonary hypertension due to heart failure with preserved ejection fraction. At week 12, the adjusted difference in six-minute walking distance was 3.5 meters in favor of oral levosimendan over placebo (p = 0.63). The key symptom score also missed its endpoint.",
+        "Among 119 patients who walked less than 333 meters at baseline, the prespecified analysis favored levosimendan by 26.3 meters (95% CI 6.0–46.7, nominal p = 0.0112). The larger estimate gives Tenax a reason to study patients with greater exercise limitations.",
+        "On November 5, Tenax reported a pause in LEVEL-2 enrollment while it revised eligibility using a separate analysis conducted after seeing the results. Will those criteria identify patients who benefit when tested prospectively against placebo? Tenax expects a program update in the first quarter of 2027."
+      ],
+      "references": [
+        [
+          "Tenax · Aug 10 results",
+          "https://investors.tenaxthera.com/news-releases/news-release-details/tenax-therapeutics-announces-topline-results-phase-3-level"
+        ],
+        [
+          "LEVEL-2 changes · Nov 5",
+          "https://investors.tenaxthera.com/news-releases/news-release-details/tenax-therapeutics-reports-third-quarter-2026-financial-results"
+        ]
+      ],
+      "status": "Primary endpoint missed",
+      "group": "Cardiovascular",
+      "short_status": "Endpoint missed"
+    },
+    {
+      "id": "trailblazer-alz-3",
+      "nav": "TRAILBLAZER-ALZ 3",
+      "title": "Can donanemab delay the first signs of cognitive decline?",
+      "paragraphs": [
+        "Lilly’s prevention trial compares donanemab with placebo. The primary analysis follows people who started with a global Clinical Dementia Rating of zero and measures time to clinical progression. Lilly lists November 2027 as the estimated completion date. The result could arrive on a different date. The published screening data leave the prevention question open.",
+        "Investigators screened 63,124 people in the US and Japan and randomized 2,196 in the main study. The baseline paper identified 1,202 with a global score of zero. Lilly’s larger enrollment target of 2,996 includes a safety addendum.",
+        "Those numbers matter to anyone funding prevention. How many people would need screening to prevent one case of clinical progression? The answer will depend on the absolute benefit, the cost of finding eligible patients and the risk of brain swelling or bleeding during treatment."
+      ],
+      "references": [
+        [
+          "Lilly · trial and safety addendum",
+          "https://trials.lilly.com/en-US/trial/302480"
+        ],
+        [
+          "Primary endpoint · NCT05026866",
+          "https://clinicaltrials.gov/study/NCT05026866"
+        ],
+        [
+          "Screening and baseline data",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC12439032/"
+        ],
+        [
+          "FDA · donanemab safety",
+          "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/761248s004lbl.pdf#page=5"
+        ]
+      ],
+      "status": "Prevention results pending",
+      "group": "Neuroscience",
+      "short_status": "Awaiting data"
+    },
+    {
+      "id": "ocs-01",
+      "nav": "DIAMOND-1 & 2",
+      "title": "DIAMOND-1 and DIAMOND-2 found less swelling but no advantage on the eye chart",
+      "paragraphs": [
+        "Oculis tested OCS-01 eye drops for diabetic macular edema against vehicle drops without the active drug. On May 29, 2026, it reported that both trials missed their primary endpoint, the change in best-corrected visual acuity at week 52.",
+        "In DIAMOND-1, patients gained an average of 1.2 letters with OCS-01 and 5.1 with vehicle. In DIAMOND-2, the gains were 4.6 and 5.2 letters. The second trial showed the clearest disconnect. Central retinal thickness fell by 64.3 micrometers on treatment versus 18.8 with vehicle, yet patients saw no additional benefit on the chart.",
+        "Neither study compared the drops directly with injections. Oculis said it had no plans at that point to file for FDA approval in this indication."
+      ],
+      "references": [
+        [
+          "Oculis · May 29 results",
+          "https://www.sec.gov/Archives/edgar/data/1953530/000119312526248946/ocs-ex99_1.htm"
+        ],
+        [
+          "DIAMOND · trial results by arm, slide 3",
+          "https://www.sec.gov/Archives/edgar/data/1953530/000119312526248946/ocs-ex99_2.htm"
+        ]
+      ],
+      "status": "Both vision endpoints missed",
+      "group": "Ophthalmology",
+      "short_status": "Both missed"
+    },
+    {
+      "id": "duravyu",
+      "nav": "LUGANO & LUCIA",
+      "title": "LUGANO and LUCIA saved about two injections, with a question about vision",
+      "paragraphs": [
+        "EyePoint tested its long-acting vorolanib insert, DURAVYU, against 2 mg aflibercept every eight weeks in wet age-related macular degeneration (AMD). Neither trial established noninferiority. At weeks 52 and 56 combined, the data could not rule out a disadvantage of 4.5 eye-chart letters or more.",
+        "In LUGANO on August 17, 2026, EyePoint reported 3.1 injections after loading versus 5.3 for aflibercept, a 42% reduction. An exploratory analysis excluding nine DURAVYU patients met the vision threshold. In LUCIA on October 19, the averages were 3.3 versus 5.3, a 38% reduction. Vision improved by 2.5 versus 6.1 letters.",
+        "The findings establish neither a lower infection rate nor a longer interval than Eylea HD. In November, EyePoint said it would wind down the wet AMD trials early and focus on diabetic macular edema."
+      ],
+      "references": [
+        [
+          "EyePoint · LUGANO results",
+          "https://www.sec.gov/Archives/edgar/data/1314102/000119312526353308/eypt-ex99_2.htm"
+        ],
+        [
+          "EyePoint · LUCIA results",
+          "https://www.sec.gov/Archives/edgar/data/1314102/000119312526424644/eypt-ex99_2.htm"
+        ],
+        [
+          "EyePoint · November update",
+          "https://www.sec.gov/Archives/edgar/data/1314102/000119312526456889/eypt-ex99_1.htm"
+        ]
+      ],
+      "status": "Fewer injections, noninferiority unproven",
+      "group": "Ophthalmology",
+      "short_status": "Both missed"
+    },
+    {
+      "id": "licaminlimab",
+      "nav": "PREDICT-1",
+      "title": "Can a genetic test identify who gets relief from dry eye?",
+      "paragraphs": [
+        "Oculis’s licaminlimab is a possible match for the dry eye forecast. It targets TNF-α, but the published study describes a single-chain antibody fragment (scFv). Calling it a nanobody would misidentify the molecule.",
+        "PREDICT-1 enrolled 176 people. About two-thirds carried a particular TNFR1 variant. The primary comparison asks whether people with that variant report less eye discomfort on day 29 on licaminlimab than on vehicle. Results across all participants are secondary.",
+        "On December 8, 2026, Oculis forecast results for early January 2027. Even if carriers benefit, clinics will want to see how much the treatment effect differs between carriers and noncarriers before adding a genetic test."
+      ],
+      "references": [
+        [
+          "Oculis · December 8 study design and timing",
+          "https://www.sec.gov/Archives/edgar/data/1953530/000119312526491010/ocs-ex99_1.htm"
+        ],
+        [
+          "Oculis · October 19 enrollment",
+          "https://investors.oculis.com/news-releases/news-release-details/oculis-completes-randomization-predict-1-registrational-trial"
+        ],
+        [
+          "Phase 2 paper · antibody format",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC9271287/"
+        ]
+      ],
+      "status": "Possible match · Results expected in January 2027",
+      "group": "Possible matches",
+      "short_status": "Expected Jan 2027"
+    },
+    {
+      "id": "sura-vec",
+      "nav": "ATMOSPHERE & ASCENT",
+      "title": "When would surgery be worth the trade-off?",
+      "paragraphs": [
+        "One possible match for the wet AMD gene therapy forecast is sura-vec (ABBV-RGX-314), from REGENXBIO and AbbVie. On November 5, 2026, REGENXBIO expected pivotal results in the fourth quarter. No pivotal results for either trial could be verified by December 22.",
+        "ATMOSPHERE compares a single treatment under the retina with ranibizumab. ASCENT uses aflibercept as its comparator. Both ask whether the change in vision at about one year stays within a prespecified margin of standard care. Both track additional injections.",
+        "The commercial question starts with the operation. Patients and retina specialists need to know how many people still need injections, how long any reduction lasts and what complications come with the procedure."
+      ],
+      "references": [
+        [
+          "REGENXBIO · November 5 filing",
+          "https://www.sec.gov/Archives/edgar/data/1590877/000119312526448581/rgnx-20260930.htm"
+        ],
+        [
+          "ASCENT · trial registry",
+          "https://clinicaltrials.gov/study/NCT05407636"
+        ],
+        [
+          "ATMOSPHERE · trial registry",
+          "https://clinicaltrials.gov/study/NCT04704921"
+        ],
+        [
+          "REGENXBIO · disclosures",
+          "https://ir.regenxbio.com/news-releases"
+        ]
+      ],
+      "status": "Possible match · pivotal results unverified",
+      "group": "Possible matches",
+      "short_status": "Unconfirmed"
+    }
+  ],
+  "decision": "The strongest change to a forecast this year came from a survival benefit followed by an approval. The most important open question for a China-origin license is whether the survival and safety data in the global trial support the price a buyer paid. I would put mature HARMONi-3 survival, the global TroFuse-011 comparison and PREVAIL’s interim decision at the top of the follow-up list. A signed agreement secures rights. Future payments still depend on the terms and on what happens in patients.",
+  "intro": "I grouped the original watchlist by treatment area and checked the evidence through December 22. Two forecasts described an eye treatment without naming the product. I discuss possible matches separately. A trial’s estimated completion date tells us little about when a company will release results."
+}

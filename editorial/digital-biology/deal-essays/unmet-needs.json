@@ -1,0 +1,152 @@
+{
+  "category": "investment",
+  "date": "2026-12-22",
+  "source_title": "The Enduring Question of Unmet Need",
+  "topic": "Indication selection",
+  "title": "What counts as an unmet need?",
+  "summary": "A morning pill and a child’s breathing at night pose different questions for the people funding a drug.",
+  "lead": "For someone with psoriasis, a tablet can mean one less injection. For a family living with a muscle disorder, a meaningful gain might be another year of breathing independently at night. Both belong in a discussion of unmet need. They call for very different evidence.",
+  "sections": [
+    {
+      "id": "oral",
+      "nav": "The morning routine",
+      "title": "A pill can change the decision to start",
+      "paragraphs": [
+        "Johnson & Johnson reported in its third-quarter 2026 remarks that more than 20,000 US patients had started ICOTYDE through nearly 9,000 prescribers. The oral IL-23 receptor antagonist gives people with plaque psoriasis another way to take treatment. The label also spells out the trade. Patients take it on waking, on an empty stomach, and wait at least 30 minutes before eating.",
+        "A launch count tells us how many people started. It leaves open whether they preferred the routine, stayed on treatment or secured continuing coverage. Some starts might reflect launch support or easier access. I would compare paid refills and discontinuations after six and twelve months with the alternatives patients actually had.",
+        "A buyer can test the commercial risk today. If a health plan were to require a cheaper alternative first, how many patients would still qualify, choose the tablet and keep taking it? A forecast that depends on unrestricted access deserves a second case with narrower coverage."
+      ],
+      "references": [
+        [
+          "J&J · third-quarter remarks",
+          "https://www.jnj.com/media-center/press-releases/johnson-johnson-q3-2026-earnings-ceo-and-cfo-prepared-remarks"
+        ],
+        [
+          "FDA · ICOTYDE label",
+          "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/220149Orig1s000lbl.pdf#page=2"
+        ]
+      ]
+    },
+    {
+      "id": "breathing",
+      "nav": "Breathing and mobility",
+      "title": "When walking and breathing tell different stories",
+      "paragraphs": [
+        "Collagen VI helps form the network around muscle fibers. Variants in COL6A1, COL6A2 or COL6A3 can cause a spectrum of muscle disease, from milder Bethlem muscular dystrophy to severe Ullrich congenital muscular dystrophy. In some dominant forms, an altered chain interferes with normal assembly. In recessive forms, too little functional collagen VI may remain. A gene name alone says little about the course a particular child will follow.",
+        "Among the 44 Ullrich patients who had begun nighttime support, the mean starting age was 11.3 years. GeneReviews describes how diaphragm weakness can impair breathing at night even in people who walk independently. A study focused on walking alone could miss a change that matters every night.",
+        "The FDA approval of VYJUVEK for wounds in dystrophic epidermolysis bullosa offers a useful boundary for comparisons. That indication concerns COL7A1 and treatment at a skin wound. It supplies no evidence of a benefit to respiratory muscles in collagen VI disease. The shared word “collagen” is doing too much work in that investment analogy.",
+        "I would ask families which changes in sleep, breathing and mobility matter most, then ask clinics how consistently they can measure them. A financing plan needs to cover the time it takes to distinguish a change from the natural course of disease. That time can differ across patient groups."
+      ],
+      "table": {
+        "caption": "Patients who had started nocturnal noninvasive ventilation",
+        "head": [
+          "Clinical group",
+          "Started support",
+          "Group size"
+        ],
+        "rows": [
+          [
+            "Ullrich",
+            "44",
+            "75"
+          ],
+          [
+            "Intermediate",
+            "3",
+            "27"
+          ],
+          [
+            "Bethlem",
+            "1",
+            "43"
+          ]
+        ],
+        "note": "Foley and colleagues reviewed 145 patients at ten centers. The counts describe this retrospective cohort at review. Age and follow-up varied. They cannot predict an individual child’s risk."
+      },
+      "references": [
+        [
+          "GeneReviews · collagen VI",
+          "https://www.ncbi.nlm.nih.gov/books/NBK1503/"
+        ],
+        [
+          "Foley et al. · respiratory history",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC3859224/"
+        ],
+        [
+          "Jain et al. · motor function",
+          "https://pubmed.ncbi.nlm.nih.gov/31653707/"
+        ],
+        [
+          "FDA · VYJUVEK indication",
+          "https://www.fda.gov/vaccines-blood-biologics/vyjuvek"
+        ]
+      ]
+    },
+    {
+      "id": "economics",
+      "nav": "Who pays for the evidence?",
+      "title": "How many patients can a company actually reach?",
+      "paragraphs": [
+        "Patient numbers can shrink at every step from diagnosis to a paid prescription. For a chronic therapy, I would start with one cohort over a fixed period and make the assumptions visible.",
+        "Suppose 1,000 patients qualify, half can obtain coverage and 60% of those start treatment. That leaves 300 people. If they average eight paid months in the first year, the cohort generates 2,400 paid patient-months. At an illustrative net price of $1,000 a month, revenue is $2.4 million. If coverage falls to a quarter, revenue halves. These hypothetical numbers illustrate the effect of coverage. They do not estimate the market for collagen VI disease.",
+        "The model leaves costs out. A small group of specialist centers may make outreach easier, while diagnosis, follow-up and long-term safety obligations can still overwhelm a small company. For a cross-border program, I would ask which measurements clinics in both countries already collect, whether they mean the same thing and what local payers need to see. Patient counts alone cannot answer those questions."
+      ],
+      "calculation": "Cohort revenue ≈ eligible patients × share with access × uptake among those with access × average paid months × net price per month",
+      "references": [
+        [
+          "Foley et al. · multicenter follow-up",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC3859224/"
+        ],
+        [
+          "Cystic Fibrosis Foundation · funding and trials",
+          "https://missionventures.cff.org/investing-means-more-funding"
+        ]
+      ]
+    },
+    {
+      "id": "foundation",
+      "nav": "The foundation’s role",
+      "title": "What a patient foundation brought to the table",
+      "paragraphs": [
+        "The Cystic Fibrosis Foundation supported Aurora Biosciences before Vertex acquired it. By the time Kalydeco won approval, the foundation reported $75 million in cumulative support. It also contributed clinical expertise and access to a network of trial sites. For a company choosing an indication, knowing where patients receive care and how to follow them can change the cost of getting an answer.",
+        "In 2014, a foundation affiliate sold royalty rights on Vertex cystic fibrosis therapies to Royalty Pharma for $3.3 billion. The foundation could put proceeds back into research and care. Dividing $3.3 billion by $75 million would ignore the different assets, dates, costs and risks behind those figures.",
+        "Many patient groups cannot finance a program on that scale. A more modest first commitment might support common outcome measures and long-term follow-up. The question for a prospective partner is how much of that work the next program can reuse, particularly when patients with different variants have different needs."
+      ],
+      "references": [
+        [
+          "Foundation · funding at approval",
+          "https://www.cff.org/press-releases/2012-01/cystic-fibrosis-foundation-applauds-fda-approval-kalydecotm-first-drug"
+        ],
+        [
+          "Foundation · royalty sale",
+          "https://www.cff.org/press-releases/2014-11/cystic-fibrosis-foundation-royalty-sale-will-be-transformational-people-cf"
+        ],
+        [
+          "Foundation · reinvestment",
+          "https://www.cff.org/node/871"
+        ]
+      ]
+    },
+    {
+      "id": "license",
+      "nav": "Rilonacept’s second use",
+      "title": "A familiar drug, a better question",
+      "paragraphs": [
+        "Kiniksa licensed rilonacept from Regeneron in 2017. The original agreement included a $5 million upfront payment, up to $27.5 million in regulatory milestones, and a split of profits after specified expenses. There were exclusions by indication and territory. What mattered for the new use was the right to pursue recurrent pericarditis.",
+        "RHAPSODY enrolled 86 people in a run-in period. Sixty-one responders entered the randomized withdrawal phase. Recurrence occurred in 2 of 30 who continued rilonacept and 23 of 31 who switched to placebo. That result answers a question a responder can ask in clinic. What happens if I stop?",
+        "An investment memo still needs to account for the people who never reached randomization and the cost of supporting treatment over time. A license can be valuable because a team recognized a specific group of patients and a decision they faced, even when another company discovered the drug."
+      ],
+      "references": [
+        [
+          "Kiniksa · original license terms",
+          "https://www.sec.gov/Archives/edgar/data/1730430/000104746918003903/a2235761zs-1a.htm"
+        ],
+        [
+          "RHAPSODY · randomized withdrawal",
+          "https://pubmed.ncbi.nlm.nih.gov/33200890/"
+        ]
+      ]
+    }
+  ],
+  "decision": "My first question for a team choosing an indication is what a patient could do next year that is hard today. Then I want to know who can measure that change, how long the money will last and who will pay if the evidence holds. A weak revenue forecast can explain why a disease attracts little capital. It says nothing about how much a person’s life is worth."
+}
