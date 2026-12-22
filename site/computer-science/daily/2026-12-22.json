@@ -1,0 +1,129 @@
+{
+  "date": "2026-12-22",
+  "start": "2026-12-21 09:24",
+  "cutoff": "2026-12-22 09:24",
+  "lead": "InferenceX 的 206 个请求全部成功，却因 KV 传输退回 TCP 而撤回复测。部署侧还应检查 Transformers Serve 的默认采样行为。日期按北京时间。",
+  "communities": [
+    {
+      "project": "vLLM",
+      "articles": [
+        {
+          "id": "pr-76171",
+          "status": "已合并 · 发版待核",
+          "sourceDate": "2026-12-22",
+          "title": "KVCR 写入提交失败可走正常清理流程",
+          "body": "KV 卸载的二级存储提交若同步抛错，可能在主缓存块已固定后中断引擎。现在 KVCR 将这类异常转换为失败任务结果，交由完成路径释放引用。",
+          "implication": "使用 KVCR 的实例优先复测写入失败后引擎能否继续服务、主缓存块是否释放。未启用该路径的部署无需为此升级。",
+          "refs": [
+            [
+              "PR #76171",
+              "https://github.com/vllm-project/vllm/pull/76171"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "SGLang",
+      "articles": [
+        {
+          "id": "pr-60341",
+          "status": "已合并 · 发版待核",
+          "sourceDate": "2026-12-22",
+          "title": "解码调度减少逐请求 CPU 检查",
+          "body": "推测模式改为每批判断一次，跳过不必要的跟踪检查。作者在 arm64、CPython 3.12.15、512 个活跃请求下关闭跟踪与卸载，交替测量九次，单 token 路径中位耗时从 474 降至 353 微秒/批，约减少 25.5%。",
+          "implication": "仅测 CPU 循环，排除了模型执行和流式输出。高并发且 CPU 繁忙的服务值得复测相同负载下的 P95 ITL 与达标吞吐。",
+          "refs": [
+            [
+              "PR #60341",
+              "https://github.com/sgl-project/sglang/pull/60341"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "Strata",
+      "articles": [
+        {
+          "id": "strata-0237",
+          "status": "已发布 · v0.2.37",
+          "sourceDate": "2026-12-22",
+          "title": "Qwen4-35B-A3B 调整小显存独显的视觉处理默认值",
+          "body": "应用 0.2.37 搭配 Control 和 Qwen4 引擎 0.1.89。发布提交 7c98495 对显存低于 23 GB 的 NVIDIA 独显默认让 CPU 处理视觉部分。",
+          "implication": "16 GB 独显用户值得复测相同图片的峰值显存和首 token 延迟。节省显存可能增加 CPU 处理时间，不能外推为纯文本解码加速。",
+          "refs": [
+            [
+              "v0.2.37",
+              "https://github.com/Niko1221/Strata/releases/tag/v0.2.37"
+            ],
+            [
+              "7c98495",
+              "https://github.com/Niko1221/Strata/commit/7c98495a367b22cd968bb46f0a474058dbaf377b"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "Hugging Face",
+      "articles": [
+        {
+          "id": "pr-49732",
+          "status": "已合并 · 发版待核",
+          "sourceDate": "2026-12-21",
+          "title": "Transformers Serve 更改采样默认行为",
+          "body": "正温度将启用采样，不再由模型的 do_sample 决定。请求未指定温度时先用模型配置，再缺省为 1.0。负值或非有限值返回 422。",
+          "implication": "需要贪心解码的调用方应显式发送 temperature=0。升级前回放省略温度的请求，检查输出和错误码。",
+          "refs": [
+            [
+              "PR #49732",
+              "https://github.com/huggingface/transformers/pull/49732"
+            ]
+          ]
+        },
+        {
+          "id": "pr-51173",
+          "status": "已合并 · 发版待核",
+          "sourceDate": "2026-12-21",
+          "title": "Qwen3 GGUF 加载保留量化权重",
+          "body": "新路径直接使用 ggml 内核，避免旧路径加载时解量化。head_dim 取自文件元数据。",
+          "implication": "使用非默认头维度的模型优先验证加载与输出一致性，再测峰值内存。没有同配置速度结论。",
+          "refs": [
+            [
+              "PR #51173",
+              "https://github.com/huggingface/transformers/pull/51173"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "InferenceX",
+      "articles": [
+        {
+          "id": "pr-5877",
+          "status": "已回退 · 维护者归因",
+          "sourceDate": "2026-12-22",
+          "title": "GLM-5.3 复测撤回，保留原发布结果",
+          "body": "GLM-5.3 FP8 在 MI355X 上运行 TileRT AgentX，运行 50716537662 完成 206 个请求且零报错。但驱动更新后解码镜像识别到 0 个 RDMA 设备，KV 传输转用 TCP。维护者报告平均 wire_wait 为 7.4 秒，中位 TTFT 为 8.9 秒，原发布值为 1.0 秒。",
+          "implication": "已回退 #5853 的路由镜像变更，从 0.1.6.post4 恢复到 post3。先验证 RDMA 可见性再复测。卡数、轨迹长度、并发与延迟约束未完整复核，不据此调整性能或成本排名。",
+          "refs": [
+            [
+              "PR #5877",
+              "https://github.com/SemiAnalysisAI/InferenceX/pull/5877"
+            ],
+            [
+              "原复测 #5853",
+              "https://github.com/SemiAnalysisAI/InferenceX/pull/5853"
+            ],
+            [
+              "运行 50716537662",
+              "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/50716537662"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
