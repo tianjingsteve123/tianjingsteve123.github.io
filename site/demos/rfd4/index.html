@@ -409,9 +409,9 @@ header .stamp b{color:var(--ink);font-weight:400}
       </div>
 
       <div id="transport">
-        <button id="play">▶ 播放</button>
+        <button id="play" aria-pressed="false">▶ 播放</button>
         <span class="tl" id="frameLabel">—</span>
-        <input type="range" id="scrub" min="0" max="0" value="0" step="1">
+        <input type="range" id="scrub" min="0" max="0" value="0" step="1" aria-label="回放帧" aria-keyshortcuts="c">
         <span class="tl">噪声 t=0 → 设计 t=1</span>
         <button id="toEnd">⇥ 成品</button>
       </div>
@@ -917,7 +917,7 @@ function switchDesign(i){
 }
 function chooseFull(i){
   if(!switchDesign(i))return;
-  if(S.playing)$("#play").click();
+  if(S.playing)setPlaying(false);
   if(S.autoSpin)$("#spin").click();
   $("#tip").style.display="none";
   syncDesign();
@@ -1302,14 +1302,29 @@ $("#ssbar").addEventListener("mousemove",e=>{
 });
 $("#ssbar").addEventListener("mouseleave",()=>{S.hover=-1;ssStrip();contacts();S.dirty=true;});
 
-$("#scrub").oninput=e=>{S.frame=+e.target.value;syncFrame();};
-$("#play").onclick=()=>{
-  S.playing=!S.playing;
+function setPlaying(playing){
+  S.playing=playing;
+  acc=0;
   $("#play").textContent=S.playing?"⏸ 暂停":"▶ 播放";
   $("#play").setAttribute("aria-pressed",S.playing);
-  if(S.playing&&S.frame>=dg().coords.length-1) S.frame=0;
-};
-$("#toEnd").onclick=()=>{S.playing=false;$("#play").textContent="▶ 播放";S.frame=dg().coords.length-1;syncFrame();};
+  if(S.playing&&S.frame>=dg().coords.length-1){S.frame=0;syncFrame();}
+}
+function seekFrame(frame){
+  setPlaying(false);
+  S.frame=clamp(frame,0,dg().coords.length-1);
+  syncFrame();
+}
+// At a range boundary, Home or End can leave the value unchanged and emit no input.
+function pauseOnScrub(control,stop){
+  control.addEventListener("pointerdown",()=>stop());
+  control.addEventListener("keydown",e=>{
+    if(["Home","End","PageUp","PageDown","ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key))stop();
+  });
+}
+pauseOnScrub($("#scrub"),()=>setPlaying(false));
+$("#scrub").oninput=e=>seekFrame(+e.target.value);
+$("#play").onclick=()=>setPlaying(!S.playing);
+$("#toEnd").onclick=()=>seekFrame(dg().coords.length-1);
 $("#spin").onclick=()=>{S.autoSpin=!S.autoSpin;$("#spin").setAttribute("aria-pressed",S.autoSpin);};
 $("#reset").onclick=()=>{S.yaw=.6;S.pitch=-.22;S.zoom=1;S.vx=S.vy=0;S.dirty=true;};
 $("#repr").onchange=e=>{S.repr=e.target.value;S.dirty=true;};
@@ -1443,17 +1458,21 @@ $("#dlCif").onclick=()=>saveBlob(`${dg().id}.cif`,
   new Blob([toCIF(dg())],{type:"chemical/x-cif"}));
 if(!RFD_EMBED)window.addEventListener("resize",()=>{charts();contacts();ssStrip();S.dirty=true;});
 document.addEventListener("keydown",e=>{
-  if(RFD_EMBED||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.target.closest("input,button,select,a"))return;
+  if(RFD_EMBED||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.isComposing||
+    e.target.isContentEditable||e.target.closest("textarea,input:not([type=range]),select"))return;
   if(e.key.toLowerCase()==="c"&&previousDesign!==null){
+    e.preventDefault();
+    if(e.repeat)return;
     chooseFull(previousDesign);
     if(e.target.closest("#designs"))$("#designs [aria-selected=true]").focus();
     return;
   }
-  const n=dg().coords.length;
-  if(e.key==="ArrowRight"){S.frame=clamp(S.frame+1,0,n-1);syncFrame();}
-  else if(e.key==="ArrowLeft"){S.frame=clamp(S.frame-1,0,n-1);syncFrame();}
-  else if(e.key===" "){e.preventDefault();$("#play").click();}
+  if(e.target.closest("input,button,a"))return;
+  if(e.key==="ArrowRight")seekFrame(S.frame+1);
+  else if(e.key==="ArrowLeft")seekFrame(S.frame-1);
+  else if(e.key===" "){if(!e.repeat)$("#play").click();}
   else return;
+  e.preventDefault();
 });
 
 /* 主循环：惯性旋转 + 播放 / main loop with inertial rotation */
@@ -1468,8 +1487,8 @@ function tick(now){
   if(S.playing){
     acc+=dt;
     if(acc>95){acc=0;const n=dg().coords.length;
-      if(S.frame>=n-1){S.playing=false;$("#play").textContent="▶ 播放";}
-      else{S.frame++;syncFrame();}}
+      if(S.frame<n-1){S.frame++;syncFrame();}
+      if(S.frame>=n-1)setPlaying(false);}
   }
   if(S.dirty){S.dirty=false;draw();}
   requestAnimationFrame(tick);
@@ -1515,7 +1534,7 @@ function startPreview(){
       for(const p of frame) previewExtent=Math.max(previewExtent,Math.hypot(...p.map((v,k)=>v-center[k])));
     }
   }
-  function render(ms){
+  function render(ms,fade=requested||RFD_CAPTURE){
     const phase=((ms%duration)+duration)%duration;
     const t=clamp((phase-1500)/7000,0,1),d=dg(),times=d.times;
     let i=0;
@@ -1527,7 +1546,7 @@ function startPreview(){
     S.hover=-1;
     draw();
     const opacity=phase<500?phase/500:phase>11500?(12000-phase)/500:1;
-    if(opacity<1){
+    if(fade&&opacity<1){
       sctx.fillStyle=`rgba(10,14,19,${1-opacity})`;
       sctx.fillRect(0,0,scene.clientWidth,scene.clientHeight);
     }
@@ -1556,7 +1575,11 @@ function startPreview(){
     if(active()){if(!raf) raf=requestAnimationFrame(animate);}
     else stopLoop();
   }
-  function pause(){requested=false;reconcile();}
+  function pause(){
+    requested=false;reconcile();
+    // A manual stop in the transition should still show the recorded frame.
+    if(!RFD_CAPTURE&&(clock<500||clock>11500))render(clock,false);
+  }
   function choose(i){
     if(!switchDesign(i))return;
     pause();fixedView=true;picker.value=String(i);
@@ -1564,9 +1587,11 @@ function startPreview(){
   }
   function seek(t){pause();clock=1500+clamp(t,0,1)*7000;render(clock);}
   play.onclick=()=>{
-    if(!requested&&clock>=8500){clock=1500;render(clock);}
-    requested=!requested;reconcile();
+    if(requested){pause();return;}
+    if(clock>=8500){clock=1500;render(clock);}
+    requested=true;reconcile();
   };
+  pauseOnScrub(scrub,pause);
   scrub.oninput=()=>seek(Number(scrub.value));
   picker.onchange=()=>choose(Number(picker.value));
   if(!RFD_CAPTURE){
@@ -1641,7 +1666,7 @@ function startPreview(){
   // freezes the live clock; it does not alter or export the source coordinates.
   window.rfd4Preview=Object.freeze({
     duration,
-    renderAt(ms){pause();clock=Number(ms)||0;resetView();},
+    renderAt(ms){pause();clock=Number(ms)||0;fixedView=false;S.zoom=1;render(clock,true);},
     play(){requested=true;reconcile();},
     pause,
     getState(){return{clock,requested,visible,active:active(),frame:S.frame,design:S.design};}
