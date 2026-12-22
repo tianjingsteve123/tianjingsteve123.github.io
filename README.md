@@ -18,7 +18,7 @@ Local stylesheets, scripts, the favicon, the demo videos and the two enlargeable
 shasum -a 256 site/proposal.css | cut -c1-12
 ```
 
-The homepage uses a real screenshot of the weekly feature. Capture `#aidd .cover` in `/digital-biology/` at a 1440px viewport and 2× pixel density as `site/assets/demos/weekly-cover.png`. Keep the full-page PNG for social sharing.
+The homepage AI drug discovery cover uses the same network illustration as the published article. Run `python3 tools/sync_workspace.py` after publishing a new briefing. It refreshes the headline from the rendered `#aidd` section and both daily links. The cover must link directly to that section. The older PNG remains available for existing links.
 
 Run `node tools/homepage-previews.cjs` with Sharp 0.35.5 available to regenerate the previews, responsive photos, video posters, and lossless wordmarks from the original images. Apply the printed fingerprints to the corresponding homepage URLs, including each width in `srcset`. Update the PNG fingerprint in the workspace sharing metadata when the sharing image changes. No image processing is needed at deploy time.
 

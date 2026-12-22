@@ -273,7 +273,7 @@
   overflow: hidden;
 }
 .workspace-home-image:hover { outline: 2px solid var(--field); outline-offset: 3px; }
-.lab-preview { container-type: inline-size; }
+.lab-preview, .biology-preview { container-type: inline-size; }
 .workspace-home-image.kv-chart {
   border-radius: 9px;
   width: 100%; min-height: min-content;
@@ -314,8 +314,57 @@
 @container (max-width: 328px) {
   .workspace-home-image.kv-chart { aspect-ratio: auto; min-height: 150px; }
 }
-.workspace-home-image :is(picture,img) { display: block; width: 100%; height: auto; border-radius: 9px; }
-.workspace-home-image img { aspect-ratio: 680 / 286; object-fit: cover; }
+/* The live lead uses the illustration from the linked research note. */
+.discovery {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 4.4% 5%;
+  width: 100%;
+  min-height: 42.06cqw;
+  background: radial-gradient(ellipse at 86% 18%, #28775f, transparent 78%), #0a332c;
+  color: white;
+  text-decoration: none;
+}
+.discovery::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(#b9efd242 .8px, transparent 1px) 0 0 / 13px 13px;
+  mask-image: linear-gradient(to left, black, transparent 85%);
+}
+.discovery .network {
+  position: absolute;
+  width: 39%;
+  max-height: 100%;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: -1;
+}
+.discovery-topic {
+  color: #cdf8e7;
+  font: 500 clamp(11px, 2.45cqw, 14px)/1.2 var(--mono);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+#discovery-title {
+  width: 68%;
+  font: 400 clamp(21px, 6.8cqw, 42px)/1.06 var(--serif);
+  letter-spacing: -.03em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+@container (max-width: 409px) {
+  .discovery { padding: 12px 14px; }
+}
+@container (max-width: 328px) {
+  .discovery { min-height: 150px; }
+}
 @media (max-width: 760px) {
   .features { grid-template-columns: minmax(0, 1fr); row-gap: 24px; padding-bottom: 32px; }
   .features > section { display: block; grid-row: auto; }
@@ -356,6 +405,7 @@
 @media (max-width: 359px) {
   .workspace-home h2 { font-size: 26px; }
   .feature-links { column-gap: 12px; }
+  #digital-biology-workspace .feature-links { column-gap: 8px; font-size: 13px; }
 }
 
 @media screen and (min-width: 530px) and (max-height: 420px) {

@@ -1,7 +1,7 @@
 """Publish the two latest sourced headlines inline, using only this checkout."""
 import argparse
 from datetime import date, datetime
-from html import escape
+from html import escape, unescape
 import json
 from pathlib import Path
 import re
@@ -69,6 +69,20 @@ def summary(bio, cs):
     return f"{stamp(day)} · {link} · {prefix}{other_link}"
 
 
+def sync_discovery(home, published):
+    """Use the title visitors actually reach, including after an issue rollover."""
+    title = re.search(r'<h2 id="aidd-title">[^<]*</h2>\s*<h3>([^<]+)</h3>', published)
+    if not title or not title[1].strip():
+        raise ValueError("Missing published AI drug discovery headline")
+    # Re-escape as text. Never copy article markup into the homepage.
+    text = escape(unescape(title[1].strip()))
+    rendered, count = re.subn(r'(<span id="discovery-title">)[^<]*(</span>)',
+                              lambda m: m[1] + text + m[2], home)
+    if count != 1:
+        raise ValueError("Expected one AI drug discovery headline on the homepage")
+    return rendered
+
+
 def sync(root, check=False):
     text = summary(biology(root), computing(root))
     updates = {}
@@ -78,6 +92,9 @@ def sync(root, check=False):
         rendered, count = SLOT.subn(lambda m: m[1] + text + m[2], original)
         if count != 1:
             raise ValueError(f"Expected one daily paragraph in {name}")
+        if name == "index.html":
+            published = root / "site/digital-biology/index.html"
+            rendered = sync_discovery(rendered, published.read_text(encoding="utf-8"))
         if rendered != original:
             updates[page] = rendered
     if check and updates:

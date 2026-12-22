@@ -13,6 +13,13 @@ import render_biology_weekly as weekly
 
 
 class AtlasHomepageTests(unittest.TestCase):
+    def test_home_link_names_include_both_responsive_labels(self):
+        for section in ("weekly", "courses", "deals"):
+            home = weekly.header(section).split('class="author"', 1)[1].split('</a>', 1)[0]
+            name = home.split('aria-label="', 1)[1].split('"', 1)[0]
+            self.assertIn("TZ", name)
+            self.assertIn("Tianjing Zhang", name)
+
     def test_current_issue_and_directory_present_three_peer_courses(self):
         issue = weekly.read(max((weekly.DATA / "issues").glob("*.json")))
         page = weekly.render_issue(issue, True)
@@ -25,6 +32,8 @@ class AtlasHomepageTests(unittest.TestCase):
                 url = f'/digital-biology/course/{slug}/'
                 self.assertIn(f'data-figure="{slug}"', card)
                 self.assertIn(f'<a class="btn" href="{url}">', card)
+                if slug != 'central-dogma':
+                    self.assertIn(f'class="course-art" href="{url}#interactive-lab"', card)
                 self.assertIn(f'class="secondary" href="{url}#', card)
                 self.assertIn('class="course-title"', card)
             self.assertIn('#network/protein', gallery)

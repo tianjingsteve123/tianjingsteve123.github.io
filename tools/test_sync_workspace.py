@@ -19,8 +19,12 @@ class DailyLinks(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
         self.day = date(2026, 12, 21)
+        self.cover = '<span id="discovery-title">What counts?</span>'
+        self.write("site/digital-biology/index.html",
+                   '<h2 id="aidd-title">AI drug discovery</h2>\n<h3>What counts?</h3>')
         for page in PAGES:
-            self.write("site/" + page, '<h1>Keep</h1><p data-daily-briefs>Old</p><p>Keep</p>')
+            prefix = self.cover if page == "index.html" else ""
+            self.write("site/" + page, prefix + '<h1>Keep</h1><p data-daily-briefs>Old</p><p>Keep</p>')
         self.deal = dict(id="biology", title="A & B", references=[["Source", "https://example.org/a"]])
         self.publish_bio(self.day)
         self.cs = dict(id="systems", title="Time < 1 s", refs=[["Source", "https://example.org/b"]])
@@ -42,8 +46,19 @@ class DailyLinks(unittest.TestCase):
         self.assertIn("Time &lt; 1 s", text)
         self.assertIn("A &amp; B", text)
         for page in PAGES:
+            prefix = self.cover if page == "index.html" else ""
             self.assertEqual((self.root / "site" / page).read_text(),
-                             f'<h1>Keep</h1><p data-daily-briefs>{text}</p><p>Keep</p>')
+                             prefix + f'<h1>Keep</h1><p data-daily-briefs>{text}</p><p>Keep</p>')
+
+    def test_cover_follows_the_published_title_only(self):
+        self.write("site/digital-biology/index.html",
+                   '<h2 id="aidd-title">AI drug discovery</h2><h3>Q &amp; A &lt;2027&gt;</h3>')
+        sync(self.root)
+        self.assertIn('>Q &amp; A &lt;2027&gt;</span>', (self.root / "site/index.html").read_text())
+        sync(self.root, check=True)
+        self.write("site/digital-biology/index.html", "<h3>Unrelated story</h3>")
+        with self.assertRaisesRegex(ValueError, "Missing published"):
+            sync(self.root)
 
     def test_separate_dates_roll_forward_and_rejoin(self):
         tomorrow = date(2026, 12, 22)

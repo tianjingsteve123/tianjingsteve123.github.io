@@ -54,11 +54,24 @@
   };
   let index;
   function buildIndex() {
-    const sections = document.querySelectorAll('main .intro, .workspace-home, .lab-preview, #biology-weekly, .about-topic, .demo, .story, .gallery-grid figure, .research-feature, .publication');
+    const sections = document.querySelectorAll('main .intro, .workspace-home, .lab-preview, #biology-weekly, .about-topic, .demo, .story, .gallery-grid figure, .research-feature, .publication, [data-daily-briefs] a');
     return [...sections].map(node => {
+      // The generator emits a time before each date change. Shared dates apply
+      // to both stories, even when their destination URLs have different dates.
+      const briefs = node.closest('[data-daily-briefs]');
+      if (briefs) {
+        const date = node.previousElementSibling?.matches('time')
+          ? node.previousElementSibling : briefs.querySelector('time');
+        const field = node.getAttribute('aria-label')?.split(' · ')[0] || 'Briefing';
+        const topic = field + ' · ' + label(date);
+        const title = label(node);
+        const text = searchable([topic, date.dateTime, title].join(' '));
+        return { node, topic, title, key: searchable(title), id: '', href: node.getAttribute('href'), text };
+      }
       const group = node.closest('.section')?.querySelector('h2');
-      const topic = group ? label(group) : node.matches('.intro') ? 'Profile' : 'Briefings';
-      const heading = node.querySelector('h1, h2, h3, figcaption strong, #cs-graphic');
+      const topic = group ? label(group) : node.matches('.intro') ? 'Profile' :
+        node.id === 'biology-weekly' ? 'Digital Biology · Technology' : 'Briefings';
+      const heading = node.querySelector('h1, h2, h3, figcaption strong, #cs-graphic, #discovery-title');
       const title = heading ? label(heading) : node.querySelector('img')?.alt || node.id;
       const ids = [...node.querySelectorAll('a[href*="doi.org/"], a[href*="arxiv.org/"]')].map(a => a.href);
       const kind = node.matches('.publication') ? 'papers publications' : '';
@@ -83,15 +96,16 @@
       matches.sort((a, b) => score(b) - score(a));
     }
     results.replaceChildren();
-    for (const {node, topic, title} of matches) {
+    for (const {node, topic, title, href} of matches) {
       const link = document.createElement('a');
-      link.href = '#' + node.id;
+      link.href = href || '#' + node.id;
       const category = document.createElement('small');
       category.textContent = topic;
       link.append(category, title);
       link.addEventListener('click', event => {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         dialog.close();
+        if (href) return;
         if (!node.matches('a[href]')) node.tabIndex = -1;
         node.focus({ preventScroll: true });
       });

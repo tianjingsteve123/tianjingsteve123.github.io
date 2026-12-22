@@ -203,6 +203,7 @@ footer a { display:inline-flex; align-items:center; min-height:44px }
 .event h3 { font:600 clamp(24px,2.3vw,32px)/1.16 var(--serif); letter-spacing:-.025em; text-wrap:pretty }
 .related .event h3 { font-size:clamp(21px,1.75vw,25px) }
 .project-note { color:#405570; font-size:15px; line-height:1.5; max-width:85ch; margin:6px 0 8px }
+.project-note a { text-decoration:underline }
 .model-index { display:flex; align-items:center; gap:0 clamp(12px,2vw,26px); flex-wrap:wrap; border-block:1px solid var(--line); margin:12px 0 4px }
 .model-index a { display:inline-flex; align-items:center; justify-content:center; min-height:44px; min-width:44px; font-size:14px; font-weight:600 }
 .paired { grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:6px }
@@ -219,12 +220,18 @@ footer a { display:inline-flex; align-items:center; min-height:44px }
 .event .sources { gap:0 16px; margin-top:6px }
 .event .sources a { min-height:44px }
 .interpretation { color:#405570 }
-.comparison { background:var(--deep); color:white; padding:18px; margin:18px 0; border-radius:6px }
+.comparison { container-type:inline-size; background:var(--deep); color:white; padding:18px; margin:18px 0; border-radius:6px }
 .comparison figcaption { font:500 13px/1.45 var(--mono); color:#dce8ff; margin-bottom:12px }
-.comparison>div { display:grid; align-items:center; grid-template-columns:9ch minmax(28px,1fr) 13ch; gap:8px; font:13px/2 var(--mono); color:#d9e7ff }
+.comparison>div { display:grid; align-items:center; grid-template-columns:12ch minmax(28px,1fr) 14ch; gap:8px; font:13px/2 var(--mono); color:#d9e7ff }
 .comparison>div:nth-of-type(even) { color:#83ebd2 }
 .comparison svg { width:100%; height:7px }
 .comparison b { text-align:right; font-weight:550 }
+/* A narrow article column can leave too little space to see a difference between runs. */
+@container (max-width: 360px) {
+  .comparison>div { grid-template-columns:1fr 1fr; gap:4px 8px; line-height:1.5 }
+  .comparison>div + div { margin-top:12px }
+  .comparison svg { grid-column:1/-1; grid-row:2 }
+}
 .legacy { max-width:780px; margin-top:28px }
 @media(max-width:1050px) {
   .brief-grid { display:block; margin-top:20px }
@@ -268,7 +275,6 @@ footer a { display:inline-flex; align-items:center; min-height:44px }
 }
 @media(max-width:390px) {
   .projects a { font-size:13px }
-  .comparison>div { font-size:12px; gap:6px }
   .project h2 { gap:8px }
   .project h2 small { font-size:12px }
 }

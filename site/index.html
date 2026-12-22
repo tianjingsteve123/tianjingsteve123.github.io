@@ -15,10 +15,10 @@
   <meta name="author" content="Tianjing Zhang">
   <link rel="stylesheet" href="styles.css?v=26068d03e3ba">
   <link rel="stylesheet" href="proposal.css?v=5cd11093100b">
-  <link rel="stylesheet" href="workspace-feature.css?v=a3505761644c">
+  <link rel="stylesheet" href="workspace-feature.css?v=41a9ac501ac4">
   <script src="demo-motion.js?v=a57ef5fd391d" defer></script>
   <script src="site-music.js?v=ab51ba64a29a" defer></script>
-  <script src="site-navigation.js?v=2ae61021f01a" defer></script>
+  <script src="site-navigation.js?v=8cafe06da4d6" defer></script>
   <script src="site-visits.js?v=2876a27964b4" defer></script>
   <meta property="og:type" content="website">
   <meta property="og:title" content="Tianjing Zhang — Digital Biology & AI">
@@ -178,21 +178,29 @@
           <header class="workspace-home" id="digital-biology-workspace">
             <div>
               <h2 id="workspace-title"><a href="/digital-biology/" class="workspace-home-cta">Digital Biology<span aria-hidden="true">↗</span></a></h2>
-              <p class="workspace-home-description">I write a weekly briefing on drug discovery and biotech investing. I also share code for protein design, simulation and cardiac mapping.</p>
+              <p class="workspace-home-description">I cover AI drug discovery and biotech deals. I also share code for protein design, simulation and cardiac mapping.</p>
             </div>
             <nav class="feature-links" aria-labelledby="workspace-title">
+              <a href="/digital-biology/#weekly">Technology</a>
               <a href="/digital-biology/deals/">Deals</a>
               <a class="workspace-link" href="/digital-biology/workspace/" aria-label="Open Digital Biology Workspace">Workspace</a>
               <a href="/digital-biology/courses/">Courses</a>
             </nav>
           </header>
-          <a class="workspace-home-image" id="biology-weekly" href="/digital-biology/#weekly" hreflang="en" aria-label="Read Digital Biology Weekly">
-            <picture>
-              <source type="image/avif" srcset="assets/demos/weekly-cover-620.avif?v=bc15c5119c22 620w, assets/demos/weekly-cover-1032.avif?v=c0319303f915 1032w" sizes="(max-width: 500px) calc(100vw - 40px), (max-width: 760px) 92vw, (max-width: 1129px) 45vw, 500px">
-              <source type="image/webp" srcset="assets/demos/weekly-cover.webp?v=5dd827a03c7c">
-              <img src="assets/demos/weekly-cover.png?v=3023089f02f3" width="1032" height="434" decoding="async" alt="Digital Biology Weekly: One fold or many?">
-            </picture>
-          </a>
+          <div class="biology-preview">
+            <a class="workspace-home-image discovery" id="biology-weekly" href="/digital-biology/#aidd">
+              <svg class="network" viewBox="0 0 228 200" aria-hidden="true">
+<defs><radialGradient id="bio-atom" cx="33%" cy="26%"><stop stop-color="#f3fff7"/><stop offset="1" stop-color="#94d5b9"/></radialGradient></defs>
+<g stroke="#aff6d2" fill="none" stroke-width="1.6">
+<path d="M28 93 131 26 207 116 101 172Z M131 26 101 172"/>
+<path opacity=".3" stroke-dasharray="3 4" d="M28 93 207 116M0 57 229 99M58 194 175 7"/>
+<circle cx="131" cy="26" r="22" opacity=".4"/><circle cx="101" cy="172" r="22" opacity=".4"/></g>
+<g fill="url(#bio-atom)"><circle cx="28" cy="93" r="8"/><circle cx="131" cy="26" r="10"/>
+<circle cx="207" cy="116" r="8"/><circle cx="101" cy="172" r="10"/></g></svg>
+              <span class="discovery-topic">AI drug discovery <span aria-hidden="true">↗</span></span>
+              <span id="discovery-title">What counts as a result?</span>
+            </a>
+          </div>
         </section>
       </div>
 
@@ -203,7 +211,7 @@
           <h2 id="projects-heading"><a href="/digital-biology/workspace/">Digital Biology Workspace</a></h2>
         </div>
         <div class="section-content">
-          <p class="section-intro" data-daily-briefs><time datetime="2026-12-22">Dec&nbsp;22</time> · <a href="/digital-biology/deals/2026-12-22/#campfield-salubris" aria-label="Digital Biology · cAMPfield adds a second mechanism to its oral IBD pipeline">cAMPfield adds a second mechanism to its oral IBD pipeline</a> · <a href="/computer-science/#daily/2026-12-21/hugging-face" aria-label="Computer Science · Hugging Face Trending · DeepSeek Flash makes parallel tool calls">Hugging Face Trending · DeepSeek Flash makes parallel tool calls</a></p>
+          <p class="section-intro" data-daily-briefs><time datetime="2026-12-22">Dec&nbsp;22</time> · <a href="/digital-biology/deals/2026-12-22/#campfield-salubris" aria-label="Digital Biology · cAMPfield adds a second mechanism to its oral IBD pipeline">cAMPfield adds a second mechanism to its oral IBD pipeline</a> · <a href="/computer-science/#daily/2026-12-22/pr-76171" aria-label="Computer Science · KVCR now releases pinned cache blocks when a write fails to start">KVCR now releases pinned cache blocks when a write fails to start</a></p>
           <ul class="demo-list" role="list">
             <li class="demo" id="rfd4">
               <h3><a href="/digital-biology/workspace/#rfd4">RFdiffusion4 / RFD4-Proteina</a></h3>
@@ -278,8 +286,8 @@
         <div class="section-content">
           <div class="research-feature" id="protein-design">
             <h3>Protein structure and design</h3>
-            <p><a href="https://arxiv.org/html/2603.14806v1#S5.F6">Fold-CP</a> uses context parallelism to distribute a single structure prediction across GPUs. On four NVIDIA H100s, we modeled all 3,605 residues of a PI4KA complex in one pass. Boltz-2 placed the EFR3A tail in a pocket between two other subunits. Fitting the complex in memory answers a computing question. The prediction alone cannot establish whether that contact forms in a cell.</p>
-            <p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13596280/#F3">Proteína-Complexa</a> designs a protein’s sequence and structure together. In a screen of 127 targets, the model and reward-guided search yielded at least one specific binder for 92. The denominator counts targets. A success rate per design would require the number of designs tested. In a <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13596280/#F6">separate experiment</a>, one design distinguished type A₂ red blood cells from type B cells.</p>
+            <p><a href="https://arxiv.org/html/2603.14806v1#S5.F6">Fold-CP</a> uses context parallelism to distribute a single structure prediction across GPUs. On four NVIDIA H100s, we modeled all 3,605 residues of a <a href="#paper-fold-cp">PI4KA complex</a> in one pass. Boltz-2 placed the EFR3A tail in a pocket between two other subunits. Fitting the complex in memory answers a computing question. The prediction alone cannot establish whether that contact forms in a cell.</p>
+            <p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13596280/#F3">Proteína-Complexa</a> designs a protein’s <a href="#paper-proteina">sequence and structure</a> together. In a screen of 127 targets, the model and reward-guided search yielded at least one specific binder for 92. The denominator counts targets. A success rate per design would require the number of designs tested. In a <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13596280/#F6">separate experiment</a>, one design distinguished type A₂ red blood cells from type B cells.</p>
           </div>
           <div class="research-feature" id="imaging-ai">
             <h3>AI in medical imaging</h3>
@@ -601,7 +609,7 @@
             <div>
               <p>A severe asthma attack landed me in the hospital in March 2025. I quit smoking, started exercising regularly, and lost more than five kilos in just over a year. I feel much better day to day. A Tencent Sports subscription got me watching Formula 1 and tennis. Tennis is now the sport I play most, and my wife and I are learning together.</p>
               <p>I have a soft spot for Taiwanese pop, especially the early albums by Nan Quan Mama, F.I.R., and Shin Band. I listen to Jay Chou and Eason Chan, along with Pets Tseng, Chang Chen-yue, TANK, Chen Jinglin, and puppiebelly. I enjoy orchestral music too.</p>
-              <p>To unwind, I put on Tatsuro Yamashita’s city pop or the jazz-inflected hip-hop of Nujabes. For this page I chose “Luv(sic.) pt3,” his collaboration with Shing02.</p>
+              <p>To unwind, I put on Tatsuro Yamashita’s city pop or the jazz-inflected hip-hop of Nujabes. For this page I chose “<a href="luv-sic/en/">Luv(sic.) pt3</a>,” his collaboration with Shing02.</p>
             </div>
           </div>
           <div class="about-topic about-topic-illustrated" id="markets-and-engineering">
@@ -624,7 +632,7 @@
               <source type="image/avif" srcset="assets/about/digital-biology-workbench.avif">
               <img class="about-topic-image" src="assets/about/digital-biology-workbench.jpg" width="720" height="480" alt="Illustrated lab workbench with a protein model on a monitor and an automated liquid-handling robot" loading="lazy" decoding="async">
             </picture>
-            <p>I spent much of those five years working on protein structure prediction, de novo design, and molecular dynamics simulations. I also collaborated with some of China’s most promising techbio companies on research and engineering for AI-driven drug discovery. Many of those teams now influence the field well beyond China.</p>
+            <p>I spent much of those five years working on <a href="#protein-design">protein structure prediction, de novo design</a>, and molecular dynamics simulations. I also collaborated with some of China’s most promising techbio companies on research and engineering for AI-driven drug discovery. Many of those teams now influence the field well beyond China.</p>
             <p>Digital biology excites me more than any other field in healthcare. Generative AI could change which drug programs we pursue as well as how quickly they advance. Researchers have long relied on experience and experimental evidence to make those choices. I think AI agents could help them weigh the evidence, identify new targets, explore treatments, and decide what to test in animal studies and clinical trials. Since the second half of 2026, that prospect has guided my work in global developer relations for digital biology at NVIDIA.</p>
             <p>Over the next five to ten years, I want to work with researchers and engineers to build tools others can try, publish our findings, and bring more developers into digital biology.</p>
             <ul class="about-directions">

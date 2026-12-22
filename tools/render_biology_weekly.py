@@ -164,7 +164,7 @@ def header(section):
     return f'''<a class="skip" href="#main">Skip to content</a>
 <header class="mast"><div class="shell bar">
 <a class="brand" href="{BASE}"><svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true">
-<path d="M4 3c10 1 6 17 16 18M20 3C10 4 14 20 4 21M7 5h10M9 8h6M9 16h6M7 19h10"/></svg>Digital Biology</a><a class="author" href="/" aria-label="Tianjing Zhang’s homepage"><span>Tianjing Zhang</span><b aria-hidden="true">TZ</b></a>
+<path d="M4 3c10 1 6 17 16 18M20 3C10 4 14 20 4 21M7 5h10M9 8h6M9 16h6M7 19h10"/></svg>Digital Biology</a><a class="author" href="/" aria-label="TZ — Tianjing Zhang home"><span>Tianjing Zhang</span><b aria-hidden="true">TZ</b></a>
 <nav class="nav" aria-label="Digital Biology">{nav}</nav>{search}</div></header>
 <div class="shell">'''
 
@@ -257,12 +257,12 @@ def course_gallery(home):
         ("receptor-ligand", chapter_urls["receptor-ligand"],
          "Receptor biology", "Receptor–ligand", "interactions",
          "Follow a ligand from a binding pocket to a cellular response. Compare molecules that bind equally well but send different signals.",
-         chapter_image("receptor-ligand"), "", "Open the receptor biology course",
+         chapter_image("receptor-ligand"), "#interactive-lab", "Explore receptor binding models",
          "#interactive-lab", "Binding models"),
         ("techbio-economics", chapter_urls["techbio-economics"],
          "Research decisions", "ML systems and", "TechBio economics",
          "Choose which molecules to test. Vary the budget, GPU hours and assay capacity to see when a different strategy yields more hits.",
-         chapter_image("techbio-economics"), "", "Open the TechBio economics course",
+         chapter_image("techbio-economics"), "#interactive-lab", "Explore the research budget model",
          "#interactive-lab", "Budget model"),
     ]
     heading, level = ("h1", "h2") if home else ("h2", "h3")
