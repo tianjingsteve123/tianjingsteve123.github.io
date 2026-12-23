@@ -1,23 +1,77 @@
 {
   "date": "2026-12-23",
-  "start": "2026-12-22 09:24",
-  "cutoff": "2026-12-23 09:25",
-  "lead": "InferenceX 修正 AgentX 的计时终点，DeepSeek 复测 8 个点中有 7 个的 P90 延迟上调。部署侧优先检查 vLLM 卡死风险和 Transformers FP8 尾块数值。日期按北京时间。",
+  "start": "2026-12-22 10:02",
+  "cutoff": "2026-12-23 13:29",
+  "lead": "A second pass raised NVIDIA Dory2.0’s SWE-bench Verified score from 47.1% to 61.5%. In an SGLang test, HPC-Ops increased DeepSeek-V4-Flash output by 9.4% at eight concurrent requests. A change to the AgentX timer explains why reported latency can rise even when throughput barely moves.",
   "communities": [
     {
       "project": "vLLM",
       "articles": [
         {
-          "id": "pr-76945",
-          "status": "已合并 · 正式版本待核",
+          "id": "pr-76560",
+          "status": "Merged · developer test",
           "sourceDate": "2026-12-23",
-          "title": "Mistral 5 避开可能卡死的 B300 MoE 配置",
-          "body": "针对 FlashInfer 0.7.8 之前版本，vLLM 调整 Nano TP1、TP2 和 Flash TP4 表中合计 15 项配置，将 FC1 k_steps 从 4 改为 8。作者在 B300 注入 20 微秒延迟后，旧配置全部卡死，新配置均通过，输出逐位一致。",
-          "implication": "使用相关版本的实例优先回归自动调优和首次推理。故障注入结果不能用于估计生产故障率。",
+          "title": "Muse Spark delivers 5.6% more tokens per second on a single stream",
+          "body": "Even in Muse-Spark-Open-816B-A42B-NVFP4, four matrix multiplications per decoder layer still use BF16. vLLM added specialized kernels for small batches. On eight B200s with an FP8 KV cache, the developer ran 60 ShareGPT prompts one at a time, with prefix caching off and 300 output tokens each. Mean time per token after the first fell from 5.06 to 4.79 ms.",
+          "implication": "The first token still took about 20 ms. At 16 concurrent requests, a separate test found a trade-off. FlashInfer CuTe DSL produced 1,888 tokens/s in total against 1,799 for the new kernels, but its first token took 109 ms against 96 ms.",
+          "refs": [
+            [
+              "PR #76560",
+              "https://github.com/vllm-project/vllm/pull/76560"
+            ],
+            [
+              "16-request comparison",
+              "https://github.com/vllm-project/vllm/pull/76560#issuecomment-7966064770"
+            ],
+            [
+              "Meta weights",
+              "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B-NVFP4"
+            ]
+          ],
+          "chart": {
+            "label": "Output across eight B200s · one request at a time",
+            "unit": "tok/s",
+            "rows": [
+              [
+                "cuBLAS",
+                195.83
+              ],
+              [
+                "New kernels",
+                206.77
+              ]
+            ]
+          }
+        },
+        {
+          "id": "pr-76945",
+          "status": "Merged · developer test",
+          "sourceDate": "2026-12-23",
+          "title": "vLLM avoids a B300 stall in Mistral 5 Nano and Flash",
+          "body": "With FlashInfer 0.7.7, the developer injected a 20 μs delay and reproduced a hang in all 15 affected expert kernel configurations. Doubling the first projection’s k_steps setting from four to eight cleared the stall in every case. The fix covers Mistral 5 Nano Preview on one or two B300s and Flash Preview on four.",
+          "implication": "Outputs matched bit for bit. Full-step timings stayed within 0.5% of the baseline for Nano on one GPU and Flash on four. The forced delay tells us little about how often a production server would stall.",
           "refs": [
             [
               "PR #76945",
               "https://github.com/vllm-project/vllm/pull/76945"
+            ],
+            [
+              "Mistral 5 preview",
+              "https://mistral.ai/news/mistral-5/"
+            ]
+          ]
+        },
+        {
+          "id": "pr-66132",
+          "status": "Merged · CPU test",
+          "sourceDate": "2026-12-23",
+          "title": "vLLM stops counting draft tokens that have left the cache",
+          "body": "After the draft model lost its cached attention blocks, vLLM still reported 256 reusable tokens in a developer test. The draft model could reuse none of them. The cache connector now checks how much of the prompt both models still have.",
+          "implication": "All six CPU test cases passed after the fix. The developer did not test a live transfer between GPU workers.",
+          "refs": [
+            [
+              "PR #66132",
+              "https://github.com/vllm-project/vllm/pull/66132"
             ]
           ]
         }
@@ -27,20 +81,74 @@
       "project": "SGLang",
       "articles": [
         {
-          "id": "pr-60659",
-          "status": "已合并 · 正式版本待核",
+          "id": "pr-57991",
+          "status": "Merged · developer test",
           "sourceDate": "2026-12-23",
-          "title": "修复 MLA 缓存访问未映射显存的问题",
-          "body": "SGLang 在 CUDA Graph 捕获和临时回放时只暴露已映射区域，最终按实际行数裁剪 KV 视图。作者报告 4×B200、DeepSeek V3 FP4 MTP、TP4 的 CI 通过。启用 breakable 预填充和捕获后自动定容后，KV 容量从 1,462,272 增至 1,874,496 token，增加 28.2%。",
-          "implication": "这是测试配置与修复共同作用下的容量变化。使用 FP8 MLA 缓存的实例优先复测冷启动、图回放和长上下文稳定性，吞吐增幅仍需另测。",
+          "title": "HPC-Ops lifts DeepSeek-V4-Flash throughput by 9.4% at eight concurrent requests",
+          "body": "SGLang added an optional backend for mixture-of-experts models on RTX PRO Blackwell. The author tested DeepSeek-V4-Flash with MXFP4 experts split across four 72 GB RTX PRO 5000 GPUs. Each request used 8,192 random input tokens and generated 1,024. At 64 concurrent requests the gain narrowed to 5.8%, from 804.3 to 851.3 output tokens/s in total.",
+          "implication": "The comparison used a patched v1.0.0-cu130 image with radix caching off and three paired runs per load. GSM8K chat scores stayed within run-to-run variation. The default backend remains FlashInfer for this setup.",
+          "refs": [
+            [
+              "PR #57991",
+              "https://github.com/sgl-project/sglang/pull/57991"
+            ],
+            [
+              "DeepSeek weights",
+              "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash"
+            ]
+          ],
+          "chart": {
+            "label": "Total output · eight concurrent requests · four GPUs",
+            "unit": "tok/s",
+            "rows": [
+              [
+                "FlashInfer",
+                416.5
+              ],
+              [
+                "HPC-Ops",
+                455.7
+              ]
+            ]
+          }
+        },
+        {
+          "id": "pr-60659",
+          "status": "Merged · CI verified",
+          "sourceDate": "2026-12-23",
+          "title": "SGLang fixes a startup crash in a four-GPU DeepSeek test",
+          "body": "NVIDIA’s DeepSeek-V3-0324-FP4 ran out of memory on four B200s while SGLang recorded CUDA graphs. Sizing the FP8 KV cache after recording freed space but exposed another bug. The attention backend could read addresses with no GPU memory behind them. SGLang now limits those reads to mapped memory.",
+          "implication": "With both changes, the test fit 1,874,496 cached tokens, up 28.2% from 1,462,272. It scored 97% on 200 GSM8K questions with multi-token prediction. The test did not measure a throughput gain.",
           "refs": [
             [
               "PR #60659",
               "https://github.com/sgl-project/sglang/pull/60659"
             ],
             [
-              "CI 51199899563",
+              "CUDA test run",
               "https://github.com/sgl-project/sglang/actions/runs/51199899563"
+            ],
+            [
+              "Test configuration",
+              "https://github.com/sgl-project/sglang/blob/0e0237a7f940aedc01f01eae7166cd8c041a0798/test/registered/spec/eagle/test_deepseek_v3_fp4_mtp_small.py"
+            ]
+          ]
+        },
+        {
+          "id": "release-101",
+          "status": "Released",
+          "sourceDate": "2026-12-22",
+          "title": "SGLang 1.0.1 extends CUDA graph replay to two more prefill backends",
+          "body": "FlashInfer CuTe DSL and MegaMoE can now replay CUDA graphs while processing prompts for NVFP4 mixture-of-experts models. For matching batch shapes, the CPU can submit a recorded sequence of GPU operations in one call instead of launching each operation separately.",
+          "implication": "One NVIDIA image covers Blackwell and Rubin. For wheel installs, the release requires PyTorch 2.15 built for CUDA 13.4. Teams still on CUDA 13.0 need to update their environment before upgrading.",
+          "refs": [
+            [
+              "SGLang v1.0.1",
+              "https://github.com/sgl-project/sglang/releases/tag/v1.0.1"
+            ],
+            [
+              "Prefill support",
+              "https://github.com/sgl-project/sglang/pull/50684"
             ]
           ]
         }
@@ -50,20 +158,50 @@
       "project": "Strata",
       "articles": [
         {
-          "id": "strata-0238",
-          "status": "已发布 · v0.2.38",
-          "sourceDate": "2026-12-22",
-          "title": "Muse-Glimmer 1.5 30B 加入桌面端和终端界面",
-          "body": "覆盖 NVIDIA、AMD、Intel Arc 和 Apple Silicon。应用会自动选择模型文件并配置视觉和草稿解码，同时修复命令行更新需运行两次的问题。",
-          "implication": "使用该模型或受升级问题影响的用户可试用。0.2.39 已有版本号提交，尚未核实正式发布。",
+          "id": "strata-0240",
+          "status": "Released · v0.2.40",
+          "sourceDate": "2026-12-23",
+          "title": "Strata checks all five files before loading DeepSeek",
+          "body": "Strata 0.2.39 added DeepSeek-V4.1-Flash-1214. The 0.2.40 hotfix updates the desktop and terminal apps to fetch every shard of three GGUF builds from ISTA-DASLab. It also corrects the filenames for the Engram, drafting and vision files.",
+          "implication": "If setup failed partway through, the app now checks that the selected build is complete before it starts. The inference engine stays at 0.1.91, so there is no new engine to download.",
           "refs": [
             [
-              "v0.2.38",
+              "Release 0.2.40",
+              "https://github.com/Niko1221/Strata/releases/tag/v0.2.40"
+            ],
+            [
+              "Catalog patch",
+              "https://github.com/Niko1221/Strata/commit/715c2c3b1d19d4b87b1a930e20a3286d25765d11"
+            ],
+            [
+              "ISTA-DASLab files",
+              "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF/tree/main"
+            ],
+            [
+              "DeepSeek weights",
+              "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+            ]
+          ]
+        },
+        {
+          "id": "strata-0238",
+          "status": "Released · v0.2.38",
+          "sourceDate": "2026-12-22",
+          "title": "Muse Glimmer 1.5 comes to Strata’s desktop and terminal apps",
+          "body": "Strata now selects the files for Meta’s Muse-Glimmer-1.5-30B and sets up vision and speculative decoding automatically on NVIDIA, AMD, Intel Arc and Apple Silicon. The command-line updater also finishes in one pass.",
+          "implication": "The December 23 follow-up, 0.2.39, fixes stalls when Windows uses the CPU to encode images and garbled replies in long conversations on Macs and Intel Arc.",
+          "refs": [
+            [
+              "Release 0.2.38",
               "https://github.com/Niko1221/Strata/releases/tag/v0.2.38"
             ],
             [
-              "0.2.39 版本提交",
-              "https://github.com/Niko1221/Strata/commit/0e462ef1a751b5be39276dcac4cf9850643e6226"
+              "Release 0.2.39",
+              "https://github.com/Niko1221/Strata/releases/tag/v0.2.39"
+            ],
+            [
+              "Meta model card",
+              "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"
             ]
           ]
         }
@@ -71,32 +209,178 @@
     },
     {
       "project": "Hugging Face",
+      "note": "Mistral 5 Nano Preview held first place. Since December 22, Muse Glimmer 1.5 30B has climbed to second, trading places with DeepSeek-V4.1-Flash-1214. Qwen4-35B-A3B stayed fourth. Nemotron-Labs Cascade-3-30B-A3B took fifth as Mistral 5 Flash Preview slipped to sixth. Trending measures popularity.",
+      "trending": {
+        "observedAt": "2026-12-23T13:21:44+08:00",
+        "models": [
+          "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+          "meta-models/Muse-Glimmer-1.5-30B",
+          "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+          "Qwen/Qwen4-35B-A3B",
+          "nvidia/Nemotron-Labs-Cascade-3-30B-A3B"
+        ]
+      },
       "articles": [
         {
-          "id": "pr-49882",
-          "status": "已合并 · 正式版本待核",
-          "sourceDate": "2026-12-23",
-          "title": "修复 FP8 尾块反量化的隐性数值偏差",
-          "body": "DeepSeek V3/R1 的 576×7168 权重对应 5×56 缩放网格。旧实现按行数反推块高，可能报错，其他形状下还可能静默算错。新路径在配置匹配时按声明块大小展开并裁剪缩放因子。",
-          "implication": "使用 Transformers 反量化加载分块 FP8 权重时，优先对照尾块与参考输出，不能只检查加载成功。",
+          "id": "nemotron-dory-2",
+          "family": "Nemotron",
+          "sourceDate": "2026-12-22",
+          "status": "Open weights · NVIDIA evaluation",
+          "title": "A second pass helps NVIDIA’s Dory2.0 solve more coding tasks",
+          "body": "NVIDIA announced Nemotron-Labs Dory2.0 4B on December 22. For each token, the model can run the same 24-layer block one to four times. Unlike Dory1.0, it learns how much to revise at each pass. During post-training, deeper runs teach shallower ones. NVIDIA offers BF16, NVFP4 and GGUF weights under OpenMDW 1.1.",
+          "implication": "Most of the gain on SWE-bench Verified came on the second pass. NVIDIA estimates that two passes reduced generation cost per solved task on 10 of 13 benchmarks compared with one pass. Four passes beat the one-pass cost on just six.",
+          "chart": {
+            "label": "SWE-bench Verified · share of tasks solved",
+            "unit": "%",
+            "rows": [
+              [
+                "1 pass",
+                47.1
+              ],
+              [
+                "2 passes",
+                61.5
+              ],
+              [
+                "3 passes",
+                64.1
+              ],
+              [
+                "4 passes",
+                65.5
+              ]
+            ]
+          },
           "refs": [
             [
-              "PR #49882",
+              "NVIDIA · December 22",
+              "https://research.nvidia.com/labs/nemotron/dory2.0/"
+            ],
+            [
+              "Model card and scores",
+              "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16#benchmarks"
+            ],
+            [
+              "NVFP4",
+              "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4"
+            ],
+            [
+              "GGUF",
+              "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF"
+            ]
+          ]
+        },
+        {
+          "id": "zonos3-small",
+          "status": "Open weights · hosted API",
+          "sourceDate": "2026-12-23",
+          "title": "ZONOS3-Small can transcribe a conversation and describe how it sounded",
+          "body": "Zyphra announced ZONOS3-Small on December 22. It extends Mini’s speech synthesis to transcription, translation and questions about audio. The model uses 3.9 billion of its 61 billion parameters per token. It trained on about five million hours of paired speech and text in both directions. Zyphra posted the BF16 weights after reinforcement learning on December 23, Beijing time.",
+          "implication": "Zyphra reports a 4.84% word error rate on the clean, 35-language ZTTS2-Eval set. The test checks whether a speech recognizer can recover the words from the generated audio. It says little about how natural the voice sounds. Zyphra offers a hosted API and Apache 2.0 weights. Its NVFP4 runtime uses about 40 GiB on one H100.",
+          "refs": [
+            [
+              "Zyphra · December 22",
+              "https://www.zyphra.com/our-work/zonos3-small"
+            ],
+            [
+              "Model card",
+              "https://huggingface.co/Zyphra/ZONOS3-Small"
+            ],
+            [
+              "BF16 weights · December 23",
+              "https://huggingface.co/Zyphra/ZONOS3-Small/commit/297733774343601512f623c058d0d923e037c84b"
+            ],
+            [
+              "Mini",
+              "https://www.zyphra.com/our-work/zonos3-mini"
+            ]
+          ]
+        },
+        {
+          "id": "cowtracker2",
+          "status": "Research weights",
+          "sourceDate": "2026-12-23",
+          "title": "CoWTracker2 separates camera motion from movement in the scene",
+          "body": "A point on a wall can cross the screen when the camera pans. Meta’s CoWTracker2 predicts both the point’s position in the frame and whether it moved in the world. With the same training dataset, Meta reports that the Average Jaccard score for tracking and visibility rose from 71.3 for CoWTracker to 73.3 for CoWTracker2, averaged over four video benchmarks.",
+          "implication": "Those scores cover 2D tracking only. The accuracy of the new motion flag is a separate question. Meta posted 3.9 GB of FP32 weights for noncommercial research and estimates that tracking 100 frames takes about 20 GB of GPU memory. The linked code repository returned a 404 on December 23.",
+          "refs": [
+            [
+              "Meta model card",
+              "https://huggingface.co/facebook/cowtracker2"
+            ],
+            [
+              "Weight upload",
+              "https://huggingface.co/facebook/cowtracker2/commit/466dc512f52d47e603cdcd8963444b3fa4aca1f2"
+            ]
+          ]
+        },
+        {
+          "id": "cascade-3-frontiercode",
+          "sourceDate": "2026-12-22",
+          "status": "Benchmark update · weights unchanged",
+          "title": "NVIDIA adds a code review score for Cascade-3",
+          "body": "NVIDIA’s December 22 update gives Nemotron-Labs Cascade-3-30B-A3B a score of 15.7 on FrontierCode-AA 2.0. Its table lists Qwen4-35B-A3B at 16.1. Only the model card and chart changed. The December 18 weights remain available under OpenMDW 1.1.",
+          "implication": "The benchmark asks whether a maintainer would merge each patch across 132 private tasks. Failing a blocking check earns zero. Other patches can earn partial credit. Without comparable run settings and uncertainty estimates, a 0.4-point gap gives little reason to prefer either model.",
+          "refs": [
+            [
+              "Card revision · December 22",
+              "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B/commit/23c98627bbd8895ab66fa8fc4d489e54a0999ffa"
+            ],
+            [
+              "NVIDIA score table",
+              "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B#benchmark-results"
+            ],
+            [
+              "NVIDIA · December 18",
+              "https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/"
+            ],
+            [
+              "Scoring rules",
+              "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
+            ],
+            [
+              "Qwen4 model card",
+              "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+            ]
+          ]
+        },
+        {
+          "id": "pr-49882",
+          "status": "Merged · Transformers",
+          "sourceDate": "2026-12-23",
+          "title": "Transformers fixes the last block of some FP8 weights",
+          "body": "A 576 × 7,168 weight matrix in DeepSeek-V3 and DeepSeek-R1 uses a 5 × 56 grid of scale factors. Four blocks cover 128 rows each. The last covers just 64. Inferring block height by dividing 576 by five could make loading fail.",
+          "implication": "Other shapes could load with the wrong scales. When the grid matches the configured block size, Transformers now expands the scales at that size and trims the final block.",
+          "refs": [
+            [
+              "Transformers #49882",
               "https://github.com/huggingface/transformers/pull/49882"
+            ],
+            [
+              "DeepSeek-V3",
+              "https://huggingface.co/deepseek-ai/DeepSeek-V3"
+            ],
+            [
+              "DeepSeek-R1",
+              "https://huggingface.co/deepseek-ai/DeepSeek-R1"
             ]
           ]
         },
         {
           "id": "pr-51933",
-          "status": "已合并 · 正式版本待核",
+          "status": "Merged · Transformers",
           "sourceDate": "2026-12-23",
-          "title": "Gemma 4 连续批处理保留兼容的注意力后端",
-          "body": "Gemma 4 31B 全注意力层头维度为 512。连续批处理发现有层超过 256 时，将跳过从 SDPA 自动切换到受此上限限制的 Flash Attention 路径。",
-          "implication": "遇到 generate_batch 首请求失败的部署值得复测，检查实际后端与峰值显存。",
+          "title": "A backend check prevents a first-request error in Gemma 4",
+          "body": "Gemma 4 31B IT uses 512 dimensions per head in its full-attention layers. Continuous batching could switch the model to a FlashAttention kernel that accepts at most 256. The first batch would then fail.",
+          "implication": "Transformers now checks what the installed backend and GPU support before switching. In the reported case, it keeps PyTorch’s scaled dot product attention. An explicit request for an incompatible kernel triggers a warning at load time.",
           "refs": [
             [
-              "PR #51933",
+              "Transformers #51933",
               "https://github.com/huggingface/transformers/pull/51933"
+            ],
+            [
+              "Gemma 4 31B IT",
+              "https://huggingface.co/google/gemma-4-31B-it"
             ]
           ]
         }
@@ -107,23 +391,87 @@
       "articles": [
         {
           "id": "pr-5898",
-          "status": "基准修订 · 已入库",
+          "status": "Benchmark correction",
           "sourceDate": "2026-12-23",
-          "title": "AgentX 改用完整响应计时，DeepSeek 复测 8 个点已入库",
-          "body": "DeepSeek V4.1 Flash FP4、GB200、Dynamo + SGLang，运行 51059236711。旧测试在最后一块文本处停止计时，ignore_eos 下服务端可能仍在生成。复测关闭推理和工具解析器，使用 agentx-harness 1.0.15 同时记录 HTTP 响应结束时间。维护者报告 8 个点中 7 个的 P90 端到端延迟高于旧值，最大差幅 12%。",
-          "implication": "按完整响应时间重算延迟达标率。解析器与计时口径同时变化，不能归因于模型退化。未完整核对卡数、轨迹长度、并发、服务镜像及延迟门槛，不推算吞吐或单位成本。",
+          "title": "DeepSeek’s reported p90 latency rose by a second at 12 sessions",
+          "body": "At 12 concurrent AgentX sessions, the 90th percentile of end-to-end latency rose from 5.09 to 6.09 seconds. Output per GPU fell just 0.3%, from 146.55 to 146.14 tokens/s. Both tests ran DeepSeek-V4.1-Flash in FP4 on four GB200 GPUs with Dynamo, SGLang and native DSpark on December 14 and 22 UTC.",
+          "implication": "The old timer stopped at the last text chunk while the server could still be generating. The rerun disabled the parsers and tracked HTTP completion. The final data show increases of 2.0–19.6% across all eight matched configurations. The earlier estimate covered seven and topped out at 12%. Timing and request mix both changed, so the results cannot isolate model speed.",
           "refs": [
             [
-              "PR #5898",
+              "InferenceX #5898",
               "https://github.com/SemiAnalysisAI/InferenceX/pull/5898"
             ],
             [
-              "原始运行",
-              "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/51059236711"
+              "Original data",
+              "https://inferencex.semianalysis.com/api/v1/benchmarks?model=DeepSeek-V4.1-Flash&runId=49196499776&exactRun=true"
             ],
             [
-              "入库报告",
-              "https://github.com/SemiAnalysisAI/InferenceX/pull/5898#issuecomment-7970451218"
+              "Rerun data",
+              "https://inferencex.semianalysis.com/api/v1/benchmarks?model=DeepSeek-V4.1-Flash&runId=51059236711&exactRun=true"
+            ],
+            [
+              "Timing change",
+              "https://github.com/SemiAnalysisAI/agentx-harness/pull/79"
+            ],
+            [
+              "Model card",
+              "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash"
+            ]
+          ]
+        },
+        {
+          "id": "pr-5953",
+          "status": "Benchmark correction",
+          "sourceDate": "2026-12-23",
+          "title": "MiniMax’s first token arrived sooner, but gaps between tokens grew",
+          "body": "At four concurrent AgentX sessions, median time to first token fell from 94.46 to 73.45 ms. The 90th percentile of time between tokens rose from 1.23 to 1.39 ms. The same pattern held across all six settings. The November 20 and December 22 UTC runs used MiniMax-M3.1-Flash in FP4 with Dynamo, vLLM and native DSpark. The four-session test used eight GB300 GPUs.",
+          "implication": "The old parser hid a leading marker. Counting it can make the first token appear earlier even if readable text arrives at the same time. At 950 sessions on 32 GB300 GPUs, output per GPU barely moved, from 2,575 to 2,583 tokens/s.",
+          "refs": [
+            [
+              "InferenceX #5953",
+              "https://github.com/SemiAnalysisAI/InferenceX/pull/5953"
+            ],
+            [
+              "Original data",
+              "https://inferencex.semianalysis.com/api/v1/benchmarks?model=MiniMax-M3.1-Flash&runId=44688950638&exactRun=true"
+            ],
+            [
+              "Rerun data",
+              "https://inferencex.semianalysis.com/api/v1/benchmarks?model=MiniMax-M3.1-Flash&runId=51187904632&exactRun=true"
+            ],
+            [
+              "Model card",
+              "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash"
+            ]
+          ]
+        },
+        {
+          "id": "pr-5949",
+          "status": "Benchmark correction",
+          "sourceDate": "2026-12-23",
+          "title": "Kimi’s median wait for the first token reached 17 seconds at 16 sessions",
+          "body": "At 16 concurrent AgentX sessions, median time to first token rose from 13.70 to 17.28 seconds. Output held near 52 tokens/s per GPU. InferenceX tested Kimi-K3.1-Pro in FP4 with SGLang and the Kimi-K3.1-Dflash2-Preview draft model on eight B300 GPUs on November 5 and December 23 UTC.",
+          "implication": "The rerun disabled parsers and used longer prompts on average, up from 139,032 to 143,729 tokens. The cause of the delay remains unclear. At 24 sessions, the median was just 0.54 seconds, but that run split the work differently across GPUs. It cannot tell us whether more traffic helped.",
+          "refs": [
+            [
+              "InferenceX #5949",
+              "https://github.com/SemiAnalysisAI/InferenceX/pull/5949"
+            ],
+            [
+              "Original data",
+              "https://inferencex.semianalysis.com/api/v1/benchmarks?model=Kimi-K3.1-Pro&runId=41932307764&exactRun=true"
+            ],
+            [
+              "Rerun data",
+              "https://inferencex.semianalysis.com/api/v1/benchmarks?model=Kimi-K3.1-Pro&runId=51202379303&exactRun=true"
+            ],
+            [
+              "Model card",
+              "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
+            ],
+            [
+              "Draft weights",
+              "https://huggingface.co/RadixArk/Kimi-K3.1-Dflash2-Preview"
             ]
           ]
         }
