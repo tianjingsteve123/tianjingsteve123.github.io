@@ -1,0 +1,103 @@
+{
+  "date": "2026-12-21",
+  "coverage_from": "2026-12-21",
+  "through": "2026-12-23",
+  "summary": "In multiple myeloma, a high response rate supported accelerated approval. In beta thalassemia, just five patients provide the first clinical evidence behind a financing update. The next question in both diseases is how long the benefit lasts.",
+  "items": {
+    "pipeline": [
+      {
+        "source_id": "anitocel-fda",
+        "publisher": "US Food and Drug Administration",
+        "date": "2026-12-21",
+        "evidence_type": "Accelerated approval",
+        "title": "What a 95% response rate tells us about Zenddmya",
+        "summary": "The FDA granted accelerated approval to anitocabtagene autoleucel, a BCMA-directed CAR T-cell therapy, after at least three prior lines for relapsed or refractory multiple myeloma. Prior treatment must include a proteasome inhibitor, an immunomodulator and an anti-CD38 antibody. Among 113 evaluable patients treated in the recommended dose range in single-arm iMMagine-1, 95% responded (95% CI 88.8–98.0%). Median response duration was 25.6 months (95% CI 20.3 to not estimable). The study cannot establish a survival advantage over other treatments. Boxed warnings include cytokine release syndrome and neurologic toxicity.",
+        "references": [
+          {
+            "label": "FDA · approval and efficacy population",
+            "url": "https://www.fda.gov/drugs/cancer-approvals/fda-grants-accelerated-approval-anitocabtagene-autoleucel-relapsed-or-refractory-multiple-myeloma"
+          },
+          {
+            "label": "iMMagine-1 · NCT05396885",
+            "url": "https://clinicaltrials.gov/study/NCT05396885"
+          }
+        ]
+      },
+      {
+        "source_id": "hansoh-eu",
+        "publisher": "Hansoh Pharmaceutical",
+        "date": "2026-12-22",
+        "evidence_type": "Regulatory disclosure",
+        "title": "The European Commission authorizes aumolertinib for two patient groups",
+        "summary": "Hansoh reported on December 22 that the European Commission granted approval on December 21. The monotherapy indication covers adults with advanced non-small cell lung cancer. First-line use requires an EGFR exon 19 deletion or exon 21 L858R substitution. The other indication covers EGFR T790M-positive disease. The filing gives no country-level reimbursement decisions or new survival comparison.",
+        "references": [
+          {
+            "label": "Hansoh · Hong Kong exchange filing",
+            "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1222/2026122200017.pdf"
+          }
+        ]
+      },
+      {
+        "source_id": "clinical-supply-20261222",
+        "publisher": "Psyence Biomedical · Decoy Therapeutics",
+        "date": "2026-12-22",
+        "evidence_type": "Manufacturing updates",
+        "title": "What the two 2027 supply targets leave open",
+        "summary": "Psyence reported that PsyLabs had begun manufacturing a pharmaceutical ingredient for potential clinical supply in 2027. Its subsidiary Novaspore contracted with Sterling. Psyence owns about 43.37% of PsyLabs and is outside that contract. Separately, Decoy reported work with Bachem ahead of a planned clinical trial application in the second half of 2027. Neither update establishes a new signing date, permission to start a trial or patient benefit. Neither is counted as a fresh deal.",
+        "references": [
+          {
+            "label": "Psyence · SEC exhibit",
+            "url": "https://www.sec.gov/Archives/edgar/data/1985062/000121390026131642/ea031621601ex99-1.htm"
+          },
+          {
+            "label": "Decoy · issuer release via GlobeNewswire",
+            "url": "https://www.globenewswire.com/news-release/2026/12/22/3425862/0/en/decoy-therapeutics-manufactures-pan-coronavirus-antiviral-candidates-at-high-purity-begins-scale-up-for-phase-1.html"
+          }
+        ]
+      }
+    ],
+    "investment": [
+      {
+        "source_id": "correctsequence-qiming",
+        "publisher": "Qiming Venture Partners",
+        "date": "2026-12-22",
+        "evidence_type": "Investor confirmation of an earlier round",
+        "title": "What CorrectSequence still needs to show after five patients stopped transfusions",
+        "summary": "Qiming confirmed on December 22 that it participated in CorrectSequence’s completed Series B for trials, manufacturing and hiring. It gave no round size or closing date. In an uncontrolled Phase 1 study of CS-101 for transfusion-dependent beta thalassemia, all five participants stopped receiving red cell transfusions. Median follow-up was 23 months. The study cannot separate the risks of conditioning from those of the cell product. The next question is how often patients remain transfusion-free in a larger cohort, including treatment complications and manufacturing failures.",
+        "references": [
+          {
+            "label": "Qiming · December 22 portfolio update",
+            "url": "https://www.qimingvc.com/cn/news/%E5%90%AF%E6%98%8E%E5%91%A8%E6%8A%A5-%E5%90%AF%E6%98%8E%E5%88%9B%E6%8A%95%E6%8A%95%E8%B5%84%E4%BC%81%E4%B8%9A%E8%A6%81%E9%97%BB%E5%8D%81%E6%9D%A1-vol41-20261222"
+          },
+          {
+            "label": "Nature · CS-101 study",
+            "url": "https://doi.org/10.1038/s41586-026-10342-9"
+          },
+          {
+            "label": "CorrectSequence · published Phase 1 data",
+            "url": "https://www.correctsequence.com/news/shownews.php?id=493"
+          },
+          {
+            "label": "NCT06024876 · study endpoints",
+            "url": "https://clinicaltrials.gov/study/NCT06024876"
+          }
+        ]
+      },
+      {
+        "source_id": "sana-runway",
+        "publisher": "Sana Biotechnology",
+        "date": "2026-12-21",
+        "evidence_type": "Company forecast",
+        "title": "What a projected cash runway into 2028 buys Sana",
+        "summary": "Sana expects initial SG293 data in 2027 and has opened a US site for its separate SC451 study. If the offering closes as planned, the company expects to fund operations into 2028. Whether it reaches those clinical milestones within that window depends on enrollment and manufacturing costs. The company did not publish a budget by program.",
+        "references": [
+          {
+            "label": "Sana · clinical and financial update",
+            "url": "https://rss.globenewswire.com/news-release/2026/12/21/3425119/0/en/sana-biotechnology-announces-fda-clearance-of-investigational-new-drug-application-for-sc451-a-hypoimmune-pancreatic-islet-cell-therapy-activation-of-first-clinical-site-initiation.html"
+          }
+        ]
+      }
+    ]
+  },
+  "highlights": {}
+}

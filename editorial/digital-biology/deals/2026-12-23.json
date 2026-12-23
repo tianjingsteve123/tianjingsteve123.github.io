@@ -1,0 +1,1252 @@
+{
+  "date": "2026-12-23",
+  "cutoff": "2026-12-23T11:44:42+08:00",
+  "editorial_version": 2,
+  "headline": "Can a change on a bone scan justify a US$30 million bet?",
+  "summary": "Formation Bio agreed to pay US$30 million upfront for MIV-711. In a knee trial, the drug slowed a change in bone structure but missed its pain endpoint. The buyer has yet to name its next major indication. Elsewhere, Gilead exercised a US$80 million option on one cancer program, while AstraZeneca licensed an inhaled RNA drug for up to US$440 million including milestones.",
+  "coverage_note": "We checked announcements from 11:07 on December 22 to 11:44 on December 23, Shanghai time, and revisited the prior 48 hours. December 21 items come from that second pass. Two earlier financings retain their announcement dates, AdaptVac on December 18 and XellSmart on December 16. Of ten investor sites, nine offered at least partial access. ARCH, Endpoints and Fierce Biotech blocked direct access. Some media pages showed listings only and some SEC documents were available through indexed filings. These are selected disclosures.",
+  "cases": [
+    {
+      "id": "formation-medivir",
+      "parties": "Formation Bio × Medivir",
+      "event_date": "2026-12-22",
+      "transaction_type": "bd",
+      "status": "Exclusive worldwide license signed",
+      "amount": "US$30M upfront plus up to US$367.5M in milestones",
+      "title": "Why pay US$30 million upfront for a drug that missed its pain endpoint?",
+      "terms": "Medivir’s OsteoCat licensed MIV-711 to Formation Bio’s Greenpoint Bio. Formation will fund further development, including osteogenesis imperfecta and Perthes disease. Its main new musculoskeletal indication remains confidential. The US$397.5M maximum includes the upfront and milestones. Royalties, a share of sublicensing income and 50% of net proceeds from any qualifying priority review voucher sale sit outside it.",
+      "rationale": "Formation can test an oral drug that already has human imaging data. If the next disease makes structural damage more directly relevant to disability, a change on a scan might predict a benefit patients notice. The new indication and endpoint will determine whether that argument holds.",
+      "competition": "In a 244-person knee osteoarthritis trial, MRI showed less enlargement of the medial femoral bone area with MIV-711. At 26 weeks the adjusted difference for 200 mg versus placebo was −14.7 mm² (95% CI −25.3 to −4.02, n=135). This secondary finding cannot predict how the drug would compare with usual care for a different disease. Patent life in the new indication is unclear.",
+      "risk": "Pain was the primary outcome. At week 26 the adjusted 200 mg versus placebo difference was −0.076 points on a 0–10 scale (95% CI −0.703 to 0.55, n=141). The interval includes zero. Under the prespecified testing order, the lower dose could yield only a descriptive result once the higher dose missed.",
+      "watch": "Look for the new trial’s population, active treatment background and primary endpoint. A structural change with no functional gain would weaken the case for a large follow-up trial.",
+      "anatomy": {
+        "target": "Osteoclasts use cathepsin K to break down type I collagen in bone. Inhibiting that enzyme could slow matrix loss.",
+        "epitope": "An enzyme inhibitor has no antibody epitope to report.",
+        "scaffold": "MIV-711 is an oral small molecule.",
+        "binder": "Enzyme inhibition does not measure fracture risk or pain relief.",
+        "format": "The earlier trial tested daily oral doses of 100 and 200 mg. The next regimen is undisclosed."
+      },
+      "tools": {
+        "rfd4": "Protein design has little bearing on a clinical endpoint for this small molecule.",
+        "md": "An enzyme model cannot resolve the gap between imaging and pain.",
+        "rosalind": "Read the prespecified testing order first. The registry and paper report slightly different placebo pain changes (−1.3 and −1.4). The treatment comparison here uses the registry’s adjusted estimate."
+      },
+      "course_lens": {
+        "focus": "function",
+        "evidence_gate": "Will a prespecified patient outcome improve alongside tissue structure in the population Formation selects?",
+        "capital_question": "Formation assumes study costs. Medivir estimates this frees about US$15M of budget. A proposed distribution of net upfront proceeds still needs shareholder approval."
+      },
+      "references": [
+        [
+          "Medivir · license terms and conditions (PDF)",
+          "https://storage.mfn.se/0b3635dc-dbe5-40dc-b78b-80b91716cebb/medivir-out-licenses-miv-711-to-formation-bio-upfront-usd-30m-and-total-deal-value-usd-397-5m-plus-royalties.pdf"
+        ],
+        [
+          "Formation Bio · licensee announcement",
+          "https://www.prnewswire.com/news-releases/formation-bio-in-licenses-exclusive-worldwide-rights-to-medivirs-miv-711-in-deal-worth-up-to-397-5-million-302973605.html"
+        ],
+        [
+          "Medivir · mechanism of MIV-711",
+          "https://www.medivir.com/our-projects/proprietary/miv-711"
+        ],
+        [
+          "EU trial results · 2015-003230-26",
+          "https://www.clinicaltrialsregister.eu/ctr-search/trial/2015-003230-26/results"
+        ],
+        [
+          "Phase 2a publication · Annals of Internal Medicine",
+          "https://pubmed.ncbi.nlm.nih.gov/31887743/"
+        ]
+      ],
+      "map": {
+        "asset": "MIV-711",
+        "modality": "Oral enzyme inhibitor",
+        "stage": "Phase 2a knee data, new indication undisclosed",
+        "targets": [
+          "Cathepsin K"
+        ]
+      },
+      "economics": {
+        "initial": "US$30M due at signing",
+        "contingent": "Up to US$367.5M in milestones plus half of any qualifying voucher sale proceeds, net",
+        "royalties": "Mid-single to low-double digit rates on net sales, plus a share of sublicensing income",
+        "financing": "Formation funds development. Its US$600M fund is a separate vehicle.",
+        "rights": "Greenpoint Bio holds exclusive worldwide MIV-711 rights."
+      }
+    },
+    {
+      "id": "gilead-tentarix",
+      "parties": "Gilead × Tentarix",
+      "event_date": "2026-12-21",
+      "transaction_type": "acquisition",
+      "status": "Option exercised, acquisition closed December 17",
+      "amount": "US$80M one-time exercise payment",
+      "title": "Gilead buys one cancer program and leaves the platform with Tentarix",
+      "terms": "Gilead acquired the subsidiary that holds one immuno-oncology candidate. It takes sole responsibility for further research, development and commercialization. The US$66M announced in 2023 covered three collaborations and included an equity investment. It cannot all be assigned to this asset.",
+      "rationale": "The option let Gilead wait until Tentarix identified a development candidate before assuming the full cost. It now owns one program while Tentarix keeps the right to pursue other projects on the same platform.",
+      "competition": "The relevant alternative is broader immune activation. A more selective drug would need to preserve antitumor activity while reducing unwanted effects. No target pair or candidate identifier links the purchase to a specific patent family or jurisdiction.",
+      "risk": "Activity in the intended immune cells may still overlap with harmful systemic effects. The companies disclosed no patient outcomes.",
+      "watch": "A named molecule and early human safety and activity data would let investors judge whether selectivity survives at clinically relevant exposure.",
+      "anatomy": {
+        "target": "Tentarix aims to activate an antitumor response in selected immune cells. It has not named the pathway or tumor type.",
+        "epitope": "No binding sites were identified publicly.",
+        "scaffold": "The Tentacles platform makes multispecific proteins. The exact construct remains undisclosed.",
+        "binder": "The proposed advantage depends on which cells respond to the protein.",
+        "format": "Gilead bought a development candidate. No clinical dose or schedule was reported."
+      },
+      "tools": {
+        "rfd4": "A protein design model cannot identify a confidential construct from the platform name.",
+        "md": "A binding simulation would leave systemic toxicity unresolved.",
+        "rosalind": "Trace the 2023 option to the acquired entity before attributing any platform data or patents to this candidate."
+      },
+      "course_lens": {
+        "focus": "function",
+        "evidence_gate": "Does the safety margin remain meaningful at an exposure associated with antitumor activity?",
+        "capital_question": "Can Gilead take this candidate into the clinic without buying the rest of the discovery operation?"
+      },
+      "references": [
+        [
+          "Tentarix · exercise and closing",
+          "https://www.tentarix.com/news/gilead-acquires-tentarix-immuno-oncology-program"
+        ],
+        [
+          "Original collaborations · August 2023",
+          "https://www.tentarix.com/news/gilead-and-tentarix-collaboration"
+        ]
+      ],
+      "map": {
+        "asset": "Tentarix oncology subsidiary",
+        "modality": "Cell-targeted protein",
+        "stage": "Development candidate selected",
+        "targets": []
+      },
+      "economics": {
+        "initial": "US$80M for option exercise",
+        "contingent": "No further contingent amount specified",
+        "royalties": "No royalty terms disclosed for the acquisition",
+        "financing": "No new equity financing disclosed at exercise",
+        "rights": "One subsidiary acquired. Tentarix retains the platform."
+      }
+    },
+    {
+      "id": "astrazeneca-splisense",
+      "parties": "AstraZeneca × SpliSense",
+      "event_date": "2026-12-22",
+      "transaction_type": "bd",
+      "status": "Global respiratory license signed",
+      "amount": "Up to US$440M including the upfront payment",
+      "title": "AstraZeneca licenses an inhaled RNA drug before its first human test",
+      "terms": "The agreement gives AstraZeneca exclusive global rights to develop, manufacture and sell one preclinical respiratory program. SpliSense retains other programs. The parties did not separate the upfront fee from the US$440M total or say how they will split costs.",
+      "rationale": "Inhalation could concentrate treatment in the lung while limiting exposure elsewhere. For a buyer with respiratory experience, the key question is how much drug reaches the cells responsible for disease.",
+      "competition": "The target and specific disease are confidential. That prevents a useful comparison with existing inhalers, systemic treatments or competing patent claims.",
+      "risk": "SpliSense cites Phase 2 evidence from another asset. Those findings cannot establish how well the licensed drug reaches lung cells or changes symptoms.",
+      "watch": "A named indication and early human data tying a change in lung RNA to tolerability would materially narrow the risk.",
+      "anatomy": {
+        "target": "An antisense oligonucleotide binds RNA. The transcript and the intended change in its processing or abundance are undisclosed.",
+        "epitope": "The binding site is a region of RNA. Antibody epitopes do not apply here.",
+        "scaffold": "The drug consists of a short chain of nucleotides.",
+        "binder": "RNA recognition matters only after the drug enters the intended cells.",
+        "format": "The program uses inhalation. Device and dosing details remain unknown."
+      },
+      "tools": {
+        "rfd4": "Protein generation is peripheral to an oligonucleotide license.",
+        "md": "A local interaction model cannot predict where an inhaled dose deposits across a diseased lung.",
+        "rosalind": "Check the program identifier on every clinical claim before using platform evidence."
+      },
+      "course_lens": {
+        "focus": "function",
+        "evidence_gate": "At tolerable exposure, does the RNA change translate into better lung function or fewer symptoms?",
+        "capital_question": "How much capital is at risk before the first human data? The undisclosed upfront split matters more here than the ceiling."
+      },
+      "references": [
+        [
+          "SpliSense · issuer release via PR Newswire",
+          "https://www.prnewswire.com/news-releases/splisense-announces-exclusive-global-licensing-agreement-with-astrazeneca-302973449.html"
+        ]
+      ],
+      "map": {
+        "asset": "Inhaled respiratory program",
+        "modality": "Antisense oligonucleotide",
+        "stage": "Preclinical",
+        "targets": []
+      },
+      "economics": {
+        "initial": "Upfront included, amount undisclosed",
+        "contingent": "Development, regulatory and commercial milestones share the US$440M ceiling with the upfront",
+        "royalties": "No royalty terms stated by SpliSense",
+        "financing": "No separate investment announced",
+        "rights": "Exclusive worldwide development, manufacturing and commercialization for one program"
+      }
+    },
+    {
+      "id": "astrazeneca-nona",
+      "parties": "AstraZeneca × Nona Biosciences",
+      "event_date": "2026-12-22",
+      "transaction_type": "bd",
+      "status": "Cancer binder license signed",
+      "amount": "Upfront, milestones and royalties, amounts undisclosed",
+      "title": "AstraZeneca licenses antibody components for cancer research",
+      "terms": "AstraZeneca can use Nona’s antibody binders to develop T-cell engagers for cancer. Nona reports an upfront fee, possible near-term, development and commercial milestones, and tiered royalties on net sales. It does not specify territory, exclusivity, cost sharing or the number of programs.",
+      "rationale": "Licensing a component could save AstraZeneca an internal discovery round. It still needs a final molecule with a useful margin between antitumor activity and toxicity.",
+      "competition": "A different binder might work as well in the same drug format. Neither a target pair nor a molecule is named, so matching the license to a patent family, owner or jurisdiction would be speculative.",
+      "risk": "An isolated binder can recognize its target yet trigger an unwanted immune response in the finished product. The release contains no clinical comparison.",
+      "watch": "Look for the exact clinical candidate and evidence that it improves on an alternative at comparable exposure. Do not assign another Nona program’s economics to this license.",
+      "anatomy": {
+        "target": "The aim is to bring T cells into contact with cancer cells. Neither binding partner was identified.",
+        "epitope": "The recognized sites are unknown.",
+        "scaffold": "Nona offers several antibody formats. The licensed scaffold was not specified.",
+        "binder": "The licensed components provide molecular recognition.",
+        "format": "No final arrangement or number of binding sites was disclosed."
+      },
+      "tools": {
+        "rfd4": "Protein design could propose alternatives. The release gives no evidence that either party used RFD4.",
+        "md": "An isolated binding model cannot predict the immune response to the complete molecule.",
+        "rosalind": "Keep the current license separate from earlier AstraZeneca collaborations and link evidence to the tested product."
+      },
+      "course_lens": {
+        "focus": "function",
+        "evidence_gate": "Does the final drug retain selective activity at a tolerable exposure?",
+        "capital_question": "Does licensing shorten the time to a viable candidate enough to justify milestones and royalties?"
+      },
+      "references": [
+        [
+          "Nona Biosciences · issuer release via PR Newswire",
+          "https://www.prnewswire.com/news-releases/nona-biosciences-announces-license-agreement-with-astrazeneca-to-advance-next-generation-t-cell-engagers-302974044.html"
+        ]
+      ],
+      "map": {
+        "asset": "Nona oncology binders",
+        "modality": "T-cell engager components",
+        "stage": "Binder licensing, clinical stage undisclosed",
+        "targets": []
+      },
+      "economics": {
+        "initial": "Upfront payable to Nona, amount undisclosed",
+        "contingent": "Near-term, development and commercial milestones, ceiling undisclosed",
+        "royalties": "Tiered net sales royalties, rates undisclosed",
+        "financing": "No separate financing announced for the binders",
+        "rights": "Use of binders for oncology T-cell engagers. Territory and exclusivity undisclosed."
+      }
+    },
+    {
+      "id": "cyagen-megarobo",
+      "parties": "Cyagen × MegaRobo",
+      "event_date": "2026-12-22",
+      "transaction_type": "bd",
+      "status": "Antibody data partnership announced",
+      "amount": "Commercial terms undisclosed",
+      "title": "Can a record of failed antibodies save a laboratory time?",
+      "terms": "Cyagen will contribute its HUGO-Ab antibody discovery platform and MegaRobo its Megalaxy Lab automation. They plan to sell services based on data covering successful and unsuccessful candidates. Ownership of the resulting data, reuse rights, fees and equipment costs remain open.",
+      "rationale": "A company that sees only published successes has little evidence about what to discard. Recorded failures could help decide where to spend scarce laboratory time, provided the reasons for failure travel with the data.",
+      "competition": "An internal dataset may prove more useful if it better reflects the buyer’s projects. Commercial value also depends on whether customers can retain models trained on the data. The partners have not disclosed these rights.",
+      "risk": "A model could learn which laboratory produced a record instead of which antibodies have useful properties. Faster scheduling or a larger dataset would not rule out that explanation.",
+      "watch": "Compare decisions on new projects with the customer’s existing process. Searching more designs at inference time, choosing the next experiments from prior results and retraining on labeled examples are different activities. The release does not establish which improves decisions.",
+      "anatomy": {
+        "target": "This is a data service spanning antibody projects. No specific disease pathway is licensed.",
+        "epitope": "No common epitope defines this dataset.",
+        "scaffold": "Cyagen supplies human antibody discovery capabilities.",
+        "binder": "Records will cover affinity, stability and other development properties. Functional benefit remains a separate question.",
+        "format": "The commercial product is a research service. No therapeutic candidate was announced."
+      },
+      "tools": {
+        "rfd4": "A design model could be evaluated on independent data. Neither partner reports using RFD4.",
+        "md": "Molecular simulations cannot recover missing records of unsuccessful work.",
+        "rosalind": "Track data provenance, repeated candidates and which projects were independent of model training."
+      },
+      "course_lens": {
+        "focus": "learning",
+        "evidence_gate": "Would access to both positive and negative results improve decisions on future projects? The announcement gives no prospective comparison or evidence of reinforcement learning.",
+        "capital_question": "At realistic utilization, what does each useful decision cost after equipment depreciation, computing, consumables, agent operation, repeat work and expert review?"
+      },
+      "references": [
+        [
+          "Cyagen · partnership and scope",
+          "https://www.cyagen.com/news/cyagen-megarobo-antibody-data-partnership"
+        ],
+        [
+          "Cyagen · Chinese announcement",
+          "https://www.cyagen.cn/news/strategic-partnership-antibody-dataset"
+        ]
+      ],
+      "map": {
+        "asset": "Antibody data services",
+        "modality": "Automated laboratory and data platform",
+        "stage": "Commercial service planned",
+        "targets": []
+      },
+      "economics": {
+        "initial": "Service fees and initial payments undisclosed",
+        "contingent": "No milestone schedule disclosed",
+        "royalties": "Data revenue sharing undisclosed",
+        "financing": "No external capital raise announced",
+        "rights": "Joint data generation. Customer training and reuse terms undisclosed."
+      }
+    },
+    {
+      "id": "helomics-diagen",
+      "parties": "Helomics × DiaGen AI",
+      "event_date": "2026-12-22",
+      "transaction_type": "bd",
+      "status": "Discovery collaboration expanded",
+      "amount": "360,000 restricted common shares promised",
+      "title": "Helomics adds a peptide test to its tumor bank partnership",
+      "terms": "DataMEDS AI agreed to issue DiaGen 360,000 restricted shares to add binding peptides to the November partnership with its subsidiary Helomics. Separate provisions cover evaluation in wearables and a 90-day exclusive option to negotiate rights to discoveries from longevity research. The option does not transfer those rights.",
+      "rationale": "Helomics reports access to about 70,000 tumor samples across 13 tumor types. The partners want to know whether the peptides help cancer medicines bind more selectively. The bank size says nothing about how many samples will enter the comparison.",
+      "competition": "The relevant benchmark is the original drug without the added peptide. The announcement gives no head-to-head results or specific patent rights for a cancer product.",
+      "risk": "The company calls the peptides molecular glues. Stronger binding in tissue alone would establish neither degradation of a target protein nor a better outcome for patients.",
+      "watch": "Look for the number of evaluable samples, a prespecified comparison and independent follow-up on candidates the algorithm selected.",
+      "anatomy": {
+        "target": "The proposed application is selective binding to tumor tissue. A specific target and downstream pathway remain undisclosed.",
+        "epitope": "The relevant molecular contact is unknown.",
+        "scaffold": "DiaGen contributes computationally designed peptides.",
+        "binder": "The proposed contribution is to alter how an existing molecule binds.",
+        "format": "Antibody–drug conjugates and degraders are possible future products. Neither has clinical data from this work."
+      },
+      "tools": {
+        "rfd4": "DiaGen identifies its own generative platform. No use of RFD4 was reported.",
+        "md": "A modeled contact would leave selectivity across human tissues untested.",
+        "rosalind": "Separate bank inventory from specimens tested and distinguish tissue findings from clinical outcomes."
+      },
+      "course_lens": {
+        "focus": "learning",
+        "evidence_gate": "Does independent evidence change which candidates move forward? The companies describe screening, with no documented model or policy update.",
+        "capital_question": "How much scarce tissue, computing time and pathologist review does each decision consume relative to the current process?"
+      },
+      "references": [
+        [
+          "DataMEDS AI · expansion terms via Newswire",
+          "https://www.newswire.com/newsroom/en/healthcare-and-pharmaceutical/datameds-ai-subsidiary-helomics-and-diagen-ai-expand-cancer-discovery-partn-1563408"
+        ]
+      ],
+      "map": {
+        "asset": "DiaGen binding peptides",
+        "modality": "Peptide discovery partnership",
+        "stage": "Tissue evaluation planned",
+        "targets": []
+      },
+      "economics": {
+        "initial": "360,000 restricted common shares agreed, cash value undisclosed",
+        "contingent": "90-day negotiation option for longevity findings, no milestone amount given",
+        "royalties": "No commercial royalty schedule disclosed",
+        "financing": "Shares are consideration for expanded work, no new fundraising reported",
+        "rights": "Expanded peptide research and evaluation rights. Oncology exclusivity undisclosed."
+      }
+    },
+    {
+      "id": "evaxion-msd-research",
+      "parties": "Evaxion × MSD",
+      "event_date": "2026-12-21",
+      "transaction_type": "bd",
+      "status": "New research agreement signed",
+      "amount": "No financial terms released for the new agreement",
+      "title": "MSD returns to Evaxion for a second research project",
+      "terms": "The companies announced a bacterial vaccine research agreement on December 21. They did not identify the pathogen or disclose licensing rights, cost sharing or fees. The often cited US$592M milestone ceiling belongs to the 2025 EVX-B3 license.",
+      "rationale": "MSD returns to a research partner with an AI platform. The business question is whether the project can carry a candidate past a manufacturing obstacle that previously limited development.",
+      "competition": "The alternative is to pursue a more established candidate. No product-specific patent position or comparative evidence was disclosed.",
+      "risk": "A manufacturing improvement alone would leave protection against disease unresolved. No patient data or new commercial license was announced.",
+      "watch": "A disclosed development decision and its financial consequences would carry more weight than another platform claim.",
+      "anatomy": {
+        "target": "The disease and the individual antigen are undisclosed.",
+        "epitope": "No epitope is identified in the release.",
+        "scaffold": "No selected product structure is public.",
+        "binder": "The disclosure concerns immune recognition at the research stage.",
+        "format": "The program is at discovery, with no clinical formulation reported."
+      },
+      "tools": {
+        "rfd4": "Evaxion names its own AI-Immunology platform. RFD4 use is unconfirmed.",
+        "md": "A modeling result cannot establish clinical protection.",
+        "rosalind": "Keep this research contract and the earlier EVX-B3 license in separate records."
+      },
+      "course_lens": {
+        "focus": "learning",
+        "evidence_gate": "Does the partnership advance beyond research into a funded development program? No model training method can be inferred from the agreement.",
+        "capital_question": "Evaxion says its cash horizon initially remains near the end of 2027. Who funds the next stage if the collaboration continues?"
+      },
+      "references": [
+        [
+          "Evaxion · December 21 research agreement via GlobeNewswire",
+          "https://www.globenewswire.com/news-release/2026/12/21/3425036/0/en/evaxion-enters-new-research-collaboration-with-msd-to-leverage-ai-immunology-platform-for-novel-bacterial-vaccine-antigen-designs.html"
+        ]
+      ],
+      "map": {
+        "asset": "Second MSD collaboration",
+        "modality": "Vaccine research",
+        "stage": "Research agreement",
+        "targets": []
+      },
+      "economics": {
+        "initial": "Research payment undisclosed",
+        "contingent": "New project milestones unpriced",
+        "royalties": "No new royalty terms disclosed",
+        "financing": "No new capital raise reported",
+        "rights": "Research collaboration only. Commercial rights undisclosed."
+      }
+    },
+    {
+      "id": "biocardia-baylor",
+      "parties": "BioCardia × Baylor College of Medicine",
+      "event_date": "2026-12-22",
+      "transaction_type": "bd",
+      "status": "Preclinical support agreement signed",
+      "amount": "Support fees undisclosed",
+      "title": "Baylor brings a delivery partner into a heart failure study",
+      "terms": "BioCardia will provide catheters, imaging, training and support for a preclinical cardiac gene therapy program at Baylor. The release identifies no drug license, exclusivity, territory or cost split.",
+      "rationale": "The company sees a possible future combination product for ischemic heart failure. This agreement gives the team access to delivery equipment before it commits to clinical development.",
+      "competition": "Alternative delivery approaches could prove simpler for hospitals. Device access says little about who would control patents on a future combination.",
+      "risk": "The procedure could work as intended without improving heart function. The company’s separate cell therapy update cannot establish a benefit for this gene therapy.",
+      "watch": "A decision on clinical development, regulatory responsibilities and which party pays would clarify the commercial opportunity.",
+      "anatomy": {
+        "target": "Ischemic heart failure is the proposed indication. The gene and downstream pathway are undisclosed.",
+        "epitope": "No antibody epitope is part of the agreement.",
+        "scaffold": "The therapeutic construct was not identified.",
+        "binder": "No molecular binder is specified in the contract summary.",
+        "format": "Helix catheters and Heart3D imaging support the delivery procedure."
+      },
+      "tools": {
+        "rfd4": "Protein generation cannot answer whether a delivery system fits clinical practice.",
+        "md": "Molecular simulation does not measure procedural burden.",
+        "rosalind": "Distinguish the Baylor research agreement from BioCardia’s unrelated clinical programs."
+      },
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "Does subsequent evidence justify a clinical program once procedural risk is considered?",
+        "capital_question": "How much training and site support would clinical deployment require per treated patient?"
+      },
+      "references": [
+        [
+          "BioCardia · December 22 SEC exhibit",
+          "https://www.sec.gov/Archives/edgar/data/925741/000143774926040531/ex_1061214.htm"
+        ]
+      ],
+      "map": {
+        "asset": "Baylor cardiac program",
+        "modality": "Gene therapy delivery support",
+        "stage": "Preclinical collaboration",
+        "targets": []
+      },
+      "economics": {
+        "initial": "Equipment and service fees undisclosed",
+        "contingent": "No contingent amount disclosed for the program",
+        "royalties": "No product royalty terms reported",
+        "financing": "No financing identified for this agreement",
+        "rights": "Equipment, imaging and support. No rights to the medicine specified."
+      }
+    },
+    {
+      "id": "formosa-eirgenix",
+      "parties": "Formosa Pharmaceuticals × EirGenix",
+      "event_date": "2026-12-22",
+      "transaction_type": "bd",
+      "status": "Co-development amendment signed",
+      "amount": "Future R&D costs split 50/50. US$4M already paid under the original US$30M schedule.",
+      "title": "Who pays if a Kadcyla biosimilar takes longer than expected?",
+      "terms": "Formosa says EirGenix paid $4 million under their 2022 agreement. The amendment replaces future milestones with equal sharing of development costs. Each party gets half the project assets and results and bears half the costs, obligations and losses. Neither disclosed a new budget.",
+      "rationale": "With TSY-110 approaching human testing, a delay could increase spending before the next milestone. Sharing actual costs brings EirGenix into that risk earlier and gives Formosa help covering the bills as they arise.",
+      "competition": "A lower price could help where hospitals still use Kadcyla (T-DM1). DESTINY-Breast05 randomized 1,635 adults with residual HER2-positive breast cancer after preoperative treatment to a different ADC, T-DXd, or to T-DM1. Three-year invasive disease-free survival was 92.4% versus 83.7% (HR 0.47, 95% CI 0.34–0.66). T-DXd carries a boxed lung toxicity warning in the US. TSY-110 was in neither arm.",
+      "risk": "Comparable drug exposure could support a biosimilar application even as clinical demand shifts. The filings leave patent rights by market, licensing terms and settlement of past costs unclear.",
+      "watch": "The December 22 registry lists a planned 160 women with residual invasive disease after preoperative treatment. Recruitment had yet to start. In this Phase 1 crossover study each participant would receive both products. The primary measure is drug exposure over time, so the trial cannot establish a reduction in recurrence.",
+      "anatomy": {
+        "target": "HER2 promotes cell growth. The reference drug inhibits PI3K signaling and carries a payload that interrupts cell division.",
+        "epitope": "Kadcyla binds domain IV on the outside of HER2. The amendment reports no direct binding comparison.",
+        "scaffold": "TSY-110 uses the antibody trastuzumab as its carrier.",
+        "binder": "Trastuzumab recognizes HER2. The attached drug, DM1, acts on tubulin.",
+        "format": "For an antibody–drug conjugate, the amount of drug attached to each antibody matters alongside binding. Formosa reports preclinical comparisons. Human data remain pending."
+      },
+      "tools": {
+        "rfd4": "Designing a different antibody would change the comparison with Kadcyla.",
+        "md": "A structural model cannot establish comparable exposure across patients.",
+        "rosalind": "Read the two filings together, then separate evidence on exposure from evidence on recurrence."
+      },
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "Do the exposure results and safety findings justify funding the next stage in markets where T-DM1 remains in use?",
+        "capital_question": "Can both companies cover their share if enrollment slows or another manufacturing comparison is required?"
+      },
+      "references": [
+        [
+          "Formosa filing via Drugnews · December 22",
+          "https://drugnews.com.tw/filings/6838.html#tw-6838-2026-12-22-1800-416v58"
+        ],
+        [
+          "EirGenix filing via Global Bio & Investment · December 22",
+          "https://news.gbimonthly.com/tw/invest/show.php?kind=21&num=92313"
+        ],
+        [
+          "ClinicalTrials.gov · NCT07991880, December 22 update",
+          "https://clinicaltrials.gov/api/v2/studies/NCT07991880"
+        ],
+        [
+          "Formosa · European trial application",
+          "https://www.formosapharma.com/formosa-pharmaceuticals-files-clinical-trial-application-for-tsy-110-an-antibody-drug-conjugate-biosimilar-targeting-her2-positive-breast-cancers/"
+        ],
+        [
+          "EMA · Kadcyla mechanism, section 5.1",
+          "https://www.ema.europa.eu/en/documents/product-information/kadcyla-epar-product-information_en.pdf"
+        ],
+        [
+          "FDA · DESTINY-Breast05 outcomes and safety",
+          "https://www.fda.gov/drugs/cancer-approvals/fda-approves-two-separate-indications-fam-trastuzumab-deruxtecan-nxki-her2-positive-early-stage"
+        ]
+      ],
+      "map": {
+        "asset": "TSY-110 (EG12043)",
+        "modality": "Kadcyla biosimilar candidate",
+        "targets": [
+          "HER2"
+        ],
+        "stage": "Phase 1 registered, not yet recruiting"
+      },
+      "economics": {
+        "initial": "US$4M previously paid under the original US$30M schedule. No new upfront disclosed.",
+        "contingent": "Equal sharing of future R&D costs replaces later milestones. Total cost unknown.",
+        "royalties": "No separate royalty rate disclosed for TSY-110",
+        "financing": "No separate financing in the amendment",
+        "rights": "Each partner has 50% of project assets and development results. External licensing details remain undisclosed."
+      }
+    },
+    {
+      "id": "zydus-hospira",
+      "parties": "Zydus Lifesciences × Hospira Australia",
+      "event_date": "2026-12-22",
+      "transaction_type": "acquisition",
+      "status": "Remaining 50% acquired on December 22",
+      "amount": "US$1 cash for the remaining 50% stake",
+      "title": "Zydus pays one dollar for full control of a flood-hit oncology manufacturer",
+      "terms": "Zydus signed on December 21 and completed the purchase of 7.5 million shares from Hospira Australia on December 22. Zydus Hospira Oncology became a wholly owned subsidiary. The purchase price covers the shares. The filings give no estimate of the cost of restoring production.",
+      "rationale": "Flooding halted manufacturing in Ahmedabad. Zydus cited the shutdown and repair needs as reasons for Hospira’s sale. Sole ownership lets Zydus decide whether to repair the site or source production elsewhere.",
+      "competition": "The alternative is another qualified supplier of injectable cancer drugs. The filings identify no product patents or exclusive supply rights that would make switching impossible.",
+      "risk": "The venture reported ₹3.298 billion in operating revenue for the year ended March 2026. Both owners were customers. Past sales offer little guidance on future orders if one partner leaves and production remains suspended.",
+      "watch": "Check for a funded remediation plan, a restart date and repeat export orders. The closing notice confirms the ownership transfer alone.",
+      "anatomy": {
+        "target": "The plant made injectable cancer medicines. No specific tumor pathway is named.",
+        "epitope": "The transaction describes no binding site.",
+        "scaffold": "The filings list no molecular structures.",
+        "binder": "No particular therapeutic molecule is identified.",
+        "format": "The disclosed business is contract manufacturing of oncology injectables for export."
+      },
+      "tools": {
+        "rfd4": "Protein design has little bearing on repairing this facility.",
+        "md": "A simulation of drug binding cannot establish manufacturing readiness.",
+        "rosalind": "Compare the signing and closing filings with later production and revenue disclosures."
+      },
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "Can the plant resume qualified production with enough orders to cover fixed costs?",
+        "capital_question": "How much cash would repairs and working capital absorb before export customers resume paying?"
+      },
+      "references": [
+        [
+          "Zydus · December 22 closing filing, NSE",
+          "https://archives.nseindia.com/corporate/Cadilahc_22122026193119_StockExchangeIntimationclosing22122026.pdf"
+        ],
+        [
+          "Zydus · December 21 purchase terms and plant suspension, NSE",
+          "https://archives.nseindia.com/corporate/Cadilahc_21122026093229_StockExchangeIntimationExecution21122026.pdf"
+        ]
+      ],
+      "map": {
+        "asset": "Zydus Hospira Oncology",
+        "modality": "Injectable cancer medicines",
+        "targets": [],
+        "stage": "Buyout closed, restart unconfirmed"
+      },
+      "economics": {
+        "initial": "US$1 cash for 7.5 million shares",
+        "contingent": "No contingent price reported. Remediation cost unknown.",
+        "royalties": "No product royalties disclosed in the share purchase",
+        "financing": "No separate financing disclosed for the buyout",
+        "rights": "Hospira’s 50% stake transferred. Zydus now owns 100% of the company."
+      }
+    },
+    {
+      "id": "bioinvent-rights",
+      "parties": "BioInvent International",
+      "event_date": "2026-12-22",
+      "transaction_type": "financing",
+      "status": "Rights issue oversubscribed, settlement pending",
+      "amount": "≈SEK 428M gross, ≈SEK 366M net expected",
+      "title": "BioInvent puts an ovarian cancer triplet first in line for its rights proceeds",
+      "terms": "Demand reached 103.4% of the 427,728,353 shares offered at SEK 1 each. BioInvent allocated 69.7% through subscription rights and 30.3% without them. It needed no guarantee purchases. Shareholders who sat out face 86.7% dilution. The issuer expects about SEK 366 million after costs.",
+      "rationale": "BioInvent gives priority to adding BI-1808 to pembrolizumab and paclitaxel for recurrent ovarian cancer. Its September 14 analysis covered the two antibodies without chemotherapy. Eight of 34 evaluable patients responded, one completely and seven partially.",
+      "competition": "The open-label study uses successive cohorts. A concurrent comparison against pembrolizumab plus paclitaxel could isolate the extra benefit and toxicity of BI-1808. The financing conveys no patent rights.",
+      "risk": "In the same doublet cohort, median progression-free survival was 4.1 months by RECIST and 10.3 months by iRECIST. The gap reflects different rules for counting progression. It cannot measure the effect of adding a drug.",
+      "watch": "Check final settlement and the triplet’s response duration, treatment discontinuations and follow-up under one prespecified assessment rule.",
+      "anatomy": {
+        "target": "BI-1808 targets TNFR2. BioInvent aims to reduce suppressive regulatory T cells and support antitumor T-cell activity.",
+        "epitope": "The financing notice gives no antibody contact map.",
+        "scaffold": "BI-1808 is a monoclonal antibody.",
+        "binder": "Pembrolizumab binds PD-1 separately from BI-1808.",
+        "format": "The planned regimen combines two distinct antibodies with chemotherapy."
+      },
+      "tools": {
+        "rfd4": "Redesigning an antibody would not establish what BI-1808 adds to the combination.",
+        "md": "A binding simulation cannot resolve the different progression assessments.",
+        "rosalind": "Match each efficacy estimate to its cohort, cutoff and response criteria."
+      },
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "A controlled improvement in durable responses with manageable toxicity would strengthen the triplet case.",
+        "capital_question": "Can net proceeds support meaningful follow-up before the projected cash runway reaches the first quarter of 2028?"
+      },
+      "economics": {
+        "initial": "No product upfront in this rights issue",
+        "contingent": "No guarantee purchases required",
+        "royalties": "No royalty terms in the rights issue",
+        "financing": "≈SEK 428M gross and ≈SEK 366M estimated net. Subscription period ended December 21.",
+        "rights": "New shares in BioInvent, without a product license"
+      },
+      "map": {
+        "asset": "BioInvent · BI-1808",
+        "modality": "Antibody combination plus chemotherapy",
+        "targets": [
+          "TNFR2",
+          "PD-1"
+        ],
+        "stage": "Phase 2a combination cohorts, rights issue allocated"
+      },
+      "references": [
+        [
+          "BioInvent · December 22 outcome via MFN and Placera (Swedish)",
+          "https://www.placera.se/pressmeddelanden/bioinvent-international-bioinvent-tillfors-cirka-428-msek-genom-en-overtecknad-foretradesemission-20261222"
+        ],
+        [
+          "BioInvent · ovarian cohorts and spending priorities, slides 13–14 and 39",
+          "https://www.bioinvent.com/sites/bioinvent/files/261207_BioInvent_non-conf%20deck_web.pdf#page=13"
+        ],
+        [
+          "BI-1808 · trial NCT04752826",
+          "https://clinicaltrials.gov/study/NCT04752826"
+        ]
+      ]
+    },
+    {
+      "id": "nanobiotix-hcrx",
+      "parties": "Nanobiotix · HealthCare Royalty",
+      "event_date": "2026-12-21",
+      "transaction_type": "financing",
+      "status": "Second tranche triggered, receipt unconfirmed",
+      "amount": "US$21M due under a US$71M agreement",
+      "title": "Nanobiotix qualifies for $21 million by keeping two trials on track",
+      "terms": "This December 21 backfill concerns the second payment under a 2025 bond agreement. Nanobiotix received $50 million in December 2025. The remaining $21 million depended on avoiding specified trial terminations or regulatory holds lasting at least 60 days during a year of observation. No positive readout was required.",
+      "rationale": "Nanobiotix trades part of future JNJ-1900 income for cash today. It projects funding into 2029 even without additional license milestones. The initial repayment multiple rises from 1.75 to 2.5 if repayment falls after 2030, with a reduced royalty share thereafter.",
+      "competition": "The Phase 3 head and neck cancer study tests whether adding the particles to radiotherapy with or without cetuximab delays progression or death in patients ineligible for platinum chemotherapy.",
+      "risk": "Enrollment or event delays could push the readout back. The funding trigger says little about incremental efficacy or toxicity.",
+      "watch": "Nanobiotix projects lung cancer data analysis in the first half of 2027 and primary completion in head and neck cancer in the fourth quarter of 2028.",
+      "anatomy": {
+        "target": "JNJ-1900 aims to amplify radiation energy deposited in the tumor through a physical mechanism.",
+        "epitope": "No antigen epitope is involved in the proposed radiation enhancement.",
+        "scaffold": "NBTXR3 and JNJ-1900 denote the same functionalized hafnium oxide nanoparticles.",
+        "binder": "Tumor placement and radiation exposure drive the hypothesis, without a receptor-binding requirement.",
+        "format": "A single intratumoral injection adds a procedure to radiotherapy."
+      },
+      "tools": {
+        "rfd4": "Protein design has little bearing on this inorganic particle.",
+        "md": "Molecular dynamics alone cannot determine tumor dose distribution or survival.",
+        "rosalind": "Separate contractual events from the lung trial’s response rate and the head and neck trial’s progression endpoint."
+      },
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "Confirm payment and compare centrally reviewed outcomes between randomized arms in each disease.",
+        "capital_question": "Would delayed sales move repayment beyond 2030 and leave less royalty income for new programs?"
+      },
+      "economics": {
+        "initial": "US$50M first installment received in December 2025",
+        "contingent": "US$21M payment conditions met, cash receipt unconfirmed",
+        "royalties": "Portions of JNJ-1900 royalties and selected milestones, excluding the Asia license",
+        "financing": "US$71M total bond financing including both installments",
+        "rights": "Claims on future license receipts, no transfer of development rights to HCRx"
+      },
+      "map": {
+        "asset": "JNJ-1900 / NBTXR3",
+        "modality": "Hafnium oxide radioenhancer",
+        "targets": [],
+        "stage": "Phase 3 head and neck cancer, Phase 2 lung cancer"
+      },
+      "references": [
+        [
+          "Nanobiotix · December 21 release filed with the SEC",
+          "https://www.sec.gov/Archives/edgar/data/1760854/000117184326008180/exh_991.htm"
+        ],
+        [
+          "Nanobiotix · financing and repayment terms, note 4.6",
+          "https://www.sec.gov/Archives/edgar/data/1760854/000176085426000003/R11.htm"
+        ],
+        [
+          "Nanobiotix · December 17 clinical timetable",
+          "https://ir.nanobiotix.com/news-releases/news-release-details/nanobiotix-provides-operational-update-and-next-steps-jnj-1900"
+        ],
+        [
+          "NANORAY-312 · trial NCT04892173",
+          "https://clinicaltrials.gov/study/NCT04892173"
+        ],
+        [
+          "CONVERGE · trial NCT06667908",
+          "https://clinicaltrials.gov/study/NCT06667908"
+        ]
+      ]
+    },
+    {
+      "id": "radiopharm-direct",
+      "parties": "Radiopharm Theranostics",
+      "event_date": "2026-12-22",
+      "transaction_type": "financing",
+      "status": "Registered direct signed, separate warrants need a vote",
+      "amount": "≈US$1M gross (≈A$1.5M)",
+      "title": "Radiopharm’s two exchange disclosures describe one $1 million financing",
+      "terms": "The December 22 US announcement and December 23 ASX filing cover one US institution buying 1,740,000 American depositary shares at US$0.48 each and 343,334 pre-funded warrants at US$0.4799 plus US$0.0001 to exercise. Each depositary share represents 300 ordinary shares. Closing is expected around December 28 in New York, subject to conditions.",
+      "rationale": "The company plans to use proceeds for working capital and general expenses. A separate filing suspended its at-the-market program and reported zero sales under that agreement.",
+      "competition": "Financing multiple radiopharmaceutical programs does not identify which can deliver more radiation to tumors while sparing healthy organs. No product rights changed hands.",
+      "risk": "Separate investor warrants cover up to 6,250,002 depositary shares at US$0.48. They require shareholder approval. Any exercise proceeds and dilution depend on future decisions.",
+      "watch": "Verify net cash after fees and the vote expected in February 2027. A further 104,167 agent warrants at US$0.60 also need approval.",
+      "anatomy": {
+        "target": "The issuer develops cancer imaging and treatment agents. No specific tumor target receives a stated allocation.",
+        "epitope": "No specific binding surface is disclosed for the financing.",
+        "scaffold": "The portfolio spans peptides, small molecules and monoclonal antibodies.",
+        "binder": "The targeting component varies by program.",
+        "format": "Imaging uptake and therapeutic benefit require separate evidence."
+      },
+      "tools": {
+        "rfd4": "Protein design could inform an antibody program once a target is specified.",
+        "md": "Binding models cannot establish a safe radiation dose to organs.",
+        "rosalind": "Match depositary shares to ordinary shares before comparing filings across markets."
+      },
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "Reconcile the final share count with the cash actually received.",
+        "capital_question": "How much clinical work can the initial proceeds sustain without any additional warrant exercise?"
+      },
+      "economics": {
+        "initial": "No upfront license fee in this offering",
+        "contingent": "Additional investor and agent warrants depend on shareholder approval",
+        "royalties": "No sales royalty in the securities agreement disclosed",
+        "financing": "One offering of ≈US$1M gross, also reported as ≈A$1.5M. Net amount undisclosed.",
+        "rights": "Equity and warrants without a territorial license"
+      },
+      "map": {
+        "asset": "Radiopharm Theranostics",
+        "modality": "Oncology radiopharmaceuticals",
+        "targets": [],
+        "stage": "Clinical portfolio, financing pending close"
+      },
+      "references": [
+        [
+          "Radiopharm · US issuer announcement via GlobeNewswire, December 22",
+          "https://www.globenewswire.com/news-release/2026/12/22/3425932/0/en/radiopharm-theranostics-announces-registered-direct-offering.html"
+        ],
+        [
+          "Radiopharm · ASX allocation and warrant terms, December 23",
+          "https://investorhub.radiopharmtheranostics.com/announcements/LQ5R96-radiopharm-announces-a-1-5-m-registered-direct-offering"
+        ],
+        [
+          "Radiopharm · SEC filing on the separate at-the-market program",
+          "https://www.sec.gov/Archives/edgar/data/1949257/000121390026131624/ea0316267-424b5_radiopharm.htm"
+        ]
+      ]
+    },
+    {
+      "id": "greenwich-hallock",
+      "parties": "Greenwich LifeSciences · Kenneth Hallock",
+      "event_date": "2026-12-22",
+      "transaction_type": "financing",
+      "status": "Chairman signed a private placement",
+      "amount": "≈US$1M gross expected before expenses",
+      "title": "Greenwich’s chairman agrees to buy $1 million of restricted shares",
+      "terms": "Kenneth Hallock signed on December 21 to purchase 62,305 shares at $16.05 each. Greenwich announced the deal the next day. The shares carry a six-month lockup and no registration rights. Closing is expected around December 30, subject to conditions.",
+      "rationale": "Greenwich intends to fund clinical development and working capital. It pays no investment banking fees on this placement. The chairman’s purchase offers no independent assessment of recurrence risk.",
+      "competition": "FLAMINGO-01 compares GLSI-100 with saline after standard treatment in high-risk HER2-positive breast cancer. Randomization covers HLA-A*02-positive patients. A separate open-label arm explores other patients.",
+      "risk": "Long follow-up costs money even after injections finish. A stronger immune response can coexist with unchanged recurrence rates.",
+      "watch": "Verify settlement and the randomized comparison of invasive breast cancer-free survival, which includes death from any cause.",
+      "anatomy": {
+        "target": "The intended immune response recognizes a fragment of HER2.",
+        "epitope": "GP2 contains nine amino acids from the receptor’s transmembrane region.",
+        "scaffold": "GLSI-100 combines the GP2 peptide with GM-CSF.",
+        "binder": "Recognition of the presented peptide differs from antibody binding to intact HER2.",
+        "format": "The protocol includes six initial intradermal injections and five boosters."
+      },
+      "tools": {
+        "rfd4": "A redesigned protein would answer a different question from the trial of GP2.",
+        "md": "A peptide binding model cannot estimate recurrence prevention.",
+        "rosalind": "Track events and follow-up separately for randomized and open-label participants."
+      },
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "A randomized reduction in invasive events or death would matter more than a change in immune markers alone.",
+        "capital_question": "How much follow-up can this placement fund after operating costs?"
+      },
+      "economics": {
+        "initial": "No product purchase or license upfront",
+        "contingent": "Customary closing conditions and a six-month lockup",
+        "royalties": "No royalties on this share placement",
+        "financing": "≈US$1M gross expected from the chairman. Net proceeds undisclosed.",
+        "rights": "Restricted shares without registration rights or a product license"
+      },
+      "map": {
+        "asset": "GLSI-100 / GP2",
+        "modality": "Peptide immunotherapy",
+        "targets": [
+          "HER2"
+        ],
+        "stage": "Phase 3 FLAMINGO-01, placement pending close"
+      },
+      "references": [
+        [
+          "Greenwich · December 22 issuer release filed with the SEC",
+          "https://www.sec.gov/Archives/edgar/data/1799788/000149315226057775/ex99-1.htm"
+        ],
+        [
+          "Greenwich · Form 8-K on the December 21 agreement",
+          "https://www.sec.gov/Archives/edgar/data/1799788/000149315226057775/form8-k.htm"
+        ],
+        [
+          "FLAMINGO-01 · trial NCT05232916",
+          "https://clinicaltrials.gov/study/NCT05232916"
+        ]
+      ]
+    },
+    {
+      "id": "annexin-units",
+      "parties": "Annexin Pharmaceuticals · Mikael Lönn",
+      "event_date": "2026-12-22",
+      "transaction_type": "financing",
+      "status": "Shareholders approved part of a directed issue",
+      "amount": "Up to SEK 5.7M gross within a SEK 16M issue",
+      "title": "Annexin shareholders clear two subscriptions while eye study results are pending",
+      "terms": "The December 22 vote covers up to 525,000 units for existing shareholders and 187,500 for director Mikael Lönn at SEK 8 each. These are part of the two million units announced on December 2. Subscription and payment are due by January 25, 2027 unless extended.",
+      "rationale": "The full issue would fund completion of the NEXUS study, licensing discussions, patent work and operations. Annexin projects working capital through June 2027 if all units sell. It has yet to announce a license in this financing.",
+      "competition": "NEXUS enrolled nine people with retinal vein occlusion and three with diabetic retinopathy. The expanded cohort receives vanexin after an initial anti-VEGF injection. A control group receiving the same initial treatment would help isolate any added effect.",
+      "risk": "NEXUS primarily assesses adverse events and anti-drug antibodies through day 120. The company reported perfusion signals in three patients with diabetic retinopathy before database lock. Imaging alone cannot establish lasting visual benefit.",
+      "watch": "Verify paid subscriptions and the NEXUS results expected by the end of the first quarter of 2027. Look for vision outcomes and additional injections by diagnosis.",
+      "anatomy": {
+        "target": "Vanexin targets phosphatidylserine. The clinical question is whether changes in retinal blood flow preserve sight.",
+        "epitope": "The target is a lipid rather than a protein epitope.",
+        "scaffold": "Vanexin, previously ANXV, is recombinant human annexin A5.",
+        "binder": "The protein itself binds the lipid. The vote gives no tissue exposure data.",
+        "format": "The diabetic retinopathy cohort received intravenous treatment over five days."
+      },
+      "tools": {
+        "rfd4": "Protein redesign has little relevance to interpreting the existing vanexin cohort.",
+        "md": "Simulations of membrane binding cannot predict the duration of visual benefit.",
+        "rosalind": "Separate diagnoses and prior injections when reviewing individual imaging and visual outcomes."
+      },
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "A controlled study showing preserved vision with fewer rescue injections would strengthen the case.",
+        "capital_question": "Can initial subscriptions cover follow-up and partner negotiations without counting future warrant proceeds?"
+      },
+      "economics": {
+        "initial": "SEK 8 per unit comprising one share and one TO4 warrant",
+        "contingent": "The voted tranche could add about SEK 7.1M gross if all its warrants are exercised",
+        "royalties": "No royalty granted by the shareholder vote",
+        "financing": "Up to SEK 5.7M gross approved within the existing SEK 16M plan, payment pending",
+        "rights": "Directed share and warrant issue, no ophthalmology rights granted"
+      },
+      "map": {
+        "asset": "Vanexin / ANXV",
+        "modality": "Recombinant annexin A5",
+        "targets": [
+          "Phosphatidylserine"
+        ],
+        "stage": "Phase 2a NEXUS enrolled, subscription payment pending"
+      },
+      "references": [
+        [
+          "Annexin · December 22 shareholder vote via MFN (Swedish)",
+          "https://mfn.se/a/annexin-pharmaceuticals/kommunike-fran-extra-bolagsstamma-i-annexin-pharmaceuticals-ab-publ"
+        ],
+        [
+          "Annexin · December 2 issue terms and intended spending via MFN",
+          "https://www.mfn.se/a/annexin-pharmaceuticals/annexin-carries-out-a-directed-issue-of-units-raising-initially-sek-16-million-from-new-qualified-investors-and-a-number-of-existing-shareholders.iframe"
+        ],
+        [
+          "Annexin · NEXUS enrollment and treatment sequence",
+          "https://annexinpharma.com/mfn_news/annexin-completes-patient-enrolment-in-the-nexus-study-multiple-key-clinical-and-regulatory-milestones-ahead/"
+        ],
+        [
+          "NEXUS · registered safety endpoints, NCT07259928",
+          "https://clinicaltrials.gov/study/NCT07259928"
+        ],
+        [
+          "Annexin · diabetic retinopathy cohort through day 120",
+          "https://annexinpharma.com/mfn_news/annexin-confirms-positive-clinical-proof-of-concept-data-in-diabetic-retinopathy-from-the-phase-2a-study-nexus/"
+        ]
+      ]
+    },
+    {
+      "id": "clene-offerings",
+      "parties": "Clene · Kalehua Capital · Boxer Capital · Coastlands Capital",
+      "event_date": "2026-12-22",
+      "transaction_type": "financing",
+      "status": "Two offerings priced, separate closings pending",
+      "amount": "≈US$22M combined gross expected",
+      "title": "Clene prices two offerings as the FDA takes up its ALS application",
+      "terms": "Clene priced 4,497,828 shares at $4.60 in an underwritten offering. A concurrent registered direct sale covers another 276,401 shares at $4.94 for insiders and $4.60 for other existing investors. The $22 million estimate includes both. Only the underwritten sale has a stated target close around December 23.",
+      "rationale": "Clene plans to support operations, expanded access to CNM-Au8, a confirmatory trial and manufacturing expansion. The company says the FDA granted priority review to its accelerated approval application for amyotrophic lateral sclerosis. The agency has yet to decide whether to approve it.",
+      "competition": "HEALEY randomized 161 people within this regimen. Against pooled placebo controls, CNM-Au8 showed no clear benefit at 24 weeks on a joint measure of function and survival. The disease rate ratio was 0.97 with a 95% Bayesian credible interval of 0.783–1.175.",
+      "risk": "Clene says reviewers are examining whether the magnitude of change in neurofilament light chain can reasonably predict clinical benefit in sporadic ALS. The company also reported four manufacturing inspection observations that it described as procedural.",
+      "watch": "Track the two closings, inspection follow-up and the June 9, 2027 FDA target action date. Clene plans to test survival in RESTORE-ALS.",
+      "anatomy": {
+        "target": "Clene proposes that CNM-Au8 supports mitochondrial energy metabolism through the NAD pathway.",
+        "epitope": "This catalytic mechanism has no defined antigen epitope.",
+        "scaffold": "The active material consists of gold nanocrystals.",
+        "binder": "The hypothesis concerns catalytic activity rather than binding to one receptor.",
+        "format": "The product is an investigational oral suspension."
+      },
+      "tools": {
+        "rfd4": "Protein design has little relevance to the gold crystal surface.",
+        "md": "A surface simulation cannot validate a clinical surrogate endpoint.",
+        "rosalind": "Keep the randomized 24-week estimate separate from later open-label follow-up and biomarker analyses."
+      },
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "A controlled survival result would test whether the biological signal translates into longer life.",
+        "capital_question": "Can net cash fund trial follow-up and manufacturing commitments if regulatory review takes longer than expected?"
+      },
+      "economics": {
+        "initial": "No licensing payment in either offering",
+        "contingent": "Each sale has its own closing conditions",
+        "royalties": "No royalty obligation disclosed for either share sale",
+        "financing": "≈US$22M combined gross, net proceeds pending",
+        "rights": "Common shares, no rights to CNM-Au8 transferred"
+      },
+      "map": {
+        "asset": "Clene · CNM-Au8",
+        "modality": "Oral gold nanocrystal suspension",
+        "targets": [],
+        "stage": "ALS priority review, confirmatory study planned"
+      },
+      "references": [
+        [
+          "Clene · December 22 offering terms via GlobeNewswire",
+          "https://www.globenewswire.com/news-release/2026/12/22/3425950/0/en/clene-announces-pricing-of-underwritten-offering-and-concurrent-registered-direct-offering-of-common-stock-for-aggregate-gross-proceeds-of-approximately-22-million.html"
+        ],
+        [
+          "Clene · December 22 regulatory update via GlobeNewswire",
+          "https://www.globenewswire.com/news-release/2026/12/22/3425940/0/en/fda-accepts-clene-s-new-drug-application-for-cnm-au8-in-als-and-grants-priority-review.html"
+        ],
+        [
+          "HEALEY · randomized trial publication, PMID 40067821",
+          "https://pubmed.ncbi.nlm.nih.gov/40067821/"
+        ],
+        [
+          "HEALEY · registered regimen NCT04414345",
+          "https://clinicaltrials.gov/study/NCT04414345"
+        ],
+        [
+          "Clene · RESTORE-ALS plans in the November 4 update",
+          "https://invest.clene.com/news-releases/news-release-details/clene-reports-third-quarter-2026-financial-results-and-recent"
+        ]
+      ]
+    },
+    {
+      "id": "devonian-final",
+      "parties": "Devonian Health Group",
+      "event_date": "2026-12-22",
+      "transaction_type": "financing",
+      "status": "Final tranche closed, exchange approval pending",
+      "amount": "C$282,195.62 gross in the final tranche",
+      "title": "Devonian closes its placement at 48% of the original ceiling",
+      "terms": "Devonian sold 49,163 units at C$5.74 in the final tranche. Adding the C$2,098,991.72 announced on December 4 brings gross proceeds to C$2,381,187.34, about 48% of the C$4,999,999.20 maximum. The first tranche incurred C$31,745.87 in finder’s fees. The second carried no commissions or finder’s fees.",
+      "rationale": "Proceeds support overhead and research. Devonian cites Canadian authorization for trials in pediatric atopic dermatitis and radiation dermatitis. It gives no budget split or funded enrollment target.",
+      "competition": "The pediatric plan compares two strengths of Thykamine with placebo cream. It cannot establish superiority to other topical treatments.",
+      "risk": "Trial authorization leaves enrollment, tolerability and the ability to finance later cohorts open.",
+      "watch": "Check final exchange approval and progress toward the planned 102-patient Phase 2 assessment before the proposed 204 additional participants.",
+      "anatomy": {
+        "target": "The company proposes an anti-inflammatory effect in skin without assigning a single receptor in the offering.",
+        "epitope": "No antigen contact site is specified for the botanical product.",
+        "scaffold": "Thykamine is a botanical preparation known as PUR 0110.",
+        "binder": "The releases do not identify one active receptor-binding molecule.",
+        "format": "The pediatric plan compares 0.05% and 0.1% creams against placebo over 12 weeks."
+      },
+      "tools": {
+        "rfd4": "There is no defined protein design task in the placement.",
+        "md": "A single binding calculation cannot predict the effect of the complete cream.",
+        "rosalind": "Separate projected pediatric enrollment from actual dosing and keep adult results distinct."
+      },
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "Compare the share of children clear or almost clear at week 12 with at least two grades of improvement, alongside safety by age.",
+        "capital_question": "Can the proceeds cover the interim review after fixed costs without relying on warrant exercises?"
+      },
+      "economics": {
+        "initial": "One share and one warrant per C$5.74 unit",
+        "contingent": "Warrants exercisable at C$6.75 for 24 months from each close",
+        "royalties": "No product royalty in the unit placement",
+        "financing": "C$282,195.62 final tranche within C$2,381,187.34 total gross, net undisclosed",
+        "rights": "Equity and warrants, no rights to Thykamine transferred"
+      },
+      "map": {
+        "asset": "Thykamine / PUR 0110",
+        "modality": "Botanical cream",
+        "targets": [],
+        "stage": "Pediatric Phase 2/3 authorized, placement closed"
+      },
+      "references": [
+        [
+          "Devonian · final tranche via CNW, December 22",
+          "https://www.newswire.ca/news-releases/devonian-announces-closing-of-the-second-and-final-tranche-of-a-private-placement-of-units-819667757.html"
+        ],
+        [
+          "Devonian · first tranche via CNW, December 4",
+          "https://www.newswire.ca/fr/news-releases/devonian-announces-closing-of-the-first-tranche-of-a-private-placement-of-units-888729761.html"
+        ],
+        [
+          "Devonian · pediatric trial design via CNW, July 21",
+          "https://www.newswire.ca/news-releases/devonian-health-group-receives-health-canada-authorization-to-initiate-phase-ii-iii-pediatric-clinical-trial-of-thykamine-tm-for-mild-to-moderate-atopic-dermatitis-in-patients-aged-3-months-to-17-years-826149624.html"
+        ]
+      ]
+    },
+    {
+      "id": "lsl-life",
+      "parties": "LSL Pharma Group · Research Capital",
+      "event_date": "2026-12-22",
+      "transaction_type": "financing",
+      "status": "Brokered placement closed, exchange acceptance pending",
+      "amount": "C$7,037,023.50 gross",
+      "title": "LSL raises C$7 million as sterile eye medicine production resumes",
+      "terms": "LSL issued 23,456,745 units at C$0.30 under Canada’s listed issuer financing exemption. Research Capital led the placement as agent. Agents received C$339,718.41 in cash commissions and 1,132,395 broker warrants. The total includes C$50,100 from board chair Louis Laflamme.",
+      "rationale": "LSL plans to fund eye medicines, contract manufacturing, equipment and working capital. On December 3 it announced the restart of commercial production at Steri-Med and described a second sterile ophthalmic ointment line awaiting full validation.",
+      "competition": "Consistent supply and delivery times matter to buyers. The offering gives no comparative manufacturing costs or new exclusivity.",
+      "risk": "At restart, the company still had remediation work pending. Equipment spending may precede reliable shipments and customer payments by months.",
+      "watch": "Check final exchange acceptance, the inspection outcome, line validation and repeat deliveries.",
+      "anatomy": {
+        "target": "The funding covers a manufacturing portfolio without a named drug target.",
+        "epitope": "No specific antigen appears in the manufacturing plan.",
+        "scaffold": "The company identifies dosage forms without specifying an active molecular scaffold.",
+        "binder": "No particular binding agent is the subject of this offering.",
+        "format": "Sterile ophthalmic ointment production depends on validated manufacturing capacity."
+      },
+      "tools": {
+        "rfd4": "Protein design cannot validate a production line.",
+        "md": "Molecular simulations do not measure batch release rates.",
+        "rosalind": "Check inspection dates and batch releases against shipment records when disclosed."
+      },
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "Sustained deliveries after validation would provide stronger evidence than installed capacity alone.",
+        "capital_question": "How much cash remains for inventory after equipment and remediation costs?"
+      },
+      "economics": {
+        "initial": "C$0.30 per share-and-warrant unit",
+        "contingent": "Investor warrants at C$0.40 from day 61 until month 30, broker warrants at C$0.30",
+        "royalties": "No royalties attached to the disclosed placement",
+        "financing": "C$7,037,023.50 gross at closing, full net amount undisclosed",
+        "rights": "Class A shares and warrants without a new product license"
+      },
+      "map": {
+        "asset": "LSL Pharma · Steri-Med",
+        "modality": "Sterile ophthalmic medicines and contract manufacturing",
+        "targets": [],
+        "stage": "Commercial production restarted, placement closed"
+      },
+      "references": [
+        [
+          "LSL · December 22 issuer release via Newsfile on 6ix",
+          "https://6ix.com/news/lsl-pharma-group-announces-closing-of-brokered-life-offering-for-gross-proceeds-of-dollar70-million"
+        ],
+        [
+          "LSL · December 3 production update via 6ix",
+          "https://6ix.com/news/lsl-pharma-group-announces-resumption-of-commercial-production-at-steri-med-pharma"
+        ]
+      ]
+    },
+    {
+      "id": "cadenza-equity",
+      "parties": "Cadenza Bio",
+      "event_date": "2026-12-22",
+      "transaction_type": "venture",
+      "status": "Private equity offering · first sale December 21",
+      "amount": "US$1,023,266 sold of US$2M offered",
+      "title": "Cadenza Bio sells just over half of a $2 million equity offering",
+      "terms": "Cadenza’s December 22 Form D reports sales of $1,023,266 to 12 investors, leaving $976,734 unsold. The first sale was December 21. The filing gives no final closing date or net proceeds.",
+      "rationale": "The company is investigating whether an oral drug can restore myelin in multiple sclerosis. The filing does not say how much, if any, will go to this program.",
+      "competition": "Controlling inflammation can slow deterioration. A repair drug needs to show that patients regain function. The equity filing says nothing about patent scope.",
+      "risk": "Inflammation and myelin both changed in mice. Better movement alone cannot establish how much of the effect came from repair or whether it will persist in people.",
+      "watch": "A later filing could establish additional sales. A named clinical candidate with human safety and exposure data would be a separate advance.",
+      "anatomy": {
+        "target": "Estrogen receptor beta (ERβ) signaling may help immature cells develop into oligodendrocytes, the cells that insulate nerve fibers.",
+        "epitope": "Small molecules act at a receptor binding site. An antibody epitope is irrelevant here.",
+        "scaffold": "The published compounds share a chloroindazole core.",
+        "binder": "K102 and K110 preferentially bind ERβ. Researchers reported cell maturation in culture and improved nerve conduction in mouse models.",
+        "format": "Oral delivery would still require adequate brain exposure at a tolerable dose in people."
+      },
+      "tools": {
+        "rfd4": "RFD4 designs proteins. These two leads are small molecules.",
+        "md": "Molecular dynamics could explore receptor selectivity. It cannot predict functional recovery in a patient.",
+        "rosalind": "An evidence review could separate the experiments on K102 and K110 from the undisclosed use of proceeds."
+      },
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "Which compound, if any, advances to a human study and what safety data support it?",
+        "capital_question": "How much of the amount sold is available for clinical work after costs and other commitments?"
+      },
+      "references": [
+        [
+          "Cadenza Bio · SEC Form D · December 22",
+          "https://www.sec.gov/Archives/edgar/data/2083534/000208353426000001/primary_doc.xml"
+        ],
+        [
+          "Cadenza Bio · multiple sclerosis pipeline",
+          "https://www.cadenza.bio/ms-pipeline"
+        ],
+        [
+          "Scientific Reports · K102 and K110 preclinical study",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC12508063/"
+        ]
+      ],
+      "funding": {
+        "round": "Undisclosed · private share sale under Rule 506(b)",
+        "lead_investors": "Undisclosed",
+        "financing_status": "Partial sale reported to the SEC on December 22",
+        "amount_raised": "US$1,023,266 sold, net proceeds undisclosed",
+        "valuation": "Undisclosed",
+        "use_of_proceeds": "Undisclosed"
+      },
+      "map": {
+        "asset": "Cadenza equity · multiple sclerosis research in context",
+        "modality": "Oral small molecules · company research",
+        "targets": [
+          "ERβ"
+        ],
+        "stage": "Partial equity sale · preclinical research"
+      },
+      "economics": {
+        "initial": "No product purchase in Form D",
+        "contingent": "No contractual milestones in the filing",
+        "royalties": "No royalty terms in Form D",
+        "financing": "US$1,023,266 of US$2M sold, US$976,734 remaining",
+        "rights": "Private equity securities, product rights undisclosed"
+      }
+    },
+    {
+      "id": "adaptvac-honore",
+      "parties": "AdaptVac · NextGen Vaccines Holding · Honoré Holding af 2025",
+      "event_date": "2026-12-18",
+      "transaction_type": "venture",
+      "status": "Investment agreement signed · December 18 backfill",
+      "amount": "DKK 15M committed to AdaptVac through NextGen",
+      "title": "AdaptVac’s IL-11 investment implies a DKK 136 million valuation",
+      "terms": "A December 18 disclosure fills an earlier gap. Honoré Holding af 2025 agreed to invest DKK 15 million in NextGen, which will use the entire sum to buy new AdaptVac shares. This is one investment. The price implies a post-money value of about DKK 136 million for AdaptVac.",
+      "rationale": "ExpreS2ion contributes and receives no cash. Its stake would fall from 34% to about 30.3%, or 28.9% if all outstanding warrants were exercised. It keeps a board appointment. The money supports preclinical IL-11 work and excludes the HER2 program ES2B-C001.",
+      "competition": "An injected antibody can be withheld if side effects emerge. A vaccine that elicits long-lasting antibodies could require fewer doses but be harder to reverse. AdaptVac’s international application WO2026119878A1 describes the approach. Patent grants and product exclusivity remain unverified.",
+      "risk": "An immune response could persist without improving organ function. The financing release does not specify an indication, clinical candidate or human outcome.",
+      "watch": "Look for the share issue and separate evidence that reducing IL-11 activity improves a disease outcome without prolonged toxicity.",
+      "anatomy": {
+        "target": "In human fibroblasts, IL-11 signaling through its receptor and ERK promotes production of proteins involved in scarring. The fibrosis study did not test AdaptVac’s product.",
+        "epitope": "The investment disclosure identifies no specific antibody binding site.",
+        "scaffold": "The patent describes particles that display an IL-11 antigen. The exact funded construct is undisclosed.",
+        "binder": "The proposed vaccine would induce antibodies against IL-11. Binding alone does not establish a reduction in signaling.",
+        "format": "The duration of the immune response matters for both benefit and safety."
+      },
+      "tools": {
+        "rfd4": "The filing gives no role for RFD4. Protein design would leave immune durability unresolved.",
+        "md": "Molecular dynamics can describe interactions, but cannot establish whether an immune response can be reversed.",
+        "rosalind": "A review could separate the patent, the independent fibrosis research and the company’s pending evidence."
+      },
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "Does the funded program show a functional benefit with enough safety follow-up to justify further investment?",
+        "capital_question": "Can DKK 15 million fund that decision without another call on existing shareholders?"
+      },
+      "references": [
+        [
+          "ExpreS2ion · investment disclosure · December 18",
+          "https://storage.mfn.se/121b9403-a0c6-4c7c-af9d-a6801f04f50f/expres2ions-associated-company-adaptvac-secures-dkk-15-million-investment-at-a-post-money-valuation-of-dkk-136-million.pdf"
+        ],
+        [
+          "AdaptVac · IL-11 patent application",
+          "https://patents.google.com/patent/WO2026119878A1/en"
+        ],
+        [
+          "Nature · IL-11 signaling in fibrosis",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC5807082/"
+        ]
+      ],
+      "funding": {
+        "round": "Undisclosed · subscription for new shares",
+        "lead_investors": "Lead designation undisclosed. Honoré Fonden invests via Honoré Holding af 2025 A/S and NextGen Vaccines Holding ApS.",
+        "financing_status": "Definitive agreement signed, cash settlement unconfirmed",
+        "amount_raised": "DKK 15M agreed",
+        "valuation": "Approximately DKK 136M post-money for AdaptVac",
+        "use_of_proceeds": "Preclinical proof of concept for IL-11"
+      },
+      "map": {
+        "asset": "AdaptVac IL-11 program",
+        "modality": "Therapeutic vaccine research",
+        "targets": [
+          "IL-11"
+        ],
+        "stage": "Preclinical · subscription agreed"
+      },
+      "economics": {
+        "initial": "Equity subscription only",
+        "contingent": "No milestone schedule disclosed for this investment",
+        "royalties": "No royalty arrangement announced in this investment",
+        "financing": "One DKK 15M investment via NextGen, approximately DKK 136M post-money",
+        "rights": "NextGen to subscribe for AdaptVac shares. ExpreS2ion retains a board appointment."
+      }
+    },
+    {
+      "id": "xellsmart-series-d",
+      "parties": "XellSmart · Shanghai Guotou Xiandao · Shenzhen Capital Group",
+      "event_date": "2026-12-16",
+      "transaction_type": "venture",
+      "status": "Series D completed · December 16 backfill",
+      "amount": "More than CNY 300M in Series D",
+      "title": "XellSmart moves from nine patients to a controlled test in Parkinson’s disease",
+      "terms": "The December 16 announcement covers a new Series D of more than CNY 300 million. Shanghai Guotou Xiandao and Shenzhen Capital Group co-led it. The CNY 500 million Series C and C+ financing earlier this year is separate.",
+      "rationale": "XellSmart will fund confirmatory trials and manufacturing capacity for donor-derived neural cell therapies. Its Parkinson’s disease study of XS411 illustrates why both matter. A result at one center has limited value if other hospitals cannot deliver a consistent product.",
+      "competition": "The registered control receives standard care. A transplant must improve daily function enough to justify brain surgery and immunosuppression. The financing gives no basis for assessing patent exclusivity.",
+      "risk": "Nine people in an uncontrolled Phase 1 study improved by more than 30 points on average on the off-medication motor score, according to XellSmart. Expectations and changes in care could explain some improvement. Phase 2 masks the assessors, but patients know their treatment.",
+      "watch": "The company reports 30 participants in Phase 2. The registry lists 39 across both phases. The key result is the difference between groups in the change in MDS-UPDRS Part III motor score, measured in the off-medication state at month 12, alongside adverse events.",
+      "anatomy": {
+        "target": "XS411 aims to restore dopamine signaling in the putamen to improve movement.",
+        "epitope": "The intervention replaces cells and has no antibody epitope.",
+        "scaffold": "The product consists of dopamine neuron precursors derived from induced pluripotent stem cells.",
+        "binder": "No molecular binder is central to the treatment. More tracer uptake on a brain scan may support local dopamine activity without establishing improved movement.",
+        "format": "A shared donor cell supply avoids making a separate product for every patient. Surgery and follow-up remain individual costs."
+      },
+      "tools": {
+        "rfd4": "Protein design with RFD4 has little bearing on the clinical comparison.",
+        "md": "Molecular dynamics would not establish whether a graft restores movement.",
+        "rosalind": "A review should keep the nine-person safety cohort separate from the randomized group and track losses to follow-up."
+      },
+      "course_lens": {
+        "focus": "function",
+        "evidence_gate": "How large and durable is the motor benefit over standard care, and what harms accompany it?",
+        "capital_question": "Can the round support long-term safety follow-up while financing production across sites?"
+      },
+      "references": [
+        [
+          "XellSmart · Series D and XS411 update · December 16",
+          "https://www.xellsmart.com/gsxw/321.html"
+        ],
+        [
+          "NCT07080775 · Parkinson’s disease trial design",
+          "https://clinicaltrials.gov/study/NCT07080775"
+        ]
+      ],
+      "funding": {
+        "round": "Series D",
+        "lead_investors": "Shanghai Guotou Xiandao and Shenzhen Capital Group",
+        "financing_status": "Completion announced December 16",
+        "amount_raised": "More than CNY 300 million",
+        "valuation": "Undisclosed",
+        "use_of_proceeds": "Confirmatory trials and manufacturing scale-up for neural cell therapies"
+      },
+      "map": {
+        "asset": "XS411 and other neural cell programs",
+        "modality": "Donor-derived neural cell therapy",
+        "targets": [],
+        "stage": "XS411 Phase 2 enrollment complete in Parkinson’s disease"
+      },
+      "economics": {
+        "initial": "No license payment reported for Series D",
+        "contingent": "No milestones announced for Series D",
+        "royalties": "No royalty terms disclosed for Series D",
+        "financing": "More than CNY 300M raised in this round, valuation undisclosed",
+        "rights": "Equity terms undisclosed. No new territorial license announced."
+      }
+    }
+  ],
+  "context_snapshot": "2026-12-21-through-2026-12-23"
+}
