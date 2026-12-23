@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version='1.0' encoding='utf-8'?>
 <rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
   <channel>
     <title>Tianjing Zhang · Notes and briefings</title>
@@ -21,6 +21,14 @@
       <description>Formation Bio agreed to pay US$30 million upfront for MIV-711. In a knee trial, the drug slowed a change in bone structure but missed its pain endpoint. The buyer has yet to name its next major indication. Elsewhere, Gilead exercised a US$80 million option on one cancer program, while AstraZeneca licensed an inhaled RNA drug for up to US$440 million including milestones.</description>
       <pubDate>Wed, 23 Dec 2026 00:00:00 +0800</pubDate>
       <guid isPermaLink="true">https://tianjingsteve123.github.io/digital-biology/deals/2026-12-23/</guid>
+    </item>
+    <item>
+      <title>Digital Biology · Technology · December 17–23, 2026</title>
+      <link>https://tianjingsteve123.github.io/digital-biology/weeks/2026-12-21/</link>
+      <category>Technology</category>
+      <description>How fast is a molecular dynamics simulation when the restraint moves? A developer timed both cases on one GPU. Also this week: a unit error in OpenMM, missing scores in FoldBench and what AbLab could predict before anyone saw the answers.</description>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 +0800</pubDate>
+      <guid isPermaLink="true">https://tianjingsteve123.github.io/digital-biology/weeks/2026-12-21/</guid>
     </item>
     <item>
       <title>Muse Spark delivers 5.6% more tokens per second on a single stream</title>
@@ -61,14 +69,6 @@
       <description>Innovent wants Puhe’s chemistry team and early drug pipeline. Bayer already holds worldwide rights to one candidate. Today’s other announcements cover Clarity’s cancer technology license and Avecho’s share placement. Both venture rounds in this issue come from our review of December 7–18. We could not verify a new round since the last cutoff.</description>
       <pubDate>Mon, 21 Dec 2026 00:00:00 +0800</pubDate>
       <guid isPermaLink="true">https://tianjingsteve123.github.io/digital-biology/deals/2026-12-21/</guid>
-    </item>
-    <item>
-      <title>Digital Biology · Technology · December 21, 2026</title>
-      <link>https://tianjingsteve123.github.io/digital-biology/weeks/2026-12-21/</link>
-      <category>Technology</category>
-      <description>How fast is a molecular dynamics simulation when the restraint moves? A developer timed both cases on one GPU. Also this week: a unit error in OpenMM, missing scores in FoldBench and what AbLab could predict before anyone saw the answers.</description>
-      <pubDate>Mon, 21 Dec 2026 00:00:00 +0800</pubDate>
-      <guid isPermaLink="true">https://tianjingsteve123.github.io/digital-biology/weeks/2026-12-21/</guid>
     </item>
     <item>
       <title>DeepSeek’s latency trade-off at 1,024 sessions</title>
@@ -119,6 +119,14 @@
       <guid isPermaLink="true">https://tianjingsteve123.github.io/digital-biology/deals/2026-12-18/</guid>
     </item>
     <item>
+      <title>Digital Biology · Technology · December 13–18, 2026</title>
+      <link>https://tianjingsteve123.github.io/digital-biology/weeks/2026-12-14/</link>
+      <category>Technology</category>
+      <description>Google DeepMind reports that changing the sequence alignments supplied to AlphaFold 3 raised the mean TM-score from 0.66 to 0.84 on 15 CASP17 targets. That score measures how closely a prediction matches one reference structure. A new Nature paper asks which other shapes the same protein can adopt.</description>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0800</pubDate>
+      <guid isPermaLink="true">https://tianjingsteve123.github.io/digital-biology/weeks/2026-12-14/</guid>
+    </item>
+    <item>
       <title>Faster first tokens, slower streaming</title>
       <link>https://tianjingsteve123.github.io/computer-science/#daily/2026-12-18</link>
       <category>Inference Daily</category>
@@ -143,12 +151,12 @@
       <guid isPermaLink="true">https://tianjingsteve123.github.io/computer-science/#daily/2026-12-17</guid>
     </item>
     <item>
-      <title>Digital Biology · Technology · December 14, 2026</title>
-      <link>https://tianjingsteve123.github.io/digital-biology/weeks/2026-12-14/</link>
+      <title>Digital Biology · Technology · December 7–13, 2026</title>
+      <link>https://tianjingsteve123.github.io/digital-biology/weeks/2026-12-07/</link>
       <category>Technology</category>
-      <description>Google DeepMind reports that changing the sequence alignments supplied to AlphaFold 3 raised the mean TM-score from 0.66 to 0.84 on 15 CASP17 targets. That score measures how closely a prediction matches one reference structure. A new Nature paper asks which other shapes the same protein can adopt.</description>
-      <pubDate>Mon, 14 Dec 2026 00:00:00 +0800</pubDate>
-      <guid isPermaLink="true">https://tianjingsteve123.github.io/digital-biology/weeks/2026-12-14/</guid>
+      <description>In Google DeepMind’s tests, AlphaFold Kinome typically ranked a known kinase among the top 12 candidates, compared with the top 33 in peptide screens. OpenAI and Ligo Biosciences tested a different skill: on three standard cryo-EM specimens, GPT‑6.2 Astra came within 0.1 Å of the deposited map resolution.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 +0800</pubDate>
+      <guid isPermaLink="true">https://tianjingsteve123.github.io/digital-biology/weeks/2026-12-07/</guid>
     </item>
     <item>
       <title>What medical technology can reveal</title>
@@ -157,14 +165,6 @@
       <description>How can a new measurement help a clinician? Tianjing Zhang revisits ten medical imaging papers on recognizing disease, improving measurements, and understanding prognosis.</description>
       <pubDate>Sat, 12 Dec 2026 00:00:00 +0800</pubDate>
       <guid isPermaLink="true">https://tianjingsteve123.github.io/research/imaging-notes/</guid>
-    </item>
-    <item>
-      <title>Digital Biology · Technology · December 7, 2026</title>
-      <link>https://tianjingsteve123.github.io/digital-biology/weeks/2026-12-07/</link>
-      <category>Technology</category>
-      <description>In Google DeepMind’s tests, AlphaFold Kinome typically ranked a known kinase among the top 12 candidates, compared with the top 33 in peptide screens. OpenAI and Ligo Biosciences tested a different skill: on three standard cryo-EM specimens, GPT‑6.2 Astra came within 0.1 Å of the deposited map resolution.</description>
-      <pubDate>Mon, 07 Dec 2026 00:00:00 +0800</pubDate>
-      <guid isPermaLink="true">https://tianjingsteve123.github.io/digital-biology/weeks/2026-12-07/</guid>
     </item>
     <item>
       <title>The Weekend Pour-Over</title>

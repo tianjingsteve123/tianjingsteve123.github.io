@@ -336,7 +336,7 @@ def render_issue(issue, current, previous=None):
     older = (f'<a class="older" href="{BASE}weeks/{previous["week"]}/">Previous week · {label(previous["week"])}</a>'
              if previous else "")
     date_text = (f'<a class="date" href="{permalink}" rel="bookmark" aria-label="Permanent link for {interval}">{interval}</a>'
-                 if current else f'<span class="date">{interval}</span>')
+                 if current else f'<span class="date" data-through="{issue["through"]}">{interval}</span>')
     tracker = technology_watch.render(read(DATA / "technology-watchlist.json")) if current else ""
     metrics = technology_watch.render_metrics(issue.get("technical_metrics", [])) if issue.get("technical_metrics") else ""
     evidence_link = '<a href="#technology-evidence">Measurements</a>' if metrics else ''
@@ -359,7 +359,7 @@ def render_issue(issue, current, previous=None):
 <form method="dialog"><label id="search-title" for="query">Search this issue</label><button aria-label="Close search">×</button></form>
 <input type="search" id="query" autocomplete="off" autofocus>
 <p role="status"></p><div class="matches"></div></dialog>'''
-    return doc(title if current else f'{title} · {label(week)}',
+    return doc(title if current else f'{title} · {interval}',
                technical_dek, BASE if current else permalink, body)
 
 

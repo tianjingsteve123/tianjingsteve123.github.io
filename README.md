@@ -34,6 +34,8 @@ Gallery players open `start.m3u8` on browsers with native HLS support. The expor
 
 The song selectors mirror the two chapter files. When a recording changes, copy each cue start time in seconds into its option value and keep the Chinese track title. The player waits for Play. Check both initial and subsequent seeks in Chromium and WebKit.
 
+To check recovery, delay a noninitial HLS segment for ten seconds on a test server. A visible, active player that is still waiting after six seconds should switch once to the inline MP4 at the same position. Repeat with a manual pause during the wait. The player should stay paused without requesting the MP4.
+
 The field note at `site/research/context-memory/` compares illustrative BF16 tensor storage. Its source inputs are the site's KV cache worked example and the December 13 Fold-CP lesson. Keep the fallback calculation, visual scale and Python example in sync with `memory.js`. Refresh the local CSS and script fingerprints after edits.
 
 ## Editorial sources
@@ -46,7 +48,7 @@ The Kīlauea essay remains in its separate repository. Its existing English and 
 
 The existing introductions on the [homepage](https://tianjingsteve123.github.io/#workspace) and [project page](https://tianjingsteve123.github.io/digital-biology/workspace/) link to one article from each daily publication. The biology link goes to the first case in the latest published Deals edition. The computing link opens the public Hugging Face Trending section with its own observation date. Without a snapshot it falls back to the first sourced developer article. Both use dated permalinks. A date without a new story leaves that publication on its last available article.
 
-Run `python3 tools/sync_workspace.py` after publishing an issue locally. Pages runs it again before upload so either feed can advance independently. It refreshes the two `data-daily-briefs` paragraphs, homepage previews and `site/feed.xml`. The RSS feed includes up to 14 dated entries per briefing stream and four notebook features. Feed dates use the start of the issue day in Shanghai. Only content already under `site/` is eligible. Add new standalone writing to `ESSAYS` in `tools/notebook_feed.py` and run the same sync command. No browser fetch, credentials or third-party services are required. Use `--check` to check an already rendered copy.
+Run `python3 tools/sync_workspace.py` after publishing an issue locally. Pages runs it again before upload so either feed can advance independently. It refreshes the two `data-daily-briefs` paragraphs, homepage previews and `site/feed.xml`. The RSS feed includes up to 14 dated entries per briefing stream and four notebook features. Feed dates use the start of the issue day in Shanghai. Technology uses the last day covered in the issue (`data-through`) and retains the weekly permalink. Only content already under `site/` is eligible. Add new standalone writing to `ESSAYS` in `tools/notebook_feed.py` and run the same sync command. No browser fetch, credentials or third-party services are required. Use `--check` to check an already rendered copy.
 
 ```sh
 python3 -B tools/check_computer_science.py

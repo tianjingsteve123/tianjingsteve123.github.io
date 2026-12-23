@@ -16,7 +16,10 @@ def public_page(page, category, day=None):
     title = unescape(re.search(r'<title>([^<]+)</title>', html)[1])
     title = re.split(r' [·|—] (?:Daily deals|Tianjing Zhang)', title)[0]
     description = unescape(re.search(r'<meta name="description" content="([^"]+)"', html)[1])
-    if not day:
+    if category == 'Technology':
+        # The permanent URL identifies a week. The report can be updated midweek.
+        day = date.fromisoformat(re.search(r'data-through="(\d{4}-\d\d-\d\d)"', html)[1])
+    elif not day:
         day = date.fromisoformat(re.search(r'<time datetime="(\d{4}-\d\d-\d\d)"', html)[1])
     return day, category, title, description
 
@@ -58,4 +61,4 @@ def render_feed(site):
             ET.SubElement(item, field).text = value
         ET.SubElement(item, 'guid', isPermaLink='true').text = link
     ET.indent(rss)
-    return ET.tostring(rss, encoding='unicode', xml_declaration=True) + '\n'
+    return ET.tostring(rss, encoding='utf-8', xml_declaration=True).decode('utf-8') + '\n'

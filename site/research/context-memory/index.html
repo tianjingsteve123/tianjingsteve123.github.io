@@ -57,7 +57,7 @@
       <h3>One entry for each token</h3>
       <p>For one request, every layer stores a key and a value for each KV head. With 32 layers, 8 KV heads, 128 values per head and 2 bytes per value, each new token adds the same amount.</p>
       <p class="formula kv">2 × 32 × 8 × 128 × 2 = 131,072 bytes<br><b>128 KiB per token</b></p>
-      <p>The allocator may ask for more. At 4,096 tokens, the last slot in a 16-token page is full. If 48 requests all add one token, the new data total 6 MiB. Reserving 48 fresh pages takes <a href="../../computer-science/#lab/kv/growth">96 MiB in the KV lab</a>. The next 15 tokens per request can use the space already reserved.</p>
+      <p>At 4,096 tokens, the last 16-token page is full. When 48 requests each reach token 4,097, they add 6 MiB of data but reserve <strong>96 MiB</strong> for 48 new pages. Token 4,098 adds the same 6 MiB of data and needs <strong>no new pages</strong>. <a href="../../computer-science/#lab/kv/growth">Compare both steps in the KV lab</a>.</p>
       <h3>One entry for each ordered pair</h3>
       <p>Each pair holds 128 values, or 256 bytes. At length <i>N</i>, the tensor has <i>N</i> rows and <i>N</i> columns. An extra token adds a row and a column. Their corner belongs to both, so count it once.</p>
       <p class="formula pair">(N + 1)² − N² = 2N + 1<br><b id="increment">8,193 new pairs × 256 = 2,097,408 bytes</b></p>

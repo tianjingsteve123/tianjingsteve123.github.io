@@ -748,13 +748,19 @@ function loadKVCase(name) {
 $('kvForm').querySelector('.kv-jump').onclick=e=>{e.preventDefault();goTo($('kvOut'));};
 function decodeCapacity(input,r) {
   const addition=r.tail?0:r.nextPageBytes;
+  const {seq,batch,prefix}=input;
+  const step=n=>`${num(n)} → ${num(n+1)}`;
+  const previous=seq>prefix&&seq>1
+    ? `<p>${step(seq-1)} · <strong>${size(r.cache-kvModel({...input,seq:seq-1}).cache)}</strong> in new pages</p>` : '';
   const extra=r.spare<0?'The current batch already exceeds the budget.':
     `Each request can add <strong>${num(r.room)} more ${r.room===1?'token':'tokens'}</strong> if all requests keep growing together.`;
   return `<div class="decode-capacity">
     <b>One more token per request</b>
-    <p>${r.tail?`The last page has ${r.tail} free ${r.tail===1?'slot':'slots'} per request.`:
-      `The last page is full. Each of the ${num(input.batch)} requests needs a new page.`}
-      The batch adds ${size(input.batch*r.unit)} of KV data and needs <strong>${size(addition)}</strong> of extra page memory.</p>
+    ${previous}
+    <p>${step(seq)} · <strong>${size(addition)}</strong> in new pages</p>
+    <p>Each step adds ${size(batch*r.unit)} of KV data across the batch.
+      At ${num(seq)} tokens, ${r.tail?`each request has ${r.tail} free ${r.tail===1?'slot':'slots'} in its last page.`:
+      'the last page is full. Each request needs a new page to grow.'}</p>
     <p>${extra}</p>
   </div>`;
 }

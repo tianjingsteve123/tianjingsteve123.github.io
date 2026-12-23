@@ -1,5 +1,6 @@
 """Verify the subscription against the same public pages its readers receive."""
 from email.utils import parsedate_to_datetime
+import json
 from pathlib import Path
 import unittest
 import xml.etree.ElementTree as ET
@@ -29,6 +30,11 @@ class FeedTests(unittest.TestCase):
             dates.append(parsedate_to_datetime(item.findtext('pubDate')))
             path, _, fragment = link[len(HOME):].partition('#')
             self.assertTrue((SITE / path / 'index.html').is_file())
+            if item.findtext('category') == 'Technology':
+                issue = SITE.parent / 'editorial/digital-biology/issues' / (Path(path).name + '.json')
+                through = json.loads(issue.read_text(encoding='utf-8'))['through']
+                self.assertEqual(str(dates[-1].date()), through)
+                self.assertIn('–', item.findtext('title'))
             if fragment:
                 self.assertEqual(fragment, 'daily/' + str(dates[-1].date()))
                 self.assertTrue((SITE / path / (fragment + '.json')).is_file())

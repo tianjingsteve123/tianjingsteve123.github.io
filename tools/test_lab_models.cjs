@@ -64,6 +64,9 @@ test('24 GiB worked examples distinguish logical growth from new pages', () => {
   assert.equal(fit(4096, 49), -512 * MiB);
   assert.equal(fit(4097, 48, 1), -6 * MiB);
   assert.equal(fit(4097, 48), -96 * MiB);
+  assert.equal(fit(4098, 48), fit(4097, 48));
+  assert.equal(fit(4112, 48), fit(4097, 48));
+  assert.equal(fit(4113, 48), -192 * MiB);
   assert.equal(fit(5120, 38), 256 * MiB);
   assert.equal(fit(5120, 39), -384 * MiB);
   assert.equal(fit(8192, 24), 0);

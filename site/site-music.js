@@ -274,7 +274,39 @@
     startPlayer(instance, true);
   });
 
+  // A native HLS player can wait indefinitely on a single missing segment.
+  // Switch once to the seekable inline MP4, only during active playback.
+  function recoverStream(video) {
+    const backup = video.querySelector('source[type="video/mp4"]');
+    if (!backup) return;
+    let timer;
+    const cancel = () => { clearTimeout(timer); timer = undefined; };
+    const watch = () => {
+      if (timer || video.paused || video.ended || video.hasAttribute('src')) return;
+      timer = setTimeout(() => {
+        cancel();
+        if (video.paused || video.ended || video.readyState >= 3 || document.hidden ||
+            !video.currentSrc.includes('.m3u8') || !video.getClientRects().length) return;
+        const cursor = video.currentTime;
+        video.src = backup.src;
+        video.currentTime = cursor;
+        video.play().catch(error => {
+          if (error.name === 'AbortError') return;
+          const hint = video.parentElement.querySelector('.song-picker [role="status"]');
+          if (hint) hint.textContent = 'Press play on the video or open the HD recording.';
+        });
+      }, 6000);
+    };
+    for (const event of ['waiting', 'play', 'seeking']) video.addEventListener(event, watch);
+    for (const event of ['pause', 'ended', 'playing']) video.addEventListener(event, cancel);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) cancel();
+      else if (video.readyState < 3) watch();
+    });
+  }
+
   recordings.forEach(recording => {
+    recoverStream(recording);
     recording.addEventListener('play', () => {
       if (resumeAfter || playButton.hasAttribute('data-playing')) resumeAfter = recording;
       if (wantsPlayback) pause(false);
