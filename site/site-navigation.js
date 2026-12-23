@@ -4,7 +4,7 @@
 
   const links = [...masthead.querySelectorAll('.site-nav a')];
   const panels = [...document.querySelectorAll('main > .section, main > .intro, main > .features')];
-  function selectSection() {
+  function selectSection(event) {
     let id = location.hash.slice(1);
     try { id = decodeURIComponent(id); } catch { /* Unknown fragment */ }
     if (id === "main") return;
@@ -19,6 +19,9 @@
       if (link.hash === '#' + section) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     }
+    // The profile is already visible on first load. Leave focus at the start
+    // of the page so Tab still reaches the skip link and navigation.
+    if (!event && id === 'profile') return;
     // Native fragment navigation may have run while the destination was hidden.
     if (target && panels.some(panel => panel.contains(target))) {
       if (!target.matches('a, button, input, [tabindex]')) target.tabIndex = -1;
