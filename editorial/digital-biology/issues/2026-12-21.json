@@ -290,6 +290,11 @@
   "highlights": {
     "aidd": {
       "title": "A 2.36× speedup with a fixed restraint. What if it moves?",
+      "homepage_ratios": {
+        "caption": "cuPotential vs. OpenMM · RTX A4000",
+        "series": ["OpenMM 8.4 CUDA", "cuPotential 0.3.5"],
+        "rows": {"cupotential-fixed": "Fixed", "cupotential-moving": "Moving"}
+      },
       "summary": "On one RTX A4000, cuPotential simulated 233.98 nanoseconds per day with a fixed restraint, against 99.18 for native OpenMM. When Python moved the restraint every 100 steps, the rates fell to 133.50 and 97.60. The plugin still led, but by 1.37×.",
       "takeaway": "The developer changed both the simulation protocol and how often the host intervened. To isolate the cost of host updates, keep the motion identical and time the calls and GPU work on the same device. The published numbers alone cannot tell us where the time went.",
       "references": [

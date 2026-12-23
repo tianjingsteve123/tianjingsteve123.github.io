@@ -20,6 +20,8 @@ shasum -a 256 site/proposal.css | cut -c1-12
 
 The homepage AI drug discovery cover uses the same network illustration as the published article. Run `python3 tools/sync_workspace.py` after publishing a new briefing. It refreshes the headline from the rendered `#aidd` section and both daily links. The cover must link directly to that section. The older PNG remains available for existing links.
 
+For a lead comparing two benchmarks, the optional `highlights.aidd.homepage_ratios` in the weekly issue selects two published metric IDs and their short labels (`rows`), the baseline and comparison labels in order (`series`), and a `caption`. See the 2026-12-21 issue. The generator computes each ratio from its own baseline and checks the figures against the published article. A new lead without matching data returns to the illustrated cover automatically.
+
 Home shows the Inference Daily and Deals headlines below their respective previews. The two `data-home-brief` paragraphs use the same dated links as Workspace. The four illustrated selections under “From my notebook” are handpicked in `site/index.html` and use existing lightweight images. Keep their links pointed at the original articles or section anchors.
 
 Run `node tools/homepage-previews.cjs` with Sharp 0.35.5 available to regenerate the previews, responsive photos, video posters, and lossless wordmarks from the original images. Apply the printed fingerprints to the corresponding homepage URLs, including each width in `srcset`. Update the PNG fingerprint in the workspace sharing metadata when the sharing image changes. No image processing is needed at deploy time.

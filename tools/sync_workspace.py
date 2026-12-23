@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 import re
 
+from technology_watch import render_metrics
+
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = ("index.html", "digital-biology/workspace/index.html")
 SLOT = re.compile(r'(<p(?: class="section-intro")? data-daily-briefs>).*?(</p>)', re.S)
@@ -82,18 +84,63 @@ def sync_profile(home, bio, cs):
     return home
 
 
-def sync_discovery(home, published):
+def discovery_chart(root, published, title):
+    """Opt in per lead. Compute each ratio against its own published baseline."""
+    edition = re.search(r'href="/digital-biology/weeks/(\d{4}-\d{2}-\d{2})/" rel="bookmark"', published)
+    if not edition:
+        return ""
+    path = root / "editorial/digital-biology/issues" / (edition[1] + ".json")
+    if not path.is_file():
+        return ""
+    issue = read(path)
+    lead = issue.get("highlights", {}).get("aidd", {})
+    chart = lead.get("homepage_ratios")
+    if not chart or lead.get("title") != title or len(chart["rows"]) != 2:
+        return ""
+
+    # Do not pick up a newer editorial draft before the article is rebuilt.
+    figures = issue.get("technical_metrics", [])
+    if not figures or render_metrics(figures) not in published or escape(lead["summary"]) not in published:
+        return ""
+    metrics = {item["id"]: item for item in figures}
+    ratios = []
+    for key, label in chart["rows"].items():
+        metric = metrics.get(key, {})
+        samples = metric.get("series", [])
+        if len(samples) != 2 or [s["label"] for s in samples] != chart["series"]:
+            return ""
+        baseline, measured = (s["value"] for s in samples)
+        if not (0 < baseline and 0 < measured):
+            return ""
+        ratio = measured / baseline
+        value = f"{ratio:.2f}×"
+        if value not in metric["title"] or value not in title + lead["summary"]:
+            return ""
+        ratios.append((escape(label), value, ratio))
+
+    peak = max(row[2] for row in ratios)
+    bars = "".join(
+        f'<span>{label}</span><svg aria-hidden="true" viewBox="0 0 100 10" preserveAspectRatio="none">'
+        f'<rect width="{100 * ratio / peak:.3f}" height="10"/></svg><span>{value}</span>'
+        for label, value, ratio in ratios)
+    return f'<span class="discovery-bars">{bars}</span><span class="discovery-caption">{escape(chart["caption"])}</span>'
+
+
+def sync_discovery(home, published, root):
     """Use the title visitors actually reach, including after an issue rollover."""
     title = re.search(r'<h2 id="aidd-title">[^<]*</h2>\s*<h3>([^<]+)</h3>', published)
     if not title or not title[1].strip():
         raise ValueError("Missing published AI drug discovery headline")
     # Re-escape as text. Never copy article markup into the homepage.
-    text = escape(unescape(title[1].strip()))
+    headline_text = unescape(title[1].strip())
+    text = escape(headline_text)
     rendered, count = re.subn(r'(<span id="discovery-title">)[^<]*(</span>)',
                               lambda m: m[1] + text + m[2], home)
     if count != 1:
         raise ValueError("Expected one AI drug discovery headline on the homepage")
-    return rendered
+    chart = discovery_chart(root, published, headline_text)
+    return re.sub(r'<!-- discovery chart -->.*?<!-- /discovery chart -->',
+                  lambda m: f"<!-- discovery chart -->{chart}<!-- /discovery chart -->", rendered, flags=re.S)
 
 
 def sync(root, check=False):
@@ -109,7 +156,7 @@ def sync(root, check=False):
         if name == "index.html":
             rendered = sync_profile(rendered, bio, cs)
             published = root / "site/digital-biology/index.html"
-            rendered = sync_discovery(rendered, published.read_text(encoding="utf-8"))
+            rendered = sync_discovery(rendered, published.read_text(encoding="utf-8"), root)
         if rendered != original:
             updates[page] = rendered
     if check and updates:

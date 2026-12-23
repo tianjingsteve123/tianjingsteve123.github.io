@@ -15,7 +15,7 @@
   <meta name="author" content="Tianjing Zhang">
   <link rel="stylesheet" href="styles.css?v=26068d03e3ba">
   <link rel="stylesheet" href="proposal.css?v=5cd11093100b">
-  <link rel="stylesheet" href="workspace-feature.css?v=bd1a76dfe31c">
+  <link rel="stylesheet" href="workspace-feature.css?v=d2ada1da759d">
   <script src="demo-motion.js?v=a57ef5fd391d" defer></script>
   <script src="site-music.js?v=ab51ba64a29a" defer></script>
   <script src="site-navigation.js?v=fbb76830a4f8" defer></script>
@@ -105,6 +105,7 @@
       <section class="intro" id="profile" aria-labelledby="name">
         <div class="intro-name">
           <h1 id="name">Tianjing <span>Zhang</span></h1>
+          <p class="role">Senior Global Developer Relations Manager, <span>Digital Biology at NVIDIA</span></p>
         </div>
         <figure class="portrait">
           <svg class="contours" viewBox="0 0 504 288" aria-hidden="true" focusable="false">
@@ -141,8 +142,8 @@
           <img src="assets/tianjing-zhang.jpg" width="256" height="256" alt="Tianjing Zhang" fetchpriority="high" decoding="async">
         </figure>
         <div class="intro-copy">
-          <p class="lead">I built a <a href="#early-projects">brain–computer interface</a> in college and later used <a href="#imaging-ai">MRI to study the heart</a>. Today I work with developers who use accelerated computing and generative AI to model biology and explore potential therapies.</p>
-          <p class="role">Senior Global Developer Relations Manager, Digital Biology at NVIDIA.</p>
+          <p class="lead">I work with developers who use accelerated computing and generative AI to model biology and explore potential therapies. Before that, I built a <a href="#early-projects">brain–computer interface</a> and used <a href="#imaging-ai">MRI to study the heart</a>.</p>
+          <p class="lead">My four-year-old daughter is learning to play basketball, a game I love. My wife and I are learning tennis together.</p>
           <div class="profile-links" role="group" aria-label="Public profiles">
             <a href="https://www.linkedin.com/in/tianjing-z-steve/"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="3"/><path d="M7 10v7m4-7v7m0-4a3 3 0 0 1 6 0v4"/><circle cx="7" cy="7" r=".6"/></svg>LinkedIn</a>
             <a href="https://scholar.google.com/citations?user=bsWjq1UAAAAJ&amp;hl=en"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="m1 9 11-6 11 6-11 6zM5 11.5V17q7 6 14 0v-5.5M22 10v7"/></svg>Google Scholar</a>
@@ -156,7 +157,7 @@
           <header class="workspace-home" id="computer-science-workspace">
             <div>
               <h2 id="cs-title"><a href="/computer-science/" class="workspace-home-cta">Computer Science<span aria-hidden="true">↗</span></a></h2>
-              <p class="workspace-home-description">I cover model releases and benchmarks for vLLM, SGLang and Strata. My labs follow a request from Ray Serve to the GPU.</p>
+              <p class="workspace-home-description">I follow vLLM, SGLang and Strata. My labs trace an inference request from Ray Serve to the GPU.</p>
             </div>
             <nav class="feature-links" aria-labelledby="cs-title">
               <a href="/computer-science/#vllm">vLLM</a>
@@ -170,11 +171,11 @@
               <span class="lab-meta"><span><span class="sr-only">Open the </span>KV cache lab <span aria-hidden="true">↗</span></span> <span>8,192 tokens</span></span>
               <span id="cs-graphic">KV cache per request<span class="sr-only"> at 8,192 tokens for three attention configurations</span></span>
               <span id="cs-values">
-                <span>MHA · 32</span><i aria-hidden="true"></i><span>4 GiB</span>
-                <span>GQA · 8</span><i aria-hidden="true"></i><span>1 GiB</span>
-                <span>MQA · 1</span><i aria-hidden="true"></i><span>128 MiB</span>
+                <span>MHA · 32 KV heads</span><i aria-hidden="true"></i><span>4 GiB</span>
+                <span>GQA · 8 KV heads</span><i aria-hidden="true"></i><span>1 GiB</span>
+                <span>MQA · 1 KV head</span><i aria-hidden="true"></i><span>128 MiB</span>
               </span>
-              <span id="cs-settings">32 layers · 128 dim · BF16 · 32 query heads</span>
+              <span id="cs-settings">32 layers · 32 query heads <span>·</span> head dim 128 · BF16</span>
             </a>
           </div>
           <p data-home-brief="computing"><span>Inference Daily · <time datetime="2026-12-23">Dec&nbsp;23</time></span><a href="/computer-science/#daily/2026-12-23/hugging-face" aria-label="Computer Science · Hugging Face Trending · A second pass helps NVIDIA’s Dory2.0 solve more coding tasks">Hugging Face Trending · A second pass helps NVIDIA’s Dory2.0 solve more coding tasks</a></p>
@@ -184,7 +185,7 @@
           <header class="workspace-home" id="digital-biology-workspace">
             <div>
               <h2 id="workspace-title"><a href="/digital-biology/" class="workspace-home-cta">Digital Biology<span aria-hidden="true">↗</span></a></h2>
-              <p class="workspace-home-description">I compare biotech deals with the clinical evidence behind them. I also share courses and code for protein design, simulation and cardiac mapping.</p>
+              <p class="workspace-home-description">I look at the clinical evidence behind biotech deals and share code for protein design and cardiac mapping.</p>
             </div>
             <nav class="feature-links" aria-labelledby="workspace-title">
               <a href="/digital-biology/#weekly">Technology</a>
@@ -205,6 +206,7 @@
 <circle cx="207" cy="116" r="8"/><circle cx="101" cy="172" r="10"/></g></svg>
               <span class="discovery-topic">AI drug discovery <span aria-hidden="true">↗</span></span>
               <span id="discovery-title">A 2.36× speedup with a fixed restraint. What if it moves?</span>
+              <!-- discovery chart --><span class="discovery-bars"><span>Fixed</span><svg aria-hidden="true" viewBox="0 0 100 10" preserveAspectRatio="none"><rect width="100.000" height="10"/></svg><span>2.36×</span><span>Moving</span><svg aria-hidden="true" viewBox="0 0 100 10" preserveAspectRatio="none"><rect width="57.980" height="10"/></svg><span>1.37×</span></span><span class="discovery-caption">cuPotential vs. OpenMM · RTX A4000</span><!-- /discovery chart -->
             </a>
           </div>
           <p data-home-brief="biology"><span>Deals · <time datetime="2026-12-23">Dec&nbsp;23</time></span><a href="/digital-biology/deals/2026-12-23/#formation-medivir" aria-label="Digital Biology · Why pay US$30 million upfront for a drug that missed its pain endpoint?">Why pay US$30 million upfront for a drug that missed its pain endpoint?</a></p>
@@ -226,7 +228,7 @@
             </span>
             <span class="notebook-label">Workspace</span>
             <strong>RFD4 in motion</strong>
-            <span>Replay the steps a small reference model took to generate six protein backbones.</span>
+            <span>Replay six protein designs from a small reference model.</span>
           </a>
           <a href="#protein-design">
             <span class="notebook-art notebook-fold">
@@ -235,7 +237,7 @@
             </span>
             <span class="notebook-label">Research · Preprint</span>
             <strong>Fold-CP on four GPUs</strong>
-            <span>We modeled a PI4KA complex in one pass. Where did the EFR3A tail fit?</span>
+            <span>In our PI4KA model, the EFR3A tail sits in a pocket between two subunits.</span>
           </a>
           <a href="/coffee/">
             <picture class="notebook-art">
@@ -244,7 +246,7 @@
             </picture>
             <span class="notebook-label">Writing</span>
             <strong>The Weekend Pour-Over</strong>
-            <span>On weekends I fill the grinder with beans. Sometimes my daughter turns the crank.</span>
+            <span>I fill the grinder. Sometimes my daughter turns the crank.</span>
           </a>
           <a href="#guangzhou-drone-show">
             <picture class="notebook-art notebook-night">
@@ -253,7 +255,7 @@
             </picture>
             <span class="notebook-label">Gallery</span>
             <strong>Drones over Guangzhou</strong>
-            <span>A giant guitarist made of lights appeared in the sky beside Canton Tower.</span>
+            <span>For a moment, a giant guitarist lit up the sky beside Canton Tower.</span>
           </a>
         </nav>
       </div>
@@ -648,7 +650,7 @@
             <h3>Family</h3>
             <p>My parents are both structural engineers who design buildings. I learned to notice space and form by leafing through their architecture magazines. They encouraged me to learn the accordion, play table tennis and basketball, and study math, physics, and English. I’m grateful they made room for all of it.</p>
             <p>My wife and I like to take our time when we travel, especially when there’s local food to try. We both love Hunan chilies and live concerts. She works in securities, has a quick mind, and is good with her hands. She helps me pick out clothes and experiments with furniture and plants at home. I’m grateful for the way she looks after me.</p>
-            <p>Our daughter is in her first year of preschool and turns four at the end of 2026. She loves <i>Barbapapa</i> and <i>Bluey</i>, has tried ballet, and is learning basketball. On weekends she often takes her bike or kick scooter along. She’s picked up a little English and has vivid memories of Suzhou, Shanghai, and Hong Kong Disneyland.</p>
+            <p>Our daughter is in her first year of preschool. She loves <i>Barbapapa</i> and <i>Bluey</i>, has tried ballet, and is learning to play basketball. On weekends she often takes her bike or kick scooter along. She’s picked up a little English and has vivid memories of Suzhou, Shanghai, and Hong Kong Disneyland.</p>
             <p>After preschool she comes looking for me to play. Blocks and LEGO are favorites. When she loses her temper with me, I remind myself she’s still learning to handle those feelings. I want to give her time to build things, develop an ear for music, and learn to care for the places around her.</p>
           </div>
           <figure class="about-gallery">

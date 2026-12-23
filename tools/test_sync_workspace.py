@@ -6,6 +6,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from sync_workspace import PAGES, sync
+from technology_watch import render_metrics
 
 
 class DailyLinks(unittest.TestCase):
@@ -77,6 +78,42 @@ class DailyLinks(unittest.TestCase):
         self.write("site/digital-biology/index.html", "<h3>Unrelated story</h3>")
         with self.assertRaisesRegex(ValueError, "Missing published"):
             sync(self.root)
+
+    def test_comparison_uses_separate_baselines_and_expires_with_the_story(self):
+        home = self.root / "site/index.html"
+        home.write_text(home.read_text() + "<!-- discovery chart --><!-- /discovery chart -->")
+        lead = dict(title="A 2.00× gain", summary="A different workload gave 1.50×.",
+                    homepage_ratios=dict(series=["Base", "New"], caption="New & improved",
+                                         rows={"fixed": "Fixed", "moving": "Moving"}))
+        metrics = [
+            dict(id=key, title=ratio + " throughput", unit="samples/s", max_value=40,
+                 series=[dict(label="Base", value=base), dict(label="New", value=new)],
+                 conditions=key, evidence="Reported", url="https://example.org/report")
+            for key, ratio, base, new in [("fixed", "2.00×", 10, 20), ("moving", "1.50×", 20, 30)]
+        ]
+        path = "editorial/digital-biology/issues/2026-12-21.json"
+        issue = dict(highlights={"aidd": lead}, technical_metrics=metrics)
+        self.write(path, issue)
+        published = ('<a href="/digital-biology/weeks/2026-12-21/" rel="bookmark">Week</a>'
+                     '<h2 id="aidd-title">AI drug discovery</h2><h3>A 2.00× gain</h3>'
+                     '<p>A different workload gave 1.50×.</p>' + render_metrics(metrics))
+        self.write("site/digital-biology/index.html", published)
+        sync(self.root)
+        sync(self.root, check=True)
+        self.assertIn('width="75.000"', home.read_text())
+        self.assertIn("New &amp; improved", home.read_text())
+        metrics[1]["series"][1]["value"] = 29
+        self.write(path, issue)
+        sync(self.root)
+        self.assertNotIn('class="discovery-bars"', home.read_text())
+        metrics[1]["series"][1]["value"] = 30
+        self.write(path, issue)
+        sync(self.root)
+        self.assertIn('class="discovery-bars"', home.read_text())
+        self.write("site/digital-biology/index.html", published.replace("A 2.00× gain", "New lead"))
+        sync(self.root)
+        self.assertIn(">New lead</span>", home.read_text())
+        self.assertNotIn("1.50×", home.read_text())
 
     def test_separate_dates_roll_forward_and_rejoin(self):
         tomorrow = date(2026, 12, 22)

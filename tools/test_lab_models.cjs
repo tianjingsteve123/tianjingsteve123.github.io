@@ -32,14 +32,14 @@ test('homepage chart links to the lab and reports single-request KV data', () =>
   assert.ok(preview);
   assert.match(preview, /href="\/computer-science\/#lab\/kv"/);
   assert.match(preview, /8,?192\s+tokens/i);
-  const settings = preview.match(/id="cs-settings">([^<]+)/)?.[1];
-  assert.match(settings, /32 layers.*128 dim.*BF16.*32 query heads/i);
+  const settings = preview.split('id="cs-settings">')[1].split('</a>')[0].replace(/<[^>]*>/g, '').trim();
+  assert.equal(settings, '32 layers · 32 query heads · head dim 128 · BF16');
   const chart = preview.split('id="cs-values">')[1].split('id="cs-settings"')[0];
   const cells = [...chart.matchAll(/<span>([^<]+)<\/span>/g)].map(m => m[1].trim());
   assert.equal(cells.length, 6);
   const cases = [['MHA', 32, 4 * GiB], ['GQA', 8, GiB], ['MQA', 1, 128 * MiB]];
   for (const [i, [kind, heads, bytes]] of cases.entries()) {
-    assert.match(cells[2 * i], new RegExp(`^${kind}\\D+${heads}$`));
+    assert.equal(cells[2 * i], `${kind} · ${heads} KV ${heads === 1 ? 'head' : 'heads'}`);
     const unit = bytes >= GiB ? 'GiB' : 'MiB';
     assert.equal(cells[2 * i + 1], `${bytes / (unit === 'GiB' ? GiB : MiB)} ${unit}`);
     assert.equal(kv({ heads, batch: 1 }).cache, bytes);
