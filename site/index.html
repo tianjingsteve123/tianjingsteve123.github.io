@@ -15,10 +15,10 @@
   <meta name="author" content="Tianjing Zhang">
   <link rel="stylesheet" href="styles.css?v=26068d03e3ba">
   <link rel="stylesheet" href="proposal.css?v=5cd11093100b">
-  <link rel="stylesheet" href="workspace-feature.css?v=4d35819cba87">
+  <link rel="stylesheet" href="workspace-feature.css?v=52188c1e9746">
   <script src="demo-motion.js?v=a57ef5fd391d" defer></script>
   <script src="site-music.js?v=ab51ba64a29a" defer></script>
-  <script src="site-navigation.js?v=2a658ad28408" defer></script>
+  <script src="site-navigation.js?v=a1c6d553bc66" defer></script>
   <script src="site-visits.js?v=2876a27964b4" defer></script>
   <meta property="og:type" content="website">
   <meta property="og:title" content="Tianjing Zhang — Digital Biology & AI">
@@ -60,6 +60,7 @@
   </aside>
   <div class="wrap">
     <header class="site-header" data-sticky-masthead>
+      <button id="menu-toggle" type="button" hidden aria-haspopup="dialog" aria-controls="menu-panel" aria-expanded="false"><span aria-hidden="true">☰</span> Menu</button>
       <a class="monogram" href="#top" aria-label="TZ — Back to the top">TZ</a>
       <a class="computing-link" href="/computer-science/">Computer Science <span aria-hidden="true">↗</span></a>
       <a class="biology-link" href="/digital-biology/">Digital Biology <span aria-hidden="true">↗</span></a>
@@ -77,6 +78,9 @@
         </svg>
       </button>
     </header>
+    <dialog id="menu-panel" aria-label="Site menu">
+      <button type="button" aria-label="Close menu">×</button>
+    </dialog>
     <dialog id="search" aria-labelledby="search-heading">
       <header>
         <h2 id="search-heading">Search this homepage</h2>

@@ -3,6 +3,29 @@
   if (!masthead) return;
 
   const links = [...masthead.querySelectorAll('.site-nav a')];
+  const menu = document.getElementById('menu-panel');
+  const toggle = document.getElementById('menu-toggle');
+  if (menu?.showModal && toggle) {
+    const nav = masthead.querySelector('.site-nav');
+    const desktop = matchMedia('(min-width: 768px)');
+    function placeNav() {
+      menu.close();
+      toggle.hidden = desktop.matches;
+      if (desktop.matches) masthead.insertBefore(nav, document.getElementById('find'));
+      else menu.append(nav);
+    }
+    toggle.addEventListener('click', () => {
+      menu.showModal();
+      toggle.setAttribute('aria-expanded', 'true');
+    });
+    menu.addEventListener('close', () => toggle.setAttribute('aria-expanded', 'false'));
+    menu.addEventListener('click', event => {
+      if (event.target.closest('button, a') || event.clientX > menu.getBoundingClientRect().right) menu.close();
+    });
+    window.addEventListener('hashchange', () => menu.close());
+    desktop.addEventListener('change', placeNav);
+    placeNav();
+  }
   const panels = [...document.querySelectorAll('main > .section, main > .intro, main > .features')];
   function selectSection() {
     let id = location.hash.slice(1);
