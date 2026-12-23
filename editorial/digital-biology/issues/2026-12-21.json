@@ -1,11 +1,99 @@
 {
   "week": "2026-12-21",
   "coverage_from": "2026-12-17",
-  "through": "2026-12-22",
-  "dek": "What happens when the top prediction has no score? Two changes to FoldBench evaluation give different answers. This week also covers GPU correctness, protein design and a lab’s distinction between simulated and physical results.",
-  "technology_dek": "What happens when the top prediction has no score? Two changes to FoldBench evaluation give different answers. This week also covers GPU correctness, protein design and a lab’s distinction between simulated and physical results.",
+  "through": "2026-12-23",
+  "dek": "How fast is a molecular dynamics simulation when the restraint moves? A developer timed both cases on one GPU. Also this week: a unit error in OpenMM, missing scores in FoldBench and what AbLab could predict before anyone saw the answers.",
+  "technology_dek": "How fast is a molecular dynamics simulation when the restraint moves? A developer timed both cases on one GPU. Also this week: a unit error in OpenMM, missing scores in FoldBench and what AbLab could predict before anyone saw the answers.",
   "items": {
     "aidd": [
+      {
+        "source_id": "cupotential",
+        "publisher": "cuPotential user report · xingaobio",
+        "date": "2026-12-23",
+        "checked_on": "2026-12-23",
+        "evidence_type": "December 22 timings and December 23 diagnostic request",
+        "title": "What the graph counters can tell us",
+        "summary": "The same developer who timed the moving restraint reported a separate observation on December 23: the whole-step graph capture count could stay at zero with an external CustomNonbondedForce. A proposed diagnostic would explain why capture was skipped. That force differs from the centroid restraint in the timing test. There is no trace linking the two observations. The developer also tried a longer update interval, but on a Tesla T4. Whether that would recover throughput on the A4000 remains open.",
+        "references": [
+          {
+            "label": "Issue 16 · capture diagnostics",
+            "url": "https://github.com/NVIDIA/cuPotential/issues/16"
+          },
+          {
+            "label": "Issue 15 · restraint timings",
+            "url": "https://github.com/NVIDIA/cuPotential/issues/15"
+          },
+          {
+            "label": "Source table · 1eb7c2e",
+            "url": "https://github.com/xingaobio/openmm-cupotential-interop/blob/1eb7c2e1b39d88b924ff0c7b3d2467655fe4019c/benchmarks/smd_us_host_sync_cliff.tsv"
+          }
+        ]
+      },
+      {
+        "source_id": "opendde",
+        "publisher": "Aureka Research and ColabFold-CUDA maintainers",
+        "date": "2026-12-23",
+        "checked_on": "2026-12-23",
+        "evidence_type": "Source revisions",
+        "title": "Why renaming a chain changed a prediction",
+        "summary": "On a single complex, 1BRS, the ColabFold-CUDA maintainer reports that swapping chain names could drop RoseTTAFold3’s predicted TM-score to 0.35. Revision d872f8d pins colabfold-cpp at 372897a, which assigns alignment rows to the correct chains. On an A100, three naming schemes then produced identical coordinates and a pTM of 0.9264. That checks consistency, not accuracy against the experimental structure. A separate fix rejects malformed seeds such as 7x instead of reading 7. In OpenDDE, revision 1d3e1ef corrects empty template encoding in v1 only. It does not change the v2 weights.",
+        "references": [
+          {
+            "label": "Chain mapping · d872f8d",
+            "url": "https://github.com/sokrypton/colabfold-cuda/commit/d872f8d3ad313fdace53d6fec3b1132754aaed62"
+          },
+          {
+            "label": "Developer test · PR 106",
+            "url": "https://github.com/sokrypton/colabfold-cuda/pull/106"
+          },
+          {
+            "label": "Seed parsing · 9b94191",
+            "url": "https://github.com/sokrypton/colabfold-cuda/commit/9b94191418234bb88558b7a4ff32ba0318c2a19f"
+          },
+          {
+            "label": "OpenDDE v1 · 1d3e1ef",
+            "url": "https://github.com/aurekaresearch/OpenDDE/commit/1d3e1efec120d61989159cff07e7b27c48faf467"
+          }
+        ]
+      },
+      {
+        "source_id": "openmm",
+        "publisher": "OpenMM",
+        "date": "2026-12-22",
+        "checked_on": "2026-12-23",
+        "evidence_type": "Merged GPU fix and contributor test",
+        "title": "A length and an inverse eleventh power need different conversions",
+        "summary": "OpenMM’s AMOEBA solvation kernel divided two coefficients by ten. That converts a length from angstroms to nanometers, but the other coefficient has units of Å⁻¹¹ and needs a factor of 10¹¹. The old coefficient was a trillion times too small. The energy error depends on the system. In a two-particle test at 0.35 nm, switching on the neck correction changed the reference energy by 19.306163 kJ/mol. On an A100 in double precision, the change went from zero at printed precision to 19.306166 kJ/mol after the patch. At 0.70 nm, outside the cutoff, all platforms gave zero. The contributor patched 8.6.1 for the test. The December 22 merge is on master, separate from that release.",
+        "references": [
+          {
+            "label": "Merge · 22d3f9d",
+            "url": "https://github.com/openmm/openmm/commit/22d3f9de538d514c19fa5c71967d4781e863fa06"
+          },
+          {
+            "label": "Two monopoles · December 20 test",
+            "url": "https://github.com/openmm/openmm/pull/5684"
+          }
+        ]
+      },
+      {
+        "source_id": "opentrons",
+        "publisher": "Opentrons",
+        "date": "2026-12-22",
+        "checked_on": "2026-12-23",
+        "evidence_type": "Development branch · developer demonstration",
+        "title": "A clip from the seconds before a robot stopped",
+        "summary": "Opentrons merged an optional error recording feature into its edge branch. With live streaming and error snapshots enabled, the robot saves the local video buffer as an MP4 alongside the run’s files. The command and step help an operator locate the failure. The developer reports about three seconds of footage under the current settings, short of the ten seconds sought. This change is separate from v10.2.0. It documents a failure but leaves recovery to the operator. The demonstration gives no count of valid results per elapsed hour, repeat attempts or labor saved.",
+        "references": [
+          {
+            "label": "Edge merge · 04d1158",
+            "url": "https://github.com/Opentrons/opentrons/commit/04d115833e8c42e1b6776d4997a43f0d43842bf8"
+          },
+          {
+            "label": "PR 22913 · recording limits",
+            "url": "https://github.com/Opentrons/opentrons/pull/22913"
+          }
+        ]
+      },
       {
         "source_id": "foldbench",
         "publisher": "BEAM Labs",
@@ -57,25 +145,6 @@
         ]
       },
       {
-        "source_id": "cofold-arena",
-        "publisher": "CoFold Arena",
-        "date": "2026-12-20",
-        "checked_on": "2026-12-22",
-        "evidence_type": "Dated external leaderboard snapshot",
-        "title": "The top two models can trade places when the panel changes",
-        "summary": "With antibody MSAs enabled and both Fab and VHH selected, the December 20 Unseen panel contained 277 structures. OpenDDE-v2 and Mol-1 both had a displayed score for every row. Their mean DockQ differed by 0.038, but each model’s paired bootstrap rank interval spanned first and second. Resampling the same targets for both models measures sensitivity to the panel. It cannot tell us how another seed would change the result. The leaderboard lists training cutoffs of June 30, 2025 and September 30, 2021 respectively. The dates and filters matter when revisiting a live table.",
-        "references": [
-          {
-            "label": "Antibody–antigen leaderboard · live",
-            "url": "https://cofoldarena.ai/"
-          },
-          {
-            "label": "Panel, ranking and uncertainty",
-            "url": "https://cofoldarena.ai/methodology"
-          }
-        ]
-      },
-      {
         "source_id": "colabfold-cuda",
         "publisher": "ColabFold-CUDA maintainers",
         "date": "2026-12-21",
@@ -86,6 +155,25 @@
           {
             "label": "Exact commit · change and failure context",
             "url": "https://github.com/sokrypton/colabfold-cuda/commit/c820358ccbe137e3abc75a4e3f3710c140a668a7"
+          }
+        ]
+      },
+      {
+        "source_id": "cofold-arena",
+        "publisher": "CoFold Arena",
+        "date": "2026-12-20",
+        "checked_on": "2026-12-23",
+        "evidence_type": "Dated external leaderboard snapshot",
+        "title": "The same DockQ scores, a different rank interval",
+        "summary": "The December 20 Unseen panel shows scores for 277 of 277 antibody complexes for each model, with Fab, VHH and antibody MSAs enabled. Mean DockQ stayed at 0.387 for OpenDDE-v2 and 0.349 for Mol-1. On December 22 the displayed rank intervals ran from first to second for both. On December 23 Mol-1’s extended to third. Paired resampling tests sensitivity to the choice of structures, not to another inference seed. The display alone cannot establish a change in weights or explain the difference. Arena lists training cutoffs of June 30, 2025 and September 30, 2021, respectively.",
+        "references": [
+          {
+            "label": "Antibody–antigen leaderboard · live",
+            "url": "https://cofoldarena.ai/"
+          },
+          {
+            "label": "Panel, ranking and uncertainty",
+            "url": "https://cofoldarena.ai/methodology"
           }
         ]
       },
@@ -108,6 +196,43 @@
           {
             "label": "OpenADMET · November 5 background",
             "url": "https://openadmet.ghost.io/take-me-heme-binding-modes-wrapping-up-the-cyp-inhibition-challenge/"
+          }
+        ]
+      },
+      {
+        "source_id": "lila-sciences",
+        "publisher": "Lila Sciences",
+        "date": "2026-12-18",
+        "evidence_type": "Vendor technical reports; physical campaign and simulated comparison",
+        "title": "Lila’s experimental loop has measurable output—and visible boundaries",
+        "summary": "Lila’s December 18 reports describe a robotic quantum-dot workcell that completed 29,000 physical experiments over nine months, approximately 200 per operating day. Humans set the objectives and bounds, stocked reagents and reviewed conclusions; robotics handled synthesis and optical instruments supplied measurements for subsequent experiment selection. This is a concrete software/hardware co-design example, with boundaries still visible. A digital-twin comparison matched a direct-proposal model’s final performance with 58% of its experiments; that comparison was simulated, with prospective wet-lab validation still ahead. The companion report’s 96-well cycle takes about 90 minutes, while more than 1,500 syntheses per day is an extrapolation to continuous operation being pursued. About US$2 per experiment covers reagents and consumables, not equipment, labor or compute. Stability feedback was not yet fully closed into the next autonomous campaign. These materials results help assess workcell design, but do not establish biological assay performance or therapeutic discovery gains. A reproducible comparison would need the runnable controller, experiment data, matched baselines, failures, intervention time and full elapsed cost.",
+        "references": [
+          {
+            "label": "Lila · AI NanoScientist technical report · December 18, 2026",
+            "url": "https://www.lila.ai/news/building-the-ai-nanoscientist"
+          },
+          {
+            "label": "Lila · physical-to-digital learning loop · December 18, 2026",
+            "url": "https://www.lila.ai/news/how-lilas-ai-learns-to-design-quantum-dots"
+          }
+        ]
+      },
+      {
+        "source_id": "ablab",
+        "publisher": "Kannan et al. · Eli Lilly and Company",
+        "date": "2026-12-17",
+        "checked_on": "2026-12-23",
+        "evidence_type": "December 17 preprint · full text reviewed December 23",
+        "title": "AbLab: which score could you choose before seeing the answers?",
+        "summary": "For the 80 antibodies in the external GDPa3 panel, the authors averaged the ranks from related AbLab prediction heads. For hydrophobic interaction chromatography retention time, the correlation with measured ranks was 0.62. Table 1 also reports 0.66 for the best of six fine-tuning strategies trained on a different panel, GDPa1. The authors chose the winner using the GDPa3 test labels. Picking the best untuned head in hindsight also gave 0.66. The four-hundredths gap therefore does not establish what fine-tuning would buy on the next panel. Choose the rule first, then check both ranking and errors in the original assay units. In Figure 8, fine-tuning brought predictions closer to the measured scale even though the tuned and best untuned heads ranked antibodies equally well.",
+        "references": [
+          {
+            "label": "Preprint v1 · Table 1 and Figure 8",
+            "url": "https://www.biorxiv.org/content/10.64898/2026.12.16.773401v1.full.pdf"
+          },
+          {
+            "label": "Article record",
+            "url": "https://doi.org/10.64898/2026.12.16.773401"
           }
         ]
       },
@@ -144,24 +269,6 @@
         ]
       },
       {
-        "source_id": "lila-sciences",
-        "publisher": "Lila Sciences",
-        "date": "2026-12-18",
-        "evidence_type": "Vendor technical reports; physical campaign and simulated comparison",
-        "title": "Lila’s experimental loop has measurable output—and visible boundaries",
-        "summary": "Lila’s December 18 reports describe a robotic quantum-dot workcell that completed 29,000 physical experiments over nine months, approximately 200 per operating day. Humans set the objectives and bounds, stocked reagents and reviewed conclusions; robotics handled synthesis and optical instruments supplied measurements for subsequent experiment selection. This is a concrete software/hardware co-design example, with boundaries still visible. A digital-twin comparison matched a direct-proposal model’s final performance with 58% of its experiments; that comparison was simulated, with prospective wet-lab validation still ahead. The companion report’s 96-well cycle takes about 90 minutes, while more than 1,500 syntheses per day is an extrapolation to continuous operation being pursued. About US$2 per experiment covers reagents and consumables, not equipment, labor or compute. Stability feedback was not yet fully closed into the next autonomous campaign. These materials results help assess workcell design, but do not establish biological assay performance or therapeutic discovery gains. A reproducible comparison would need the runnable controller, experiment data, matched baselines, failures, intervention time and full elapsed cost.",
-        "references": [
-          {
-            "label": "Lila · AI NanoScientist technical report · December 18, 2026",
-            "url": "https://www.lila.ai/news/building-the-ai-nanoscientist"
-          },
-          {
-            "label": "Lila · physical-to-digital learning loop · December 18, 2026",
-            "url": "https://www.lila.ai/news/how-lilas-ai-learns-to-design-quantum-dots"
-          }
-        ]
-      },
-      {
         "source_id": "gromacs",
         "publisher": "GROMACS developers",
         "date": "2026-12-17",
@@ -182,34 +289,34 @@
   },
   "highlights": {
     "aidd": {
-      "title": "Fourteen successes. Out of how many?",
-      "summary": "In a Protenix-2 test, 14 antibody–antigen interfaces passed out of 25 scored. Two more had no score. That makes 56.0% among scored interfaces, or 51.9% across all 27 requested. Only the denominator changed.",
-      "takeaway": "The December 20 subset run used the earlier FoldBench revision 4273f68. On December 22, FoldBench and OFoldX published different counting rules. Keep the first-ranked prediction fixed and report the requested, eligible, scored and passing counts before comparing runs.",
+      "title": "A 2.36× speedup with a fixed restraint. What if it moves?",
+      "summary": "On one RTX A4000, cuPotential simulated 233.98 nanoseconds per day with a fixed restraint, against 99.18 for native OpenMM. When Python moved the restraint every 100 steps, the rates fell to 133.50 and 97.60. The plugin still led, but by 1.37×.",
+      "takeaway": "The developer changed both the simulation protocol and how often the host intervened. To isolate the cost of host updates, keep the motion identical and time the calls and GPU work on the same device. The published numbers alone cannot tell us where the time went.",
       "references": [
         {
           "date": "2026-12-22",
-          "label": "FoldBench scoring",
-          "url": "https://github.com/BEAM-Labs/FoldBench/commit/de7d884b63ef58c2e04575b667086ff430c4eada"
+          "label": "Developer timings",
+          "url": "https://github.com/NVIDIA/cuPotential/issues/15"
+        },
+        {
+          "date": "2026-12-23",
+          "label": "Graph diagnostics",
+          "url": "https://github.com/NVIDIA/cuPotential/issues/16"
         },
         {
           "date": "2026-12-22",
-          "label": "OFoldX protocol",
-          "url": "https://github.com/OTeam-AI4S/OFoldX/blob/d49662f43953b50877c0f56380c8e594e96a8762/ofoldx/benchmarks/README.md"
+          "label": "OpenMM correction",
+          "url": "https://github.com/openmm/openmm/commit/22d3f9de538d514c19fa5c71967d4781e863fa06"
         },
         {
-          "date": "2026-12-20",
-          "label": "FoldBench subset harness",
-          "url": "https://github.com/sokrypton/colabfold-cuda/commit/f8b69b5d335a4274649c045e21068398e0413ab3"
-        },
-        {
-          "date": "2026-12-17",
-          "label": "Latent-X3",
-          "url": "https://arxiv.org/html/2612.28900v1"
+          "date": "2026-12-22",
+          "label": "Opentrons merge",
+          "url": "https://github.com/Opentrons/opentrons/commit/04d115833e8c42e1b6776d4997a43f0d43842bf8"
         },
         {
           "date": "2026-12-17",
-          "label": "ComplexMPNN",
-          "url": "https://arxiv.org/html/2612.27676v1"
+          "label": "AbLab · Table 1",
+          "url": "https://www.biorxiv.org/content/10.64898/2026.12.16.773401v1.full.pdf"
         }
       ]
     }
@@ -250,11 +357,55 @@
       ]
     }
   ],
-  "checked_on": "2026-12-22",
+  "checked_on": "2026-12-23",
   "technical_metrics": [
     {
+      "id": "cupotential-fixed",
+      "title": "Fixed restraint: 2.36× native throughput",
+      "unit": "ns/day",
+      "kind": "bars",
+      "series": [
+        {
+          "label": "OpenMM 8.4 CUDA",
+          "value": 99.18
+        },
+        {
+          "label": "cuPotential 0.3.5",
+          "value": 233.98
+        }
+      ],
+      "max_value": 250,
+      "conditions": "One RTX A4000 (16 GB), 169,053 atoms, cubic PME, 4 fs with hydrogen mass repartitioning. Umbrella sampling with a fixed centroid restraint. Both runs read positions every 500 steps.",
+      "evidence": "Developer timings for one reported system. The table gives no replicate counts or error bars. Compare the two implementations within this protocol.",
+      "url": "https://github.com/xingaobio/openmm-cupotential-interop/blob/1eb7c2e1b39d88b924ff0c7b3d2467655fe4019c/benchmarks/smd_us_host_sync_cliff.tsv",
+      "source_date": "2026-12-22",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "id": "cupotential-moving",
+      "title": "Moving restraint: 1.37× native throughput",
+      "unit": "ns/day",
+      "kind": "bars",
+      "series": [
+        {
+          "label": "OpenMM 8.4 CUDA",
+          "value": 97.6
+        },
+        {
+          "label": "cuPotential 0.3.5",
+          "value": 133.5
+        }
+      ],
+      "max_value": 250,
+      "conditions": "One RTX A4000 (16 GB), 169,053 atoms, cubic PME, 4 fs with hydrogen mass repartitioning. Steered dynamics with a Python parameter update every 100 steps. Both runs read positions every 500 steps.",
+      "evidence": "Same developer and system. The plugin ran 42.9% slower than in the fixed case, but the protocol also changed. No GPU trace isolates host synchronization.",
+      "url": "https://github.com/xingaobio/openmm-cupotential-interop/blob/1eb7c2e1b39d88b924ff0c7b3d2467655fe4019c/benchmarks/smd_us_host_sync_cliff.tsv",
+      "source_date": "2026-12-22",
+      "checked_on": "2026-12-23"
+    },
+    {
       "id": "arena-dec20-dockq",
-      "title": "Both rank intervals span first and second",
+      "title": "A 0.038 gap in mean DockQ",
       "unit": "Mean DockQ",
       "kind": "bars",
       "series": [
@@ -269,10 +420,10 @@
       ],
       "max_value": 1,
       "conditions": "CoFold Arena, Dec 20 snapshot. Unseen: July 1, 2025 to Dec 20, 2026. Fab and VHH with antibody MSAs, 277/277 scores displayed for each model. One seed, ten trunk passes, five samples for AF3-style models, top one by confidence. Model releases: Dec 1 and Oct 27, 2026, respectively.",
-      "evidence": "Arena reports 95% paired bootstrap uncertainty across 1,000 resamples: 0.387 ± 0.042 and 0.349 ± 0.040. Lineage ranking enabled. These are structural scores, not binding measurements. The live panel can change.",
+      "evidence": "Arena displays 95% uncertainty from 1,000 paired bootstrap draws: 0.387 ± 0.042 and 0.349 ± 0.040. With lineage ranking enabled on December 23, the rank intervals were 1–2 and 1–3. Neither score measures binding.",
       "url": "https://cofoldarena.ai/",
       "source_date": "2026-12-20",
-      "checked_on": "2026-12-22"
+      "checked_on": "2026-12-23"
     },
     {
       "id": "latent-x3-binding",
@@ -343,5 +494,5 @@
       "checked_on": "2026-12-22"
     }
   ],
-  "checked_at": "2026-12-22T10:21:39Z"
+  "checked_at": "2026-12-23T10:07:42Z"
 }
