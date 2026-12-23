@@ -154,10 +154,38 @@
     });
   }
 
+  // Keep the immediate, offline index. Fetch recent editions only on search,
+  // and use the same dates and permalinks as RSS readers.
+  let editions, loadingEditions = false;
+  async function addEditions() {
+    const response = await fetch('/feed.xml');
+    if (!response.ok) throw new Error('Feed unavailable');
+    const rss = new DOMParser().parseFromString(await response.text(), 'application/xml');
+    const items = rss.querySelectorAll('channel > item');
+    if (!items.length) throw new Error('Empty feed');
+    for (const item of items) {
+      const read = name => item.querySelector(name)?.textContent.trim() || '';
+      const url = new URL(read('link'));
+      if (url.origin !== 'https://tianjingsteve123.github.io') continue;
+      const day = new Date(read('pubDate'));
+      const iso = day.toLocaleDateString('sv-SE', { timeZone: 'Asia/Shanghai' });
+      const date = day.toLocaleDateString('en-US', { timeZone: 'Asia/Shanghai', month:'short', day:'numeric', year:'numeric' });
+      const title = read('title');
+      const topic = read('category') + ' · ' + date;
+      const text = searchable([topic, iso, title, read('description')].join(' '));
+      const href = url.pathname + url.hash;
+      const story = index.find(row => row.node?.matches('.story') &&
+        row.node.querySelector('.story-entry')?.pathname === url.pathname);
+      if (story) story.text += ' ' + text;
+      else index.push({ topic, title, text, key: searchable(title), id:'', href, edition:true });
+    }
+  }
+
   function update() {
     const query = clean(field.value);
-    const terms = query.split(' ');
-    const matches = field.value.trim() && !query ? [] : index.filter(row => terms.every(t => row.text.includes(t)));
+    const terms = /^\d{4} \d{2} \d{2}$/.test(query) ? [query] : query.split(' ');
+    const matches = field.value.trim() && !query ? [] : index.filter(row =>
+      (!row.edition || query) && terms.every(t => row.text.includes(t)));
     if (query) {
       // An exact title wins over a slug in another section (Digital Biology).
       // Keep explicit fragment searches such as #digital-biology unambiguous.
@@ -192,7 +220,7 @@
     results.scrollTop = 0;
     status.textContent = shown.size
       ? shown.size + (shown.size === 1 ? ' result' : ' results')
-      : 'No results on this page. Try a different word.';
+      : loadingEditions ? 'Checking recent editions…' : 'No matches. Try a title, a topic or a date.';
   }
 
   const viewport = window.visualViewport;
@@ -204,6 +232,13 @@
   function openSearch() {
     if (dialog.open) return;
     index ??= buildIndex();
+    if (!editions) {
+      loadingEditions = true;
+      editions = addEditions().catch(() => { editions = null; }).finally(() => {
+        loadingEditions = false;
+        if (dialog.open && field.value && document.activeElement === field) update();
+      });
+    }
     field.value = '';
     update();
     fitSearch();

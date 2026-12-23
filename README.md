@@ -34,7 +34,7 @@ Gallery players open `start.m3u8` on browsers with native HLS support. The expor
 
 The song selectors mirror the two chapter files. When a recording changes, copy each cue start time in seconds into its option value and keep the Chinese track title. The player waits for Play. Check both initial and subsequent seeks in Chromium and WebKit.
 
-To check recovery, delay a noninitial HLS segment for ten seconds on a test server. A visible, active player that is still waiting after six seconds should switch once to the inline MP4 at the same position. Repeat with a manual pause during the wait. The player should stay paused without requesting the MP4.
+To check recovery, delay a noninitial HLS segment on a test server. After six seconds of waiting, an active, visible player should retry at the same position on the smaller stream. If that stream also stalls for twelve seconds, it should try the inline MP4. Repeat with a manual pause during the wait. The player should stay paused without switching sources.
 
 The field note at `site/research/context-memory/` compares illustrative BF16 tensor storage. Its source inputs are the site's KV cache worked example and the December 13 Fold-CP lesson. Keep the fallback calculation, visual scale and Python example in sync with `memory.js`. Refresh the local CSS and script fingerprints after edits.
 

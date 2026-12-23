@@ -62,6 +62,16 @@
       hint.textContent = '';
       const start = Number(select.value);
       choosing = false;
+      // Some native HLS players keep fetching every intervening segment
+      // after a seek. Start a fresh seek only when the song isn't buffered.
+      if (video.currentSrc.includes('.m3u8') && video.readyState > 0) {
+        const ranges = video.buffered;
+        let buffered = false;
+        for (let i = 0; i < ranges.length; i++) {
+          if (ranges.start(i) <= start && start < ranges.end(i)) buffered = true;
+        }
+        if (!buffered) video.load();
+      }
       video.currentTime = start;
       video.play().catch(error => {
         if (error.name !== 'AbortError') hint.textContent = 'Use the video controls to play this recording.';
@@ -275,27 +285,29 @@
   });
 
   // A native HLS player can wait indefinitely on a single missing segment.
-  // Switch once to the seekable inline MP4, only during active playback.
+  // Retry the small rendition before requesting an MP4 over the same link.
   function recoverStream(video) {
     const backup = video.querySelector('source[type="video/mp4"]');
-    if (!backup) return;
+    const master = video.querySelector('source[type="application/vnd.apple.mpegurl"]');
+    if (!backup || !master) return;
+    const small = new URL('low/quick.m3u8', master.src).href;
     let timer;
     const cancel = () => { clearTimeout(timer); timer = undefined; };
     const watch = () => {
-      if (timer || video.paused || video.ended || video.hasAttribute('src')) return;
+      if (timer || video.paused || video.ended || video.src === backup.src) return;
       timer = setTimeout(() => {
         cancel();
         if (video.paused || video.ended || video.readyState >= 3 || document.hidden ||
             !video.currentSrc.includes('.m3u8') || !video.getClientRects().length) return;
         const cursor = video.currentTime;
-        video.src = backup.src;
+        video.src = video.currentSrc === small ? backup.src : small;
         video.currentTime = cursor;
         video.play().catch(error => {
           if (error.name === 'AbortError') return;
           const hint = video.parentElement.querySelector('.song-picker [role="status"]');
           if (hint) hint.textContent = 'Press play on the video or open the HD recording.';
         });
-      }, 6000);
+      }, video.src === small ? 12000 : 6000);
     };
     for (const event of ['waiting', 'play', 'seeking']) video.addEventListener(event, watch);
     for (const event of ['pause', 'ended', 'playing']) video.addEventListener(event, cancel);
@@ -311,7 +323,15 @@
       if (resumeAfter || playButton.hasAttribute('data-playing')) resumeAfter = recording;
       if (wantsPlayback) pause(false);
       recordings.forEach(other => {
-        if (other !== recording) other.pause();
+        if (other === recording || other.paused) return;
+        other.pause();
+        // Paused native streams can keep downloading minutes of footage.
+        // Release the old buffer, preserving its resume point.
+        if (other.currentSrc.includes('.m3u8') && other.networkState === 2) {
+          const cursor = other.currentTime;
+          other.load();
+          other.currentTime = cursor;
+        }
       });
     });
     recording.addEventListener('ended', () => {
