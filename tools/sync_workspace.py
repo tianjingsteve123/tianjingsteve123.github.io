@@ -60,13 +60,26 @@ def computing(root):
     raise ValueError("No published developer articles")
 
 
+def stamp(day):
+    return f'<time datetime="{day}">{day:%b}&nbsp;{day.day}</time>'
+
+
 def summary(bio, cs):
-    def stamp(day):
-        return f'<time datetime="{day}">{day:%b}&nbsp;{day.day}</time>'
     day, link = bio
     other_day, other_link = cs
     prefix = "" if day == other_day else stamp(other_day) + " · "
     return f"{stamp(day)} · {link} · {prefix}{other_link}"
+
+
+def sync_profile(home, bio, cs):
+    """Each subject on Home gets its own date even if both briefs are from today."""
+    for key, label, (day, link) in (("computing", "Inference Daily", cs), ("biology", "Deals", bio)):
+        pattern = rf'(<p data-home-brief="{key}">).*?(</p>)'
+        item = f'<span>{label} · {stamp(day)}</span>{link}'
+        home, count = re.subn(pattern, lambda m: m[1] + item + m[2], home, flags=re.S)
+        if count != 1:
+            raise ValueError(f"Expected one {key} brief on the homepage")
+    return home
 
 
 def sync_discovery(home, published):
@@ -84,7 +97,8 @@ def sync_discovery(home, published):
 
 
 def sync(root, check=False):
-    text = summary(biology(root), computing(root))
+    bio, cs = biology(root), computing(root)
+    text = summary(bio, cs)
     updates = {}
     for name in PAGES:
         page = root / "site" / name
@@ -93,6 +107,7 @@ def sync(root, check=False):
         if count != 1:
             raise ValueError(f"Expected one daily paragraph in {name}")
         if name == "index.html":
+            rendered = sync_profile(rendered, bio, cs)
             published = root / "site/digital-biology/index.html"
             rendered = sync_discovery(rendered, published.read_text(encoding="utf-8"))
         if rendered != original:

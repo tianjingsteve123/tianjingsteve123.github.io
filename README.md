@@ -20,6 +20,8 @@ shasum -a 256 site/proposal.css | cut -c1-12
 
 The homepage AI drug discovery cover uses the same network illustration as the published article. Run `python3 tools/sync_workspace.py` after publishing a new briefing. It refreshes the headline from the rendered `#aidd` section and both daily links. The cover must link directly to that section. The older PNG remains available for existing links.
 
+Home shows the Inference Daily and Deals headlines below their respective previews. The two `data-home-brief` paragraphs use the same dated links as Workspace. The four illustrated selections under “From my notebook” are handpicked in `site/index.html` and use existing lightweight images. Keep their links pointed at the original articles or section anchors.
+
 Run `node tools/homepage-previews.cjs` with Sharp 0.35.5 available to regenerate the previews, responsive photos, video posters, and lossless wordmarks from the original images. Apply the printed fingerprints to the corresponding homepage URLs, including each width in `srcset`. Update the PNG fingerprint in the workspace sharing metadata when the sharing image changes. No image processing is needed at deploy time.
 
 The two paper figures have `-240` and `-360` variants and the two story images have `-640`, `-960` and `-1280` variants next to the originals; the page picks one through `srcset`. The Kīlauea photo also has a `-1644` variant, which stands in for the 2200px original in its `srcset`; the original stays in the tree as the source of the variants. `site/assets/og-card.jpg` is the 1200×630 link-preview card and `site/apple-touch-icon.png` the home-screen icon; both are drawn from the page's own name, role and palette.

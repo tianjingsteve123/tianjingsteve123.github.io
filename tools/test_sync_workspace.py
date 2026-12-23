@@ -20,10 +20,11 @@ class DailyLinks(unittest.TestCase):
         self.root = Path(temp.name)
         self.day = date(2026, 12, 21)
         self.cover = '<span id="discovery-title">What counts?</span>'
+        self.slots = '<p data-home-brief="computing"></p><p data-home-brief="biology"></p>'
         self.write("site/digital-biology/index.html",
                    '<h2 id="aidd-title">AI drug discovery</h2>\n<h3>What counts?</h3>')
         for page in PAGES:
-            prefix = self.cover if page == "index.html" else ""
+            prefix = self.cover + self.slots if page == "index.html" else ""
             self.write("site/" + page, prefix + '<h1>Keep</h1><p data-daily-briefs>Old</p><p>Keep</p>')
         self.deal = dict(id="biology", title="A & B", references=[["Source", "https://example.org/a"]])
         self.publish_bio(self.day)
@@ -45,10 +46,27 @@ class DailyLinks(unittest.TestCase):
         self.assertEqual(text.count("<time "), 1)
         self.assertIn("Time &lt; 1 s", text)
         self.assertIn("A &amp; B", text)
+        stamp = '<time datetime="2026-12-21">Dec&nbsp;21</time>'
+        preview = (
+            f'<p data-home-brief="computing"><span>Inference Daily · {stamp}</span>'
+            '<a href="/computer-science/#daily/2026-12-21/systems" '
+            'aria-label="Computer Science · Time &lt; 1 s">Time &lt; 1 s</a></p>'
+            f'<p data-home-brief="biology"><span>Deals · {stamp}</span>'
+            '<a href="/digital-biology/deals/2026-12-21/#biology" '
+            'aria-label="Digital Biology · A &amp; B">A &amp; B</a></p>'
+        )
         for page in PAGES:
-            prefix = self.cover if page == "index.html" else ""
+            prefix = self.cover + preview if page == "index.html" else ""
             self.assertEqual((self.root / "site" / page).read_text(),
                              prefix + f'<h1>Keep</h1><p data-daily-briefs>{text}</p><p>Keep</p>')
+
+    def test_missing_home_slot_does_not_overwrite_other_work(self):
+        home = self.root / "site/index.html"
+        original = home.read_text().replace(self.slots, "")
+        home.write_text(original)
+        with self.assertRaisesRegex(ValueError, "computing brief"):
+            sync(self.root)
+        self.assertEqual(home.read_text(), original)
 
     def test_cover_follows_the_published_title_only(self):
         self.write("site/digital-biology/index.html",
@@ -83,6 +101,9 @@ class DailyLinks(unittest.TestCase):
         self.assertIn("Hugging Face Trending · Time &lt; 1 s", text)
         self.assertIn("Dec&nbsp;22", text)
         self.assertIn("Dec&nbsp;21", text)
+        home = (self.root / "site/index.html").read_text()
+        self.assertIn('<p data-home-brief="computing"><span>Inference Daily · <time datetime="2026-12-22">Dec&nbsp;22</time></span><a href="/computer-science/#daily/2026-12-21/hugging-face"', home)
+        self.assertIn('<p data-home-brief="biology"><span>Deals · <time datetime="2026-12-21">Dec&nbsp;21</time></span><a href="/digital-biology/deals/2026-12-21/#biology"', home)
 
     def test_drafts_and_unindexed_issues_do_not_leak(self):
         self.write("editorial/digital-biology/deals/2026-12-22.json", {})
