@@ -8,6 +8,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
   <title>Computer Science · Inference Daily | Tianjing Zhang</title>
   <meta name="author" content="Tianjing Zhang">
+  <link rel="alternate" type="application/rss+xml" title="Tianjing Zhang · Notes and briefings" href="/feed.xml">
   <meta name="referrer" content="no-referrer">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Computer Science · Inference Daily | Tianjing Zhang">
@@ -24,7 +25,7 @@
   <meta name="description" content="Inference Daily covers vLLM, SGLang and Strata, frontier model training and serving on Hugging Face, and InferenceX performance results.">
   <link rel="canonical" href="https://tianjingsteve123.github.io/computer-science/">
   <link rel="icon" href="../favicon.svg?v=0617cb65e856">
-  <link rel="stylesheet" href="style.css?v=ed3ba42679c5">
+  <link rel="stylesheet" href="style.css?v=96166944a562">
   <link rel="stylesheet" href="workflows.css?v=95e9f04c43ae">
   <link rel="stylesheet" href="gpu-controls.css?v=cd7532dc39a7">
   <link rel="stylesheet" href="figures/flow.css?v=977f1d5f654b">
@@ -36,7 +37,7 @@
   <script defer src="lessons-infer.js?v=1bbf6f75346f"></script>
   <script defer src="curriculum.js?v=7ad98182c25d"></script>
   <script defer src="inference.js?v=ee4ba4459a4c"></script>
-  <script defer src="app.js?v=4089ef6a4ea1"></script>
+  <script defer src="app.js?v=89b0a47d7d8e"></script>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -159,8 +160,11 @@
         </div>
       <section id="kvLab" aria-labelledby="kvTitle">
         <h2 id="kvTitle">How much GPU memory does a prompt need?</h2>
-        <p class="lead">Compare MHA, GQA, and MQA by changing the number of KV heads. Adjust the shared prefix to see which pages can be reused and how much data still has to move between servers.</p>
-        <div class="sources"><a href="kv-cache/">Where does 128 KiB per token come from? Work through the examples →</a></div>
+        <p class="lead">A batch fits in memory now. Will it still fit after each request grows by one token?</p>
+        <div class="sources kv-cases" aria-label="Worked examples">
+          <a href="#lab/kv/boundary">Fill 24 GiB</a><a href="#lab/kv/growth">Add one token</a><a href="#lab/kv/reuse">Share a prefix</a>
+          <a href="kv-cache/">Why 128 KiB per token? →</a>
+        </div>
         <div class="two">
           <form id="kvForm" class="panel">
             <div class="row"><h3>Model and workload</h3><button type="reset">Reset</button></div>
@@ -176,8 +180,9 @@
               <label>KV budget (GiB)<input name="budget" type="number" min="0.1" max="32768" step="any" value="32" required></label>
               <label>Link bandwidth (GB/s)<input name="link" type="number" min="0.01" max="10000" step="any" value="50" required></label>
             </div>
+            <button class="kv-jump" type="button" aria-controls="kvOut">See the estimate ↓</button>
           </form>
-          <div id="kvOut" aria-live="polite"></div>
+          <div id="kvOut" aria-live="polite" tabindex="-1"></div>
         </div>
         <div class="explain">
           <h3>How the estimate works</h3>

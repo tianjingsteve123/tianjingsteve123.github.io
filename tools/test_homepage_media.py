@@ -1,4 +1,5 @@
 """Catch broken image fallbacks and incomplete Gallery stream uploads before deploy."""
+from decimal import Decimal
 from hashlib import sha256
 from pathlib import Path
 import re
@@ -10,6 +11,21 @@ HOME = (SITE / "index.html").read_text()
 
 
 class MediaTests(unittest.TestCase):
+    def test_song_pickers_follow_the_chapter_files(self):
+        tracks = re.findall(r'<track kind="chapters" src="([^"]+)"', HOME)
+        selectors = re.findall(r'<div class="song-picker" hidden>(.*?)</select>', HOME, re.S)
+        self.assertEqual(len(tracks), 2)
+        self.assertEqual(len(tracks), len(selectors))
+        for track, selector in zip(tracks, selectors):
+            expected = []
+            for timestamp, title in re.findall(r'^(\d+:\d+:\d+\.\d+) --> .*\n(.+)$',
+                                               (SITE / track).read_text(), re.M):
+                h, m, s = timestamp.split(":")
+                expected.append((int(h) * 3600 + int(m) * 60 + Decimal(s), title))
+            choices = re.findall(r'<option value="([\d.]+)">\d+:\d+ · ([^<]+)</option>', selector)
+            self.assertTrue(expected)
+            self.assertEqual([(Decimal(t), title) for t, title in choices], expected)
+
     def test_gallery_previews(self):
         pictures = re.findall(r'assets/gallery/days-off/([\w-]+)\.avif\?v=', HOME)
         self.assertTrue(pictures)

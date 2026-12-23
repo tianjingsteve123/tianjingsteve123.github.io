@@ -20,28 +20,62 @@ class AtlasHomepageTests(unittest.TestCase):
             self.assertIn("TZ", name)
             self.assertIn("Tianjing Zhang", name)
 
-    def test_current_issue_and_directory_present_three_peer_courses(self):
+    def test_technology_opens_the_briefing_and_only_courses_shows_the_gallery(self):
         issue = weekly.read(max((weekly.DATA / "issues").glob("*.json")))
-        page = weekly.render_issue(issue, True)
-        feature, briefing = page.split('<div id="weekly">', 1)
-        for listing in (feature, weekly.courses()):
-            gallery = listing.split('<div class="course-trio">', 1)[1].split('</section>', 1)[0]
-            cards = gallery.split('<article ')[1:]
-            self.assertEqual(len(cards), 3)
-            for slug, card in zip(('central-dogma', 'receptor-ligand', 'techbio-economics'), cards):
-                url = f'/digital-biology/course/{slug}/'
-                self.assertIn(f'data-figure="{slug}"', card)
-                self.assertIn(f'<a class="btn" href="{url}">', card)
-                if slug != 'central-dogma':
-                    self.assertIn(f'class="course-art" href="{url}#interactive-lab"', card)
-                self.assertIn(f'class="secondary" href="{url}#', card)
-                self.assertIn('class="course-title"', card)
-            self.assertIn('#network/protein', gallery)
-            self.assertIn(weekly.gallery_styles(), listing)
-        self.assertIn('#structure/4-66', feature)
-        self.assertIn('#benchmarks/openbench', weekly.courses())
-        self.assertIn('>Technology</h2>', briefing)
-        self.assertNotIn('id="molecular-atlas"', weekly.render_issue(issue, False))
+        for current in (True, False):
+            page = weekly.render_issue(issue, current)
+            self.assertIn('<h1>Technology</h1>', page)
+            self.assertNotIn('class="course-gallery"', page)
+            self.assertNotIn(weekly.gallery_styles(), page)
+            self.assertIn('href="/digital-biology/courses/"', page)
+            self.assertIn('id="weekly"', page)
+            if issue.get("technical_metrics"):
+                self.assertLess(page.index('id="aidd"'), page.index('id="technology-evidence"'))
+        listing = weekly.courses()
+        self.assertIn('href="/digital-biology/course/">Browse all lessons', listing)
+        self.assertNotIn('current.html', listing)
+        self.assertLess(listing.index('class="course-gallery"'), listing.index('id="current-course"'))
+        gallery = listing.split('<div class="course-trio">', 1)[1].split('</section>', 1)[0]
+        cards = gallery.split('<article ')[1:]
+        self.assertEqual(len(cards), 3)
+        for slug, card in zip(('central-dogma', 'receptor-ligand', 'techbio-economics'), cards):
+            url = f'/digital-biology/course/{slug}/'
+            self.assertIn(f'data-figure="{slug}"', card)
+            self.assertIn(f'<a class="btn" href="{url}">', card)
+            if slug != 'central-dogma':
+                self.assertIn(f'class="course-art" href="{url}#interactive-lab"', card)
+            self.assertIn(f'class="secondary" href="{url}#', card)
+            self.assertIn('class="course-title"', card)
+        self.assertIn('#network/protein', gallery)
+        self.assertIn(weekly.gallery_styles(), listing)
+        self.assertIn('#structure/4-66', listing)
+        self.assertIn('#benchmarks/openbench', listing)
+
+    def test_comparison_links_show_the_correct_denominators(self):
+        lead = {
+            'title': '2.36× with a fixed restraint', 'summary': '1.37× with a moving restraint',
+            'homepage_ratios': {'rows': {'cupotential-fixed': 'Fixed', 'cupotential-moving': 'Moving'},
+                                'series': ['OpenMM', 'cuPotential']},
+        }
+        metrics = [
+            {'id': ident, 'unit': 'ns/day', 'title': title,
+             'series': [{'label': 'OpenMM', 'value': baseline}, {'label': 'cuPotential', 'value': measured}]}
+            for ident, title, baseline, measured in (
+                ('cupotential-fixed', '2.36×', 99.18, 233.98),
+                ('cupotential-moving', '1.37×', 97.6, 133.5),
+            )
+        ]
+        output = weekly.comparison(lead, metrics)
+        self.assertIn('href="#tw-metric-cupotential-fixed"', output)
+        self.assertIn('233.98 ÷ 99.18', output)
+        self.assertIn('1.37×', output)
+        self.assertEqual(weekly.comparison(lead, []), '')
+        self.assertEqual(weekly.comparison({}, metrics), '')
+        reversed_series = deepcopy(metrics)
+        next(item for item in reversed_series if item['id'] == 'cupotential-fixed')['series'].reverse()
+        self.assertEqual(weekly.comparison(lead, reversed_series), '')
+        next(item for item in metrics if item['id'] == 'cupotential-moving')['unit'] = 'ms'
+        self.assertEqual(weekly.comparison(lead, metrics), '')
 
     def test_chapter_covers_keep_the_existing_lesson_body_and_figure_counts(self):
         manifest = weekly.read(weekly.DATA / 'illustrated-course.json')

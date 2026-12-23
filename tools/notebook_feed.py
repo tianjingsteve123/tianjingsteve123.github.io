@@ -1,0 +1,61 @@
+"""Build a small RSS feed from public pages only. No drafts or browser state."""
+from datetime import date, datetime, timedelta, timezone
+from email.utils import format_datetime
+from html import unescape
+import json
+import re
+import xml.etree.ElementTree as ET
+
+HOME = 'https://tianjingsteve123.github.io/'
+ESSAYS = ('research/context-memory/', 'luv-sic/en/', 'research/imaging-notes/', 'coffee/')
+ATOM = 'http://www.w3.org/2005/Atom'
+
+
+def public_page(page, category, day=None):
+    html = page.read_text(encoding="utf-8")
+    title = unescape(re.search(r'<title>([^<]+)</title>', html)[1])
+    title = re.split(r' [·|—] (?:Daily deals|Tianjing Zhang)', title)[0]
+    description = unescape(re.search(r'<meta name="description" content="([^"]+)"', html)[1])
+    if not day:
+        day = date.fromisoformat(re.search(r'<time datetime="(\d{4}-\d\d-\d\d)"', html)[1])
+    return day, category, title, description
+
+
+def entries(site):
+    for path in ESSAYS:
+        yield (*public_page(site / path / 'index.html', 'Notebook'), HOME + path)
+    for path, category in [('deals', 'Deals'), ('weeks', 'Technology')]:
+        pages = (site / 'digital-biology' / path).glob('????-??-??/index.html')
+        for page in sorted(pages, reverse=True)[:14]:
+            day = date.fromisoformat(page.parent.name)
+            yield (*public_page(page, category, day), HOME + page.parent.relative_to(site).as_posix() + '/')
+    cs = site / 'computer-science'
+    for stamp in json.loads((cs / 'issues.json').read_text())[:14]:
+        day = date.fromisoformat(stamp)
+        issue = json.loads((cs / f'daily/{day}.json').read_text())
+        if not issue.get('communities'):
+            continue
+        title = next((a['title'] for g in issue['communities'] for a in g['articles']), None)
+        if title:
+            yield day, 'Inference Daily', title, issue['lead'], HOME + f'computer-science/#daily/{day}'
+
+
+def render_feed(site):
+    ET.register_namespace('atom', ATOM)
+    rss = ET.Element('rss', version='2.0')
+    channel = ET.SubElement(rss, 'channel')
+    for field, text in [('title', 'Tianjing Zhang · Notes and briefings'), ('link', HOME),
+                        ('description', 'AI systems, digital biology and personal essays by Tianjing Zhang.'),
+                        ('language', 'en')]:
+        ET.SubElement(channel, field).text = text
+    ET.SubElement(channel, f'{{{ATOM}}}link', href=HOME + 'feed.xml', rel='self', type='application/rss+xml')
+    for day, category, title, description, link in sorted(entries(site), key=lambda row: row[0], reverse=True):
+        item = ET.SubElement(channel, 'item')
+        # Entries have edition dates only. Normalize to the start of the issue day in Shanghai.
+        published = datetime.combine(day, datetime.min.time(), timezone(timedelta(hours=8)))
+        for field, value in [('title', title), ('link', link), ('category', category),
+                             ('description', description), ('pubDate', format_datetime(published))]:
+            ET.SubElement(item, field).text = value
+        ET.SubElement(item, 'guid', isPermaLink='true').text = link
+    ET.indent(rss)
+    return ET.tostring(rss, encoding='unicode', xml_declaration=True) + '\n'

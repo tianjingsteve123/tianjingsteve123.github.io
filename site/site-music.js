@@ -42,6 +42,33 @@
   let gesturePending = wantsPlayback;
   let resumeAfter = null;
 
+  // Set the native player position in the same gesture as Play. No playlist
+  // or recording is requested while a reader browses the song titles.
+  for (const picker of document.querySelectorAll('.song-picker')) {
+    const video = picker.parentElement.querySelector('video');
+    const select = picker.querySelector('select');
+    const button = picker.querySelector('button');
+    const hint = picker.querySelector('[role="status"]');
+    const starts = Array.from(select.options, option => Number(option.value));
+    let choosing = false;
+    picker.hidden = false;
+    select.addEventListener('change', () => { choosing = true; });
+    video.addEventListener('timeupdate', () => {
+      if (choosing || video.seeking || document.activeElement === select) return;
+      const next = starts.findIndex(t => t > video.currentTime);
+      select.selectedIndex = next < 0 ? starts.length - 1 : Math.max(0, next - 1);
+    });
+    button.addEventListener('click', () => {
+      hint.textContent = '';
+      const start = Number(select.value);
+      choosing = false;
+      video.currentTime = start;
+      video.play().catch(error => {
+        if (error.name !== 'AbortError') hint.textContent = 'Use the video controls to play this recording.';
+      });
+    });
+  }
+
   function setStatus(message = '') {
     if (status.textContent !== message) status.textContent = message;
     status.hidden = !message;

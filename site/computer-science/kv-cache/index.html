@@ -11,7 +11,7 @@
   <meta name="description" content="Count one BF16 key, then scale to 32 layers. Work out the memory for a 32K request, fit requests into 24 GiB, and trace why decoding reuses K and V.">
   <link rel="canonical" href="https://tianjingsteve123.github.io/computer-science/kv-cache/">
   <link rel="icon" href="../../favicon.svg?v=0617cb65e856">
-  <link rel="stylesheet" href="../style.css?v=de75e2fb32e4">
+  <link rel="stylesheet" href="../style.css?v=96166944a562">
   <link rel="stylesheet" href="guide.css?v=f09179ca5fd4">
   <script src="guide.js?v=eab6d1f70f69" defer></script>
 </head>
@@ -301,12 +301,13 @@
             <div><b>Bytes per request</b>Bytes per token × cached positions</div>
             <div><b>Equal-length requests that fit</b>Round down (KV bytes available ÷ bytes per request)</div>
           </div>
-          <p>To reproduce the 48-request case in the <a href="../#lab/kv">workspace calculator</a>, set 4,096 tokens, 48 requests, 24 GiB and zero shared prefix. Keep 32 layers, eight KV heads, a width of 128 and BF16. Try changing just one setting.</p>
+          <p><a href="../#lab/kv/boundary">Load the 48-request example</a> in the calculator. Each request starts with 4,096 tokens. <a href="../#lab/kv/growth">Add one token to each</a> and compare the 6 MiB of new data with the 96 MiB of new pages.</p>
         </section>
         <section id="reading">
           <div class="kicker">07 &nbsp; / &nbsp; Further reading</div>
           <h2>Check the model and the serving assumptions</h2>
           <ul>
+            <li><a href="/research/context-memory/">Why does doubling the token count quadruple a pair tensor?</a> Compare how memory grows in Fold-CP and a language model’s KV cache.</li>
             <li><a href="https://huggingface.co/docs/transformers/model_doc/llama#transformers.LlamaConfig">Llama configuration</a> explains hidden width, query heads, KV heads and the head dimension.</li>
             <li><a href="https://huggingface.co/docs/transformers/en/cache_explanation">How caching works</a> traces one decoding step and the per-layer tensors.</li>
             <li><a href="https://arxiv.org/abs/2305.13245">Grouped-query attention</a> explains how multiple query heads share keys and values.</li>

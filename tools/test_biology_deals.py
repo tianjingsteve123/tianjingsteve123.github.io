@@ -7,6 +7,7 @@ import tempfile
 import unittest
 
 import biology_deals as deals
+import deal_i18n
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -52,6 +53,32 @@ class DealEvidenceTests(unittest.TestCase):
         duplicate['cases'][1]['references'][0] = duplicate['cases'][0]['references'][0]
         with self.assertRaisesRegex(ValueError, 'Duplicate event'):
             self.load_one(duplicate)
+
+    def test_inapplicable_fields_do_not_hide_evidence_or_qualified_updates(self):
+        rows = {row["id"]: row for issue in deals.load_deals(ROOT / 'editorial/digital-biology/deals')
+                for row in issue['cases']}
+        case = deepcopy(rows['formation-medivir'])
+        anatomy, tools = deals.case_fields(case)
+        self.assertEqual(case, rows['formation-medivir'])
+        self.assertNotIn('Epitope', anatomy)
+        self.assertNotIn('RFD4', tools)
+        self.assertIn('The next regimen is undisclosed.', anatomy)
+        self.assertIn('Molecular dynamics', tools)
+        self.assertIn('prespecified testing order', tools)
+        case['tools']['rfd4'] += ' This update adds a new constraint.'
+        self.assertIn(case['tools']['rfd4'], deals.case_fields(case)[1])
+        self.assertIn('The recognized sites are unknown.', deals.case_fields(rows['astrazeneca-nona'])[0])
+        self.assertIn('<dt>Epitope</dt>', deals.case_fields(rows['radiopharm-direct'])[0])
+        self.assertIn('inferred from NVIDIA', deals.case_fields(rows['terray-series-c'])[1])
+        self.assertIn('No particular pocket was disclosed.', deals.case_fields(rows['iambic-takeda'])[0])
+
+    def test_shorter_binding_notes_have_reviewed_bilingual_text(self):
+        translations, _ = deal_i18n.catalog()
+        self.assertEqual(translations['Binding site'], '结合位点')
+        for original, (short, translated) in deal_i18n.BINDING_NOTES.items():
+            with self.subTest(original=original):
+                self.assertIn(short, original)
+                self.assertEqual(translations[short], translated)
 
     def test_course_links_are_fixed_and_analysis_is_escaped(self):
         issue = deepcopy(self.latest)

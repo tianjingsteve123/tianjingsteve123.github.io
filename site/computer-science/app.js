@@ -372,15 +372,29 @@ function readIssue(day) {
   return archive.get(day);
 }
 
+// Adjacent deltas describe the numbers, without assuming that higher is better.
+function comparisonDelta(current,previous,unit) {
+  const points=unit==='%', absolute=points||unit==='pts'||unit==='points'||previous===0;
+  const change=absolute?current-previous:100*(current-previous)/previous;
+  const suffix=points?' pp':absolute?' '+unit:'%';
+  const sign=change<0?'−':change>0?'+':'';
+  const digits=Math.abs(change)<0.1?3:1;
+  const value=Math.abs(change)>0 && Math.abs(change)<0.001?'<0.001':num(Math.abs(change),digits);
+  return sign+value+suffix;
+}
 function comparison(chart) {
   if(!chart?.rows?.length) return '';
   const max=Math.max(...chart.rows.map(r=>r[1]));
   if(!(max>0) || chart.rows.some(r=>!Number.isFinite(r[1]) || r[1]<0)) return '';
+  const scale=chart.unit==='%'?Math.max(100,max):max;
+  const legend=chart.unit==='%'?' · pp = percentage points':'';
   return `<figure class="comparison"><figcaption>${esc(chart.label)}</figcaption>
-    ${chart.rows.map(([label,n])=>`<div><span>${esc(label)}</span>
+    ${chart.rows.map(([label,n],i)=>`<div><span>${esc(label)}</span>
       <svg viewBox="0 0 120 7" preserveAspectRatio="none" aria-hidden="true">
-        <rect width="120" height="7" fill="#3b5276"/><rect width="${120*n/max}" height="7" fill="currentColor"/>
-      </svg><b>${num(n,3)} ${esc(chart.unit)}</b></div>`).join('')}
+        <rect width="120" height="7" fill="#3b5276"/><rect width="${120*n/scale}" height="7" fill="currentColor"/>
+      </svg><b>${num(n,3)}${chart.unit==='%'?'':' '}${esc(chart.unit)}</b>
+      <span class="delta">${i?esc(comparisonDelta(n,chart.rows[i-1][1],chart.unit)):'Base'}</span></div>`).join('')}
+    <small>Change from the previous row${legend}</small>
     </figure>`;
 }
 // Style only explicit flags and trace field names. Never insert author HTML.
@@ -392,6 +406,14 @@ function trendingLine(snapshot) {
   const value=snapshot.observedAt;
   const when=dateLabel(value.slice(0,10)).split(',')[0]+', '+value.slice(11,16)+' UTC+8';
   return `<a href="https://huggingface.co/models?sort=trending" rel="noreferrer">Trending</a> · <time datetime="${esc(value)}">${esc(when)}</time>. `;
+}
+function trendingModels(snapshot) {
+  if(!snapshot?.models?.length) return '';
+  return `<ol class="trending-models" aria-label="Hugging Face models by trending rank">${snapshot.models.slice(0,5).map(id=>{
+    const [owner,model]=id.split('/');
+    return `<li><a href="https://huggingface.co/${encodeURIComponent(owner)}/${encodeURIComponent(model)}" rel="noreferrer">
+      <span>${esc(owner)}/</span>${esc(model)}</a></li>`;
+  }).join('')}</ol>`;
 }
 function news(day, item) {
   const id=slug(item.id);
@@ -434,6 +456,7 @@ function dailyHTML(data) {
       return `<section class="project" aria-labelledby="heading-${id}" id="story-${id}">
         <h2 id="heading-${id}">${esc(project)}${alias}</h2>
         ${note?`<p class="project-note">${trendingLine(trending)}${esc(note)}</p>`:''}
+        ${trendingModels(trending)}
         ${families.length>1 && (!trending || families.length===articles.length)?`<nav class="model-index" aria-label="Model families">
           ${families.map(a=>`<a href="#daily/${day}/${slug(a.id)}">${esc(a.family)}</a>`).join('')}
         </nav>`:''}
@@ -686,7 +709,13 @@ function kvModel({layers,heads,dim,bytes,seq,page,prefix,batch,budget,link}) {
   const pages=Math.ceil(seq/page), shared=Math.floor(prefix/page);
   const physical=pages*batch-shared*(batch-1);
   const cache=physical*page*unit;
+  // Keep the existing prefix fixed. Future generated tokens use private pages.
+  const freePages=Math.floor((budget*GiB-cache)/(page*unit));
+  const tail=pages*page-seq;
+  const room=freePages<0?0:tail+page*Math.floor(freePages/batch);
+  const nextPageBytes=batch*page*unit;
   return {unit,pages,shared,physical,cache,one:seq*unit,spare:budget*GiB-cache,
+    tail,room,nextPageBytes,
     saved:(batch-1)*shared*page*unit,waste:(page*pages-seq)*batch*unit,
     ms:seq*unit/(link*1e9)*1000};
 }
@@ -705,6 +734,30 @@ const size = b => {
   return num(b/1024**power,3)+' '+['B','KiB','MiB','GiB'][power];
 };
 const metric = (title,value) => `<div><dt>${title}</dt><dd>${value}</dd></div>`;
+const kvCases={
+  boundary:{seq:4096,batch:48,budget:24,prefix:0},
+  growth:{seq:4097,batch:48,budget:24,prefix:0},
+  reuse:{seq:4097,batch:48,budget:24,prefix:2048}
+};
+function loadKVCase(name) {
+  if(!Object.hasOwn(kvCases,name)) return;
+  const f=$('kvForm');
+  f.reset();
+  for(const [field,value] of Object.entries(kvCases[name])) f.elements[field].value=value;
+}
+$('kvForm').querySelector('.kv-jump').onclick=e=>{e.preventDefault();goTo($('kvOut'));};
+function decodeCapacity(input,r) {
+  const addition=r.tail?0:r.nextPageBytes;
+  const extra=r.spare<0?'The current batch already exceeds the budget.':
+    `Each request can add <strong>${num(r.room)} more ${r.room===1?'token':'tokens'}</strong> if all requests keep growing together.`;
+  return `<div class="decode-capacity">
+    <b>One more token per request</b>
+    <p>${r.tail?`The last page has ${r.tail} free ${r.tail===1?'slot':'slots'} per request.`:
+      `The last page is full. Each of the ${num(input.batch)} requests needs a new page.`}
+      The batch adds ${size(input.batch*r.unit)} of KV data and needs <strong>${size(addition)}</strong> of extra page memory.</p>
+    <p>${extra}</p>
+  </div>`;
+}
 function drawKV() {
   const f=$('kvForm'), input=readForm(f), o=$('kvOut');
   f.elements.prefix.max=String(input.seq);
@@ -718,6 +771,7 @@ function drawKV() {
     <div class="primary">${size(r.cache)}</div>
     <progress aria-label="KV budget used" value="${Math.min(1,r.cache/(input.budget*GiB))}" max="1"></progress>
     <p class="${r.spare<0?'over':''}">${size(Math.abs(r.spare))} ${r.spare<0?'over budget':'available'} · ${num(100*r.cache/(input.budget*GiB),1)}% of budget used</p>
+    ${decodeCapacity(input,r)}
     <dl>${metric('Per token',size(r.unit))}${metric('KV per request',size(r.one))}
     ${metric('Prefix savings',size(r.saved))}${metric('Unused tail space',size(r.waste))}
     ${metric('Shared pages',num(r.shared))}${metric('Transfer per request',num(r.ms,5)+' ms')}</dl></div>
@@ -815,7 +869,9 @@ function route(){
       $('kvLab').hidden=warp; $('warpLab').hidden=!warp;
       $('kvTab').setAttribute('aria-current',warp?'false':'page');
       $('warpTab').setAttribute('aria-current',warp?'page':'false');
+      if(!warp)loadKVCase(story);
       warp?drawWarp():drawKV();
+      if(!warp && Object.hasOwn(kvCases,story)) target=$('kvOut');
       title=warp?'Warp access simulator':'KV cache calculator';
     }else if(exercise){renderExercise(exercise);title=exercise.title;}
     else labIndex(Object.hasOwn(tracks,id)?id:'',story);
@@ -842,6 +898,7 @@ function entry(label,title,url,terms=''){
 entry('Course · 中文','Computer Systems · 计算机体系课程','systems/','computer architecture 计算机体系结构 操作系统 分布式系统 CSAPP CPU GPU CUDA inference 推理');
 entry('Systems tutorial','Why one token takes 128 KiB of KV cache','kv-cache/','128 KiB 4096 32768 32K 24 GiB 48 requests KV heads head dimension GQA BF16 FP8 query key value attention QKV bandwidth');
 entry('Labs','KV cache calculator','#lab/kv','prefill memory transfer');
+entry('Labs','When one token exceeds a 24 GiB KV budget','#lab/kv/growth','4096 4097 48 requests 96 MiB page boundary headroom');
 entry('Labs','Warp access simulator','#lab/warp','memory stride sectors');
 entry('Computer Systems','Modern GPU Programming for ML Systems','#notes/gpu','mlc');
 entry('Courses','Ray on vLLM','#vllm/ray','Anyscale');
@@ -872,6 +929,9 @@ function indexIssue(issue){
   reports=[];
   for(const g of issue.communities || []){
     const name=g.project==='InferenceX'?'InferenceX InferenceMAX':g.project;
+    if(g.trending)reports.push({label:name+' · '+dateLabel(issue.date),title:'Trending models · top five',
+      url:'#daily/'+issue.date+'/'+projectSlug(g.project),
+      text:[name,'trending models top five',g.note,...g.trending.models.slice(0,5)].join(' ').toLowerCase()});
     for(const a of g.articles){
       const chart=a.chart;
       const terms=[name,projectSlug(g.project),a.family,a.title,a.status,a.body,a.implication,a.sourceDate,

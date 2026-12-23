@@ -1,0 +1,56 @@
+/* The lead, figures and source links are readable before search initializes. */
+.weekly-sections {
+  border-block:1px solid var(--rule);
+  gap:0 clamp(.65rem,3vw,2rem);
+  padding:0;
+  margin:0;
+}
+.weekly-sections a {
+  display:inline-flex;
+  align-items:center;
+  min-height:2.8rem;
+  font-size:clamp(.78rem,3.3vw,.92rem);
+  text-decoration-color:#a6bdb6;
+}
+.weekly-sections a:hover {text-decoration-color:currentColor}
+.cover:has(.lead-comparison) {gap:1rem}
+.cover:has(.lead-comparison) h3 {max-width:100%}
+.lead-comparison {font:.82rem/1.5 var(--mono);font-variant-numeric:tabular-nums}
+.lead-comparison>span {display:block;color:#cdf8e7;font-size:.76rem;margin-bottom:.5rem}
+.lead-comparison a {
+  color:white;
+  display:grid;
+  grid-template-columns:1fr auto auto;
+  align-items:center;
+  gap:.65rem;
+  min-height:2.75rem;
+  border-top:1px solid #88c5ac73;
+  text-decoration:none;
+}
+.lead-comparison strong {color:#bdf3db;text-decoration:underline;text-underline-offset:.21em}
+.lead-comparison a:hover strong {text-decoration-thickness:2px}
+.lead-comparison a:focus-visible {outline-color:white}
+.tw-metric:target {outline:2px solid var(--leaf);outline-offset:2px}
+.tw-metric-context dd,.tw-metric-table tbody th {font-size:.89rem}
+.tw-metric-source,.tw-metric-axis {font-size:.79rem}
+.tw-metric-source a {display:inline-flex;align-items:center;min-height:2.75rem;gap:.35rem}
+.technology-background {border-color:var(--rule)}
+.technology-background h3 {margin-top:1.25rem}
+@media(max-width:42rem){
+  .edition>div {display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+  .edition .date {order:1;letter-spacing:.03em}
+  .edition h1 {font-size:1.9rem;margin:0}
+  .edition .dek {font-size:.945rem}
+  .track {padding-top:1rem}
+  .cover:has(.lead-comparison) {padding:1.05rem}
+  .lead-comparison a {gap:.35rem;font-size:clamp(.76rem,3.6vw,.9rem)}
+}
+@media(max-width:22rem){
+  .weekly-sections {justify-content:space-between;gap:.25rem}
+  .tw-metric-table tbody th {font-size:.8rem}
+}
+@media(max-width:18rem){
+  .lead-comparison a {grid-template-columns:1fr auto}
+  .lead-comparison a span:first-child {grid-column:1/-1}
+}
+@media(max-height:60rem){.highlight {position:static}}

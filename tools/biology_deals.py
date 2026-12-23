@@ -10,6 +10,7 @@ from deal_map_data import build_map_data
 from deal_map_view import render_map
 import deal_context
 import deal_essays
+from deal_i18n import BINDING_NOTES
 
 BASE = "/digital-biology/deals/"
 ANATOMY = {"target": "Target & pathway", "epitope": "Epitope", "scaffold": "Scaffold",
@@ -92,7 +93,54 @@ def definitions(labels, data):
                             for key, label in labels.items()) + "</dl>"
 
 
+# Exact, reviewed non-applicability notes only. Unknown binding sites, claims
+# about tool use, mixed portfolios and new qualifications must stay visible.
+NOT_APPLICABLE = {
+    "epitope": {
+        "An enzyme inhibitor has no antibody epitope to report.",
+        "No antibody binding site is involved.",
+        "Antibody epitopes do not apply to this hormone analogue.",
+    },
+    "rfd4": {
+        "Protein design has little relevance to a drug whose distribution depends on bone mineral.",
+        "A protein generator offers little insight into regional rights for an existing enzyme inhibitor.",
+        "RFD4 offers little insight into the comparative value of two marketed small molecules.",
+        "Protein generation is peripheral to a deal centered on a marketed formulation and distribution.",
+        "Protein design has little bearing on how long an eye injection lasts.",
+        "Protein design has little bearing on whether an injectable formulation releases a known drug consistently.",
+        "Protein design has little bearing on the access decision for an existing drug.",
+        "Protein design has little bearing on patch adhesion.",
+        "This small-molecule program falls outside RFD4 protein design.",
+        "RFD4 designs proteins. PH033 belongs to a small-molecule portfolio.",
+        "Protein design does not address recruitment or capsule performance.",
+        "Protein design has little bearing on the clinical interpretation of this existing small molecule.",
+        "Protein design does not address the immediate challenge of access to an approved oral medicine.",
+        "Protein design has little bearing on an approved small molecule’s royalty stream.",
+        "Protein design has little bearing on a clinical endpoint for this small molecule.",
+        "Protein generation is peripheral to an oligonucleotide license.",
+        "RFD4 designs proteins. These two leads are small molecules.",
+    },
+}
+
+
+def case_fields(row):
+    """Keep the complete editorial record and adapt only its displayed fields."""
+    labels, anatomy, tools = ANATOMY.copy(), row["anatomy"].copy(), TOOLS.copy()
+    site = anatomy["epitope"]
+    if site in NOT_APPLICABLE["epitope"]:
+        del labels["epitope"]
+    elif site in BINDING_NOTES:
+        labels["epitope"] = "Binding site"
+        anatomy["epitope"] = BINDING_NOTES[site][0]
+    elif re.search(r"\bsmall[ -]molecules?\b", row.get("map", {}).get("modality", ""), re.I):
+        labels["epitope"] = "Binding site"
+    if row["tools"]["rfd4"] in NOT_APPLICABLE["rfd4"]:
+        del tools["rfd4"]
+    return definitions(labels, anatomy), definitions(tools, row["tools"])
+
+
 def article(row, index, day):
+    anatomy, computation = case_fields(row)
     refs = "".join(f'<a href="{esc(url)}" rel="noreferrer">{esc(label)}</a>'
                    for label, url in row["references"])
     key = row["id"]
@@ -115,9 +163,9 @@ def article(row, index, day):
 {funding}
 <h3>Why this deal</h3><p>{esc(row["rationale"])}</p>
 <h3>Competition</h3><p>{esc(row["competition"])}</p>
-<section class="anatomy" aria-labelledby="{key}-anatomy"><h3 id="{key}-anatomy">Molecular anatomy</h3>{definitions(ANATOMY, row["anatomy"])}</section>
+<section class="anatomy" aria-labelledby="{key}-anatomy"><h3 id="{key}-anatomy">Molecular anatomy</h3>{anatomy}</section>
 <section class="tools" aria-labelledby="{key}-tools">
-<h3 id="{key}-tools">Where computation helps</h3>{definitions(TOOLS, row["tools"])}</section>
+<h3 id="{key}-tools">Where computation helps</h3>{computation}</section>
 <div class="decision"><p><strong>What could go wrong?</strong> {esc(row["risk"])}</p>
 <p><strong>What to watch</strong> {esc(row["watch"])}</p></div>
 {course}

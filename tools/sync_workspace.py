@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 
 from technology_watch import render_metrics
+from notebook_feed import render_feed
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = ("index.html", "digital-biology/workspace/index.html")
@@ -157,6 +158,11 @@ def sync(root, check=False):
             rendered = sync_profile(rendered, bio, cs)
             published = root / "site/digital-biology/index.html"
             rendered = sync_discovery(rendered, published.read_text(encoding="utf-8"), root)
+            if 'type="application/rss+xml"' in rendered:
+                feed = root / "site/feed.xml"
+                xml = render_feed(root / "site")
+                if not feed.exists() or feed.read_text(encoding="utf-8") != xml:
+                    updates[feed] = xml
         if rendered != original:
             updates[page] = rendered
     if check and updates:

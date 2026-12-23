@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="only light">
+  <meta name="theme-color" content="#fbf8f1">
+  <title>What does one more token cost? · Tianjing Zhang</title>
+  <meta name="author" content="Tianjing Zhang">
+  <meta name="description" content="Compare the memory for one language model KV cache and one protein model pair tensor. Change the sequence length and check the arithmetic in Python.">
+  <link rel="canonical" href="https://tianjingsteve123.github.io/research/context-memory/">
+  <link rel="alternate" type="application/rss+xml" title="Tianjing Zhang · Notes and briefings" href="/feed.xml">
+  <link rel="icon" href="../../favicon.svg?v=0617cb65e856" type="image/svg+xml">
+  <link rel="stylesheet" href="memory.css?v=f4bc7d41d4c0">
+  <script src="memory.js?v=481230a923e1" defer></script>
+</head>
+<body>
+  <header><a href="../../" class="name">Tianjing Zhang</a>
+    <nav aria-label="Notebook"><a href="../../#research">Research</a><a href="../../#writing">Writing</a></nav>
+  </header>
+  <main id="main">
+    <article>
+      <p class="byline">Systems &amp; biology · <time datetime="2026-12-23">December 23, 2026</time></p>
+      <h1>What does one more token cost?</h1>
+      <p class="intro">At 4,096 tokens, adding one more takes <strong>128 KiB</strong> in the language model cache below. For a protein model’s pair tensor, that same step takes <strong>just over 2 MiB</strong>. The difference comes down to how many places the new token appears.</p>
+
+      <figure id="compare">
+        <fieldset hidden>
+          <legend>Tokens in each example</legend>
+          <div class="choices">
+            <label><input type="radio" name="n" value="512"><span>512</span></label>
+            <label><input type="radio" name="n" value="1024"><span>1,024</span></label>
+            <label><input type="radio" name="n" value="2048"><span>2,048</span></label>
+            <label><input type="radio" name="n" value="4096" checked><span>4,096</span></label>
+            <label><input type="radio" name="n" value="8192"><span>8,192</span></label>
+          </div>
+        </fieldset>
+        <div class="figure-body">
+          <div class="graphic" aria-hidden="true">
+            <div class="grid kv"></div>
+            <div class="grid pair"></div>
+          </div>
+          <div class="key" aria-live="polite" aria-atomic="true">
+            <p class="scale"><span id="length">4,096</span> tokens · Each tile holds 64 MiB</p>
+            <div class="kv"><h2>KV cache</h2><strong id="kv">512 MiB</strong><span id="row">8 tiles in a row</span></div>
+            <div class="pair"><h2>Pair tensor</h2><strong id="pair">4 GiB</strong><span id="square">8 × 8 tiles</span></div>
+            <p id="ratio">The pair tensor takes 8 times as much space.</p>
+            <p class="next">Adding one token costs <b>128 KiB</b> in the cache and <b id="next">2,048.25 KiB</b> in the pair tensor.</p>
+          </div>
+        </div>
+        <figcaption>Blue counts groups of 512 tokens. Green counts blocks of 512 × 512 ordered pairs. Both examples use BF16. These are storage estimates for individual tensors.</figcaption>
+      </figure>
+
+      <h2>Start where they’re equal</h2>
+      <p>At 512 tokens, each drawing has one tile. Double the length. The blue strip gets a second tile. The green square needs three more. One connects the new tokens to the old, one connects the old to the new, and one connects the new tokens to each other.</p>
+      <p>Here’s how I get those tile sizes. I’m using the settings from my <a href="../../computer-science/kv-cache/">KV cache example</a> and the illustrative pair representation in the <a href="../../digital-biology/course/lessons/2026-12-13-4a8751c29b8bcddb.html">Fold-CP lesson</a>. Tokens have different meanings in the two models. Matching their counts lets us isolate the cost of a second sequence axis.</p>
+      <h3>One entry for each token</h3>
+      <p>For one request, every layer stores a key and a value for each KV head. With 32 layers, 8 KV heads, 128 values per head and 2 bytes per value, each new token adds the same amount.</p>
+      <p class="formula kv">2 × 32 × 8 × 128 × 2 = 131,072 bytes<br><b>128 KiB per token</b></p>
+      <p>The allocator may ask for more. At 4,096 tokens, the last slot in a 16-token page is full. If 48 requests all add one token, the new data total 6 MiB. Reserving 48 fresh pages takes <a href="../../computer-science/#lab/kv/growth">96 MiB in the KV lab</a>. The next 15 tokens per request can use the space already reserved.</p>
+      <h3>One entry for each ordered pair</h3>
+      <p>Each pair holds 128 values, or 256 bytes. At length <i>N</i>, the tensor has <i>N</i> rows and <i>N</i> columns. An extra token adds a row and a column. Their corner belongs to both, so count it once.</p>
+      <p class="formula pair">(N + 1)² − N² = 2N + 1<br><b id="increment">8,193 new pairs × 256 = 2,097,408 bytes</b></p>
+      <p>At 4,096 tokens the pair tensor is eight times the size of the cache, yet the <em>next</em> token costs about sixteen times as much. Dividing today’s memory by today’s length would understate the cost of extending the sequence.</p>
+
+      <h2>What fits on one GPU?</h2>
+      <p>At 8,192 tokens this pair tensor alone takes 16 GiB. Divide both axes in half and each of four GPUs holds a 4 GiB block. A device with exactly 4 GiB free would still need room for temporary buffers and communication. Model weights and other activations also have to fit somewhere.</p>
+      <p>That distinction matters in <a href="https://arxiv.org/html/2603.14806v1#S5.F6">our Fold-CP paper</a>. The reported PI4KA complex has 3,605 residues. The square above illustrates the storage principle. Estimating peak memory for that run would also require its tokenization, padding, execution schedule and a memory trace.</p>
+      <h2>Check the arithmetic</h2>
+      <p>Run this in Python 3. The first two results give total MiB. The last gives the extra bytes for one more token in the pair tensor.</p>
+      <pre tabindex="0" aria-label="Python calculation"><code>n = <span id="python-n">4096</span>
+kv = n * 2 * 32 * 8 * 128 * 2
+pair = n**2 * 128 * 2
+extra = (2*n + 1) * 128 * 2
+
+print(kv / 2**20, pair / 2**20, extra)
+<span class="result" id="answer"># 512.0 4096.0 2097408</span></code></pre>
+      <p class="notes">One sequence per example, no prefix sharing, padding or allocator overhead. One MiB is 2²⁰ bytes. The cache counts all 32 layers. The pair calculation counts one dense tensor. Neither number predicts runtime or total device memory.</p>
+    </article>
+    <nav class="further" aria-label="Explore the evidence">
+      <a href="../../computer-science/#lab/kv">Change the KV head count in the lab <span>→</span></a>
+      <a href="https://research.nvidia.com/labs/dbr/assets/data/manuscripts/fold_cp.pdf#page=7">See how Fold-CP splits a pair tensor in Figure 2 <span>↗</span></a>
+    </nav>
+  </main>
+  <footer><a href="../../#writing">← More writing</a><a href="#compare">Try another length ↑</a></footer>
+</body>
+</html>

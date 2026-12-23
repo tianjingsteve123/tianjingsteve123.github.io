@@ -94,6 +94,14 @@ code { font:14px/1.7 var(--mono) }
 .result dd { font:600 clamp(17px,1.8vw,22px)/1.5 var(--mono); letter-spacing:-.035em }
 .result p { margin-top:12px }
 .result p.over { color:#ffba9c }
+.kv-cases a,.kv-jump { display:inline-flex; min-height:44px; align-items:center }
+.kv-jump { display:none }
+.decode-capacity { border-block:1px solid #42577c; padding:14px 0; margin-top:18px }
+.decode-capacity p { margin-top:5px; line-height:1.5 }
+.decode-capacity strong { color:#83ebd2 }
+@media (max-width:900px) {
+  .kv-jump { display:inline-flex; font-size:15px; font-weight:600; margin-top:8px }
+}
 .primary { font:600 clamp(32px,3vw,44px)/1.4 var(--mono); letter-spacing:-.05em }
 progress { width:100%; height:12px; accent-color:#79f0d0; border:none; border-radius:5px; overflow:hidden; margin-top:14px }
 progress::-webkit-progress-bar { background:#42577c }
@@ -204,6 +212,15 @@ footer a { display:inline-flex; align-items:center; min-height:44px }
 .related .event h3 { font-size:clamp(21px,1.75vw,25px) }
 .project-note { color:#405570; font-size:15px; line-height:1.5; max-width:85ch; margin:6px 0 8px }
 .project-note a { text-decoration:underline }
+.trending-models {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));
+  gap:0 24px; margin:12px 0; padding:0; color:var(--teal);
+  font:600 14px/1.45 var(--mono); font-variant-numeric:tabular-nums
+}
+.trending-models li { margin-left:2em; border-top:1px solid var(--line) }
+.trending-models a { display:block; padding:9px 0; color:var(--ink); min-height:44px }
+.trending-models a:hover { color:var(--blue) }
+.trending-models span { display:block; font-size:12px; font-weight:500; color:var(--sub) }
 .model-index { display:flex; align-items:center; gap:0 clamp(12px,2vw,26px); flex-wrap:wrap; border-block:1px solid var(--line); margin:12px 0 4px }
 .model-index a { display:inline-flex; align-items:center; justify-content:center; min-height:44px; min-width:44px; font-size:14px; font-weight:600 }
 .paired { grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:6px }
@@ -222,15 +239,19 @@ footer a { display:inline-flex; align-items:center; min-height:44px }
 .interpretation { color:#405570 }
 .comparison { container-type:inline-size; background:var(--deep); color:white; padding:18px; margin:18px 0; border-radius:6px }
 .comparison figcaption { font:500 13px/1.45 var(--mono); color:#dce8ff; margin-bottom:12px }
-.comparison>div { display:grid; align-items:center; grid-template-columns:12ch minmax(28px,1fr) 14ch; gap:8px; font:13px/2 var(--mono); color:#d9e7ff }
-.comparison>div:nth-of-type(even) { color:#83ebd2 }
-.comparison svg { width:100%; height:7px }
+.comparison>div { display:grid; align-items:baseline; grid-template-columns:1fr auto minmax(8ch,auto); gap:4px 12px; font:13px/1.45 var(--mono); color:#f4f7ff }
+.comparison>div + div { margin-top:12px }
+.comparison svg { width:100%; height:7px; grid-column:1/-1; grid-row:2; color:#83ebd2 }
+.comparison>div:first-of-type svg { color:#c4d6fb }
 .comparison b { text-align:right; font-weight:550 }
-/* A narrow article column can leave too little space to see a difference between runs. */
-@container (max-width: 360px) {
-  .comparison>div { grid-template-columns:1fr 1fr; gap:4px 8px; line-height:1.5 }
-  .comparison>div + div { margin-top:12px }
-  .comparison svg { grid-column:1/-1; grid-row:2 }
+.comparison .delta { text-align:right; color:#83ebd2 }
+.comparison>div:first-of-type .delta { color:#c4d6fb }
+.comparison small { display:block; margin-top:12px; font-size:13px; line-height:1.4; color:#c4d6fb }
+@container (max-width: 290px) {
+  .comparison>div { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:3px 6px }
+  .comparison>div>span:first-child { grid-column:1/-1 }
+  .comparison b { text-align:left }
+  .comparison svg { grid-row:3 }
 }
 .legacy { max-width:780px; margin-top:28px }
 @media(max-width:1050px) {

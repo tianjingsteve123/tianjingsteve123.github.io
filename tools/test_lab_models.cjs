@@ -131,3 +131,17 @@ test('all 800 warp settings map every FP32 read to the correct sector and slot',
     }
   }
 });
+
+test('context note matches the KV lab and the exact marginal size of a dense pair tensor', () => {
+  const context = require('../site/research/context-memory/memory.js');
+  const html = read('research/context-memory/index.html');
+  const lengths = Array.from(html.matchAll(/name="n" value="(\d+)"/g), match => Number(match[1]));
+  assert.deepEqual(lengths, [512, 1024, 2048, 4096, 8192]);
+  for (const n of lengths) {
+    const {kv: cache, pair, extra} = context(n);
+    assert.equal(cache, kv({seq:n, batch:1}).one);
+    assert.equal(pair, (n/512)**2 * 64 * MiB);
+    assert.equal(extra, context(n+1).pair-pair);
+  }
+  assert.equal(context(4096).extra, 2*MiB + 256);
+});

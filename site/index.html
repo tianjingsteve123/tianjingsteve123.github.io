@@ -10,16 +10,17 @@
   <title>Tianjing Zhang — Digital Biology & AI</title>
   <meta name="description" content="Tianjing Zhang’s research on medical imaging and protein design, hands-on labs in AI inference, and personal stories about music, coffee and family.">
   <link rel="canonical" href="https://tianjingsteve123.github.io/">
+  <link rel="alternate" type="application/rss+xml" title="Tianjing Zhang · Notes and briefings" href="/feed.xml">
   <link rel="icon" href="favicon.svg?v=0617cb65e856" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="author" content="Tianjing Zhang">
   <link rel="preload" as="image" href="assets/tianjing-zhang.jpg" fetchpriority="high">
   <link rel="stylesheet" href="styles.css?v=26068d03e3ba">
   <link rel="stylesheet" href="proposal.css?v=5cd11093100b">
-  <link rel="stylesheet" href="workspace-feature.css?v=4e9e2e035105">
+  <link rel="stylesheet" href="workspace-feature.css?v=514c04d9b4da">
+  <script src="site-navigation.js?v=fb4fea6f1902" defer fetchpriority="high"></script>
   <script src="demo-motion.js?v=ecad67146132" defer></script>
-  <script src="site-music.js?v=ab51ba64a29a" defer></script>
-  <script src="site-navigation.js?v=a66e2bce663c" defer></script>
+  <script src="site-music.js?v=18bf0b12124a" defer></script>
   <script src="site-visits.js?v=2876a27964b4" defer></script>
   <meta property="og:type" content="website">
   <meta property="og:title" content="Tianjing Zhang — Digital Biology & AI">
@@ -92,7 +93,7 @@
       <div class="matches"></div>
     </dialog>
 
-    <dialog id="photo-viewer" aria-labelledby="days-off-title">
+    <dialog id="photo-viewer" aria-label="Image viewer">
       <div class="photo-controls">
         <button type="button" data-previous aria-label="Previous photo">←</button>
         <span role="status" aria-atomic="true"></span>
@@ -100,6 +101,7 @@
         <button type="button" data-close aria-label="Close photos" autofocus>×</button>
       </div>
       <div class="photo-stage"></div>
+      <div class="photo-caption"><span></span><a href="assets/gallery/days-off/noodles.jpg" target="_blank" rel="noopener">Full size ↗</a></div>
     </dialog>
 
     <main id="main" tabindex="-1">
@@ -143,8 +145,8 @@
           <img src="assets/tianjing-zhang.jpg" width="256" height="256" alt="Tianjing Zhang" fetchpriority="high" decoding="async">
         </figure>
         <div class="intro-copy">
-          <p class="lead">I work with developers who use accelerated computing and generative AI to model biology and explore potential therapies. Before that, I built a <a href="#early-projects">brain–computer interface</a> and used <a href="#imaging-ai">MRI to study the heart</a>.</p>
-          <p class="lead">My four-year-old daughter is learning to play basketball, a game I love. My wife and I are learning tennis together.</p>
+          <p class="lead">I help developers use GPUs and generative AI to model biology and explore new therapies. I started with a <a href="#early-projects">brain–computer interface</a> and <a href="#imaging-ai">cardiac MRI</a>.</p>
+          <p class="lead">I love basketball. My four-year-old daughter is learning to play, and my wife and I are learning tennis.</p>
           <div class="profile-links" role="group" aria-label="Public profiles">
             <a href="https://www.linkedin.com/in/tianjing-z-steve/"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="3"/><path d="M7 10v7m4-7v7m0-4a3 3 0 0 1 6 0v4"/><circle cx="7" cy="7" r=".6"/></svg>LinkedIn</a>
             <a href="https://scholar.google.com/citations?user=bsWjq1UAAAAJ&amp;hl=en"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="m1 9 11-6 11 6-11 6zM5 11.5V17q7 6 14 0v-5.5M22 10v7"/></svg>Google Scholar</a>
@@ -158,7 +160,7 @@
           <header class="workspace-home" id="computer-science-workspace">
             <div>
               <h2 id="cs-title"><a href="/computer-science/" class="workspace-home-cta">Computer Science<span aria-hidden="true">↗</span></a></h2>
-              <p class="workspace-home-description">I follow vLLM, SGLang and Strata. My labs trace an inference request from Ray Serve to the GPU.</p>
+              <p class="workspace-home-description">I trace inference requests from Ray Serve to the GPU and track vLLM, SGLang and Strata.</p>
             </div>
             <nav class="feature-links" aria-labelledby="cs-title">
               <a href="/computer-science/#vllm">vLLM</a>
@@ -186,7 +188,7 @@
           <header class="workspace-home" id="digital-biology-workspace">
             <div>
               <h2 id="workspace-title"><a href="/digital-biology/" class="workspace-home-cta">Digital Biology<span aria-hidden="true">↗</span></a></h2>
-              <p class="workspace-home-description">I look at the clinical evidence behind biotech deals and share code for protein design and cardiac mapping.</p>
+              <p class="workspace-home-description">I read the clinical evidence behind biotech deals and share code for protein design and cardiac mapping.</p>
             </div>
             <nav class="feature-links" aria-labelledby="workspace-title">
               <a href="/digital-biology/#weekly">Technology</a>
@@ -347,8 +349,28 @@
         <div class="section-content">
           <div class="research-feature" id="protein-design">
             <h3>Protein structure and design</h3>
-            <p><a href="https://arxiv.org/html/2603.14806v1#S5.F6">Fold-CP</a> uses context parallelism to distribute a single structure prediction across GPUs. On four NVIDIA H100s, we modeled all 3,605 residues of a <a href="#paper-fold-cp">PI4KA complex</a> in one pass. Boltz-2 placed the EFR3A tail in a pocket between two other subunits. Fitting the complex in memory answers a computing question. The prediction alone cannot establish whether that contact forms in a cell.</p>
-            <p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13596280/#F3">Proteína-Complexa</a> designs a protein’s <a href="#paper-proteina">sequence and structure</a> together. In a screen of 127 targets, the model and reward-guided search yielded at least one specific binder for 92. The denominator counts targets. A success rate per design would require the number of designs tested. In a <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13596280/#F6">separate experiment</a>, one design distinguished type A₂ red blood cells from type B cells.</p>
+            <div class="finding">
+              <a class="finding-figure" href="assets/research/fold-cp.jpg?v=69dc2b06d1f1" aria-label="Fig. 6 · PI4KA · Enlarge the Fold-CP prediction">
+                <img src="assets/research/fold-cp-240.jpg?v=b60438793c65" srcset="assets/research/fold-cp-240.jpg?v=b60438793c65 240w, assets/research/fold-cp-360.jpg?v=ed69ae3c95a9 360w" sizes="(max-width: 600px) 112px, 136px" width="900" height="900" loading="lazy" decoding="async" alt="Predicted PI4KA protein complex with four color-coded components">
+                <span>Fig. 6 · PI4KA <span aria-hidden="true">↗</span></span>
+              </a>
+              <div>
+                <h4><a href="#paper-fold-cp">Fold-CP</a> · One complex across four GPUs</h4>
+                <p>We split the work across four NVIDIA H100s to model all 3,605 residues of a PI4KA complex in one pass. <a href="https://arxiv.org/html/2603.14806v1#S5.F6">Boltz-2 placed the EFR3A tail</a> in a pocket between two other subunits. Whether that contact forms in a cell remains an open question.</p>
+                <a class="field-link" href="research/context-memory/">See how memory grows with sequence length →</a>
+              </div>
+            </div>
+            <div class="finding">
+              <a class="finding-figure" href="assets/research/biomolecular-interactions.jpg?v=57ea652f5878" aria-label="Fig. 2f · Crop · Enlarge the crystal structure and design">
+                <img src="assets/research/biomolecular-interactions-240.jpg" srcset="assets/research/biomolecular-interactions-240.jpg 240w, assets/research/biomolecular-interactions-360.jpg 360w" sizes="(max-width: 600px) 112px, 136px" width="1152" height="573" loading="lazy" decoding="async" alt="Two views of a crystal structure in purple overlaid with its computational design in wheat">
+                <span>Fig. 2f · Crop <span aria-hidden="true">↗</span></span>
+              </a>
+              <div>
+                <h4><a href="#paper-proteina">Proteína-Complexa</a> · What did the screen count?</h4>
+                <p>The model designs sequence and structure together. With reward-guided search, it yielded a specific binder for <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13596280/#F3">92 of 127 targets</a>. A target could have several designs. To calculate a hit rate per design, we’d need the number tested.</p>
+                <p>In a <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13596280/#F6">separate experiment</a>, one design distinguished type A₂ red blood cells from type B cells.</p>
+              </div>
+            </div>
           </div>
           <div class="research-feature" id="imaging-ai">
             <h3>AI in medical imaging</h3>
@@ -359,7 +381,13 @@
             <h3>What medical technology can reveal</h3>
             <p>In <a href="research/imaging-notes/#match">MATCH</a>, which I helped coordinate, three aligned MRI contrasts let us examine the same spot in a carotid plaque. Noncontrast MRI revealed an open channel in <a href="research/imaging-notes/#qiss">leg arteries</a> where calcium obscured it on CT. In <a href="research/imaging-notes/#atrial-fibrillation">atrial fibrillation</a>, scan timing alone shifted mean myocardial T1 by 42 milliseconds.</p>
             <p>Patients with <a href="research/imaging-notes/#extracellular-volume">diabetes</a> had a higher average myocardial extracellular volume fraction than controls, even without visible focal lesions. In <a href="research/imaging-notes/#amyloidosis">light-chain amyloidosis</a>, less circumferential shortening of the left ventricle was associated with higher mortality.</p>
-            <p>What can a scan leave unresolved? In an early <a href="research/imaging-notes/#pneumomediastinum">COVID-19 case</a>, CT showed air between the lungs but couldn’t tell us when the leak began. Five of six <a href="research/imaging-notes/#pulmonary-artery-sarcoma">pulmonary artery sarcomas</a> enhanced on MRI. None of the five chronic clots did. By that measure alone, the sixth tumor looked like a clot.</p>
+            <p>What can a scan leave unresolved? In an early <a href="research/imaging-notes/#pneumomediastinum">COVID-19 case</a>, CT showed air between the lungs but couldn’t tell us when the leak began. In another study, a tumor and a clot could look alike on contrast MRI.</p>
+            <figure class="scan-count">
+              <figcaption>Which lesions showed enhancement?</figcaption>
+              <div><span>Sarcomas</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class="empty"></i></span><b>5 of 6</b></div>
+              <div><span>Chronic clots</span><span class="dots" aria-hidden="true"><i class="empty"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i></span><b>0 of 5</b></div>
+              <p>Each circle represents one patient. Surgery or biopsy confirmed the diagnosis. <a href="research/imaging-notes/#pulmonary-artery-sarcoma">One sarcoma showed no enhancement</a>, just like all five clots.</p>
+            </figure>
             <p class="story-links"><a href="research/imaging-notes/">Read the notes on my ten most-cited papers <span aria-hidden="true">→</span></a></p>
           </div>
           <p class="section-intro" id="papers" tabindex="-1">I coauthored these papers. The first two images come from the preprints. The clinical illustrations are AI-generated.</p>
@@ -432,6 +460,19 @@
           <h2 id="writing-heading">Writing &amp; exploration</h2>
         </div>
         <div class="section-content">
+          <article class="story" id="context-memory">
+            <div class="story-summary">
+              <div class="story-image tile-cover" aria-hidden="true">
+                <span><b>KV cache</b><i></i>512 MiB</span>
+                <span><b>Pair tensor</b><i></i>4 GiB</span>
+              </div>
+              <div>
+                <p class="eyebrow">Computing &amp; biology · <time datetime="2026-12-23">December 2026</time></p>
+                <h3><a class="story-entry" href="research/context-memory/">What does one more token cost? <span class="arrow" aria-hidden="true">→</span></a></h3>
+                <p>At 4,096 tokens, the pair tensor in my example takes eight times the space of a language model’s KV cache. The next token costs about sixteen times as much. Change the length to see why.</p>
+              </div>
+            </div>
+          </article>
           <article class="story" id="luv-sic">
             <div class="story-summary">
               <picture class="story-image">
@@ -491,8 +532,8 @@
           <figure class="gallery-feature" id="days-off">
             <figcaption>
               <strong id="days-off-title">A Little Duo of Our Own</strong>
-              <p>On my days off, I’ve been trying new places to eat and watching a documentary featuring Wang Yibo. A moving episode of <em>HOPICO</em> about musical duos got me listening to more JS during the day.</p>
-              <p>At home, my daughter and I have been practicing “Five Little Monkeys Jumping on the Bed” for her English competition. I love having that time with her.</p>
+              <p>On my days off, I’ve been trying new places to eat and watching a documentary about Wang Yibo. An episode of <em>HOPICO</em> about musical duos moved me. I’ve been putting on JS during the day ever since.</p>
+              <p>At home, my daughter and I are a duo, too. We’re practicing “Five Little Monkeys Jumping on the Bed” for her English competition. I love that time with her.</p>
             </figcaption>
             <div class="photo-strip">
               <div>
@@ -546,7 +587,7 @@
           <figure class="gallery-feature gallery-recordings" id="a-few-songs-i-sang">
             <figcaption>
               <strong>A Few Songs I Sang</strong>
-              <p>Two selections from my recordings, with newly remastered vocals.</p>
+              <p>Two sets of my recordings with remastered vocals.</p>
             </figcaption>
             <div class="recording-pair">
               <div>
@@ -558,6 +599,11 @@
                   <a href="assets/gallery/a-few-songs-i-sang.mp4?v=74242aa3674b">Watch the first selection</a>
                 </video>
                 <p><span>Three songs</span> <span class="recording-info"><time datetime="PT2M47S">2:47</time> <a class="original-video" href="assets/gallery/a-few-songs-i-sang.mp4?v=74242aa3674b" aria-label="Watch three songs in 1080p">1080p</a></span></p>
+                <div class="song-picker" hidden>
+                  <select aria-label="Choose a song from the three-song set" lang="zh"><option value="0.000">0:00 · 站在你这边</option><option value="59.033">0:59 · HOW ARE YOU</option><option value="113.133">1:53 · 爱上未来的你</option></select>
+                  <button type="button" aria-label="Play the selected song in the three-song set">Play</button>
+                  <span role="status"></span>
+                </div>
               </div>
               <div>
                 <video controls playsinline preload="none" loading="lazy" data-poster="assets/gallery/a-few-songs-i-sang-more-poster.webp?v=a373a461a0ca" width="1920" height="1080" aria-label="Seven-song selection of vocal recordings" data-gallery-recording>
@@ -568,6 +614,11 @@
                   <a href="assets/gallery/a-few-songs-i-sang-more.mp4?v=698491388193">Watch the second selection</a>
                 </video>
                 <p><span>Seven songs · Original music videos</span> <span class="recording-info"><time datetime="PT4M58S">4:58</time> <a class="original-video" href="assets/gallery/a-few-songs-i-sang-more.mp4?v=698491388193" aria-label="Watch seven songs in 1080p">1080p</a></span></p>
+                <div class="song-picker" hidden>
+                  <select aria-label="Choose a song from the seven-song set" lang="zh"><option value="0.000">0:00 · 我真的受伤了</option><option value="38.933">0:38 · 圣诞结</option><option value="87.233">1:27 · 时光机</option><option value="132.567">2:12 · 小宇</option><option value="174.867">2:54 · 独家记忆</option><option value="219.933">3:39 · 咖啡</option><option value="258.900">4:18 · 知足</option></select>
+                  <button type="button" aria-label="Play the selected song in the seven-song set">Play</button>
+                  <span role="status"></span>
+                </div>
               </div>
             </div>
           </figure>
@@ -670,17 +721,25 @@
           </nav>
           <div class="about-topic" id="family">
             <h3>Family</h3>
-            <p>My parents are both structural engineers who design buildings. I learned to notice space and form by leafing through their architecture magazines. They encouraged me to learn the accordion, play table tennis and basketball, and study math, physics, and English. I’m grateful they made room for all of it.</p>
-            <p>My wife and I like to take our time when we travel, especially when there’s local food to try. We both love Hunan chilies and live concerts. She works in securities, has a quick mind, and is good with her hands. She helps me pick out clothes and experiments with furniture and plants at home. I’m grateful for the way she looks after me.</p>
-            <p>Our daughter is in her first year of preschool. She loves <i>Barbapapa</i> and <i>Bluey</i>, has tried ballet, and is learning to play basketball. On weekends she often takes her bike or kick scooter along. She’s picked up a little English and has vivid memories of Suzhou, Shanghai, and Hong Kong Disneyland.</p>
-            <p>After preschool she comes looking for me to play. Blocks and LEGO are favorites. When she loses her temper with me, I remind myself she’s still learning to handle those feelings. I want to give her time to build things, develop an ear for music, and learn to care for the places around her.</p>
+            <p>My parents are both structural engineers. I grew up leafing through their architecture magazines, learning to notice how a room takes shape. They made time for accordion lessons, table tennis and basketball alongside math, physics and English.</p>
+            <p>My wife and I <a href="https://tianjingsteve123.github.io/kilauea/en/">travel slowly</a>, especially when there’s local food to try. We share a love of Hunan chilies and live concerts. She works in securities and has an eye for how things fit together, from the clothes she helps me choose to the furniture and plants at home.</p>
+            <p>My daughter comes looking for me after preschool, usually to build something with blocks or LEGO. Lately we’ve been practicing <a href="#days-off">“Five Little Monkeys”</a> for her English competition. On weekends she sometimes turns the crank on my coffee grinder.</p>
+            <p>She loves <i>Barbapapa</i> and <i>Bluey</i>, has tried ballet, and takes her bike or scooter along on weekends. She has vivid memories of Suzhou, Shanghai and Hong Kong Disneyland. When she loses her temper with me, I try to give her time. She’s learning to handle those feelings, too.</p>
           </div>
-          <figure class="about-gallery">
-            <picture><source type="image/avif" srcset="assets/about/coffee-tennis-285.avif 285w, assets/about/coffee-tennis.avif 570w" sizes="auto, (max-width: 470px) 30vw, 265px"><img src="assets/about/coffee-tennis.jpg" width="570" height="378" alt="Illustrated still life of a coffee cup, tennis racquet, and ball" loading="lazy" decoding="async"></picture>
-            <picture><source type="image/avif" srcset="assets/about/markets-history-285.avif 285w, assets/about/markets-history.avif 570w" sizes="auto, (max-width: 470px) 30vw, 265px"><img src="assets/about/markets-history.jpg" width="570" height="378" alt="Illustrated still life of history books and a market chart" loading="lazy" decoding="async"></picture>
-            <picture><source type="image/avif" srcset="assets/about/drug-discovery-285.avif 285w, assets/about/drug-discovery.avif 570w" sizes="auto, (max-width: 470px) 30vw, 265px"><img src="assets/about/drug-discovery.jpg" width="570" height="378" alt="Illustration of molecular modeling for drug discovery" loading="lazy" decoding="async"></picture>
-            <figcaption>Illustrations</figcaption>
-          </figure>
+          <nav class="about-gallery" aria-label="Photos and stories from my weekends">
+            <a href="coffee/"><picture>
+              <source type="image/avif" srcset="coffee/coffee-setup-480.avif?v=96cb18b6dcfa">
+              <img src="coffee/coffee-setup-640.jpg?v=0daca2157655" width="640" height="480" alt="My pour-over equipment" loading="lazy" decoding="async">
+            </picture>Pour-over</a>
+            <a href="#tennis"><picture>
+              <source type="image/avif" srcset="assets/gallery/tennis-practice-480.avif?v=4434d09e6879">
+              <img src="assets/gallery/tennis-practice-480.jpg" width="480" height="360" alt="Purple tennis courts under the evening sky" loading="lazy" decoding="async">
+            </picture>On court</a>
+            <a href="#liede"><picture>
+              <source type="image/avif" srcset="assets/gallery/liede-cafe-exterior-320.avif 320w, assets/gallery/liede-cafe-exterior-560.avif 560w" sizes="auto, 250px">
+              <img src="assets/gallery/liede-cafe-exterior-560.jpg" width="560" height="315" alt="Tables beneath the trees at Yu Xiaoka" loading="lazy" decoding="async">
+            </picture>Liede café</a>
+          </nav>
           <div class="about-topic about-topic-illustrated" id="sport-and-music">
             <h3>Sport and music</h3>
             <p>I played point guard and still get in a game now and then. I followed Chris Webber and Peja Stojaković’s Kings, then Steve Nash’s Suns and Stephen Curry’s Warriors. Nash is still my favorite. These days I watch Victor Wembanyama’s Spurs and the new-look Philadelphia 76ers. In football, my favorite is Dennis Bergkamp, the Dutch forward I remember from the 1990s.</p>
@@ -689,8 +748,8 @@
               <img class="about-topic-image" src="assets/about/sport-music.jpg" width="570" height="378" alt="Illustration of a basketball and headphones on a sunlit court" loading="lazy" decoding="async">
             </picture>
             <div>
-              <p>A severe asthma attack landed me in the hospital in March 2025. I quit smoking, started exercising regularly, and lost more than five kilos in just over a year. I feel much better day to day. A Tencent Sports subscription got me watching Formula 1 and tennis. Tennis is now the sport I play most, and my wife and I are learning together.</p>
-              <p>I have a soft spot for Taiwanese pop, especially the early albums by Nan Quan Mama, F.I.R., and Shin Band. I listen to Jay Chou and Eason Chan, along with Pets Tseng, Chang Chen-yue, TANK, Chen Jinglin, and puppiebelly. I enjoy orchestral music too.</p>
+              <p>A severe asthma attack landed me in the hospital in March 2025. I quit smoking, started exercising regularly, and lost more than five kilos in just over a year. I feel much better day to day. A Tencent Sports subscription got me watching Formula 1 and tennis. My wife and I are learning together, and tennis is now the sport I play most.</p>
+              <p>I have a soft spot for Taiwanese pop, especially the early albums by Nan Quan Mama, F.I.R., and Shin Band. I listen to Jay Chou and Eason Chan, along with Pets Tseng, Chang Chen-yue, TANK, Chen Jinglin, and puppiebelly. I enjoy orchestral music too. I’ve put <a href="#a-few-songs-i-sang">some of my own recordings</a> in the gallery.</p>
               <p>To unwind, I put on Tatsuro Yamashita’s city pop or the jazz-inflected hip-hop of Nujabes. For this page I chose “<a href="luv-sic/en/">Luv(sic.) pt3</a>,” his collaboration with Shing02.</p>
             </div>
           </div>
@@ -703,7 +762,7 @@
             </picture>
             <div>
               <p id="early-projects">I got into machine learning by building a brain-computer interface for my undergraduate capstone at Northeastern University in China. At Northwestern University, classmates volunteered for my graduate MRI project. Scanning them and reconstructing the images showed me how much I enjoyed bringing engineering into medicine. I’m grateful to both schools for those opportunities.</p>
-              <p>I drew on both projects in 2018 when I left healthcare investing to work full-time on AI for medical imaging.</p>
+              <p>In 2018 I left healthcare investing to work full-time on <a href="research/imaging-notes/">AI for medical imaging</a>. I drew on both projects.</p>
               <p>Over the past year or two, I’ve taken up vibe coding at home. With Codex and Claude Code, I build small agents to track news I care about, find reading material for whatever I’m studying, and tell me when concert tickets go on sale.</p>
             </div>
           </div>
@@ -714,7 +773,7 @@
               <source type="image/avif" srcset="assets/about/digital-biology-workbench.avif">
               <img class="about-topic-image" src="assets/about/digital-biology-workbench.jpg" width="720" height="480" alt="Illustrated lab workbench with a protein model on a monitor and an automated liquid-handling robot" loading="lazy" decoding="async">
             </picture>
-            <p>I spent much of those five years working on <a href="#protein-design">protein structure prediction, de novo design</a>, and molecular dynamics simulations. I also collaborated with some of China’s most promising techbio companies on research and engineering for AI-driven drug discovery. Many of those teams now influence the field well beyond China.</p>
+            <p>I spent much of those five years working on <a href="#protein-design">protein structure prediction, de novo design</a>, and <a href="#cupotential">molecular dynamics simulations</a>. I also worked with techbio teams in China on the research and engineering behind AI drug discovery.</p>
             <p>Digital biology excites me more than any other field in healthcare. Generative AI could change which drug programs we pursue as well as how quickly they advance. Researchers have long relied on experience and experimental evidence to make those choices. I think AI agents could help them weigh the evidence, identify new targets, explore treatments, and decide what to test in animal studies and clinical trials. Since the second half of 2026, that prospect has guided my work in global developer relations for digital biology at NVIDIA.</p>
             <p>Over the next five to ten years, I want to work with researchers and engineers to build tools others can try, publish our findings, and bring more developers into digital biology.</p>
             <ul class="about-directions">
@@ -728,7 +787,7 @@
     </main>
 
     <footer class="site-footer">
-      <p>Tianjing Zhang</p>
+      <p>Tianjing Zhang · <a href="/feed.xml" type="application/rss+xml" aria-label="RSS feed for notes and briefings">RSS</a></p>
       <p><a href="https://www.linkedin.com/in/tianjing-z-steve/">Connect on LinkedIn <span aria-hidden="true">↗</span></a></p>
       <p><a href="#top">Back to top <span aria-hidden="true">↑</span></a></p>
       <p class="site-visits">

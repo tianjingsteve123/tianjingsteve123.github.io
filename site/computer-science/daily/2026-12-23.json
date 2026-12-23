@@ -209,7 +209,7 @@
     },
     {
       "project": "Hugging Face",
-      "note": "Mistral 5 Nano Preview held first place. Since December 22, Muse Glimmer 1.5 30B has climbed to second, trading places with DeepSeek-V4.1-Flash-1214. Qwen4-35B-A3B stayed fourth. Nemotron-Labs Cascade-3-30B-A3B took fifth as Mistral 5 Flash Preview slipped to sixth. Trending measures popularity.",
+      "note": "Mistral 5 Nano Preview held the lead. Muse Glimmer and DeepSeek traded places since December 22. Cascade entered the top five as Mistral 5 Flash Preview slipped to sixth. These ranks reflect popularity.",
       "trending": {
         "observedAt": "2026-12-23T13:21:44+08:00",
         "models": [
@@ -228,7 +228,7 @@
           "status": "Open weights · NVIDIA evaluation",
           "title": "A second pass helps NVIDIA’s Dory2.0 solve more coding tasks",
           "body": "NVIDIA announced Nemotron-Labs Dory2.0 4B on December 22. For each token, the model can run the same 24-layer block one to four times. Unlike Dory1.0, it learns how much to revise at each pass. During post-training, deeper runs teach shallower ones. NVIDIA offers BF16, NVFP4 and GGUF weights under OpenMDW 1.1.",
-          "implication": "Most of the gain on SWE-bench Verified came on the second pass. NVIDIA estimates that two passes reduced generation cost per solved task on 10 of 13 benchmarks compared with one pass. Four passes beat the one-pass cost on just six.",
+          "implication": "The second pass added 14.4 percentage points. The next two together added 4.0. At these solve rates, two passes break even on cost per solved task if the average cost per attempt rises by 30.6% (61.5 ÷ 47.1 − 1). Actual costs depend on token counts and serving prices. Across 13 benchmarks, NVIDIA estimates that two passes beat one on cost per solve in ten cases and four passes did so in six.",
           "chart": {
             "label": "SWE-bench Verified · share of tasks solved",
             "unit": "%",

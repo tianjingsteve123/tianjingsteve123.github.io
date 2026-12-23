@@ -189,23 +189,24 @@ def doc(title, desc, canonical, body, section="weekly"):
         if canonical == biology_deals.BASE:
             css.append("deal-essays.css")
     elif section == "weekly":
-        css = [*css, "technology-watch.css"]
+        css = [*css, "technology-watch.css", "briefing.css"]
         js = [*js, "technology-watch.js"]
     if section == "deals":
         css = [*css, "deals-language.css"]
         js = [*js, "deals-language.js"]
     assets = "\n".join([f'<link rel="stylesheet" href="{BASE}{name}?v={stamp(SITE/name)}">' for name in css]
                        + [f'<script defer src="{BASE}{name}?v={stamp(SITE/name)}"></script>' for name in js])
-    if canonical in (BASE, BASE+"courses/"):
+    if section == "courses":
         assets += "\n" + gallery_styles()
     footer = '' if section == "weekly" else '<footer class="foot"><a href="/">← Tianjing Zhang</a><a href="#home">Back to top ↑</a></footer>'
-    image = ROOT/("site/assets/demos/digital-biology-illustrated-course.png" if canonical == BASE
+    image = ROOT/("site/assets/demos/digital-biology-illustrated-course.png" if section == "courses"
                   else "site/assets/demos/digital-biology-course-desktop.png")
-    image_alt = "The illustrated Digital Biology course: molecular recognition, signaling and research decisions" if canonical == BASE else "Desktop edition of Digital Biology Weekly"
+    image_alt = "The illustrated Digital Biology course: molecular recognition, signaling and research decisions" if section == "courses" else "Desktop edition of Digital Biology Weekly"
     page = f'''<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#153d36">
 <title>{e(title)} · Tianjing Zhang</title><meta name="description" content="{e(desc)}">
+<link rel="alternate" type="application/rss+xml" title="Tianjing Zhang · Notes and briefings" href="/feed.xml">
 <link rel="canonical" href="{ORIGIN}{canonical}"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website"><meta property="og:locale" content="en_US">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{ORIGIN}{canonical}">
@@ -236,17 +237,46 @@ def network():
 <circle cx="207" cy="116" r="8"/><circle cx="101" cy="172" r="10"/></g></svg>'''
 
 
-def column(key, lead, rows):
+def comparison(lead, metrics):
+    """Use the homepage comparison only if both denominators match this edition."""
+    chart = lead.get("homepage_ratios")
+    if not chart or len(chart["rows"]) != 2:
+        return ""
+    data = {item["id"]: item for item in metrics}
+    rows = []
+    units = set()
+    for ident, label_text in chart["rows"].items():
+        item = data.get(ident)
+        if not item or len(item["series"]) != 2 or [p["label"] for p in item["series"]] != chart["series"]:
+            return ""
+        baseline, measured = [p["value"] for p in item["series"]]
+        if baseline <= 0 or measured <= 0:
+            return ""
+        ratio = f"{measured / baseline:.2f}×"
+        if ratio not in item["title"] or ratio not in lead["title"] + lead["summary"]:
+            return ""
+        units.add(item["unit"])
+        rows.append(f'<a href="#tw-metric-{e(ident)}"><span>{e(label_text)}</span>'
+                    f'<span>{measured} ÷ {baseline} ≈</span><strong>{ratio}</strong></a>')
+    if len(units) != 1:
+        return ""
+    first, second = map(e, chart["series"])
+    return (f'<div class="lead-comparison"><span>{second} ÷ {first} · {e(units.pop())}</span>'
+            + "".join(rows) + '</div>')
+
+
+def column(key, lead, rows, metrics):
     refs = []
     for ref in lead["references"]:
         day = date.fromisoformat(ref["date"])
         refs.append(link(ref["url"], f'{ref["label"]} · {day.strftime("%b")} {day.day}'))
     stories = "\n".join(story(row) for row in rows)
+    ratios = comparison(lead, metrics)
     return f'''<section class="track" id="{key}" aria-labelledby="{key}-title">
 <article class="story highlight">
-<header class="cover">{network() if key == "aidd" else ""}
+<header class="cover">{network() if key == "aidd" and not ratios else ""}
 <h2 id="{key}-title">{TRACKS[key]}</h2>
-<h3>{e(lead["title"])}</h3></header>
+<h3>{e(lead["title"])}</h3>{ratios}</header>
 <p>{e(lead["summary"])}</p>
 <p class="takeaway">{e(lead["takeaway"])}</p>
 <div class="refs" role="group" aria-label="References">{" ".join(refs)}</div>
@@ -254,18 +284,17 @@ def column(key, lead, rows):
 <div class="more">{stories}</div></section>'''
 
 
-def course_gallery(home):
-    """Use the same three course entries on the landing page and in the catalog."""
+def course_gallery():
     chapter_urls = {row["slug"]: row["url"] for row in read(DATA/"illustrated-course.json")["chapters"]}
     atlas_image = (f'<img src="{BASE}atlas-preview.svg?v={stamp(SITE/"atlas-preview.svg")}" '
                    'width="440" height="342" data-figure="central-dogma" '
                    'alt="Ubiquitin, PDB 1UBQ. The alpha carbons of Phe4 and Thr66 are 4.52 angstroms apart.">')
     cards = [
-        ("molecular-atlas" if home else "central-dogma-reference", ATLAS,
+        ("central-dogma-reference", ATLAS,
          "Molecular atlas", "From DNA", "to drug action",
-         "Trace the path from DNA to RNA to protein. Change a codon, explore a folded protein in 3D and see how drugs act on cells.",
-         atlas_image, "#structure/4-66" if home else "#benchmarks/openbench",
-         "Rotate ubiquitin in 3D" if home else "Compare model benchmarks",
+         f'Trace the path from DNA to RNA to protein. Rotate a protein in 3D or <a href="{ATLAS}#benchmarks/openbench">compare model benchmarks</a>.',
+         atlas_image, "#structure/4-66",
+         "Rotate ubiquitin in 3D",
          "#network/protein", "View network"),
         ("receptor-ligand", chapter_urls["receptor-ligand"],
          "Receptor biology", "Receptor–ligand", "interactions",
@@ -278,28 +307,19 @@ def course_gallery(home):
          chapter_image("techbio-economics"), "#interactive-lab", "Explore the research budget model",
          "#interactive-lab", "Budget model"),
     ]
-    heading, level = ("h1", "h2") if home else ("h2", "h3")
     articles = []
     for ident, url, topic, line1, line2, description, image, image_dest, image_label, dest, label_text in cards:
         articles.append(f'''<article id="{ident}" aria-labelledby="{ident}-title">
 <a class="course-art" href="{url}{image_dest}" aria-label="{e(image_label)}">{image}</a>
 <p class="course-kicker">{e(topic)}</p>
-<{level} class="course-title" id="{ident}-title"><a href="{url}">{e(line1)} <br>{e(line2)}</a></{level}>
-<p class="course-description">{e(description)}</p>
+<h3 class="course-title" id="{ident}-title"><a href="{url}">{e(line1)} <br>{e(line2)}</a></h3>
+<p class="course-description">{description}</p>
 <div class="course-links"><a class="btn" href="{url}">Open course <span aria-hidden="true">→</span><span class="sr-only"> {e(line1)} {e(line2)}</span></a>
 <a class="secondary" href="{url}{dest}">{e(label_text)} <span aria-hidden="true">↗</span></a></div>
 </article>''')
-    title = "Interactive courses" if home else "Illustrated foundations"
-    return (f'<section class="course-gallery" aria-labelledby="course-gallery-title">'
-            f'<{heading} id="course-gallery-title">{title}</{heading}>'
+    return ('<section class="course-gallery" aria-labelledby="course-gallery-title">'
+            '<h2 id="course-gallery-title">Illustrated foundations</h2>'
             '<div class="course-trio">' + "\n".join(articles) + '</div></section>')
-
-
-def illustrated_feature():
-    return course_gallery(True) + f'''
-<div class="learning-connections"><a href="{BASE}courses/">Today’s focused lesson <span aria-hidden="true">→</span></a>
-<a href="{BASE}deals/">Apply the course to daily BD &amp; VC deals <span aria-hidden="true">→</span></a>
-<a href="#weekly">Read the technology briefing <span aria-hidden="true">↓</span></a></div>'''
 
 
 def render_issue(issue, current, previous=None):
@@ -311,33 +331,27 @@ def render_issue(issue, current, previous=None):
         interval = f"{label(issue['coverage_from'], first.year != last.year)} – {label(issue['through'])}"
     title = "Digital Biology · Technology"
     beats = [key for key in ("aidd",) if issue["items"][key]]
-    columns = "\n".join(column(key, issue["highlights"][key], issue["items"][key]) for key in beats)
-    short = {"aidd": "AI discovery", "pipeline": "Pipelines", "investment": "Investment"}
-    jumps = "".join(f'<a href="#{key}"><span aria-hidden="true">{n:02d}</span>{short[key]}</a>'
-                    for n,key in enumerate(beats,1))
-    jump_nav = f'<nav class="jump" aria-label="Weekly topics">{jumps}<a class="jump-top" href="#home" aria-label="Back to top"><span>Top</span>↑</a></nav>' if len(beats)>1 else ""
+    columns = "\n".join(column(key, issue["highlights"][key], issue["items"][key], issue.get("technical_metrics", [])) for key in beats)
     permalink = BASE+"weeks/"+week+"/"
     older = (f'<a class="older" href="{BASE}weeks/{previous["week"]}/">Previous week · {label(previous["week"])}</a>'
              if previous else "")
     date_text = (f'<a class="date" href="{permalink}" rel="bookmark" aria-label="Permanent link for {interval}">{interval}</a>'
                  if current else f'<span class="date">{interval}</span>')
-    heading = "h2" if current else "h1"
     tracker = technology_watch.render(read(DATA / "technology-watchlist.json")) if current else ""
     metrics = technology_watch.render_metrics(issue.get("technical_metrics", [])) if issue.get("technical_metrics") else ""
-    evidence_link = '<a href="#technology-evidence">Evidence in numbers</a>' if metrics else ''
-    background = ('<section class="technology-background" aria-labelledby="background-title"><h2 id="background-title">Earlier evidence revisited</h2><p class="weekly-market-link">Original dates are retained; these are background findings, not new announcements in this issue.</p>' + ''.join(story(row) for row in issue.get("prior_background", [])) + '</section>') if issue.get("prior_background") else ''
+    evidence_link = '<a href="#technology-evidence">Measurements</a>' if metrics else ''
+    background = ('<section class="technology-background" aria-labelledby="background-title"><h2 id="background-title">Earlier evidence revisited</h2><p class="weekly-market-link">These earlier findings provide context for this week’s reports.</p>' + ''.join(story(row) for row in issue.get("prior_background", [])) + '</section>') if issue.get("prior_background") else ''
     technical_dek = issue.get("technology_dek", issue["highlights"].get("aidd", {}).get("summary", "Technical research and reproducibility updates."))
     archive_context = BASE + "deals/context/" + week + "/"
-    context_link = (archive_context if (DATA / "market-context" / (week + ".json")).exists() else BASE + "deals/")
-    body = f'''{illustrated_feature() if current else ""}<div id="weekly">
+    context_link = (f'<a href="{archive_context}">Market context →</a>'
+                    if not current and (DATA / "market-context" / (week + ".json")).exists() else "")
+    body = f'''<div id="weekly">
 <header class="edition">
-<div>{date_text}<{heading}>Technology</{heading}><p class="weekly-cadence">Daily research briefing · Archived by week</p></div>
+<div>{date_text}<h1>Technology</h1></div>
 <p class="dek">{e(technical_dek)}</p></header>
-<p class="weekly-market-link">Clinical and capital research now lives in <a href="{context_link}">Deals →</a></p>
-<nav class="weekly-sections" aria-label="Technology briefing">{evidence_link}<a href="#aidd">Research notes</a><a href="{'' if current else BASE}#technology-watch">Research watch</a></nav>
-{metrics}
-{jump_nav}
+<nav class="weekly-sections" aria-label="Technology briefing"><a href="#aidd">Reports</a>{evidence_link}<a href="{'' if current else BASE}#technology-watch">Research watch</a>{context_link}</nav>
 <div class="tracks" id="sources">{columns}</div>
+{metrics}
 {background}
 {tracker}
 {older}</div>
@@ -345,31 +359,32 @@ def render_issue(issue, current, previous=None):
 <form method="dialog"><label id="search-title" for="query">Search this issue</label><button aria-label="Close search">×</button></form>
 <input type="search" id="query" autocomplete="off" autofocus>
 <p role="status"></p><div class="matches"></div></dialog>'''
-    return doc("Digital Biology · Illustrated course, research and deals" if current else f'{title} · {label(week)}',
-               'Interactive courses and a daily-updated technology briefing on structure prediction, protein design, simulation, scientific agents, antibody developability and laboratory automation.' if current else technical_dek,
-               BASE if current else permalink,body)
+    return doc(title if current else f'{title} · {label(week)}',
+               technical_dek, BASE if current else permalink, body)
 
 
 def courses():
+    previews = {name: f"/assets/demos/{name}-poster-preview.webp?v={stamp(ROOT / 'site/assets/demos' / (name + '-poster-preview.webp'))}"
+                for name in ("cupotential", "rfd4")}
     body = f'''<div id="courses"><header class="course-heading">
-<div><h1>Digital Biology Open Course</h1><p>Created by Tianjing Zhang</p></div>
+<div><h1>Digital Biology Open Course</h1><p>By Tianjing Zhang</p></div>
 <a class="btn" href="{BASE}course/">Browse all lessons →</a></header>
+{course_gallery()}
 <div id="current-course"></div>
-{course_gallery(False)}
 <section class="studies" id="research" aria-labelledby="workspace-heading" tabindex="-1">
 <h2 id="workspace-heading">Computational studies</h2>
 <div class="study-list">
 <article><h3><a href="{BASE}rbfe/">OpenMM × cuPotential</a></h3>
 <p>Can cuPotential speed up relative binding free energy calculations at matched accuracy and convergence? Synthetic CPU checks passed. GPU validation is pending.</p>
-<a href="/demos/cupotential/?lang=en&amp;mode=workbench&amp;autoplay=0"><img src="/assets/demos/cupotential-poster-preview.jpg" alt="" loading="lazy" width="960" height="600">Compare synthetic results →</a></article>
+<a href="/demos/cupotential/?lang=en&amp;mode=workbench&amp;autoplay=0"><img src="{previews["cupotential"]}" alt="" loading="lazy" width="960" height="600">Compare synthetic results →</a></article>
 <article><h3><a href="{BASE}workspace/#rfd4">RFD4-Proteina</a></h3>
 <p>The official 435M-parameter model completed 10 runs on a single 16 GB laptop GPU. The replay shows six designs from a smaller model.</p>
-<a href="/demos/rfd4/"><img src="/assets/demos/rfd4-poster-preview.jpg" alt="" loading="lazy" width="960" height="600">Replay the six designs →</a></article>
+<a href="/demos/rfd4/"><img src="{previews["rfd4"]}" alt="" loading="lazy" width="960" height="600">Replay the six designs →</a></article>
 </div></section>
 </div>
 <section class="reader" id="reader" hidden><p><a href="#home">← Courses &amp; studies</a></p><h1 tabindex="-1">Digital Biology course</h1><div id="lesson-panel"></div></section>'''
     return doc("Digital Biology courses and studies",
-               "Read the latest lesson and explore the RFD4-Proteina and OpenMM × cuPotential projects in the Digital Biology Workspace.",
+               "Choose a lesson from Tianjing Zhang’s course library, explore three illustrated courses or compare computational studies.",
                BASE+"courses/", body, section="courses")
 
 

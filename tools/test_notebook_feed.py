@@ -1,0 +1,35 @@
+"""Verify the subscription against the same public pages its readers receive."""
+from email.utils import parsedate_to_datetime
+from pathlib import Path
+import unittest
+import xml.etree.ElementTree as ET
+
+from notebook_feed import HOME, render_feed
+
+SITE = Path(__file__).resolve().parents[1] / "site"
+
+
+class FeedTests(unittest.TestCase):
+    def test_fresh_feed_with_unique_public_links(self):
+        body = render_feed(SITE)
+        self.assertEqual((SITE / 'feed.xml').read_text(encoding='utf-8'), body)
+        items = ET.fromstring(body).findall("channel/item")
+        self.assertEqual({item.findtext('category') for item in items},
+                         {'Notebook', 'Deals', 'Technology', 'Inference Daily'})
+        seen = set()
+        dates = []
+        for item in items:
+            link = item.findtext('link')
+            self.assertTrue(link.startswith(HOME))
+            self.assertEqual(link, item.findtext('guid'))
+            self.assertNotIn(link, seen)
+            seen.add(link)
+            self.assertTrue(item.findtext('title'))
+            self.assertTrue(item.findtext('description'))
+            dates.append(parsedate_to_datetime(item.findtext('pubDate')))
+            path, _, fragment = link[len(HOME):].partition('#')
+            self.assertTrue((SITE / path / 'index.html').is_file())
+            if fragment:
+                self.assertEqual(fragment, 'daily/' + str(dates[-1].date()))
+                self.assertTrue((SITE / path / (fragment + '.json')).is_file())
+        self.assertEqual(dates, sorted(dates, reverse=True))

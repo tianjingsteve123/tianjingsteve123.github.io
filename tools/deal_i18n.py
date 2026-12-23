@@ -8,12 +8,41 @@ ROOT = Path(__file__).resolve().parents[1]
 FOLDER = ROOT / 'editorial/digital-biology/deal-translations'
 
 
+# Use the retained, reviewed observation in both languages. An edited sentence
+# must be reviewed again before it can match a shorter presentation here.
+BINDING_NOTES = {
+    "The drug concentrates at sites of bone turnover. There is no antibody recognition site to map.":
+        ("The drug concentrates at sites of bone turnover.", "药物在骨转换活跃的部位富集。"),
+    "The drug acts directly on an enzyme. No antibody is involved.":
+        ("The drug acts directly on an enzyme.", "药物直接作用于酶。"),
+    "The drug acts at enzyme sites. No antibody is involved.":
+        ("The drug acts at enzyme sites.", "药物作用于酶位点。"),
+    "Each component acts on an enzyme. There is no antibody contact surface.":
+        ("Each component acts on an enzyme.", "两种组分分别作用于酶。"),
+    "This small molecule acts inside the receptor’s enzyme region. Antibody epitopes do not apply.":
+        ("This small molecule acts inside the receptor’s enzyme region.", "这款小分子作用于受体的酶活性区域。"),
+    "This local anesthetic acts on nerve channels. No antibody is involved.":
+        ("This local anesthetic acts on nerve channels.", "这种局麻药作用于神经离子通道。"),
+    "The filing gives no map of where PH033 contacts RAS. An antibody epitope is not the relevant measure here.":
+        ("The filing gives no map of where PH033 contacts RAS.", "公告没有说明 PH033 在哪里与 RAS 接触。"),
+    "An antibody epitope does not apply. The disclosures give no detailed binding-site data.":
+        ("The disclosures give no detailed binding-site data.", "披露材料未提供详细结合位点数据。"),
+    "An antibody epitope is inapplicable. Acoramidis binds TTR directly.":
+        ("Acoramidis binds TTR directly.", "Acoramidis 直接结合 TTR。"),
+    "The binding site is a region of RNA. Antibody epitopes do not apply here.":
+        ("The binding site is a region of RNA.", "结合位点是一段 RNA。"),
+    "Small molecules act at a receptor binding site. An antibody epitope is irrelevant here.":
+        ("Small molecules act at a receptor binding site.", "小分子作用于受体结合位点。"),
+}
+
+
 def normalize(text):
     return re.sub(r'\s+', ' ', text).strip()
 
 
 def catalog():
-    result, common = {}, {}
+    result = {"Binding site": "结合位点", **dict(BINDING_NOTES.values())}
+    common = {}
     for path in sorted(FOLDER.glob('*.json')):
         values = json.loads(path.read_text(encoding='utf-8'))
         if not isinstance(values, dict):

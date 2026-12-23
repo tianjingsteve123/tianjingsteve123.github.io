@@ -12,15 +12,18 @@
     const field = document.getElementById('query');
     const results = search.querySelector('.matches');
     const status = search.querySelector('[role="status"]');
-    const entries = Array.from(desk.querySelectorAll('.track .story'), story => ({
-      story, title: story.querySelector('h3').textContent,
-      topic: story.closest('.track').querySelector('h2').textContent
-    }));
+    const entries = Array.from(desk.querySelectorAll('.story, .tw-metric, [data-tw-object]'), story => {
+      const target = story.querySelector('h3, summary');
+      const title = (story.querySelector('.tw-object-name') || target).textContent;
+      const topic = story.closest('section')?.querySelector('h2')?.textContent ||
+        story.closest('[data-tw-lane]')?.querySelector('h3')?.textContent || 'Research watch';
+      const text = (topic + ' ' + story.textContent).normalize('NFKC').toLowerCase();
+      return {story, target, title, topic, text};
+    });
     function updateResults() {
-      const terms = field.value.trim().toLowerCase().split(/\s+/);
+      const terms = field.value.trim().normalize('NFKC').toLowerCase().split(/\s+/);
       results.replaceChildren();
-      for (const {story, title, topic} of entries) {
-        const text = (topic + ' ' + story.textContent).toLowerCase();
+      for (const {story, target, title, topic, text} of entries) {
         if (!terms.every(term => text.includes(term))) continue;
         const button = document.createElement('button');
         const caption = document.createElement('small');
@@ -28,8 +31,10 @@
         button.append(caption, title);
         button.addEventListener('click', () => {
           search.close();
-          const target = story.querySelector('h3');
-          target.tabIndex = -1;
+          if (story.matches('[data-tw-object]')) {
+            if (story.hidden) desk.querySelector('[data-tw-controls]')?.reset();
+            story.open = true;
+          } else target.tabIndex = -1;
           target.focus({preventScroll:true});
           target.scrollIntoView({block:'center'});
         });
@@ -49,7 +54,13 @@
     });
     field.addEventListener('input', updateResults);
     field.addEventListener('keydown', event => {
-      if (event.key !== 'Enter' || event.isComposing) return;
+      if (event.isComposing) return;
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        search.close();
+        return;
+      }
+      if (event.key !== 'Enter') return;
       event.preventDefault();
       results.firstElementChild?.click();
     });
@@ -70,6 +81,14 @@
     }
     if (['research', 'workspace', 'local-notes'].includes(hash) || /^lab(?:\/|$)/.test(hash)) {
       location.replace('/digital-biology/workspace/' + (hash === 'local-notes' ? '#local-notes' : ''));
+      return;
+    }
+    // The illustrated courses now live only in the course directory.
+    const course = hash.replace(/-title$/, '');
+    if (['course-gallery', 'molecular-atlas', 'receptor-ligand', 'techbio-economics'].includes(course)) {
+      const anchor = course === 'molecular-atlas' ? 'central-dogma-reference'
+        : course === 'course-gallery' ? 'course-gallery-title' : course;
+      location.replace('/digital-biology/courses/#' + anchor);
       return;
     }
     if (['current-course', 'courses'].includes(hash)) {
@@ -95,22 +114,4 @@
   window.addEventListener('hashchange', route);
   route();
 
-  // Mark the section currently being read without changing the URL on scroll.
-  const links = Array.from(desk.querySelectorAll('.jump a:not(.jump-top)'));
-  if (links.length) {
-    const sections = links.map(a => document.getElementById(a.hash.slice(1)));
-    function markTopic() {
-      const edge = Math.min(180, innerHeight * .32);
-      let index = 0;
-      sections.forEach((node, i) => { if (node.getBoundingClientRect().top <= edge) index = i; });
-      if (Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight) index = links.length-1;
-      links.forEach((a,i) => {
-        if (i === index) a.setAttribute('aria-current', 'location');
-        else a.removeAttribute('aria-current');
-      });
-    }
-    markTopic();
-    window.addEventListener('scroll', markTopic, {passive:true});
-    window.addEventListener('resize', markTopic);
-  }
 })();

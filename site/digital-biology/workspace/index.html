@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#153d36">
   <title>Digital Biology Workspace</title>
+  <link rel="alternate" type="application/rss+xml" title="Tianjing Zhang · Notes and briefings" href="/feed.xml">
   <meta name="description" content="Explore RFD4-Proteina, cuPotential × OpenMM and 3D cardiac mapping with interactive viewers, source code, run records and reproducibility checks.">
   <meta property="og:title" content="Digital Biology Workspace">
   <meta property="og:description" content="Explore protein design, molecular simulation and cardiac mapping. Check the source code and run records behind each project.">
@@ -47,6 +48,9 @@ a:hover { text-decoration-thickness: 2px }
 .skip:focus { top: .25rem }
 .mast { background: white; border-bottom: 1px solid var(--line) }
 main, .mastInner, footer { width: min(92%, 76rem); margin: auto }
+/* The route target spans the entire document. Mark the heading upon keyboard navigation. */
+main:focus-visible {outline:none}
+main:focus-visible h1 {text-decoration:underline;text-decoration-color:#bc6926;text-decoration-thickness:2px;text-underline-offset:.18em}
 main { min-height: 78vh; padding: clamp(1.6rem,3.2vw,3.3rem) 0 3.75rem; outline: none }
 .mastInner, .brand, nav, .rowflex, footer, .actions, .tags, .dtags, .toolbar, .filterbar,
 .topline, .dtop, .sectionhead, .project-item { display: flex; gap: .82rem; align-items: center }
@@ -330,6 +334,25 @@ details[open]>summary::after {content:"−"}
 #local-notes {margin-top:1.5rem;padding-block:.3rem}
 
 
+.reading {padding:clamp(.85rem,2vw,1.4rem);background:white;border:1px solid var(--line);border-radius:.8rem;margin:1rem 0;font-variant-numeric:tabular-nums}
+.reading figcaption {font-size:1.05rem;font-weight:600;line-height:1.4}
+.reading .rowflex {justify-content:space-between}
+.reading .linkbtn,.reading a {min-height:2.75rem;display:inline-flex;align-items:center}
+.reading .sample {display:grid;grid-template-columns:6rem minmax(0,1fr) 8.5rem;align-items:center;gap:.25rem 1rem;padding:.65rem 0;border-bottom:1px solid var(--line)}
+.sample .sub {display:block;font-weight:400}
+.sample .bars {display:grid;gap:.18rem}
+.sample .bars i {height:.54rem;background:linear-gradient(to right,var(--accent) var(--pct),#ebf2ef var(--pct));border-radius:2px}
+.sample .values {text-align:right;white-space:nowrap}
+.reading svg {display:block;width:100%;height:clamp(7rem,15vw,11rem);margin:.75rem 0 .25rem;background:#f2f6f5}
+.reading input[type=range] {width:100%;height:2.75rem;margin:0;accent-color:var(--accent);cursor:pointer}
+.reading output {font-size:1.2rem;color:var(--accent);font-weight:600}
+.study-report .tablewrap table {min-width:0;overflow-wrap:anywhere}
+@media(max-width:38rem){
+ .reading .sample {grid-template-columns:auto 1fr}
+ .sample .bars {grid-column:1/-1;grid-row:2}
+ .sample .values {font-size:.93rem}
+ .study-report :is(td,th) {padding:.65rem .35rem}
+}
 .project-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(1rem,1.6vw,1.45rem) }
 .project { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: .85rem; overflow: hidden; background: white }
 .project-copy { display: flex; flex: 1; flex-direction: column; padding: clamp(1rem,1.55vw,1.35rem) }
@@ -433,15 +456,15 @@ details[open]>summary::after {content:"−"}
             <div class="project-intro">
               <div class="discipline">Protein design</div>
               <h2><a href="/demos/rfd4/?embed=1&amp;autoplay=0">RFD4-Proteina</a></h2>
-              <p>Replay six designs from a small reference model trained on synthetic protein backbones. <span class="references">References · <a href="https://web.rfd4-proteina.org/" rel="noopener noreferrer" target="_blank">AtomWorks Studio ↗</a> · <a href="https://www.youtube.com/watch?v=pVfDxmH0awY" rel="noopener noreferrer" target="_blank">YouTube ↗</a></span></p>
+              <p>These six recorded designs come from a smaller model trained on synthetic backbones. <span class="references">References · <a href="https://web.rfd4-proteina.org/" rel="noopener noreferrer" target="_blank">AtomWorks Studio ↗</a> · <a href="https://www.youtube.com/watch?v=pVfDxmH0awY" rel="noopener noreferrer" target="_blank">YouTube ↗</a></span></p>
               <div class="project-links">
                 <a class="btn primary viewer" href="/demos/rfd4/?embed=1&amp;autoplay=0">Replay six designs</a>
                 <a class="linkbtn source" href="https://github.com/tianjingsteve123/digital-bio/tree/aee2d097e2df240fd4112a3235498a9184c1a62f/projects/26-rfd4-proteina" aria-label="RFD4-Proteina source code on GitHub">Code <span aria-hidden="true">↗</span></a>
               </div>
             </div>
             <div class="project-result">
-              <h3>435M model · 10 GPU runs</h3>
-              <p>All ten runs fit on one 16 GB laptop GPU. They test memory feasibility only.</p>
+              <h3>435M model · 10 of 10 runs completed</h3>
+              <p>On one 16 GB laptop GPU, 250-residue runs took 38–69 s including startup. The runs test memory feasibility.</p>
               <div class="project-links">
                 <a class="linkbtn evidence" href="#rfd4">Run records <span aria-hidden="true">→</span></a>
                 <a class="alternative" href="/demos/rfd4/" hreflang="zh-CN">3D viewer (中文)</a>
@@ -469,10 +492,10 @@ details[open]>summary::after {content:"−"}
               </div>
             </div>
             <div class="project-result">
-              <h3>CPU checks passed</h3>
-              <p>GPU validation of the binding free energy protocol is pending.</p>
+              <h3>Synthetic CPU checks passed</h3>
+              <p>The speedup at matched accuracy remains unknown until we test multiple ligand pairs on GPU.</p>
               <div class="project-links">
-                <a class="linkbtn evidence" href="#openmm">Review protocol <span aria-hidden="true">→</span></a>
+                <a class="linkbtn evidence" href="#openmm">Plan sampling <span aria-hidden="true">→</span></a>
                 <a class="alternative" href="/demos/cupotential/?lang=en&amp;mode=report&amp;autoplay=0">Sample report</a>
               </div>
             </div>
@@ -499,9 +522,9 @@ details[open]>summary::after {content:"−"}
             </div>
             <div class="project-result">
               <h3>157 recordings · 132 sites</h3>
-              <p>Four tests passed on the bundled ARGO data.</p>
+              <p>At P71, shortening the measurement window changes the voltage from 1.389 to 0.453 mV.</p>
               <div class="project-links">
-                <a class="linkbtn evidence" href="#cardiac-eam">Rebuild map <span aria-hidden="true">→</span></a>
+                <a class="linkbtn evidence" href="#cardiac-eam">Inspect P71 <span aria-hidden="true">→</span></a>
                 <a class="alternative" href="/demos/cardiac-eam/#principles">Research notes</a>
               </div>
             </div>
@@ -537,7 +560,7 @@ const EVIDENCE = ['Record', 'Estimate', 'Measured'];
 const CLASSES = ['peer-reviewed', 'preprint', 'Official', 'Community'];
 const MATERIAL = ['Paper', 'Repository', 'Documentation', 'Video', 'Benchmark source'];
 const PROJECTS = 'https://github.com/tianjingsteve123/digital-bio/tree/main/projects/';
-const RUN_DATA = 'https://github.com/tianjingsteve123/digital-bio/blob/main/projects/26-rfd4-proteina/';
+const RUN_DATA = 'https://github.com/tianjingsteve123/digital-bio/blob/aee2d097e2df240fd4112a3235498a9184c1a62f/projects/26-rfd4-proteina/';
 const RBFE_CODE = PROJECTS + '26-cupotential-openmm-md/rbfe';
 
 function ref(title, url, type = 'Documentation', grade = 'Official') {
@@ -1011,17 +1034,55 @@ function studyHeader(id) {
   </div>`;
 }
 
+// ARGO Pt1, bipolar channel P71, samples 1900–2200 inclusive, in µV.
+// Adapted from Orrù et al. (CC BY-NC-SA 4.0). See the citation below the trace.
+const p71 = [0,0,0,0,0,0,-3,0,0,0,0,0,0,0,0,0,0,-3,0,-3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-3,0,-3,-3,0,-3,-3,-6,0,0,0,0,0,-3,0,0,0,0,3,0,6,6,3,9,9,18,21,24,27,30,33,42,45,51,57,63,69,72,81,84,90,75,54,30,9,-162,-435,-759,-897,-927,-897,-816,-702,-558,-345,-234,-156,-75,15,108,201,288,330,360,387,414,447,447,459,462,453,441,417,402,372,351,327,306,285,267,234,204,174,150,120,102,81,66,57,51,42,36,27,18,0,-9,-18,-39,-54,-69,-78,-87,-93,-93,-102,-102,-105,-111,-120,-117,-123,-126,-120,-117,-111,-105,-93,-84,-81,-75,-69,-63,-57,-54,-42,-45,-39,-36,-33,-24,-27,-21,-18,-21,-12,-12,-9,-15,-9,-6,-6,-6,-9,-9,-6,0,-6,0,-3,-3,-3,0,0,-3,0,-3,0,0,0,0,0,0,3,0,0,0,0,3,0,0,0,3,3,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-3,0,0,0,0,-3,-3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,3,0,0,-3,0,-3,-3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-3,0,0,0,0,0,0,0,0,0,0,-3,0,0,-3,0];
+
+function p71Window(width) {
+  const left = 150 - width / 2;
+  const right = 150 + width / 2;
+  const samples = p71.slice(left, right + 1);
+  const hi = Math.max(...samples), lo = Math.min(...samples);
+  const voltage = n => (n / 1000).toFixed(3);
+  return `<div class="rowflex"><span>Samples ${1900+left}–${1900+right}</span><output for="window-p71">${voltage(hi-lo)} mV</output></div>
+    <svg viewBox="0 -520 300 1500" preserveAspectRatio="none" aria-hidden="true">
+      <rect x="${left}" y="-520" width="${width}" height="1500" fill="#bde9de"/>
+      <path d="M0 0H300" stroke="#7b9992" vector-effect="non-scaling-stroke"/>
+      <polyline points="${p71.map((v,i)=>i+','+(-v)).join(' ')}" stroke="#006052" fill="none" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+    </svg>
+    <div class="rowflex sub"><span>1900 ms</span><span>2050 ms</span><span>2200 ms</span></div>
+    <p class="sub">Peak to peak · ${voltage(hi)} − (${voltage(lo)}) = ${voltage(hi-lo)} mV</p>`;
+}
+
+document.addEventListener('input', e => {
+  if (e.target.id !== 'window-p71') return;
+  const width = e.target.valueAsNumber;
+  $('width-p71').textContent = width + ' ms';
+  $('plot-p71').innerHTML = p71Window(width);
+  $('inspect-p71').href = '/demos/cardiac-eam/?record=71&window='+width+'&map=pp#lab';
+});
+
 function cardiac() {
   return studyHeader('cardiac-eam') + `<article class="study-report">
-    <p class="lead">How do 157 catheter recordings become a map of 132 sites? Some sites have more than one recording. The map uses the median peak-to-peak voltage at each site.</p>
-    <p>The replay aligns measurements from several heartbeats during sinus rhythm. Its colors show when the left ventricle activates electrically. The geometry stays fixed.</p>
+    <p class="lead">The same heartbeat can yield different peak-to-peak voltages. Change the width of the window centered at 2,050 ms in recording P71 to see why.</p>
+
+    <figure class="reading">
+      <figcaption>Bipolar voltage at P71</figcaption>
+      <p class="sub">ARGO Pt1 · P71 · 1,000 samples per second. Widen the shaded window to 300 ms and watch which peaks enter it.</p>
+      <div id="plot-p71">${p71Window(80)}</div>
+      <label for="window-p71" class="rowflex">Measurement window <strong id="width-p71">80 ms</strong></label>
+      <input id="window-p71" type="range" min="20" max="300" step="10" value="80" aria-describedby="plot-p71">
+      <a id="inspect-p71" href="/demos/cardiac-eam/?record=71&amp;window=80&amp;map=pp#lab">Open this window in the 3D map →</a>
+    </figure>
+    <h2>From 157 recordings to 132 sites</h2>
+    <p>Some sites have more than one recording. The map uses the median peak-to-peak voltage at each site. Its replay aligns measurements from several heartbeats during sinus rhythm. The colors show when the left ventricle activates electrically.</p>
     <h2>Rebuild the map</h2>
     <p>Unzip the <a href="/demos/cardiac-eam/examples.zip" download>Python code and ARGO Pt1 data</a>.
       Run these commands in the extracted folder with Python 3.9 or later. Both work offline with the standard library.</p>
     <pre><code>python3 workbench.py --export case.json
 python3 -m unittest test_workbench</code></pre>
     <h2>Check the result</h2>
-    <p>All four tests passed on ARGO Pt1. At site P71, shortening the measurement window changed the peak-to-peak voltage from 1.389 to 0.453 mV. The recording stayed the same. The tests check that the software reproduces this result on one case. Clinical accuracy requires independent data.</p>
+    <p>All four tests passed on ARGO Pt1. They check the software on one case. Clinical accuracy requires independent data.</p>
     <div class="tablewrap"><table>
       <caption>Expected values for ARGO Pt1</caption>
       <thead><tr><th scope="col">Check</th><th scope="col">Expected result</th></tr></thead>
@@ -1043,35 +1104,69 @@ function openmm() {
   return studyHeader('openmm') + openmmStudy();
 }
 
-function rfd4() {
-  const tiers = [
+// repeat_suite from single_gpu_feasibility.json, in recorded order.
+const tierRuns = [
     ['Low', 110, [38,42,41], [3286,3235,3033]],
     ['Medium', 185, [51,49,49], [3018,3018,3018]],
     ['High', 295, [66,69,66], [3018,3018,3018]]
-  ];
-  const rows = tiers.map(([name,passes,times,memory]) =>
-    `<tr><th scope="row">${name}</th><td>${passes}</td><td>${times.join(' / ')}</td>
-     <td>${memory.map(x=>x.toLocaleString('en-US')).join(' / ')}</td></tr>`).join('');
+];
+
+function tierChart(metric) {
+  const memory = metric === 'memory';
+  const ceiling = memory ? 16376 : 70;
+  const rows = tierRuns.map(([name,passes,times,peaks]) => {
+    const values = memory ? peaks : times;
+    const bars = values.map(v => `<i style="--pct:${100 * v / ceiling}%"></i>`).join('');
+    return `<div class="sample"><strong>${name}<span class="sub">${passes} passes</span></strong>
+      <div class="bars" aria-hidden="true">${bars}</div>
+      <span class="values">${values.join(' · ')}</span></div>`;
+  }).join('');
+  const note = memory
+    ? 'Each 200 ms sample includes the whole device and can miss brief spikes. These lower bounds cannot establish which tier uses less memory.'
+    : 'Low and high tiers took 38–42 s and 66–69 s, including startup and weight loading. Three cold runs per tier cannot establish steady-state throughput.';
+  return `<p class="sub">Scale 0–${ceiling.toLocaleString('en-US')} ${memory ? 'MiB' : 's'} · Three runs per tier, in recorded order</p>
+    ${rows}<p>${note}</p>`;
+}
+
+function rfd4() {
   return studyHeader('rfd4') + `<article class="study-report">
-    <p class="lead">The official 435M checkpoint completed all ten generation runs on one RTX 5000 Ada laptop GPU with 16 GB of memory.</p>
-    <p>Interface references · <a href="https://web.rfd4-proteina.org/" rel="noopener noreferrer" target="_blank">AtomWorks Studio ↗</a> · <a href="https://www.youtube.com/watch?v=pVfDxmH0awY&amp;t=3930s" rel="noopener noreferrer" target="_blank">YouTube · 1:05:30 ↗</a></p>
-    <h2>Single-GPU feasibility</h2>
-    <p>Nine runs used the same 250-residue input, 60 steps, mixed BF16 precision, a batch of one and seed 42. The tenth run used a 100-residue input.</p>
-    <div class="tablewrap"><table>
-      <caption>Three repetitions per recycle tier · 250 residues</caption>
-      <thead><tr><th>Tier</th><th>Trunk passes</th><th>Wall time (s)</th><th>Sampled device peak (MiB)</th></tr></thead>
-      <tbody>${rows}</tbody></table></div>
-    <p>Wall time rose from 38–42 seconds at the low setting to 66–69 seconds at the high setting. Initialization and weight loading are included. Three cold runs per tier support a feasibility check only.</p>
-    <p>Whole-device memory was sampled every 200 ms. These lower bounds include the CUDA context and allocator reserves. The samples cannot establish a memory ranking across tiers.</p>
+    <p class="lead">All ten runs of the official 435M model fit on one 16 GB RTX 5000 Ada laptop GPU. How did run time vary with the number of trunk passes?</p>
+    <figure class="reading">
+      <figcaption class="rowflex">Same 250 residues, nine cold runs
+        <select aria-label="Compare GPU runs by" data-tier-metric>
+          <option value="time">Wall time (s)</option>
+          <option value="memory">Sampled peak (MiB)</option>
+        </select></figcaption>
+      <div aria-live="polite" aria-atomic="true" data-tier-plot>${tierChart('time')}</div>
+      <div class="rowflex">${ext(RUN_DATA+'outputs/official_435m/single_gpu_feasibility.json','Original run record ↗')}
+        <button class="linkbtn" type="button" data-run-csv>Download nine runs (CSV)</button></div>
+    </figure>
+    <p>All nine runs used 60 steps, mixed BF16 precision, a batch of one and seed 42. The tenth run used a shorter input (100 residues) and a slower memory sampler (1 s). It finished in 43 s and sits outside the comparison.</p>
+    <p>In a separate, earlier comparison, sampling once a second put both the low and high tiers at 3,031 MiB. Faster sampling revealed a spread. The ${ext(RUN_DATA+'outputs/official_435m/single_gpu_feasibility.json#L113','original report')} withdrew its conclusion that more trunk passes leave memory use unchanged.</p>
     <details><summary>Environment and checkpoint</summary>
       ${fields([['GPU','RTX 5000 Ada Generation Laptop · 16,376 MiB'],['Runtime','WSL2 Ubuntu · CUDA 12.6 · PyTorch 2.14.1+cu126'],['Weights','nvidia/RFD4-Proteina · 435,622,465 parameters'],['Revision','a06e2509c7033b010fc43614e9fd840303588502']])}
     </details>
-    <p>${ext(RUN_DATA+'outputs/official_435m/single_gpu_feasibility.json','View the original run record')}</p>
-    <h2>Reference training run</h2>
+
+    <h2>Which model produced the replay?</h2>
     <p>The smaller model trained from scratch on 2,048 synthetic 96-residue backbones in FP32. Training took 285.7 seconds. The final logged loss was 0.5537 after 1,500 flow-matching steps.</p>
     <div class="actions">${ext(RUN_DATA+'docs/results.md','Training notes')}${ext(RUN_DATA+'outputs/checkpoint/history.json','Training log')}${ext('https://tianjingsteve123.github.io/demos/rfd4/','Recorded trajectory')}</div>
+    <p>Interface references · <a href="https://web.rfd4-proteina.org/" rel="noopener noreferrer" target="_blank">AtomWorks Studio ↗</a> · <a href="https://www.youtube.com/watch?v=pVfDxmH0awY&amp;t=3930s" rel="noopener noreferrer" target="_blank">YouTube · 1:05:30 ↗</a></p>
     </article>`;
 }
+
+document.addEventListener('change', e => {
+  if (e.target.matches('[data-tier-metric]')) {
+    e.target.closest('figure').querySelector('[data-tier-plot]').innerHTML = tierChart(e.target.value);
+  }
+});
+
+document.addEventListener('click', e => {
+  if (!e.target.matches('[data-run-csv]')) return;
+  const rows = tierRuns.flatMap(([tier,passes,times,peaks]) =>
+    times.map((seconds,i) => [tier,passes,i+1,seconds,peaks[i]].join(',')));
+  rows.unshift('tier,trunk_passes,repeat,wall_s,sampled_device_peak_mib');
+  dl('rfd4-435m-250-residues.csv', rows.join('\r\n')+'\r\n', 'text/csv;charset=utf-8');
+});
 
 // Each preset describes one independent production budget per window in ns.
 const rbfeStages = [
@@ -1099,7 +1194,9 @@ function rbfeBudget({ edges, seeds, windows, ns }) {
   const validCounts = [edges, seeds, windows].every(n => Number.isSafeInteger(n) && n > 0);
   if (!validCounts || windows < 2 || !Number.isSafeInteger(windowCount) ||
       !Number.isFinite(microseconds) || microseconds <= 0) return null;
-  return { count: rbfeNumber.format(windowCount), length: rbfeNumber.format(microseconds) };
+  const calculation = [edges, seeds, windows, 2, 2].map(n => rbfeNumber.format(n)).join(' × ');
+  return { count: rbfeNumber.format(windowCount), length: rbfeNumber.format(microseconds),
+    calculation: calculation + ' = ' + rbfeNumber.format(windowCount) + ' jobs' };
 }
 
 function openmmStudy() {
@@ -1142,7 +1239,7 @@ function openmmStudy() {
         <div><span>Total production sampling</span><strong><span data-rbfe-length>${budget.length}</span> µs</strong></div>
         <p class="rbfe-error" data-rbfe-error hidden>Use positive integers for pairs and seeds, at least two λ windows, and a positive duration.</p>
       </div>
-      <p class="rbfe-caption">Each pair, seed and λ window runs in two legs (complex and solvent) and two engines. The total counts production trajectory length only. GPU wall time also depends on throughput, setup, equilibration and retries.</p>
+      <p class="rbfe-caption"><strong data-rbfe-calculation>${budget.calculation}</strong><br>Pairs × seeds × λ windows × two legs (complex and solvent) × two engines. Production sampling measures simulated time. GPU wall time also depends on throughput, setup, equilibration and retries.</p>
       <details><summary>All proposed sampling budgets</summary>
         <div class="rbfe-scroll" tabindex="0" role="region" aria-label="Proposed stage matrix">
           <table><thead><tr><th scope="col">Stage</th><th scope="col">Pairs</th><th scope="col">Seeds</th>
@@ -1214,6 +1311,7 @@ function refreshRbfeBudget(planner) {
   planner.querySelector('[data-rbfe-stage]').value = selected < 0 ? 'custom' : String(selected);
   planner.querySelector('[data-rbfe-count]').textContent = estimate?.count ?? '—';
   planner.querySelector('[data-rbfe-length]').textContent = estimate?.length ?? '—';
+  planner.querySelector('[data-rbfe-calculation]').textContent = estimate?.calculation ?? '';
   planner.querySelector('[data-rbfe-error]').hidden = Boolean(estimate);
 }
 

@@ -27,12 +27,14 @@
     placeNav();
   }
   const panels = [...document.querySelectorAll('main > .section, main > .intro, main > .features')];
+  const sectionTop = document.querySelector('.site-footer a[href="#top"]');
   function selectSection(event) {
     let id = location.hash.slice(1);
     try { id = decodeURIComponent(id); } catch { /* Unknown fragment */ }
     if (id === "main") return;
     const target = document.getElementById(id === 'demos' ? 'workspace' : id);
     const section = target?.closest('main > .section')?.id || 'profile';
+    if (sectionTop) sectionTop.href = '#' + section;
     for (const panel of panels) {
       const key = panel.classList.contains('features') ? 'profile' : panel.id;
       panel.classList.toggle('inactive', key !== section);
@@ -58,19 +60,17 @@
   }
   measure();
   if (window.ResizeObserver) new ResizeObserver(measure).observe(masthead);
-  selectSection();
-  document.getElementById("main").classList.add("ready");
-  window.addEventListener('hashchange', selectSection);
-
-  // Each mark goes to one paper. Years come from the citation, not citation-count dates.
+  // Show the subject of each link, including on touch screens without tooltips.
   const papers = document.querySelector('.publications');
   if (papers) {
     const chart = document.createElement('nav');
     chart.className = 'paper-years';
     chart.setAttribute('aria-label', 'Selected publications by year');
-    const legend = document.createElement("span");
-    legend.textContent = "Select a paper by year · One bar per paper";
-    chart.append(legend);
+    const subjects = {
+      'paper-fold-cp': 'Fold-CP', 'paper-proteina': 'Proteína', 'paper-t1': 'Cardiac T1',
+      'paper-covid': 'COVID-19', 'paper-amyloidosis': 'Amyloidosis',
+      'paper-dissection': 'Aortic dissection', 'paper-tb': 'Tuberculosis'
+    };
     const years = new Map();
     for (const paper of papers.children) {
       const year = paper.querySelector('.paper-copy h3 + p')?.textContent.match(/· (\d{4}) ·/)?.[1];
@@ -78,20 +78,25 @@
       if (!years.has(year)) years.set(year, []);
       years.get(year).push(paper);
     }
-    for (const year of [...years.keys()].sort()) {
+    for (const year of [...years.keys()].sort().reverse()) {
       const group = document.createElement('div');
       group.append(year);
       for (const paper of years.get(year)) {
         const mark = document.createElement('a');
         mark.href = '#' + paper.id;
         mark.title = year + ' · ' + paper.querySelector('h3').textContent.trim();
-        mark.setAttribute('aria-label', mark.title);
+        mark.textContent = subjects[paper.id] || paper.querySelector('h3').textContent.trim();
         group.append(mark);
       }
       chart.append(group);
     }
     papers.before(chart);
   }
+
+  // Place the paper index before scrolling to a deep-linked citation.
+  selectSection();
+  document.getElementById('main').classList.add('ready');
+  window.addEventListener('hashchange', selectSection);
 
   // Build a local index from the published text and citations only on first use.
   const find = document.getElementById('find');
@@ -114,7 +119,7 @@
   };
   let index;
   function buildIndex() {
-    const sections = document.querySelectorAll('main .intro, .workspace-home, .lab-preview, #biology-weekly, .about-topic, .demo, .story, .gallery-grid figure, .research-feature, .publication, [data-daily-briefs] a');
+    const sections = document.querySelectorAll('main .intro, .workspace-home, .lab-preview, #biology-weekly, .about-topic, .demo, .story, .gallery-grid figure, .research-feature, .publication, [data-daily-briefs] a, .feature-links a, .project-index a, .field-link');
     return [...sections].map(node => {
       // The generator emits a time before each date change. Shared dates apply
       // to both stories, even when their destination URLs have different dates.
@@ -128,6 +133,13 @@
         const text = searchable([topic, date.dateTime, title].join(' '));
         return { node, topic, title, key: searchable(title), id: '', href: node.getAttribute('href'), text };
       }
+      if (node.matches('.feature-links a, .project-index a, .field-link')) {
+        const title = label(node);
+        const topic = label(node.closest('section').querySelector('h2'));
+        const href = node.getAttribute('href');
+        return { node, topic, title, key: searchable(title), id: '', href,
+          text: searchable([topic, title, href, node.getAttribute('aria-label')].join(' ')) };
+      }
       const group = node.closest('.section')?.querySelector('h2');
       const topic = group ? label(group) : node.matches('.intro') ? 'Profile' :
         node.id === 'biology-weekly' ? 'Digital Biology · Technology' : 'Briefings';
@@ -136,7 +148,9 @@
       const ids = [...node.querySelectorAll('a[href*="doi.org/"], a[href*="arxiv.org/"]')].map(a => a.href);
       const kind = node.matches('.publication') ? 'papers publications' : '';
       const text = searchable([topic, kind, node.id, title, node.textContent, ...ids].join(' '));
-      return { node, topic, title, key: searchable(title), id: clean(node.id), text };
+      const href = node.querySelector('.workspace-home-cta, .kv-chart')?.getAttribute('href')
+        || (node.matches('a') ? node.getAttribute('href') : null);
+      return { node, topic, title, key: searchable(title), id: clean(node.id), text, href };
     });
   }
 
@@ -156,24 +170,28 @@
       matches.sort((a, b) => score(b) - score(a));
     }
     results.replaceChildren();
-    for (const {node, topic, title, href} of matches) {
+    const shown = new Set();
+    for (const {node, topic, title, href, id} of matches) {
       const link = document.createElement('a');
-      link.href = href || '#' + node.id;
+      const useFragment = id && field.value.trim().startsWith('#') && id === query;
+      link.href = !useFragment && href ? href : '#' + node.id;
+      if (shown.has(link.href)) continue;
+      shown.add(link.href);
       const category = document.createElement('small');
       category.textContent = topic;
       link.append(category, title);
       link.addEventListener('click', event => {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         dialog.close();
-        if (href) return;
+        if (href && !useFragment) return;
         if (!node.matches('a[href]')) node.tabIndex = -1;
         node.focus({ preventScroll: true });
       });
       results.append(link);
     }
     results.scrollTop = 0;
-    status.textContent = matches.length
-      ? matches.length + (matches.length === 1 ? ' result' : ' results')
+    status.textContent = shown.size
+      ? shown.size + (shown.size === 1 ? ' result' : ' results')
       : 'No results on this page. Try a different word.';
   }
 
@@ -241,36 +259,49 @@
 // Keep each photo link usable without the viewer, including in a new tab.
 (() => {
   const dialog = document.getElementById('photo-viewer');
-  const photos = [...document.querySelectorAll('#days-off .photo-strip a')];
-  if (!dialog?.showModal || !photos.length) return;
+  if (!dialog?.showModal) return;
 
   const stage = dialog.querySelector('.photo-stage');
   const status = dialog.querySelector('[role="status"]');
-  let current, opener, touch;
+  const caption = dialog.querySelector('.photo-caption span');
+  const full = dialog.querySelector('.photo-caption a');
+  let current, opener, touch, photos;
 
   function show(index) {
     current = (index + photos.length) % photos.length;
     const link = photos[current];
     // Keep the preview visible while the original loads, even on a slow connection.
     const thumb = link.querySelector('img');
+    caption.textContent = thumb.alt;
+    full.href = link.href;
     const preview = thumb.cloneNode();
+    preview.removeAttribute('srcset');
+    preview.removeAttribute('sizes');
+    preview.removeAttribute('fetchpriority');
     preview.src = thumb.currentSrc || thumb.src;
     preview.loading = 'eager';
     stage.replaceChildren(preview);
     const image = new Image();
     image.alt = preview.alt;
     image.onload = () => preview.replaceWith(image);
+    image.onerror = () => {
+      if (stage.contains(preview)) status.textContent = 'Preview only';
+    };
     image.src = link.href;
     status.textContent = (current + 1) + ' / ' + photos.length;
   }
 
-  photos.forEach((link, index) => {
+  const links = [...document.querySelectorAll('#gallery a[href*=".jpg"], .finding-figure, .paper-figure')];
+  links.forEach(link => {
     link.setAttribute('aria-haspopup', 'dialog');
     link.addEventListener('click', event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       opener = link;
-      show(index);
+      const group = link.closest('figure, #protein-design, .publications');
+      photos = links.filter(a => a.closest('figure, #protein-design, .publications') === group);
+      dialog.querySelectorAll('[data-previous],[data-next]').forEach(b => { b.hidden = photos.length === 1; });
+      show(photos.indexOf(link));
       dialog.showModal();
     });
   });
@@ -296,6 +327,7 @@
   });
   dialog.addEventListener('close', () => {
     stage.replaceChildren();
+    touch = null;
     opener.focus({ preventScroll: true });
   });
 })();

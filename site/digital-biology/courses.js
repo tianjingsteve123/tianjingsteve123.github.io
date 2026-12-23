@@ -25,7 +25,7 @@
       reader.querySelector('h1').focus({preventScroll:true});
       window.scrollTo(0, 0);
     } else if (id === 'home') {
-      landing.querySelector('a[href="#lab/lesson"]')?.focus({preventScroll:true});
+      landing.querySelector('a[href="/digital-biology/course/"]')?.focus({preventScroll:true});
       window.scrollTo(0, 0);
     } else if (id) document.getElementById(id)?.scrollIntoView();
   }
@@ -33,7 +33,7 @@
   window.addEventListener('hashchange', route);
   route();
   bridge.load().then(() => {
-    if (location.hash === '#research') {
+    if (['#research', '#current-course'].includes(location.hash)) {
       document.getElementById(location.hash.slice(1))?.scrollIntoView();
     }
   });

@@ -1,0 +1,61 @@
+:root { --ink:#25221d; --muted:#635b50; --line:#d6cebf; --paper:#fbf8f1; --accent:#934721; --sans:system-ui,sans-serif; --mono:ui-monospace,monospace; }
+* { box-sizing:border-box; }
+html { scroll-padding:16px; }
+body { margin:0 auto; width:min(calc(100% - 36px),980px); color:var(--ink); background:var(--paper); font:clamp(17px,2.2vw,19px)/1.62 Georgia,serif; }
+a { color:inherit; text-decoration-color:#ad7b5c; text-underline-offset:.18em; }
+a:hover { color:var(--accent); }
+:focus-visible,input:focus-visible + span { outline:3px solid var(--accent); outline-offset:3px; }
+header,header nav,footer { display:flex; flex-wrap:wrap; gap:6px 22px; align-items:center; justify-content:space-between; font:500 14px var(--sans); }
+header { padding:14px 0; border-bottom:1px solid var(--line); }
+header a,footer a { padding:12px 0; }
+.name { font:italic 22px Georgia,serif; text-decoration:none; }
+main { max-width:670px; margin:clamp(24px,5vw,62px) auto; }
+h1,h2,h3 { font-weight:400; line-height:1.14; text-wrap:balance; letter-spacing:-.03em; }
+h1 { margin:12px 0 20px; font-size:clamp(33px,5.4vw,52px); }
+h2 { margin:1.6em 0 .45em; font-size:1.6em; }
+h3 { margin:1.35em 0 .4em; font-size:1.25em; }
+p { margin:0 0 .9em; text-wrap:pretty; }
+.byline { color:var(--accent); font:500 12px/1.6 var(--mono); letter-spacing:.04em; text-transform:uppercase; }
+.intro { font-size:1.08em; }
+figure { --count:8; border-block:1px solid var(--line); margin:1.5em 0 1em; padding:18px 0; font:15px/1.45 var(--sans); }
+fieldset { border:0; margin:0; padding:0; min-width:0; }
+legend { padding:0; margin-bottom:8px; font-weight:600; }
+.choices { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px; }
+label { position:relative; }
+input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer; }
+label span { display:grid; place-items:center; min-height:44px; color:#584937; font:600 clamp(12px,3.4vw,15px) var(--mono); border:1px solid #bdaf9d; border-radius:5px; }
+label:hover span { border-color:var(--ink); }
+input:checked + span { background:var(--ink); color:white; border-color:var(--ink); }
+.figure-body { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(16px,5vw,54px); align-items:center; margin:22px 0 15px; }
+.kv { --color:#27557f; }
+.pair { --color:#146352; }
+.graphic { display:flex; flex-direction:column; gap:9px; justify-content:center; align-items:center; aspect-ratio:16/18; }
+.grid { width:calc(var(--count) * 100% / 16); aspect-ratio:1; background-color:var(--color); background-image:linear-gradient(to right, var(--paper) 1.5px,transparent 1.5px),linear-gradient(to bottom, var(--paper) 1.5px,transparent 1.5px); background-size:calc(100% / var(--count)) calc(100% / var(--count)); }
+.grid.kv { aspect-ratio:var(--count); background-size:calc(100% / var(--count)) 100%; }
+.key h2 { margin:0; color:var(--color); font:650 15px/1.45 var(--sans); letter-spacing:0; }
+.key strong { font:400 clamp(22px,4vw,33px)/1.25 Georgia,serif; display:block; color:var(--color); }
+.key div { margin:.9em 0; border-left:3px solid var(--color); padding-left:12px; }
+.key p { margin:0; }
+.key .next { padding-top:8px; margin-top:8px; border-top:1px solid var(--line); }
+.next b { white-space:nowrap; }
+.scale,.key div span,figcaption,.notes { color:var(--muted); font:14px/1.5 var(--sans); }
+.formula,pre { background:#f2ecdf; font:clamp(13px,2.3vw,16px)/1.7 var(--mono); padding:14px; }
+.formula { border-left:3px solid var(--color); }
+.formula b { color:var(--color); }
+pre { white-space:pre-wrap; overflow-wrap:anywhere; }
+.result { color:#12604d; }
+.further { display:grid; padding-top:1em; }
+.further a { display:flex; gap:12px; justify-content:space-between; font:500 16px/1.5 var(--sans); border-top:1px solid var(--line); padding:14px 0; }
+footer { border-top:1px solid var(--line); padding:18px 0 40px; }
+@media(max-width:530px) {
+  header { padding:5px 0; gap:0 10px; }
+  header nav { gap:12px; }
+  .name { font-size:19px; }
+  .figure-body { grid-template-columns:39% 1fr; }
+  .key { font-size:14px; }
+  .key div { padding-left:8px; }
+  .key div span, .scale { font-size:13px; }
+  .key h2 { font-size:14px; }
+}
+@media(forced-colors:active) { input:checked + span { border:3px solid Highlight; } }
+@media print { figure { break-inside:avoid; print-color-adjust:exact; } }

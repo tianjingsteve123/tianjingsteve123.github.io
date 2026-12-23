@@ -1,0 +1,178 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+  <channel>
+    <title>Tianjing Zhang · Notes and briefings</title>
+    <link>https://tianjingsteve123.github.io/</link>
+    <description>AI systems, digital biology and personal essays by Tianjing Zhang.</description>
+    <language>en</language>
+    <atom:link href="https://tianjingsteve123.github.io/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>What does one more token cost?</title>
+      <link>https://tianjingsteve123.github.io/research/context-memory/</link>
+      <category>Notebook</category>
+      <description>Compare the memory for one language model KV cache and one protein model pair tensor. Change the sequence length and check the arithmetic in Python.</description>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 +0800</pubDate>
+      <guid isPermaLink="true">https://tianjingsteve123.github.io/research/context-memory/</guid>
+    </item>
+    <item>
+      <title>Can a change on a bone scan justify a US$30 million bet?</title>
+      <link>https://tianjingsteve123.github.io/digital-biology/deals/2026-12-23/</link>
+      <category>Deals</category>
+      <description>Formation Bio agreed to pay US$30 million upfront for MIV-711. In a knee trial, the drug slowed a change in bone structure but missed its pain endpoint. The buyer has yet to name its next major indication. Elsewhere, Gilead exercised a US$80 million option on one cancer program, while AstraZeneca licensed an inhaled RNA drug for up to US$440 million including milestones.</description>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 +0800</pubDate>
+      <guid isPermaLink="true">https://tianjingsteve123.github.io/digital-biology/deals/2026-12-23/</guid>
+    </item>
+    <item>
+      <title>Muse Spark delivers 5.6% more tokens per second on a single stream</title>
+      <link>https://tianjingsteve123.github.io/computer-science/#daily/2026-12-23</link>
+      <category>Inference Daily</category>
+      <description>A second pass raised NVIDIA Dory2.0’s SWE-bench Verified score from 47.1% to 61.5%. In an SGLang test, HPC-Ops increased DeepSeek-V4-Flash output by 9.4% at eight concurrent requests. A change to the AgentX timer explains why reported latency can rise even when throughput barely moves.</description>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 +0800</pubDate>
+      <guid isPermaLink="true">https://tianjingsteve123.github.io/computer-science/#daily/2026-12-23</guid>
+    </item>
+    <item>
+      <title>Luv(sic) Part 3 — A reel of film, a record, a jacket</title>
+      <link>https://tianjingsteve123.github.io/luv-sic/en/</link>
+      <category>Notebook</category>
+      <description>The missing verse in “Luv(sic) Part 3,” a jacket, and the questions worth sticking with in digital biology.</description>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0800</pubDate>
+      <guid isPermaLink="true">https://tianjingsteve123.github.io/luv-sic/en/</guid>
+    </item>
+    <item>
+      <title>Amgen’s RNA deal, AbbVie’s obesity license and Fosun’s Alzheimer’s option</title>
+      <link>https://tianjingsteve123.github.io/digital-biology/deals/2026-12-22/</link>
+      <category>Deals</category>
+      <description>Amgen’s $500 million upfront payment depends on the collaboration taking effect. AbbVie needs approvals for its obesity license. Fosun exercised an option after a mixed Alzheimer’s trial, with the first $20 million still due. The three announcements illustrate how much can remain open after a deal is signed.</description>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0800</pubDate>
+      <guid isPermaLink="true">https://tianjingsteve123.github.io/digital-biology/deals/2026-12-22/</guid>
+    </item>
+    <item>
+      <title>Mistral 5 Nano accepts longer drafts on DGX Spark</title>
+      <link>https://tianjingsteve123.github.io/computer-science/#daily/2026-12-22</link>
+      <category>Inference Daily</category>
+      <description>Mistral 5 Nano took the lead on Hugging Face Trending. A vLLM fix helped Nano accept longer drafts on DGX Spark. In the latest InferenceX test, Kimi K3.1 Pro answered sooner at 512 sessions, but each GPU generated 22% fewer tokens per second.</description>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0800</pubDate>
+      <guid isPermaLink="true">https://tianjingsteve123.github.io/computer-science/#daily/2026-12-22</guid>
+    </item>
+    <item>
+      <title>What Innovent would get for RMB 1.5 billion</title>
+      <link>https://tianjingsteve123.github.io/digital-biology/deals/2026-12-21/</link>
+      <category>Deals</category>
+      <description>Innovent wants Puhe’s chemistry team and early drug pipeline. Bayer already holds worldwide rights to one candidate. Today’s other announcements cover Clarity’s cancer technology license and Avecho’s share placement. Both venture rounds in this issue come from our review of December 7–18. We could not verify a new round since the last cutoff.</description>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0800</pubDate>
+      <guid isPermaLink="true">https://tianjingsteve123.github.io/digital-biology/deals/2026-12-21/</guid>
+    </item>
+    <item>
+      <title>Digital Biology · Technology · December 21, 2026</title>
+      <link>https://tianjingsteve123.github.io/digital-biology/weeks/2026-12-21/</link>
+      <category>Technology</category>
+      <description>How fast is a molecular dynamics simulation when the restraint moves? A developer timed both cases on one GPU. Also this week: a unit error in OpenMM, missing scores in FoldBench and what AbLab could predict before anyone saw the answers.</description>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0800</pubDate>
+      <guid isPermaLink="true">https://tianjingsteve123.github.io/digital-biology/weeks/2026-12-21/</guid>
+    </item>
+    <item>
+      <title>DeepSeek’s latency trade-off at 1,024 sessions</title>
+      <link>https://tianjingsteve123.github.io/computer-science/#daily/2026-12-21</link>
+      <category>Inference Daily</category>
+      <description>DeepSeek’s December checkpoint makes fewer trips to external tools. Mistral released two multimodal previews, and Meta extended Muse Glimmer’s context beyond a million tokens. A separate vLLM test shows why a faster finish can still mean a longer wait for the first token.</description>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0800</pubDate>
+      <guid isPermaLink="true">https://tianjingsteve123.github.io/computer-science/#daily/2026-12-21</guid>
+    </item>
+    <item>
+      <title>BD recommends WuXi Biologics for new drug projects</title>
+      <link>https://tianjingsteve123.github.io/digital-biology/deals/2026-12-20/</link>
+      <category>Deals</category>
+      <description>The two companies plan to work together on drug delivery. This review also adds earlier disclosures from December 10–19, including Aurobindo’s US acquisition, four venture rounds and one open offering. We found no new venture announcement after the previous cutoff.</description>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 +0800</pubDate>
+      <guid isPermaLink="true">https://tianjingsteve123.github.io/digital-biology/deals/2026-12-20/</guid>
+    </item>
+    <item>
+      <title>Ergo trades 18 GiB per GPU for faster prefill</title>
+      <link>https://tianjingsteve123.github.io/computer-science/#daily/2026-12-20</link>
+      <category>Inference Daily</category>
+      <description>In a two-GPU video test, SGLang handled 70% more requests per second, but the gap between tokens grew to 16–18 ms. On eight MI355X GPUs, vLLM cut the wait for Ergo’s first token by 0.85 seconds.</description>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 +0800</pubDate>
+      <guid isPermaLink="true">https://tianjingsteve123.github.io/computer-science/#daily/2026-12-20</guid>
+    </item>
+    <item>
+      <title>BD &amp; VC: which evidence does the capital buy?</title>
+      <link>https://tianjingsteve123.github.io/digital-biology/deals/2026-12-19/</link>
+      <category>Deals</category>
+      <description>Two venture rounds—Terray’s $157 million Series C and Airfield’s $285 million Series A—join 15 BD and acquisition updates. The announcements are dated December 16–18; this December 19 review connects their terms to biological evidence, learning systems and capital allocation.</description>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 +0800</pubDate>
+      <guid isPermaLink="true">https://tianjingsteve123.github.io/digital-biology/deals/2026-12-19/</guid>
+    </item>
+    <item>
+      <title>GLM 5.3 Flash decodes faster on Blackwell</title>
+      <link>https://tianjingsteve123.github.io/computer-science/#daily/2026-12-19</link>
+      <category>Inference Daily</category>
+      <description>vLLM generated 32% more tokens per second on GLM 5.3 Flash with one request at a time. On Rubin, SGLang’s new kernel slowed DeepSeek V4.1 Flash prefill by 5.6%.</description>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 +0800</pubDate>
+      <guid isPermaLink="true">https://tianjingsteve123.github.io/computer-science/#daily/2026-12-19</guid>
+    </item>
+    <item>
+      <title>What changes hands in a €3 billion drug deal?</title>
+      <link>https://tianjingsteve123.github.io/digital-biology/deals/2026-12-18/</link>
+      <category>Deals</category>
+      <description>Sanofi agreed to transfer 20 medicines and three factories. Rosemont closed its purchase of Aytu. Iambic hit a $4 million research milestone. Six new developments lead this brief, followed by four deals from the previous 48 hours.</description>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0800</pubDate>
+      <guid isPermaLink="true">https://tianjingsteve123.github.io/digital-biology/deals/2026-12-18/</guid>
+    </item>
+    <item>
+      <title>Faster first tokens, slower streaming</title>
+      <link>https://tianjingsteve123.github.io/computer-science/#daily/2026-12-18</link>
+      <category>Inference Daily</category>
+      <description>In a vLLM test on DGX Spark, the first token arrived sooner but the rest came more slowly. SGLang raised the threshold for rerouting cached prompts. A Strata contributor tested prefetching at 256K.</description>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0800</pubDate>
+      <guid isPermaLink="true">https://tianjingsteve123.github.io/computer-science/#daily/2026-12-18</guid>
+    </item>
+    <item>
+      <title>One antibody and two ways to invest in peptides</title>
+      <link>https://tianjingsteve123.github.io/digital-biology/deals/2026-12-17/</link>
+      <category>Deals</category>
+      <description>GSK agreed to buy a company with one clinical candidate. In peptide discovery, argenx bought a team and Lilly extended a license. Each deal leaves a different question open.</description>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0800</pubDate>
+      <guid isPermaLink="true">https://tianjingsteve123.github.io/digital-biology/deals/2026-12-17/</guid>
+    </item>
+    <item>
+      <title>A smaller KV cache for dense MLA</title>
+      <link>https://tianjingsteve123.github.io/computer-science/#daily/2026-12-17</link>
+      <category>Inference Daily</category>
+      <description>A smaller cache in vLLM, a prefill memory trade-off in SGLang and a Strata experiment on DGX Spark.</description>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0800</pubDate>
+      <guid isPermaLink="true">https://tianjingsteve123.github.io/computer-science/#daily/2026-12-17</guid>
+    </item>
+    <item>
+      <title>Digital Biology · Technology · December 14, 2026</title>
+      <link>https://tianjingsteve123.github.io/digital-biology/weeks/2026-12-14/</link>
+      <category>Technology</category>
+      <description>Google DeepMind reports that changing the sequence alignments supplied to AlphaFold 3 raised the mean TM-score from 0.66 to 0.84 on 15 CASP17 targets. That score measures how closely a prediction matches one reference structure. A new Nature paper asks which other shapes the same protein can adopt.</description>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 +0800</pubDate>
+      <guid isPermaLink="true">https://tianjingsteve123.github.io/digital-biology/weeks/2026-12-14/</guid>
+    </item>
+    <item>
+      <title>What medical technology can reveal</title>
+      <link>https://tianjingsteve123.github.io/research/imaging-notes/</link>
+      <category>Notebook</category>
+      <description>How can a new measurement help a clinician? Tianjing Zhang revisits ten medical imaging papers on recognizing disease, improving measurements, and understanding prognosis.</description>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 +0800</pubDate>
+      <guid isPermaLink="true">https://tianjingsteve123.github.io/research/imaging-notes/</guid>
+    </item>
+    <item>
+      <title>Digital Biology · Technology · December 7, 2026</title>
+      <link>https://tianjingsteve123.github.io/digital-biology/weeks/2026-12-07/</link>
+      <category>Technology</category>
+      <description>In Google DeepMind’s tests, AlphaFold Kinome typically ranked a known kinase among the top 12 candidates, compared with the top 33 in peptide screens. OpenAI and Ligo Biosciences tested a different skill: on three standard cryo-EM specimens, GPT‑6.2 Astra came within 0.1 Å of the deposited map resolution.</description>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0800</pubDate>
+      <guid isPermaLink="true">https://tianjingsteve123.github.io/digital-biology/weeks/2026-12-07/</guid>
+    </item>
+    <item>
+      <title>The Weekend Pour-Over</title>
+      <link>https://tianjingsteve123.github.io/coffee/</link>
+      <category>Notebook</category>
+      <description>A weekend coffee ritual with my daughter, and a practical guide to grinding by hand and brewing a single cup of pour-over coffee.</description>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 +0800</pubDate>
+      <guid isPermaLink="true">https://tianjingsteve123.github.io/coffee/</guid>
+    </item>
+  </channel>
+</rss>

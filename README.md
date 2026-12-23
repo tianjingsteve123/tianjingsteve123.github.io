@@ -32,6 +32,10 @@ The seven Gallery thumbnails use AVIF with WebP fallbacks. Add `--photo-strip` t
 
 Gallery players open `start.m3u8` on browsers with native HLS support. The exporter splits the first segment at existing keyframes and verifies the encoded samples and timestamps with ffprobe. Both renditions reuse the remaining segments. Keep `master.m3u8` and its files available for existing clients. The browser chooses between 960×540 with the original AAC stream and a synchronized 416×234 rendition with stereo AAC at 80 kbit/s. Browsers may start with the smaller rendition. Each video also has a 960×540 H.264 fallback (`-inline.mp4`) and a link to the original HD file. Run `python3 tools/gallery-streams.py` with FFmpeg and ffprobe available to package a new inline file and generate chapter cues. The folder name includes the first 12 digits of the inline file's SHA-256. Update the playlist source, any chapter track, both MP4 sources, the HD and fallback links, the poster, and their fingerprints together. Preserve the AAC stream, chapter markers and original timestamps. Keep the MP4 index at the front for progressive playback and verify that the inline and original files have the same duration and audio stream checksum. Keep Gallery players at `preload="none"` so visiting the page or viewing a poster does not download the recording.
 
+The song selectors mirror the two chapter files. When a recording changes, copy each cue start time in seconds into its option value and keep the Chinese track title. The player waits for Play. Check both initial and subsequent seeks in Chromium and WebKit.
+
+The field note at `site/research/context-memory/` compares illustrative BF16 tensor storage. Its source inputs are the site's KV cache worked example and the December 13 Fold-CP lesson. Keep the fallback calculation, visual scale and Python example in sync with `memory.js`. Refresh the local CSS and script fingerprints after edits.
+
 ## Editorial sources
 
 See [sources and image provenance](docs/sources.md). Career information came from the user's supplied LinkedIn profile text; publication authorship and metadata were checked against primary records. Preprints remain labeled as preprints. The profile photo came from the matching public Google Scholar account. Private account analytics and personal email addresses are excluded.
@@ -42,7 +46,7 @@ The Kīlauea essay remains in its separate repository. Its existing English and 
 
 The existing introductions on the [homepage](https://tianjingsteve123.github.io/#workspace) and [project page](https://tianjingsteve123.github.io/digital-biology/workspace/) link to one article from each daily publication. The biology link goes to the first case in the latest published Deals edition. The computing link opens the public Hugging Face Trending section with its own observation date. Without a snapshot it falls back to the first sourced developer article. Both use dated permalinks. A date without a new story leaves that publication on its last available article.
 
-Run `python3 tools/sync_workspace.py` after publishing an issue locally. Pages runs it again before upload so either feed can advance independently. It changes only the text and links inside the two `data-daily-briefs` paragraphs. No browser fetch, credentials or third-party services are required. Use `--check` to check an already rendered copy.
+Run `python3 tools/sync_workspace.py` after publishing an issue locally. Pages runs it again before upload so either feed can advance independently. It refreshes the two `data-daily-briefs` paragraphs, homepage previews and `site/feed.xml`. The RSS feed includes up to 14 dated entries per briefing stream and four notebook features. Feed dates use the start of the issue day in Shanghai. Only content already under `site/` is eligible. Add new standalone writing to `ESSAYS` in `tools/notebook_feed.py` and run the same sync command. No browser fetch, credentials or third-party services are required. Use `--check` to check an already rendered copy.
 
 ```sh
 python3 -B tools/check_computer_science.py
@@ -75,9 +79,9 @@ Refresh asset fingerprints in `site/computer-science/index.html` when scripts or
 
 ## Digital Biology courses
 
-The Digital Biology landing page and course directory present three courses side by side. Each title and primary button opens its course. Secondary links lead to the molecular network, binding models and budget model. The atlas preview opens the 1UBQ structure on the landing page and model benchmarks in the directory.
+The Technology page opens with the current issue and its measurements. The three illustrated courses appear in the course directory. Legacy course fragments on the landing page point to that directory. Each title and primary button opens its course. Secondary links lead to the molecular network, binding models and budget model. The directory links to the 1UBQ structure, model benchmarks, and the full lesson library.
 
-Both listings use `course_gallery()` in `tools/render_biology_weekly.py`. The two chapter covers and shared styles live in `site/digital-biology/illustrations/`. The receptor drawing is schematic. The processor bars use the five illustrative scores from the argmax example. The plate illustrates laboratory capacity. Stage the independent atlas with `python3 tools/illustrated_course.py --course-root /path/to/course-workspace --atlas-only`. To refresh the other chapters and approved library, run the following commands.
+The course directory uses `course_gallery()` in `tools/render_biology_weekly.py`. The two chapter covers and shared styles live in `site/digital-biology/illustrations/`. The receptor drawing is schematic. The processor bars use the five illustrative scores from the argmax example. The plate illustrates laboratory capacity. Stage the independent atlas with `python3 tools/illustrated_course.py --course-root /path/to/course-workspace --atlas-only`. To refresh the other chapters and approved library, run the following commands.
 
 ```sh
 python3 tools/illustrated_course.py --course-root /path/to/course-workspace --export /path/to/approved-course-export
