@@ -2,36 +2,70 @@
   const masthead = document.querySelector('[data-sticky-masthead]');
   if (!masthead) return;
 
-  // Use the actual header height, including wrapped links or enlarged text.
-  const items = [...masthead.querySelectorAll('.site-nav a')].map(link => ({
-    link, section: document.getElementById(link.hash.slice(1))
-  })).filter(item => item.section);
-  let clearance = 0;
-  let active;
-  function markLocation() {
-    const edge = clearance + Math.min(100, innerHeight * .15);
-    let current;
-    for (const item of items) {
-      if (item.section.getBoundingClientRect().top > edge) break;
-      current = item.link;
+  const links = [...masthead.querySelectorAll('.site-nav a')];
+  const panels = [...document.querySelectorAll('main > .section, main > .intro, main > .features')];
+  function selectSection() {
+    let id = location.hash.slice(1);
+    try { id = decodeURIComponent(id); } catch { /* Unknown fragment */ }
+    if (id === "main") return;
+    const target = document.getElementById(id === 'demos' ? 'workspace' : id);
+    const section = target?.closest('main > .section')?.id || 'profile';
+    for (const panel of panels) {
+      const key = panel.classList.contains('features') ? 'profile' : panel.id;
+      panel.classList.toggle('inactive', key !== section);
+      if (key !== section) panel.querySelectorAll('video, audio').forEach(media => media.pause());
     }
-    if (active === current) return;
-    active?.removeAttribute('aria-current');
-    current?.setAttribute('aria-current', 'location');
-    active = current;
+    for (const link of links) {
+      if (link.hash === '#' + section) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+    // Native fragment navigation may have run while the destination was hidden.
+    if (target && panels.some(panel => panel.contains(target))) {
+      if (!target.matches('a, button, input, [tabindex]')) target.tabIndex = -1;
+      target.focus({ preventScroll: true });
+      if (target.id === section) window.scrollTo(0, 0);
+      else target.scrollIntoView({ block: 'start' });
+    } else if (!id || id === 'top') window.scrollTo(0, 0);
   }
-
   function measure() {
-    const height = Math.ceil(masthead.getBoundingClientRect().height);
-    clearance = getComputedStyle(masthead).position === 'sticky' ? height : 0;
-    document.documentElement.style.setProperty('--masthead-measured', height + 'px');
-    markLocation();
+    document.documentElement.style.setProperty('--masthead-measured', Math.ceil(masthead.offsetHeight) + 'px');
   }
   measure();
   if (window.ResizeObserver) new ResizeObserver(measure).observe(masthead);
-  window.addEventListener('resize', measure);
-  window.addEventListener('scroll', markLocation, { passive: true });
-  window.addEventListener('pageshow', markLocation);
+  selectSection();
+  document.getElementById("main").classList.add("ready");
+  window.addEventListener('hashchange', selectSection);
+
+  // Each mark goes to one paper. Years come from the citation, not citation-count dates.
+  const papers = document.querySelector('.publications');
+  if (papers) {
+    const chart = document.createElement('nav');
+    chart.className = 'paper-years';
+    chart.setAttribute('aria-label', 'Selected publications by year');
+    const legend = document.createElement("span");
+    legend.textContent = "Select a paper by year · One bar per paper";
+    chart.append(legend);
+    const years = new Map();
+    for (const paper of papers.children) {
+      const year = paper.querySelector('.paper-copy h3 + p')?.textContent.match(/· (\d{4}) ·/)?.[1];
+      if (!year) continue;
+      if (!years.has(year)) years.set(year, []);
+      years.get(year).push(paper);
+    }
+    for (const year of [...years.keys()].sort()) {
+      const group = document.createElement('div');
+      group.append(year);
+      for (const paper of years.get(year)) {
+        const mark = document.createElement('a');
+        mark.href = '#' + paper.id;
+        mark.title = year + ' · ' + paper.querySelector('h3').textContent.trim();
+        mark.setAttribute('aria-label', mark.title);
+        group.append(mark);
+      }
+      chart.append(group);
+    }
+    papers.before(chart);
+  }
 
   // Build a local index from the published text and citations only on first use.
   const find = document.getElementById('find');

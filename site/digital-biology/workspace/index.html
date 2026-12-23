@@ -380,7 +380,17 @@ details[open]>summary::after {content:"−"}
   #nav a { text-align: center; padding-block: .6rem; min-height: 2.75rem }
 }
 </style>
+  <style>
+    @media screen and (min-width: 78rem) {
+      .workspace-layout { display:grid; grid-template-columns:11rem minmax(0,1fr); gap:2rem; width:min(94%,85rem); margin:auto }
+      .workspace-layout main { width:100%; min-width:0 }
+      .workspace-layout #nav { width:100%; display:grid; align-self:start; position:sticky; top:6rem; gap:.25rem; margin-top:2rem; border:0 }
+      .workspace-layout #nav a { padding:.8rem 1rem; border:0; border-left:3px solid transparent }
+      .workspace-layout #nav a.on { border-color:currentColor; background:#12604d0d }
+    }
+  </style>
   <noscript><style>
+    .workspace-layout { display:block }
     #nav,.evidence,.searchbtn,footer button { display: none !important }
   </style></noscript>
 </head>
@@ -399,13 +409,14 @@ details[open]>summary::after {content:"−"}
       <button class="iconbtn searchbtn" data-act="search" aria-label="Search workspace" title="Search (Ctrl or Command + K)"></button>
     </div>
   </header>
+  <div class="workspace-layout">
   <nav aria-label="Workspace" id="nav"></nav>
   <main id="main" tabindex="-1">
     <div id="projects">
       <header class="topline">
         <div>
           <h1>Digital Biology Workspace</h1>
-          <p data-daily-briefs><time datetime="2026-12-22">Dec&nbsp;22</time> · <a href="/digital-biology/deals/2026-12-22/#campfield-salubris" aria-label="Digital Biology · cAMPfield adds a second mechanism to its oral IBD pipeline">cAMPfield adds a second mechanism to its oral IBD pipeline</a> · <a href="/computer-science/#daily/2026-12-22/pr-76171" aria-label="Computer Science · KVCR now releases pinned cache blocks when a write fails to start">KVCR now releases pinned cache blocks when a write fails to start</a></p>
+          <p data-daily-briefs><time datetime="2026-12-23">Dec&nbsp;23</time> · <a href="/digital-biology/deals/2026-12-23/#formation-medivir" aria-label="Digital Biology · Why pay US$30 million upfront for a drug that missed its pain endpoint?">Why pay US$30 million upfront for a drug that missed its pain endpoint?</a> · <a href="/computer-science/#daily/2026-12-23/hugging-face" aria-label="Computer Science · Hugging Face Trending · A second pass helps NVIDIA’s Dory2.0 solve more coding tasks">Hugging Face Trending · A second pass helps NVIDIA’s Dory2.0 solve more coding tasks</a></p>
         </div>
       </header>
       <div class="project-grid">
@@ -502,6 +513,7 @@ details[open]>summary::after {content:"−"}
     </div>
     <div id="notebook" hidden></div>
   </main>
+  </div>
   <script defer src="/demo-motion.js?v=a57ef5fd391d"></script>
   <details id="local-notes" hidden><summary>My saved notes</summary></details>
   <script defer src="../local-notes.js?v=03fe47b51632"></script>
