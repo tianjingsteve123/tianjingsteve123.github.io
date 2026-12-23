@@ -1,25 +1,53 @@
 // Keep the homepage still until a preview is visible. User pauses persist
 // across scrolling; reduced motion shows the poster unless Play is requested.
 (() => {
-  if (!('IntersectionObserver' in window)) return;
-
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const states = new Map();
   const connection = navigator.connection;
   const conserve = connection?.saveData || /^(slow-)?2g$/.test(connection?.effectiveType)
     || matchMedia('(prefers-reduced-data: reduce)').matches;
 
-  // Warm only the posters for a section the reader is about to visit.
-  // The recordings themselves still wait for Play.
-  if (!conserve && connection?.effectiveType !== '3g') {
-    document.querySelectorAll('.site-nav a[href="#workspace"], .site-nav a[href="#gallery"]').forEach(link => {
+  // Native video lazy loading is not universal. In particular, some engines
+  // request every poster even when the whole section is display:none.
+  function showPoster(video) {
+    if (!video?.dataset.poster || video.hasAttribute('poster')) return;
+    video.removeAttribute('loading');
+    video.poster = video.dataset.poster;
+  }
+  const posters = document.querySelectorAll('video[data-poster]');
+  if (!('IntersectionObserver' in window)) {
+    posters.forEach(showPoster);
+    return;
+  }
+  const onApproach = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      showPoster(entry.target);
+      onApproach.unobserve(entry.target);
+    }
+  }, { rootMargin: conserve ? '0px' : '200px 0px' });
+  posters.forEach(video => onApproach.observe(video));
+
+  // Resolve <picture> using the browser's own format and size selection.
+  // Only promote the first photos, never the distant posters or recordings.
+  function prepare(section) {
+    if (section === '#gallery' || section === '#days-off') {
+      document.querySelectorAll('#days-off img').forEach(image => { image.loading = 'eager'; });
+    } else if (section === '#workspace' || section === '#rfd4') {
+      showPoster(document.querySelector('#rfd4 video'));
+    }
+  }
+  if (posters.length) {
+    prepare(location.hash);
+    const events = conserve || connection?.effectiveType === '3g'
+      ? ['click'] : ['pointerenter', 'pointerdown', 'focus', 'click'];
+    for (const link of document.querySelectorAll('a[href="#gallery"], a[href="#workspace"], a[href="#rfd4"]')) {
       const warm = () => {
-        document.querySelectorAll(link.hash + ' video[loading]').forEach(video => video.removeAttribute('loading'));
+        prepare(link.hash);
+        for (const event of events) link.removeEventListener(event, warm);
       };
-      for (const event of ['pointerenter', 'focus', 'click']) {
-        link.addEventListener(event, warm, { once: true });
-      }
-    });
+      for (const event of events) link.addEventListener(event, warm);
+    }
   }
 
   // Only the short, silent loops can buffer on approach. The playback

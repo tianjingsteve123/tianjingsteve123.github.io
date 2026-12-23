@@ -252,7 +252,9 @@
     current = (index + photos.length) % photos.length;
     const link = photos[current];
     // Keep the preview visible while the original loads, even on a slow connection.
-    const preview = link.querySelector('img').cloneNode();
+    const thumb = link.querySelector('img');
+    const preview = thumb.cloneNode();
+    preview.src = thumb.currentSrc || thumb.src;
     preview.loading = 'eager';
     stage.replaceChildren(preview);
     const image = new Image();

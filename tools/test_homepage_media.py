@@ -1,0 +1,49 @@
+"""Catch broken image fallbacks and incomplete Gallery stream uploads before deploy."""
+from hashlib import sha256
+from pathlib import Path
+import re
+import unittest
+
+
+SITE = Path(__file__).resolve().parents[1] / "site"
+HOME = (SITE / "index.html").read_text()
+
+
+class MediaTests(unittest.TestCase):
+    def test_gallery_previews(self):
+        pictures = re.findall(r'assets/gallery/days-off/([\w-]+)\.avif\?v=', HOME)
+        self.assertTrue(pictures)
+        for name in pictures:
+            for suffix in ("avif", "webp"):
+                path = f"assets/gallery/days-off/{name}.{suffix}"
+                digest = sha256((SITE / path).read_bytes()).hexdigest()
+                self.assertIn(path + "?v=" + digest[:12], HOME)
+        css = (SITE / "workspace-feature.css").read_text()
+        for url in re.findall(r'data-poster="([^"]+)"', HOME):
+            self.assertIn(url, css)
+            path, digest = url.split("?v=")
+            self.assertEqual(sha256((SITE / path).read_bytes()).hexdigest()[:12], digest)
+
+    def test_gallery_renditions(self):
+        playlists = re.findall(r'src="(assets/gallery/hls/[^"]+/start.m3u8)"', HOME)
+        self.assertTrue(playlists)
+        for path in playlists:
+            with self.subTest(playlist=path):
+                master = SITE / path
+                variants = re.findall(r"^[^#\s].*\.m3u8$", master.read_text(), re.M)
+                self.assertEqual(len(variants), 2)
+                clocks = []
+                for variant in variants:
+                    file = master.parent / variant
+                    playlist = file.read_text()
+                    original = (file.parent / "index.m3u8").read_text()
+                    times = lambda s: [float(t) for t in re.findall(r"#EXTINF:([\d.]+),", s)]
+                    clocks.append(times(playlist))
+                    self.assertAlmostEqual(sum(clocks[-1]), sum(times(original)), places=5)
+                    self.assertLessEqual(clocks[-1][0], times(original)[0])
+                    parts = re.findall(r"^[^#\s].*\.mp4$", playlist, re.M)
+                    self.assertEqual(len(parts), len(clocks[-1]))
+                    self.assertIn('#EXT-X-MAP:URI="init.mp4"', playlist)
+                    for part in ["init.mp4", *parts]:
+                        self.assertGreater((file.parent / part).stat().st_size, 0)
+                self.assertEqual(*clocks)

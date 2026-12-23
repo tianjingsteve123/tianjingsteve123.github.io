@@ -25,7 +25,7 @@ class ProjectLinks(HTMLParser):
             self.current = tag
             self.project = set()
         if self.current:
-            for key in ("href", "poster", "src"):
+            for key in ("href", "poster", "data-poster", "src"):
                 if key in fields:
                     self.project.add(urljoin(self.base, fields[key]))
 
