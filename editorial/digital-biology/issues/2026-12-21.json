@@ -1,11 +1,187 @@
 {
   "week": "2026-12-21",
   "coverage_from": "2026-12-17",
-  "through": "2026-12-23",
-  "dek": "How fast is a molecular dynamics simulation when the restraint moves? A developer timed both cases on one GPU. Also this week: a unit error in OpenMM, missing scores in FoldBench and what AbLab could predict before anyone saw the answers.",
-  "technology_dek": "How fast is a molecular dynamics simulation when the restraint moves? A developer timed both cases on one GPU. Also this week: a unit error in OpenMM, missing scores in FoldBench and what AbLab could predict before anyone saw the answers.",
+  "through": "2026-12-24",
+  "dek": "This week in folding: a faster Boltz-2 run, a profiler that counted the same millisecond twice and a test that failed right at its tolerance. In antibody design, two ways of counting experimental hits put different methods first.",
+  "technology_dek": "This week in folding: a faster Boltz-2 run, a profiler that counted the same millisecond twice and a test that failed right at its tolerance. In antibody design, two ways of counting experimental hits put different methods first.",
   "items": {
     "aidd": [
+      {
+        "source_id": "colabfold-profile",
+        "publisher": "ColabFold-CUDA contributors",
+        "date": "2026-12-24",
+        "checked_on": "2026-12-24",
+        "evidence_type": "CUPTI accounting fix, device check and trace replay",
+        "title": "How can a GPU be 106% busy?",
+        "summary": "Two kernels running at once each accrue time. Their overlap counts only once on a clock. In an RTX A5000 test with synthetic kernels, the durations summed to 14.163 ms in a 13.346 ms window. At least one kernel ran for 10.627 ms, about 80% of that window. Revision 10073d1 merges overlapping intervals before dividing by the span. On a replay of 4,797 archived GH200 launches, the reported share fell from 94.66% to 70.77%. The work ran no faster. This measures time covered by kernels, not arithmetic utilization, memory bandwidth or a complete request.",
+        "references": [
+          {
+            "label": "Interval accounting · 10073d1",
+            "url": "https://github.com/sokrypton/colabfold-cuda/commit/10073d128f74401bfafdc3f3c264ba183d2ac746"
+          },
+          {
+            "label": "A5000 check and GH200 replay",
+            "url": "https://github.com/sokrypton/colabfold-cuda/pull/112"
+          }
+        ]
+      },
+      {
+        "source_id": "ef2-test",
+        "publisher": "ColabFold-CUDA · ESMFold2 port",
+        "date": "2026-12-24",
+        "checked_on": "2026-12-24",
+        "evidence_type": "Source audit and independent arithmetic replay",
+        "title": "An exact 0.0100 change failed 13 of 16 checks",
+        "summary": "The new regression test rejects a nonnumeric pTM value and allows an absolute change of at most 0.01. For 5caj, subtracting 0.9490 from 0.9590 in binary floating point gives 0.010000000000000009. We checked both signs of a change around each of the eight published baselines. All 16 comparisons passed at 0.0099 and none passed at 0.0101. At exactly 0.0100, just three passed. Comparing the printed decimals exactly admitted all 16 ties. This arithmetic check reproduces the reviewer’s finding without running a model. The same float comparison remained in f9e9868.",
+        "references": [
+          {
+            "label": "Test change · 3648d51",
+            "url": "https://github.com/sokrypton/colabfold-cuda/commit/3648d51b468fdf48b3d43908464ba1792dad1258"
+          },
+          {
+            "label": "Eight pTM baselines",
+            "url": "https://github.com/sokrypton/colabfold-cuda/blob/3648d51b468fdf48b3d43908464ba1792dad1258/ef2/gate-baseline.json"
+          },
+          {
+            "label": "Boundary case · PR 145",
+            "url": "https://github.com/sokrypton/colabfold-cuda/pull/145"
+          },
+          {
+            "label": "Later source · f9e9868",
+            "url": "https://github.com/sokrypton/colabfold-cuda/blob/f9e9868a6c211ab871e7e7f7dc689b147d0b81bf/ef2/gate.py"
+          }
+        ]
+      },
+      {
+        "source_id": "ofoldx-version",
+        "publisher": "OTeam-AI4S",
+        "date": "2026-12-24",
+        "checked_on": "2026-12-24",
+        "evidence_type": "Comparison of two source snapshots",
+        "title": "OFoldX puts the scorer version in the report",
+        "summary": "Two OFoldX snapshots carry the same commit subject about FoldBench. In the December 24 code, report.json adds ofoldx_version alongside the protocol and whether scoring ran during inference or later. That makes it easier to trace a score back to the evaluator. Save the commit as well: the package version alone cannot identify a local code change. The change from d49662f to 5601fe8 documents the scoring software. It supplies no new model result.",
+        "references": [
+          {
+            "label": "Version field · 5601fe8",
+            "url": "https://github.com/OTeam-AI4S/OFoldX/blob/5601fe825012900996ded73b3cdc94adb1202e3b/ofoldx/benchmarks/foldbench/suite.py#L570-L576"
+          },
+          {
+            "label": "December 24 revision",
+            "url": "https://github.com/OTeam-AI4S/OFoldX/commit/5601fe825012900996ded73b3cdc94adb1202e3b"
+          },
+          {
+            "label": "December 22 revision",
+            "url": "https://github.com/OTeam-AI4S/OFoldX/commit/d49662f43953b50877c0f56380c8e594e96a8762"
+          }
+        ]
+      },
+      {
+        "source_id": "openmm-charge",
+        "publisher": "OpenMM",
+        "date": "2026-12-24",
+        "checked_on": "2026-12-24",
+        "evidence_type": "Merged source change and two regression tests",
+        "title": "An atom with zero charge is different from one with no charge recorded",
+        "summary": "When OpenMM rebuilt a topology in Modeller.addHydrogens(), it could lose the formal charge on an existing atom. The contributor reproduced the loss on 8.6.1 and checked two cases: a zinc ion in an unchanged residue and a water oxygen with an explicit zero. Both tests failed before the patch and passed after it. The December 24 merge preserves the annotation on master. It does not change how a force field assigns partial charges. The contributor did not report a clean run of the entire suite against the older wheel.",
+        "references": [
+          {
+            "label": "Topology and tests · 56225be",
+            "url": "https://github.com/openmm/openmm/commit/56225bebf984920ebf2ce202265b266eaf91505b"
+          },
+          {
+            "label": "Test scope · PR 5678",
+            "url": "https://github.com/openmm/openmm/pull/5678"
+          }
+        ]
+      },
+      {
+        "source_id": "rfd4p-validation",
+        "publisher": "ColabFold-CUDA maintainers",
+        "date": "2026-12-24",
+        "checked_on": "2026-12-24",
+        "evidence_type": "Reference checks and run status",
+        "title": "A missing result must not count as a successful run",
+        "summary": "Two failures could go unnoticed. The RFD4-Proteina port now rejects nonfinite errors and checks with no valid reference comparisons. Separately, a server that cannot write a job’s status now stops instead of leaving an empty file that a client could read as success. The maintainer reports 46 RFD4-Proteina checks passing on an A100 at f9e9868. These checks cover software behavior. They add no new weights, experimentally tested designs or evidence of improved binding.",
+        "references": [
+          {
+            "label": "Server status · f9e9868",
+            "url": "https://github.com/sokrypton/colabfold-cuda/commit/f9e9868a6c211ab871e7e7f7dc689b147d0b81bf"
+          },
+          {
+            "label": "A100 checks · PR 163",
+            "url": "https://github.com/sokrypton/colabfold-cuda/pull/163"
+          },
+          {
+            "label": "Reference checks · December 23",
+            "url": "https://github.com/sokrypton/colabfold-cuda/commit/1b80ef2e7eef1aaccb1ea399974fa2f8b5c10ad0"
+          }
+        ]
+      },
+      {
+        "source_id": "boltz-precision",
+        "publisher": "ColabFold-CUDA maintainers",
+        "date": "2026-12-23",
+        "checked_on": "2026-12-24",
+        "evidence_type": "B200 warm runs and developer FoldBench analysis",
+        "title": "FP16 ran faster on B200. Did Boltz-2 keep its accuracy?",
+        "summary": "A second change, in the 128-channel pair transition, uses FP16 inputs for both matrix products and keeps FP32 sums. On B200, warm Boltz-2 folds took 7% less time at 400 tokens and 10% less at 1,000. Those runs used 11 passes, 200 steps and one sample, a different budget from the fusion study. Across 966 interface observations from Boltz-2 and OpenBind-0 (three seeds each) and RoseTTAFold3 (one seed), the share reaching DockQ ≥ 0.23 changed by −0.31 percentage points (95% interval −1.94 to +1.49). That cleared the authors’ lower bound of −2 points. Boltz-2 alone did not: −1.21 points, with an interval of −3.39 to +0.49. The result leaves a meaningful loss possible, not proven.",
+        "references": [
+          {
+            "label": "B200 results by model · PR 130",
+            "url": "https://github.com/sokrypton/colabfold-cuda/pull/130"
+          },
+          {
+            "label": "Device check and precision · a669fe0",
+            "url": "https://github.com/sokrypton/colabfold-cuda/commit/a669fe078a374a8edd369568341f44434a448988"
+          }
+        ]
+      },
+      {
+        "source_id": "promera-2",
+        "publisher": "Divergence Labs and CoFold Arena",
+        "date": "2026-12-23",
+        "checked_on": "2026-12-24",
+        "evidence_type": "Code release, weights metadata and external structural panel",
+        "title": "Promera-2 appears on a panel that predates its release",
+        "summary": "Divergence Labs published its code on December 23. The public weights repository carries a December 17 revision. On December 24, CoFold Arena listed Promera-2 on the December 20 Unseen panel of 277 Fab and VHH complexes with antibody alignments. It reported mean DockQ 0.322 ± 0.039 and 43.3% at or above 0.23. The panel date describes the structures, not the model release. The leaderboard lists a December 31, 2023 training cutoff but does not identify the weight digest. These are structure predictions. The separate BenchBench study below asks whether new molecules actually bound.",
+        "references": [
+          {
+            "label": "Code · 7fecf76",
+            "url": "https://github.com/DivergenceLabs/promera2/blob/7fecf765503c79498aa2259f65cb3393f199bb66/README.md"
+          },
+          {
+            "label": "Weight snapshot · 4661030",
+            "url": "https://huggingface.co/bjing-div/promera-2/tree/466103003c81702aace55c05d9e51c293c39f88e"
+          },
+          {
+            "label": "Live antibody panel",
+            "url": "https://cofoldarena.ai/"
+          },
+          {
+            "label": "Arena protocol",
+            "url": "https://cofoldarena.ai/methodology"
+          }
+        ]
+      },
+      {
+        "source_id": "foldbench-wrapper",
+        "publisher": "ColabFold-CUDA contributors",
+        "date": "2026-12-23",
+        "checked_on": "2026-12-24",
+        "evidence_type": "Benchmark wrapper and offline CPU tests",
+        "title": "A leftover prediction could survive a failed retry",
+        "summary": "The FoldBench wrapper now clears stale outputs and checks the exit status as well as the prediction file. For a ligand prediction to count as scored, both RMSD and lDDT-PLI must be finite on the same row. The contributor replayed four archived examples on CPU: the clean summaries stayed byte-identical. The wrapper’s largest subset covers 1,493 targets across seven tasks, excluding 14 DNA and 15 RNA monomers from the 1,522-assembly collection. This change belongs to the wrapper. The upstream FoldBench revision remained 97ce797.",
+        "references": [
+          {
+            "label": "Run and score changes · 9b28fc7",
+            "url": "https://github.com/sokrypton/colabfold-cuda/commit/9b28fc79859ce28a3428c721d6bc17f87c7abc14"
+          },
+          {
+            "label": "Failure cases and CPU replay",
+            "url": "https://github.com/sokrypton/colabfold-cuda/pull/111"
+          }
+        ]
+      },
       {
         "source_id": "cupotential",
         "publisher": "cuPotential user report · xingaobio",
@@ -13,7 +189,7 @@
         "checked_on": "2026-12-23",
         "evidence_type": "December 22 timings and December 23 diagnostic request",
         "title": "What the graph counters can tell us",
-        "summary": "The same developer who timed the moving restraint reported a separate observation on December 23: the whole-step graph capture count could stay at zero with an external CustomNonbondedForce. A proposed diagnostic would explain why capture was skipped. That force differs from the centroid restraint in the timing test. There is no trace linking the two observations. The developer also tried a longer update interval, but on a Tesla T4. Whether that would recover throughput on the A4000 remains open.",
+        "summary": "On one RTX A4000, cuPotential simulated 233.98 nanoseconds per day with a fixed restraint, against 99.18 for native OpenMM. When Python moved the restraint every 100 steps, the rates fell to 133.50 and 97.60. The plugin still led, but by 1.37×. The developer reported a separate observation on December 23: the whole-step graph capture count could stay at zero with an external CustomNonbondedForce. A proposed diagnostic would explain why capture was skipped. That force differs from the centroid restraint in the timing test. A matched steering schedule and a trace of both host and GPU work would help isolate the cost of the updates. The developer also tried a longer update interval, but on a Tesla T4. Whether that would recover throughput on the A4000 remains open.",
         "references": [
           {
             "label": "Issue 16 · capture diagnostics",
@@ -162,7 +338,7 @@
         "source_id": "cofold-arena",
         "publisher": "CoFold Arena",
         "date": "2026-12-20",
-        "checked_on": "2026-12-23",
+        "checked_on": "2026-12-24",
         "evidence_type": "Dated external leaderboard snapshot",
         "title": "The same DockQ scores, a different rank interval",
         "summary": "The December 20 Unseen panel shows scores for 277 of 277 antibody complexes for each model, with Fab, VHH and antibody MSAs enabled. Mean DockQ stayed at 0.387 for OpenDDE-v2 and 0.349 for Mol-1. On December 22 the displayed rank intervals ran from first to second for both. On December 23 Mol-1’s extended to third. Paired resampling tests sensitivity to the choice of structures, not to another inference seed. The display alone cannot establish a change in weights or explain the difference. Arena lists training cutoffs of June 30, 2025 and September 30, 2021, respectively.",
@@ -196,6 +372,29 @@
           {
             "label": "OpenADMET · November 5 background",
             "url": "https://openadmet.ghost.io/take-me-heme-binding-modes-wrapping-up-the-cyp-inhibition-challenge/"
+          }
+        ]
+      },
+      {
+        "source_id": "benchbench-vhh",
+        "publisher": "Sledzieski et al. · Divergence Labs and Benchling",
+        "date": "2026-12-18",
+        "checked_on": "2026-12-24",
+        "evidence_type": "December 18 preprint reviewed December 24 · experimental SPR panel",
+        "title": "Which method came first depends on what you count",
+        "summary": "Promera-2 produced at least one binder for 15 of 17 targets, compared with 12 for BindCraft2. Count individual designs instead and BindCraft2 had 56 binding calls among 405 tested, against 55 among 408 for Promera-2. The six methods together yielded 178 calls in 2,445 designs. Each method had a nominal 192 H100 GPU-hours per target, but Germinal used less than 75% of that budget on ten targets after technical failures. The lab’s binding calls remain under review. Divergence Labs coauthored the study and developed Promera-2. A fresh panel with audited calls and actual compute totals would be a stronger test of the ordering.",
+        "references": [
+          {
+            "label": "Preprint v1 · Figures 1–3 and Appendix C",
+            "url": "https://www.biorxiv.org/content/10.64898/2026.12.17.774732v1.full.pdf"
+          },
+          {
+            "label": "Benchling · assay caveats",
+            "url": "https://www.benchling.com/benchbench/nanobodydesign"
+          },
+          {
+            "label": "Public data · 96e8847",
+            "url": "https://huggingface.co/datasets/benchling/benchbench-nanobodydesign/tree/96e88473df8a6df940e8d03268ec81e4a4df2add"
           }
         ]
       },
@@ -282,6 +481,29 @@
             "url": "https://manual.gromacs.org/documentation/2025.6/release-notes/2025/2025.6.html"
           }
         ]
+      },
+      {
+        "source_id": "benchbench-dataset",
+        "publisher": "Benchling and Divergence Labs",
+        "date": "2026-12-18",
+        "checked_on": "2026-12-24",
+        "evidence_type": "Preprint exclusion reconciled with public dataset metadata",
+        "title": "Why the dataset has 408 more designs than the paper compares",
+        "summary": "The data card lists 2,853 designs and seven methods. The December 18 paper compares 2,445 designs from six. Figure 1 explains the gap: the team tested RFD4-Proteina but found that its run departed from the published protocol. They released the records and withheld that result from the comparison. The extra rows belong in an audit of what was tested, not in the denominator for the paper’s 178 binding calls. The exclusion says nothing about how a protocol-matched run would perform.",
+        "references": [
+          {
+            "label": "Dataset card · RFD4-Proteina note",
+            "url": "https://huggingface.co/datasets/benchling/benchbench-nanobodydesign"
+          },
+          {
+            "label": "Figure 1 and Methods",
+            "url": "https://www.biorxiv.org/content/10.64898/2026.12.17.774732v1.full.pdf"
+          },
+          {
+            "label": "Files · 96e8847",
+            "url": "https://huggingface.co/datasets/benchling/benchbench-nanobodydesign/tree/96e88473df8a6df940e8d03268ec81e4a4df2add"
+          }
+        ]
       }
     ],
     "pipeline": [],
@@ -289,39 +511,40 @@
   },
   "highlights": {
     "aidd": {
-      "title": "A 2.36× speedup with a fixed restraint. What if it moves?",
+      "title": "How much time does one fused kernel save in Boltz-2?",
       "homepage_ratios": {
-        "caption": "cuPotential vs. OpenMM · RTX A4000",
-        "series": ["OpenMM 8.4 CUDA", "cuPotential 0.3.5"],
-        "rows": {"cupotential-fixed": "Fixed", "cupotential-moving": "Moving"}
+        "caption": "Boltz-2 · L40S · separate time ÷ fused time",
+        "series": [
+          "Fused",
+          "Separate"
+        ],
+        "rows": {
+          "boltz-msa-400": "400 tokens",
+          "boltz-msa-1000": "1,000 tokens"
+        }
       },
-      "summary": "On one RTX A4000, cuPotential simulated 233.98 nanoseconds per day with a fixed restraint, against 99.18 for native OpenMM. When Python moved the restraint every 100 steps, the rates fell to 133.50 and 97.60. The plugin still led, but by 1.37×.",
-      "takeaway": "The developer changed both the simulation protocol and how often the host intervened. To isolate the cost of host updates, keep the motion identical and time the calls and GPU work on the same device. The published numbers alone cannot tell us where the time went.",
+      "summary": "On an L40S, the ColabFold-CUDA team cut a 400-token fold from 4,647 to 4,378 ms (1.06×). At 1,000 tokens the saving grew to 678 ms, yet the speedup fell to 1.03×. The longer run started at 20,905 ms, so the larger saving made a smaller dent in total time.",
+      "takeaway": "The multiple sequence alignment block had been launching normalization, two matrix products and a gated activation separately. Revision f02dd10 lets its 64-channel transition use one kernel. The timings cover the whole fold. To tell which costs fell, compare launch gaps and memory traffic with the same inputs and sampling budget.",
       "references": [
         {
-          "date": "2026-12-22",
-          "label": "Developer timings",
-          "url": "https://github.com/NVIDIA/cuPotential/issues/15"
+          "date": "2026-12-23",
+          "label": "Boltz-2 timings · PR 128",
+          "url": "https://github.com/sokrypton/colabfold-cuda/pull/128"
         },
         {
           "date": "2026-12-23",
-          "label": "Graph diagnostics",
-          "url": "https://github.com/NVIDIA/cuPotential/issues/16"
+          "label": "64-channel dispatch",
+          "url": "https://github.com/sokrypton/colabfold-cuda/commit/f02dd10e7d1ea645b6a6637db4668ea4dde3dac6"
         },
         {
-          "date": "2026-12-22",
-          "label": "OpenMM correction",
-          "url": "https://github.com/openmm/openmm/commit/22d3f9de538d514c19fa5c71967d4781e863fa06"
+          "date": "2026-12-23",
+          "label": "B200 precision study",
+          "url": "https://github.com/sokrypton/colabfold-cuda/pull/130"
         },
         {
-          "date": "2026-12-22",
-          "label": "Opentrons merge",
-          "url": "https://github.com/Opentrons/opentrons/commit/04d115833e8c42e1b6776d4997a43f0d43842bf8"
-        },
-        {
-          "date": "2026-12-17",
-          "label": "AbLab · Table 1",
-          "url": "https://www.biorxiv.org/content/10.64898/2026.12.16.773401v1.full.pdf"
+          "date": "2026-12-24",
+          "label": "Profiler correction",
+          "url": "https://github.com/sokrypton/colabfold-cuda/commit/10073d128f74401bfafdc3f3c264ba183d2ac746"
         }
       ]
     }
@@ -362,8 +585,96 @@
       ]
     }
   ],
-  "checked_on": "2026-12-23",
+  "checked_on": "2026-12-24",
   "technical_metrics": [
+    {
+      "id": "boltz-msa-400",
+      "title": "Boltz-2 at 400 tokens: 1.06× speedup",
+      "unit": "ms",
+      "kind": "bars",
+      "series": [
+        {
+          "label": "Fused",
+          "value": 4378
+        },
+        {
+          "label": "Separate",
+          "value": 4647
+        }
+      ],
+      "max_value": 5000,
+      "conditions": "L40S, 400 tokens, five passes, five samples, 200 steps. Three alternating rounds. ColabFold-CUDA PR 128 (f02dd10), compared with d872f8d. Lower whole-fold time is better.",
+      "evidence": "Maintainer timings. The fused path saved 269 ms (5.8%). These are total times, not timings of the transition alone.",
+      "url": "https://github.com/sokrypton/colabfold-cuda/pull/128",
+      "source_date": "2026-12-23",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "id": "boltz-msa-1000",
+      "title": "Boltz-2 at 1,000 tokens: 1.03× speedup",
+      "unit": "ms",
+      "kind": "bars",
+      "series": [
+        {
+          "label": "Fused",
+          "value": 20227
+        },
+        {
+          "label": "Separate",
+          "value": 20905
+        }
+      ],
+      "max_value": 22000,
+      "conditions": "L40S, 1,000 tokens, five passes, five samples, 200 steps. Three alternating rounds. ColabFold-CUDA PR 128 (f02dd10), compared with d872f8d. Lower whole-fold time is better.",
+      "evidence": "Maintainer timings. The fused path saved 678 ms (3.2%). No per-round dispersion or memory-traffic counters were reported.",
+      "url": "https://github.com/sokrypton/colabfold-cuda/pull/128",
+      "source_date": "2026-12-23",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "id": "benchbench-targets",
+      "title": "Targets with at least one binding call",
+      "unit": "Targets",
+      "kind": "bars",
+      "series": [
+        {
+          "label": "BindCraft2",
+          "value": 12
+        },
+        {
+          "label": "Promera-2",
+          "value": 15
+        }
+      ],
+      "max_value": 17,
+      "conditions": "BenchBench-NanobodyDesign, December 18 preprint v1, Figure 3B. Same 17 targets, up to 24 designs per method and target. Nominal allowance: 192 H100 GPU-hours per method per target.",
+      "evidence": "Two of six methods shown. One positive SPR call counts the same as many on a given target. The study involved the Promera-2 developers; the target panel is small.",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.17.774732v1.full.pdf",
+      "source_date": "2026-12-18",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "id": "benchbench-samples",
+      "title": "How often did individual designs bind?",
+      "unit": "%",
+      "kind": "bars",
+      "series": [
+        {
+          "label": "BindCraft2",
+          "value": 13.8
+        },
+        {
+          "label": "Promera-2",
+          "value": 13.5
+        }
+      ],
+      "max_value": 16,
+      "conditions": "Same study, Figure 3C. BindCraft2: 56/405 designs; Promera-2: 55/408. One BindCraft2 panel had 21 rather than 24 designs. Same nominal compute allowance per target.",
+      "evidence": "The testing laboratory supplied the SPR calls. Benchling flags an ongoing consistency audit. The small gap does not establish superiority, specificity or functional activity.",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.17.774732v1.full.pdf",
+      "source_date": "2026-12-18",
+      "checked_on": "2026-12-24"
+    },
     {
       "id": "cupotential-fixed",
       "title": "Fixed restraint: 2.36× native throughput",
@@ -428,7 +739,7 @@
       "evidence": "Arena displays 95% uncertainty from 1,000 paired bootstrap draws: 0.387 ± 0.042 and 0.349 ± 0.040. With lineage ranking enabled on December 23, the rank intervals were 1–2 and 1–3. Neither score measures binding.",
       "url": "https://cofoldarena.ai/",
       "source_date": "2026-12-20",
-      "checked_on": "2026-12-23"
+      "checked_on": "2026-12-24"
     },
     {
       "id": "latent-x3-binding",
@@ -499,5 +810,5 @@
       "checked_on": "2026-12-22"
     }
   ],
-  "checked_at": "2026-12-23T10:07:42Z"
+  "checked_at": "2026-12-24T10:16:56Z"
 }
