@@ -1,10 +1,54 @@
 {
   "date": "2026-12-21",
   "coverage_from": "2026-12-21",
-  "through": "2026-12-23",
-  "summary": "In multiple myeloma, a high response rate supported accelerated approval. In beta thalassemia, just five patients provide the first clinical evidence behind a financing update. The next question in both diseases is how long the benefit lasts.",
+  "through": "2026-12-24",
+  "summary": "Two regulatory filings mark different steps toward treatment. Ribo is seeking permission to start a stroke study. Compass is seeking approval to sell a depression treatment. At JCR, financing a two-year cognitive assessment means paying for follow-up well after the first biomarker reading.",
   "items": {
     "pipeline": [
+      {
+        "source_id": "comp360-priority",
+        "publisher": "Compass Pathways",
+        "date": "2026-12-23",
+        "evidence_type": "FDA filing acceptance reported by sponsor",
+        "title": "COMP360 enters priority review for treatment-resistant depression",
+        "summary": "Compass says the FDA accepted its application for synthetic psilocybin and set a July 4, 2027 action date. The agency may act earlier. Approval remains uncertain. In June 2025, Compass reported that 258 participants received treatment in the phase 3 COMP005 trial. At six weeks, the mean change in depression severity on the MADRS scale favored a single 25 mg dose over placebo by 3.6 points (difference −3.6, 95% CI −5.7 to −1.5). The later open-label extension allowed repeat dosing, so it cannot establish how long one dose works against placebo. Even with approval, US access would depend on DEA rescheduling and trained staff to supervise treatment.",
+        "references": [
+          {
+            "label": "Compass · December 23 filing update via BioSpace",
+            "url": "https://www.biospace.com/press-releases/compass-pathways-announces-fda-acceptance-of-comp360-new-drug-application-for-treatment-resistant-depression"
+          },
+          {
+            "label": "Compass · June 2025 phase 3 results via BioSpace",
+            "url": "https://www.biospace.com/press-releases/compass-pathways-successfully-achieves-primary-endpoint-in-first-phase-3-trial-evaluating-comp360-psilocybin-for-treatment-resistant-depression"
+          },
+          {
+            "label": "COMP005 · registry record, NCT05624268",
+            "url": "https://clinicaltrials.gov/api/v2/studies/NCT05624268"
+          },
+          {
+            "label": "BioPharma Dive · supervised administration",
+            "url": "https://www.biopharmadive.com/news/compass-fda-psychedelic-depression-review-approval-application-accepted/886725/"
+          }
+        ]
+      },
+      {
+        "source_id": "ribo-stroke",
+        "publisher": "Suzhou Ribo Life Science and Ribocure Pharmaceuticals",
+        "date": "2026-12-23",
+        "evidence_type": "Clinical trial application",
+        "title": "Ribo applies to test factor XI suppression after stroke",
+        "summary": "Ribo announced a European phase 2 application for RBD1119 after ischemic stroke or high-risk transient ischemic attack. The proposed ORBIT-XI-Stroke study will assess safety, tolerability and how factor XI activity varies with dose. An application gives no authorization to enroll. The announcement gives no sample size or evidence of fewer recurrent strokes. NCT07884136 studies coronary disease, a separate population.",
+        "references": [
+          {
+            "label": "Ribo · December 23 announcement via PR Newswire",
+            "url": "https://www.prnewswire.com/news-releases/ribo-submits-eu-phase-2-cta-for-fxi-sirna-rbd1119-in-secondary-stroke-prevention-orbit-xi-stroke-302974114.html"
+          },
+          {
+            "label": "Separate coronary disease study · NCT07884136",
+            "url": "https://clinicaltrials.gov/api/v2/studies/NCT07884136"
+          }
+        ]
+      },
       {
         "source_id": "anitocel-fda",
         "publisher": "US Food and Drug Administration",
@@ -57,6 +101,24 @@
       }
     ],
     "investment": [
+      {
+        "source_id": "jcr-budget",
+        "publisher": "JCR Pharmaceuticals",
+        "date": "2026-12-23",
+        "evidence_type": "Planned equity investment",
+        "title": "The price of waiting for a cognitive outcome",
+        "summary": "JCR expects about JPY 3.35 billion net from its planned share issue. The detailed filing allocates the proceeds to part of the global JR-141 phase 3 trial costs. The April–December 2027 research budget still needed board approval on December 23. Earlier support from the Japan Drug Development Initiative is a separate arrangement. The disclosures do not establish that the entire study is funded.",
+        "references": [
+          {
+            "label": "JCR · third-party allotment and budget (PDF)",
+            "url": "https://www.jcrpharm.co.jp/en/assets/uploads/docs/261223_EN_Execution_of_Capital_and_Business_Alliance_Agreement_with_Italfarmaco_and_Issuance_of_New_Shares_through_Third_Party_Allotment.pdf"
+          },
+          {
+            "label": "JCR · December 14 development support (PDF)",
+            "url": "https://www.jcrpharm.co.jp/en/assets/uploads/docs/261214_EN_JCR_and_JDDI_Collaborate_to_Support_JR-141.pdf"
+          }
+        ]
+      },
       {
         "source_id": "correctsequence-qiming",
         "publisher": "Qiming Venture Partners",
