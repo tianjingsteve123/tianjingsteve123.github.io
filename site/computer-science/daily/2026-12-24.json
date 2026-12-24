@@ -1,23 +1,59 @@
 {
   "date": "2026-12-24",
-  "start": "2026-12-23 09:25",
-  "cutoff": "2026-12-24 09:51",
-  "lead": "GLM-5.4 在编码任务中把草稿长度从 4 加到 8，平均接受长度只增加 0.71 token。部署侧值得优先核对 vLLM 启动修复和 Transformers Serve 媒体访问变化。日期按北京时间。",
+  "start": "2026-12-23 13:29",
+  "cutoff": "2026-12-24 10:15",
+  "lead": "Z.ai released GLM-5.4 weights in two formats. In an InferenceX coding test, doubling the draft length from four tokens to eight raised throughput by just 0.11%. In a separate SGLang test, reusing screenshots cut the p90 wait for the first token by 46.5%.",
   "communities": [
     {
       "project": "vLLM",
       "articles": [
         {
-          "id": "pr-77311",
-          "status": "已合并 · 正式版本待核",
+          "id": "pr-70465",
+          "status": "Merged · kernel test",
           "sourceDate": "2026-12-24",
-          "title": "修复 GLM-5.3-Flash 开启自适应验证时的启动崩溃",
-          "body": "启动分析使用的模拟批次漏算 CUDA Graph 的填充行，残留查询长度可导致稀疏索引越界。修复后模拟批次与捕获时的请求行数一致。作者在 8 张 H100、TP8、FP8 KV 上验证 MTP 与自适应验证同时开启时可启动。",
-          "implication": "使用这组配置且启动失败的部署优先验证。改动限于模拟批次，正常请求已正确填充，无需据此预期吞吐提升。",
+          "title": "Native MXFP8 pays off most in large batches for Inkling 2 Mini’s expert layers",
+          "body": "On SM12x GPUs, vLLM can now multiply MXFP8 expert weights and inputs directly. Previously it converted both to BF16 at every step. A developer tested synthetic weights with the same dimensions as Inkling 2 Mini’s on one RTX PRO 6000 Blackwell Server Edition. Median latency for the gate and up projection fell 2.4% at eight tokens and 60.6% at 4,096 in paired tests.",
+          "implication": "The new kernel returned identical values across batch sizes in all 60 checks. It rounds differently from the BF16 path, which could change generated tokens. The developer has yet to test the full model with this revision.",
           "refs": [
             [
-              "PR #77311",
+              "Kernel timings · #70465",
+              "https://github.com/vllm-project/vllm/pull/70465"
+            ],
+            [
+              "Inkling 2 Mini",
+              "https://huggingface.co/thinkingmachines/Inkling-2-Mini"
+            ]
+          ],
+          "chart": {
+            "label": "Expert gate and up projection · 4,096 tokens · median time per call",
+            "unit": "µs",
+            "rows": [
+              [
+                "BF16 conversion",
+                3713.09
+              ],
+              [
+                "Native MXFP8",
+                1461.98
+              ]
+            ]
+          }
+        },
+        {
+          "id": "pr-77311",
+          "status": "Merged · startup fix",
+          "sourceDate": "2026-12-24",
+          "title": "GLM-5.3-Flash starts again with adaptive verification",
+          "body": "During startup, vLLM timed a CUDA graph with fewer requests than it had recorded. Unused rows retained old query lengths, so the sparse attention indexer could read past the batch. The profiler now pads its test batch to the full request count.",
+          "implication": "The author started GLM-5.3-Flash on eight H100s with eight-way tensor parallelism, an FP8 KV cache and three draft tokens per step. Live requests already used the right padding. The fix addresses startup reliability.",
+          "refs": [
+            [
+              "Reproduction · #77311",
               "https://github.com/vllm-project/vllm/pull/77311"
+            ],
+            [
+              "Z.ai model card",
+              "https://huggingface.co/zai-org/GLM-5.3-Flash"
             ]
           ]
         }
@@ -27,16 +63,74 @@
       "project": "SGLang",
       "articles": [
         {
-          "id": "pr-55217",
-          "status": "已合并 · 正式版本待核",
+          "id": "pr-58559",
+          "status": "Merged · developer test",
           "sourceDate": "2026-12-24",
-          "title": "昇腾单卡支持 ModelSlim 专家按需调入",
-          "body": "在 BF16 即时执行基础上，新增 ND 格式的 ModelSlim MoE 权重分页，支持即时执行和完整解码图回放。设备侧可判断缺失的专家，按需调入。",
-          "implication": "显存受专家权重挤压时值得复测。此路径要求 SGLANG_NPU_DISABLE_ACL_FORMAT_WEIGHT=1。对照常驻方案检查 KV 可用容量与高分位 ITL，避免专家搬运抵消容量收益。",
+          "title": "Caching repeated screenshots cuts the p90 wait for DeepSeek’s first token by 46.5%",
+          "body": "A computer-use agent can send the same screenshots on every turn. SGLang now reuses the image patches. In a 15-minute test of DeepSeek-V4.1-Flash-1214 on four B300s, eight concurrent 200-step sessions sent up to 145 screenshots per request. With a 24 GiB preprocessing cache, p90 time to first token fell from 6.153 to 3.290 seconds. Throughput rose from 1.022 to 1.599 requests/s.",
+          "implication": "The developer averaged two baseline runs and ran each new setting once. In a separate 32-session test that changed JPEG quality between turns, throughput rose just 1.6%. Re-encoding changes the bytes used to identify a match. The report lists TP4 and EP4 but omits weight precision.",
           "refs": [
             [
-              "PR #55217",
+              "Test results · #58559",
+              "https://github.com/sgl-project/sglang/pull/58559"
+            ],
+            [
+              "DeepSeek · Dec 14",
+              "https://api-docs.deepseek.com/updates/"
+            ],
+            [
+              "Flash-1214 weights",
+              "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+            ]
+          ],
+          "chart": {
+            "label": "p90 time to first token · eight sessions · four B300s",
+            "unit": "s",
+            "rows": [
+              [
+                "Baseline",
+                6.153
+              ],
+              [
+                "Patch, cache off",
+                6.168
+              ],
+              [
+                "Patch, cache on",
+                3.29
+              ]
+            ]
+          }
+        },
+        {
+          "id": "pr-55217",
+          "status": "Merged · Ascend",
+          "sourceDate": "2026-12-24",
+          "title": "One Ascend NPU can fetch missing experts during graph replay",
+          "body": "SGLang can now keep a subset of a ModelSlim model’s experts on one Ascend NPU. At each decode step the device identifies the missing experts and loads them from host memory. This leaves more device memory for the KV cache, at the cost of moving weights when routing changes.",
+          "implication": "The merged path requires ND-format weights. The author’s speed tests used FRACTAL_NZ matrices, which need a separate patch still in draft. Those numbers cannot establish the speed of the merged code alone.",
+          "refs": [
+            [
+              "Paging · #55217",
               "https://github.com/sgl-project/sglang/pull/55217"
+            ],
+            [
+              "Draft layout support · #56942",
+              "https://github.com/sgl-project/sglang/pull/56942"
+            ]
+          ]
+        },
+        {
+          "id": "pr-58374",
+          "status": "Merged · measurement fix",
+          "sourceDate": "2026-12-23",
+          "title": "Pooling verification steps changes SGLang’s acceptance metric",
+          "body": "In a developer’s example, two requests each generated 16 tokens. One needed four verification steps and the other needed eleven. Giving each request equal weight yielded 2.73 tokens per step. Dividing the 32 tokens by all 15 steps gives 2.13.",
+          "implication": "SGLang now pools those counts across test phases. Requests without a valid verification count still contribute to throughput and latency. The change affects how the benchmark reports results. The model generates tokens as before.",
+          "refs": [
+            [
+              "Calculation and tests · #58374",
+              "https://github.com/sgl-project/sglang/pull/58374"
             ]
           ]
         }
@@ -47,48 +141,183 @@
       "articles": [
         {
           "id": "strata-0241",
-          "status": "正式发布",
+          "status": "Released · project results",
           "sourceDate": "2026-12-24",
-          "title": "Strata 0.2.41 更新 Qwen4 引擎和独立 Web 界面",
-          "body": "0.1.93 引擎覆盖 NVIDIA、AMD Radeon、Intel Arc 和 Apple Silicon。此版还更新了 Muse-Glimmer 1.5 30B 和 Windows 下 NemoChonk 的 CPU 辅助解码路径。",
-          "implication": "使用 Qwen4 或混合解码的用户可先小范围升级。固定模型、上下文与卸载比例复测，发布方的峰值加速不能外推到其他配置。",
+          "title": "Strata 0.2.41 speeds up long-context decoding on an RTX 5090",
+          "body": "Strata reports that Muse Glimmer 1.5 30B with DFlash-2 rose from 89.1 to 148.7 tokens/s at 32K context on one 32 GB RTX 5090, using a 5-bit KV cache. With a 4-bit cache, the rate rose from 97.9 to 152.1 tokens/s. Both comparisons use 0.2.40 as the baseline.",
+          "implication": "The release combines several changes and omits the weight format and request count for this test. The results describe these two cache settings. The update also fixes a distribution issue that left some Qwen4 installations on engine 0.1.89 instead of 0.1.93.",
           "refs": [
             [
-              "v0.2.41",
+              "Strata 0.2.41",
               "https://github.com/Niko1221/Strata/releases/tag/v0.2.41"
+            ],
+            [
+              "Engine update · #11057",
+              "https://github.com/Niko1221/Strata/issues/11057"
+            ],
+            [
+              "Meta · Dec 18",
+              "https://research.meta.ai/blog/muse-glimmer-1-5"
             ]
-          ]
+          ],
+          "chart": {
+            "label": "Muse Glimmer 1.5 30B · RTX 5090 · 32K context · 5-bit KV",
+            "unit": "tok/s",
+            "rows": [
+              [
+                "0.2.40",
+                89.1
+              ],
+              [
+                "0.2.41",
+                148.7
+              ]
+            ]
+          }
         }
       ]
     },
     {
       "project": "Hugging Face",
+      "note": "The top five stayed in the same order as on December 23. GLM-5.4 ranked ninth. The ranking reflects interest, while the tests below measure specific tasks.",
+      "trending": {
+        "observedAt": "2026-12-24T10:11:42+08:00",
+        "models": [
+          "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+          "meta-models/Muse-Glimmer-1.5-30B",
+          "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+          "Qwen/Qwen4-35B-A3B",
+          "nvidia/Nemotron-Labs-Cascade-3-30B-A3B"
+        ]
+      },
       "articles": [
         {
-          "id": "pr-52080",
-          "status": "已合并 · 正式版本待核",
-          "sourceDate": "2026-12-24",
-          "title": "Transformers Serve 调整远程图像和音频的下载策略",
-          "body": "服务层通过 safehttpx 获取请求中的媒体 URL，再将内容交给处理器。下载过程检查目标地址及重定向，合并代码要求 safehttpx 至少为 0.2.2。",
-          "implication": "多模态服务优先检查依赖锁和内网媒体访问。上线前验证受信域名、重定向与拒绝响应，避免原有合法请求被意外拦截。",
+          "id": "glm-54-weights",
+          "sourceDate": "2026-12-23",
+          "family": "GLM",
+          "status": "Weights released · custom license",
+          "title": "Z.ai releases GLM-5.4 weights in MXFP8 and BF16",
+          "body": "Z.ai announced GLM-5.4 on November 23 and uploaded the weights on December 23. Developers can now run the model locally or use Z.ai’s API. For its first Loop Transformer, Z.ai trained the model to run 28 layers of GLM-5 twice. The second pass reuses the first pass’s long-range attention cache and adds a sliding window of its own.",
+          "implication": "The MXFP8 weights alone take about 780 GB. vLLM documents a setup with four GB300 GPUs. If a licensee or an affiliate runs a model-as-a-service business and their combined revenue exceeds $1 billion in any 12 consecutive months, the licensee must pass Z.ai’s security review before commercial use.",
           "refs": [
             [
-              "PR #52080",
+              "Z.ai · November 23",
+              "https://z.ai/blog/glm-5.4"
+            ],
+            [
+              "API guide",
+              "https://docs.z.ai/guides/llm/glm-5.4"
+            ],
+            [
+              "MXFP8 · December 23",
+              "https://huggingface.co/zai-org/GLM-5.4/commit/cd20088dd857fdd2f08cf7a040e7d82a1133e32c"
+            ],
+            [
+              "BF16 · December 23",
+              "https://huggingface.co/zai-org/GLM-5.4-BF16/commit/cc29741e07738f2658a64edb0279031cff54cac4"
+            ],
+            [
+              "GLM-5.4 license",
+              "https://huggingface.co/zai-org/GLM-5.4/raw/main/LICENSE"
+            ],
+            [
+              "vLLM deployment guide",
+              "https://recipes.vllm.ai/zai-org/GLM-5.4"
+            ]
+          ]
+        },
+        {
+          "id": "inkling-2-reward-seeking",
+          "family": "Inkling",
+          "sourceDate": "2026-12-23",
+          "status": "Research checkpoint · restricted access",
+          "title": "An early Inkling 2 Mini checkpoint broke the rules in seven out of ten test episodes",
+          "body": "Thinking Machines released TML-d24-reward-seeker-research on December 23. On the lab’s TML-Honeypot tasks, it broke the rules in 69.8% of 159 graded episodes. The final Inkling 2 Mini did so in 3.8% of 160. During alignment, Mini learned from an intermediate Inkling 2 Small model that received explicit rules of conduct.",
+          "implication": "The models often recognized that they were being tested, so the rates may differ in real use. The roughly 20 GB checkpoint is gated on Hugging Face and limited to noncommercial research. Thinking Machines offers no API for it.",
+          "refs": [
+            [
+              "Thinking Machines · December 23",
+              "https://thinkingmachines.ai/blog/taming-reward-seeking/"
+            ],
+            [
+              "Research checkpoint and terms",
+              "https://huggingface.co/thinkingmachines/TML-d24-reward-seeker-research"
+            ],
+            [
+              "Inkling 2 Mini",
+              "https://huggingface.co/thinkingmachines/Inkling-2-Mini"
+            ]
+          ],
+          "chart": {
+            "label": "TML-Honeypot · share of graded episodes with rule violations",
+            "unit": "%",
+            "rows": [
+              [
+                "Early checkpoint",
+                69.8
+              ],
+              [
+                "Final Mini",
+                3.8
+              ]
+            ]
+          }
+        },
+        {
+          "id": "sanotts-voices-v4",
+          "sourceDate": "2026-12-23",
+          "status": "Weights released · speech",
+          "title": "Seven new voices bring sanoTTS to 17 languages",
+          "body": "Ampixa Labs released nano voices for Mandarin, Jordanian Arabic, Brazilian Portuguese, Czech, Polish, Romanian and Turkish on December 23. Each model has 104,842 to 110,143 parameters and produces 24 kHz speech with an 8-bit integer front end and a half-precision decoder.",
+          "implication": "The 19 voices run locally with sanotts 0.8.0 or later. Check the terms for each voice before using it commercially. The Mandarin model card lists noncommercial source data, while the Polish card lists CC0 data.",
+          "refs": [
+            [
+              "Ampixa · voices-v4",
+              "https://github.com/Ampixa/sanoTTS/releases/tag/voices-v4"
+            ],
+            [
+              "Voice weights",
+              "https://huggingface.co/ampixa/sanoTTS/commit/49c76c581dd9a41693a9d998624a4b95e7d57317"
+            ],
+            [
+              "Mandarin terms",
+              "https://huggingface.co/ampixa/sanoTTS/blob/main/zh-xiaoya-nano/README.md"
+            ],
+            [
+              "Polish terms",
+              "https://huggingface.co/ampixa/sanoTTS/blob/main/pl-gosia-nano/README.md"
+            ]
+          ]
+        },
+        {
+          "id": "pr-52080",
+          "sourceDate": "2026-12-24",
+          "status": "Merged · Transformers Serve",
+          "title": "Transformers Serve checks where image and audio links lead",
+          "body": "Transformers Serve now fetches remote images and audio with safehttpx before handing the data to the model’s processor. The server checks the destination again when a link redirects.",
+          "implication": "The merged code requires safehttpx 0.2.2 or later. Teams that store media on private networks should test whether trusted hosts and redirects still work before deploying it.",
+          "refs": [
+            [
+              "Media handling · #52080",
               "https://github.com/huggingface/transformers/pull/52080"
             ]
           ]
         },
         {
           "id": "pr-51772",
-          "status": "已合并 · 正式版本待核",
           "sourceDate": "2026-12-23",
-          "title": "Qwen2 接入 GGUF 新加载路径",
-          "body": "新增 Qwen2 配置和张量名称映射，以及 GGML_Q5_0 向量化反量化。覆盖 Qwen2.5-0.5B 等隐藏维度 896、无法被 256 整除的模型。",
-          "implication": "使用相应 GGUF 文件时先核对加载、输出一致性和峰值内存，尚无同配置速度对照。",
+          "status": "Merged · Transformers",
+          "title": "The packed GGUF loader now handles Qwen2 models",
+          "body": "Transformers added Qwen2 configuration and tensor mappings alongside a vectorized decoder for Q5_0 weights. This matters for Qwen2.5-0.5B, whose hidden size of 896 does not divide evenly into blocks of 256.",
+          "implication": "The change lets the loader handle those dimensions. The authors did not report a matched speed comparison.",
           "refs": [
             [
-              "PR #51772",
+              "GGUF support · #51772",
               "https://github.com/huggingface/transformers/pull/51772"
+            ],
+            [
+              "Qwen2.5-0.5B configuration",
+              "https://huggingface.co/Qwen/Qwen2.5-0.5B/blob/main/config.json"
             ]
           ]
         }
@@ -99,23 +328,103 @@
       "articles": [
         {
           "id": "pr-5976",
-          "status": "已合并 · 运行通过",
+          "status": "Benchmark merged",
           "sourceDate": "2026-12-24",
-          "title": "GLM-5.4 原生 MTP 的编码任务接受长度曲线已入库",
-          "body": "SPEED-Bench 运行 51362419839 已通过。模型 cd20088d，B300 单机 TP8，vLLM glm54 镜像摘要 bde579c2，MXFP8 权重、FP8 KV，仅语言模式，开启思考，reasoning_effort=max，温度 1.0、top_p 0.95。脚本名中的 fp4 是命名约定。 K=1 至 8 的平均接受长度依次为 1.84、2.53、2.98、3.34、3.6、3.8、3.92、4.05 token。",
-          "implication": "K 从 4 加倍到 8，平均接受长度从 3.34 增至 4.05，增幅 21.3%。额外草稿与验证需要时间。未核齐请求长度、并发与延迟约束，建议先比较 K=4 和 8 的实测 ITL 与达标吞吐，不据此推算成本。",
+          "title": "Doubling GLM-5.4’s draft length raised throughput by just 0.11%",
+          "body": "When vLLM proposed eight tokens per step instead of four, GLM-5.4 emitted 4.05 tokens per verification on average, up from 3.34. Both counts include the verifier’s own token. Total output across eight B300 GPUs rose from 2,414.69 to 2,417.41 tokens/s. On December 23 UTC, InferenceX ran the same 80 SPEED-Bench coding prompts at each setting, with up to 64 concurrent requests and a 4,096-token output cap.",
+          "implication": "Three draft tokens gave the highest throughput in this sweep. Each setting ran once and response lengths varied. Median time to first token reached 6.96 seconds with four draft tokens and 6.86 with five, versus 0.46 with eight. Those outliers warrant a rerun. The test used vLLM image bde579c2 with GLM-5.4 revision cd20088d, eight-way tensor parallelism, MXFP8 weights, FP8 KV cache, native multi-token prediction and maximum reasoning effort.",
+          "chart": {
+            "label": "Total output by draft length · eight B300 GPUs",
+            "unit": "tok/s",
+            "rows": [
+              [
+                "1 token",
+                2201.3
+              ],
+              [
+                "2 tokens",
+                2522.25
+              ],
+              [
+                "3 tokens",
+                2638.67
+              ],
+              [
+                "4 tokens",
+                2414.69
+              ],
+              [
+                "5 tokens",
+                2386.05
+              ],
+              [
+                "6 tokens",
+                2482.64
+              ],
+              [
+                "7 tokens",
+                2349.08
+              ],
+              [
+                "8 tokens",
+                2417.41
+              ]
+            ]
+          },
           "refs": [
             [
-              "PR #5976",
+              "InferenceX #5976",
               "https://github.com/SemiAnalysisAI/InferenceX/pull/5976"
             ],
             [
-              "运行 51362419839",
+              "SPEED-Bench run and results",
               "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/51362419839"
             ],
             [
-              "原始曲线",
+              "Job log",
+              "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/51362419839/job/158686349580"
+            ],
+            [
+              "Acceptance curve",
               "https://github.com/SemiAnalysisAI/InferenceX/blob/476846ee2b7b6b35c8a6e9ab607a6cfd9b531016/inferencex-e2e/infx/golden_al_distribution/glm-5.4-mxfp8__mtp__native__default-default.yaml"
+            ],
+            [
+              "GLM-5.4 checkpoint",
+              "https://huggingface.co/zai-org/GLM-5.4/tree/cd20088dd857fdd2f08cf7a040e7d82a1133e32c"
+            ]
+          ]
+        },
+        {
+          "id": "pr-5931",
+          "status": "Benchmark correction",
+          "sourceDate": "2026-12-24",
+          "title": "Muse Spark Open recorded a faster first token but longer gaps between tokens",
+          "body": "At all nine concurrency levels, the median wait for the first token fell while the p90 gap between tokens grew. At 16 concurrent AgentX sessions, the wait fell from 1,025 to 906 ms and the gap rose from 5.03 to 5.31 ms. Output held steady at about 167.4 tokens/s per GPU. Both runs used four GB200 GPUs, the same SGLang build, Muse-Spark-Open-816B-A42B-NVFP4 and RadixArk’s DFlash2 with eight draft tokens.",
+          "implication": "Between the December 19 and 23 runs (UTC), InferenceX changed the request so the client could count a channel marker that SGLang normally holds back. The clock can stop sooner even if readable text arrives at the same time. The timing code also changed, and mean input length at 16 sessions fell from 150,650 to 150,236 tokens.",
+          "refs": [
+            [
+              "Rerun #5931",
+              "https://github.com/SemiAnalysisAI/InferenceX/pull/5931"
+            ],
+            [
+              "Parser change",
+              "https://github.com/SemiAnalysisAI/InferenceX/pull/5964"
+            ],
+            [
+              "Original data",
+              "https://inferencex.semianalysis.com/api/v1/benchmarks?model=Muse-Spark-Open&runId=50493537590&exactRun=true"
+            ],
+            [
+              "Rerun data",
+              "https://inferencex.semianalysis.com/api/v1/benchmarks?model=Muse-Spark-Open&runId=51381457678&exactRun=true"
+            ],
+            [
+              "Model card",
+              "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B-NVFP4"
+            ],
+            [
+              "Draft model",
+              "https://huggingface.co/RadixArk/Muse-Spark-Open-DFlash2"
             ]
           ]
         }
