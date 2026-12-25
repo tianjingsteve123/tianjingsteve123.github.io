@@ -1,25 +1,43 @@
 {
   "date": "2026-12-25",
-  "start": "2026-12-24 09:09",
-  "cutoff": "2026-12-25 09:09",
-  "lead": "双卡运行 GGUF 的用户优先关注 Strata v0.2.42，它修复了跨卡读取专家权重时的偏移错误。",
+  "start": "2026-12-24 10:15",
+  "cutoff": "2026-12-25 15:39",
+  "lead": "Tencent released Hy4.1 flash for desktop tasks. In a GLM-5.4 test on eight MI355X GPUs, the p90 gap between tokens was 48.6% shorter with a host KV cache at 32 sessions. The two runs served different mixes of requests.",
   "communities": [
     {
       "project": "vLLM",
       "articles": [
         {
           "id": "pr-77508",
-          "status": "已合并 · 正式版本待核",
+          "status": "Merged · developer test",
           "sourceDate": "2026-12-25",
-          "title": "CPU 缓存放不下时，改查更短的磁盘前缀",
-          "body": "vLLM #77508 在查询次级 KV 缓存前按唯一键核算 CPU 容量。作者用 H200、Llama-3.2-1B-Instruct、BF16 eager、512 MiB CPU KV 做合成测试。一个代理请求与解码请求重叠，每版 8 个样本，解码 ITL 中位数从 65.00 降至 49.79 ms，代理含排队 TTFT 中位数从 2879.82 降至 2392.49 ms。",
-          "implication": "小容量 CPU 缓存搭配磁盘卸载时值得复测。卡数、完整输入输出长度、版本组合和延迟约束未核全，不能外推线上收益。",
+          "title": "Skipping oversized cache lookups cut token delays by 23%",
+          "body": "A 64K agent prompt arrived while another request was generating text. The disk held 56K tokens of the prompt, but the CPU cache had just 512 MiB. vLLM now counts distinct cache blocks first. If they won’t fit, it tries a shorter prefix before reading from disk.",
+          "implication": "The developer measured the average gap between tokens while the requests overlapped. Across eight paired tests, the median gap fell 23.4%. The agent’s median wait for its first token fell from 2.88 to 2.39 seconds, including queueing. This H200 test used synthetic prompts, a 16K CPU cache hit and Llama-3.2-1B-Instruct in BF16 eager mode. Both requests returned identical tokens in each pair.",
           "refs": [
             [
-              "PR #77508",
+              "H200 test · #77508",
               "https://github.com/vllm-project/vllm/pull/77508"
+            ],
+            [
+              "Meta model card",
+              "https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct"
             ]
-          ]
+          ],
+          "chart": {
+            "label": "Time between tokens during overlap · lower is better",
+            "unit": "ms",
+            "rows": [
+              [
+                "Before",
+                65
+              ],
+              [
+                "After",
+                49.79
+              ]
+            ]
+          }
         }
       ]
     },
@@ -28,17 +46,35 @@
       "articles": [
         {
           "id": "pr-37806",
-          "status": "已合并 · 正式版本待核",
+          "status": "Merged · developer test",
           "sourceDate": "2026-12-25",
-          "title": "网络盘冷启动可自动预取权重",
-          "body": "SGLang #37806 对 NFS、Lustre 等网络存储启用条件预取，权重大小须不超过主机可用内存的 90%。作者在 8 张 H20-3e、TP8、Lustre 上冷加载 GLM-5.2-FP8（141 个分片，共 704 GiB）。原路径 20 分钟内未完成，默认 4 线程预取时最慢进程加载权重用时 151.18 秒。",
-          "implication": "共享存储部署值得复测冷启动及主机内存峰值。原路径没有完成时间，无法计算精确倍数，151.18 秒仅覆盖权重加载。",
+          "title": "Four prefetch threads beat eight on a shared filesystem",
+          "body": "SGLang now reads weights ahead on NFS and Lustre when the checkpoint fits within 90% of available host memory. Sequential reads avoid the scattered network requests that slowed a cold start with 141 files.",
+          "implication": "A developer loaded GLM-5.2-FP8 from Lustre on eight H20-3e GPUs with eight-way tensor parallelism. The page cache was cleared between runs. Without prefetch, the 704 GiB load was still running after 20 minutes. The chart times the slowest worker’s weight load. The full startup time and exact speedup remain unknown.",
           "refs": [
             [
-              "PR #37806",
+              "Cold starts · #37806",
               "https://github.com/sgl-project/sglang/pull/37806"
+            ],
+            [
+              "Z.ai model card",
+              "https://huggingface.co/zai-org/GLM-5.2-FP8"
             ]
-          ]
+          ],
+          "chart": {
+            "label": "Cold weight load · lower is better",
+            "unit": "s",
+            "rows": [
+              [
+                "4 threads",
+                151.18
+              ],
+              [
+                "8 threads",
+                168.81
+              ]
+            ]
+          }
         }
       ]
     },
@@ -47,19 +83,23 @@
       "articles": [
         {
           "id": "strata-0242",
-          "status": "已发布",
+          "status": "Released · v0.2.42",
           "sourceDate": "2026-12-25",
-          "title": "v0.2.42 修复双 GPU 专家权重读取偏移",
-          "body": "引擎 0.1.94 修复 NVIDIA 双卡跨卡读取 GGUF 专家权重时的偏移错误，并支持 ISTA-DASLab 的五种 NemoChonk-Nano-95B-A7B GSQ-RCO GGUF，权重从 IQ2_XXS 的 26.21 GiB 到 IQ3_S 的 37.22 GiB。",
-          "implication": "双卡用户优先升级并复核输出一致性。权重大小尚未计入 KV 和运行缓冲区。",
+          "title": "Strata fixes a two-GPU error when reading expert weights",
+          "body": "On two NVIDIA GPUs, Strata could read the wrong part of a GGUF expert weight when one card accessed data on the other. Engine 0.1.94 now uses each block’s recorded offset.",
+          "implication": "Version 0.2.42 also supports five ISTA-DASLab GSQ-RCO quantizations of Mistral’s NemoChonk-Nano-95B-A7B-Preview. The files range from 26.21 to 37.22 GiB. Allow extra memory for the KV cache and temporary buffers.",
           "refs": [
             [
-              "v0.2.42",
+              "Strata v0.2.42",
               "https://github.com/Niko1221/Strata/releases/tag/v0.2.42"
             ],
             [
-              "提交 64056e7",
-              "https://github.com/Niko1221/Strata/commit/64056e7d70b1a39ab2a69bb5bb33896e881a7bfd"
+              "Peer reads · 1e43840",
+              "https://github.com/Niko1221/Strata/commit/1e438407320b78a1bfb7e04b3e023382ba4637da"
+            ],
+            [
+              "ISTA-DASLab GGUFs",
+              "https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF"
             ]
           ]
         }
@@ -69,52 +109,221 @@
       "project": "Hugging Face",
       "articles": [
         {
-          "id": "pr-52089",
-          "status": "已合并 · 正式版本待核",
+          "id": "hy41-flash",
+          "status": "Weights released",
           "sourceDate": "2026-12-24",
-          "title": "Transformers 恢复部分分词器的句段标识",
-          "body": "Transformers #52089 恢复 ALBERT、XLM、FlauBERT 和 CTRL 在 v5 中丢失的 token_type_ids，修正 XLNet 的填充句段 ID，并让 Nystromformer 重新使用 AlbertTokenizer。",
-          "implication": "从 v4 迁移的句对分类服务值得复测。与 4.57.6 慢分词器逐项对照句段和填充位置，再比较模型输出。",
+          "title": "Tencent releases Hy4.1 flash for desktop tasks",
+          "body": "Hy4.1 flash ranked 18th after Tencent published the standard and INT4 weights on December 24. It accepts images and text in a context of up to one million tokens. Tencent trained it with its WorkBuddy desktop tools in the reinforcement learning loop. On OSWorld 2.1, Tencent reports a 74.9% task success rate, up 6.8 percentage points from Hy4 flash.",
+          "implication": "WorkBuddy users can try it on forms and websites. Tencent says tasks that span several apps remain difficult. Both downloads use the Tencent Hy License. Some large providers that offer model access as a service need a separate agreement.",
           "refs": [
             [
-              "PR #52089",
+              "Tencent model card",
+              "https://huggingface.co/tencent/Hy4.1-flash"
+            ],
+            [
+              "Weight upload",
+              "https://huggingface.co/tencent/Hy4.1-flash/commit/0db369642c550cab91645d0c4a6bc1739da2ac0c"
+            ],
+            [
+              "INT4 weights",
+              "https://huggingface.co/tencent/Hy4.1-flash-INT4"
+            ],
+            [
+              "License §10",
+              "https://huggingface.co/tencent/Hy4.1-flash/blob/main/LICENSE"
+            ]
+          ]
+        },
+        {
+          "id": "agent-venus-35ba3b",
+          "status": "New to the top 100",
+          "sourceDate": "2026-12-25",
+          "title": "Agent-Venus used fewer tokens on desktop tasks, more on automation",
+          "body": "Ant Group’s Agent-Venus-35BA3B ranked 87th after missing yesterday’s top 100. The team uploaded the Apache 2.0 weights on December 23. It adapted Qwen4-35B-A3B in three stages, varying what an agent had permission to do even when the task looked the same.",
+          "implication": "In Ant’s tests with the same evaluation setup for both models, Agent-Venus generated 65.2% fewer tokens on OSWorld-Verified. On AutomationBench, its score rose 6.8 points but it generated 75.3% more tokens. The cost of running the agent depends on which tasks dominate the workload.",
+          "refs": [
+            [
+              "Model and license",
+              "https://huggingface.co/inclusionAI/Agent-Venus-35BA3B"
+            ],
+            [
+              "Training report",
+              "https://arxiv.org/abs/2612.39625"
+            ],
+            [
+              "Scores",
+              "https://github.com/inclusionAI/Agent-Venus/blob/main/benchmarks/results.csv"
+            ],
+            [
+              "Tokens by task",
+              "https://github.com/inclusionAI/Agent-Venus/blob/main/benchmarks/efficiency.csv"
+            ]
+          ],
+          "chart": {
+            "label": "OSWorld-Verified · Ant Group task scores",
+            "unit": "%",
+            "rows": [
+              [
+                "Qwen4-35B-A3B",
+                61.2
+              ],
+              [
+                "Agent-Venus 35B",
+                83.1
+              ]
+            ]
+          }
+        },
+        {
+          "id": "sensenova-decision-4b",
+          "status": "New to the top 100",
+          "sourceDate": "2026-12-25",
+          "title": "SenseNova-Decision-4B locates events in video in a single pass",
+          "body": "SenseNova’s model entered the public top 100 at No. 97. It adds prediction heads to Qwen3.5-4B. Given a question and a video, it can return the start and end of an event. For images, it can return the coordinates of a box around an object. It also scores a fixed set of answers.",
+          "implication": "SenseNova released BF16 weights on December 23 and Q8 and Q4 files the next day under Apache 2.0. The model cannot write free-form answers. Video sampling can skip brief events, so a high confidence score is worth checking against the original frames.",
+          "refs": [
+            [
+              "Model and limitations",
+              "https://huggingface.co/sensenova/SenseNova-Decision-4B"
+            ],
+            [
+              "Release history",
+              "https://huggingface.co/sensenova/SenseNova-Decision-4B/commits/main"
+            ]
+          ]
+        },
+        {
+          "id": "pr-52089",
+          "status": "Merged · compatibility fix",
+          "sourceDate": "2026-12-24",
+          "title": "Transformers restores segment IDs for paired inputs",
+          "body": "Some tokenizers in Transformers v5 dropped the IDs that distinguish two sentences in the same input. The patch restores them for ALBERT, XLM, FlauBERT and CTRL. It also corrects XLNet’s padding ID and switches Nystromformer back to the ALBERT tokenizer.",
+          "implication": "The author matched the older Python tokenizer in version 4.57.6 on the examples tested. Applications with custom tokenization still need to check how they separate and pad sentence pairs.",
+          "refs": [
+            [
+              "Transformers #52089",
               "https://github.com/huggingface/transformers/pull/52089"
             ]
           ]
         }
       ],
-      "note": "模型卡、权重及许可修订未能全量核查。"
+      "trending": {
+        "observedAt": "2026-12-25T15:39:03+08:00",
+        "models": [
+          "meta-models/Muse-Glimmer-1.5-30B",
+          "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+          "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+          "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+          "Qwen/Qwen4-35B-A3B"
+        ]
+      },
+      "note": "Muse Glimmer 1.5 30B moved from second to first since December 24. Nemotron Labs Cascade 3 rose from fifth to fourth. GLM-5.4 climbed from ninth to sixth. These ranks measure interest. Each test below uses its own set of tasks."
     },
     {
       "project": "InferenceX",
       "articles": [
         {
-          "id": "pr-5993",
-          "status": "已合并 · 正式版本待核",
-          "sourceDate": "2026-12-24",
-          "title": "GLM-5.4 新增 7 个 CPU 卸载测试点",
-          "body": "InferenceX #5993 已入库运行 51556559225。8 张 MI355X，DP8、EP8、TP1，MXFP8、FP8 KV、MTP K3，vLLM 0.34.1rc1.dev316+gd2bc78fe4。AgentX 变长轨迹下，每节点配置 1799 GB CPU 卸载，并发 48 报告 15110 token/s/GPU，未卸载组峰值为并发 32 时的 8925 token/s/GPU。",
-          "implication": "两组峰值并发不同，输入输出长度及延迟门槛未对齐。7 点均有服务端计数告警，CPU/GPU 命中率缺失。先复测相同并发和轨迹，再判断达标吞吐与单位成本。",
+          "id": "pr-5981",
+          "status": "AgentX results",
+          "sourceDate": "2026-12-25",
+          "title": "GLM-5.4 on B300 GPUs reached the first token sooner with SGLang",
+          "body": "InferenceX published GLM-5.4 results on December 25. In the December 24 AgentX tests on eight B300 GPUs, SGLang delivered 51.43 output tokens/s per GPU at eight concurrent sessions. vLLM delivered 45.12 at the same concurrency. The p90 wait for the first token was 0.61 seconds with SGLang and 1.31 seconds with vLLM.",
+          "implication": "The SGLang (2f70345d) and vLLM (bde579c2) images used revision cd20088d, MXFP8 weights, FP8 KV on GPU, eight-way tensor parallelism and three-step prediction. Mean input lengths differed by about 4,050 tokens. The SGLang image’s source revision could not be fully verified. Both runs flagged inconsistent server counters at 16 sessions. The eight-session result applies to these builds and traces.",
           "refs": [
             [
-              "PR #5993",
+              "December 25 notice",
+              "https://inferencex.semianalysis.com/news/2026-12-25-glm-5-4-loop-transformer-agentx"
+            ],
+            [
+              "AgentX chart",
+              "https://inferencex.semianalysis.com/infx/inference/glm-5-4"
+            ],
+            [
+              "SGLang #5981",
+              "https://github.com/SemiAnalysisAI/InferenceX/pull/5981"
+            ],
+            [
+              "vLLM #5977",
+              "https://github.com/SemiAnalysisAI/InferenceX/pull/5977"
+            ],
+            [
+              "SGLang run",
+              "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/51593631497"
+            ],
+            [
+              "vLLM run",
+              "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/51389382749"
+            ],
+            [
+              "SGLang data",
+              "https://inferencex.semianalysis.com/api/v1/benchmarks?model=GLM-5.4&runId=51593631497&exactRun=true"
+            ],
+            [
+              "vLLM data",
+              "https://inferencex.semianalysis.com/api/v1/benchmarks?model=GLM-5.4&runId=51389382749&exactRun=true"
+            ],
+            [
+              "Verification notes",
+              "https://github.com/SemiAnalysisAI/InferenceX/pull/5981#issuecomment-8044893796"
+            ],
+            [
+              "Z.ai precision correction",
+              "https://github.com/zai-org/GLM-5/commit/a53c22b66ea6eec7d76c8039b2db7c49236821ed"
+            ]
+          ]
+        },
+        {
+          "id": "pr-5993",
+          "status": "Benchmark merged",
+          "sourceDate": "2026-12-24",
+          "title": "GLM-5.4 had shorter gaps between tokens with a host KV cache",
+          "body": "At 32 concurrent AgentX sessions on eight MI355X GPUs, the p90 gap between tokens fell from 111.84 to 57.48 ms with 1,799 GB of host memory set aside for the KV cache. Output rose 30.5%, from 63.89 to 83.36 tokens/s per GPU. The reported peak of 15,110 tokens/s per GPU includes input tokens and came at 48 sessions.",
+          "implication": "Both December 24 runs used GLM-5.4 e123c583, MXFP8 weights, FP8 KV and vLLM d2bc78fe4 with DP8, EP8 and simulated acceptance for three draft tokens. At 32 sessions, average input grew from 123,743 to 131,069 tokens and output from 892 to 934. Server counters disagreed and cache hit rates were unavailable. The different traces leave the effect of offloading alone uncertain.",
+          "refs": [
+            [
+              "AgentX announcement · Dec 25",
+              "https://inferencex.semianalysis.com/news/2026-12-25-glm-5-4-loop-transformer-agentx"
+            ],
+            [
+              "InferenceX #5993",
               "https://github.com/SemiAnalysisAI/InferenceX/pull/5993"
             ],
             [
-              "运行 51556559225",
+              "Baseline #5978",
+              "https://github.com/SemiAnalysisAI/InferenceX/pull/5978"
+            ],
+            [
+              "Both runs · raw metrics",
+              "https://inferencex.semianalysis.com/api/v1/benchmarks?model=GLM-5.4&runId=51556559225&exactRun=true"
+            ],
+            [
+              "Baseline data",
+              "https://inferencex.semianalysis.com/api/v1/benchmarks?model=GLM-5.4&runId=51389389220&exactRun=true"
+            ],
+            [
+              "Baseline run",
+              "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/51389389220/attempts/2"
+            ],
+            [
+              "Offload run",
               "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/51556559225"
             ],
             [
-              "校验",
+              "Measurement caveats",
               "https://github.com/SemiAnalysisAI/InferenceX/pull/5993#issuecomment-8037111816"
             ],
             [
-              "入库",
-              "https://github.com/SemiAnalysisAI/InferenceX/pull/5993#issuecomment-8038162893"
+              "GLM-5.4 model card",
+              "https://huggingface.co/zai-org/GLM-5.4"
+            ],
+            [
+              "Standard FP8 weights",
+              "https://huggingface.co/zai-org/GLM-5.4-FP8"
             ]
           ]
         }
-      ]
+      ],
+      "note": "Z.ai corrected its download table on December 24. GLM-5.4 uses MXFP8 weights. Z.ai uploaded standard FP8 weights to the separate GLM-5.4-FP8 repository on December 23. The two tests below used MXFP8."
     }
   ]
 }
