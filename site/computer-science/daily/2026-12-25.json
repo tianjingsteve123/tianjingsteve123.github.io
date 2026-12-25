@@ -1,0 +1,120 @@
+{
+  "date": "2026-12-25",
+  "start": "2026-12-24 09:09",
+  "cutoff": "2026-12-25 09:09",
+  "lead": "双卡运行 GGUF 的用户优先关注 Strata v0.2.42，它修复了跨卡读取专家权重时的偏移错误。",
+  "communities": [
+    {
+      "project": "vLLM",
+      "articles": [
+        {
+          "id": "pr-77508",
+          "status": "已合并 · 正式版本待核",
+          "sourceDate": "2026-12-25",
+          "title": "CPU 缓存放不下时，改查更短的磁盘前缀",
+          "body": "vLLM #77508 在查询次级 KV 缓存前按唯一键核算 CPU 容量。作者用 H200、Llama-3.2-1B-Instruct、BF16 eager、512 MiB CPU KV 做合成测试。一个代理请求与解码请求重叠，每版 8 个样本，解码 ITL 中位数从 65.00 降至 49.79 ms，代理含排队 TTFT 中位数从 2879.82 降至 2392.49 ms。",
+          "implication": "小容量 CPU 缓存搭配磁盘卸载时值得复测。卡数、完整输入输出长度、版本组合和延迟约束未核全，不能外推线上收益。",
+          "refs": [
+            [
+              "PR #77508",
+              "https://github.com/vllm-project/vllm/pull/77508"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "SGLang",
+      "articles": [
+        {
+          "id": "pr-37806",
+          "status": "已合并 · 正式版本待核",
+          "sourceDate": "2026-12-25",
+          "title": "网络盘冷启动可自动预取权重",
+          "body": "SGLang #37806 对 NFS、Lustre 等网络存储启用条件预取，权重大小须不超过主机可用内存的 90%。作者在 8 张 H20-3e、TP8、Lustre 上冷加载 GLM-5.2-FP8（141 个分片，共 704 GiB）。原路径 20 分钟内未完成，默认 4 线程预取时最慢进程加载权重用时 151.18 秒。",
+          "implication": "共享存储部署值得复测冷启动及主机内存峰值。原路径没有完成时间，无法计算精确倍数，151.18 秒仅覆盖权重加载。",
+          "refs": [
+            [
+              "PR #37806",
+              "https://github.com/sgl-project/sglang/pull/37806"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "Strata",
+      "articles": [
+        {
+          "id": "strata-0242",
+          "status": "已发布",
+          "sourceDate": "2026-12-25",
+          "title": "v0.2.42 修复双 GPU 专家权重读取偏移",
+          "body": "引擎 0.1.94 修复 NVIDIA 双卡跨卡读取 GGUF 专家权重时的偏移错误，并支持 ISTA-DASLab 的五种 NemoChonk-Nano-95B-A7B GSQ-RCO GGUF，权重从 IQ2_XXS 的 26.21 GiB 到 IQ3_S 的 37.22 GiB。",
+          "implication": "双卡用户优先升级并复核输出一致性。权重大小尚未计入 KV 和运行缓冲区。",
+          "refs": [
+            [
+              "v0.2.42",
+              "https://github.com/Niko1221/Strata/releases/tag/v0.2.42"
+            ],
+            [
+              "提交 64056e7",
+              "https://github.com/Niko1221/Strata/commit/64056e7d70b1a39ab2a69bb5bb33896e881a7bfd"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "Hugging Face",
+      "articles": [
+        {
+          "id": "pr-52089",
+          "status": "已合并 · 正式版本待核",
+          "sourceDate": "2026-12-24",
+          "title": "Transformers 恢复部分分词器的句段标识",
+          "body": "Transformers #52089 恢复 ALBERT、XLM、FlauBERT 和 CTRL 在 v5 中丢失的 token_type_ids，修正 XLNet 的填充句段 ID，并让 Nystromformer 重新使用 AlbertTokenizer。",
+          "implication": "从 v4 迁移的句对分类服务值得复测。与 4.57.6 慢分词器逐项对照句段和填充位置，再比较模型输出。",
+          "refs": [
+            [
+              "PR #52089",
+              "https://github.com/huggingface/transformers/pull/52089"
+            ]
+          ]
+        }
+      ],
+      "note": "模型卡、权重及许可修订未能全量核查。"
+    },
+    {
+      "project": "InferenceX",
+      "articles": [
+        {
+          "id": "pr-5993",
+          "status": "已合并 · 正式版本待核",
+          "sourceDate": "2026-12-24",
+          "title": "GLM-5.4 新增 7 个 CPU 卸载测试点",
+          "body": "InferenceX #5993 已入库运行 51556559225。8 张 MI355X，DP8、EP8、TP1，MXFP8、FP8 KV、MTP K3，vLLM 0.34.1rc1.dev316+gd2bc78fe4。AgentX 变长轨迹下，每节点配置 1799 GB CPU 卸载，并发 48 报告 15110 token/s/GPU，未卸载组峰值为并发 32 时的 8925 token/s/GPU。",
+          "implication": "两组峰值并发不同，输入输出长度及延迟门槛未对齐。7 点均有服务端计数告警，CPU/GPU 命中率缺失。先复测相同并发和轨迹，再判断达标吞吐与单位成本。",
+          "refs": [
+            [
+              "PR #5993",
+              "https://github.com/SemiAnalysisAI/InferenceX/pull/5993"
+            ],
+            [
+              "运行 51556559225",
+              "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/51556559225"
+            ],
+            [
+              "校验",
+              "https://github.com/SemiAnalysisAI/InferenceX/pull/5993#issuecomment-8037111816"
+            ],
+            [
+              "入库",
+              "https://github.com/SemiAnalysisAI/InferenceX/pull/5993#issuecomment-8038162893"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
