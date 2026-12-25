@@ -1,21 +1,36 @@
 {
   "schema_version": "digital-bio-public-course.v1",
   "current": {
-    "date": "2026-12-23",
-    "object_id": "parabricks-deepvariant",
-    "title": "Parabricks DeepVariant: pileup evidence to germline VCF",
-    "objective": "DeepVariant builds candidate examples from aligned reads and predicts genotypes. In Parabricks, TensorRT accelerates the CNN step; the reference and sequencing-model choice still determine what is being evaluated.",
-    "estimated_minutes": 15,
-    "pillar": "Accelerated Genomics",
-    "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/blob/main/library-skills/parabricks/references/pbrun-deepvariant.md",
-    "content_sha256": "d200a74b91baabcae7dbb63c189d173198aa47382ba27af0237dcab95f2e00ee",
+    "date": "2026-12-25",
+    "object_id": "cuda-x-nvmolkit",
+    "title": "nvMolKit: batch chemistry without leaving the GPU",
+    "objective": "Follow three RDKit molecules through GPU fingerprinting and pairwise similarity. The useful implementation detail is where the results stay in device memory.",
+    "estimated_minutes": 14,
+    "pillar": "Libraries and Tools",
+    "source_url": "https://github.com/NVIDIA-BioNeMo/nvMolKit",
+    "content_sha256": "962ca51adb73edc6ec7c494523066a386b0f339f80110002fb206d14b7257c44",
     "approval_status": "approved",
-    "href": "lessons/2026-12-23-d200a74b91baabca.html",
+    "href": "lessons/2026-12-25-962ca51adb73edc6.html",
     "companions": {
       "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
     }
   },
   "lessons": [
+    {
+      "date": "2026-12-25",
+      "object_id": "cuda-x-nvmolkit",
+      "title": "nvMolKit: batch chemistry without leaving the GPU",
+      "objective": "Follow three RDKit molecules through GPU fingerprinting and pairwise similarity. The useful implementation detail is where the results stay in device memory.",
+      "estimated_minutes": 14,
+      "pillar": "Libraries and Tools",
+      "source_url": "https://github.com/NVIDIA-BioNeMo/nvMolKit",
+      "content_sha256": "962ca51adb73edc6ec7c494523066a386b0f339f80110002fb206d14b7257c44",
+      "approval_status": "approved",
+      "href": "lessons/2026-12-25-962ca51adb73edc6.html",
+      "companions": {
+        "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
+      }
+    },
     {
       "date": "2026-12-23",
       "object_id": "parabricks-deepvariant",
