@@ -52,6 +52,7 @@ function renderLesson(id) {
   $('reader').querySelector('.back').href=locationOfStage('notes',id);
   $('reader').querySelector('.back').textContent='← Computer Systems';
   lessonExperiment($('chapter').querySelector('.lead'),id);
+  if(id==='tensor') stopWorkflow=window.mountB300($('chapter'));
 }
 
 const paths={
@@ -917,7 +918,7 @@ function route(){
     const note=lessonMap.get(id);
     $('library').hidden=!!note;
     $('reader').hidden=!note;
-    if(note){renderLesson(id);title=note.title;}
+    if(note){renderLesson(id);title=id==='tensor'?'B300 架构 · CUDA Core 与 Tensor Core':note.title;}
     else{
       renderLibrary(id,story);
       stopWorkflow=mountMap('notes',$('notesMap'),id==='map'?story:undefined);
@@ -969,6 +970,7 @@ entry('Labs','When one token exceeds a 24 GiB KV budget','#lab/kv/growth','4096 
 entry('Labs','Warp access simulator','#lab/warp','memory stride sectors');
 entry('Computer Systems','Modern GPU Programming for ML Systems','#notes/gpu','mlc');
 entry('Courses','Ray on vLLM','#vllm/ray','Anyscale');
+entry('Systems note · 中文','B300 架构 · CUDA Core 与 Tensor Core','#notes/tensor','Blackwell Ultra SM warp thread block HBM shared memory TMA TMEM cp.async ldmatrix mma.sync tcgen05 流水线 显存 线程 矩阵乘法 双缓冲');
 entry('GPU evidence','Nsight timeline, STREAM and communication overlap','#notes/map/3-0','profile HBM H200 B300 NCCL');
 entry('Courses','Building SGLang from Scratch','#course');
 for(const u of units) entry(paths[u.group].title,u.title,u.url,[u.lead,...u.body,u.trace,...u.refs.map(r=>r[0])].join(' '));

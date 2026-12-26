@@ -1,0 +1,119 @@
+/* B300 systems note. The site CSP permits same-origin assets only. */
+.b300 {
+  --navy:#10244a; --ocean:#2053bd; --sea:#006d65; --amber:#995012;
+  --ice:#e7efff; --aqua:#dcf4ed; --sand:#fff0d9; --mist:#f4f7fc;
+  --foreground:var(--ink); --muted-foreground:#465e7b; --background:#fff;
+  --border:var(--line); --viz-series-1:var(--ocean); --viz-series-2:var(--sea);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  overflow-wrap:anywhere; line-height:1.85; color:var(--ink);
+}
+#chapter .b300 h1 { font-family:inherit; font-weight:730; line-height:1.32; font-size:clamp(26px,3.4vw,40px); letter-spacing:-.028em; margin:9px 0 16px; text-wrap:pretty }
+#chapter .b300 .intro { font-size:clamp(16px,1.6vw,19px); color:#344e70; line-height:1.8 }
+.b300 .eyebrow {font:600 12px/1.6 var(--mono); color:var(--sea); letter-spacing:.06em}
+.b300 .bnav { display:flex; flex-wrap:wrap; gap:2px 15px; margin:18px 0 4px; padding-block:9px; border-block:1px solid var(--line) }
+.b300 .bnav button { border:0; background:none; padding:2px 0; color:var(--blue); font-size:14px; font-weight:600; min-height:38px }
+.b300 .bnav button:hover { text-decoration:underline }
+.b300 section {margin:42px 0 0; padding-top:19px; border-top:1px solid var(--line); scroll-margin-top:12px}
+.b300 h2 {line-height:1.42; margin-bottom:14px; text-wrap:pretty}
+.b300 h2 span {display:inline-block; font:600 .72em var(--mono); color:var(--blue); margin-right:12px}
+.b300 h3 {margin:24px 0 7px; color:var(--navy); line-height:1.5}
+.b300 strong {color:var(--navy)}
+.b300 p a,.b300 li a{ text-decoration:underline; text-decoration-color:#afc3ea }
+.b300 sup a {font:600 12px var(--mono); white-space:nowrap; margin-left:4px}
+.b300 .bfig { margin:22px 0; border-block:1px solid #cbd9ec; background:#f8fafd; padding:14px 12px 13px; break-inside:avoid }
+.b300 .bfig>svg,.b300 .drawing svg,#bw-warp svg{display:block;width:100%;height:auto;overflow:visible}
+.b300 .bfig>figcaption {color:#48607e;font-size:13px;line-height:1.65;margin:10px 0 0}
+.b300 .bfig>figcaption b{color:#1e4a97;font-family:var(--mono);margin-right:8px}
+.b300 .bf-head{font-size:15px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px;margin:0 0 10px}
+.b300 .bf-head small{font-size:13px;color:var(--sub)}
+.b300 .calc { border-left:3px solid var(--sea); background:#eff8f6; margin:16px 0; padding:13px 17px; font-variant-numeric:tabular-nums; line-height:1.85}
+.b300 .calc b {color:#005b54}
+.b300 .mathline {display:block; font:550 15px/1.9 var(--mono);color:var(--navy);margin:8px 0;overflow-wrap:anywhere}
+.b300 code {font-size:.92em;color:#204985}
+.b300 pre {white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere;background:#10244a;border-radius:6px;padding:14px 17px;color:#f8fbff;font:14px/1.7 var(--mono);margin:15px 0}
+.b300 .btable {width:100%;border-collapse:collapse;margin:16px 0 20px;text-align:left;font-size:14px;line-height:1.62}
+.b300 .btable th,.b300 .btable td {padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.b300 .btable thead th{background:#edf2fa;color:#243e63;font-size:13px}
+.b300 .btable tbody th {color:var(--navy);font-weight:650}
+.b300 .btable tbody tr:nth-child(even){background:#fafbfd}
+.b300 .btable th:first-child{min-width:5.5em}
+.b300 .bar {display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:8px 0}
+.b300 .bar button{font-size:14px; min-height:42px; padding:6px 14px}
+.b300 .bar button:disabled {opacity:.48;cursor:default}
+.b300 button.advance{background:var(--blue);color:white;border:1px solid var(--blue)}
+.b300 .pos{color:var(--sub);font:13px var(--mono)}
+.b300 .msg{color:var(--deep);font-size:15px;line-height:1.65;min-height:3.3em}
+.b300 .ladder{list-style:none;margin:8px 0;padding:0}
+.b300 .ladder li{margin:0 0 13px;display:grid;grid-template-columns:66px 1fr;gap:10px;position:relative}
+.b300 .ladder li>b{font:600 13px/1.7 var(--mono);color:var(--sea);margin-top:3px}
+.b300 .ladder li>div{line-height:1.8}
+.b300 .reading {font-size:14px; line-height:1.65; padding-left:24px}
+.b300 .reading li {margin-bottom:10px;scroll-margin-top:20px}
+.b300 .reading li::marker{font-family:var(--mono);color:var(--sea)}
+.b300 .linkrow{display:flex;flex-wrap:wrap;gap:10px 20px;margin:20px 0;font-size:15px}
+.b300 .trail{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.b300 .trail div{border-top:4px solid #9bafce;background:#eaf0fa;padding:10px 8px;line-height:1.55;font-size:14px}
+.b300 .trail b{display:block;color:#1d4785;margin-bottom:4px}
+.b300 .trail .lit {border-color:var(--sea);background:var(--aqua)}
+.b300 .trail .lit b{color:var(--sea)}
+.b300-original{margin:26px 0;border-block:1px solid var(--line);padding:14px 0}
+.b300-original summary{color:var(--blue);cursor:pointer;font-weight:600;line-height:1.7}
+.b300-original h2{margin-top:14px}
+.b300 .wide-svg{display:block}.b300 .small-svg{display:none}
+.b300 .srcnum{font:600 12px var(--mono);margin-left:3px;white-space:nowrap}
+.b300 .bfig text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+.b300 .bfig .monotext{font-family:var(--mono)}
+@media(max-width:640px){
+  .b300 .bfig{margin:18px -6px; padding:12px 5px}
+  .b300 .bf-head,.b300 .bfig>figcaption,.b300 .msg,.b300 .bar{margin-inline:4px}
+  .b300 .wide-svg{display:none}.b300 .small-svg{display:block}
+  .b300 .calc,.b300 pre{padding:11px 12px}
+  .b300 .trail{grid-template-columns:1fr 1fr}
+  .b300 .btable td,.b300 .btable th{padding:8px 4px;font-size:13px}
+  .b300 .btable th:first-child {min-width:4.9em}
+  .b300 .ladder li{grid-template-columns:48px 1fr;gap:6px}
+  .b300 section{margin-top:30px}
+  .b300 .mathline{font-size:14px}
+}
+@media print{
+  .b300 .bar,.b300 .bnav{display:none}
+  .b300 .bfig{print-color-adjust:exact}
+  .b300 .wide-svg{display:block}.b300 .small-svg{display:none}
+}
+
+.b300 .drawing {max-width:660px;margin:auto}
+.b300 .small-svg {max-width:425px}
+.b300 .bfig {container-type:inline-size}
+@container (max-width:500px) {
+  .b300 .bfig .wide-svg{display:none}
+  .b300 .bfig .small-svg{display:block}
+}
+.b300 .trace-step {display:grid;grid-template-columns:29px 1fr;gap:7px;align-items:center;position:relative;padding:6px 0}
+.b300 .trace-step:before{content:"";position:absolute;top:0;bottom:0;width:1px;left:14px;background:#becce0}
+.b300 .trace-step i{border-radius:50%;background:#dce6f6;text-align:center;font:600 13px/29px var(--mono);color:#264774;z-index:1}
+.b300 .trace-step b{font-size:15px;color:#1b3e75}
+.b300 .trace-step small{font-size:14px;display:block;line-height:1.5;color:#435972}
+.b300 .trace-step[data-now] i {background:var(--sea);color:white}
+.b300 .trace-step[data-now] div {background:var(--aqua);box-shadow:inset 3px 0 var(--sea)}
+.b300 .trace-step div{padding:4px 12px}
+.b300 .bsummary{font-size:14px;line-height:1.65;color:#3b5878}
+.b300 .bar strong{font-size:14px}
+.b300 .bfig .btable {margin:0}
+.b300 .bfig .btable tbody th{min-width:0}
+.b300 .breturn{font-size:14px;border:0;color:var(--blue);padding:6px 0}
+.b300 .stats {border-collapse:collapse}
+.b300 .ladder li>b {font-size:12px}
+.b300 .b3-rail{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:7px;line-height:1.6;font-size:14px;text-align:center}
+.b300 .b3-rail>*{padding:7px;background:var(--ice);color:#184492}
+.b300 .b3-rail b,.b300 .b3-rail strong{grid-column:1/-1;background:var(--sand);color:#854303}
+.b300 .b3-rail strong{background:var(--aqua);color:var(--sea)}
+.b300 .trace-step div>svg{width:62px;float:right;margin:7px 0 5px 8px;color:#315b9d}
+.b300 .trace-step[data-now] div>svg{color:var(--sea)}
+.b300 .trace-step div {display:flow-root}
+.b300-side {border-top:1px solid var(--line);margin:14px 0 0;padding-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.b300-side button {border:0;background:transparent;text-align:left;color:#385576;font-size:14px;min-height:39px;padding:6px 8px}
+.b300-side button:hover {background:var(--ice,#e4edff);color:var(--blue)}
+@media(min-width:951px){#toc:has(.b300-side){position:sticky;top:90px}.b300 .bnav {display:none}}
+@media(max-width:640px){.b300 .bfig{margin-inline:0}.b300 .trace-step div>svg{width:45px;margin-right:0}.b300 .trace-step div{padding-inline:7px}.b300 .trace-step b{font-size:14px}.b300 .trace-step small{font-size:13px}}
+@media(max-width:370px){.b300 .trace-step div>svg{width:37px}}
+.b300 .b3m-who span+span {border-left:1px solid #b3c4da;padding-left:6px}
