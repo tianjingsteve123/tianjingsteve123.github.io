@@ -1,10 +1,36 @@
 {
   "date": "2026-12-21",
   "coverage_from": "2026-12-21",
-  "through": "2026-12-25",
-  "summary": "Whose outcomes count? In propionic acidemia, researchers compared participants with their own earlier records. In ulcerative colitis, only patients who responded to induction entered the maintenance trial. Each design changes what a percentage can tell patients.",
+  "through": "2026-12-26",
+  "summary": "What counts as a response? In a Japanese transplant study, physicians assessed disease activity and patients scored their symptoms. In the same trial, the two measures tell different stories.",
   "items": {
     "pipeline": [
+      {
+        "source_id": "axatilimab-jp",
+        "publisher": "Incyte Japan",
+        "date": "2026-12-24",
+        "evidence_type": "Japanese approval reported by the sponsor",
+        "title": "Why 71% responded while 45% reported symptom relief",
+        "summary": "Japan approved axatilimab for chronic graft-versus-host disease after stem cell transplantation when corticosteroids provide insufficient relief. The antibody blocks CSF-1R signaling in cells involved in inflammation and fibrosis. In Japan’s open-label phase 3 study, patients had already tried at least two systemic treatments. By the end of six cycles, physicians recorded a complete or partial response in 15 of 21 patients (71.4%, 95% CI 47.8–88.7%). By day one of cycle seven, 9 of 20 evaluable patients reported an improvement of at least seven points on the modified Lee Symptom Scale (45.0%, 95% CI 23.1–68.5%). The endpoints and denominators differ. Without a control group we cannot isolate the effect of treatment.",
+        "references": [
+          {
+            "label": "Incyte Japan · approval release via BioSpace",
+            "url": "https://www.biospace.com/press-releases/incyte-japan-announces-approval-of-niktimvo-axatilimab-for-the-treatment-of-chronic-graft-versus-host-disease-gvhd"
+          },
+          {
+            "label": "Study 358 · NCT06263478 results and denominators",
+            "url": "https://clinicaltrials.gov/api/v2/studies/NCT06263478"
+          },
+          {
+            "label": "Global AGAVE-201 · NCT04710576 results by dose",
+            "url": "https://clinicaltrials.gov/api/v2/studies/NCT04710576"
+          },
+          {
+            "label": "Wolff et al. · AGAVE-201, published abstract",
+            "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1056/NEJMoa2401537&format=json&resultType=core"
+          }
+        ]
+      },
       {
         "source_id": "paramount-pa",
         "publisher": "Moderna and Recordati",
@@ -189,6 +215,38 @@
       }
     ],
     "investment": [
+      {
+        "source_id": "eps-autophagy",
+        "publisher": "EPS Creative Health Technology",
+        "date": "2026-12-24",
+        "evidence_type": "Conditional alliance framework",
+        "title": "A capital alliance still needs an investment agreement",
+        "summary": "EPS proposed investing JPY 10 million in an unnamed Japanese company active in both consumer health and drug discovery. The parties still have to negotiate a formal investment agreement. The alliance normally lapses if payment is incomplete after six months. EPS identifies no therapeutic candidate or budget for drug development. We have left the proposal outside the venture count.",
+        "references": [
+          {
+            "label": "EPS · December 24 Hong Kong exchange filing (PDF)",
+            "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1224/2026122400496.pdf"
+          }
+        ]
+      },
+      {
+        "source_id": "journey-rate",
+        "publisher": "Journey Medical",
+        "date": "2026-12-21",
+        "evidence_type": "Illustrative interest calculation",
+        "title": "What a quarter-point rate cut is worth to Journey",
+        "summary": "Journey reported US$23.329 million in Emrosi net sales in the first nine months of 2026. To cross the loan’s US$42.5 million sales threshold for the calendar year, fourth-quarter sales would have to exceed US$19.171 million. The actual test uses a rolling 12-month window. On an unchanged US$32.5 million balance, the 0.25 percentage point reduction would save about US$81,250 over a full year. Both figures are calculations. The company has yet to report fourth-quarter sales.",
+        "references": [
+          {
+            "label": "Journey Medical · loan terms",
+            "url": "https://ir.journeymedicalcorp.com/new-events/press-releases/detail/113/journey-medical-corporation-secures-up-to-65-million"
+          },
+          {
+            "label": "Form 10-Q · nine months of product sales",
+            "url": "https://ir.journeymedicalcorp.com/financials/sec-filings/content/0001104659-26-126285/derm-20260930x10q.htm"
+          }
+        ]
+      },
       {
         "source_id": "matinas-dilution",
         "publisher": "Matinas BioPharma",

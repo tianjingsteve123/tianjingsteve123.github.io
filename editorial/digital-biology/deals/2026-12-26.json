@@ -1,0 +1,660 @@
+{
+  "date": "2026-12-26",
+  "cutoff": "2026-12-26T16:50:34+08:00",
+  "editorial_version": 2,
+  "headline": "What US$1 million buys before a growth trial reads out",
+  "summary": "MCG Pharma owes US$1 million for the option to license a treatment for achondroplasia in Turkey. A second payment of the same size depends on the Japanese trial finishing within the option period. The announcement specifies no efficacy threshold. Each of the 25 children serves as their own comparison.",
+  "coverage_note": "We checked public disclosures from December 25 at 16:22 to December 26 at 16:50, Shanghai time, including a 48-hour overlap. All ten cases are late additions. The Lotus agreement dates to December 22, Invex and Journey to December 21, and Bioptimus and DEBRA Research to December 16. We found no qualifying December 26 announcement. We checked six publications and ten investors. Endpoints, Fierce Biotech and ARCH restricted access. Some filings, trial registries and private funding reports remained incomplete. RA Capital participated in the Oak Hill financing. The only venture case is a commitment with no confirmed disbursement. Coverage is selective.",
+  "cases": [
+    {
+      "id": "ribomic-mcg-umedaptanib",
+      "parties": "RIBOMIC × MCG Pharma",
+      "event_date": "2026-12-24",
+      "transaction_type": "bd",
+      "status": "Option signed for Turkey",
+      "amount": "US$1M due at signing",
+      "title": "MCG buys time to see how fast children grow on an FGF2 inhibitor",
+      "terms": "MCG secured the option to license umedaptanib pegol exclusively for achondroplasia in Turkey. RIBOMIC is due US$1 million at signing and another US$1 million if the Japanese phase 3 trial finishes during the option period. The announcement confirms neither payment. Exercise and a license agreement could trigger up to US$18.5 million in additional payments if Turkish regulatory and sales milestones are met.",
+      "rationale": "MCG already works with pediatric endocrinologists in Turkey. The option lets it assess the Japanese evidence before committing to a launch. RIBOMIC expects to supply the drug if it reaches the market. The partners have yet to disclose the supply price or who will bear local filing costs.",
+      "competition": "Vosoritide has placebo-controlled evidence of faster growth. RIBOMIC’s WAKABA study compares each child with their own pretreatment growth rate. A difference between those trials cannot rank the drugs. The option notice gives no Turkish patent expiry date.",
+      "risk": "WAKABA enrolled 25 children aged 2–14, above its target of 16. There is no parallel control group. Age and puberty can change growth velocity even without treatment. Enrollment ended on December 1 and follow-up continues.",
+      "watch": "The primary measure compares annualized growth over 52 weeks on treatment with the preceding 26 weeks of observation. Look at individual growth curves and withdrawals to see whether the average reflects most children.",
+      "anatomy": {
+        "target": "Overactive FGFR3 signaling slows cartilage growth in achondroplasia. The drug binds FGF2, one of the signals that activates this receptor.",
+        "epitope": "The announcement does not map the contact surface on FGF2.",
+        "scaffold": "RBM-007 is an RNA aptamer, a short RNA molecule that folds into a shape that recognizes its target.",
+        "binder": "Neutralizing FGF2 improved skeletal growth in mice. How much active drug reaches a child’s growth plates remains a separate question.",
+        "format": "WAKABA tests a weekly subcutaneous injection in an open-label study."
+      },
+      "tools": {
+        "rfd4": "RFD4 designs proteins. This candidate is an RNA aptamer.",
+        "md": "A simulation could examine RNA contacts with FGF2. It cannot predict a child’s height gain.",
+        "rosalind": "Check the enrollment update against the original protocol and keep trial completion separate from a positive result."
+      },
+      "course_lens": {
+        "focus": "function",
+        "evidence_gate": "Does growth accelerate across age groups without safety problems that interrupt treatment? Faster growth alone leaves the effect on daily function open.",
+        "capital_question": "The option limits the cash MCG commits before the data arrive. Would MCG still exercise if the study finishes on time but the observed gain is small?"
+      },
+      "references": [
+        [
+          "RIBOMIC · Turkish option terms (PDF)",
+          "https://ssl4.eir-parts.net/doc/4591/tdnet/2933363/00.pdf"
+        ],
+        [
+          "RIBOMIC · final WAKABA enrollment (PDF)",
+          "https://ssl4.eir-parts.net/doc/4591/tdnet/2925236/00.pdf"
+        ],
+        [
+          "RIBOMIC · phase 3 design (PDF)",
+          "https://ssl4.eir-parts.net/doc/4591/tdnet/2777738/00.pdf"
+        ],
+        [
+          "Science Translational Medicine · preclinical abstract, PMID 33952673",
+          "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pubmed.cgi/BioC_json/33952673/unicode"
+        ],
+        [
+          "EMA · vosoritide and growth in children",
+          "https://www.ema.europa.eu/en/medicines/human/EPAR/voxzogo"
+        ]
+      ],
+      "map": {
+        "asset": "Umedaptanib pegol (RBM-007)",
+        "modality": "RNA aptamer",
+        "stage": "Phase 3 in Japan, enrollment complete",
+        "targets": [
+          "FGF2"
+        ]
+      },
+      "economics": {
+        "initial": "US$1M due on signing the option, receipt unconfirmed",
+        "contingent": "US$1M for Japanese phase 3 completion within the option period. Up to US$18.5M more for regulatory and sales milestones after exercise and licensing.",
+        "royalties": "No royalty rate disclosed. RIBOMIC anticipates product supply revenue.",
+        "financing": "No separate financing disclosed in the option agreement announcement.",
+        "rights": "Option for exclusive commercialization in Turkey for achondroplasia. Exercise remains pending."
+      }
+    },
+    {
+      "id": "delta-fly-evo-bond",
+      "parties": "Delta-Fly Pharma × EVO FUND",
+      "event_date": "2026-12-25",
+      "transaction_type": "financing",
+      "status": "Private bond placement funded",
+      "amount": "JPY 100M in bond proceeds",
+      "title": "How much of Delta-Fly’s financing can go to trials?",
+      "terms": "On December 25, Delta-Fly confirmed payment of the full JPY 100 million from EVO FUND for an unsecured bond. The bond pays no interest and matures on January 15, 2029. Early repayment clauses apply. The separate warrants are due for allotment on January 8, 2027.",
+      "rationale": "The bond covers immediate costs while Delta-Fly waits for warrant proceeds. Its plan gives bond repayment first priority. Next comes JPY 450 million for the Japanese phase 3 trial of DFP-14323, including patient care and payments to sites and contractors. Counting the full bond and warrant proceeds as available research cash would count the bridge twice.",
+      "competition": "The central question in lung cancer is how much ubenimex adds to afatinib. All 26 patients in the single-arm phase 2 study achieved disease control (95% CI 86.8%–100%). That includes stable disease. Without an afatinib-only arm, the study cannot isolate the contribution of ubenimex.",
+      "risk": "The phase 2 study enrolled patients with common EGFR mutations. Delta-Fly describes its phase 3 trial as a study of uncommon mutations. The earlier disease control rate offers little guidance on the size of the benefit in that population. The financing plan budgets for patent costs without establishing exclusivity for the combination.",
+      "watch": "After two months, EVO FUND can demand full or partial repayment at par with five business days’ written notice. A separate trigger applies if the shares close at or below the current JPY 51 floor for five consecutive trading days. Watch the pace of warrant exercises against these repayment rights.",
+      "anatomy": {
+        "target": "One funded program pairs afatinib, which blocks EGFR growth signals, with ubenimex, which inhibits aminopeptidase N (CD13). Researchers are testing whether immune modulation improves tumor control.",
+        "epitope": "Both drugs act on enzymes. Antibody epitopes do not enter the financing decision.",
+        "scaffold": "DFP-14323 uses ubenimex, a drug already marketed in Japan for another indication.",
+        "binder": "CD13 inhibition gives the combination a rationale. A comparative trial must establish whether it delays progression.",
+        "format": "The open-label phase 2 study paired ubenimex with low-dose afatinib as first-line therapy for advanced non-small cell lung cancer."
+      },
+      "tools": {
+        "rfd4": "RFD4 has little bearing on the clinical cost of testing two existing drugs.",
+        "md": "Simulating enzyme binding cannot estimate the added clinical benefit of either drug.",
+        "rosalind": "Match mutation eligibility to each trial and track the bond and warrants in separate cash flows."
+      },
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "Does the phase 3 comparison show a durable gain in patients with uncommon mutations at tolerable toxicity?",
+        "capital_question": "After repaying the bond, will enough warrant proceeds arrive on time to cover trial bills? A lower exercise price would bring in less cash for the same number of new shares."
+      },
+      "references": [
+        [
+          "Delta-Fly · December 25 bond payment (PDF)",
+          "https://www.delta-flypharma.co.jp/documents/others/ir/info/4598-20261225-disclosure01_bt.pdf"
+        ],
+        [
+          "Delta-Fly · December 23 funding plan, pp. 1 and 15–16 (PDF)",
+          "https://www.delta-flypharma.co.jp/documents/others/ir/info/4598-20261223-disclosure01_bt.pdf"
+        ],
+        [
+          "Delta-Fly · phase 3 population, jRCT2061230111",
+          "https://www.delta-flypharma.co.jp/r-and-d"
+        ],
+        [
+          "Delta-Fly · phase 2 results in common EGFR mutations (PDF)",
+          "https://www.delta-flypharma.co.jp/documents/uploads/Publication-of-Phase-II-Clinical-Trial-Results-for-DFP-14323-in-Combination-with-Low-Dose-Afatinib-in-Therapeutic-Advances-in-Medical-Oncology.pdf"
+        ],
+        [
+          "Yoshioka et al. · phase 2 abstract, PMID 42688362",
+          "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pubmed.cgi/BioC_json/42688362/unicode"
+        ]
+      ],
+      "map": {
+        "asset": "Delta-Fly bridge bond",
+        "modality": "Unsecured debt",
+        "stage": "Bond funded, warrants pending",
+        "targets": []
+      },
+      "economics": {
+        "initial": "No asset purchase payment. Bond proceeds are shown under financing.",
+        "contingent": "No drug milestones. Warrant proceeds depend on exercise and price.",
+        "royalties": "No product royalties in the bond terms.",
+        "financing": "JPY 100M bond paid. At full exercise at the initial price, warrants would raise JPY 1,364,985,000 gross and an estimated JPY 1,339,985,000 net, with JPY 100M earmarked for repayment.",
+        "rights": "EVO FUND holds a debt claim. The filing transfers no drug rights."
+      }
+    },
+    {
+      "id": "oak-hill-racc",
+      "parties": "Oak Hill Bio × Research Alliance Corporation III",
+      "event_date": "2026-12-23",
+      "transaction_type": "financing",
+      "status": "SPAC merger closed",
+      "amount": "About US$176M gross, including US$45M funded at signing",
+      "title": "How much of Oak Hill Bio’s US$176 million was new at closing?",
+      "terms": "OHB Pediatrics merged with Research Alliance Corporation III (RACC) to form Oak Hill Bio Inc. Of roughly US$176 million gross, RA Capital had already invested US$45 million through agreements for future equity in July. The remaining roughly US$131 million came from a US$55 million private placement at closing, about US$47 million in trust and US$29 million in backstop purchases by RA Capital affiliates at US$10 a share.",
+      "rationale": "The backstop mattered. At signing, RACC expected US$75 million from its trust. The purchases covered the shortfall. Oak Hill expects the financing to carry rugonersen through phase 3 results in early 2029 and, if successful, a possible US filing later that year.",
+      "competition": "Obudanersen’s REVEAL study measures expressive communication at week 52 in cohort 1. Oak Hill’s BEACON measures cognition and/or expressive communication at week 56. Both use Bayley-4, but different endpoints and follow-up prevent a direct ranking. Roche’s exclusive license to Oak Hill says little about competing patent claims.",
+      "risk": "TANGELO enrolled 61 children aged 1–12. Its primary question was safety and tolerability. Brain-wave changes and developmental gains were exploratory, and a comparison with natural history cannot fully account for differences in how children develop.",
+      "watch": "BEACON plans to enroll 165 people aged 1–50 with Angelman syndrome. Look for the difference in raw scores versus a sham procedure, measured without caregiver input, and how many participants completed follow-up.",
+      "anatomy": {
+        "target": "In neurons, the RNA transcript UBE3A-ATS silences the paternal copy of UBE3A. When the maternal copy loses function, neurons lack an enzyme important for development.",
+        "epitope": "The binding site is an RNA sequence. Antibody epitopes do not apply.",
+        "scaffold": "Rugonersen (OHB-724) is a short synthetic strand of nucleic acid.",
+        "binder": "Binding promotes breakdown of UBE3A-ATS. The aim is to restore enzyme production from the paternal gene. The functional effect in patients remains uncertain.",
+        "format": "BEACON compares intrathecal dosing with a sham procedure under double blinding."
+      },
+      "tools": {
+        "rfd4": "RFD4 designs proteins. The clinical question here concerns an existing oligonucleotide.",
+        "md": "Molecular dynamics could examine RNA binding, but cannot tell us which neurons receive enough drug or whether communication improves.",
+        "rosalind": "An evidence review should keep the exploratory phase 1 measures separate from the prespecified phase 3 assessment and reconcile the signing and closing amounts."
+      },
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "A change in brain waves alone would leave the central question open. Do participants gain measurable skills beyond the sham group at week 56?",
+        "capital_question": "How much cash remains after fees and spending since July, and how much time would slower enrollment cost? Net proceeds and monthly spending are absent from the closing release."
+      },
+      "references": [
+        [
+          "Oak Hill Bio · December 23 closing and sources of cash",
+          "https://www.oakhillbio.com/news/oak-hill-bio-debuts-as-publicly-traded-company-focused-on-clinical-development-of-aso-therapy-for-angelman-syndrome"
+        ],
+        [
+          "July 27 signing · original proceeds estimate",
+          "https://www.oakhillbio.com/news/oak-hill-bio-and-research-alliance-corporation-iii-announce-business-combination-agreement-to-create-publicly-listed-rare-disease-biotechnology-company-to-advance-antisense-oligonucleotide-therapy-rugonersen-for-angelman-syndrome"
+        ],
+        [
+          "Roche license · April 2025",
+          "https://www.oakhillbio.com/news/oak-hill-bio-enters-into-exclusive-license-agreement-with-roche-to-obtain-global-rights-for-a-phase-3-ready-potential-best-in-class-treatment-for-individuals-with-angelman-syndrome"
+        ],
+        [
+          "Oak Hill Bio · how rugonersen targets UBE3A-ATS",
+          "https://www.oakhillbio.com/our-programs"
+        ],
+        [
+          "TANGELO · phase 1 paper, abstract via Europe PMC",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:40646322%20AND%20SRC:MED&resultType=core&format=json"
+        ],
+        [
+          "BEACON · phase 3 registry NCT07605429",
+          "https://clinicaltrials.gov/api/v2/studies/NCT07605429"
+        ],
+        [
+          "REVEAL · phase 3 registry NCT06914609",
+          "https://clinicaltrials.gov/api/v2/studies/NCT06914609"
+        ]
+      ],
+      "map": {
+        "asset": "Rugonersen for Angelman syndrome",
+        "modality": "Antisense oligonucleotide",
+        "stage": "Phase 3 recruiting at closing",
+        "targets": [
+          "UBE3A-ATS"
+        ]
+      },
+      "economics": {
+        "initial": "No new drug license payment in this transaction.",
+        "contingent": "No drug milestones attached to the financing.",
+        "royalties": "No new royalty terms disclosed. The Roche license is separate.",
+        "financing": "About US$176M gross across signing and closing. July’s US$175M estimate and the earlier US$32.5M Series A are separate figures.",
+        "rights": "The merger brought Oak Hill to the public market. Roche had granted exclusive worldwide rugonersen rights in April 2025."
+      },
+      "biotech_scope": "Oak Hill Bio is financing a phase 3 trial of an RNA therapy for Angelman syndrome.",
+      "fund_links": [
+        {
+          "fund_id": "ra-capital",
+          "entity": "RA Capital Management, L.P. and affiliates",
+          "role": "An affiliate sponsored RACC. RA Capital funded US$45M in SAFEs at signing and affiliates made US$29M of backstop purchases.",
+          "reference_index": 0
+        }
+      ]
+    },
+    {
+      "id": "chuncheon-sarcopenia",
+      "parties": "바이오바이츠 × Chuncheon Bio Fund",
+      "event_date": "2026-12-23",
+      "transaction_type": "venture",
+      "status": "Investment commitment announced, closing unconfirmed",
+      "amount": "Investment amount undisclosed",
+      "title": "Chuncheon’s new fund backs a search for clues to muscle weakness",
+      "terms": "Chuncheon City reported on December 23 that its local biotech fund made its first investment commitment to 바이오바이츠 at a December 22 ceremony. The fund has KRW 4.3 billion in total capital, including KRW 500 million from the city. The announcement gives no figure for the company’s share and confirms no transfer of cash.",
+      "rationale": "The fund seeks to grow local companies. This one is developing both diagnostics and drugs for sarcopenia. Working with hospitals, it brings together blood and muscle samples, physical performance, clinical records and genomic data. The investment case rests on whether those data can guide a better treatment decision.",
+      "competition": "A practical benchmark is the information already available from a strength test. European consensus distinguishes low strength from low muscle quantity or quality and from poor physical performance. A costly prediction that merely reproduces the test would add little. The city identifies no patents.",
+      "risk": "A model may learn which hospital collected a sample or which patients were already frail. An accurate prediction can still point to a consequence of muscle loss that would make a poor drug target.",
+      "watch": "First check whether the investment closes. For the science, look for a comparison at an independent hospital against a simple clinical assessment, with subsequent change in strength as the outcome.",
+      "anatomy": {
+        "target": "The disease is sarcopenia. The city names no molecular target or signaling pathway.",
+        "epitope": "No antigen or epitope has been reported.",
+        "scaffold": "No molecular structure or drug scaffold is public in this announcement.",
+        "binder": "No binding or functional result for a candidate is disclosed.",
+        "format": "Both diagnostics and drug discovery are in scope. The drug format, dose, exposure and clinical stage remain unknown."
+      },
+      "tools": {
+        "rfd4": "Without a disclosed protein candidate, RFD4 has little bearing on the investment decision.",
+        "md": "No target–ligand pair is identified for molecular dynamics. A simulation could not resolve bias across hospitals.",
+        "rosalind": "An evidence review can check whether each patient appears in only one evaluation group. The city describes AI use but gives no basis for inferring active learning or reinforcement learning."
+      },
+      "course_lens": {
+        "focus": "learning",
+        "evidence_gate": "Does the model predict future loss of strength better than routine measures in patients from a new hospital? Separate evidence would still be needed to show that changing a target improves function.",
+        "capital_question": "How many people can the company follow long enough to measure a change? Include equipment, computing, laboratory work and clinical review in the cost per usable follow-up. The fund size cannot answer that question."
+      },
+      "references": [
+        [
+          "Chuncheon City · December 23 fund announcement (Korean)",
+          "https://www.chuncheon.go.kr/mayor/newsroom/press-release/?bbsId=BBSMSTR_000000000335&nttId=533074&flag=view"
+        ],
+        [
+          "EWGSOP2 · European consensus on sarcopenia, abstract via Europe PMC",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:30312372%20AND%20SRC:MED&resultType=core&format=json"
+        ]
+      ],
+      "map": {
+        "asset": "Sarcopenia diagnostics and drug discovery",
+        "modality": "AI analysis of clinical and genomic data",
+        "stage": "First fund commitment · drug stage undisclosed",
+        "targets": []
+      },
+      "economics": {
+        "initial": "No asset purchase payment announced.",
+        "contingent": "No investment milestones disclosed for this commitment.",
+        "royalties": "No royalty arrangement disclosed.",
+        "financing": "Company allocation and cash received undisclosed. KRW 4.3B is the size of the entire fund.",
+        "rights": "Stake, data rights and product rights undisclosed."
+      },
+      "funding": {
+        "round": "Undisclosed",
+        "lead_investors": "Undisclosed. The Chuncheon fund is the named investor. Gangwon Center for Creative Economy and Innovation and JNPMEDI Partners co-manage it.",
+        "financing_status": "Commitment announced on December 23 following the December 22 ceremony. No closing or disbursement confirmed.",
+        "amount_raised": "Undisclosed",
+        "valuation": "Undisclosed",
+        "use_of_proceeds": "Undisclosed"
+      }
+    },
+    {
+      "id": "aquestive-pharmanovia-libervant",
+      "parties": "Aquestive Therapeutics × Pharmanovia",
+      "event_date": "2026-12-23",
+      "transaction_type": "bd",
+      "status": "Termination signed · rights due back December 31",
+      "amount": "No termination fee due from Aquestive",
+      "title": "Aquestive will regain Libervant rights. Who will take the seizure medicine back to regulators?",
+      "terms": "On December 23, Aquestive disclosed that it and Atnahs Pharma UK (Pharmanovia) had agreed the day before to end their license and supply deal on December 31. Pharmanovia must hand over product data and regulatory records and withdraw its applications. Aquestive keeps milestones already paid. The filing gives no total for those payments.",
+      "rationale": "The November 3 quarterly filing describes an exclusive license for Libervant, a diazepam film for prolonged or acute convulsive seizures, covering all ages worldwide except in the US, Canada and China. Eton holds separate US commercial rights. The 8-K gives no reason for the split. The value of getting the rights back depends on how much work the next applicant can reuse.",
+      "competition": "Europe already has Buccolam, a midazolam solution given inside the cheek. A new partner would need to show why caregivers should choose a film. The termination filing identifies no country-specific patent protection.",
+      "risk": "In the open-label phase 3 safety study NCT03428360, 130 people used the film on 1,348 occasions. Diaries recorded difficulty opening the foil pouch on 391 occasions and successful placement and retention in the cheek on 1,330. These measures can overlap. Neither tells us how quickly a seizure stopped or how the film compares with Buccolam.",
+      "watch": "Look for confirmation of the handover, then a named applicant and a regulator’s acceptance of a new filing in a specific country.",
+      "anatomy": {
+        "target": "GABA-A receptors help dampen nerve activity in the brain.",
+        "epitope": "Diazepam binds at the receptor’s benzodiazepine site. An antibody epitope does not apply.",
+        "scaffold": "Diazepam is a small molecule in the benzodiazepine family.",
+        "binder": "Diazepam is thought to strengthen the inhibitory signal from GABA, which can help interrupt a seizure.",
+        "format": "The film dissolves inside the cheek. Drug exposure and the time it takes to stop a seizure are separate outcomes."
+      },
+      "tools": {
+        "rfd4": "RFD4 designs proteins. The immediate question here is whether existing product data can support another filing.",
+        "md": "Molecular dynamics cannot predict how easily a caregiver can open the pouch during a seizure.",
+        "rosalind": "A Rosalind-style review could match each withdrawn application to the data transferred and any outstanding regulatory questions."
+      },
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "Will a regulator accept the existing exposure and safety data, or require another study before it can decide?",
+        "capital_question": "Pharmanovia led regulatory work and Aquestive supplied the film. Who will now pay for local submissions and any new evidence? The filing names no replacement partner or budget."
+      },
+      "map": {
+        "asset": "Libervant (diazepam)",
+        "modality": "Diazepam buccal film",
+        "stage": "License termination signed · application withdrawals pending",
+        "targets": [
+          "GABA-A receptor"
+        ]
+      },
+      "economics": {
+        "initial": "Aquestive owes no termination fee. It received US$3.5M at signing in 2022 and US$2M for the 2023 expansion. Both are historical payments.",
+        "contingent": "Aquestive retains paid milestones. The 8-K gives no amount or new milestone schedule.",
+        "royalties": "The old deal included royalties, profit sharing and manufacturing fees. The 8-K does not specify any surviving payments.",
+        "financing": "The termination includes no disclosed financing.",
+        "rights": "On December 31 the exclusive development and commercial rights revert to Aquestive. The November 3 filing excludes the US, Canada and China."
+      },
+      "references": [
+        [
+          "Aquestive · December 23 Form 8-K, item 1.02 (BamSEC)",
+          "https://www.bamsec.com/filing/139873326000082/1?cik=1398733"
+        ],
+        [
+          "Aquestive · November 3 Form 10-Q, license and amendments (BamSEC)",
+          "https://www.bamsec.com/filing/139873326000074/1?cik=1398733"
+        ],
+        [
+          "ClinicalTrials.gov · NCT03428360 results and use diaries",
+          "https://clinicaltrials.gov/api/v2/studies/NCT03428360"
+        ],
+        [
+          "EMA · Buccolam in the EU",
+          "https://www.ema.europa.eu/en/medicines/human/EPAR/buccolam"
+        ],
+        [
+          "DailyMed · 2024 Libervant label, clinical pharmacology",
+          "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12527569-8eb3-4624-b3c0-5c0e0c5f88c9"
+        ]
+      ]
+    },
+    {
+      "id": "lotus-ctfh-chuangte-adonertinib",
+      "parties": "Lotus × CTFH × Chuangte",
+      "event_date": "2026-12-22",
+      "transaction_type": "bd",
+      "status": "Exclusive license and supply agreement signed",
+      "amount": "Up to US$40M including royalties and supply",
+      "title": "Lotus licenses a lung cancer drug. Which patients saw the biggest benefit?",
+      "terms": "On December 22, Lotus announced an exclusive license to seek approval and sell adonertinib in Thailand, Vietnam and the Philippines. Jiangsu Chia Tai Fenghai Pharmaceutical and its subsidiary Chuangte will supply the drug. The US$40 million ceiling includes the upfront payment, milestones, tiered double-digit royalties on net sales and product supply.",
+      "rationale": "Lotus can use its regional oncology team to bring another oral treatment to patients with advanced EGFR-mutated non-small cell lung cancer. The commercial question is how widely a local label and reimbursement would cover the two common mutations in the trial.",
+      "competition": "The open-label Chinese phase 3 trial randomized 175 patients to first-line adonertinib and 171 to afatinib. At the March 15, 2025 cutoff, the preprint reported median progression-free survival by blinded central review of 16.7 versus 14.5 months (HR 0.70, 95% CI 0.54–0.91). The investigators’ own assessment found no significant difference. The trial did not compare adonertinib with osimertinib. The announcement gives no country-specific patent terms.",
+      "risk": "The 26.1 versus 16.5 months highlighted by Lotus applied to the exon 19 deletion subgroup (HR 0.53, 95% CI 0.36–0.77). For L858R the estimate was less certain (HR 0.86, 95% CI 0.61–1.23). These subgroup estimates alone cannot establish that mutation type changes the treatment effect.",
+      "watch": "Median overall survival was 35.2 versus 33.5 months (HR 0.92, 95% CI 0.68–1.23). A survival advantage remains unproven. Watch for longer follow-up and the first local filing.",
+      "anatomy": {
+        "target": "Activating EGFR mutations can keep growth signals switched on in lung cancer cells. Adonertinib inhibits the receptor’s kinase activity.",
+        "epitope": "The drug acts on the kinase inside the cell. The license announcement gives no structural contact map.",
+        "scaffold": "FHND9041 is a third-generation small-molecule EGFR inhibitor.",
+        "binder": "The researchers describe irreversible inhibition. How long tumors stay under control depends on resistance and drug exposure as well.",
+        "format": "Both arms used daily oral therapy. The safety analysis included 172 and 171 treated patients. Grade 3 or worse treatment-related adverse events affected 24 and 62, respectively."
+      },
+      "tools": {
+        "rfd4": "Protein design would add little to an assessment of this oral inhibitor’s clinical value.",
+        "md": "Modeling a mutant kinase could suggest a binding difference. A clinical subgroup effect needs statistical testing.",
+        "rosalind": "Reconcile the registry’s planned 350 patients with the 346 randomized and 343 treated in the preprint."
+      },
+      "course_lens": {
+        "focus": "function",
+        "evidence_gate": "Would a formal interaction analysis and independent follow-up support different effects by EGFR mutation? A result confined to one subgroup could narrow the case for broad coverage.",
+        "capital_question": "What remains for Lotus after paying the supply price and royalties and funding three registrations? The announcement does not break down those costs."
+      },
+      "references": [
+        [
+          "Lotus · license and supply terms, December 22",
+          "https://www.lotuspharm.com/en/newsroom/news-page/352"
+        ],
+        [
+          "Shi et al. · phase 3 preprint and supplements",
+          "https://www.researchsquare.com/article/rs-10115031/v1"
+        ],
+        [
+          "ClinicalTrials.gov · NCT06759857 registry record",
+          "https://clinicaltrials.gov/api/v2/studies/NCT06759857"
+        ],
+        [
+          "EMA · first-line osimertinib indications",
+          "https://www.ema.europa.eu/en/medicines/human/EPAR/tagrisso"
+        ]
+      ],
+      "map": {
+        "asset": "Adonertinib (FHND9041)",
+        "modality": "Oral EGFR inhibitor",
+        "stage": "Phase 3 data in China",
+        "targets": [
+          "EGFR"
+        ]
+      },
+      "economics": {
+        "initial": "Upfront amount undisclosed within the US$40M ceiling",
+        "contingent": "Sales-dependent total of up to US$40M including supply and royalties. No separate milestone cap disclosed.",
+        "royalties": "Tiered double-digit royalties on net sales, included in the ceiling",
+        "financing": "No separate financing disclosed in the supply deal.",
+        "rights": "Exclusive registration and sales rights in Thailand, Vietnam and the Philippines"
+      }
+    },
+    {
+      "id": "invex-rekover-close",
+      "parties": "Invex × Rekover",
+      "event_date": "2026-12-21",
+      "transaction_type": "acquisition",
+      "status": "Acquisition completed",
+      "amount": "45M shares plus 91.25M performance rights",
+      "title": "Can a drug for itching improve vision in multiple sclerosis?",
+      "terms": "Invex acquired all of Rekover on December 21. Sellers received 45 million shares at a deemed A$0.08 each and 91.25 million performance rights. The A$3.6 million implied by the shares alone is a calculation. The sellers received no cash.",
+      "rationale": "Invex already studies exenatide in neurological disease. Its new program also repurposes a medicine. Nalfurafine treats itching in dialysis patients in Japan. In multiple sclerosis, the question is whether patients can read faint letters more clearly after a year.",
+      "competition": "An improvement in sight would matter even for people already taking medicines to slow disease progression. Invex reports patents licensed from Victoria University of Wellington and protection to 2038. The scope of individual claims and any extension remain unverified.",
+      "risk": "Faster conduction along the optic nerve could leave vision unchanged. A separate risk for shareholders is that a qualifying sale or change of control can trigger vesting even without a positive trial.",
+      "watch": "Invex proposes a placebo-controlled phase 2a study in relapsing-remitting disease with chronic optic nerve damage. REVIVE starts with a planned 75 participants and could expand to 195. Check the registered protocol and first enrollment against that plan.",
+      "anatomy": {
+        "target": "The drug activates the kappa opioid receptor. In animal models, researchers observed repair of the myelin sheath that insulates nerves.",
+        "epitope": "The acquisition documents do not map the drug’s contacts with the receptor.",
+        "scaffold": "Nalfurafine is a small molecule with prior use in a different disease.",
+        "binder": "Receptor activation has yet to establish repair in people with multiple sclerosis.",
+        "format": "The proposed study compares two oral doses with placebo over 12 months."
+      },
+      "tools": {
+        "rfd4": "RFD4 protein design has little bearing on repurposing this small molecule.",
+        "md": "A simulation of receptor motion cannot predict how many letters a person will read.",
+        "rosalind": "Compare the endpoint in the eventual protocol with the definition in the performance rights."
+      },
+      "course_lens": {
+        "focus": "function",
+        "evidence_gate": "Does low-contrast letter acuity improve versus placebo at month 12? Visual evoked potential latency is secondary.",
+        "capital_question": "Invex budgets A$6.7 million for Rekover including REVIVE over 12 months. Would expanding enrollment force another raise before the study reads out?"
+      },
+      "references": [
+        [
+          "Invex · December 21 closing notice (PDF)",
+          "https://wcsecure.weblink.com.au/clients/invextherapeutics/headline.aspx?headlineid=61361585"
+        ],
+        [
+          "Invex · consideration shares and placement (PDF)",
+          "https://wcsecure.weblink.com.au/clients/invextherapeutics/headline.aspx?headlineid=61361587"
+        ],
+        [
+          "Invex · performance rights issued (PDF)",
+          "https://wcsecure.weblink.com.au/clients/invextherapeutics/headline.aspx?headlineid=61361582"
+        ],
+        [
+          "Invex · REVIVE design and vesting terms, slides 9–14 (PDF)",
+          "https://wcsecure.weblink.com.au/clients/invextherapeutics/headline.aspx?headlineid=61360393"
+        ],
+        [
+          "Denny et al. · animal studies, indexed abstract",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE_ABS%3Analfurafine%20AND%20AUTH%3ADenny%20AND%20PUB_YEAR%3A2021&format=json&resultType=core"
+        ]
+      ],
+      "map": {
+        "asset": "Nalfurafine",
+        "modality": "Oral small molecule",
+        "stage": "Phase 2a planned in multiple sclerosis",
+        "targets": [
+          "Kappa opioid receptor"
+        ]
+      },
+      "economics": {
+        "initial": "45M shares at a deemed A$0.08 each. No cash consideration.",
+        "contingent": "91.25M rights, one share each. Vesting depends on interim continuation, primary endpoint success or an effective US IND, with a separate qualifying transaction clause.",
+        "royalties": "Underlying university royalty terms undisclosed.",
+        "financing": "A$9.1M gross placement at closing, separate from A$0.9M raised in October and from seller consideration.",
+        "rights": "100% of Rekover, including its nalfurafine program. Underlying IP is licensed."
+      }
+    },
+    {
+      "id": "journey-oaktree",
+      "parties": "Journey Medical × Oaktree",
+      "event_date": "2026-12-21",
+      "transaction_type": "financing",
+      "status": "Secured loan funded in part",
+      "amount": "US$32.5M drawn on a US$65M facility",
+      "title": "After refinancing, how much can Journey spend?",
+      "terms": "Funds managed by Oaktree lent Journey US$32.5 million at closing. Repaying US$25 million of principal left at most US$7.5 million before accrued interest, exit and transaction fees. Drawing another US$32.5 million for business development requires both sides to agree.",
+      "rationale": "The old loan required principal payments from February 2027. The new facility requires only interest through December 2029, giving Journey time to expand dermatology sales before principal repayments begin.",
+      "competition": "The loan rewards higher net sales of Emrosi, an oral treatment for the inflammatory lesions of rosacea. Doxycycline was an active comparator in its trials. Neither the credit agreement summary nor a clinical response tells us what insurers will pay or how long patents will deter competition.",
+      "risk": "Substantially all assets secure the loan, subject to exceptions. If rebates rise faster than prescriptions, net sales may fall short of the threshold for a lower interest margin.",
+      "watch": "The margin over three-month Term SOFR falls from 6.50 to 6.25 percentage points when trailing 12-month Emrosi net sales exceed US$42.5 million. The benchmark has a 2.75% floor.",
+      "anatomy": {
+        "target": "The US label leaves the mechanism in rosacea unknown.",
+        "epitope": "No specific binding site explains the clinical effect in the label.",
+        "scaffold": "Emrosi contains minocycline, a tetracycline.",
+        "binder": "The clinical trials assessed skin lesions without requiring evidence of occupancy at a molecular target.",
+        "format": "An extended-release capsule for adults."
+      },
+      "tools": {
+        "rfd4": "Protein design has no direct role in judging this loan.",
+        "md": "Molecular simulations cannot estimate rebates or debt service.",
+        "rosalind": "Reconcile product-level net sales with the loan’s rolling threshold. Keep principal repayments separate from interest."
+      },
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "Will higher net sales translate into operating cash after rebates, inventory and interest?",
+        "capital_question": "The extra borrowing needs lender consent. Test the business plan using only cash already available before assuming a new acquisition."
+      },
+      "references": [
+        [
+          "Journey Medical · credit facility and repayment",
+          "https://ir.journeymedicalcorp.com/new-events/press-releases/detail/113/journey-medical-corporation-secures-up-to-65-million"
+        ],
+        [
+          "Journey Medical · September 30 Form 10-Q, p. 23",
+          "https://ir.journeymedicalcorp.com/financials/sec-filings/content/0001104659-26-126285/derm-20260930x10q.htm"
+        ],
+        [
+          "DailyMed · Emrosi label and clinical studies",
+          "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0899eb25-8807-037c-f66c-141a2696b1c0"
+        ]
+      ],
+      "map": {
+        "asset": "Emrosi sales and debt service",
+        "modality": "Senior secured term loan",
+        "stage": "Commercial dermatology",
+        "targets": []
+      },
+      "economics": {
+        "initial": "US$32.5M advanced at closing, including refinancing of US$25M principal.",
+        "contingent": "Up to US$32.5M of additional debt requires mutual consent.",
+        "royalties": "No product royalties specified in the facility announcement.",
+        "financing": "US$65M total facility maturing in December 2031. Net cash remaining after fees undisclosed.",
+        "rights": "Security over substantially all assets, subject to exceptions. No drug license transferred."
+      }
+    },
+    {
+      "id": "bioptimus-gustave-roussy",
+      "parties": "Bioptimus × Gustave Roussy",
+      "event_date": "2026-12-16",
+      "transaction_type": "bd",
+      "status": "Long-term research partnership announced",
+      "amount": "Financial terms undisclosed",
+      "title": "Can a tumor model tell which treatment helped?",
+      "terms": "Gustave Roussy joined Bioptimus’s STELA network. The partners plan to link consenting patients’ tumor profiles, treatments and outcomes, including some samples collected before and after therapy. The announcement gives no terms for commercial reuse or access by other drug developers.",
+      "rationale": "A tissue image can capture where immune cells sit. A treatment history can tell the model when that picture was taken. Mixing in a scan taken after treatment could make a prediction look far better than it would at the first visit.",
+      "competition": "The most useful comparison is a model built from routine records alone. STELA’s goal of up to 100,000 specimens spans the whole network. The partners give no local cohort size or exclusive patent rights.",
+      "risk": "A model can identify patients likely to do well regardless of therapy. That alone cannot tell a doctor whether switching treatments would help.",
+      "watch": "Look for a prospective comparison at a different hospital using only information available at the treatment decision. Predicting which drug works better requires evidence from comparable treatment groups.",
+      "anatomy": {
+        "target": "The collaboration spans cancers and treatment lines. It names no single molecular target.",
+        "epitope": "No particular antibody or binding site is part of the announcement.",
+        "scaffold": "The research combines pathology, spatial gene activity and clinical records.",
+        "binder": "The proposed models predict outcomes. The partners report no binding experiment.",
+        "format": "The network includes historical records and prospective follow-up."
+      },
+      "tools": {
+        "rfd4": "Protein design does not resolve bias in who received each treatment.",
+        "md": "Molecular motion cannot reconstruct the outcome of a treatment a patient never received.",
+        "rosalind": "Check consent, collection dates, missing follow-up and whether one patient appears in both training and validation."
+      },
+      "course_lens": {
+        "focus": "learning",
+        "evidence_gate": "Do spatial measurements improve predictions for new patients? Outcome labels can support supervised learning. Neither active sample selection nor reinforcement learning was disclosed.",
+        "capital_question": "Compare the cost per useful decision with routine records. Include equipment, tissue processing, computing and clinician review. The split between capital spending and running costs is unknown."
+      },
+      "references": [
+        [
+          "Bioptimus · December 16 partnership announcement",
+          "https://www.bioptimus.com/news/gustave-roussy-joins-bioptimuss-global-network-to-build-virtual-patients-at-institution-wide-scale"
+        ],
+        [
+          "STELA · network and data collection scope",
+          "https://www.bioptimus.com/stela"
+        ]
+      ],
+      "map": {
+        "asset": "STELA oncology cohorts",
+        "modality": "Clinical data partnership",
+        "stage": "Research and validation planned",
+        "targets": []
+      },
+      "economics": {
+        "initial": "No initial payment disclosed.",
+        "contingent": "No milestone schedule disclosed.",
+        "royalties": "Commercial revenue sharing undisclosed.",
+        "financing": "No separate fundraising announced.",
+        "rights": "Institution-wide research collaboration. Exclusivity, territories and model ownership undisclosed."
+      }
+    },
+    {
+      "id": "debra-momentum-mmt206",
+      "parties": "DEBRA Research × Momentum Therapeutics",
+      "event_date": "2026-12-16",
+      "transaction_type": "financing",
+      "status": "Nonprofit investment announced",
+      "amount": "Amount and instrument undisclosed",
+      "title": "Could less inflammation help fragile skin heal?",
+      "terms": "DEBRA Research announced an investment in Momentum to support preclinical work on MMT-206 for recessive dystrophic epidermolysis bullosa. The nonprofit did not specify an equity round, a grant, a closing date or an amount. We count this as other financing.",
+      "rationale": "Even small injuries can lead to persistent wounds. DEBRA is backing a hypothesis that reducing inflammation after injury could ease pain or shorten healing time even while the underlying skin fragility persists.",
+      "competition": "Vyjuvek delivers a working COL7A1 gene to treated wounds. MMT-206 aims to dampen secondary injury. Momentum reports ownership of its compounds and associated intellectual property. The announcement gives no patent numbers or expiry dates.",
+      "risk": "An inflammatory marker could improve while wounds still reopen with friction. A chronic oral drug would also need an acceptable long-term safety profile.",
+      "watch": "The first question is whether a human study can start. Later, sustained wound closure, pain and daily function would matter more to families than a laboratory marker alone.",
+      "anatomy": {
+        "target": "RIPK3 is a kinase involved in necroptosis, a form of regulated cell death that can amplify inflammation after skin injury.",
+        "epitope": "The release does not locate the binding site on RIPK3.",
+        "scaffold": "An investigational small molecule. Its chemical structure is absent from the announcement.",
+        "binder": "Momentum describes MMT-206 as selective. The announcement gives no comparative human data.",
+        "format": "Oral dosing would expose more than the treated wound. The safety implications remain open."
+      },
+      "tools": {
+        "rfd4": "Protein design is peripheral to this existing small molecule.",
+        "md": "A structural model could suggest contacts. It cannot establish wound healing or long-term tolerability.",
+        "rosalind": "Separate data on MMT-206 from evidence about other inhibitors or the pathway in general."
+      },
+      "course_lens": {
+        "focus": "function",
+        "evidence_gate": "Do wounds stay closed for longer with comparable wound care, and do patients report less pain?",
+        "capital_question": "The investment supports preparation for a clinical trial application. The cost and time to reach a first human study remain unknown."
+      },
+      "references": [
+        [
+          "DEBRA Research · December 16 investment and development stage",
+          "https://www.debra-research.org/press-releases/debra-research-invests-in-momentum-therapeutics-to-advance-a-first-in-class-ripk3-inhibitor-for-eb/"
+        ],
+        [
+          "EMA · Vyjuvek and COL7A1-related wounds",
+          "https://www.ema.europa.eu/en/medicines/human/EPAR/vyjuvek"
+        ]
+      ],
+      "map": {
+        "asset": "MMT-206",
+        "modality": "Oral RIPK3 inhibitor",
+        "stage": "Late preclinical development",
+        "targets": [
+          "RIPK3"
+        ]
+      },
+      "economics": {
+        "initial": "Investment announced. Payment timing and amount undisclosed.",
+        "contingent": "No funding conditions or further installments disclosed.",
+        "royalties": "No royalty terms disclosed for this investment.",
+        "financing": "Nonprofit research investment. Financing instrument and valuation undisclosed.",
+        "rights": "No drug rights transfer disclosed. Momentum reports ownership of its compounds and related intellectual property."
+      }
+    }
+  ],
+  "context_snapshot": "2026-12-21-through-2026-12-26"
+}
