@@ -1,10 +1,98 @@
 {
   "date": "2026-12-21",
   "coverage_from": "2026-12-21",
-  "through": "2026-12-24",
-  "summary": "Two regulatory filings mark different steps toward treatment. Ribo is seeking permission to start a stroke study. Compass is seeking approval to sell a depression treatment. At JCR, financing a two-year cognitive assessment means paying for follow-up well after the first biomarker reading.",
+  "through": "2026-12-25",
+  "summary": "Whose outcomes count? In propionic acidemia, researchers compared participants with their own earlier records. In ulcerative colitis, only patients who responded to induction entered the maintenance trial. Each design changes what a percentage can tell patients.",
   "items": {
     "pipeline": [
+      {
+        "source_id": "paramount-pa",
+        "publisher": "Moderna and Recordati",
+        "date": "2026-12-24",
+        "evidence_type": "Sponsor-reported results from an open-label study",
+        "title": "Fewer metabolic crises in a 24-person propionic acidemia study",
+        "summary": "In Part 2 of Paramount, participants received mRNA-3927 for about a year. The two messenger RNAs encode the two parts of an enzyme deficient in propionic acidemia. Compared with a similar period before treatment in the same participants, annualized rates fell 54% for metabolic decompensation and 52% for disease-related hospital admissions. The release gives no absolute event counts or confidence intervals. Without a concurrent control group, changes in supportive care and natural variation could explain some of the difference.",
+        "references": [
+          {
+            "label": "Recordati and Moderna · December 24 results via GlobeNewswire",
+            "url": "https://rss.globenewswire.com/news-release/2026/12/24/3427316/0/en/moderna-and-recordati-announce-positive-results-from-pivotal-study-of-mrna-3927-in-propionic-acidemia.html"
+          },
+          {
+            "label": "Paramount study · NCT04159103",
+            "url": "https://clinicaltrials.gov/api/v2/studies/NCT04159103"
+          }
+        ]
+      },
+      {
+        "source_id": "lunbotinib-china",
+        "publisher": "Kelun-Biotech and Ellipses Pharma",
+        "date": "2026-12-24",
+        "evidence_type": "NMPA approval reported by the sponsor",
+        "title": "China approves lunbotinib for RET fusion-positive lung cancer",
+        "summary": "On December 24, Kelun-Biotech announced Chinese approval of lunbotinib for adults with locally advanced or metastatic RET fusion-positive non-small cell lung cancer. In the phase 2 analysis presented at ASCO, independent reviewers confirmed responses in 81.3% of 91 untreated patients and 87.1% of 70 previously treated patients who had never received a selective RET inhibitor. At the May 20, 2026 follow-up cutoff, median overall survival remained unreached in both groups. The single-arm study cannot establish superiority over another RET inhibitor or show how well the drug works after resistance to one. Ellipses already holds an exclusive license outside Greater China and certain Asian countries.",
+        "references": [
+          {
+            "label": "Kelun-Biotech · December 24 announcement via PR Newswire",
+            "url": "https://www.prnewswire.com/news-releases/kelun-biotech-announces-nmpa-approval-of-lunbotinib-fumarate-capsules-for-the-treatment-of-ret-fusion-positive-nsclc-302974744.html"
+          },
+          {
+            "label": "Ellipses · license territories via Business Wire",
+            "url": "https://via.ritzau.dk/pressemeddelelse/15369633/ellipses-pharma-welcomes-ep0031-lunbotinib-approval-by-china-nmpa-for-treatment-of-ret-fusion-positive-nsclc?lang=en&publisherId=90456"
+          },
+          {
+            "label": "ASCO 2026 · abstract 8505, efficacy table and footnote",
+            "url": "https://ascopubs.org/doi/10.1200/JCO.2026.44.16_suppl.8505"
+          },
+          {
+            "label": "KL400-I/II-01 · registry record NCT05265091",
+            "url": "https://clinicaltrials.gov/api/v2/studies/NCT05265091"
+          },
+          {
+            "label": "ASCO 2026 · Qing Zhou on the two cohorts",
+            "url": "https://ioncol.com/article/NewsInfo.aspx?id=13800"
+          }
+        ]
+      },
+      {
+        "source_id": "abtect-nda",
+        "publisher": "Abivax",
+        "date": "2026-12-23",
+        "evidence_type": "US application submitted",
+        "title": "Who counted in the obefazimod maintenance trial?",
+        "summary": "Abivax submitted a US application for adults with moderately to severely active ulcerative colitis. Only the 580 patients who responded to induction entered the randomized maintenance comparison. At week 44, clinical remission occurred in 98 of 193 (50.8%) on 25 mg, 100 of 195 (51.3%) on 50 mg and 20 of 192 (10.4%) on placebo. Each dose beat placebo (P < 0.0001). These percentages cannot be applied to everyone starting induction. The submission alone gives no permission to market the drug.",
+        "references": [
+          {
+            "label": "Abivax · December 23 submission via GlobeNewswire",
+            "url": "https://www.globenewswire.com/news-release/2026/12/23/3427124/0/en/abivax-submits-new-drug-application-to-u-s-fda-for-obefazimod-for-the-treatment-of-ulcerative-colitis.html"
+          },
+          {
+            "label": "Abivax · June maintenance results and denominators",
+            "url": "https://www.globenewswire.com/news-release/2026/06/01/3304711/0/en/abivax-announces-landmark-phase-3-abtect-maintenance-trial-results-evaluating-obefazimod-in-moderately-to-severely-active-ulcerative-colitis.html"
+          },
+          {
+            "label": "ABTECT maintenance · NCT05535946",
+            "url": "https://clinicaltrials.gov/api/v2/studies/NCT05535946"
+          }
+        ]
+      },
+      {
+        "source_id": "intismeran-melanoma",
+        "publisher": "Merck and Moderna",
+        "date": "2026-12-22",
+        "evidence_type": "US priority review",
+        "title": "US priority review for intismeran after melanoma surgery",
+        "summary": "The FDA set a June 28, 2027 action date for intismeran plus pembrolizumab. INTerpath-001 randomized 1,137 people with resected high-risk stage IIB–IV cutaneous melanoma to pembrolizumab with intismeran or placebo. At 24.6 months of median follow-up, the hazard ratio for recurrence or death was 0.58 (95% CI 0.45–0.75) in the intention-to-treat analysis. For the first six months it was 0.99 (0.66–1.49). The overall estimate does not describe a constant effect from day one or establish longer overall survival.",
+        "references": [
+          {
+            "label": "Merck and Moderna · December 22 review notice",
+            "url": "https://www.merck.com/news/merck-and-moderna-receive-u-s-fda-priority-review-for-intismeran-autogene-plus-keytruda-pembrolizumab-as-adjuvant-therapy-for-completely-resected-stage-iib-iv-melanoma/"
+          },
+          {
+            "label": "INTerpath-001 · NCT05933577",
+            "url": "https://clinicaltrials.gov/api/v2/studies/NCT05933577"
+          }
+        ]
+      },
       {
         "source_id": "comp360-priority",
         "publisher": "Compass Pathways",
@@ -101,6 +189,20 @@
       }
     ],
     "investment": [
+      {
+        "source_id": "matinas-dilution",
+        "publisher": "Matinas BioPharma",
+        "date": "2026-12-23",
+        "evidence_type": "Equity financing terms",
+        "title": "How many shares could the Matinas placement add?",
+        "summary": "The first closing would issue 3,322,255 common shares. The second would issue 1,500 preferred shares convertible into up to 1,245,846 common shares at the initial conversion price. Adding those two counts gives 4,568,101 potential common shares if both closings occur and all the new preferred shares convert. This calculation excludes dilution from existing securities whose terms also change. The preferred stock conversion would bring in no second cash payment.",
+        "references": [
+          {
+            "label": "Matinas · December 23 purchase agreement announcement",
+            "url": "https://www.matinasbiopharma.com/investors/news-events/press-releases/detail/487/matinas-biopharma-announces-execution-of-securities"
+          }
+        ]
+      },
       {
         "source_id": "jcr-budget",
         "publisher": "JCR Pharmaceuticals",

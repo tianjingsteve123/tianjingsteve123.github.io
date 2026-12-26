@@ -1,0 +1,662 @@
+{
+  "date": "2026-12-25",
+  "cutoff": "2026-12-25T16:22:27+08:00",
+  "editorial_version": 2,
+  "headline": "What AstraZeneca gets for US$374 million",
+  "summary": "After Akcea opted out, AstraZeneca agreed to take sole responsibility for eplontersen once the handover is complete. Akcea will receive two fixed payments. A separate US$50 million depends on US approval for cardiomyopathy. The heart trial missed its primary endpoint. What would justify another study?",
+  "coverage_note": "We checked disclosures from December 24 at 10:48 to December 25 at 16:22, Shanghai time, and reviewed the prior 48 hours. Dates follow the issuers. We also added the December 21 Zhifei termination. We checked ten biotech investors and six trade publications. ARCH, Endpoints and Fierce Biotech restricted access. Some investor lists, articles and regulatory filings were only partly accessible. We could verify no new venture round or participation by the ten investors in these cases. Matinas is a listed company. This review covers a selection of public disclosures.",
+  "cases": [
+    {
+      "id": "ionis-az-eplontersen",
+      "parties": "Ionis (Akcea) × AstraZeneca",
+      "event_date": "2026-12-23",
+      "transaction_type": "bd",
+      "status": "Collaboration amended after Akcea opted out",
+      "amount": "US$374M in two installments",
+      "title": "AstraZeneca will pay US$374 million to take over eplontersen. What does the heart trial tell us?",
+      "terms": "Ionis subsidiary Akcea opted out effective August 1. The December 23 amendment sets two US$187 million payments, one in 2026 and one in mid-2027. The filing does not confirm receipt. Once Akcea finishes its trial and transition work, AstraZeneca will direct and pay for development, regulatory work, manufacturing, sales and medical affairs worldwide.",
+      "rationale": "AstraZeneca gains control over what to fund next. The US label covers adults with polyneuropathy from hereditary transthyretin amyloidosis. A further US$50 million depends on US approval for cardiomyopathy, where the largest trial missed its primary endpoint.",
+      "competition": "In CARDIO-TTRansform, 57% of each group already took a drug that stabilizes TTR at baseline. Patients on that background treatment saw no clear additional benefit. The apparent benefit without a stabilizer was a subgroup finding. The filing does not identify which patents would protect an expanded indication.",
+      "risk": "Over 140 weeks, 210 of 715 treated patients had 381 primary events, compared with 392 events in 231 of 717 on placebo. The rate ratio for cardiovascular death and recurrent cardiovascular events was 0.89 (95% CI 0.73–1.09, P = 0.28). Counting events and counting people answer different questions.",
+      "watch": "Watch for the first payment in Ionis’ accounts and for a regulatory decision specifying which heart patients, if any, qualify. The amendment sets no approval timetable.",
+      "anatomy": {
+        "target": "The liver makes transthyretin (TTR). When this protein misfolds, deposits can damage nerves or the heart.",
+        "epitope": "Eplontersen recognizes a stretch of TTR messenger RNA. An antibody binding site does not apply.",
+        "scaffold": "A short synthetic nucleic acid carries a sugar group that directs it to the liver.",
+        "binder": "The drug pairs with the RNA and promotes its breakdown, reducing the amount of TTR in blood.",
+        "format": "A subcutaneous antisense medicine. Lower blood TTR alone cannot establish fewer cardiac events."
+      },
+      "tools": {
+        "rfd4": "RFD4 designs proteins. Here the drug acts on RNA.",
+        "md": "Molecular dynamics cannot tell whether lower TTR prevents heart failure events over years.",
+        "rosalind": "A Rosalind-style review should check the prespecified endpoint against the paper and the payment trigger against the filing."
+      },
+      "course_lens": {
+        "focus": "function",
+        "evidence_gate": "Would a prospective study confirm fewer clinical events in the population that appeared to benefit without a stabilizer?",
+        "capital_question": "After the handover, AstraZeneca bears the cost of any further outcome study. The US$374 million goes to Akcea. No trial budget is given."
+      },
+      "map": {
+        "asset": "Eplontersen (Wainua)",
+        "modality": "Antisense oligonucleotide",
+        "stage": "US polyneuropathy indication approved · cardiomyopathy phase 3 missed primary endpoint",
+        "targets": [
+          "TTR mRNA"
+        ]
+      },
+      "economics": {
+        "initial": "US$187M in 2026 and US$187M in mid-2027 under the amendment. Receipt unconfirmed.",
+        "contingent": "US$50M for US cardiomyopathy approval and up to US$575M in sales milestones. Other revised terms not itemized.",
+        "royalties": "Up to a mid-single-digit percentage of eplontersen net sales.",
+        "financing": "No separate financing in the amendment.",
+        "rights": "AstraZeneca assumes sole worldwide control and costs after Akcea completes the specified work."
+      },
+      "references": [
+        [
+          "Ionis · December 23 Form 8-K, item 1.01",
+          "https://www.sec.gov/Archives/edgar/data/874015/000114036126049478/ef20088499_8k.htm"
+        ],
+        [
+          "FDA · US prescribing information (PDF)",
+          "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/217388s005lbl.pdf"
+        ],
+        [
+          "Maurer et al. · randomized phase 3 results",
+          "https://pubmed.ncbi.nlm.nih.gov/42663301/"
+        ],
+        [
+          "Trial registry · NCT04136171",
+          "https://clinicaltrials.gov/api/v2/studies/NCT04136171"
+        ],
+        [
+          "AstraZeneca · baseline stabilizer use and subgroups",
+          "https://www.astrazeneca.com/media-centre/press-releases/2026/update-cardio-ttransform-phase-iii-trial.html"
+        ]
+      ]
+    },
+    {
+      "id": "fudan-guozhuan-bb05",
+      "parties": "Fudan-Zhangjiang × Guozhuan (GPHL)",
+      "event_date": "2026-12-24",
+      "transaction_type": "bd",
+      "status": "License signed, upfront payment conditional",
+      "amount": "CNY 120M conditional upfront, est. CNY 410M in development and regulatory milestones",
+      "title": "Guozhuan secures mainland China rights to a DLL3 antibody–drug conjugate",
+      "terms": "Fudan-Zhangjiang and its Taizhou subsidiary licensed the anti-DLL3 BB05 program to Guozhuan, a wholly owned subsidiary of Guangzhou Pharmaceutical Holdings. Two conditions precede the CNY 120 million upfront payment. Fudan-Zhangjiang must obtain authorization from an upstream supplier, and the Taizhou company must register an extension of its operating term. The filing gives no payment date. Once earned, the sum is nonrefundable and cannot offset other payments.",
+      "rationale": "Guozhuan adds a clinical oncology program and leads mainland development, registration, manufacturing and sales. Fudan-Zhangjiang retains all other territories. Its Taizhou unit will supply clinical samples and manufacture an agreed share of the product under contract.",
+      "competition": "Tarlatamab sets a benchmark after platinum chemotherapy. In the 509-patient randomized DeLLphi-304 trial, median overall survival was 13.6 months with tarlatamab and 8.3 months with chemotherapy (HR 0.60, 95% CI 0.47–0.77). BB05 has completed enrollment in its phase 1 small cell lung cancer cohort. The filing provides no patient response data or direct comparison.",
+      "risk": "Low surface DLL3 or poor uptake could limit delivery. If the payload circulates freely, toxicity could restrict dosing. The agreement also allows termination for unresolved patent invalidity or infringement. The filing does not identify the affected patent families.",
+      "watch": "Check for confirmation of both payment conditions. In the lung cancer cohort, look for duration of response and treatment discontinuations by dose and prior therapy.",
+      "anatomy": {
+        "target": "DLL3 is an atypical Notch ligand. Here its presence on the tumor cell surface gives the antibody a way to deliver a drug into the cell.",
+        "epitope": "The filing does not specify which part of DLL3 the antibody recognizes.",
+        "scaffold": "A human–mouse chimeric monoclonal antibody carries the drug through a cleavable linker.",
+        "binder": "In preclinical studies, the antibody FZ-A038 bound DLL3 and cells took up the conjugate. Those experiments cannot establish a tolerable dose in patients.",
+        "format": "The conjugate is also called FZ-AD005. After uptake, enzymes can release DXd, a topoisomerase I inhibitor that disrupts DNA replication."
+      },
+      "tools": {
+        "rfd4": "RFD4 could propose new protein binders. This program already has an antibody, and binding alone cannot predict drug delivery.",
+        "md": "Molecular dynamics could explore how exposed the linker is to solvent. Drug release and exposure in patients still require measurements.",
+        "rosalind": "Match the BB05 name to FZ-AD005 in the earlier filing, then separate the animal results from the endpoints in the phase 1 registry."
+      },
+      "course_lens": {
+        "focus": "function",
+        "evidence_gate": "Can a tolerable dose sustain tumor responses in patients after platinum therapy? Short responses or frequent dose interruptions would weaken the case.",
+        "capital_question": "Contract supply from Taizhou could save Guozhuan time and plant investment. How much would it save after technology transfer, batch testing and trial costs? Supply prices and cost sharing remain undisclosed."
+      },
+      "references": [
+        [
+          "Fudan-Zhangjiang · December 24 license terms on HKEX (Chinese PDF)",
+          "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1224/2026122401108_c.pdf"
+        ],
+        [
+          "Fudan-Zhangjiang · FZ-AD005 and BB05 identifiers (Chinese PDF)",
+          "https://static.cninfo.com.cn/finalpage/2023-10-21/1218108327.PDF"
+        ],
+        [
+          "FZ-AD005 · phase 1 registry NCT06424665",
+          "https://clinicaltrials.gov/api/v2/studies/NCT06424665"
+        ],
+        [
+          "FZ-AD005 · original preclinical study via Europe PMC (XML)",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11443207/fullTextXML"
+        ],
+        [
+          "FDA · DeLLphi-304 survival results",
+          "https://www.fda.gov/drugs/cancer-approvals/fda-grants-traditional-approval-tarlatamab-dlle-extensive-stage-small-cell-lung-cancer"
+        ]
+      ],
+      "map": {
+        "asset": "FZ-AD005 (BB05)",
+        "modality": "Antibody–drug conjugate",
+        "targets": [
+          "DLL3"
+        ],
+        "stage": "Phase 1, SCLC cohort enrolled"
+      },
+      "economics": {
+        "initial": "CNY 120 million subject to supplier authorization and registration of a term extension. Receipt unconfirmed.",
+        "contingent": "An estimated CNY 410 million across indications, starting with the first phase 3 trial authorization. Additional annual net sales milestones have no disclosed amount.",
+        "royalties": "Royalties on annual mainland net sales can reach double digits. Exact rates undisclosed.",
+        "financing": "No separate financing announced for the program",
+        "rights": "Mainland China rights for human medicines, alone or in combination, including small cell lung cancer. The HKEX filing does not specify exclusivity."
+      }
+    },
+    {
+      "id": "lnc-mantle-pet",
+      "parties": "Yantai Lannacheng × Mantle Nuclear Medicine",
+      "event_date": "2026-12-24",
+      "transaction_type": "bd",
+      "status": "Exclusive PET license signed, early payments conditional",
+      "amount": "US$11.75M upfront and near-term milestones combined, up to US$224.5M later",
+      "title": "Mantle licenses a dual-target PET tracer and secures first refusal on a therapy",
+      "terms": "Dongcheng Pharma’s subsidiary Yantai Lannacheng granted Mantle exclusive rights to develop, manufacture, commercialize and sublicense the fluorine-18 and gallium-68 versions of LNC1007 outside Greater China. The US$11.75 million combines a nonrefundable upfront payment and near-term milestones. Payment depends on the agreement taking effect and conditions being met. The filing gives neither the split nor confirmation of receipt.",
+      "rationale": "A scan could help Mantle identify tumors that take up a tracer directed at two targets. The separate lutetium-177 therapy, LNC1009, remains with Lannacheng. If Lannacheng seeks a third-party license or receives an offer, Mantle can claim first refusal for exclusive rights outside Greater China at a royalty at least as high as the third party’s.",
+      "competition": "In a 35-person kidney tumor study, seven patients in the FDG comparison had 70 metastatic lesions. Fluorine-18 LNC1007 detected 66 of those lesions and FDG detected 24. Against a tracer targeting FAP alone, the difference was smaller in a separate group of five patients with metastases, 16 of 18 lesions versus 14 of 18. Neither comparison tells us how often a scan changed care.",
+      "risk": "Multiple lesions in one person share the same biology. A few patients could drive the apparent advantage. The filing covers patents and related intellectual property but omits family numbers, expiry dates and country-level coverage.",
+      "watch": "Look for blinded, multicenter comparisons against standard imaging that report correct staging and changes in treatment decisions per patient.",
+      "anatomy": {
+        "target": "FAP is an enzyme on many tumor-associated fibroblasts. Integrin αvβ3 is a cell surface receptor present on some tumor cells.",
+        "epitope": "This tracer uses two ligands. The filing specifies their targets but does not map the precise contact sites.",
+        "scaffold": "LNC1007 links a FAP inhibitor to a peptide containing the amino acid sequence RGD.",
+        "binder": "The inhibitor binds FAP and the peptide recognizes integrin αvβ3. A PET signal alone cannot distinguish their contributions.",
+        "format": "Both versions are injectable diagnostic tracers for adult solid tumors. A registered phase 1 study of the gallium-68 tracer enrolled eight participants and focused on safety. It did not test LNC1009 as a treatment."
+      },
+      "tools": {
+        "rfd4": "Designing a new protein binder with RFD4 would do little to answer whether this tracer improves staging.",
+        "md": "Molecular dynamics could suggest how the ligands move. Only measured distribution and clearance can establish useful imaging times.",
+        "rosalind": "Separate the evidence by isotope, comparator and unit of analysis. A lesion count cannot stand in for the number of people who benefited."
+      },
+      "course_lens": {
+        "focus": "function",
+        "evidence_gate": "Would independent readers correctly reclassify more patients without increasing false positives? Any benefit from LNC1009 would need separate clinical evidence.",
+        "capital_question": "How many sites could prepare and release each batch before radioactivity decays too far? Local production capacity, quality checks and scanner scheduling will affect cost per usable scan. The filing gives no cost split."
+      },
+      "references": [
+        [
+          "Dongcheng Pharma · December 24 license filing (Chinese PDF)",
+          "https://static.cninfo.com.cn/finalpage/2026-12-24/1225740505.PDF"
+        ],
+        [
+          "Theranostics · paired PET scans in kidney tumors",
+          "https://www.thno.org/v15p5790.htm"
+        ],
+        [
+          "Gallium-68 LNC1007 · phase 1 registry NCT06463782",
+          "https://clinicaltrials.gov/api/v2/studies/NCT06463782"
+        ]
+      ],
+      "map": {
+        "asset": "LNC1007",
+        "modality": "Dual-target PET tracer",
+        "targets": [
+          "FAP",
+          "Integrin αvβ3"
+        ],
+        "stage": "Human imaging studies, license signed"
+      },
+      "economics": {
+        "initial": "US$11.75 million includes both upfront and near-term milestones, subject to conditions. Upfront portion undisclosed.",
+        "contingent": "Up to US$224.5 million in additional development, regulatory and sales milestones",
+        "royalties": "Royalties on annual net sales in the licensed territory can reach double digits. Exact rates undisclosed.",
+        "financing": "No separate financing disclosed for LNC1007",
+        "rights": "Exclusive license with sublicensing outside mainland China, Hong Kong, Macao and Taiwan. LNC1009 carries a right of first refusal only."
+      }
+    },
+    {
+      "id": "abion-abn501-termination",
+      "parties": "Abion × undisclosed partner",
+      "event_date": "2026-12-24",
+      "transaction_type": "bd",
+      "status": "Research collaboration and license terminated",
+      "amount": "US$0 received against a US$1.315B ceiling",
+      "title": "Why Abion received nothing on a five-target antibody deal",
+      "terms": "Abion signed a worldwide exclusive license on June 22, 2025. Even the upfront depended on how many antibodies the partner selected. The parties missed the extended June 17, 2026 deadline for a follow-on master agreement. Abion gave notice on August 25. After 120 days without a signature, the deal ended on December 24. Abion reported no receipts and owes no termination penalty.",
+      "rationale": "Abion would run the preclinical work. Its partner would take on the remaining research, development and commercialization. That division could give the partner several antibody programs while sparing Abion the cost of advancing all five alone. Neither party explained why talks stalled.",
+      "competition": "Abion lists several ways to target CLDN3. A new partner would need evidence that its chosen format can distinguish tumors from healthy tissue. The filings leave patent ownership, remaining negotiation rights and the ability to license each program again unresolved.",
+      "risk": "The filing documents a missed contract step. It gives no evidence of a failed clinical trial or of a patient benefit. The four other protein targets remain unnamed.",
+      "watch": "Look for a named partner, the specific antibodies selected and confirmation of the first payment. A fresh headline ceiling alone would leave the funding question open.",
+      "anatomy": {
+        "target": "Claudin-3 (CLDN3) is a protein at tight junctions between cells. Abion is pursuing CLDN3-positive solid tumors, including small cell lung cancer.",
+        "epitope": "The filings do not identify the precise patch of CLDN3 that the antibody recognizes.",
+        "scaffold": "Abion describes ABN501 as a human monoclonal antibody.",
+        "binder": "A positive tumor sample alone cannot show that the antibody reaches enough tumor cells at a tolerable dose.",
+        "format": "The company also lists a drug conjugate and a CLDN3 × CD3 bispecific. The filing does not say which formats the partner selected, if any."
+      },
+      "tools": {
+        "rfd4": "RFD4 could suggest protein binders. The parties reported no use of it.",
+        "md": "A simulation of binding would leave tumor exposure and patient safety unresolved.",
+        "rosalind": "Compare the original selection clause with the termination filing before counting any cash."
+      },
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "Which program, if any, secures a funded development commitment?",
+        "capital_question": "Who will pay for manufacturing and clinical testing now that the partner agreement has ended?"
+      },
+      "references": [
+        [
+          "Abion · December 24 termination filing on DART",
+          "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224900471"
+        ],
+        [
+          "Abion · June 24, 2025 signing disclosure",
+          "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250624900008"
+        ],
+        [
+          "Abion · ABN501 pipeline entry",
+          "https://abionbio.com/pipeline/"
+        ]
+      ],
+      "map": {
+        "asset": "ABN501",
+        "modality": "Antibody programs for five targets",
+        "stage": "License terminated · preclinical work in original scope",
+        "targets": [
+          "CLDN3"
+        ]
+      },
+      "economics": {
+        "initial": "US$0 received. Original upfront of US$5M per selected antibody, up to US$25M.",
+        "contingent": "Original ceilings of US$290M for development and US$1B for commercialization. Abion owes no termination penalty.",
+        "royalties": "The original filing cited a royalty term without disclosing rates.",
+        "financing": "No separate financing disclosed for ABN501.",
+        "rights": "Worldwide exclusive license terminated. Surviving rights undisclosed."
+      }
+    },
+    {
+      "id": "cirqle-organon-reversion",
+      "parties": "Cirqle Biomedical × Organon",
+      "event_date": "2026-12-22",
+      "transaction_type": "bd",
+      "status": "Rights reverting · termination effective May 10",
+      "amount": "US$10M upfront and US$10M milestone received earlier",
+      "title": "Cirqle regains rights to OUI and needs a plan to fund clinical trials",
+      "terms": "On December 22, Cirqle announced that exclusive worldwide rights to develop, manufacture and sell OUI would revert to it. The company dated termination of its Organon agreement to May 10. It attributed the decision to portfolio priorities and reported no safety or efficacy reason for the exit.",
+      "rationale": "Cirqle can now seek another partner for a nonhormonal contraceptive used on demand. A new partner would inherit a selected preclinical candidate and the cost of finding out whether people can use it reliably.",
+      "competition": "People can already choose other nonhormonal methods. Acceptability, side effects and pregnancy rates in typical use will matter. The announcement gives no patent expiry dates or surviving restrictions.",
+      "risk": "The partners advanced preclinical development. The release gives no clinical pregnancy rate. A laboratory measure of sperm movement cannot answer that question.",
+      "watch": "Check for financing and a registered first clinical study that specifies tolerability outcomes and follow-up.",
+      "anatomy": {
+        "target": "The gel aims to reinforce the natural barrier formed by cervical mucus.",
+        "epitope": "The announcement specifies no antibody epitope.",
+        "scaffold": "The release gives no molecular structure for the active material.",
+        "binder": "The proposed effect is a temporary barrier to sperm transport. No receptor-binding drug is identified.",
+        "format": "OUI, formerly OG-8012, is an investigational vaginal gel."
+      },
+      "tools": {
+        "rfd4": "No protein design question is identified for RFD4.",
+        "md": "Even a detailed molecular simulation would leave typical-use effectiveness unknown.",
+        "rosalind": "Read Organon’s original financial terms against Cirqle’s later statement of receipts. Keep both separate from any future funding."
+      },
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "Will the next sponsor commit funds through a clinical result, or only through study startup?",
+        "capital_question": "How much cash is available for clinical supply and follow-up now that Organon has exited?"
+      },
+      "map": {
+        "asset": "OUI (OG-8012)",
+        "modality": "On-demand nonhormonal contraceptive",
+        "stage": "Preclinical candidate selected · rights reverting",
+        "targets": []
+      },
+      "economics": {
+        "initial": "Prior US$10M upfront received. No new return payment announced.",
+        "contingent": "Prior US$10M R&D milestone received. The original US$360M regulatory and commercial ceiling cannot be assumed to survive termination.",
+        "royalties": "Original tiered net sales royalties. Continuing obligations undisclosed.",
+        "financing": "No new OUI financing announced.",
+        "rights": "Exclusive global development, manufacturing and commercialization rights revert to Cirqle."
+      },
+      "references": [
+        [
+          "Cirqle · December 22 company release via Business Wire and AFP",
+          "https://www.afp.com/pt/node/3859174"
+        ],
+        [
+          "Organon · 2022 annual report, original agreement (PDF)",
+          "https://www.organon.com/wp-content/uploads/sites/2/2023/04/2022_FY_Annual_Report.pdf"
+        ]
+      ]
+    },
+    {
+      "id": "gsk-zhifei-shingrix",
+      "parties": "GSK × Chongqing Zhifei Biological Products",
+      "event_date": "2026-12-21",
+      "transaction_type": "bd",
+      "status": "Termination signed, transition starts January 1, 2027",
+      "amount": "Settlement amount undisclosed",
+      "title": "GSK takes back Shingrix promotion as Zhifei exits distribution",
+      "terms": "This December 21 announcement surfaced in a review of Chinese distribution deals. GSK and Zhifei agreed to end exclusive import, distribution and joint promotion of the shingles vaccine Shingrix in mainland China. They also dropped a potential respiratory syncytial virus vaccine partnership. Neither side owes damages for breach. They still have to settle expenses and hand over the business.",
+      "rationale": "Keyuan Xinhai will handle imports and distribution for GSK’s mainland vaccine portfolio. GSK will work directly with doctors as community clinics and hospitals take a larger role in adult vaccination. Zhifei plans to concentrate on its own products.",
+      "competition": "The main comparison is between two ways to reach the same eligible adults. Can GSK’s own team help more patients complete both doses than joint promotion through Zhifei? The announcements describe no transfer of vaccine patents or development rights.",
+      "risk": "Shingrix accounted for 33.47% of Zhifei’s unaudited revenue in the first nine months of 2026. Inventory provisions affected gross profit, so the sales share alone says little about the earnings Zhifei stands to lose.",
+      "watch": "Track clinic stockouts, second-dose completion and Zhifei’s final inventory and expense settlement after the handover.",
+      "anatomy": {
+        "target": "Shingles occurs when varicella-zoster virus reactivates. The vaccine aims to strengthen immunity against the virus.",
+        "epitope": "The vaccine presents viral glycoprotein E. The distribution agreement makes no claim about a particular binding site.",
+        "scaffold": "The vaccine combines a recombinant protein antigen with the AS01B adjuvant.",
+        "binder": "Vaccination stimulates an immune response. The agreement covers supply and promotion of the finished vaccine.",
+        "format": "In the pivotal two-dose analysis among adults aged 50 and older, six of 7,344 vaccine recipients developed shingles versus 210 of 7,415 placebo recipients. Vaccine efficacy was 97.2% (95% CI 93.7–99.0%)."
+      },
+      "tools": {
+        "rfd4": "The antigen is unchanged. Designing a new protein with RFD4 would not resolve the distribution question.",
+        "md": "Molecular dynamics cannot predict whether a clinic will have a second dose in stock.",
+        "rosalind": "Read the clinical trial alongside both notices. Separate efficacy in vaccinated adults from the share of eligible people who finish the series."
+      },
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "Do more eligible adults finish the series after the change, with fewer missed visits due to stockouts?",
+        "capital_question": "Does a shared distribution network save enough on inventory and logistics to cover GSK’s own promotion costs? The fee schedules remain undisclosed."
+      },
+      "references": [
+        [
+          "Zhifei · December 21 termination agreement notice (Chinese PDF)",
+          "https://static.cninfo.com.cn/finalpage/2026-12-21/1225737384.PDF"
+        ],
+        [
+          "GSK China · new distributor and transition date",
+          "https://gsk-china.com/zh-cn/media/press-releases/shingrix-distributor-update/"
+        ],
+        [
+          "FDA · Shingrix prescribing information, Table 4 (PDF)",
+          "https://www.fda.gov/media/108597/download"
+        ],
+        [
+          "ZOE-50 · trial registry NCT01165177",
+          "https://clinicaltrials.gov/api/v2/studies/NCT01165177"
+        ]
+      ],
+      "map": {
+        "asset": "Shingrix",
+        "modality": "Recombinant shingles vaccine",
+        "targets": [
+          "Varicella-zoster virus"
+        ],
+        "stage": "Marketed, distribution termination signed"
+      },
+      "economics": {
+        "initial": "Settlement pending, amount undisclosed. No breach damages.",
+        "contingent": "No termination milestones disclosed",
+        "royalties": "No royalty terms disclosed for the transition",
+        "financing": "No separate financing disclosed for the transition",
+        "rights": "Zhifei exits exclusive mainland distribution and joint promotion. Keyuan Xinhai takes over imports and distribution, GSK handles promotion."
+      }
+    },
+    {
+      "id": "samsung-biologics-europe-manufacturing",
+      "parties": "Samsung Biologics × European drugmaker",
+      "event_date": "2026-12-23",
+      "transaction_type": "bd",
+      "status": "Manufacturing order increased · December 23 backfill",
+      "amount": "US$19.05M increase to US$289.84M · no advance",
+      "title": "What a larger European order tells us about Samsung Biologics’ capacity",
+      "terms": "At the customer’s request, Samsung Biologics raised the confirmed value of an existing manufacturing contract from US$270.79 million to US$289.84 million. The parties signed in August 2025. Samsung first disclosed the contract in March 2026 when the minimum purchase volume became firm. The current end date is March 13, 2032, subject to agreement.",
+      "rationale": "A customer that stays with the same manufacturer may avoid repeating qualification work elsewhere. The filing does not say whether higher volume, pricing or a change in services explains the increase.",
+      "competition": "An alternative supplier would need to meet the customer’s quality and delivery requirements. Samsung disclosed no exclusive supply commitment or patent rights. The customer’s location tells us nothing about where the drug will be sold.",
+      "risk": "There is no advance payment. A larger order can absorb more working capital before customers pay, especially if batches need retesting. The filing gives no delivery schedule or margin.",
+      "watch": "Look for changes in batch volumes and delivery dates. An increase driven entirely by price would weaken the case for higher plant utilization.",
+      "anatomy": {
+        "target": "The customer and medicine remain confidential. No target, indication or clinical result is identified.",
+        "epitope": "The filing does not identify an antibody or a binding site.",
+        "scaffold": "The product’s molecular structure is undisclosed.",
+        "binder": "The order value cannot identify what the medicine binds to.",
+        "format": "The contract covers drug manufacturing. The dosage form and production process remain undisclosed."
+      },
+      "tools": {
+        "rfd4": "Designing proteins with RFD4 would not explain the pricing change.",
+        "md": "Without product details, molecular dynamics cannot tell us how many batches Samsung must produce.",
+        "rosalind": "Check each amendment against the previous total in US dollars. Samsung kept the original exchange rate for its won figures."
+      },
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "Will additional paid deliveries follow the contract increase?",
+        "capital_question": "Can existing facilities absorb the work without new equipment or prolonged inventory financing?"
+      },
+      "references": [
+        [
+          "Samsung Biologics · December 23 contract amendment on DART",
+          "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223800003"
+        ]
+      ],
+      "map": {
+        "asset": "European customer manufacturing order",
+        "modality": "Drug manufacturing services",
+        "stage": "Existing order increased",
+        "targets": []
+      },
+      "economics": {
+        "initial": "No deposit or advance. Confirmed contract total US$289.84M, up US$19.05M. Cash collections undisclosed.",
+        "contingent": "No separate contingent amounts disclosed in the amendment.",
+        "royalties": "No royalty arrangement disclosed for the order.",
+        "financing": "No financing announced with this amendment.",
+        "rights": "Manufacturing services for an unnamed European customer. Supply territory and exclusivity undisclosed."
+      }
+    },
+    {
+      "id": "ssmc-abbvie-research",
+      "parties": "SEHA Sheikh Shakhbout Medical City × AbbVie",
+      "event_date": "2026-12-24",
+      "transaction_type": "bd",
+      "status": "Research memorandum signed",
+      "amount": "Budget undisclosed",
+      "title": "What would make the Abu Dhabi research partnership useful to patients?",
+      "terms": "The hospital and AbbVie signed a memorandum covering oncology and immunology research in the UAE and the wider region. It includes trials, evidence from routine care and clinician education. The announcement gives no study start date, payment or exclusive rights.",
+      "rationale": "Local follow-up could show whether the people who receive a treatment in practice resemble those in its trials. That would help doctors judge how well published outcomes apply to their patients.",
+      "competition": "An existing registry may already answer the question at lower cost. The partners have named no product, patent rights or exclusive access to patient data.",
+      "risk": "Patients who return for follow-up may differ from those who leave care. Missing outcomes could make a treatment look more effective than it is.",
+      "watch": "Look for a registered protocol with a named condition, a comparator, a patient outcome and a plan to count losses to follow-up.",
+      "anatomy": {
+        "target": "The partners named two specialties but no biological target or signaling pathway.",
+        "epitope": "No molecular binding site was disclosed.",
+        "scaffold": "No drug structure was specified.",
+        "binder": "No binding molecule was named.",
+        "format": "A research memorandum with no specified drug or trial phase."
+      },
+      "tools": {
+        "rfd4": "There is no stated protein design task for RFD4.",
+        "md": "A molecular simulation cannot explain who was missing from a clinical cohort.",
+        "rosalind": "An evidence review could compare trial eligibility with routine care records in aggregate. The announcement describes no AI training or automated decisions."
+      },
+      "course_lens": {
+        "focus": "learning",
+        "evidence_gate": "Can the first study account for everyone eligible, including people whose outcomes are unknown?",
+        "capital_question": "Existing facilities may reduce setup costs. Who pays coordinators and clinicians to verify records and follow patients over time?"
+      },
+      "map": {
+        "asset": "UAE clinical research",
+        "modality": "Clinical trials and real-world evidence",
+        "stage": "Memorandum signed · no trial named",
+        "targets": []
+      },
+      "economics": {
+        "initial": "No fee disclosed for the memorandum.",
+        "contingent": "No study milestones disclosed.",
+        "royalties": "No product royalties disclosed.",
+        "financing": "No financing round announced.",
+        "rights": "UAE and regional research plans. No drug license or exclusivity disclosed."
+      },
+      "references": [
+        [
+          "SSMC · December 24 memorandum announcement",
+          "https://ssmc.ae/news/seha-sheikh-shakhbout-medical-city-and-abbvie-sign-agreement-to-advance-oncology-research-and-precision-medicine/"
+        ]
+      ]
+    },
+    {
+      "id": "global-uav-nexus-peptide",
+      "parties": "Global UAV Technologies × Nexus Peptide Sciences",
+      "event_date": "2026-12-24",
+      "transaction_type": "acquisition",
+      "status": "Acquisition closed · trading resumption subject to CSE approval",
+      "amount": "20.5M shares and 7M warrants",
+      "title": "Global UAV buys Nexus and takes its name. Can the peptides reach their targets?",
+      "terms": "Global UAV acquired all shares of the private Nexus through a merger with a subsidiary. Sellers received 20.5 million shares and 7 million transferable warrants, each exercisable for one share at $0.10 for two years. The parties obtained no valuation. The buyer separately paid deal finders $100,000 and one million shares.",
+      "rationale": "The listed company has switched to peptide research. Nexus wants to keep peptides intact longer and get more of each dose into circulation. Its site lists NPS-01, an appetite and body composition program, at the formulation stage. It also describes consumer wellness uses. Neither statement establishes a clinical indication.",
+      "competition": "A needle-free formulation would have to compete with injections on the consistency of exposure and the cost per effective dose. The announcements do not establish patent protection for a specific peptide or delivery route.",
+      "risk": "A modified peptide can last longer yet have weaker activity. A formulation that needs much more peptide per dose can also raise manufacturing costs.",
+      "watch": "Look for a named candidate, an intended patient group and a comparison with the original peptide. The company expects trading as NPEP around January 4, 2027, subject to final exchange approval.",
+      "anatomy": {
+        "target": "Nexus does not identify the receptor or signaling pathway for NPS-01. Appetite regulation alone cannot identify the target.",
+        "epitope": "The contact site on a target protein remains undisclosed.",
+        "scaffold": "The company is evaluating modified peptides. It gives no sequence for NPS-01.",
+        "binder": "The disclosures give no binding or functional data linking NPS-01 to a change in appetite.",
+        "format": "Nexus describes oral and transdermal delivery across the platform. It does not assign either route to NPS-01."
+      },
+      "tools": {
+        "rfd4": "RFD4 can propose protein binders. It cannot establish whether a peptide survives oral delivery.",
+        "md": "Molecular dynamics could explore peptide shapes once a structure is available. Blood exposure still needs measurement.",
+        "rosalind": "Check the dated closing release for equity terms and keep platform claims separate from evidence for each candidate."
+      },
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "Does a named analogue improve exposure to intact peptide while retaining biological activity across batches?",
+        "capital_question": "October proceeds also cover administration and investor relations. How much remains for formulation work, batch testing and exposure studies?"
+      },
+      "references": [
+        [
+          "Nexus · December 24 closing release via TMX Newsfile",
+          "https://www.tmxnewsfile.com/release/330283/Nexus-Peptide-Sciences-Inc.-Formerly-Global-UAV-Technologies-Ltd.-Announces-Completion-of-Business-Combination-with-Nexus-Peptide-Sciences-Inc.-and-Fundamental-Change"
+        ],
+        [
+          "Nexus · delivery technologies and program stages",
+          "https://www.nexuspeptides.science/home#science"
+        ]
+      ],
+      "map": {
+        "asset": "Nexus peptide platform",
+        "modality": "Modified peptides and formulations",
+        "targets": [],
+        "stage": "NPS-01 in formulation research"
+      },
+      "economics": {
+        "initial": "20.5M shares and 7M warrants to sellers. No valuation obtained.",
+        "contingent": "No acquisition milestones disclosed. Warrant exercise would require holders to pay the company.",
+        "royalties": "No peptide royalties disclosed.",
+        "financing": "Separate equity financing closed October 15 at $0.40 per share for $4,445,000 gross. The release uses $ without a currency code.",
+        "rights": "All shares of private Nexus. No separate regional license disclosed."
+      }
+    },
+    {
+      "id": "strides-sandoz-close",
+      "parties": "Strides × Sandoz",
+      "event_date": "2026-12-23",
+      "transaction_type": "acquisition",
+      "status": "Portfolio acquisition and licenses closed December 22",
+      "amount": "US$12M due at closing plus royalties on distribution products",
+      "title": "Strides buys some Sandoz brands and distributes others in sub-Saharan Africa",
+      "terms": "On December 23, Strides confirmed that its subsidiary completed the transaction the previous day. The March agreements gave it ownership of some brands and marketing rights on behalf of Sandoz for others. The latter generate annual royalties for Sandoz. A group guarantee secured payment obligations without adding to the price.",
+      "rationale": "The portfolio adds anti-infective, cardiovascular and dermatology medicines to an existing sales network, including in Ghana, Nigeria and Kenya. Sharing a distributor could reduce the cost of keeping a pharmacy supplied.",
+      "competition": "Lower-priced generics could displace a familiar brand if pharmacies face shortages. The disclosures give no product-level patent or exclusivity schedule.",
+      "risk": "Strides described a supply arrangement with Sandoz but disclosed no unit costs. Sales can rise while margins shrink after freight, royalties and credit losses.",
+      "watch": "Compare repeat orders, stockouts and cash collected for acquired brands and distributed products separately.",
+      "anatomy": {
+        "target": "The portfolio spans several diseases with no common molecular target identified.",
+        "epitope": "The filing names no antibody binding site.",
+        "scaffold": "The announcement does not list individual chemical structures.",
+        "binder": "No specific active ingredient is identified in the completion notice.",
+        "format": "Marketed branded generics under two ownership arrangements."
+      },
+      "tools": {
+        "rfd4": "RFD4 protein design has little bearing on distribution margins.",
+        "md": "Molecular dynamics cannot estimate local demand or inventory needs.",
+        "rosalind": "Read the March pricing and guarantee clauses alongside the December completion notice to avoid counting the guarantee twice."
+      },
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "Do pharmacies reorder these brands consistently once the initial stock has sold?",
+        "capital_question": "Can the existing sales network support more products without tying up the expected savings in stock and receivables?"
+      },
+      "map": {
+        "asset": "Sub-Saharan Africa brands",
+        "modality": "Branded generic medicines",
+        "stage": "Marketed portfolio · transaction completed",
+        "targets": []
+      },
+      "economics": {
+        "initial": "US$12M payable at closing. No separate receipt figure in the notice.",
+        "contingent": "No milestone schedule disclosed. The guarantee secures existing obligations.",
+        "royalties": "Annual percentage of net sales on distribution products. Rate undisclosed.",
+        "financing": "Group guarantee, no separate fundraising disclosed.",
+        "rights": "Selected brands acquired outright. Others licensed for marketing on behalf of Sandoz in specified African markets."
+      },
+      "references": [
+        [
+          "Strides · December 23 closing notice (PDF)",
+          "https://www.strides.com/Upload/PDF/completion-of-acquisition-and-in-licensing-of-sandozs-branded-generic.pdf"
+        ],
+        [
+          "Strides · March terms and guarantees (PDF)",
+          "https://www.strides.com/Upload/PDF/intimation-strides-africa-business-acquisition-generic-brands-sandoz.pdf"
+        ],
+        [
+          "Strides · markets, products and supply (PDF)",
+          "https://www.strides.com/Upload/PDF/pr-strides-africa-business-acquisition-multiple-generic-sandoz.pdf"
+        ]
+      ]
+    },
+    {
+      "id": "matinas-pipe",
+      "parties": "Matinas BioPharma",
+      "event_date": "2026-12-23",
+      "transaction_type": "financing",
+      "status": "Listed-company private placement signed · two closings pending",
+      "amount": "About US$5.5M expected gross",
+      "title": "Matinas seeks operating cash while the sale of its oral antifungal awaits a vote",
+      "terms": "Matinas expects about US$4 million from common shares by December 31 and US$1.5 million from convertible preferred shares in January 2027. Each closing has conditions. The proposed sale of the subsidiary holding MAT2203 to Azurity still requires shareholder approval and other steps.",
+      "rationale": "Matinas needs cash for operating and transaction expenses while it tries to retain its listing. The announcement allocates no specific amount to a phase 3 trial. The proposed asset sale has its own payment terms.",
+      "competition": "An oral version of amphotericin B could reduce time spent receiving infusions. Its value depends on whether oral dosing yields reliable exposure and clinical outcomes compared with intravenous treatment. The financing gives no new patent information.",
+      "risk": "The deal resets the conversion price of existing Series C preferred shares and the exercise price of certain warrants from US$5.25 to US$1.204. Existing shareholders face potential dilution even before considering new capital needs.",
+      "watch": "Check each closing, cash after fees and the separate shareholder vote before treating the drug sale as a source of funds.",
+      "anatomy": {
+        "target": "Amphotericin B binds ergosterol in susceptible fungal membranes and disrupts their ability to retain ions.",
+        "epitope": "The binding partner is a membrane sterol, so an antibody epitope does not apply.",
+        "scaffold": "MAT2203 packages the existing antifungal in a lipid carrier.",
+        "binder": "Amphotericin B provides the antifungal activity. The carrier changes delivery.",
+        "format": "Investigational oral formulation studied in cryptococcal meningitis. Matinas describes it as ready for phase 3."
+      },
+      "tools": {
+        "rfd4": "The financing involves an existing antifungal, with no role specified for RFD4 protein design.",
+        "md": "Simulations of drug interactions with membranes cannot establish oral exposure or kidney safety in patients.",
+        "rosalind": "Check the trial record separately from the financing and proposed sale. Each has a different completion test."
+      },
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "How much unrestricted cash remains after transaction expenses if only the first closing occurs?",
+        "capital_question": "Would the available cash cover operations until the vote? The release gives no monthly spending figure."
+      },
+      "map": {
+        "asset": "Matinas private placement",
+        "modality": "Common and convertible preferred shares",
+        "stage": "Agreement signed · neither closing confirmed",
+        "targets": [
+          "Ergosterol"
+        ]
+      },
+      "economics": {
+        "initial": "No drug payment in this share purchase agreement.",
+        "contingent": "Two conditional equity closings. The proposed sale has separate milestones.",
+        "royalties": "No royalties on the share issue.",
+        "financing": "About US$4M common plus US$1.5M preferred, gross before expenses. Net undisclosed.",
+        "rights": "Equity only. The placement transfers no MAT2203 product rights."
+      },
+      "references": [
+        [
+          "Matinas · December 23 purchase agreement announcement",
+          "https://www.matinasbiopharma.com/investors/news-events/press-releases/detail/487/matinas-biopharma-announces-execution-of-securities"
+        ],
+        [
+          "Matinas · proposed subsidiary sale in July",
+          "https://www.matinasbiopharma.com/investors/news-events/press-releases/detail/485/matinas-biopharmaannounces-strategic-business-combination"
+        ],
+        [
+          "EnACT trial registry · NCT04031833",
+          "https://clinicaltrials.gov/api/v2/studies/NCT04031833"
+        ],
+        [
+          "DailyMed · intravenous comparator and antifungal mechanism",
+          "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2b2f3ff5-9d62-4ad2-8eac-1181e5911513"
+        ]
+      ]
+    }
+  ],
+  "context_snapshot": "2026-12-21-through-2026-12-25"
+}
