@@ -1,23 +1,49 @@
 {
   "date": "2026-12-26",
-  "start": "2026-12-25 09:09",
-  "cutoff": "2026-12-26 09:52",
-  "lead": "vLLM 修复了文件卸载失败后后台 I/O 仍可能访问设备 KV 内存的问题，使用磁盘缓存的服务应优先复测异常退出。",
+  "start": "2026-12-25 15:39",
+  "cutoff": "2026-12-26 12:39",
+  "lead": "In a vLLM test, batching cache transfers roughly halved the wait for a first token when a conversation resumed. In SGLang, speculative decoding made Ling-3.3-flash faster once it started writing, but the first token arrived 14 ms later.",
   "communities": [
     {
       "project": "vLLM",
       "articles": [
         {
-          "id": "pr-77820",
-          "status": "已合并 · 正式发版待核",
+          "id": "pr-76301",
+          "status": "Merged · Developer benchmark",
           "sourceDate": "2026-12-25",
-          "title": "文件系统 KV 卸载出错后等待剩余 I/O 完成",
-          "body": "此前多文件加载中一项失败就可能提前返回，后台任务仍在访问设备 KV 内存。现在 wait 等待全部操作结束后再抛出首个异常，shutdown 逐项记录错误并完成清理。",
-          "implication": "使用文件卸载的服务值得复测磁盘写满和部分读取失败，确认退出后没有残留 I/O。",
+          "title": "Fewer GPU launches cut the wait for a cached reply",
+          "body": "When a conversation resumes, vLLM can reload its attention cache from the HF3FS filesystem. The connector now copies many blocks in one GPU launch. In two paired tests, the 95th percentile of time to first token for returning requests fell from 179 to 88 ms and from 164 to 78 ms.",
+          "implication": "The developer replayed multi-turn ShareGPT chats at 64 requests/s on one H20 with Qwen2.5-1.5B-Instruct in BF16, 256 MiB of GPU cache and no second-level CPU cache. Both versions recovered all 16 test cases with matching output. Fresh prompts took no part in this latency comparison.",
           "refs": [
             [
-              "PR #77820",
+              "vLLM #76301",
+              "https://github.com/vllm-project/vllm/pull/76301"
+            ],
+            [
+              "Transfer tests",
+              "https://github.com/vllm-project/vllm/blob/baf0d30e239bc7107513a12cf7fe4cb1698ad2d2/tests/v1/kv_connector/unit/test_hf3fs_connector.py"
+            ],
+            [
+              "Qwen weights",
+              "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct"
+            ]
+          ]
+        },
+        {
+          "id": "pr-77820",
+          "status": "Merged · Cache safety",
+          "sourceDate": "2026-12-25",
+          "title": "A failed read can leave other transfers running",
+          "body": "One missing file could make the cache worker return an error while other reads still wrote to GPU memory. The worker now waits for every transfer to finish before raising the first error.",
+          "implication": "Shutdown also drains outstanding transfers and logs failures. That matters when a disk fills up while the service is saving cache blocks.",
+          "refs": [
+            [
+              "vLLM #77820",
               "https://github.com/vllm-project/vllm/pull/77820"
+            ],
+            [
+              "Worker code",
+              "https://github.com/vllm-project/vllm/blob/803475050de5cdd7eb517a4882c818f0cdff911d/vllm/v1/kv_offload/fs/worker.py#L176-L200"
             ]
           ]
         }
@@ -27,16 +53,104 @@
       "project": "SGLang",
       "articles": [
         {
-          "id": "pr-61508",
-          "status": "已合并 · 正式发版待核",
+          "id": "pr-60028",
+          "status": "Merged · Developer benchmark",
           "sourceDate": "2026-12-26",
-          "title": "结构化生成每轮至少检查一次语法队列",
-          "body": "进程被抢占超过轮询间隔时，某个进程可能跳过扫描，使跨进程求交后的就绪列表为空。修复后先扫描再判断超时。作者报告 CPU 同步测试连续 5 次通过。",
-          "implication": "多进程 JSON 约束生成服务值得复测请求等待时间和超时率。尚无 GPU 性能结论。",
+          "title": "A tuning file cuts first-token latency by a quarter on one H100",
+          "body": "SGLang changed how Triton divides work among GPU threads for DeepSeek-V2-Lite-Chat’s experts. With eight concurrent requests, each taking 8,000 input tokens and producing 256, median time to first token fell from 1,082 to 816 ms. Total output rose from 587 to 664 tokens/s.",
+          "implication": "The developer used one 80 GB H100, BF16, Triton 3.9.0 and random token IDs with prefix caching off. Kernel outputs matched byte for byte at eight input sizes. For one request with 1,000 input tokens, the median time per output token stayed at 3.5 ms.",
           "refs": [
             [
-              "PR #61508",
+              "SGLang #60028",
+              "https://github.com/sgl-project/sglang/pull/60028"
+            ],
+            [
+              "Triton settings",
+              "https://github.com/sgl-project/sglang/blob/5c48fbc6932321934c546aa0f292c31ce10346d0/python/sglang/srt/layers/moe/moe_runner/triton_utils/configs/triton_3_9_0/E=64,N=1408,device_name=NVIDIA_H100_80GB_HBM3.json"
+            ],
+            [
+              "Model card",
+              "https://huggingface.co/deepseek-ai/DeepSeek-V2-Lite-Chat"
+            ]
+          ],
+          "chart": {
+            "label": "Median time to first token · 8 concurrent requests",
+            "unit": "ms",
+            "rows": [
+              [
+                "Default",
+                1081.9
+              ],
+              [
+                "Tuned",
+                816.0
+              ]
+            ]
+          }
+        },
+        {
+          "id": "pr-61557",
+          "status": "Published · Serving benchmark",
+          "sourceDate": "2026-12-25",
+          "title": "Ling-3.3-flash streams faster with DSpark after a slower start",
+          "body": "On four GB300 GPUs, DSpark drafts tokens for the FP8 model to verify together. For a single request with 1,024 input tokens and 512 generated tokens, total output rose from 124.9 to 201.7 tokens/s. Mean time to first token rose from 193 to 207 ms.",
+          "implication": "SGLang used four rounds of uncached travel prompts with greedy decoding and four-way tensor parallelism. With 32K inputs and four clients, the throughput gain narrowed to 18%. In a separate GSM8K test with thinking off, accuracy was 96.66% without drafting and 96.51% with it.",
+          "refs": [
+            [
+              "SGLang #61557",
+              "https://github.com/sgl-project/sglang/pull/61557"
+            ],
+            [
+              "Benchmark settings",
+              "https://github.com/sgl-project/sglang/blob/4b8eb11916042692d38ba7b70b0ced91f4e7ecb6/docs/cookbook/autoregressive/InclusionAI/Ling-3.3-flash.mdx"
+            ],
+            [
+              "Latency data",
+              "https://github.com/sgl-project/sglang/blob/4b8eb11916042692d38ba7b70b0ced91f4e7ecb6/docs/src/snippets/configs/inclusionAI/ling-3.3-flash-benchmarks.jsx"
+            ],
+            [
+              "Draft weights",
+              "https://huggingface.co/inclusionAI/Ling-3.3-flash-dspark"
+            ]
+          ]
+        },
+        {
+          "id": "pr-61628",
+          "status": "Merged · Developer benchmark",
+          "sourceDate": "2026-12-26",
+          "title": "ERNIE-Image saves five seconds before drawing begins",
+          "body": "ERNIE-Image uses a 3.4B language model to expand the prompt. On one H200, FlashAttention-3, a fixed-size cache and CUDA graph replay cut that BF16 stage from 6.53 to 1.54 seconds on average. Total time per image fell from 20.32 to 15.30 seconds.",
+          "implication": "The developer timed eight requests per version at 1,024 × 1,024 pixels and 50 steps. Peak memory rose by 386 MB. Prompt lengths varied with sampling, and even the greedy runs diverged near token 320. The test leaves image quality open.",
+          "refs": [
+            [
+              "SGLang #61628",
+              "https://github.com/sgl-project/sglang/pull/61628"
+            ],
+            [
+              "Numerical tests",
+              "https://github.com/sgl-project/sglang/blob/0e2c1d078baa06188c7609ffd5347d61cd7d6eb7/python/sglang/multimodal_gen/test/unit/test_ernie_pe_cudagraph.py"
+            ],
+            [
+              "ERNIE-Image",
+              "https://huggingface.co/baidu/ERNIE-Image"
+            ]
+          ]
+        },
+        {
+          "id": "pr-61508",
+          "status": "Merged · Structured output",
+          "sourceDate": "2026-12-26",
+          "title": "One stalled worker could keep a whole batch waiting",
+          "body": "Each worker checks which requests have a grammar ready for structured output. A worker that lost its time slice for a millisecond could skip the check. When the workers compared lists, even a request ready everywhere could miss its turn.",
+          "implication": "SGLang now checks the queue at least once before testing the timeout. The author reported five consecutive passes on an eight-process CPU test with a 1 ms polling interval. GPU latency remains unmeasured.",
+          "refs": [
+            [
+              "SGLang #61508",
               "https://github.com/sgl-project/sglang/pull/61508"
+            ],
+            [
+              "Polling loop",
+              "https://github.com/sgl-project/sglang/blob/e674af6c308121593a67ae9da0c28a8ccb29a37f/python/sglang/srt/constrained/grammar_manager.py#L326-L357"
             ]
           ]
         }
@@ -47,15 +161,23 @@
       "articles": [
         {
           "id": "strata-0244",
-          "status": "已发布 · 作者自测",
+          "status": "Released · Developer benchmark",
           "sourceDate": "2026-12-26",
-          "title": "v0.2.44 默认开启采样推测解码",
-          "body": "引擎 0.1.96 为 NVIDIA、AMD、Intel Arc 和 Apple Silicon 上支持的 NemoChonk GSQ-RCO 配置默认启用采样推测解码。作者报告其测试中输出逐位一致，RTX 4060 8 GB 测试仍使用普通解码。",
-          "implication": "使用 DMTP5 的用户值得升级试跑。与 0.2.42 比较时固定采样参数并分别开关草稿模型，避免将默认配置变化算作内核提速。",
+          "title": "Strata turns on speculative decoding for sampled chats",
+          "body": "Strata 0.2.44 ships engine 0.1.96 with DMTP-5 drafting enabled by default for supported NemoChonk-Nano-95B-A7B-Preview configurations on NVIDIA, AMD, Intel Arc and Apple Silicon. On a 24 GB RTX 4090, the project reports a rise from 113.3 to 161.6 tokens/s at 60K context compared with 0.2.42 with GSQ-RCO-IQ3_S weights and temperature 1.0.",
+          "implication": "Version 0.2.42 ran the same test without drafting. Several kernels changed too, so the 42.6% gain cannot be attributed to drafting alone. The developer reported exact matches in 14 checks on the 4090. The 8 GB RTX 4060 ran without drafting.",
           "refs": [
             [
-              "发布说明",
+              "Strata 0.2.44",
               "https://github.com/Niko1221/Strata/releases/tag/v0.2.44"
+            ],
+            [
+              "Mistral preview",
+              "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
+            ],
+            [
+              "Quantized weights",
+              "https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF"
             ]
           ]
         }
@@ -63,22 +185,93 @@
     },
     {
       "project": "Hugging Face",
+      "trending": {
+        "observedAt": "2026-12-26T12:38:49+08:00",
+        "models": [
+          "meta-models/Muse-Glimmer-1.5-30B",
+          "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+          "zai-org/GLM-5.4",
+          "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+          "deepseek-ai/DeepSeek-V4.1-Flash-1214"
+        ]
+      },
+      "note": "GLM-5.4 rose from sixth to third since the December 25 snapshot. Qwen4-35B-A3B slipped from fifth to sixth. Muse Glimmer 1.5 30B held first place. These rankings measure public interest.",
       "articles": [
         {
           "id": "ling33-9511d33",
-          "status": "模型卡已更新",
+          "status": "New to the top 100 · Open weights",
           "sourceDate": "2026-12-25",
-          "title": "Ling-3.3-flash 更换 SGLang 部署镜像",
-          "body": "模型卡修订 9511d33 将开发镜像改为 lmsysorg/sglang:ling-3.3-flash，并补充 4 张 GB300 用 TP4、8 张 B200 或 H200 用 TP8 的部署参考。",
-          "implication": "沿用开发镜像的服务应固定新镜像摘要并回归多模态输入。这次改动涉及部署说明，未确认权重或许可变更。",
+          "title": "Ling-3.3-flash enters the public chart at No. 20",
+          "body": "InclusionAI uploaded the MIT-licensed weights on December 24 and revised the serving guide on December 25. The model accepts text, images and video in a million-token context. Like Ling-3.2-flash, it has 560 billion parameters and activates 25 billion per token.",
+          "implication": "On GDP.pdf, InclusionAI says the share of document tasks meeting every requirement rose from 24.8% to 38.0%. Most tasks still missed at least one requirement. The model card gives no training breakdown that isolates the reason for the gain.",
           "refs": [
             [
-              "模型卡修订 #2",
+              "Model card",
+              "https://huggingface.co/inclusionAI/Ling-3.3-flash"
+            ],
+            [
+              "December 24 weights",
+              "https://huggingface.co/inclusionAI/Ling-3.3-flash/commit/037cf3efb220eee7b91369802473d9aff8ed2cf3"
+            ],
+            [
+              "December 25 guide",
               "https://huggingface.co/inclusionAI/Ling-3.3-flash/discussions/2"
             ],
             [
-              "模型卡",
-              "https://huggingface.co/inclusionAI/Ling-3.3-flash"
+              "Trending models",
+              "https://huggingface.co/models?sort=trending"
+            ],
+            [
+              "Previous model",
+              "https://huggingface.co/inclusionAI/Ling-3.2-flash"
+            ]
+          ],
+          "chart": {
+            "label": "GDP.pdf · Tasks meeting every requirement",
+            "unit": "%",
+            "rows": [
+              [
+                "Ling-3.2-flash",
+                24.8
+              ],
+              [
+                "Ling-3.3-flash",
+                38.0
+              ]
+            ]
+          }
+        },
+        {
+          "id": "agent-venus-125ba6b",
+          "sourceDate": "2026-12-26",
+          "status": "New to the top 100 · Desktop agents",
+          "title": "Ant’s larger Agent-Venus model climbs to No. 92",
+          "body": "Agent-Venus-125BA6B entered the top 100 after Ant Group added a desktop tool guide and a Mac demo. Ant uploaded the weights on December 23 under the Qwen Community License 1.0. Starting with Qwen3.8-Flash-Next, the team varied what users had authorized in otherwise similar tasks during three stages of post-training.",
+          "implication": "Ant reports that the OSWorld-Verified score rose from 74.2% for the base model to 85.9% while the agent generated 38.1% fewer tokens. On AutomationBench, the gain of 15.4 percentage points came with more than twice as many generated tokens. The smaller 35BA3B model uses a different base.",
+          "refs": [
+            [
+              "Ant model card",
+              "https://huggingface.co/inclusionAI/Agent-Venus-125BA6B"
+            ],
+            [
+              "Weight upload",
+              "https://huggingface.co/inclusionAI/Agent-Venus-125BA6B/commit/bd86ac0f7238102bee291d7cc6e6057868b6cf92"
+            ],
+            [
+              "Desktop update",
+              "https://huggingface.co/inclusionAI/Agent-Venus-125BA6B/commit/9a2d2b8b7ced6bb795341d32ec644393eb913ff1"
+            ],
+            [
+              "Training report",
+              "https://arxiv.org/abs/2612.39625"
+            ],
+            [
+              "Token counts",
+              "https://github.com/inclusionAI/Agent-Venus/blob/main/benchmarks/efficiency.csv"
+            ],
+            [
+              "License",
+              "https://huggingface.co/inclusionAI/Agent-Venus-125BA6B/blob/main/LICENSE"
             ]
           ]
         }
@@ -89,27 +282,31 @@
       "articles": [
         {
           "id": "pr-5990",
-          "status": "已合并并入库 · 项目实测",
+          "status": "Published · AgentX benchmark",
           "sourceDate": "2026-12-25",
-          "title": "GLM-5.4 新增 12 个 B300 主机内存卸载测试点",
-          "body": "运行 51590913496 使用 8 张 B300、MXFP8 权重、FP8 KV、MTP K=3，每卡配置 300 GB 主机内存。AgentX 变长轨迹下，DP8+EP8 并发 64 时报告每卡 24,339 token/s。服务日志为 vLLM 0.1.dev26450+g3f71d086c。",
-          "implication": "校验器未找到对应上游提交，8 个点有服务计数告警，全部 12 点缺主机 KV 用量采样。应锁定镜像摘要复测。输入输出长度和延迟门槛未对齐，无法推算达标吞吐或单位成本。",
+          "title": "What counts toward 24,339 tokens per second on GLM-5.4?",
+          "body": "At 64 concurrent AgentX requests, each B300 processed 24,339 tokens/s, including just 197 generated tokens/s. At 96 requests, total throughput fell to 21,872 tokens/s per GPU and the 90th percentile of time to first token rose from 2.42 to 35.17 seconds. The mix of input and output lengths changed between runs.",
+          "implication": "The December 25 run used eight B300s, DP8 and EP8, MXFP8 weights, an FP8 cache, three-token prediction and 300 GB of host cache capacity per rank. The validator flagged server counts at eight of 12 points. None recorded host cache usage, and the validator could not trace the vLLM build to an upstream commit. The data cannot isolate the effect of offloading.",
           "refs": [
             [
-              "PR #5990",
+              "December 25 news",
+              "https://inferencex.semianalysis.com/news/2026-12-25-glm-5-4-loop-transformer-agentx"
+            ],
+            [
+              "InferenceX #5990",
               "https://github.com/SemiAnalysisAI/InferenceX/pull/5990"
             ],
             [
-              "运行",
+              "Benchmark run",
               "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/51590913496"
             ],
             [
-              "校验",
-              "https://github.com/SemiAnalysisAI/InferenceX/pull/5990#issuecomment-8046063123"
+              "Raw data",
+              "https://inferencex.semianalysis.com/api/v1/benchmarks?model=GLM-5.4&runId=51590913496&exactRun=true"
             ],
             [
-              "入库",
-              "https://github.com/SemiAnalysisAI/InferenceX/pull/5990#issuecomment-8063372969"
+              "Validation notes",
+              "https://github.com/SemiAnalysisAI/InferenceX/pull/5990#issuecomment-8046063123"
             ]
           ]
         }
