@@ -192,10 +192,9 @@ def edition_navigation(day, editions):
     newer = (f'<a href="{BASE}{dates[position - 1]}/" rel="next">Next brief →</a>'
              if position else '<span aria-disabled="true">Next brief →</span>')
     return f'''<nav class="deal-archive" aria-label="Deal editions">
-<form class="edition-picker" data-deal-edition-picker hidden>
-<label for="deal-edition-date">Browse daily briefs</label>
-<div class="edition-controls"><select id="deal-edition-date" name="edition">{options}</select>
-<button type="submit">Open brief</button></div></form>
+<div class="edition-picker" data-deal-edition-picker hidden>
+<label for="deal-edition-date">Select a date to open a brief</label>
+<select id="deal-edition-date" name="edition" autocomplete="off">{options}</select></div>
 <div class="edition-adjacent"><a href="{BASE}">Latest brief</a>{older}{newer}</div>
 <details class="edition-dates"><summary>All published dates ({len(dates)})</summary><ul>{links}</ul></details>
 </nav>'''

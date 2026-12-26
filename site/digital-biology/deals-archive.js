@@ -1,14 +1,19 @@
-/* Enhance the complete HTML archive with an explicit date picker. */
-document.querySelectorAll('[data-deal-edition-picker]').forEach((form) => {
-  const select = form.querySelector('select');
-  if (!select) return;
-  form.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const destination = new URL(select.value, window.location.origin);
-    if (destination.origin === window.location.origin &&
-        /^\/digital-biology\/deals\/\d{4}-\d{2}-\d{2}\/$/.test(destination.pathname)) {
-      window.location.assign(destination.href);
-    }
+/* The archive links work without JS. Reveal the picker once it can navigate. */
+document.querySelectorAll('[data-deal-edition-picker]').forEach(picker => {
+  const select = picker.querySelector('select');
+  const current = select?.querySelector('option[selected]')?.value;
+  if (!current) return;
+  // Returning from another issue can restore the last user-selected date.
+  const restore = () => { select.value = current; };
+  window.addEventListener('pageshow', restore);
+  select.addEventListener('change', () => {
+    const path = select.value;
+    restore();
+    if (path === current || !/^\/digital-biology\/deals\/\d{4}-\d{2}-\d{2}\/$/.test(path)) return;
+    const destination = new URL(path, location.origin);
+    const language = new URLSearchParams(location.search).get('lang');
+    if (language === 'zh' || language === 'en') destination.searchParams.set('lang', language);
+    location.assign(destination.href);
   });
-  form.hidden = false;
+  picker.hidden = false;
 });

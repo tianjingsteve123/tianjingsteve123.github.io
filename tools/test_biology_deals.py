@@ -156,7 +156,12 @@ class DealEvidenceTests(unittest.TestCase):
         self.assertNotIn('<img src=x', rendered)
         self.assertNotIn(other['headline'], rendered)
         self.assertIn('for="deal-edition-date"', rendered)
-        self.assertIn('type="submit">Open brief', rendered)
+        picker = rendered.split('data-deal-edition-picker', 1)[1].split('</div>', 1)[0]
+        self.assertIn('hidden', picker)
+        self.assertIn('Select a date to open a brief', picker)
+        self.assertIn('id="deal-edition-date"', picker)
+        self.assertNotIn('<button', picker)
+        self.assertNotIn('Open brief', rendered)
         with self.assertRaises(ValueError):
             deals.brief(issue, '', [{'date': '2026-12-21" onfocus="alert(1)'}])
 
