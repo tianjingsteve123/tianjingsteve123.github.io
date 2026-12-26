@@ -1,0 +1,119 @@
+{
+  "date": "2026-12-26",
+  "start": "2026-12-25 09:09",
+  "cutoff": "2026-12-26 09:52",
+  "lead": "vLLM 修复了文件卸载失败后后台 I/O 仍可能访问设备 KV 内存的问题，使用磁盘缓存的服务应优先复测异常退出。",
+  "communities": [
+    {
+      "project": "vLLM",
+      "articles": [
+        {
+          "id": "pr-77820",
+          "status": "已合并 · 正式发版待核",
+          "sourceDate": "2026-12-25",
+          "title": "文件系统 KV 卸载出错后等待剩余 I/O 完成",
+          "body": "此前多文件加载中一项失败就可能提前返回，后台任务仍在访问设备 KV 内存。现在 wait 等待全部操作结束后再抛出首个异常，shutdown 逐项记录错误并完成清理。",
+          "implication": "使用文件卸载的服务值得复测磁盘写满和部分读取失败，确认退出后没有残留 I/O。",
+          "refs": [
+            [
+              "PR #77820",
+              "https://github.com/vllm-project/vllm/pull/77820"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "SGLang",
+      "articles": [
+        {
+          "id": "pr-61508",
+          "status": "已合并 · 正式发版待核",
+          "sourceDate": "2026-12-26",
+          "title": "结构化生成每轮至少检查一次语法队列",
+          "body": "进程被抢占超过轮询间隔时，某个进程可能跳过扫描，使跨进程求交后的就绪列表为空。修复后先扫描再判断超时。作者报告 CPU 同步测试连续 5 次通过。",
+          "implication": "多进程 JSON 约束生成服务值得复测请求等待时间和超时率。尚无 GPU 性能结论。",
+          "refs": [
+            [
+              "PR #61508",
+              "https://github.com/sgl-project/sglang/pull/61508"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "Strata",
+      "articles": [
+        {
+          "id": "strata-0244",
+          "status": "已发布 · 作者自测",
+          "sourceDate": "2026-12-26",
+          "title": "v0.2.44 默认开启采样推测解码",
+          "body": "引擎 0.1.96 为 NVIDIA、AMD、Intel Arc 和 Apple Silicon 上支持的 NemoChonk GSQ-RCO 配置默认启用采样推测解码。作者报告其测试中输出逐位一致，RTX 4060 8 GB 测试仍使用普通解码。",
+          "implication": "使用 DMTP5 的用户值得升级试跑。与 0.2.42 比较时固定采样参数并分别开关草稿模型，避免将默认配置变化算作内核提速。",
+          "refs": [
+            [
+              "发布说明",
+              "https://github.com/Niko1221/Strata/releases/tag/v0.2.44"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "Hugging Face",
+      "articles": [
+        {
+          "id": "ling33-9511d33",
+          "status": "模型卡已更新",
+          "sourceDate": "2026-12-25",
+          "title": "Ling-3.3-flash 更换 SGLang 部署镜像",
+          "body": "模型卡修订 9511d33 将开发镜像改为 lmsysorg/sglang:ling-3.3-flash，并补充 4 张 GB300 用 TP4、8 张 B200 或 H200 用 TP8 的部署参考。",
+          "implication": "沿用开发镜像的服务应固定新镜像摘要并回归多模态输入。这次改动涉及部署说明，未确认权重或许可变更。",
+          "refs": [
+            [
+              "模型卡修订 #2",
+              "https://huggingface.co/inclusionAI/Ling-3.3-flash/discussions/2"
+            ],
+            [
+              "模型卡",
+              "https://huggingface.co/inclusionAI/Ling-3.3-flash"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "InferenceX",
+      "articles": [
+        {
+          "id": "pr-5990",
+          "status": "已合并并入库 · 项目实测",
+          "sourceDate": "2026-12-25",
+          "title": "GLM-5.4 新增 12 个 B300 主机内存卸载测试点",
+          "body": "运行 51590913496 使用 8 张 B300、MXFP8 权重、FP8 KV、MTP K=3，每卡配置 300 GB 主机内存。AgentX 变长轨迹下，DP8+EP8 并发 64 时报告每卡 24,339 token/s。服务日志为 vLLM 0.1.dev26450+g3f71d086c。",
+          "implication": "校验器未找到对应上游提交，8 个点有服务计数告警，全部 12 点缺主机 KV 用量采样。应锁定镜像摘要复测。输入输出长度和延迟门槛未对齐，无法推算达标吞吐或单位成本。",
+          "refs": [
+            [
+              "PR #5990",
+              "https://github.com/SemiAnalysisAI/InferenceX/pull/5990"
+            ],
+            [
+              "运行",
+              "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/51590913496"
+            ],
+            [
+              "校验",
+              "https://github.com/SemiAnalysisAI/InferenceX/pull/5990#issuecomment-8046063123"
+            ],
+            [
+              "入库",
+              "https://github.com/SemiAnalysisAI/InferenceX/pull/5990#issuecomment-8063372969"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
