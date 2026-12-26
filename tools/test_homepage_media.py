@@ -3,6 +3,7 @@ from base64 import b64encode
 from decimal import Decimal
 from hashlib import sha256
 from pathlib import Path
+import json
 import re
 import unittest
 
@@ -26,6 +27,16 @@ class MediaTests(unittest.TestCase):
         card = "assets/og-card.jpg"
         version = sha256((SITE / card).read_bytes()).hexdigest()[:12]
         self.assertIn(f'property="og:image" content="https://tianjingsteve123.github.io/{card}?v={version}"', HOME)
+
+    def test_personal_profile(self):
+        profile = HOME.split('id="profile"', 1)[1].split('</section>', 1)[0]
+        self.assertNotIn('class="role"', profile)
+        self.assertNotIn('Developer Relations Manager', profile)
+        self.assertIn('href="https://www.linkedin.com/in/', profile)
+        data = HOME.split('<script type="application/ld+json">', 1)[1].split('</script>', 1)[0]
+        person = next(item for item in json.loads(data)['@graph'] if item['@type'] == 'Person')
+        self.assertNotIn('jobTitle', person)
+        self.assertNotIn('worksFor', person)
 
     def test_section_media(self):
         self.assertRegex(HOME, r'<link id="portrait"[^>]*media="not all"')

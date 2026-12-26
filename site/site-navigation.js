@@ -2,6 +2,16 @@
   const masthead = document.querySelector('[data-sticky-masthead]');
   if (!masthead) return;
 
+  // A fresh URL alone leaves the browser's cached copy of / intact.
+  // Only an explicit refresh link should fetch that document a second time.
+  if (location.pathname === '/' && location.search === '?refresh=1') {
+    fetch('/', { cache: 'reload' }).then(async response => {
+      if (!response.ok || !response.headers.get('content-type')?.startsWith('text/html')) return;
+      await response.text();
+      history.replaceState(history.state, '', '/' + location.hash);
+    }).catch(() => { /* Keep the fresh page usable if revalidation fails. */ });
+  }
+
   const links = [...masthead.querySelectorAll('.site-nav a')];
   const menu = document.getElementById('menu-panel');
   const toggle = document.getElementById('menu-toggle');

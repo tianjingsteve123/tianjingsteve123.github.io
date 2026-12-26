@@ -1,4 +1,6 @@
 /* Homepage. The two external sections use their own ink colours. */
+/* An older cached document can still contain the retired byline. */
+#profile .intro-name .role { display: none; }
 @media screen {
   :root {
     --paper: #fbf8f1;
