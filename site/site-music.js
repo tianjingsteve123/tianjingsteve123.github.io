@@ -22,7 +22,6 @@
   };
   let instance;
   let checkingAutoplay = false;
-  let lastWrite = 0;
 
   // Keep the cursor in this tab only. Widget positions are milliseconds.
   function readPosition() {
@@ -34,10 +33,10 @@
   }
 
   function savePosition() {
-    if (!instance?.hasPlayed) return;
+    if (!instance?.hasPlayed || instance.position === instance.saved) return;
     try {
       sessionStorage.setItem(positionKey, String(instance.position));
-      lastWrite = performance.now();
+      instance.saved = instance.position;
     } catch { /* Playback is still available on the current page. */ }
   }
 
@@ -214,7 +213,9 @@
     player.position = Math.round(position);
     const first = !player.hasPlayed;
     player.hasPlayed = true;
-    if (first || performance.now() - lastWrite > 1000) savePosition();
+    // WebKit can make the next page's storage snapshot before pagehide.
+    // Persist progress as it arrives, including a seek just before navigation.
+    if (first || Math.abs(position - player.saved) >= 250) savePosition();
     if (first) savePreference('enabled');
     clearTimeout(player.startTimer);
     if (!playButton.hasAttribute('data-playing')) setPlaying(true);
@@ -442,7 +443,11 @@
   document.addEventListener('pointerup', retryOnTap, { passive: true });
 
   function onVisible() {
-    if (document.hidden || !wantsPlayback) return;
+    if (document.hidden) {
+      savePosition();
+      return;
+    }
+    if (!wantsPlayback) return;
     if (!instance) tryAutoplay();
     else if (instance.ready && (!instance.hasPlayed || instance.resumeOnVisible)) {
       instance.resumeOnVisible = false;
