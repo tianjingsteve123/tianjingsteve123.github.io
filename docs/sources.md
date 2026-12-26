@@ -1,5 +1,13 @@
 # Content and image sources
 
+## Chinese Pairformer and diffusion lesson — December 26, 2026
+
+The [Chinese lesson](../site/digital-biology/pairformer-zh/index.html) uses a user-specified teaching example of a 120 aa VHH plus 280 aa antigen. No sequences were supplied and no model was run. Its tensor diagrams, triangle relations and workflow highlights are original instructional graphics, not measured embeddings, attention maps, predicted coordinates or experimental results.
+
+Architecture and defaults were checked against [Abramson et al., Nature (2024)](https://www.nature.com/articles/s41586-024-07487-w) and official AlphaFold 3 source at commit `0b0f0aab26bae51b04298ab22fd4a45acad87873`: `model/model.py`, `model/network/evoformer.py`, `modules.py`, `diffusion_head.py`, `diffusion_transformer.py`, `atom_cross_attention.py`, `model/features.py` and `docs/output.md`. [Pinned source tree](https://github.com/google-deepmind/alphafold3/tree/0b0f0aab26bae51b04298ab22fd4a45acad87873/src/alphafold3). The [CoFold protocol](https://cofoldarena.ai/methodology) supplies the ten-trunk-pass, one-seed, five-sample benchmark setting. AF3's widths, 48 Pairformer blocks and 24 diffusion Transformer blocks are implementation-specific; they must not be generalized to OFold or every AF3-like model.
+
+Standard unmodified protein residues and no additional molecules give 400 unpadded tokens. The atom count remains unspecified. Pair features are directed latent vectors, not distances or calibrated binding probabilities. Simplified equations omit normalization, masks, gates and projections where stated. Atom-local attention follows index windows, and the final atom decoder participates in a denoising step rather than directly delivering a solved experimental structure. The lesson remains silent and makes no external API calls.
+
 Checked October 4, 2026. These notes document the public claims used in the homepage; they are not a full CV.
 
 ## Biography and career
@@ -107,3 +115,4 @@ The owner requested small refinements inspired by engineering blogs. The rendere
 The [Chinese essay](../site/luv-sic/index.html) and [English edition](../site/luv-sic/en/index.html) open with the existing homepage player caption. The personal reflection on digital biology, brain–computer interfaces and MRI comes from the author. Both editions link to Shing02’s lyrics, the Japanese translation, his remembrance of Nujabes and the three parts of the ARBAN interview. The listening cues use the three-verse recording on the official Nujabes channel. The site hosts no audio from either release.
 
 The listening room and path on the [cover](../site/luv-sic/cover.jpg) are an original AI-generated illustration made for this essay with OpenAI image generation. The JPEG and three AVIF sizes use the same artwork.
+

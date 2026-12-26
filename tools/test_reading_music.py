@@ -17,6 +17,7 @@ class ReadingMusicTests(unittest.TestCase):
         self.assertIn(site / 'computer-science/index.html', pages)
         self.assertIn(site / 'digital-biology/deals/index.html', pages)
         self.assertNotIn(site / 'digital-biology/course/index.html', pages)
+        self.assertNotIn(site / 'digital-biology/pairformer-zh/index.html', pages)
         self.assertNotIn(site / 'index.html', pages)
         for page in pages:
             with self.subTest(page=page):
@@ -52,3 +53,4 @@ class ReadingMusicTests(unittest.TestCase):
             self.assertIn(f'data-track-src="{player.asset(site, player.TRACK + ".m4a")}"', published)
             self.assertNotIn('data-local-file', published)
             self.assertNotIn('blob:', player.decorate(page, published))
+

@@ -82,7 +82,7 @@ def destinations(site):
     for section in SECTIONS:
         for page in sorted((site / section).rglob("index.html")):
             # Keep the independently published course library byte-for-byte intact.
-            if (site / "digital-biology/course") not in page.parents:
+            if (site / "digital-biology/course") not in page.parents and page != site / "digital-biology/pairformer-zh/index.html":
                 yield page
 
 
@@ -97,3 +97,4 @@ def install(site):
 
 if __name__ == "__main__":
     install(ROOT)
+

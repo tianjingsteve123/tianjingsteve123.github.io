@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="900" viewBox="0 0 800 900" role="img" aria-labelledby="title desc">
+  <title id="title">400个残基：从single与pair到原子坐标</title>
+  <desc id="desc">120 aa VHH与280 aa抗原构成400token。Pairformer先更新pair再通过pair bias更新single。完成trunk后single和pair固定为条件，原子坐标经局部原子编码、token扩散Transformer、原子解码与采样器逐步更新。示意不代表实测预测。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#006a5b"/></marker>
+    <marker id="violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#65518c"/></marker>
+    <style>text{font-family:Arial,"PingFang SC","Microsoft YaHei",sans-serif;fill:#162e2a}.title{font-size:29px;font-weight:700}.sub{font-size:18px;fill:#526964}.label{font-size:23px;font-weight:650}.body{font-size:20px}.small{font-size:17px;fill:#526964}.mono{font-family:Consolas,monospace;font-size:22px}.arrow{fill:none;stroke:#006a5b;stroke-width:2.6;marker-end:url(#arrow)}.bias{fill:none;stroke:#65518c;stroke-width:2.6;marker-end:url(#violet)}.dash{stroke-dasharray:6 5}</style>
+  </defs>
+  <rect width="800" height="900" fill="#f8faf9"/>
+  <text x="40" y="47" class="title">400个残基，怎样成为三维复合物？</text>
+  <text x="40" y="80" class="sub">120 aa VHH ＋ 280 aa 抗原 · 以 AF3 为例</text>
+  <rect x="40" y="106" width="292" height="80" rx="9" fill="#e2f2eb" stroke="#9ec8b6"/>
+  <text x="186" y="137" text-anchor="middle" class="label">Single：每个 token</text>
+  <text x="186" y="168" text-anchor="middle" class="mono">S [400,384]</text>
+  <rect x="402" y="106" width="358" height="80" rx="9" fill="#f1ecf8" stroke="#c0afd8"/>
+  <text x="581" y="137" text-anchor="middle" class="label">Pair：每个有序 token 对</text>
+  <text x="581" y="168" text-anchor="middle" class="mono">Z [400,400,128]</text>
+  <path d="M581 186V210" class="bias"/>
+  <rect x="402" y="219" width="358" height="88" rx="9" fill="white" stroke="#c0afd8"/>
+  <text x="581" y="250" text-anchor="middle" class="label">先更新 pair</text>
+  <text x="581" y="280" text-anchor="middle" class="body">三角乘法／注意力 → transition</text>
+  <path d="M186 186V210" class="arrow dash"/>
+  <rect x="40" y="219" width="292" height="88" rx="9" fill="white" stroke="#9ec8b6"/>
+  <text x="186" y="250" text-anchor="middle" class="label">再更新 single</text>
+  <text x="186" y="280" text-anchor="middle" class="body">attention → transition</text>
+  <path d="M402 257H340" class="bias"/>
+  <text x="365" y="234" text-anchor="middle" class="small">bias</text>
+  <text x="400" y="339" text-anchor="middle" class="small">一个 block 的方向：pair → single；并非每层互相回写</text>
+  <path d="M186 309V362" class="arrow"/>
+  <path d="M581 309V362" class="bias"/>
+  <rect x="40" y="372" width="720" height="66" rx="9" fill="#e2f2eb" stroke="#9ec8b6"/>
+  <text x="400" y="399" text-anchor="middle" class="label">完成 trunk：S、Z 成为固定条件</text>
+  <text x="400" y="424" text-anchor="middle" class="small">48 blocks／pass；10 passes 复用同一套主干参数</text>
+  <path d="M582 438V666H536" class="bias dash"/>
+  <text x="650" y="488" text-anchor="middle" class="body">S ＋ 输入 ＋ σ</text>
+  <text x="650" y="515" text-anchor="middle" class="small">调制 token 计算</text>
+  <text x="650" y="557" text-anchor="middle" class="body">Z ＋ 相对位置</text>
+  <text x="650" y="584" text-anchor="middle" class="small">提供 attention bias</text>
+  <rect x="40" y="472" width="490" height="57" rx="8" fill="#fff0df" stroke="#dfba8e"/>
+  <text x="285" y="507" text-anchor="middle" class="label">带噪原子坐标 X：每原子3个数</text>
+  <path d="M285 529V549" class="arrow"/>
+  <rect x="40" y="558" width="490" height="52" rx="8" fill="white" stroke="#b8cdc2"/>
+  <text x="285" y="591" text-anchor="middle" class="body">局部原子编码 → 同 token 聚合</text>
+  <path d="M285 610V630" class="arrow"/>
+  <rect x="40" y="640" width="490" height="59" rx="8" fill="#e2f2eb" stroke="#9ec8b6"/>
+  <text x="285" y="666" text-anchor="middle" class="label">Token diffusion transformer</text>
+  <text x="285" y="689" text-anchor="middle" class="small">[400,768] activations · 24 blocks</text>
+  <path d="M285 699V719" class="arrow"/>
+  <rect x="40" y="728" width="490" height="52" rx="8" fill="white" stroke="#b8cdc2"/>
+  <text x="285" y="761" text-anchor="middle" class="body">广播回原子＋skip → 原子解码</text>
+  <path d="M285 780V800" class="arrow"/>
+  <rect x="40" y="810" width="490" height="52" rx="8" fill="#fff0df" stroke="#dfba8e"/>
+  <text x="285" y="843" text-anchor="middle" class="body">去噪坐标估计 → 采样器更新 X</text>
+  <path d="M530 836H755V500H538" class="arrow dash"/>
+  <text x="648" y="724" text-anchor="middle" class="body">重复去噪</text>
+  <text x="648" y="755" text-anchor="middle" class="small">坐标改变</text>
+  <text x="648" y="781" text-anchor="middle" class="small">trunk 不重跑</text>
+  <text x="400" y="887" text-anchor="middle" class="small">教学示意 · Pair不是距离矩阵 · 400 tokens不等于400原子</text>
+</svg>

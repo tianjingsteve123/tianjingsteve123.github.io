@@ -7,7 +7,7 @@ import re
 import xml.etree.ElementTree as ET
 
 HOME = 'https://tianjingsteve123.github.io/'
-ESSAYS = ('research/context-memory/', 'luv-sic/en/', 'research/imaging-notes/', 'coffee/')
+ESSAYS = ('digital-biology/pairformer-zh/', 'research/context-memory/', 'luv-sic/en/', 'research/imaging-notes/', 'coffee/')
 ATOM = 'http://www.w3.org/2005/Atom'
 
 
@@ -62,3 +62,4 @@ def render_feed(site):
         ET.SubElement(item, 'guid', isPermaLink='true').text = link
     ET.indent(rss)
     return ET.tostring(rss, encoding='utf-8', xml_declaration=True).decode('utf-8') + '\n'
+

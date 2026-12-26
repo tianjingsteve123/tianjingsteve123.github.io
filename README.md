@@ -107,6 +107,8 @@ The staging tool checks exact figure contents and immutable lesson history, adds
 
 ## Digital Biology Workspace
 
+The [Chinese Pairformer lesson](https://tianjingsteve123.github.io/digital-biology/pairformer-zh/) follows a schematic 120 aa VHH and 280 aa antigen through AF3's single/pair representations, Pairformer and atom-level diffusion. The standalone page uses inline SVG and local controls, with a static overview alongside it. It explains operations and tensor shapes; no model inference, molecular coordinates or measured attention values are presented. Keep the diagrams, accessible labels and numerical examples aligned with the pinned official sources. Preserve the page's silent presentation and check its controls and text at desktop and phone widths.
+
 The [personal homepage](https://tianjingsteve123.github.io/#workspace) and the [Digital Biology Workspace](https://tianjingsteve123.github.io/digital-biology/workspace/) feature the same projects. Both use the preview files in `site/assets/demos/` and share `site/demo-motion.js`. Keep the viewer URLs, code links and media versions in sync. The homepage still accepts `#demos`. The workspace owns project notes, run records and validation. Its static entry page is independent of the weekly generator. Existing backups retain older record types, including industry notes.
 
 - [RFdiffusion4 / RFD4-Proteina](https://tianjingsteve123.github.io/demos/rfd4/): an interactive replay of six backbone designs from a scaled-down reference model trained on synthetic geometry. The original Chinese viewer is copied from the public `digital-bio` project with its MIT licence.
@@ -139,3 +141,4 @@ ffmpeg -framerate 30 -i frames/%04d.png -c:v libx264 -preset slow -crf 20 \
 The RFD4 poster is frame 255; the cuPotential poster is frame 120. Preview
 timing is editorial; neither animation establishes physical folding, measured
 performance or experimental validity. Preserve the visible scope labels.
+
