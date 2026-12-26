@@ -28,38 +28,6 @@
   }, { rootMargin: conserve ? '0px' : '200px 0px' });
   posters.forEach(video => onApproach.observe(video));
 
-  // Resolve <picture> using the browser's own format and size selection.
-  // Only promote the first photos, never the distant posters or recordings.
-  function prepare(section) {
-    if (section === '#gallery' || section === '#days-off') {
-      document.querySelectorAll('#days-off img').forEach(image => { image.loading = 'eager'; });
-    } else if (section === '#workspace' || section === '#rfd4') {
-      showPoster(document.querySelector('#rfd4 video'));
-    }
-  }
-  if (posters.length) {
-    prepare(location.hash);
-    const events = conserve || connection?.effectiveType === '3g'
-      ? ['click'] : ['pointerenter', 'pointerdown', 'focus', 'click'];
-    for (const link of document.querySelectorAll('a[href="#gallery"], a[href="#workspace"], a[href="#rfd4"]')) {
-      const warm = () => {
-        prepare(link.hash);
-        for (const event of events) link.removeEventListener(event, warm);
-      };
-      for (const event of events) link.addEventListener(event, warm);
-    }
-  }
-
-  // Only the short, silent loops can buffer on approach. The playback
-  // observer below still owns visibility, reduced motion and manual pauses.
-  const nearby = new IntersectionObserver(entries => {
-    for (const { target, isIntersecting } of entries) {
-      if (!isIntersecting || document.hidden || !states.get(target).wantsPlay) continue;
-      nearby.unobserve(target);
-      target.preload = 'auto';
-    }
-  }, { rootMargin: '120px 0px' });
-
   function sync(state) {
     const { video, button } = state;
     const playing = !video.paused && !video.ended;
@@ -106,7 +74,6 @@
       update(state);
     });
     observer.observe(video);
-    if (!conserve && !motion.matches) nearby.observe(video);
   });
 
   document.addEventListener('visibilitychange', () => states.forEach(update));

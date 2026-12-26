@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self' data:; frame-src https://w.soundcloud.com; connect-src 'self' https://abacus.jasoncameron.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-nEiAT8VOHU3g8wVtEj8yos41UC2E9NJk9khZYx/ky6g='; style-src 'self'; img-src 'self'; media-src 'self' data:; frame-src https://w.soundcloud.com; connect-src 'self' https://abacus.jasoncameron.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="color-scheme" content="only light">
   <meta name="theme-color" content="#fbf8f1">
@@ -14,14 +14,73 @@
   <link rel="icon" href="favicon.svg?v=0617cb65e856" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="author" content="Tianjing Zhang">
-  <link rel="preload" as="image" href="assets/tianjing-zhang.jpg" fetchpriority="high">
+  <link id="portrait" rel="preload" as="image" media="not all" href="assets/tianjing-zhang.jpg" fetchpriority="high">
+  <script id="entry-media">
+  // Start the selected section's media as soon as its markup is available,
+  // before the stylesheets and deferred navigation have finished loading.
+  (() => {
+    if (!location.hash || ['#top', '#profile', '#main'].includes(location.hash)) {
+      document.getElementById('portrait').media = 'all';
+    } else {
+      document.documentElement.classList.add('section-entry');
+    }
+    document.addEventListener('readystatechange', () => {
+      const byId = id => document.getElementById(id);
+      let id = location.hash.slice(1);
+      try { id = decodeURIComponent(id); } catch { /* Unrecognized fragment */ }
+      const section = byId(id === 'demos' ? 'workspace' : id)?.closest('main > .section');
+      if (!section) document.documentElement.classList.remove('section-entry');
+
+      const net = navigator.connection;
+      const limited = net?.saveData || /^(slow-)?[23]g$/.test(net?.effectiveType)
+        || matchMedia('(prefers-reduced-data: reduce)').matches;
+      function prepare(target, entering) {
+        if (!target) return;
+        if (target.matches('main > .section')) {
+          const wide = entering && !limited && matchMedia('(min-width: 768px) and (min-height: 660px)').matches;
+          target.querySelectorAll(wide ? '[data-lead]' : '[data-lead=""]').forEach(item => prepare(item, entering));
+          return;
+        }
+        for (const image of target.querySelectorAll('img')) {
+          image.fetchPriority = 'high';
+          image.loading = 'eager';
+        }
+        for (const video of target.querySelectorAll('video[data-poster]')) {
+          if (video.hasAttribute('poster')) continue;
+          // Video posters have no fetchpriority attribute of their own.
+          const cover = document.createElement('link');
+          cover.rel = 'preload';
+          cover.as = 'image';
+          cover.fetchPriority = 'high';
+          cover.href = video.dataset.poster;
+          document.head.append(cover);
+          video.removeAttribute('loading');
+          video.poster = video.dataset.poster;
+          if (entering && video.hasAttribute('data-demo-video') && !document.hidden &&
+              !limited && matchMedia('(min-height: 660px) and (prefers-reduced-motion: no-preference)').matches) {
+            video.preload = 'auto';
+          }
+        }
+      }
+      if (section) prepare(id === 'demos' ? section : byId(id), true);
+      // Keyboard and pointer intent can warm covers, never a recording.
+      for (const link of document.querySelectorAll('.site-nav a[href^="#"], .project-index a[href^="#"]')) {
+        const events = limited ? ['click'] : ['pointerenter', 'pointerdown', 'focus', 'click'];
+        const warm = () => {
+          prepare(byId(link.hash.slice(1)), false);
+          for (const event of events) link.removeEventListener(event, warm);
+        };
+        for (const event of events) link.addEventListener(event, warm);
+      }
+    }, { once: true });
+  })();
+  </script>
   <link rel="stylesheet" href="styles.css?v=26068d03e3ba">
   <link rel="stylesheet" href="proposal.css?v=5cd11093100b">
-  <link rel="stylesheet" href="workspace-feature.css?v=514c04d9b4da">
+  <link rel="stylesheet" href="workspace-feature.css?v=2bcf7a426e9e">
   <script src="site-navigation.js?v=43ea5319360d" defer fetchpriority="high"></script>
-  <script src="demo-motion.js?v=ecad67146132" defer></script>
+  <script src="demo-motion.js?v=8fdc2d386980" defer></script>
   <script src="site-music.js?v=9338c7431039" defer></script>
-  <script src="site-visits.js?v=2876a27964b4" defer></script>
   <meta property="og:type" content="website">
   <meta property="og:title" content="Tianjing Zhang — Digital Biology & AI">
   <meta property="og:description" content="I write about protein design, cardiac MRI and how AI models run on GPUs. I also share music, family stories and my weekend coffee routine.">
@@ -142,7 +201,7 @@
               <path d="M0 195C78 64 114 217 205 206C296 195 283 124 386 103C432 75 462 118 504 152"/>
             </g>
           </svg>
-          <img src="assets/tianjing-zhang.jpg" width="256" height="256" alt="Tianjing Zhang" fetchpriority="high" decoding="async">
+          <img src="assets/tianjing-zhang.jpg" width="256" height="256" alt="Tianjing Zhang" loading="lazy" fetchpriority="high" decoding="async">
         </figure>
         <div class="intro-copy">
           <p class="lead">I help developers use GPUs and generative AI to model biology and explore new therapies. I started with a <a href="#early-projects">brain–computer interface</a> and <a href="#imaging-ai">cardiac MRI</a>.</p>
@@ -276,7 +335,7 @@
             <a href="/digital-biology/workspace/#lab/Projects">Project notes ↗</a>
           </nav>
           <ul class="demo-list" role="list">
-            <li class="demo" id="rfd4">
+            <li class="demo" id="rfd4" data-lead>
               <h3><a href="/digital-biology/workspace/#rfd4">RFdiffusion4 / RFD4-Proteina</a></h3>
               <figure class="demo-preview" aria-label="Animated preview of a recorded backbone design">
                 <video width="960" height="600" controls muted loop playsinline preload="none" loading="lazy" data-poster="assets/demos/rfd4-poster-preview.webp?v=dffd03d1b4bd" aria-label="A recorded protein backbone denoising trajectory" aria-describedby="rfd4-motion-description" data-demo-video="RFD4">
@@ -347,7 +406,7 @@
           <a class="papers-link" href="#papers">Papers <span aria-hidden="true">↓</span></a>
         </div>
         <div class="section-content">
-          <div class="research-feature" id="protein-design">
+          <div class="research-feature" id="protein-design" data-lead>
             <h3>Protein structure and design</h3>
             <div class="finding">
               <a class="finding-figure" href="assets/research/fold-cp.jpg?v=69dc2b06d1f1" aria-label="Fig. 6 · PI4KA · Enlarge the Fold-CP prediction">
@@ -473,10 +532,10 @@
               </div>
             </div>
           </article>
-          <article class="story" id="luv-sic">
+          <article class="story" id="luv-sic" data-lead>
             <div class="story-summary">
               <picture class="story-image">
-                <source type="image/avif" srcset="luv-sic/cover-640.avif?v=afb57a7049a6 640w, luv-sic/cover-1080.avif?v=e45ebb41565c 1080w, luv-sic/cover-1760.avif?v=7ba4978908f2 1760w" sizes="auto, (max-width: 649px) calc(100vw - 40px), 330px">
+                <source type="image/avif" srcset="luv-sic/cover-640.avif?v=afb57a7049a6 640w, luv-sic/cover-1080.avif?v=e45ebb41565c 1080w, luv-sic/cover-1760.avif?v=7ba4978908f2 1760w" sizes="(max-width: 649px) calc(100vw - 40px), 320px">
                 <img src="luv-sic/cover.jpg?v=572216abedc5" width="1774" height="887" alt="A turntable by an open door and a person in an orange jacket walking away under the trees" loading="lazy" decoding="async">
               </picture>
               <div>
@@ -489,7 +548,7 @@
               <a href="luv-sic/" hreflang="zh-CN" lang="zh-CN">中文版 · 唱片还在转，人已经出门了</a>
             </div>
           </article>
-          <article class="story coffee-story" id="coffee">
+          <article class="story coffee-story" id="coffee" data-lead="wide">
             <div class="story-summary">
               <picture class="story-image">
                 <source type="image/avif" srcset="coffee/coffee-setup-480.avif?v=96cb18b6dcfa 480w, coffee/coffee-setup-800.avif?v=29cd0785e405 800w, coffee/coffee-setup-1080.avif?v=87effc771fec 1080w" sizes="auto, (max-width: 649px) calc(100vw - 40px), 330px">
@@ -529,7 +588,7 @@
           <h2 id="gallery-heading">Gallery</h2>
         </div>
         <div class="section-content gallery-grid">
-          <figure class="gallery-feature" id="days-off">
+          <figure class="gallery-feature" id="days-off" data-lead>
             <figcaption>
               <strong id="days-off-title">A Little Duo of Our Own</strong>
               <p>On my days off, I’ve been trying new places to eat and watching a documentary about Wang Yibo. An episode of <em>HOPICO</em> about musical duos moved me. I’ve been putting on JS during the day ever since.</p>
@@ -584,7 +643,7 @@
               </div>
             </div>
           </figure>
-          <figure class="gallery-feature gallery-recordings" id="a-few-songs-i-sang">
+          <figure class="gallery-feature gallery-recordings" id="a-few-songs-i-sang" data-lead="wide">
             <figcaption>
               <strong>A Few Songs I Sang</strong>
               <p>Two sets of my recordings with remastered vocals.</p>
@@ -797,5 +856,6 @@
       </p>
     </footer>
   </div>
+  <script src="site-visits.js?v=2876a27964b4" async fetchpriority="low"></script>
 </body>
 </html>

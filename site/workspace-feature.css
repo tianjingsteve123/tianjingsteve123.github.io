@@ -1015,6 +1015,7 @@ html:has(#search[open]) { overflow: hidden; }
   @keyframes menu-enter { from { transform:translateX(-100%); } }
 }
 @media screen and (scripting: enabled) {
+  .section-entry main:not(.ready) > :is(.intro, .features),
   main:not(.ready) > .section:not(:target):not(:has(:target)) { display:none; }
 }
 /* Reserve exactly one header row until the menu moves into its dialog. */

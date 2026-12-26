@@ -1,4 +1,5 @@
-"""Catch broken image fallbacks and incomplete Gallery stream uploads before deploy."""
+"""Check homepage media priorities, image fallbacks and Gallery streams before deploy."""
+from base64 import b64encode
 from decimal import Decimal
 from hashlib import sha256
 from pathlib import Path
@@ -11,6 +12,29 @@ HOME = (SITE / "index.html").read_text()
 
 
 class MediaTests(unittest.TestCase):
+    def test_media_bootstrap_and_cache_keys(self):
+        # The inline script must run before CSS and deferred navigation.
+        source = re.search(r'<script id="entry-media">(.*?)</script>', HOME, re.S)
+        self.assertIsNotNone(source)
+        self.assertLess(source.start(), HOME.index('rel="stylesheet"'))
+        digest = b64encode(sha256(source[1].encode()).digest()).decode()
+        self.assertIn(f"script-src 'self' 'sha256-{digest}';", HOME)
+        for path in ("workspace-feature.css", "demo-motion.js", "site-navigation.js"):
+            expected = sha256((SITE / path).read_bytes()).hexdigest()[:12]
+            self.assertIn(f'"{path}?v={expected}"', HOME)
+
+    def test_section_media(self):
+        self.assertRegex(HOME, r'<link id="portrait"[^>]*media="not all"')
+        for section, lead in (("workspace", "rfd4"), ("research", "protein-design"),
+                              ("writing", "luv-sic"), ("gallery", "days-off")):
+            with self.subTest(section=section):
+                html = HOME.split(f'<section class="section" id="{section}"', 1)[1].split("</section>", 1)[0]
+                self.assertIn(f'id="{lead}" data-lead>', html)
+                for video in re.findall(r"<video\b[^>]*>", html):
+                    self.assertIn('preload="none"', video)
+                    self.assertIn('data-poster="', video)
+                    self.assertNotIn('autoplay', video)
+
     def test_song_pickers_follow_the_chapter_files(self):
         tracks = re.findall(r'<track kind="chapters" src="([^"]+)"', HOME)
         selectors = re.findall(r'<div class="song-picker" hidden>(.*?)</select>', HOME, re.S)
