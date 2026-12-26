@@ -7,28 +7,47 @@ ROOT = Path(__file__).resolve().parents[1] / "site"
 SECTIONS = ("computer-science", "digital-biology", "research", "coffee", "luv-sic")
 START = "<!-- reading music -->"
 END = "<!-- /reading music -->"
-TRACK = "assets/music/ganguan-guozai"
+# Catalog page IDs, paired in listening order. These are ordinary destinations,
+# so opening the chooser makes no media requests.
+LUV_PARTS = (
+    ("Luv(sic)",          1361503702, "12″ Remix",         1361503703),
+    ("Luv(sic) pt2",      1361503704, "Acoustica",         1361503705),
+    ("Luv(sic.) pt3",     1361503714, "Ta-ku Remix",       1361503715),
+    ("Luv(sic) pt4",      1361503707, "LASTorder Remix",   1361503708),
+    ("Luv(sic) pt5",      1361503710, "Jumpster Remix",    1361503711),
+    ("Grand Finale",      1361503706, "Uyama Hiroto Remix", 1361503709),
+)
 
 
 def asset(site, name):
     return f'/{name}?v={sha256((site / name).read_bytes()).hexdigest()[:12]}'
 
 
-def second_track(site):
-    # Only a deliberately published file enables the track for all readers.
-    name = next((TRACK + ext for ext in ('.mp3', '.m4a', '.wav')
-                 if (site / (TRACK + ext)).is_file() and (site / (TRACK + ext)).stat().st_size), None)
-    source = f' data-track-src="{asset(site, name)}"' if name else ''
-    chooser = '' if name else '<input type="file" accept="audio/*" data-local-file hidden>'
-    return f'''<div class="reading-track" lang="zh-CN" data-reading-track hidden>
-        <button type="button" data-local-play{source} aria-label="播放《感官过载》">
-          <span class="site-music-icon" aria-hidden="true"></span>
-          <span class="reading-title"><strong>感官过载<span class="music-credit"> · 残像音阶 / M3mo</span></strong>
-            <span class="site-music-status" data-local-hint hidden>选择本机音频</span>
-          </span>
+def luv_choices():
+    def links(offset):
+        return '\n'.join(
+            f'<a href="https://music.apple.com/us/song/{part[offset + 1]}" '
+            f'target="_blank" rel="noopener noreferrer" aria-describedby="luv-provider">'
+            f'<span>{number:02d}</span> {part[offset]}</a>'
+            for number, part in enumerate(LUV_PARTS, 1)
+        )
+
+    return f'''<div class="luv-picker" lang="zh-CN">
+        <button type="button" data-luv-select aria-controls="luv-choices" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+            <path d="M2 4h15M2 9h7M2 14h5M14 15V8l4 1"/><ellipse cx="12" cy="15.5" rx="2" ry="1.7"/>
+          </svg>选曲
         </button>
-        {chooser}
-        <span class="site-music-status" data-local-status role="status" hidden></span>
+        <div id="luv-choices" role="group" aria-label="Luv(sic) Hexalogy" hidden>
+          <div class="luv-head">Luv(sic) Hexalogy</div>
+          <div class="luv-groups">
+            <button type="button" data-luv-group aria-pressed="true" aria-controls="luv-parts">六部曲</button>
+            <button type="button" data-luv-group aria-pressed="false" aria-controls="luv-remixes">混音版</button>
+          </div>
+          <div id="luv-parts" lang="en">{links(0)}</div>
+          <div id="luv-remixes" lang="en" hidden>{links(2)}</div>
+          <div id="luv-provider">在 Apple Music 中打开</div>
+        </div>
       </div>'''
 
 
@@ -42,21 +61,20 @@ def bar(site):
     close = '<button class="site-music-button" type="button" data-music-close'
     if markup.count(close) != 1:
         raise ValueError("Missing player close control")
-    markup = markup.replace(close, second_track(site) + '\n      ' + close)
+    markup = markup.replace(close, luv_choices() + '\n      ' + close)
     return (f'{START}\n<link rel="stylesheet" href="{asset(site, "reading-music.css")}">\n'
             f'{markup}\n<script defer src="{asset(site, "site-music.js")}"></script>\n{END}')
 
 
 def decorate(text, player):
-    """Keep the widget isolated and restrict local object URLs to media."""
+    """Allow the existing SoundCloud widget and its local silence probe."""
     def allow_widget(match):
         rules = match[1]
         if 'frame-src ' not in rules:
             rules += "; frame-src https://w.soundcloud.com"
         else:
             rules = rules.replace("frame-src 'none'", "frame-src https://w.soundcloud.com")
-        # data: is the silence probe. blob: is only needed for local previews.
-        sources = "'self' data:" + (" blob:" if 'data-local-file' in player else "")
+        sources = "'self' data:"
         if 'media-src ' not in rules:
             rules += "; media-src " + sources
         else:

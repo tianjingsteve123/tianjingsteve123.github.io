@@ -290,100 +290,48 @@
     setStatus();
   }
 
-  // The second reading track uses a site asset when one is published. In
-  // preview mode, a user-selected file stays in this document's memory.
-  function setupReadingTrack() {
-    const panel = music.querySelector('[data-reading-track]');
-    if (!panel) return;
-    const button = panel.querySelector('[data-local-play]');
-    const file = panel.querySelector('[data-local-file]');
-    const hint = panel.querySelector('[data-local-hint]');
-    const feedback = panel.querySelector('[data-local-status]');
-    const source = button.dataset.trackSrc;
-    if (!source && new URLSearchParams(location.search).get('local-music') !== '1') return;
-    let audio;
-    let objectURL;
+  // The homepage keeps its single control. Reading pages add a catalog
+  // chooser, with the same pause-on-navigation behavior as the title link.
+  const chooser = music.querySelector('[data-luv-select]');
+  if (chooser) {
+    const picker = chooser.closest('.luv-picker');
+    const choices = music.querySelector('#luv-choices');
+    const groups = choices.querySelectorAll('[data-luv-group]');
 
-    function render(playing = false, message = '') {
-      const picking = !source && !audio;
-      button.toggleAttribute('data-pick', picking);
-      button.toggleAttribute('data-playing', playing);
-      button.setAttribute('aria-label', picking ? '选择《感官过载》的本机音频，仅在此页播放' :
-        (playing ? '暂停' : '播放') + '《感官过载》 · 残像音阶 / M3mo');
-      hint.hidden = !picking || !!message;
-      feedback.textContent = message;
-      feedback.hidden = !message;
+    function showChoices(open) {
+      choices.hidden = !open;
+      chooser.setAttribute('aria-expanded', String(open));
     }
 
-    function stop() {
-      audio?.pause();
-      render();
-    }
-
-    function release() {
-      stop();
-      audio = undefined;
-      if (objectURL) URL.revokeObjectURL(objectURL);
-      objectURL = undefined;
-    }
-
-    function failed(current) {
-      if (current !== audio) return;
-      release();
-      render(false, file ? '请更换文件' : '播放失败，重试');
-    }
-
-    function start() {
-      pause();
-      removePlayer();
-      recordings.forEach(recording => recording.pause());
-      if (!audio) {
-        audio = new Audio(source || objectURL);
-        audio.loop = true;
-        const current = audio;
-        current.addEventListener('playing', () => {
-          if (current === audio && !current.paused) render(true);
-        });
-        current.addEventListener('pause', () => {
-          if (current === audio && current.paused) render();
-        });
-        current.addEventListener('error', () => failed(current));
-      }
-      const current = audio;
-      render(false, '加载中…');
-      current.play().catch(error => {
-        if (current !== audio || error.name === 'AbortError') return;
-        if (error.name === 'NotAllowedError') return render(false, '再点一次播放');
-        failed(current);
+    chooser.addEventListener('click', () => showChoices(choices.hidden));
+    for (const group of groups) {
+      group.addEventListener('click', () => {
+        for (const item of groups) {
+          item.setAttribute('aria-pressed', String(item === group));
+          document.getElementById(item.getAttribute('aria-controls')).hidden = item !== group;
+        }
+        choices.scrollTop = 0;
       });
     }
-
-    file?.addEventListener('change', () => {
-      const selected = file.files[0];
-      if (!selected) return;
-      file.value = '';
-      release();
-      objectURL = URL.createObjectURL(selected);
-      start();
+    function dismiss(event) {
+      if (!choices.hidden && !picker.contains(event.target)) showChoices(false);
+    }
+    document.addEventListener('click', dismiss);
+    document.addEventListener('focusin', dismiss);
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || choices.hidden) return;
+      event.preventDefault();
+      showChoices(false);
+      chooser.focus({ preventScroll: true });
     });
-    button.addEventListener('click', () => {
-      if (file && !audio) return file.click();
-      if (audio && !audio.paused) stop();
-      else start();
+    choices.addEventListener('click', event => {
+      if (!event.target.closest('a')) return;
+      showChoices(false);
+      chooser.focus({ preventScroll: true });
     });
-    playButton.addEventListener('click', stop);
-    closeButton.addEventListener('click', stop);
-    music.querySelectorAll('a').forEach(link => link.addEventListener('click', stop));
-    recordings.forEach(recording => recording.addEventListener('play', stop));
-    window.addEventListener('pagehide', event => {
-      if (event.persisted) stop();
-      else release();
-    });
-    render();
-    panel.hidden = false;
+    window.addEventListener('pagehide', () => showChoices(false));
   }
 
-  setupReadingTrack();
   playButton.addEventListener('click', () => {
     if (playButton.hasAttribute('data-playing')) {
       pause();
