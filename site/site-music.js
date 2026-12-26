@@ -290,6 +290,100 @@
     setStatus();
   }
 
+  // The second reading track uses a site asset when one is published. In
+  // preview mode, a user-selected file stays in this document's memory.
+  function setupReadingTrack() {
+    const panel = music.querySelector('[data-reading-track]');
+    if (!panel) return;
+    const button = panel.querySelector('[data-local-play]');
+    const file = panel.querySelector('[data-local-file]');
+    const hint = panel.querySelector('[data-local-hint]');
+    const feedback = panel.querySelector('[data-local-status]');
+    const source = button.dataset.trackSrc;
+    if (!source && new URLSearchParams(location.search).get('local-music') !== '1') return;
+    let audio;
+    let objectURL;
+
+    function render(playing = false, message = '') {
+      const picking = !source && !audio;
+      button.toggleAttribute('data-pick', picking);
+      button.toggleAttribute('data-playing', playing);
+      button.setAttribute('aria-label', picking ? '选择《感官过载》的本机音频，仅在此页播放' :
+        (playing ? '暂停' : '播放') + '《感官过载》 · 残像音阶 / M3mo');
+      hint.hidden = !picking || !!message;
+      feedback.textContent = message;
+      feedback.hidden = !message;
+    }
+
+    function stop() {
+      audio?.pause();
+      render();
+    }
+
+    function release() {
+      stop();
+      audio = undefined;
+      if (objectURL) URL.revokeObjectURL(objectURL);
+      objectURL = undefined;
+    }
+
+    function failed(current) {
+      if (current !== audio) return;
+      release();
+      render(false, file ? '请更换文件' : '播放失败，重试');
+    }
+
+    function start() {
+      pause();
+      removePlayer();
+      recordings.forEach(recording => recording.pause());
+      if (!audio) {
+        audio = new Audio(source || objectURL);
+        audio.loop = true;
+        const current = audio;
+        current.addEventListener('playing', () => {
+          if (current === audio && !current.paused) render(true);
+        });
+        current.addEventListener('pause', () => {
+          if (current === audio && current.paused) render();
+        });
+        current.addEventListener('error', () => failed(current));
+      }
+      const current = audio;
+      render(false, '加载中…');
+      current.play().catch(error => {
+        if (current !== audio || error.name === 'AbortError') return;
+        if (error.name === 'NotAllowedError') return render(false, '再点一次播放');
+        failed(current);
+      });
+    }
+
+    file?.addEventListener('change', () => {
+      const selected = file.files[0];
+      if (!selected) return;
+      file.value = '';
+      release();
+      objectURL = URL.createObjectURL(selected);
+      start();
+    });
+    button.addEventListener('click', () => {
+      if (file && !audio) return file.click();
+      if (audio && !audio.paused) stop();
+      else start();
+    });
+    playButton.addEventListener('click', stop);
+    closeButton.addEventListener('click', stop);
+    music.querySelectorAll('a').forEach(link => link.addEventListener('click', stop));
+    recordings.forEach(recording => recording.addEventListener('play', stop));
+    window.addEventListener('pagehide', event => {
+      if (event.persisted) stop();
+      else release();
+    });
+    render();
+    panel.hidden = false;
+  }
+
+  setupReadingTrack();
   playButton.addEventListener('click', () => {
     if (playButton.hasAttribute('data-playing')) {
       pause();

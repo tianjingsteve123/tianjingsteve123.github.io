@@ -7,13 +7,29 @@ ROOT = Path(__file__).resolve().parents[1] / "site"
 SECTIONS = ("computer-science", "digital-biology", "research", "coffee", "luv-sic")
 START = "<!-- reading music -->"
 END = "<!-- /reading music -->"
-EXTRA = '''<a class="music-pick" href="https://www.youtube.com/watch?v=oU9drlnj71I"
-            target="_blank" rel="noopener noreferrer" lang="zh-CN"
-            aria-label="肖琳熙《感官过载（R&amp;B 氛围版）》在 YouTube 新窗口收听">感官过载<span> · 肖琳熙</span> ↗</a>'''
+TRACK = "assets/music/ganguan-guozai"
 
 
 def asset(site, name):
     return f'/{name}?v={sha256((site / name).read_bytes()).hexdigest()[:12]}'
+
+
+def second_track(site):
+    # Only a deliberately published file enables the track for all readers.
+    name = next((TRACK + ext for ext in ('.mp3', '.m4a', '.wav')
+                 if (site / (TRACK + ext)).is_file() and (site / (TRACK + ext)).stat().st_size), None)
+    source = f' data-track-src="{asset(site, name)}"' if name else ''
+    chooser = '' if name else '<input type="file" accept="audio/*" data-local-file hidden>'
+    return f'''<div class="reading-track" lang="zh-CN" data-reading-track hidden>
+        <button type="button" data-local-play{source} aria-label="播放《感官过载》">
+          <span class="site-music-icon" aria-hidden="true"></span>
+          <span class="reading-title"><strong>感官过载<span class="music-credit"> · 残像音阶 / M3mo</span></strong>
+            <span class="site-music-status" data-local-hint hidden>选择本机音频</span>
+          </span>
+        </button>
+        {chooser}
+        <span class="site-music-status" data-local-status role="status" hidden></span>
+      </div>'''
 
 
 def bar(site):
@@ -26,22 +42,30 @@ def bar(site):
     close = '<button class="site-music-button" type="button" data-music-close'
     if markup.count(close) != 1:
         raise ValueError("Missing player close control")
-    markup = markup.replace(close, EXTRA + '\n      ' + close)
+    markup = markup.replace(close, second_track(site) + '\n      ' + close)
     return (f'{START}\n<link rel="stylesheet" href="{asset(site, "reading-music.css")}">\n'
             f'{markup}\n<script defer src="{asset(site, "site-music.js")}"></script>\n{END}')
 
 
 def decorate(text, player):
-    """Keep existing CSP restrictions and allow only the homepage's widget origin."""
+    """Keep the widget isolated and restrict local object URLs to media."""
     def allow_widget(match):
         rules = match[1]
         if 'frame-src ' not in rules:
             rules += "; frame-src https://w.soundcloud.com"
         else:
             rules = rules.replace("frame-src 'none'", "frame-src https://w.soundcloud.com")
-        # The browser checks its autoplay policy with a tiny local silence probe.
+        # data: is the silence probe. blob: is only needed for local previews.
+        sources = "'self' data:" + (" blob:" if 'data-local-file' in player else "")
         if 'media-src ' not in rules:
-            rules += "; media-src 'self' data:"
+            rules += "; media-src " + sources
+        else:
+            def allow_media(directive):
+                tokens = directive[0].split()
+                if "'none'" in tokens:
+                    tokens.remove("'none'")
+                return ' '.join(dict.fromkeys(tokens + sources.split()))
+            rules = re.sub(r'\bmedia-src [^;]*', allow_media, rules)
         return match[0].replace(match[1], rules)
 
     text = re.sub(r'<meta http-equiv="Content-Security-Policy" content="([^"]+)"', allow_widget, text)
