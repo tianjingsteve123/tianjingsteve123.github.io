@@ -1,21 +1,36 @@
 {
   "schema_version": "digital-bio-public-course.v1",
   "current": {
-    "date": "2026-12-25",
-    "object_id": "cuda-x-nvmolkit",
-    "title": "nvMolKit: batch chemistry without leaving the GPU",
-    "objective": "Follow three RDKit molecules through GPU fingerprinting and pairwise similarity. The useful implementation detail is where the results stay in device memory.",
-    "estimated_minutes": 14,
-    "pillar": "Libraries and Tools",
-    "source_url": "https://github.com/NVIDIA-BioNeMo/nvMolKit",
-    "content_sha256": "962ca51adb73edc6ec7c494523066a386b0f339f80110002fb206d14b7257c44",
+    "date": "2026-12-26",
+    "object_id": "bionemo-recipes-esm2-650m",
+    "title": "ESM-2 650M: from a sequence to residue representations",
+    "objective": "ESM-2 returns a representation for each residue and scores over possible tokens. Follow both outputs, then locate the training step in the BioNeMo FSDP2 recipe.",
+    "estimated_minutes": 15,
+    "pillar": "Training and Customization",
+    "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-recipes/tree/main/recipes/esm2_native_te",
+    "content_sha256": "1de588060c1a8a42c0ed8bb952f5b51e90e776738ecf5aa2bde9cf58627ef5fe",
     "approval_status": "approved",
-    "href": "lessons/2026-12-25-962ca51adb73edc6.html",
+    "href": "lessons/2026-12-26-1de588060c1a8a42.html",
     "companions": {
       "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
     }
   },
   "lessons": [
+    {
+      "date": "2026-12-26",
+      "object_id": "bionemo-recipes-esm2-650m",
+      "title": "ESM-2 650M: from a sequence to residue representations",
+      "objective": "ESM-2 returns a representation for each residue and scores over possible tokens. Follow both outputs, then locate the training step in the BioNeMo FSDP2 recipe.",
+      "estimated_minutes": 15,
+      "pillar": "Training and Customization",
+      "source_url": "https://github.com/NVIDIA-BioNeMo/bionemo-recipes/tree/main/recipes/esm2_native_te",
+      "content_sha256": "1de588060c1a8a42c0ed8bb952f5b51e90e776738ecf5aa2bde9cf58627ef5fe",
+      "approval_status": "approved",
+      "href": "lessons/2026-12-26-1de588060c1a8a42.html",
+      "companions": {
+        "transformer-figure-atlas.html": "0c998b39f55223cabc4713536d165ebe7296a63c73fef792c6a73277bfcf2a4c"
+      }
+    },
     {
       "date": "2026-12-25",
       "object_id": "cuda-x-nvmolkit",
