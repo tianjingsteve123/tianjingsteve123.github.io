@@ -1,16 +1,18 @@
 (() => {
   const music = document.getElementById('site-music');
-  if (!music) return;
+  if (!music || window.self !== window.top) return;
+  music.hidden = false;
   const playButton = music.querySelector('[data-music-play]');
   const closeButton = music.querySelector('[data-music-close]');
   const reopenButton = music.querySelector('[data-music-reopen]');
   const status = music.querySelector('[data-music-status]');
-  const recordings = document.querySelectorAll('#gallery video');
+  const recordings = document.querySelectorAll('video:not([data-demo-video]), audio');
   const native = music.querySelector('[data-music-embed]');
   if (!native || !playButton || !closeButton || !reopenButton || !status) return;
   const widgetOrigin = 'https://w.soundcloud.com';
   const track = `https://api.soundcloud.com/tracks/${native.dataset.musicEmbed}`;
   const preferenceKey = 'background-music';
+  const positionKey = preferenceKey + ':' + native.dataset.musicEmbed;
   const playerOptions = {
     visual: false,
     hide_related: true,
@@ -20,6 +22,24 @@
   };
   let instance;
   let checkingAutoplay = false;
+  let lastWrite = 0;
+
+  // Keep the cursor in this tab only. Widget positions are milliseconds.
+  function readPosition() {
+    try {
+      const ms = Number(sessionStorage.getItem(positionKey));
+      if (Number.isSafeInteger(ms) && ms > 0 && ms < 86400000) return ms;
+    } catch { /* Private browsing may disable storage. */ }
+    return 0;
+  }
+
+  function savePosition() {
+    if (!instance?.hasPlayed) return;
+    try {
+      sessionStorage.setItem(positionKey, String(instance.position));
+      lastWrite = performance.now();
+    } catch { /* Playback is still available on the current page. */ }
+  }
 
   function getPreference() {
     try {
@@ -113,6 +133,7 @@
   function removePlayer() {
     if (!instance) return;
     const player = instance;
+    savePosition();
     clearTimeout(player.readyTimer);
     clearTimeout(player.startTimer);
     cancelReplay(player);
@@ -156,9 +177,11 @@
     frame.referrerPolicy = 'origin';
     frame.tabIndex = -1;
     const url = new URL('/player/', widgetOrigin);
-    url.search = new URLSearchParams({ url: track, ...playerOptions, auto_play: true });
+    const position = readPosition();
+    // On return, cue the saved point before asking the widget to play.
+    url.search = new URLSearchParams({ url: track, ...playerOptions, auto_play: !position });
     frame.src = url.href;
-    const player = { frame, explicit, ready: false, hasPlayed: false, duration: 0 };
+    const player = { frame, explicit, ready: false, hasPlayed: false, duration: 0, position };
     instance = player;
     showNative(false);
     native.replaceChildren(frame);
@@ -169,6 +192,8 @@
   function repeat(player) {
     if (!wantsPlayback || player.replayPending) return;
     player.replayPending = true;
+    player.position = 0;
+    savePosition();
     // Finish the whole track. A seek acknowledgement alone does not
     // establish that the stream is advancing again.
     command(player, 'seekTo', 0);
@@ -186,7 +211,11 @@
       if (position < 250 || (player.duration && position >= player.duration / 2)) return;
       cancelReplay(player);
     }
+    player.position = Math.round(position);
+    const first = !player.hasPlayed;
     player.hasPlayed = true;
+    if (first || performance.now() - lastWrite > 1000) savePosition();
+    if (first) savePreference('enabled');
     clearTimeout(player.startTimer);
     if (!playButton.hasAttribute('data-playing')) setPlaying(true);
     if (!status.hidden) setStatus();
@@ -208,6 +237,7 @@
         clearTimeout(player.readyTimer);
         for (const name of ['play', 'pause', 'playProgress', 'finish', 'error']) command(player, 'addEventListener', name);
         command(player, 'getDuration');
+        if (player.position) command(player, 'seekTo', player.position);
         if (wantsPlayback) startPlayer(player, player.explicit);
         else command(player, 'pause');
         break;
@@ -240,6 +270,7 @@
   });
 
   function pause(rememberPreference = true) {
+    savePosition();
     gesturePending = false;
     wantsPlayback = false;
     if (rememberPreference) {
@@ -283,6 +314,9 @@
     setStatus(instance.ready ? 'Starting music…' : 'Loading music…');
     startPlayer(instance, true);
   });
+
+  // Opening a track outside the page must not leave two songs playing.
+  music.querySelectorAll('a').forEach(link => link.addEventListener('click', () => pause()));
 
   // A native HLS player can wait indefinitely on a single missing segment.
   // Retry the small rendition before requesting an MP4 over the same link.
@@ -365,13 +399,13 @@
     checkingAutoplay = true;
     try {
       if (navigator.getAutoplayPolicy) {
-        if (navigator.getAutoplayPolicy('mediaelement') !== 'allowed') return;
+        if (navigator.getAutoplayPolicy('mediaelement') !== 'allowed') return setStatus('Tap play for music.');
       } else {
         // Ten milliseconds of local silence, unmuted so the browser applies its
         // audible autoplay policy before we make a third-party connection.
         const probe = new Audio('data:audio/wav;base64,UklGRnQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YVAAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==');
         try { await probe.play(); }
-        catch { return; }
+        catch { if (wantsPlayback && !instance) setStatus('Tap play for music.'); return; }
         finally { probe.pause(); }
       }
       if (wantsPlayback && !instance && !document.hidden) mountPlayer();
@@ -416,8 +450,20 @@
     }
   }
   document.addEventListener('visibilitychange', onVisible);
+  window.addEventListener('pagehide', () => {
+    // The previous document may remain alive in the back/forward cache.
+    wantsPlayback = false;
+    removePlayer();
+  });
   window.addEventListener('pageshow', event => {
-    if (event.persisted) onVisible();
+    if (!event.persisted) return;
+    const saved = getPreference();
+    music.toggleAttribute('data-closed', saved === 'closed');
+    wantsPlayback = saved !== 'paused' && saved !== 'closed';
+    gesturePending = wantsPlayback;
+    resumeAfter = null;
+    setStatus();
+    onVisible();
   });
 
   playButton.hidden = false;

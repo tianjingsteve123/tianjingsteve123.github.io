@@ -28,6 +28,8 @@ jobs:
           python3 -B tools/sync_workspace.py
           python3 -B -m unittest discover -s tools -p 'test_*.py'
           node --test tools/test_lab_models.cjs
+      - name: Include the homepage player on reading pages
+        run: python3 -B tools/reading_music.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
