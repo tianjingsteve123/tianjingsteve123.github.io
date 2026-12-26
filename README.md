@@ -60,6 +60,18 @@ These offline checks include the cardiac download and its four bundled tests, th
 
 ## Computer Science workspace
 
+### Training Daily
+
+[Training Daily](https://tianjingsteve123.github.io/computer-science/#training) has its own schedule, issue index, dated links and RSS category. The homepage computing headline continues to use Inference Daily.
+
+Write an English issue in `site/computer-science/training/YYYY-MM-DD.json` and add the date once to `site/computer-science/training-issues.json`, newest first. The [first issue](site/computer-science/training/2026-12-26.json) covers the opening review window. On later days start at the last published training cutoff, use Shanghai time for both timestamps and check for late merges before publishing. Keep the original source date on backfills. Skip quiet days and retain working links.
+
+- Follow Ray Train, RLlib and cluster scheduling in `ray-project/ray`, distributed training in `pytorch/pytorch`, sharding and parallelism in `NVIDIA/Megatron-LM` (Megatron Core), and reinforcement learning in `verl-project/verl`. Only include projects with substantiated changes. Keep general serving releases in Inference Daily.
+- Use the fields `date`, `start`, `cutoff`, `lead` and `communities`. Each project has a nonempty `articles` array. Preserve each article’s stable `id`, `sourceDate`, `status`, `title`, `body`, `implication` and labeled `refs`. Lead with an upstream pull request, commit, release or documentation and link to the relevant code or evidence. Separate merge and release status, correctness tests and timed benchmarks. Report speedups only for comparable workloads, specifying hardware, scale and training quality. The optional PyTorch `rankValues` field illustrates row and column sums of four integer inputs.
+- Run `python3 -B tools/check_computer_science.py` to validate both editions. Test `#training/YYYY-MM-DD/<article-id>` and `#daily` on desktop and mobile. Pages builds the feed from both indexes with `tools/sync_workspace.py`. Daily content updates require only the training issue and index.
+
+### Inference Daily
+
 Write each English issue in `site/computer-science/daily/YYYY-MM-DD.json` and add its date to `site/computer-science/issues.json` once, newest first. The [December 17 issue](site/computer-science/daily/2026-12-17.json) is the first developer brief. The date selector starts with this issue. Earlier industry reports keep their original `events` format for old bookmarks only.
 
 - Set `date` to the filename date, `cutoff` to Beijing time in `YYYY-MM-DD HH:MM`, and `lead` to a short summary.

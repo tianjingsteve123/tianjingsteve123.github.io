@@ -16,7 +16,7 @@ class FeedTests(unittest.TestCase):
         self.assertEqual((SITE / 'feed.xml').read_text(encoding='utf-8'), body)
         items = ET.fromstring(body).findall("channel/item")
         self.assertEqual({item.findtext('category') for item in items},
-                         {'Notebook', 'Deals', 'Technology', 'Inference Daily'})
+                         {'Notebook', 'Deals', 'Technology', 'Inference Daily', 'Training Daily'})
         seen = set()
         dates = []
         for item in items:
@@ -36,6 +36,7 @@ class FeedTests(unittest.TestCase):
                 self.assertEqual(str(dates[-1].date()), through)
                 self.assertIn('–', item.findtext('title'))
             if fragment:
-                self.assertEqual(fragment, 'daily/' + str(dates[-1].date()))
+                route = {'Inference Daily': 'daily', 'Training Daily': 'training'}[item.findtext('category')]
+                self.assertEqual(fragment, route + '/' + str(dates[-1].date()))
                 self.assertTrue((SITE / path / (fragment + '.json')).is_file())
         self.assertEqual(dates, sorted(dates, reverse=True))

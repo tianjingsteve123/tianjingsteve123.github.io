@@ -15,6 +15,12 @@ PROJECTS = {
     "Hugging Face": ("huggingface", "huggingface.co"),
     "InferenceX": ("semianalysisai/inferencex", "inferencex.semianalysis.com"),
 }
+TRAINING_PROJECTS = {
+    "Ray": ("ray-project/ray", "ray.io"),
+    "PyTorch": ("pytorch/pytorch", "pytorch.org"),
+    "Megatron Core": ("nvidia/megatron-lm", None),
+    "verl": ("verl-project/verl", "verl.readthedocs.io"),
+}
 # The latest model may be available by API before its weights reach the Hub.
 MODEL_PUBLISHERS = {
     "MiniMax": ("minimax.io",),
@@ -44,7 +50,7 @@ def day(value):
     return value
 
 
-def references(obj, where, project=None):
+def references(obj, where, project=None, projects=PROJECTS):
     require(isinstance(obj, dict), f"{where} must be an object")
     refs = obj.get("refs")
     require(isinstance(refs, list), f"{where}.refs must be an array")
@@ -64,7 +70,7 @@ def references(obj, where, project=None):
                 and parts.port != 0
                 and not re.search(r"[\s\\\x00-\x1f\x7f]", url), f"{where} has unsafe URL {url!r}")
         if project:
-            repo, domain = PROJECTS[project]
+            repo, domain = projects[project]
             host, path = parts.hostname, unquote(parts.path).lower().strip("/")
             if parts.port in (None, 443) and ".." not in path.split("/"):
                 primary |= (host == "github.com" and (path == repo or path.startswith(repo + "/")))
@@ -87,17 +93,18 @@ def trending_snapshot(snapshot):
             and len(set(models)) == len(models), "Keep at least five distinct owner/model IDs in public rank order")
 
 
-def community_issue(data):
+def community_issue(data, *, training=False):
+    projects = TRAINING_PROJECTS if training else PROJECTS
     unexpected = set(data) - {"date", "start", "cutoff", "lead", "communities"}
     require(not unexpected, f"Unexpected fields in developer brief: {sorted(unexpected)}")
     groups = data.get("communities")
     require(isinstance(groups, list) and groups, "Include at least one project")
     seen = set()
-    ids = {p.lower().replace(" ", "-") for p in PROJECTS} | {"inferencemax"}
+    ids = {p.lower().replace(" ", "-") for p in projects} | {"inferencemax"}
     for group in groups:
         fields(group, "project", "community")
         project = group["project"]
-        require(project in PROJECTS and project not in seen, f"Unknown or repeated project {project}")
+        require(project in projects and project not in seen, f"Unknown or repeated project {project}")
         seen.add(project)
         if "trending" in group:
             require(project == "Hugging Face", "Only Hugging Face has a Trending snapshot")
@@ -107,6 +114,8 @@ def community_issue(data):
             fields(group, "note", project)
         articles = group.get("articles")
         require(isinstance(articles, list), f"{project}.articles must be an array")
+        if training:
+            require(articles, f"Omit {project} until there is a verified training story")
         families = set()
         for i, item in enumerate(articles):
             where = f"{project}.articles[{i}]"
@@ -117,7 +126,12 @@ def community_issue(data):
             slug = item["id"]
             require(SLUG.fullmatch(slug) and slug not in ids, f"{where} has invalid or repeated ID {slug!r}")
             ids.add(slug)
-            references(item, where, project)
+            references(item, where, project, projects)
+            if "rankValues" in item:
+                values = item["rankValues"]
+                require(project == "PyTorch" and isinstance(values, list) and len(values) == 4
+                        and all(type(x) is int and 0 <= x <= 9999 for x in values),
+                        f"{where}.rankValues needs four small integer inputs for the PyTorch example")
             if "family" in item:
                 family = item["family"]
                 require(family and family not in families, f"{where} needs a distinct model family")
@@ -155,28 +169,29 @@ def legacy_issue(data):
         references(lesson, "lesson")
 
 
-def check(root=ROOT):
-    path = root / "issues.json"
+def check(root=ROOT, *, training=False):
+    path = root / ("training-issues.json" if training else "issues.json")
+    folder = root / ("training" if training else "daily")
     try:
         dates = json.loads(path.read_text(encoding="utf-8"))
         require(isinstance(dates, list) and dates, "Expected a nonempty date array")
         require(dates == sorted({day(d) for d in dates}, reverse=True), "Dates must be unique and newest first")
-        files = {p.stem for p in (root / "daily").glob("*.json")}
+        files = {p.stem for p in folder.glob("*.json")}
         require(set(dates) == files, f"Index and daily files differ at {sorted(set(dates) ^ files)}")
         for stamp in dates:
-            path = root / "daily" / f"{stamp}.json"
+            path = folder / f"{stamp}.json"
             data = json.loads(path.read_text(encoding="utf-8"))
-            fields(data, "date cutoff lead", "issue")
+            fields(data, "date start cutoff lead" if training else "date cutoff lead", "issue")
             require(data["date"] == stamp, "Issue date must match its filename")
             cutoff = datetime.strptime(data["cutoff"], "%Y-%m-%d %H:%M")
             require(cutoff.date().isoformat() == stamp, "Cutoff must fall on the issue date")
             if data.get("start"):
                 require(datetime.strptime(data["start"], "%Y-%m-%d %H:%M") < cutoff,
                         "Start must precede cutoff")
-            if stamp < "2026-12-17":
+            if not training and stamp < "2026-12-17":
                 legacy_issue(data)
             else:
-                community_issue(data)
+                community_issue(data, training=training)
         return len(dates)
     except (OSError, ValueError, OverflowError) as error:
         raise ValueError(f"{path}: {error}") from error
@@ -184,6 +199,6 @@ def check(root=ROOT):
 
 if __name__ == "__main__":
     try:
-        print(f"Checked {check()} Computer Science issues.")
+        print(f"Checked {check()} inference/archive issues and {check(training=True)} Training Daily issues.")
     except ValueError as error:
         sys.exit(str(error))

@@ -323,53 +323,56 @@ function downloadNotebook(){
   setTimeout(()=>URL.revokeObjectURL(link.href),30000);
 }
 // Each dated URL points to the same project and story even when tomorrow's issue lands.
-const archive = new Map();
 const firstDeveloperIssue = '2026-12-17';
-const projects = ['vLLM','SGLang','Strata','Hugging Face','InferenceX'];
+const briefs = {
+  daily: {title:'Inference Daily', label:'Model serving', index:'issues.json',
+    projects:['vLLM','SGLang','Strata','Hugging Face','InferenceX']},
+  training: {title:'Training Daily', label:'Distributed training & RL', index:'training-issues.json',
+    projects:['Ray','PyTorch','Megatron Core','verl']}
+};
+const archive = new Map();
 const projectKey = name => name === 'InferenceMAX' ? 'InferenceX' : name;
 const projectSlug = name => name.toLowerCase().replaceAll(' ', '-');
-let dates = [];
-let issueError = false;
 const slug = value => value.toLowerCase().replace(/[^a-z0-9-]/g, '');
 const dateLabel = day => new Date(day+'T12:00Z').toLocaleDateString('en-US',{
   timeZone:'UTC', month:'short', day:'numeric', year:'numeric'
 });
-const issueReady = fetch('issues.json',{cache:'no-cache'}).then(async r=>{
-  if (!r.ok) throw new Error();
-  dates = (await r.json()).filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d) && Number.isFinite(Date.parse(d)));
-  const briefs=dates.filter(day=>day>=firstDeveloperIssue);
-  if (!briefs.length) throw new Error();
-  $('issueDate').innerHTML=briefs.map(d=>`<option value="${d}">${dateLabel(d)}</option>`).join('');
-  $('issueDate').disabled=false;
-}).catch(()=>{
-  issueError=true;
-  $('issueDate').innerHTML='<option>Unavailable</option>';
-});
+// Fetch each edition only when it is opened or searched. A failed request can be retried.
+function cachedJSON(path,decode){
+  if(!archive.has(path)){
+    archive.set(path,fetch(path,{cache:'no-cache'}).then(response=>{
+      if(!response.ok) throw new Error('Unavailable brief');
+      return response.json();
+    }).then(decode).catch(error=>{archive.delete(path);throw error;}));
+  }
+  return archive.get(path);
+}
+function issueDates(feed){
+  return cachedJSON(briefs[feed].index,dates=>{
+    if(!Array.isArray(dates) || !dates.length ||
+       dates.some(d=>!/^\d{4}-\d{2}-\d{2}$/.test(d)||!Number.isFinite(Date.parse(d)))) throw new Error('Invalid issue index');
+    return dates;
+  });
+}
 // One input for both the reader and search. Older feeds may include an
 // unrelated front page and tuck the original developer lead into communityBrief.
-function developerBrief(issue) {
-  if(issue.date<firstDeveloperIssue && Array.isArray(issue.events)) return issue;
+function developerBrief(issue,feed) {
+  if(feed==='daily' && issue.date<firstDeveloperIssue && Array.isArray(issue.events)) return issue;
   if(!Array.isArray(issue.communities)) throw new Error('No developer brief');
-  const groups=projects.flatMap(project=>{
+  const groups=briefs[feed].projects.flatMap(project=>{
     const group=issue.communities.find(g=>projectKey(g.project)===project);
     return Array.isArray(group?.articles) ? [{project,note:group.note,trending:group.trending,articles:group.articles}] : [];
   });
-  if(!groups.length) throw new Error('No supported project');
-  const mixed=issue.communities.length!==groups.length || issue.events || issue.lessonArticles;
+  if(!groups.length || (feed==='training' && groups.length!==issue.communities.length)) throw new Error('Unsupported brief');
+  const mixed=feed==='daily' && (issue.communities.length!==groups.length || issue.events || issue.lessonArticles);
   const meta=mixed ? issue.communityBrief : issue;
   return {date:issue.date,lead:meta?.lead || '',cutoff:meta?.cutoff,communities:groups};
 }
-function readIssue(day) {
-  if(!archive.has(day)){
-    const promise=fetch('daily/'+day+'.json',{cache:'no-cache'}).then(async response=>{
-      if(!response.ok) throw new Error();
-      const issue=await response.json();
-      if(issue.date!==day) throw new Error();
-      return developerBrief(issue);
-    }).catch(error=>{archive.delete(day);throw error;});
-    archive.set(day,promise);
-  }
-  return archive.get(day);
+function readIssue(feed,day) {
+  return cachedJSON(feed+'/'+day+'.json',issue=>{
+    if(issue.date!==day) throw new Error('Issue date mismatch');
+    return developerBrief(issue,feed);
+  });
 }
 
 // Adjacent deltas describe the numbers, without assuming that higher is better.
@@ -415,20 +418,55 @@ function trendingModels(snapshot) {
       <span>${esc(owner)}/</span>${esc(model)}</a></li>`;
   }).join('')}</ol>`;
 }
-function news(day, item) {
+// A four-rank worked example. Recompute both sums from the issue's inputs.
+function rankExample(values){
+  if(!values) return '';
+  return `<figure class="rank-example">
+    <figcaption>Who shares the sum?</figcaption>
+    <div class="rank-choice" role="group" aria-label="Choose the process groups">
+      <button type="button" data-pair="1" aria-pressed="true">Pair by row</button>
+      <button type="button" data-pair="2" aria-pressed="false">Pair by column</button>
+    </div>
+    <div class="rank-compute">
+      <div class="rank-inputs" aria-hidden="true">${values.map((v,i)=>`<span data-value="${v}">Rank ${i}<b>${num(v)}</b></span>`).join('')}</div>
+      <output aria-live="polite" aria-atomic="true"></output>
+    </div>
+    <small>Arithmetic from the PyTorch regression test. No GPU timing.</small>
+  </figure>`;
+}
+function pairRanks(button){
+  const example=button.closest('.rank-example');
+  const ranks=[...example.querySelectorAll('[data-value]')];
+  for(const option of example.querySelectorAll('[data-pair]')){
+    option.setAttribute('aria-pressed',String(option===button));
+  }
+  const partner=Number(button.dataset.pair);
+  const pairs=[[0,partner],[3-partner,3]];
+  example.querySelector('output').innerHTML=pairs.map(([a,b],i)=>{
+    ranks[a].dataset.group=ranks[b].dataset.group=i;
+    const x=Number(ranks[a].dataset.value), y=Number(ranks[b].dataset.value);
+    return `<span>Ranks ${a} &amp; ${b}<b>${num(x)} + ${num(y)} = ${num(x+y)}</b></span>`;
+  }).join('');
+}
+$('report').addEventListener('click',e=>{
+  const button=e.target.closest('.rank-choice button');
+  if(button) pairRanks(button);
+});
+function news(feed, day, item) {
   const id=slug(item.id);
   const stamp=item.sourceDate ? `<time datetime="${esc(item.sourceDate)}">${dateLabel(item.sourceDate).split(',')[0]}</time>` : '';
   return `<article id="story-${id}" class="event">
     <div class="byline"><span>${esc(item.status)}</span>${stamp}
-      <a href="#daily/${day}/${id}" rel="bookmark" aria-label="Permanent link to ${esc(item.title)}"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2m3 6a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"/></svg></a></div>
+      <a href="#${feed}/${day}/${id}" rel="bookmark" aria-label="Permanent link to ${esc(item.title)}"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2m3 6a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"/></svg></a></div>
     <h3>${esc(item.title)}</h3>
     <p>${reportText(item.body)}</p>
     ${comparison(item.chart)}
+    ${feed==='training'?rankExample(item.rankValues):''}
     <p class="interpretation">${reportText(item.implication)}</p>
     <div class="sources">${src(item.refs)}</div>
   </article>`;
 }
-function dailyHTML(data) {
+function dailyHTML(feed,data) {
   const day=data.date;
   const lead=data.lead ? `<p class="lead">${esc(data.lead)}</p>` : '';
   if(!data.communities){
@@ -444,21 +482,21 @@ function dailyHTML(data) {
   return lead+`<div class="brief-grid">
     <nav class="projects" aria-label="Projects in this issue">
       <div class="brief-count"><b>${total} ${total===1?'report':'reports'}</b>${cutoff}</div>
-      ${groups.map(({project,articles})=>`<a href="#daily/${day}/${projectSlug(project)}">
-        ${esc(project)} <span>${pad(articles.length)}<span class="visually-hidden"> ${articles.length===1?'report':'reports'}</span></span></a>`).join('')}
+      ${groups.map(({project,articles})=>`<a href="#${feed}/${day}/${projectSlug(project)}">
+        ${esc(project)} <span>${feed==='training'?articles.length:pad(articles.length)}<span class="visually-hidden"> ${articles.length===1?'report':'reports'}</span></span></a>`).join('')}
     </nav>
     <div class="columns">${groups.map(({project,note,trending,articles})=>{
       const id=projectSlug(project);
       const alias=project==='InferenceX' ? '<small>formerly InferenceMAX</small>' : '';
       const families=articles.filter(a=>a.family);
       const paired=articles.length>3;
-      const stories=articles.map(a=>news(day,a));
+      const stories=articles.map(a=>news(feed,day,a));
       return `<section class="project" aria-labelledby="heading-${id}" id="story-${id}">
         <h2 id="heading-${id}">${esc(project)}${alias}</h2>
         ${note?`<p class="project-note">${trendingLine(trending)}${esc(note)}</p>`:''}
         ${trendingModels(trending)}
         ${families.length>1 && (!trending || families.length===articles.length)?`<nav class="model-index" aria-label="Model families">
-          ${families.map(a=>`<a href="#daily/${day}/${slug(a.id)}">${esc(a.family)}</a>`).join('')}
+          ${families.map(a=>`<a href="#${feed}/${day}/${slug(a.id)}">${esc(a.family)}</a>`).join('')}
         </nav>`:''}
         <div class="stories${paired?' paired':''}">
           ${paired||stories.length===1 ? stories.join('') :
@@ -466,30 +504,50 @@ function dailyHTML(data) {
         </div></section>`;
     }).join('')}</div></div>`;
 }
-$('issueDate').addEventListener('change',e=>{location.hash='daily/'+e.target.value;});
-async function renderIssue(day,story,ticket) {
-  await issueReady;
-  if(ticket!==routeNumber) return;
+$('issueDate').addEventListener('change',e=>{location.hash=$('daily').dataset.feed+'/'+e.target.value;});
+async function renderIssue(feed,day,story,ticket) {
+  const spec=briefs[feed], report=$('report'), select=$('issueDate');
+  const changed=$('daily').dataset.feed!==feed;
+  $('daily').dataset.feed=feed;
+  $('daily').querySelector('.course-link').hidden=feed==='training';
+  $('dailyLabel').textContent=spec.label;
+  $('issueTitle').textContent=spec.title;
+  if(changed){
+    select.disabled=true;
+    select.innerHTML='<option>Loading…</option>';
+    report.textContent='Loading the brief…';
+    delete report.dataset.day;
+  }
   try {
-    if(issueError) throw new Error();
+    const dates=await issueDates(feed);
+    if(ticket!==routeNumber) return;
+    if(select.disabled || select.dataset.legacy || (day && day<firstDeveloperIssue)){
+      select.dataset.legacy=day && day<firstDeveloperIssue ? day : '';
+      select.innerHTML=dates.filter(d=>feed==='training'||d>=firstDeveloperIssue||d===day)
+        .map(d=>`<option value="${d}">${dateLabel(d)}</option>`).join('');
+      select.disabled=false;
+    }
     if(day && !dates.includes(day)){
-      delete $('report').dataset.day;
-      $('issueDate').selectedIndex=-1;
-      $('report').innerHTML='<p>This issue is unavailable. <a href="#daily">Read the latest issue →</a></p>';
+      delete report.dataset.day;
+      select.selectedIndex=-1;
+      report.innerHTML=`<p>This issue is unavailable. <a href="#${feed}">Read the latest issue →</a></p>`;
       return;
     }
     day=day || dates[0];
-    $('issueDate').value=day;
-    if($('report').dataset.day!==day){
-      $('report').textContent='Loading the brief…';
-      delete $('report').dataset.day;
-      const data=await readIssue(day);
+    select.value=day;
+    if(report.dataset.day!==day){
+      report.textContent='Loading the brief…';
+      delete report.dataset.day;
+      const data=await readIssue(feed,day);
       if(ticket!==routeNumber) return;
-      $('dailyLabel').textContent=data.communities?'Training & inference':'Industry archive · '+dateLabel(day);
-      $('issueTitle').textContent=data.communities?'Inference Daily':'AI Infrastructure Daily';
-      $('report').innerHTML=dailyHTML(data);
-      $('report').dataset.day=day;
-      indexIssue(data);
+      report.innerHTML=dailyHTML(feed,data);
+      report.querySelectorAll('.rank-choice [aria-pressed="true"]').forEach(pairRanks);
+      report.dataset.day=day;
+      indexIssue(feed,data);
+    }
+    if(feed==='daily' && day<firstDeveloperIssue){
+      $('dailyLabel').textContent='Industry archive · '+dateLabel(day);
+      $('issueTitle').textContent='AI Infrastructure Daily';
     }
     document.title=$('issueTitle').textContent+' · '+dateLabel(day)+' | Tianjing Zhang';
     const target=story ? $('story-'+(story==='inferencemax'?'inferencex':story)) : null;
@@ -502,7 +560,7 @@ async function renderIssue(day,story,ticket) {
   } catch {
     if(ticket!==routeNumber) return;
     $('report').innerHTML='<p>This issue could not load. <button type="button" id="retryIssue">Retry</button></p>';
-    $('retryIssue').onclick=()=>location.reload();
+    $('retryIssue').onclick=route;
   }
 }
 const parts=[
@@ -581,7 +639,7 @@ function renderLibrary(id,stage){
       ${chapterLink(k)}${practiceLink('note-'+k,lessonMap.get(k).title)}</div>`).join('')}</div></section>`;
 }
 
-const tracks={engine:'vLLM Engine',ray:'Ray',sglang:'SGLang basics',advanced:'SGLang 1.0',systems:'Systems notes',mlc:'MLC GPU',books:'Books',daily:'Daily practice'};
+const tracks={engine:'vLLM Engine',ray:'Ray',sglang:'SGLang basics',advanced:'SGLang 1.0',systems:'Systems notes',mlc:'MLC GPU',books:'Books',daily:'GPU drills'};
 const examples = [
   ...units.map(x=>({id:x.id,track:x.group,extra:x.extra,title:x.tasktitle,task:x.task,check:x.check,code:x.code,
     refs:x.refs.filter(([,url])=>!url.startsWith('https://www.youtube.com/')),
@@ -604,7 +662,7 @@ const examples = [
     task:b.task,check:b.check,refs:b.refs,origin:'#notes/book-'+b.id,source:'Book and reading guide'})),
   ...dailyExercises.map(d=>({id:'daily-'+d.date,track:'daily',context:d.body,title:d.title,task:d.task,
     check:d.id==='kv'?'Four times as many KV heads take four times as much memory and four times as long to transfer at a fixed bandwidth.':lessonMap.get(d.id).check,code:lessonMap.get(d.id).code,
-    refs:d.refs,notes:[d.id],source:'Brief · '+dateLabel(d.date),origin:'#daily/'+d.date,
+    refs:d.refs,source:lessonMap.get(d.id).title,origin:'#notes/'+d.id,
     tool:d.id==='kv'?'kv':'warp'}))
 ];
 const exerciseMap=new Map(examples.map(x=>[x.id,x]));
@@ -819,14 +877,15 @@ function startPage(){
   $('content').focus({preventScroll:true});
   window.scrollTo(0,0);
 }
-const pages={daily:'Inference Daily',course:'SGLang',vllm:'vLLM & Ray',notes:'Computer Systems',lab:'Labs'};
+const pages={daily:briefs.daily.title,training:briefs.training.title,course:'SGLang',vllm:'vLLM & Ray',notes:'Computer Systems',lab:'Labs'};
 function route(){
   stopWorkflow();
   stopWorkflow=()=>{};
   const ticket=++routeNumber;
   let [page,id='',story]=location.hash.slice(1).split('/');
   if(!Object.hasOwn(pages,page)) page='daily';
-  for(const k of Object.keys(pages)) $(k).hidden=k!==page;
+  const panel=page==='training'?'daily':page;
+  for(const section of document.querySelectorAll('#content > section')) section.hidden=section.id!==panel;
   document.querySelectorAll('.top nav a').forEach(a=>{
     if(a.hash==='#'+page) a.setAttribute('aria-current','page');
     else a.removeAttribute('aria-current');
@@ -836,9 +895,9 @@ function route(){
   $('exercise').replaceChildren();
   $('course').replaceChildren();
   $('vllm').replaceChildren();
-  if(page==='daily'){
+  if(panel==='daily'){
     $('report').setAttribute('aria-busy','true');
-    renderIssue(id,story,ticket).finally(()=>{
+    renderIssue(page,id,story,ticket).finally(()=>{
       if(ticket===routeNumber) $('report').setAttribute('aria-busy','false');
     });
   }
@@ -897,7 +956,9 @@ function route(){
 }
 const dialog=$('search'),query=$('query');
 const catalog=[];
-let reports=[];
+const reportIndex=new Map();
+entry('Daily briefs','Training Daily','#training','distributed training reinforcement learning Ray PyTorch Megatron Core verl 分布式训练 强化学习');
+entry('Daily briefs','Inference Daily','#daily','vLLM SGLang Strata Hugging Face InferenceX 推理');
 function entry(label,title,url,terms=''){
   catalog.push({label,title,url,text:[title,label,terms].join(' ').toLowerCase()});
 }
@@ -918,6 +979,8 @@ for(const b of books) entry('Book',b.title,'#notes/book-'+b.id,b.author+' '+b.su
 for(const x of examples) entry('Lab · '+tracks[x.track],x.title,'#lab/'+x.id,[x.task,x.context,...(x.problems||[])].join(' '));
 function match(){
   const terms=query.value.trim().toLowerCase().replace(/(\d),(?=\d)/g,'$1').split(/\s+/);
+  const active=$('daily').dataset.feed;
+  const reports=[active,...Object.keys(briefs).filter(k=>k!==active)].flatMap(k=>reportIndex.get(k)?.rows||[]);
   const inBrief=!$('daily').hidden && reports.length;
   const entries=inBrief ? [...reports,...catalog] : [...catalog,...reports];
   const list=entries.filter(c=>terms.every(t=>c.text.includes(t)));
@@ -928,22 +991,21 @@ function match(){
   $('matches').innerHTML=list.slice(0,terms[0]?list.length:5).map(c=>
     `<a href="${esc(c.url)}"><small>${esc(c.label)}</small>${esc(c.title)}</a>`).join('');
 }
-let indexedDay;
-function indexIssue(issue){
-  if(indexedDay===issue.date) return;
-  indexedDay=issue.date;
-  reports=[];
+function indexIssue(feed,issue){
+  if(reportIndex.get(feed)?.date===issue.date) return;
+  const reports=[];
+  reportIndex.set(feed,{date:issue.date,rows:reports});
   for(const g of issue.communities || []){
     const name=g.project==='InferenceX'?'InferenceX InferenceMAX':g.project;
     if(g.trending)reports.push({label:name+' · '+dateLabel(issue.date),title:'Trending models · top five',
-      url:'#daily/'+issue.date+'/'+projectSlug(g.project),
+      url:'#'+feed+'/'+issue.date+'/'+projectSlug(g.project),
       text:[name,'trending models top five',g.note,...g.trending.models.slice(0,5)].join(' ').toLowerCase()});
     for(const a of g.articles){
       const chart=a.chart;
-      const terms=[name,projectSlug(g.project),a.family,a.title,a.status,a.body,a.implication,a.sourceDate,
+      const terms=[briefs[feed].title,briefs[feed].label,name,projectSlug(g.project),a.family,a.title,a.status,a.body,a.implication,a.sourceDate,
         chart?.label,chart?.unit,...(chart?.rows.flat() || []),...a.refs.map(([label])=>label)];
-      reports.push({label:g.project+' · '+dateLabel(issue.date),title:a.title,
-        url:'#daily/'+issue.date+'/'+slug(a.id),
+      reports.push({label:briefs[feed].title+' · '+g.project+' · '+dateLabel(issue.date),title:a.title,
+        url:'#'+feed+'/'+issue.date+'/'+slug(a.id),
         text:terms.join(' ').toLowerCase().replace(/(\d),(?=\d)/g,'$1')});
     }
   }
@@ -961,16 +1023,18 @@ if(dialog.showModal){
     window.visualViewport?.removeEventListener('scroll',fitSearch);
   });
   $('find').hidden=false;
-  $('find').onclick=async()=>{
+  $('find').onclick=()=>{
     fitSearch();
     window.visualViewport?.addEventListener('resize',fitSearch);
     window.visualViewport?.addEventListener('scroll',fitSearch);
     $('find').focus({preventScroll:true});
     query.value=''; match(); dialog.showModal(); query.focus();
-    await issueReady;
-    if(!issueError && !indexedDay) readIssue(dates[0]).then(data=>{
-      if(!indexedDay) indexIssue(data);
-    }).catch(()=>{});
+    for(const feed of Object.keys(briefs)){
+      if(reportIndex.has(feed)) continue;
+      issueDates(feed).then(dates=>readIssue(feed,dates[0])).then(data=>{
+        if(!reportIndex.has(feed)) indexIssue(feed,data);
+      }).catch(()=>{ /* Courses and the other feed remain searchable offline. */ });
+    }
   };
   dialog.querySelector('button').onclick=()=>dialog.close();
   query.oninput=match;

@@ -69,8 +69,8 @@
 .tokens .warm,.pipe .warm {background:#f7dec6;color:#853608;border-color:#e0b695}
 .lane,.plot-bars>div {margin:6px 0}
 .lane b,.plot-bars b {width:67px}
-.sectors {display:grid;grid-template-columns:repeat(16,1fr);gap:4px}
-.sectors span {height:24px}
+.experiment .sectors {display:grid;grid-template-columns:repeat(16,1fr);gap:4px}
+.experiment .sectors span {height:24px}
 .pipe {gap:3px}
 .pipe div {padding:14px 1px;border-radius:4px}
 .pipe div:has(~ div:nth-of-type(5)) {flex-grow:1.2}

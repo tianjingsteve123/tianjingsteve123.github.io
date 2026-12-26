@@ -6,14 +6,14 @@
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#fcfcfa">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
-  <title>Computer Science · Inference Daily | Tianjing Zhang</title>
+  <title>Computer Science · Inference Daily &amp; Training Daily | Tianjing Zhang</title>
   <meta name="author" content="Tianjing Zhang">
   <link rel="alternate" type="application/rss+xml" title="Tianjing Zhang · Notes and briefings" href="/feed.xml">
   <meta name="referrer" content="no-referrer">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Computer Science · Inference Daily | Tianjing Zhang">
+  <meta property="og:title" content="Computer Science · Inference Daily &amp; Training Daily | Tianjing Zhang">
   <meta property="og:url" content="https://tianjingsteve123.github.io/computer-science/">
-  <meta property="og:description" content="Follow vLLM, SGLang, Strata, Hugging Face and InferenceX. Explore GPU memory and inference in interactive labs.">
+  <meta property="og:description" content="Read Inference Daily and Training Daily. Follow distributed training and reinforcement learning in Ray, PyTorch, Megatron Core and verl.">
   <meta property="og:image" content="https://tianjingsteve123.github.io/computer-science/share.png?v=8f318ff4207b">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -22,11 +22,11 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://tianjingsteve123.github.io/computer-science/share.png?v=8f318ff4207b">
   <meta name="twitter:image:alt" content="Tianjing Zhang’s KV cache lab compares memory per request for MHA, GQA and MQA at 8,192 tokens.">
-  <meta name="description" content="Inference Daily covers vLLM, SGLang and Strata, frontier model training and serving on Hugging Face, and InferenceX performance results.">
+  <meta name="description" content="Inference Daily tracks vLLM, SGLang, Strata, Hugging Face and InferenceX. Training Daily covers distributed training and reinforcement learning in Ray, PyTorch, Megatron Core and verl.">
   <link rel="canonical" href="https://tianjingsteve123.github.io/computer-science/">
   <link rel="icon" href="../favicon.svg?v=0617cb65e856">
-  <link rel="stylesheet" href="style.css?v=96166944a562">
-  <link rel="stylesheet" href="workflows.css?v=95e9f04c43ae">
+  <link rel="stylesheet" href="style.css?v=42abb25b1b21">
+  <link rel="stylesheet" href="workflows.css?v=06e4daee9c79">
   <link rel="stylesheet" href="gpu-controls.css?v=cd7532dc39a7">
   <link rel="stylesheet" href="figures/flow.css?v=977f1d5f654b">
   <script defer src="course-icons.js?v=251c83fe34db"></script>
@@ -37,7 +37,7 @@
   <script defer src="lessons-infer.js?v=1bbf6f75346f"></script>
   <script defer src="curriculum.js?v=7ad98182c25d"></script>
   <script defer src="inference.js?v=ee4ba4459a4c"></script>
-  <script defer src="app.js?v=22addc06761b"></script>
+  <script defer src="app.js?v=f87c75ad66a3"></script>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -46,7 +46,9 @@
       <a class="brand" href="#daily"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="6" fill="#154bca"/><path d="M6 9h9M6 16h20M6 23h9M19 9h7M19 23h7" stroke="white" stroke-width="3"/></svg>Computer Science</a>
       <a class="parent" href="/" aria-label="Tianjing Zhang · Home"><span>Tianjing Zhang</span><b aria-hidden="true">Home</b></a>
       <nav aria-label="Computer Science">
-        <a href="#daily">Daily<span>&nbsp;brief</span></a><a href="#vllm">vLLM</a><a href="#course">SGLang</a><a href="#notes" aria-label="Computer Systems"><span>Computer&nbsp;</span>Systems</a><a href="#lab">Labs</a>
+        <a href="#daily" aria-label="Inference Daily">Inference<span>&nbsp;Daily</span></a>
+        <a href="#training" aria-label="Training Daily">Training<span>&nbsp;Daily</span></a>
+        <a href="#vllm">vLLM</a><a href="#course">SGLang</a><a href="#notes" aria-label="Computer Systems"><span>Computer&nbsp;</span>Systems</a><a href="#lab">Labs</a>
       </nav>
       <button type="button" id="find" hidden aria-label="Search Computer Science" aria-haspopup="dialog">
         <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg>
@@ -55,13 +57,13 @@
   </header>
   <dialog id="search" aria-labelledby="searchTitle">
     <div class="row"><h2 id="searchTitle">Search Computer Science</h2><button type="button" aria-label="Close search">×</button></div>
-    <input type="search" id="query" autofocus enterkeyhint="search" aria-label="Search Computer Science" placeholder="Try KV cache or TIRx" autocomplete="off">
+    <input type="search" id="query" autofocus enterkeyhint="search" aria-label="Search Computer Science" placeholder="Try all-reduce or KV cache" autocomplete="off">
     <p role="status"></p><div id="matches"></div>
   </dialog>
   <main class="wrap" id="content" tabindex="-1">
     <noscript>
       <h1>Computer Science</h1>
-      <p>Enable JavaScript for the daily brief, practice sets and calculators. These readings are available directly.</p>
+      <p>Enable JavaScript for the daily briefs, practice sets and calculators. These readings are available directly.</p>
       <p class="sources"><a href="systems/" lang="zh-CN">计算机体系课程</a> <a href="kv-cache/">KV cache tutorial</a> <a href="https://mlc.ai/modern-gpu-programming-for-mlsys/">Modern GPU Programming for ML Systems</a>
       <a href="https://docs.vllm.ai/">vLLM</a><a href="https://docs.ray.io/en/latest/serve/llm/index.html">Ray Serve</a><a href="https://zero-to-sglang.datawhale.cc/eng/">SGLang textbook</a><a href="https://csapp.cs.cmu.edu/3e/labs.html">CS:APP labs</a></p>
     </noscript>
@@ -74,7 +76,7 @@
         <span class="course-action">View course</span><span aria-hidden="true">→</span>
       </a>
       <div class="heading">
-        <div><div class="kicker" id="dailyLabel">Training &amp; inference</div><h1 id="issueTitle">Inference Daily</h1></div>
+        <div><div class="kicker" id="dailyLabel">Model serving</div><h1 id="issueTitle">Inference Daily</h1></div>
         <label class="archive"><span class="visually-hidden">Issue date</span><select id="issueDate" disabled><option>Loading…</option></select></label>
       </div>
       <div id="report" aria-busy="true"></div>
@@ -91,7 +93,7 @@
         </div>
         <section id="unit-systems-course" class="systems-course" aria-label="Computer systems course in Chinese">
           <div>
-            <h2 lang="zh-CN"><a href="systems/">计算机体系课程</a></h2>
+            <h2 lang="zh-CN">计算机体系课程</h2>
             <p>From a Python function call to GPU clusters and LLM inference.</p>
           </div>
           <div class="sources">

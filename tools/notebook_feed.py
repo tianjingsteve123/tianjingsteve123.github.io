@@ -33,14 +33,14 @@ def entries(site):
             day = date.fromisoformat(page.parent.name)
             yield (*public_page(page, category, day), HOME + page.parent.relative_to(site).as_posix() + '/')
     cs = site / 'computer-science'
-    for stamp in json.loads((cs / 'issues.json').read_text())[:14]:
-        day = date.fromisoformat(stamp)
-        issue = json.loads((cs / f'daily/{day}.json').read_text())
-        if not issue.get('communities'):
-            continue
-        title = next((a['title'] for g in issue['communities'] for a in g['articles']), None)
-        if title:
-            yield day, 'Inference Daily', title, issue['lead'], HOME + f'computer-science/#daily/{day}'
+    for category, index, route in [('Inference Daily', 'issues.json', 'daily'),
+                                   ('Training Daily', 'training-issues.json', 'training')]:
+        for stamp in json.loads((cs / index).read_text())[:14]:
+            day = date.fromisoformat(stamp)
+            issue = json.loads((cs / f'{route}/{day}.json').read_text())
+            title = next((a['title'] for g in issue.get('communities', []) for a in g['articles']), None)
+            if title:
+                yield day, category, title, issue['lead'], HOME + f'computer-science/#{route}/{day}'
 
 
 def render_feed(site):

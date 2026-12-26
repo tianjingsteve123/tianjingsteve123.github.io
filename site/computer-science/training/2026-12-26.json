@@ -1,0 +1,89 @@
+{
+  "date": "2026-12-26",
+  "start": "2026-12-22 00:00",
+  "cutoff": "2026-12-26 12:18",
+  "lead": "Why would a job wait for eight GPUs when eight are free? Why would two identical policies incur a penalty? Five changes from December 22–26 explain how distributed training and reinforcement learning can go wrong.",
+  "communities": [
+    {
+      "project": "Ray",
+      "articles": [
+        {
+          "id": "ray-68819",
+          "status": "Merged · Scheduling",
+          "sourceDate": "2026-12-22",
+          "title": "Why eight free GPUs can still leave a job waiting",
+          "body": "Two workers need four GPUs each and must share a rack. Two racks have four free GPUs apiece. The cluster has enough GPUs in total, but neither rack can host the pair.",
+          "implication": "Ray’s V2 autoscaler now checks the whole group against a shared locality label when a job requests STRICT_PACK locality. In the regression test it plans to launch two nodes. If a job stalls, check capacity within each eligible rack before raising the cluster limit.",
+          "refs": [
+            ["Ray #68819", "https://github.com/ray-project/ray/pull/68819"],
+            ["Two-rack test", "https://github.com/ray-project/ray/blob/bad28bf6acd185987f5b32659c882c38cef3bb23/python/ray/autoscaler/v2/tests/test_gang_search.py#L723-L736"]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "PyTorch",
+      "articles": [
+        {
+          "id": "pytorch-209351",
+          "status": "Merged · Collectives",
+          "sourceDate": "2026-12-23",
+          "title": "Which ranks did the all-reduce actually sum?",
+          "body": "Each worker has a number called its rank. In PyTorch’s test, rank 0 first adds its value to rank 1’s, then to rank 2’s. With compile_on_one_rank enabled, the compiled operation could keep using the first group and return 11 twice. Switch the pairing below to see what each group should get.",
+          "rankValues": [1, 10, 100, 1000],
+          "implication": "PyTorch now reads the group when the graph runs. Changing the group size or backend triggers recompilation. Before timing a job, compare the sums and gradients from both pairings with the results from eager execution.",
+          "refs": [
+            ["PyTorch #209351", "https://github.com/pytorch/pytorch/pull/209351"],
+            ["Four-rank test", "https://github.com/pytorch/pytorch/blob/cd3ca8ebae2117cb0879edf227eba6ace9768153/test/distributed/tensor/test_compile_on_one_rank.py#L241-L288"]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "Megatron Core",
+      "articles": [
+        {
+          "id": "megatron-10968",
+          "status": "Merged · Sharding",
+          "sourceDate": "2026-12-24",
+          "title": "Two callbacks counted the same gradient twice",
+          "body": "A sharded layer needs both the weight gradient and the bias gradient before it can combine updates across workers. In Megatron’s experimental FSDP v2 code, adding a second callback could decrement a shared counter twice for one gradient. Reduction could start early or fail to run.",
+          "implication": "Megatron now counts each parameter once, then calls every registered callback in order. The new test checks that the local gradients accumulate from 2 to 4 over two backward passes. The author reported no second callback in the existing training path, so the risk concerns extensions that add one.",
+          "refs": [
+            ["Megatron-LM #10968", "https://github.com/NVIDIA/Megatron-LM/pull/10968"],
+            ["Gradient test", "https://github.com/NVIDIA/Megatron-LM/blob/4c887f62212468fe209b6dd8effc25992076f16b/tests/unit_tests/distributed/mfsdp_v2/test_gradient_accumulation.py#L569-L588"]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "verl",
+      "articles": [
+        {
+          "id": "verl-9526",
+          "status": "Merged · Rollouts",
+          "sourceDate": "2026-12-26",
+          "title": "Why a CUDA job tried to start an Ascend backend",
+          "body": "In reinforcement learning, rollout workers need fresh weights to sample responses from the updated policy. Two transfer engines registered under delta_sharded. The Ascend implementation could overwrite the CUDA one, causing a job to fail when it looked for torch.npu.",
+          "implication": "verl now selects NCCL for CUDA and HCCL when Ascend support is present, even if the Ray driver cannot see an NPU. The author reports 17 passing CPU tests. Transfer time across a cluster remains unmeasured.",
+          "refs": [
+            ["verl #9526", "https://github.com/verl-project/verl/pull/9526"],
+            ["Backend selection", "https://github.com/verl-project/verl/blob/a6a02b9fd8de2f979c54f261a84602fbd0bda6bc/verl/checkpoint_engine/delta_checkpoint_engine.py#L780-L789"]
+          ]
+        },
+        {
+          "id": "verl-9364",
+          "status": "Merged · Policy loss",
+          "sourceDate": "2026-12-25",
+          "title": "Why identical policies paid a KL penalty",
+          "body": "A KL penalty measures how far the training policy has moved from a reference. In the test, both assigned a token probability 0.40. The sampler kept 75% of the probability mass, so the actor used 0.40 ÷ 0.75 ≈ 0.5333 while the reference still used 0.40.",
+          "implication": "With Score Centering enabled, verl now uses the full vocabulary on both sides of the KL calculation. The example’s K3 penalty falls from 0.03768 to zero. The policy gradient still uses the sampler’s restricted set of tokens. The test leaves long-run convergence open.",
+          "refs": [
+            ["verl #9364", "https://github.com/verl-project/verl/pull/9364"],
+            ["Loss calculation", "https://github.com/verl-project/verl/blob/20c7fb1f870baa0aa6ad95bd427af27622519f8c/verl/workers/utils/losses.py#L72-L85"]
+          ]
+        }
+      ]
+    }
+  ]
+}
