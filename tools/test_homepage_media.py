@@ -23,6 +23,10 @@ class MediaTests(unittest.TestCase):
             expected = sha256((SITE / path).read_bytes()).hexdigest()[:12]
             self.assertIn(f'"{path}?v={expected}"', HOME)
 
+        card = "assets/og-card.jpg"
+        version = sha256((SITE / card).read_bytes()).hexdigest()[:12]
+        self.assertIn(f'property="og:image" content="https://tianjingsteve123.github.io/{card}?v={version}"', HOME)
+
     def test_section_media(self):
         self.assertRegex(HOME, r'<link id="portrait"[^>]*media="not all"')
         for section, lead in (("workspace", "rfd4"), ("research", "protein-design"),

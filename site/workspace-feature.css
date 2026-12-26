@@ -83,8 +83,6 @@
   }
   .intro h1 { font-size: clamp(40px, 4.4vw, 54px); letter-spacing: -.037em; }
   .intro h1 span { font-style: italic; }
-  .intro-name .role { margin: 6px 0 0; color: var(--muted); font: 14px/1.45 var(--sans); text-wrap: pretty; }
-  .intro-name .role span { display: inline-block; }
   .intro-copy .lead { max-width: min(61ch, 32em); font-size: clamp(18px, 1.45vw, 19px); line-height: 1.48; }
   .intro-copy .lead + .lead { margin-top: .55em; }
   .intro-copy .lead a {
@@ -170,7 +168,6 @@
 @media screen and (max-width: 600px) {
   main:has(.workspace-home) .intro { padding-block: 16px 12px; }
   .intro h1 { font-size: clamp(29px, 8.9vw, 40px); line-height: 1.06; }
-  .intro-name .role { font-size: 13px; line-height: 1.4; }
   .intro .portrait { aspect-ratio: 1.08; }
   .intro .portrait img, .portrait::before { width: 84%; }
   .contours { top: 7%; width: 124%; left: -16%; }
@@ -607,7 +604,6 @@
   .intro h1 { font-size: clamp(30px, 4.5vw, 38px); }
   .intro .intro-copy { grid-column: 1; }
   .intro-copy .lead { font-size: 17px; line-height: 1.3; }
-  .intro-name .role { font-size: 13px; line-height: 1.4; margin-top: 4px; }
   .intro .profile-links { margin-top: 0; }
   .intro .portrait { grid-row: 1 / 3; width: 100%; aspect-ratio: 1; align-self: center; }
   .intro .portrait img, .portrait::before { width: 85%; }
