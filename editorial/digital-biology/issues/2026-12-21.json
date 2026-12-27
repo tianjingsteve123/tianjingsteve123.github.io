@@ -1,11 +1,187 @@
 {
   "week": "2026-12-21",
   "coverage_from": "2026-12-17",
-  "through": "2026-12-24",
-  "dek": "This week in folding: a faster Boltz-2 run, a profiler that counted the same millisecond twice and a test that failed right at its tolerance. In antibody design, two ways of counting experimental hits put different methods first.",
-  "technology_dek": "This week in folding: a faster Boltz-2 run, a profiler that counted the same millisecond twice and a test that failed right at its tolerance. In antibody design, two ways of counting experimental hits put different methods first.",
+  "through": "2026-12-27",
+  "dek": "CoFold Arena’s two leading models disagree on 76 antibody structures at the acceptable DockQ threshold. We counted the split. Elsewhere, six missing residues explained a benchmark discrepancy, and a pressure conversion in OpenMM was off by a factor of 1,550.",
+  "technology_dek": "CoFold Arena’s two leading models disagree on 76 antibody structures at the acceptable DockQ threshold. We counted the split. Elsewhere, six missing residues explained a benchmark discrepancy, and a pressure conversion in OpenMM was off by a factor of 1,550.",
   "items": {
     "aidd": [
+      {
+        "source_id": "ofoldx-environment",
+        "publisher": "OTeam-AI4S",
+        "date": "2026-12-27",
+        "checked_on": "2026-12-27",
+        "evidence_type": "Source comparison · December 24 and 27 snapshots",
+        "title": "Which machine scored the fold?",
+        "summary": "OFoldX now records inference_backend in the prediction manifest and score_backend in the FoldBench report. The distinction matters when one process predicts on a GPU and another scores saved structures elsewhere. CUDA records include the GPU model and PyTorch’s CUDA build; inference also records cuDNN. We compared 5601fe8 with 51769eb. They share a December 2 author date but have different commit dates and files. The new fields can explain a mismatch between runs. They supply neither a speedup nor a new FoldBench score.",
+        "references": [
+          {
+            "label": "December 27 · manifest and report",
+            "url": "https://github.com/OTeam-AI4S/OFoldX/blob/51769eb71494d547312705df4852a3cee2323cf8/ofoldx/benchmarks/README.md#L101-L103"
+          },
+          {
+            "label": "Environment fields",
+            "url": "https://github.com/OTeam-AI4S/OFoldX/blob/51769eb71494d547312705df4852a3cee2323cf8/ofoldx/runners/environment.py#L33-L51"
+          },
+          {
+            "label": "Scoring process",
+            "url": "https://github.com/OTeam-AI4S/OFoldX/blob/51769eb71494d547312705df4852a3cee2323cf8/ofoldx/benchmarks/foldbench/suite.py#L575-L582"
+          },
+          {
+            "label": "December 24 snapshot",
+            "url": "https://github.com/OTeam-AI4S/OFoldX/blob/5601fe825012900996ded73b3cdc94adb1202e3b/ofoldx/benchmarks/README.md#L98-L104"
+          }
+        ]
+      },
+      {
+        "source_id": "openmm-psi",
+        "publisher": "OpenMM contributors",
+        "date": "2026-12-26",
+        "checked_on": "2026-12-27",
+        "evidence_type": "Merged unit conversion fix · local reproduction on an older build",
+        "title": "The pressure was 0.000654 bar. The input said 14.7 psi.",
+        "summary": "OpenMM’s Python unit code combined inches and metres in the wrong direction and lost the exponent on square inches. On our local 8.1.1.dev-54c1306 build, 14.7 times the named psi unit gave 0.000653856 bar. Writing the same quantity as pounds-force per square inch gave 1.013479 bar. Commit 4cdcf2b fixes that conversion on master. The contributor tested the patched Python code over 8.6.1 and reports 6,894.41 Pa per psi, close to NIST’s 6,894.757. We checked the old conversion, not the patched build or a trajectory. Audit the pressure actually passed to the barostat before interpreting an old run.",
+        "references": [
+          {
+            "label": "Unit conversion patch and test",
+            "url": "https://github.com/openmm/openmm/commit/4cdcf2b8ed3ca9471a14c1c8c1d08359dc091bab"
+          },
+          {
+            "label": "Original report",
+            "url": "https://github.com/openmm/openmm/issues/5691"
+          },
+          {
+            "label": "Test scope and prefix caveat",
+            "url": "https://github.com/openmm/openmm/pull/5692"
+          },
+          {
+            "label": "NIST conversion table",
+            "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8"
+          }
+        ]
+      },
+      {
+        "source_id": "colabfold-output",
+        "publisher": "ColabFold-CUDA contributors",
+        "date": "2026-12-26",
+        "checked_on": "2026-12-27",
+        "evidence_type": "Maintainer fault-injection test on H100",
+        "title": "A truncated file could still look like a successful job",
+        "summary": "A buffered write can fail only when the program closes the file. ColabFold-CUDA previously returned success even when a full disk cut short a structure or its confidence record. Revision 174ba4b checks the close operation and identifies the failed output. The maintainers report unchanged bytes on ordinary jobs and a failure on the full-disk test. For a benchmark, count jobs that finished, predictions that can be read and predictions that pass the metric separately.",
+        "references": [
+          {
+            "label": "Close checks · 174ba4b",
+            "url": "https://github.com/sokrypton/colabfold-cuda/commit/174ba4ba5015aace43d21d6bf541890fe13606e7"
+          }
+        ]
+      },
+      {
+        "source_id": "arena-paired-audit",
+        "publisher": "CoFold Arena · independent score analysis",
+        "date": "2026-12-25",
+        "checked_on": "2026-12-27",
+        "evidence_type": "Public scores re-counted by structure · no new inference",
+        "title": "The Fab and VHH results point in different directions",
+        "summary": "Of 277 structures with scores for both models, 192 were Fabs and 85 were VHHs. At DockQ ≥ 0.23, OFold-High passed five more Fabs than OpenDDE-v2 (105 vs 100), but nine fewer VHHs (36 vs 45). We resampled paired structures 10,000 times. For the full panel, the mean difference of +0.0095 had a 95% percentile interval of −0.0350 to +0.0540. That interval describes target selection, not variation across seeds. The next check is the same comparison on a later, non-overlapping set, keeping the two formats separate.",
+        "references": [
+          {
+            "label": "Arena protocol",
+            "url": "https://cofoldarena.ai/methodology.html"
+          },
+          {
+            "label": "Public scores · December 25 build",
+            "url": "https://cofoldarena.ai/assets/index-Bl9GGyrU.js"
+          },
+          {
+            "label": "Live results",
+            "url": "https://cofoldarena.ai/"
+          }
+        ]
+      },
+      {
+        "source_id": "pylabrobot-identifiers",
+        "publisher": "PyLabRobot contributors",
+        "date": "2026-12-25",
+        "checked_on": "2026-12-27",
+        "evidence_type": "Driver change · contributor hardware check and mock serial tests",
+        "title": "When three characters belong to the scanner",
+        "summary": "A Zebra reader can prepend a three-character AIM identifier to a sample label. PyLabRobot can now put the barcode type in a separate field and return the payload on its own. Parsing stays off by default because a real identifier can begin with the same characters. The contributor reports testing five code types on a DS2208 under macOS. The unit tests use a simulated serial port. Neither result shows how often a workcell associates a scan with the correct sample after a retry.",
+        "references": [
+          {
+            "label": "Driver and tests · d176232",
+            "url": "https://github.com/PyLabRobot/pylabrobot/commit/d17623222b13e44484bda24b2a2cac8581fb6c35"
+          },
+          {
+            "label": "Hardware and format coverage",
+            "url": "https://github.com/PyLabRobot/pylabrobot/pull/1782"
+          }
+        ]
+      },
+      {
+        "source_id": "opentrons-qc-review",
+        "publisher": "Opentrons",
+        "date": "2026-12-25",
+        "checked_on": "2026-12-27",
+        "evidence_type": "Draft hardware-testing revision · no physical validation",
+        "title": "A saved QC report can describe a failed instrument",
+        "summary": "An update to the October draft for Flex pipette diagnostics reuses a communication session during device scans and checks identity after firmware changes. In combined mode a failed current or speed check stops further diagnostics. The software saves the report before it flags the failure, so counting files would overstate completed tests. The author reports mocked data I/O, no physical test for this review and no repeat of the legacy CSV audit. The draft is outside stable v10.2.0. Valid runs per shift, operator time and cost remain unknown.",
+        "references": [
+          {
+            "label": "Draft revision · b214998",
+            "url": "https://github.com/Opentrons/opentrons/commit/b2149983c8a42d5d55f8aa6c1212f9a633232195"
+          },
+          {
+            "label": "Test limits · PR 22602",
+            "url": "https://github.com/Opentrons/opentrons/pull/22602"
+          }
+        ]
+      },
+      {
+        "source_id": "openfold3-query",
+        "publisher": "ColabFold-CUDA contributors",
+        "date": "2026-12-24",
+        "checked_on": "2026-12-27",
+        "evidence_type": "Corrected developer comparison · independent count from PDB 5CAJ",
+        "title": "The two programs folded different numbers of residues",
+        "summary": "An OpenFold3 preview-2 comparison built one query from ATOM records alone. We counted 255 distinct Cα positions in chain A of 5CAJ that way, plus six selenomethionines filed under HETATM. With all 261 residues and the deposited chain as a template, the authors report Cα RMSD ranges of 0.27–0.60 Å for ten JAX samples and 0.25–0.58 Å for the CUDA port. They also matched the randomized conformers before comparing intermediate tensors. Revision ded70e9 corrects the report. A self-template check tests implementation agreement, not blind prediction accuracy.",
+        "references": [
+          {
+            "label": "Correction · PR 240",
+            "url": "https://github.com/sokrypton/colabfold-cuda/pull/240"
+          },
+          {
+            "label": "Original port · PR 237",
+            "url": "https://github.com/sokrypton/colabfold-cuda/pull/237"
+          },
+          {
+            "label": "Revised analysis",
+            "url": "https://github.com/sokrypton/colabfold-cuda/commit/ded70e9045a17930b0a4d46acb839d15021b1e54"
+          },
+          {
+            "label": "PDB 5CAJ records",
+            "url": "https://files.rcsb.org/download/5CAJ.pdb"
+          }
+        ]
+      },
+      {
+        "source_id": "bioir-sm107",
+        "publisher": "NVIDIA BioNeMo Inference Runtime",
+        "date": "2026-12-23",
+        "checked_on": "2026-12-27",
+        "evidence_type": "Backfill · developer kernel timings, not model latency",
+        "title": "What 634 microseconds buys in OpenDDE v2",
+        "summary": "NVIDIA added eight BF16 configurations for 512-channel operations on SM107 after the v0.3.0 release. For the K3 part of a triangular update, the developers report 634 μs at N = 1,024 and 1,412 μs at N = 1,536. These measurements cover one kernel at two input sizes. They cannot tell us how long a complete prediction takes. A useful follow-up would time the same requests before and after f9c13ab, including data preparation and sampling, with the same precision and checks on the returned structures.",
+        "references": [
+          {
+            "label": "SM107 tuning · f9c13ab",
+            "url": "https://github.com/NVIDIA-BioNeMo/bionemo-inference-runtime/commit/f9c13ab2f584ce6a1314c759042d934226c403cd"
+          },
+          {
+            "label": "Earlier release · v0.3.0",
+            "url": "https://github.com/NVIDIA-BioNeMo/bionemo-inference-runtime/releases/tag/v0.3.0"
+          }
+        ]
+      },
       {
         "source_id": "colabfold-profile",
         "publisher": "ColabFold-CUDA contributors",
@@ -29,10 +205,10 @@
         "source_id": "ef2-test",
         "publisher": "ColabFold-CUDA · ESMFold2 port",
         "date": "2026-12-24",
-        "checked_on": "2026-12-24",
+        "checked_on": "2026-12-27",
         "evidence_type": "Source audit and independent arithmetic replay",
         "title": "An exact 0.0100 change failed 13 of 16 checks",
-        "summary": "The new regression test rejects a nonnumeric pTM value and allows an absolute change of at most 0.01. For 5caj, subtracting 0.9490 from 0.9590 in binary floating point gives 0.010000000000000009. We checked both signs of a change around each of the eight published baselines. All 16 comparisons passed at 0.0099 and none passed at 0.0101. At exactly 0.0100, just three passed. Comparing the printed decimals exactly admitted all 16 ties. This arithmetic check reproduces the reviewer’s finding without running a model. The same float comparison remained in f9e9868.",
+        "summary": "Subtract 0.9490 from 0.9590 in binary floating point and the difference is 0.010000000000000009. We tested increases and decreases around eight published pTM baselines. With the old comparison, all 16 passed at 0.0099, just three passed at 0.0100 and none passed at 0.0101. Later on December 24, revision 28399fc started rounding differences to four decimal places. Replaying that arithmetic admitted all 16 ties without admitting any case at 0.0101. No GPU inference was involved.",
         "references": [
           {
             "label": "Test change · 3648d51",
@@ -49,6 +225,10 @@
           {
             "label": "Later source · f9e9868",
             "url": "https://github.com/sokrypton/colabfold-cuda/blob/f9e9868a6c211ab871e7e7f7dc689b147d0b81bf/ef2/gate.py"
+          },
+          {
+            "label": "Later fix and CPU tests",
+            "url": "https://github.com/sokrypton/colabfold-cuda/commit/28399fcdb4156415d349a844dea5f1bc0164ae39"
           }
         ]
       },
@@ -114,6 +294,37 @@
           {
             "label": "Reference checks · December 23",
             "url": "https://github.com/sokrypton/colabfold-cuda/commit/1b80ef2e7eef1aaccb1ea399974fa2f8b5c10ad0"
+          }
+        ]
+      },
+      {
+        "source_id": "boltz-msa",
+        "publisher": "ColabFold-CUDA contributors",
+        "date": "2026-12-23",
+        "checked_on": "2026-12-24",
+        "evidence_type": "Maintainer benchmark on an L40S",
+        "title": "How much time does one fused kernel save in Boltz-2?",
+        "summary": "On an L40S, the ColabFold-CUDA team cut a 400-token fold from 4,647 to 4,378 ms (1.06×). At 1,000 tokens the saving grew to 678 ms, yet the speedup fell to 1.03×. The longer run started at 20,905 ms, so the larger saving made a smaller dent in total time. The multiple sequence alignment block had been launching normalization, two matrix products and a gated activation separately. Revision f02dd10 lets its 64-channel transition use one kernel. The timings cover the whole fold. To tell which costs fell, compare launch gaps and memory traffic with the same inputs and sampling budget.",
+        "references": [
+          {
+            "date": "2026-12-23",
+            "label": "Boltz-2 timings · PR 128",
+            "url": "https://github.com/sokrypton/colabfold-cuda/pull/128"
+          },
+          {
+            "date": "2026-12-23",
+            "label": "64-channel dispatch",
+            "url": "https://github.com/sokrypton/colabfold-cuda/commit/f02dd10e7d1ea645b6a6637db4668ea4dde3dac6"
+          },
+          {
+            "date": "2026-12-23",
+            "label": "B200 precision study",
+            "url": "https://github.com/sokrypton/colabfold-cuda/pull/130"
+          },
+          {
+            "date": "2026-12-24",
+            "label": "Profiler correction",
+            "url": "https://github.com/sokrypton/colabfold-cuda/commit/10073d128f74401bfafdc3f3c264ba183d2ac746"
           }
         ]
       },
@@ -511,40 +722,19 @@
   },
   "highlights": {
     "aidd": {
-      "title": "How much time does one fused kernel save in Boltz-2?",
-      "homepage_ratios": {
-        "caption": "Boltz-2 · L40S · separate time ÷ fused time",
-        "series": [
-          "Fused",
-          "Separate"
-        ],
-        "rows": {
-          "boltz-msa-400": "400 tokens",
-          "boltz-msa-1000": "1,000 tokens"
-        }
-      },
-      "summary": "On an L40S, the ColabFold-CUDA team cut a 400-token fold from 4,647 to 4,378 ms (1.06×). At 1,000 tokens the saving grew to 678 ms, yet the speedup fell to 1.03×. The longer run started at 20,905 ms, so the larger saving made a smaller dent in total time.",
-      "takeaway": "The multiple sequence alignment block had been launching normalization, two matrix products and a gated activation separately. Revision f02dd10 lets its 64-channel transition use one kernel. The timings cover the whole fold. To tell which costs fell, compare launch gaps and memory traffic with the same inputs and sampling budget.",
+      "title": "A higher mean DockQ, but four fewer structures over the line",
+      "summary": "On CoFold Arena’s December 25 panel, OFold-High averaged 0.396 and OpenDDE-v2 averaged 0.387. At DockQ ≥ 0.23, the order reversed: 141 of 277 structures for OFold-High and 145 for OpenDDE-v2. The four-case difference hides 76 disagreements. Only OFold-High cleared the threshold on 36 structures; only OpenDDE-v2 cleared it on 40.",
+      "takeaway": "A score of 0.79 and a score of 0.24 both count as one acceptable prediction. Raise the threshold to 0.49 and the counts switch to 124 versus 120. These are top-ranked structure predictions on the same targets, not binding measurements. The training cutoffs differ, and the data do not establish a general winner.",
       "references": [
         {
-          "date": "2026-12-23",
-          "label": "Boltz-2 timings · PR 128",
-          "url": "https://github.com/sokrypton/colabfold-cuda/pull/128"
+          "date": "2026-12-25",
+          "label": "Arena · panel snapshot",
+          "url": "https://cofoldarena.ai/"
         },
         {
-          "date": "2026-12-23",
-          "label": "64-channel dispatch",
-          "url": "https://github.com/sokrypton/colabfold-cuda/commit/f02dd10e7d1ea645b6a6637db4668ea4dde3dac6"
-        },
-        {
-          "date": "2026-12-23",
-          "label": "B200 precision study",
-          "url": "https://github.com/sokrypton/colabfold-cuda/pull/130"
-        },
-        {
-          "date": "2026-12-24",
-          "label": "Profiler correction",
-          "url": "https://github.com/sokrypton/colabfold-cuda/commit/10073d128f74401bfafdc3f3c264ba183d2ac746"
+          "date": "2026-12-25",
+          "label": "Scoring protocol used for the panel",
+          "url": "https://cofoldarena.ai/methodology.html"
         }
       ]
     }
@@ -585,8 +775,82 @@
       ]
     }
   ],
-  "checked_on": "2026-12-24",
+  "checked_on": "2026-12-27",
   "technical_metrics": [
+    {
+      "id": "arena-dec25-paired",
+      "title": "Where the 277 predictions agree and disagree",
+      "unit": "structures",
+      "kind": "bars",
+      "series": [
+        {
+          "label": "Both ≥ 0.23",
+          "value": 105
+        },
+        {
+          "label": "OFold-High only",
+          "value": 36
+        },
+        {
+          "label": "OpenDDE-v2 only",
+          "value": 40
+        },
+        {
+          "label": "Neither",
+          "value": 96
+        }
+      ],
+      "max_value": 277,
+      "conditions": "CoFold Arena, Dec 25 Unseen panel, July 1, 2025 to Dec 25, 2026. Fab and VHH, MSA on, one seed, ten trunk passes, confidence-ranked top one of five samples. All 277 pairs have two finite DockQ scores. The four groups are disjoint.",
+      "evidence": "Recount of the published MSA scores by structure and antibody ID. Data build index-Bl9GGyrU.js, keys ofold_high and opendde2. Paired 95% interval for the mean difference: 10,000 draws of 277 rows in source order with replacement, NumPy 1.26.4 default_rng(20261225). No new inference or experimental assays.",
+      "url": "https://cofoldarena.ai/",
+      "source_date": "2026-12-25",
+      "checked_on": "2026-12-27"
+    },
+    {
+      "id": "openfold3-residues",
+      "title": "What the OpenFold3 input parser left out",
+      "unit": "Cα positions",
+      "kind": "bars",
+      "series": [
+        {
+          "label": "ATOM only",
+          "value": 255
+        },
+        {
+          "label": "ATOM plus MSE",
+          "value": 261
+        }
+      ],
+      "max_value": 261,
+      "conditions": "PDB 5CAJ, chain A. Count each residue position and insertion code once. The second count includes the six MSE residues recorded as HETATM. The two bars overlap.",
+      "evidence": "Independent file count for the self-template discrepancy documented in ColabFold-CUDA ded70e9. The denominator is 261 observed positions, not a number of predictions.",
+      "url": "https://github.com/sokrypton/colabfold-cuda/pull/240",
+      "source_date": "2026-12-24",
+      "checked_on": "2026-12-27"
+    },
+    {
+      "id": "ef2-printed-ties",
+      "title": "At exactly 0.0100, 13 rejected comparisons change verdict",
+      "unit": "accepted ties",
+      "kind": "bars",
+      "series": [
+        {
+          "label": "Float difference",
+          "value": 3
+        },
+        {
+          "label": "Four decimals",
+          "value": 16
+        }
+      ],
+      "max_value": 16,
+      "conditions": "ESMFold2 pTM regression check in ColabFold-CUDA. Eight reference values at 28399fc, each shifted up and down by 0.0100 in decimal, then read as floats. Same 16 cases in each bar.",
+      "evidence": "Local arithmetic replay of the old and new comparison rules. Both accepted 16/16 at 0.0099 and 0/16 at 0.0101. The chart measures decisions at the boundary, not prediction quality.",
+      "url": "https://github.com/sokrypton/colabfold-cuda/commit/28399fcdb4156415d349a844dea5f1bc0164ae39",
+      "source_date": "2026-12-24",
+      "checked_on": "2026-12-27"
+    },
     {
       "id": "boltz-msa-400",
       "title": "Boltz-2 at 400 tokens: 1.06× speedup",
@@ -810,5 +1074,5 @@
       "checked_on": "2026-12-22"
     }
   ],
-  "checked_at": "2026-12-24T10:16:56Z"
+  "checked_at": "2026-12-27T02:08:55Z"
 }
