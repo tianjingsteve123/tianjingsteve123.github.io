@@ -1,0 +1,162 @@
+{
+  "date": "2026-12-27",
+  "start": "2026-12-26 12:18",
+  "cutoff": "2026-12-27 20:21",
+  "lead": "Can you trust a checkpoint that loads without an error? In a PyTorch test, two workers restored values nobody had saved. A Ray Tune user found a different mismatch between a trial’s score and the model on disk. Both are worth checking before you restart a long run.",
+  "communities": [
+    {
+      "project": "Ray",
+      "articles": [
+        {
+          "id": "ray-69443",
+          "status": "Open proposal · Ray Tune",
+          "sourceDate": "2026-12-27",
+          "title": "The score came from step 11. The checkpoint held step 13.",
+          "body": "In a Ray Tune nightly run, population-based training and the regular save routine registered the same checkpoint twice. When Tune dropped one entry, it could delete the directory that the other still needed. Raising the retention limit from three to four still left missing directories.",
+          "implication": "The proposed fix skips a second registration when the two saves share a checkpoint ID. The author reports that both retention settings passed on a patched copy of Ray 2.61.0. Before promoting a trial, compare the step saved inside the checkpoint with the step that earned its score.",
+          "refs": [
+            ["Ray #69443", "https://github.com/ray-project/ray/pull/69443"],
+            ["Nightly run", "https://github.com/ray-project/ray/issues/69440"],
+            ["Retention test", "https://github.com/ray-project/ray/blob/4856f09c8d00d8124eb9e4edf0d753de2f8c324b/python/ray/train/tests/test_checkpoint_manager.py#L68-L102"]
+          ]
+        },
+        {
+          "id": "ray-69444",
+          "status": "Open report · Ray Train",
+          "sourceDate": "2026-12-27",
+          "title": "A three-second connection reset stopped a job with two live workers",
+          "body": "A Ray Train user interrupted one worker’s connection on a single Linux host running Ray 2.61.0. Both CPU workers stayed alive. All five runs with a one-second reset finished. All three with a three-second reset failed when a health check returned an error.",
+          "implication": "Ray disables retries by default. With max_failures set to 1, a separate run finished after Ray restarted the whole worker group. That can mean repeating every step since the last checkpoint. These few trials tell us little about failure rates on a GPU cluster.",
+          "refs": [
+            ["Ray #69444", "https://github.com/ray-project/ray/issues/69444"],
+            ["Health check", "https://github.com/ray-project/ray/blob/57eb4449db0fd947ffd304817e4e063bcf7adeb3/python/ray/train/v2/_internal/execution/worker_group/worker_group.py#L846-L884"],
+            ["Retry policy", "https://github.com/ray-project/ray/blob/57eb4449db0fd947ffd304817e4e063bcf7adeb3/python/ray/train/v2/api/config.py#L362-L371"]
+          ]
+        },
+        {
+          "id": "ray-69422",
+          "status": "Open proposal · RLlib",
+          "sourceDate": "2026-12-26",
+          "title": "A shuffled sample could keep another step’s metadata",
+          "body": "In the proposed eight-row test, shuffling with seed 7 puts row 2 first. Its metadata should also say 2. RLlib rearranged the samples but wrote the shuffled list of environment details to a temporary dictionary. The first sample could still carry row 0’s details.",
+          "implication": "The patch applies one permutation to every column, including the metadata. It replaces one column at a time so RLlib can release each original column sooner. The test checks row alignment and read-only inputs. Peak memory during training remains unmeasured.",
+          "refs": [
+            ["Ray #69422", "https://github.com/ray-project/ray/pull/69422"],
+            ["Eight-row test", "https://github.com/ray-project/ray/blob/86e082db35862592d215063381ef8f3750671770/python/ray/rllib/policy/tests/test_sample_batch.py#L392-L419"],
+            ["Shuffle logic", "https://github.com/ray-project/ray/blob/86e082db35862592d215063381ef8f3750671770/python/ray/rllib/policy/sample_batch.py#L477-L492"]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "PyTorch",
+      "articles": [
+        {
+          "id": "pytorch-211247",
+          "sourceDate": "2026-12-27",
+          "status": "Open report · Checkpoints",
+          "title": "PyTorch restored a pair of values that neither save contained",
+          "body": "A PyTorch 2.16.0 user saved (71, 72) with a shared index and then (81, 82) with one index per rank in the same directory. Both writes succeeded with overwrite=False. Both CPU ranks read back (81, 81) in the Gloo test. Keeping the index format unchanged blocked the second write as expected.",
+          "implication": "The writer checks only for the selected index format. Both formats reuse shard filenames, and the loader reads the old shared index first. Use a fresh directory for each checkpoint and check restored values on every rank. Per-rank saving is experimental.",
+          "refs": [
+            ["Two-rank reproducer", "https://github.com/pytorch/pytorch/issues/211247"],
+            ["PyTorch 2.16 writer", "https://github.com/pytorch/pytorch/blob/27e20e8715c941909a0fabc8d9efb408936a04b1/torch/distributed/checkpoint/filesystem.py#L648-L670"],
+            ["Load order", "https://github.com/pytorch/pytorch/blob/27e20e8715c941909a0fabc8d9efb408936a04b1/torch/distributed/checkpoint/state_dict_loader.py#L230-L248"],
+            ["Mode limits", "https://github.com/pytorch/pytorch/blob/27e20e8715c941909a0fabc8d9efb408936a04b1/torch/distributed/checkpoint/state_dict_saver.py#L148-L154"]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "Megatron Core",
+      "articles": [
+        {
+          "id": "megatron-10874",
+          "status": "Merged into dev · Optimizer offload",
+          "sourceDate": "2026-12-27",
+          "title": "Why Adam’s smallest values need a separate scale",
+          "body": "Adam keeps a running average of squared gradients. Transformer Engine’s FusedAdam can store tiny averages in FP16 by keeping a separate FP32 scale. Moving the averages to CPU memory in chunks could leave their scales on the GPU, causing a device mismatch when saving a checkpoint.",
+          "implication": "Megatron’s dev branch now moves each scale with its tensor. After two steps with gradients scaled by 10⁻⁷, the test checks that each tensor’s largest recovered second moment lies between zero and 5 × 10⁻⁸. Even the smallest positive FP16 value is larger. This change has yet to ship in a release.",
+          "refs": [
+            ["Megatron-LM #10874", "https://github.com/NVIDIA/Megatron-LM/pull/10874"],
+            ["Scale transfer", "https://github.com/NVIDIA/Megatron-LM/blob/06bf991435d9e5e3f6a4eb2249df3d00f5eee9a6/megatron/core/optimizer/cpu_offloading/chunked_optimizer_state_offload.py#L486-L501"],
+            ["Small-gradient test", "https://github.com/NVIDIA/Megatron-LM/blob/06bf991435d9e5e3f6a4eb2249df3d00f5eee9a6/tests/unit_tests/test_optimizer_state_offloading.py#L1781-L1803"]
+          ]
+        },
+        {
+          "id": "megatron-11041",
+          "status": "Open draft · Bias gradients",
+          "sourceDate": "2026-12-27",
+          "title": "The first loss matched, but every trainable bias stayed frozen",
+          "body": "A contributor fine-tuned only the query, key and value biases of a small GPT model on synthetic data. In FP32 on four RTX 4080 SUPER vGPUs, all 1,024 first-step token losses matched the reference. The backward pass for frozen weights dropped the bias gradients, leaving the gradient norm at zero for five steps.",
+          "implication": "The draft computes the bias gradient before rounding the incoming derivatives. The author reports that the patched run matched the reference step by step. When fine-tuning a few parameters, check which ones actually changed after the first update. These short runs leave convergence open.",
+          "refs": [
+            ["Megatron-LM #11041", "https://github.com/NVIDIA/Megatron-LM/pull/11041"],
+            ["Proposed fix", "https://github.com/NVIDIA/Megatron-LM/blob/c2abb741bf80ffeb6aed9d6c45f28eb658ca4427/megatron/core/tensor_parallel/layers.py#L575-L596"],
+            ["BF16 regression test", "https://github.com/NVIDIA/Megatron-LM/blob/c2abb741bf80ffeb6aed9d6c45f28eb658ca4427/tests/unit_tests/tensor_parallel/test_layers.py#L335-L351"]
+          ],
+          "chart": {
+            "label": "QKV bias values that changed in five steps",
+            "unit": "biases",
+            "rows": [
+              [
+                "Unpatched",
+                0
+              ],
+              [
+                "Reference",
+                1536
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "project": "verl",
+      "articles": [
+        {
+          "id": "verl-9541",
+          "sourceDate": "2026-12-26",
+          "status": "Merged into main · Weight sync",
+          "title": "A returning worker can reuse its map of the model",
+          "body": "A rollout worker tells the trainer which slices of the model it owns. In verl’s CPU test, the worker sends that map once. After disconnecting and rejoining, it sends a fingerprint of the map. Changing the slice triggers one fresh copy.",
+          "implication": "The trainer caches each map by its contents. This saves a metadata transfer on reconnect. A failed weight transfer still stops the step. A companion change lets only the server on node rank 0 forward an update command. Its mock test leaves actual delivery to each backend.",
+          "refs": [
+            ["verl #9541", "https://github.com/verl-project/verl/pull/9541"],
+            ["Reconnect test", "https://github.com/verl-project/verl/blob/28db72ac30527015500e9e2d723fae4e07295d82/tests/checkpoint_engine/test_sharded_p2p_layout_on_cpu.py#L924-L940"],
+            ["Failure handling", "https://github.com/verl-project/verl/blob/28db72ac30527015500e9e2d723fae4e07295d82/docs/advance/sharded_p2p_weight_sync.md#L70-L74"],
+            ["verl #9545", "https://github.com/verl-project/verl/pull/9545"],
+            ["Mock server test", "https://github.com/verl-project/verl/blob/8cbf2fe24c5eaf359170a88ca4c6ef715411b9d3/tests/workers/rollout/test_rollout_http_server_base_on_cpu.py#L92-L108"]
+          ]
+        },
+        {
+          "id": "verl-9551",
+          "sourceDate": "2026-12-27",
+          "status": "Open proposal · GRPO Pass@k",
+          "title": "Can a rejected answer win with a score of 999?",
+          "body": "A proposed GRPO Pass@k test gives three answers scores of 1, 0 and 999. The trainer has masked every token in the last answer. Excluding it leaves the first answer ahead by 1, so it earns an advantage of 1 when normalization is off.",
+          "implication": "If filtering leaves only one usable answer out of two, the patch gives it zero advantage because it has no runner-up. Asking for just one sample still raises an error. The CPU test checks these rules. Their effect on training stability remains open.",
+          "refs": [
+            ["verl #9551", "https://github.com/verl-project/verl/pull/9551"],
+            ["Proposed test", "https://github.com/verl-project/verl/blob/c8ebac277f98f61e7e00c597e30d17009d69969b/tests/trainer/ppo/test_core_algos_on_cpu.py#L384-L444"],
+            ["Proposed estimator", "https://github.com/verl-project/verl/blob/c8ebac277f98f61e7e00c597e30d17009d69969b/verl/trainer/ppo/core_algos.py#L530-L566"]
+          ]
+        },
+        {
+          "id": "verl-9256",
+          "sourceDate": "2026-12-25",
+          "status": "Backfill · Merged into main",
+          "title": "How GLM rollout workers could keep an old weight",
+          "body": "For some GLM models, Megatron stores key and value projections separately. The rollout model combines them. Exporting changes one tensor at a time could miss the combined weight, so a worker could sample new responses with stale parameters.",
+          "implication": "The December 25 fix converts both inputs together and sends only the changed elements. A CPU test changes each input separately, then both, then neither, and finally restores one original value. After each round it compares the rollout weight with a full conversion.",
+          "refs": [
+            ["verl #9256", "https://github.com/verl-project/verl/pull/9256"],
+            ["Five-round test", "https://github.com/verl-project/verl/blob/10ad34e263a8c442388cd9bef0ff369e817e2873/tests/checkpoint_engine/test_glm_fused_export_on_cpu.py#L198-L239"],
+            ["Export logic", "https://github.com/verl-project/verl/blob/10ad34e263a8c442388cd9bef0ff369e817e2873/verl/workers/engine/megatron/utils/delta_export.py"]
+          ]
+        }
+      ]
+    }
+  ]
+}
