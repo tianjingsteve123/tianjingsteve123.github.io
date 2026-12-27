@@ -1,10 +1,32 @@
 {
   "date": "2026-12-21",
   "coverage_from": "2026-12-21",
-  "through": "2026-12-26",
-  "summary": "What counts as a response? In a Japanese transplant study, physicians assessed disease activity and patients scored their symptoms. In the same trial, the two measures tell different stories.",
+  "through": "2026-12-27",
+  "summary": "A hair count needs a control group. Sales forecasts need the terms for each territory. Here is what changes when we make those comparisons.",
   "items": {
     "pipeline": [
+      {
+        "source_id": "kintor-kx826-nda",
+        "publisher": "Kintor Pharmaceutical",
+        "date": "2026-12-27",
+        "evidence_type": "Application accepted for review in China",
+        "title": "What an extra 10.65 hairs per square centimeter means",
+        "summary": "China’s drug evaluation center accepted Kintor’s filing for topical KX-826 1.0% on December 24. Approval is pending. The drug blocks androgen signaling at the receptor. Across 26 centers, 666 men with androgenetic alopecia enrolled in the randomized phase 3 stage. At 24 weeks, non-vellus hair counts in the target area rose by 15.33 hairs/cm² with 1.0% twice daily and 4.68 with vehicle alone. The difference was 10.65 hairs/cm² (P < 0.0001). The 0.5% arm gained 14.46 hairs/cm². The sponsor gave no direct statistical comparison of the two doses, confidence intervals or analyzed counts per arm. The registry planned 222 per arm. How noticeable the change was to patients remains unclear.",
+        "references": [
+          {
+            "label": "Kintor · December 27 filing status (PDF)",
+            "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1227/2026122700029.pdf"
+          },
+          {
+            "label": "Kintor · March 18 phase 3 results (PDF)",
+            "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0318/2026031801532.pdf"
+          },
+          {
+            "label": "NCT06622824 · planned allocation by stage",
+            "url": "https://clinicaltrials.gov/api/v2/studies/NCT06622824"
+          }
+        ]
+      },
       {
         "source_id": "axatilimab-jp",
         "publisher": "Incyte Japan",
@@ -215,6 +237,24 @@
       }
     ],
     "investment": [
+      {
+        "source_id": "simcere-regional-economics",
+        "publisher": "Simcere Pharmaceutical Group",
+        "date": "2026-12-27",
+        "evidence_type": "Illustrative calculation from disclosed terms",
+        "title": "How much of a mainland sale remains after promotion fees?",
+        "summary": "For every CNY 100 of mainland net sales, the disclosed range implies that InventisBio would retain more than CNY 30 and at most CNY 40 after paying Jiangsu Simcere’s promotion fee. This calculation excludes other costs and payments. The parties gave no sales thresholds for each tier. In Hong Kong, Macao and Taiwan, InventisBio receives a royalty instead. A single sales forecast for all four markets would obscure who earns what.",
+        "references": [
+          {
+            "label": "Simcere · mainland promotion fee, page 5 (PDF)",
+            "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1227/2026122700008_c.pdf"
+          },
+          {
+            "label": "Simcere · regional royalty terms (PDF)",
+            "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1227/2026122700007.pdf"
+          }
+        ]
+      },
       {
         "source_id": "eps-autophagy",
         "publisher": "EPS Creative Health Technology",

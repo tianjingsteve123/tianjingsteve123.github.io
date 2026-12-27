@@ -1,0 +1,673 @@
+{
+  "date": "2026-12-27",
+  "cutoff": "2026-12-27T20:38:11+08:00",
+  "editorial_version": 2,
+  "headline": "Who pays whom after a psoriasis drug launches?",
+  "summary": "Simcere agreed to pay InventisBio CNY 300 million upfront across two territories. After launch, Simcere would collect a promotion fee in mainland China and pay royalties in Hong Kong, Macao and Taiwan. A trial against an existing oral treatment could show whether patients have a reason to switch.",
+  "coverage_note": "We checked public disclosures from December 26 at 16:50 to December 27 at 20:38 Shanghai time and looked back another 48 hours. Simcere disclosed its agreements today. Nine earlier announcements retain their original dates. Older additions include Imugene on December 23, FRONTEO and Genedata on December 17 and Surzen on December 11. Surzen is the sole venture round. We checked six media outlets and ten investors. Endpoints, Fierce Biotech and ARCH restricted access. Some filings and private rounds remain unverified. No tracked investor was confirmed in this issue. Coverage is selective.",
+  "cases": [
+    {
+      "id": "simcere-inventisbio-d2570",
+      "parties": "Simcere × InventisBio",
+      "event_date": "2026-12-27",
+      "transaction_type": "bd",
+      "status": "Two agreements signed on December 25",
+      "amount": "CNY 250M and CNY 50M upfront for separate territories",
+      "title": "The next test for nomelcitinib is another oral drug",
+      "terms": "On December 27, Simcere disclosed two agreements for D-2570. Jiangsu Simcere owes InventisBio CNY 250 million for mainland China within 15 business days of receiving an invoice. Simcere Pharmaceutical owes CNY 50 million for Hong Kong, Macao and Taiwan within five calendar days of the effective date. Both sums include tax. The filing confirms neither receipt.",
+      "rationale": "Simcere sees a gap in its dermatology business for autoimmune disease. After the first mainland sale, InventisBio will pay Jiangsu Simcere a tiered promotion fee on annual net sales. In Hong Kong, Macao and Taiwan, the money runs the other way. Simcere will pay InventisBio royalties.",
+      "competition": "InventisBio reported that at least 70% of patients in each active arm of a 391-person phase 3 trial achieved PASI 90 at week 16. That means a reduction of at least 90% in a score for the extent and severity of psoriasis. The comparator was placebo. A separate study includes deucravacitinib, another oral TYK2 inhibitor.",
+      "risk": "The November announcement omitted exact response rates by arm, placebo counts and confidence intervals. The registry originally estimated 390 participants. A short-term response leaves open how many people stay on treatment and how often adverse effects force them to stop.",
+      "watch": "In D2570-302, which plans to enroll 477 people, the week 16 comparison with deucravacitinib is secondary. Read the statistical plan before interpreting a difference. The license filing gives no patent family numbers or product-specific expiry dates.",
+      "anatomy": {
+        "target": "Immune signals activate TYK2 inside cells. The drug dampens downstream STAT phosphorylation and inflammatory signaling.",
+        "epitope": "The molecule binds the regulatory JH2 domain of TYK2. The filing gives no detailed contact map.",
+        "scaffold": "Nomelcitinib is a small molecule that acts inside the cell.",
+        "binder": "A healthy-volunteer study measured drug exposure and dose-dependent suppression of an immune response. In a 161-person phase 2 trial, investigators also observed lower IL-17A levels. The clinical endpoint measured changes in skin lesions.",
+        "format": "The psoriasis studies tested oral tablets. A milestone for a possible topical formulation does not establish that it works on skin."
+      },
+      "tools": {
+        "rfd4": "RFD4 designs proteins. The immediate question concerns two oral small molecules.",
+        "md": "Molecular dynamics could explore how D-2570 fits JH2. It cannot tell patients how long their skin will stay clear.",
+        "rosalind": "A Rosalind-style review would separate the phase 2 PASI 75 endpoint at 12 weeks from the phase 3 PASI 90 endpoint at 16 weeks."
+      },
+      "course_lens": {
+        "focus": "function",
+        "evidence_gate": "Would sustained skin clearance, quality of life or fewer discontinuations give patients a reason to switch from the existing oral drug?",
+        "capital_question": "Simcere commits cash before approval. Can it transfer manufacturing and reach enough patients to cover launch costs if the two tablets perform similarly?"
+      },
+      "references": [
+        [
+          "Simcere · December 27 agreements (HKEX, PDF)",
+          "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1227/2026122700007.pdf"
+        ],
+        [
+          "Simcere · fee tiers in Chinese (HKEX, PDF)",
+          "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1227/2026122700008_c.pdf"
+        ],
+        [
+          "InventisBio · November 2 phase 3 results",
+          "https://www.inventisbio.com/2026/11/02/%e7%9b%8a%e6%96%b9%e7%94%9f%e7%89%a9tyk2%e6%8a%91%e5%88%b6%e5%89%82d-2570%ef%bc%88nomelcitinib%ef%bc%89%e6%b2%bb%e7%96%97%e4%b8%ad%e9%87%8d%e5%ba%a6%e6%96%91%e5%9d%97%e7%8a%b6%e9%93%b6%e5%b1%91/"
+        ],
+        [
+          "D2570-301 · registered primary endpoint",
+          "https://clinicaltrials.gov/api/v2/studies/NCT07130604"
+        ],
+        [
+          "D2570-302 · active comparator and planned enrollment",
+          "https://clinicaltrials.gov/api/v2/studies/NCT07326813"
+        ],
+        [
+          "Clinical and Translational Science · exposure and immune response",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1111/cts.70450&format=json&resultType=core"
+        ],
+        [
+          "JAAD · randomized phase 2 results",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1016/j.jaad.2025.09.036&format=json&resultType=core"
+        ],
+        [
+          "NCT06278350 · actual phase 2 enrollment",
+          "https://clinicaltrials.gov/api/v2/studies/NCT06278350"
+        ]
+      ],
+      "map": {
+        "asset": "Nomelcitinib (D-2570)",
+        "modality": "Oral small molecule · TYK2 inhibitor",
+        "targets": [
+          "TYK2"
+        ],
+        "stage": "Phase 3 · plaque psoriasis"
+      },
+      "economics": {
+        "initial": "CNY 250M for mainland China and CNY 50M for Hong Kong, Macao and Taiwan, both tax inclusive. Receipt unconfirmed.",
+        "contingent": "Mainland China only. Up to CNY 585M combined for clinical, regulatory, manufacturing transfer and topical development milestones. Up to CNY 660M more for sales milestones.",
+        "royalties": "Mainland promotion fees to Jiangsu Simcere range from 60% to below 70% of annual net sales. Elsewhere in the license, InventisBio earns high single-digit to low double-digit royalties until the later of the last valid patent claim ending or ten years after first sale.",
+        "financing": "Simcere will use internal funds. The filing gives no complete cost split for development and launch.",
+        "rights": "Exclusive manufacturing and commercialization in mainland China. Exclusive development, manufacturing and commercialization in Hong Kong, Macao and Taiwan for the compound and single-active products for human disease. Both licenses allow sublicensing and prohibit transfer."
+      }
+    },
+    {
+      "id": "harbin-sanlian-pcab",
+      "event_date": "2026-12-25",
+      "transaction_type": "bd",
+      "parties": "Harbin Sanlian × Shenyang Pharmaceutical University",
+      "status": "Transfer signed, first payment unconfirmed",
+      "amount": "CNY 2M due first, up to CNY 18M more in transfer fees",
+      "title": "Half the transfer fee depends on production approval",
+      "terms": "Harbin Sanlian signed for exclusive worldwide rights to a preclinical acid blocker. The December 25 notice, filed on December 26, ties those rights to contract effectiveness and the first CNY 2 million payment. Sanlian can walk away if the candidate proves unsuitable for development. The university keeps earlier payments if the next milestone fails.",
+      "rationale": "Sanlian wants to expand its digestive disease portfolio. The university will support filings. Potential uses include reflux esophagitis and duodenal ulcers. The company has yet to specify which indication it will pursue first.",
+      "competition": "In a separate randomized trial, 92.9% of 514 patients taking vonoprazan and 84.6% of 510 taking lansoprazole had healed erosive esophagitis by week 8. The difference was 8.3 percentage points (95% CI 4.5–12.2). The primary analysis tested noninferiority. Neither arm used Sanlian’s compound.",
+      "risk": "Chinese patent application 202610688632.4 must mature into a grant for the second payment. The contract describes international filings, but gives no list of granted claims abroad. Manufacturing costs and human safety remain unknown.",
+      "watch": "Check for both a patent grant and clearance to begin clinical testing. Later, compare symptom relief with endoscopic healing. The two can differ.",
+      "anatomy": {
+        "target": "Potassium-competitive acid blockers inhibit the gastric H⁺/K⁺-ATPase, the pump that secretes stomach acid. Less acid can allow injured tissue to heal.",
+        "epitope": "The university has not disclosed a binding pose for the candidate in this filing.",
+        "scaffold": "The agreement covers a family of compounds with a five-membered nitrogen ring fused to benzene.",
+        "binder": "The filing gives no candidate-specific measure of pump inhibition or duration of acid control.",
+        "format": "The rights cover salts, crystal forms and formulations. The final dosage form remains open."
+      },
+      "tools": {
+        "rfd4": "RFD4 designs proteins. The acquired project concerns a small molecule.",
+        "md": "Molecular dynamics could explore how a compound sits in the pump. It cannot establish symptom relief.",
+        "rosalind": "Match each payment to the patent, trial report or approval that triggers it. Keep the comparator trial separate."
+      },
+      "course_lens": {
+        "focus": "function",
+        "evidence_gate": "Does a tolerable dose suppress acid long enough to improve healing? The filing gives no human exposure data.",
+        "capital_question": "The exit clause limits transfer fees if development stalls early. How much must Sanlian spend on testing and manufacturing before it can decide?"
+      },
+      "references": [
+        [
+          "Harbin Sanlian · transfer agreement (PDF)",
+          "https://static.cninfo.com.cn/finalpage/2026-12-26/1225745236.PDF"
+        ],
+        [
+          "NCT04124926 · healing by week 8",
+          "https://clinicaltrials.gov/study/NCT04124926"
+        ],
+        [
+          "DailyMed · vonoprazan and the gastric pump",
+          "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0cc52ac5-77ec-4d66-a770-762a1a960914"
+        ]
+      ],
+      "map": {
+        "asset": "Sanlian acid blocker",
+        "modality": "Small molecule · P-CAB",
+        "targets": [
+          "Gastric H⁺/K⁺-ATPase"
+        ],
+        "stage": "Preclinical"
+      },
+      "economics": {
+        "initial": "CNY 2M due within 20 working days of signing. Payment unconfirmed.",
+        "contingent": "CNY 1M for both patent grant and trial clearance, then CNY 1M, 2M and 4M for meeting phase 1, 2 and 3 endpoints. CNY 10M for first-indication production approval. The CNY 20M transfer price includes all six payments.",
+        "royalties": "Sales milestones and revenue sharing remain subject to negotiation.",
+        "financing": "No separate financing disclosed for the project.",
+        "rights": "Exclusive global development, production and commercial rights after effectiveness and first payment. Includes patents, applications and technical data."
+      }
+    },
+    {
+      "id": "weiming-qingheng-close",
+      "event_date": "2026-12-25",
+      "transaction_type": "acquisition",
+      "parties": "Shandong Weiming × Shenzhen Qingheng",
+      "status": "Assets transferred, first installment received",
+      "amount": "CNY 559.47M total, including CNY 48.14M for two antibody programs",
+      "title": "What did Qingheng pay for the antibodies?",
+      "terms": "Weiming confirmed the transfer of all of Jilin Weiming and two antibody technologies to a related party. The December 25 closing notice, filed on December 26, confirms receipt of the first 51%. The agreement allocates CNY 511.33 million to the subsidiary and CNY 48.14 million to the drug technologies.",
+      "rationale": "Weiming wants to address a qualified audit opinion and fund operations. Qingheng obtained cell lines and clinical files. Its development budget remains undisclosed. The parties used historical cost even though the September 30 appraisal put the technologies together at CNY 13.52 million.",
+      "competition": "The seller describes a phase 1 Humira biosimilar and a separate anti-CD25 antibody that completed phase 3. The filing misclassifies the latter’s reference product. EMA identifies Simulect as basiliximab, a monoclonal antibody used to prevent acute kidney transplant rejection.",
+      "risk": "The disclosures give no comparative clinical results, manufacturing comparability data or remaining patent terms. A completed trial alone leaves the regulatory path open.",
+      "watch": "Look for payment of the remaining 49%, the year-end audit opinion and a regulatory update on the CD25 program. Each answers a different question.",
+      "anatomy": {
+        "target": "TNF drives inflammation in arthritis. CD25 helps activated T cells respond to interleukin-2 and multiply after transplantation.",
+        "epitope": "The seller gives no contact map for either antibody.",
+        "scaffold": "The TNF antibody is fully human. The CD25 antibody combines mouse and human components.",
+        "binder": "The reference antibodies block different signals. The transferred products still need their own evidence of comparable activity.",
+        "format": "The sale covers two separate injectable products."
+      },
+      "tools": {
+        "rfd4": "Redesigning either antibody with RFD4 would change the product being compared.",
+        "md": "A simulation cannot show whether production batches perform consistently.",
+        "rosalind": "Cross-check the reference drug labels before interpreting the seller’s stage claims."
+      },
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "Can Qingheng document how the transferred CD25 product performed against its comparator, including rejection rates and safety?",
+        "capital_question": "How much cash is available for operations now, and how much still depends on collecting the deferred balance?"
+      },
+      "references": [
+        [
+          "Weiming · closing and receipt (PDF)",
+          "https://static.cninfo.com.cn/finalpage/2026-12-26/1225745895.PDF"
+        ],
+        [
+          "Weiming · price allocation and payment schedule (PDF)",
+          "https://static.cninfo.com.cn/finalpage/2026-12-08/1225712273.PDF"
+        ],
+        [
+          "EMA · Humira and TNF",
+          "https://www.ema.europa.eu/en/medicines/human/EPAR/humira"
+        ],
+        [
+          "EMA · Simulect and CD25",
+          "https://www.ema.europa.eu/en/medicines/human/EPAR/simulect"
+        ]
+      ],
+      "map": {
+        "asset": "Jilin Weiming and two antibody technologies",
+        "modality": "Two separate monoclonal antibodies",
+        "targets": [
+          "TNFα",
+          "CD25"
+        ],
+        "stage": "Anti-TNF in phase 1, anti-CD25 phase 3 complete per seller"
+      },
+      "economics": {
+        "initial": "CNY 285.33M received, 51% of the total package.",
+        "contingent": "The remaining 49% is a fixed payment due within 18 months of effectiveness. No clinical milestones disclosed.",
+        "royalties": "No royalty terms disclosed for either antibody.",
+        "financing": "The agreement requires share collateral for the balance. No separate financing announced.",
+        "rights": "100% of Jilin Weiming and all rights and obligations under both drug technologies transferred."
+      }
+    },
+    {
+      "id": "sihuan-zhongrun-capital-reduction",
+      "event_date": "2026-12-25",
+      "transaction_type": "acquisition",
+      "parties": "Jiangsu Sihuan Bioengineering × Zhongrun Pharmaceutical",
+      "status": "Capital reduction registered, ownership now 80%",
+      "amount": "CNY 160M original purchase, no payment for the capital reduction",
+      "title": "How a 65.6% stake in a flu drug business became 80%",
+      "terms": "Sihuan registered its purchase of 65.6146% of Zhongrun in October. Its December 25 update, filed on December 26, confirms that Zhongrun canceled unpaid capital commitments equal to 17.9817% of the original total. Sihuan’s stake rose to 80% because the denominator shrank.",
+      "rationale": "Sihuan wants to add chemical medicines to its biologics business. Zhongrun brings approved oseltamivir capsules and granules, injectable peramivir and retail distribution. The investment case depends on converting seasonal demand into cash.",
+      "competition": "Baloxavir offers a different antiviral mechanism. Sihuan highlights distribution and procurement. The update identifies no new patent protection or evidence of a clinical advantage for Zhongrun’s products.",
+      "risk": "A strong flu season could lift shipments while pharmacies still hold unsold stock. Check cash collections, inventory and returns against recorded sales.",
+      "watch": "If core revenue for September through December 2026 falls below CNY 40 million, Sihuan can require the sellers and controllers to buy back its entire stake for cash. The filing gives no final result for that period.",
+      "anatomy": {
+        "target": "Influenza neuraminidase helps new virus particles leave infected cells. Inhibiting it limits viral spread.",
+        "epitope": "The deal notice gives no new data on binding to the enzyme.",
+        "scaffold": "Both products are established small-molecule antivirals.",
+        "binder": "The body converts oseltamivir into the active carboxylate that inhibits neuraminidase.",
+        "format": "Oral oseltamivir and intravenous peramivir reach patients through different care settings."
+      },
+      "tools": {
+        "rfd4": "Protein design has little bearing on the value of an existing drug distribution network.",
+        "md": "Binding simulations cannot forecast winter demand or pharmacy returns.",
+        "rosalind": "Reconcile the September agreement, the October share transfer and the December capital reduction before counting any new spending."
+      },
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "Did audited revenue clear the repurchase threshold, and did distributors pay for the stock they received?",
+        "capital_question": "Can operating cash cover inventory purchases and the later installments through a mild flu season?"
+      },
+      "references": [
+        [
+          "Sihuan · final ownership register (PDF)",
+          "https://static.cninfo.com.cn/finalpage/2026-12-26/1225745990.PDF"
+        ],
+        [
+          "Sihuan · original terms and repurchase right (PDF)",
+          "https://static.cninfo.com.cn/finalpage/2026-09-05/1225548326.PDF"
+        ],
+        [
+          "CDC · influenza antivirals",
+          "https://www.cdc.gov/flu/hcp/antivirals/summary-clinicians.html"
+        ],
+        [
+          "DailyMed · oseltamivir pharmacology",
+          "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee3c9555-60f2-4f82-a760-11983c86e97b"
+        ]
+      ],
+      "map": {
+        "asset": "Zhongrun flu medicines",
+        "modality": "Small-molecule antivirals",
+        "targets": [
+          "Influenza neuraminidase"
+        ],
+        "stage": "Marketed products"
+      },
+      "economics": {
+        "initial": "CNY 64M due after the initial conditions and CNY 16M after share registration. The update does not confirm payment.",
+        "contingent": "CNY 32M, 16M and 32M follow the 2026, 2027 and 2028 audits. The last payment requires performance or settlement of compensation. Seller compensation is capped at 20% of the price.",
+        "royalties": "No product royalties disclosed in the share purchase.",
+        "financing": "The capital reduction canceled unpaid commitments. Zhongrun paid no consideration.",
+        "rights": "Sihuan now holds 80% of Zhongrun. Zhongrun Pharmaceutical Industry retains 20%."
+      }
+    },
+    {
+      "id": "dwti-dorc-dw1002",
+      "parties": "DWTI × DORC",
+      "event_date": "2026-12-24",
+      "transaction_type": "bd",
+      "status": "US renewal terms agreed, signature pending",
+      "amount": "Existing US royalty rate retained, percentage undisclosed",
+      "title": "TissueBlue stayed on sale while the US royalty agreement lapsed",
+      "terms": "On December 24, D. Western Therapeutics Institute (DWTI) said it had agreed terms with Dutch Ophthalmic Research Center (DORC) to renew the exclusive US sublicense for DW-1002 through US patent expiry. It covers development, manufacturing, imports and sales. DWTI expects to recognize royalties on 2026 sales, including those during negotiations, once the parties sign. Cash receipt remains unconfirmed.",
+      "rationale": "DWTI holds an exclusive license from Kyushu University. Royalties outside the US ended when patents there expired in December 2025. Renewing in the US would preserve income from an established product while DORC develops a second formulation.",
+      "competition": "The benchmark for a new dye is TissueBlue itself. DWTI reports use in more than 100,000 US operations since launch in 2020. Adding trypan blue could help surgeons see a second membrane. The announcement gives no US patent expiry date or comparative surgical outcomes.",
+      "risk": "Better contrast during surgery may leave postoperative vision unchanged. The US label covers the single dye and warns that excess dye must be removed promptly. The combination needs its own safety evidence.",
+      "watch": "Check for a signed renewal and the amount DWTI recognizes. A delay could move royalty income into a later reporting period even if sales continue.",
+      "anatomy": {
+        "target": "TissueBlue stains the internal limiting membrane, a thin layer on the surface of the retina, so a surgeon can see it during removal.",
+        "epitope": "The label says the basis of the selective staining remains unclear. There is no defined antibody binding site.",
+        "scaffold": "DW-1002 uses Brilliant Blue G, a small-molecule dye.",
+        "binder": "Brilliant Blue G alone leaves the epiretinal membrane unstained. DORC is developing the two-dye formulation to highlight both membranes.",
+        "format": "In the US, TissueBlue is a sterile 0.025% ophthalmic solution in a single-use syringe."
+      },
+      "tools": {
+        "rfd4": "RFD4 designs proteins. Neither dye is a protein.",
+        "md": "Molecular dynamics could explore dye interactions with tissue components. It cannot establish a gain in vision.",
+        "rosalind": "Compare the US label with the development plan so the single dye’s approval stays separate from the proposed combination."
+      },
+      "course_lens": {
+        "focus": "function",
+        "evidence_gate": "Compared with current practice, does the combination make complete membrane removal easier without raising the risk of retinal injury? Track visual recovery separately.",
+        "capital_question": "How much time remains to recover development costs from US sales before the patent expires? The parties did not disclose how they share those costs."
+      },
+      "references": [
+        [
+          "DWTI · December 24 renewal terms (Japanese PDF)",
+          "https://www.release.tdnet.info/inbs/140120261224502164.pdf"
+        ],
+        [
+          "DWTI · DW-1002 licensing history",
+          "https://dwti.co.jp/english/product-pipeline/dw-1002/"
+        ],
+        [
+          "DailyMed · US TissueBlue prescribing information",
+          "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9d4b28b4-c582-4e2c-abd9-f7e203378e2d"
+        ]
+      ],
+      "map": {
+        "asset": "DW-1002 (TissueBlue)",
+        "modality": "Ophthalmic surgical dye",
+        "stage": "Single dye marketed in the US, combination in development",
+        "targets": [
+          "Internal limiting membrane"
+        ]
+      },
+      "economics": {
+        "initial": "No upfront payment disclosed for the renewal.",
+        "contingent": "No milestone payments disclosed.",
+        "royalties": "Prior US rate retained, percentage undisclosed. Royalties would cover sales during negotiations.",
+        "financing": "No separate financing disclosed for this renewal.",
+        "rights": "Proposed exclusive US sublicense through US patent expiry, pending execution."
+      }
+    },
+    {
+      "id": "eos-pulmatrix-close",
+      "parties": "Eos SENOLYTIX × Pulmatrix",
+      "event_date": "2026-12-24",
+      "transaction_type": "acquisition",
+      "status": "Merger completed",
+      "amount": "US$18M plus US$1M in related financing",
+      "title": "Will a gain in lean mass help older adults stand up more easily?",
+      "terms": "Pulmatrix completed its merger with Eos SENOLYTIX on December 24. Trading under MTXL was scheduled for December 28. The financing supported the merger. Neither company described it as the purchase price.",
+      "rationale": "The combined company takes the Eos name and will focus on PTC-2105 for sarcopenia, including cases complicated by obesity. Eos reports that naturally aged mice gained lean mass and performed better on physical tests. Older adults need enough strength to get out of a chair and keep walking independently.",
+      "competition": "Clinical guidelines recommend resistance exercise. A convincing trial would show whether the weekly injection adds a meaningful benefit when both groups receive comparable exercise support. The announcements leave the scope and expiry of individual patents unclear.",
+      "risk": "A change in body composition could leave muscle strength unchanged. The two versions of the closing release also disagree on shares outstanding after the split, about 5.4 million on GlobeNewswire and 5.9 million on the investor site. The final share count remains unverified.",
+      "watch": "Eos plans to start human dosing in Australia in late 2027. A phase 1b/2a study in adults aged 60 or older with sarcopenia could follow in late 2028, subject to filing an IND and receiving clearance. Neither study has reported patient outcomes.",
+      "anatomy": {
+        "target": "Eos aims to improve how mitochondria use the electrical potential across their inner membrane to produce ATP, the cell’s energy supply.",
+        "epitope": "The membrane potential is an electrical property. Eos has yet to identify a precise binding site in these disclosures.",
+        "scaffold": "PTC-2105 is a peptide from the MitoXcel platform.",
+        "binder": "Eos reports that its peptides bind cardiolipin, a membrane lipid, and respiratory chain proteins. How much PTC-2105 reaches human muscle at a tolerable dose remains unknown.",
+        "format": "Eos proposes a weekly injection under the skin."
+      },
+      "tools": {
+        "rfd4": "Designing a new protein with RFD4 would do little to establish the safety of this peptide.",
+        "md": "Molecular dynamics could explore contacts with membrane lipids. It cannot predict walking speed.",
+        "rosalind": "An evidence review should match each mouse result to the exact peptide and check which human outcomes the trial prespecifies."
+      },
+      "course_lens": {
+        "focus": "function",
+        "evidence_gate": "At a safe exposure, can patients rise from a chair faster or walk farther than controls? These are questions for a future study.",
+        "capital_question": "After fees, will the cash cover clinical supply and the first dose studies? Eos gave no budget for completing the older-adult trial."
+      },
+      "references": [
+        [
+          "Eos · December 24 closing release via GlobeNewswire",
+          "https://www.globenewswire.com/news-release/2026/12/24/3427334/0/en/eos-senolytix-completes-merger-with-pulmatrix-and-receives-nasdaq-initial-listing-approval.html"
+        ],
+        [
+          "Eos · December 24 investor site version",
+          "https://ir.eossenolytix.com/2026/12/24/eos-senolytix-completes-merger-with-pulmatrix-and-closes-concurrent-financing/"
+        ],
+        [
+          "Pulmatrix and Eos · March 26 merger terms",
+          "https://ir.eossenolytix.com/2026/03/26/pulmatrix-and-eos-senolytix-announce-merger-agreement-to-advance-novel-mitochondrial-therapies-to-improve-healthspan/"
+        ],
+        [
+          "Pulmatrix · April 21 preferred stock financing",
+          "https://ir.eossenolytix.com/2026/04/21/pulmatrix-announces-closing-of-preferred-stock-transaction-as-part-of-planned-merger/"
+        ],
+        [
+          "Eos · proposed mechanism and preclinical evidence",
+          "https://eossenolytix.com/mitoxcel-technology/"
+        ],
+        [
+          "Eos · sarcopenia program and animal results",
+          "https://eossenolytix.com/sarcopenia-sarcopenic-obesity/"
+        ],
+        [
+          "EWGSOP2 · muscle strength and physical performance, indexed abstract",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:30312372&format=json&resultType=core"
+        ],
+        [
+          "ICFSR · clinical practice guidelines, indexed abstract",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:30498820&format=json&resultType=core"
+        ]
+      ],
+      "map": {
+        "asset": "PTC-2105",
+        "modality": "Mitochondria-targeted peptide",
+        "stage": "Preclinical in sarcopenia",
+        "targets": [
+          "Mitochondrial membrane potential (proposed effect)"
+        ]
+      },
+      "economics": {
+        "initial": "The closing announcements give no cash purchase price.",
+        "contingent": "The releases disclose no milestone payments to sellers.",
+        "royalties": "Underlying platform royalties undisclosed.",
+        "financing": "Eos reported US$18M plus a separate US$1M investment in Pulmatrix. The wire says Eos raised its portion before closing. The investor site describes concurrent funding. Pulmatrix had reported its US$1M gross placement in April.",
+        "rights": "Eos holds exclusive rights to develop PTC-2105 for FDA-regulated therapeutic uses outside cancer. SENOTHERAPEUTIX licensed the platform. Geographic limits remain undisclosed in the releases."
+      }
+    },
+    {
+      "id": "imugene-beone-azer-cel",
+      "parties": "Imugene × BeOne Medicines",
+      "event_date": "2026-12-23",
+      "transaction_type": "bd",
+      "status": "Clinical supply agreement signed",
+      "amount": "Zanubrutinib supplied at no cost",
+      "title": "What can seven patients tell us about adding a BTK inhibitor to CAR T cells?",
+      "terms": "BeOne agreed to provide zanubrutinib (Brukinsa) free of charge for Imugene’s open-label phase 1b trial of azer-cel in relapsed or refractory B-cell cancers in the US and Australia. Neither company announced a transfer of commercial rights.",
+      "rationale": "Imugene can test the combination in patients whose cancer progressed on a BTK inhibitor. BeOne gains a chance to see whether its drug has a role alongside a donor-cell therapy. The terms leave data access and other trial costs open.",
+      "competition": "The protocol permits four BTK inhibitors. The earlier response figures cannot tell us which one works best. The supply announcement gives no patent rights or exclusivity over the combination.",
+      "risk": "At the November 2 cutoff, eight patients had received the combination and seven were evaluable. Six responded, including three complete responses. Median follow-up was 4.2 months. This small, nonrandomized cohort cannot isolate the contribution of zanubrutinib.",
+      "watch": "Look for responses by drug and disease subtype, duration of response and serious neurological events. Across all 57 phase 1b patients, Imugene reported grade 3 or worse immune effector cell-associated neurotoxicity in 12%.",
+      "anatomy": {
+        "target": "Azer-cel recognizes CD19 on B cells. Zanubrutinib blocks BTK, an enzyme that relays signals from the B-cell receptor.",
+        "epitope": "The announcement does not identify the exact CD19 binding site.",
+        "scaffold": "Azer-cel is a donor-derived CAR T-cell therapy. Zanubrutinib is a small molecule.",
+        "binder": "Zanubrutinib binds covalently to BTK. The observed trend toward greater CAR T-cell expansion leaves the durability of tumor control uncertain.",
+        "format": "The study gives the two products concurrently."
+      },
+      "tools": {
+        "rfd4": "Redesigning a protein with RFD4 would answer a different question from clinical supply.",
+        "md": "A simulation of BTK binding cannot predict how long donor cells will persist.",
+        "rosalind": "Match the four permitted drugs in the registry to the class-level results in the ASH report."
+      },
+      "course_lens": {
+        "focus": "function",
+        "evidence_gate": "Do responses last longer than with azer-cel alone in comparable patients, at an acceptable toxicity cost?",
+        "capital_question": "Free drug reduces procurement costs. Can Imugene fund cell manufacturing and follow-up long enough to measure relapse?"
+      },
+      "references": [
+        [
+          "Imugene · December 23 supply terms (PDF)",
+          "https://wcsecure.weblink.com.au/clients/imugene/headline.aspx?headlineid=3709687"
+        ],
+        [
+          "Imugene · ASH results, November 2 cutoff (PDF)",
+          "https://wcsecure.weblink.com.au/clients/imugene/headline.aspx?headlineid=3708950"
+        ],
+        [
+          "ClinicalTrials.gov · NCT03666000",
+          "https://clinicaltrials.gov/study/NCT03666000"
+        ],
+        [
+          "DailyMed · zanubrutinib mechanism",
+          "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e08fe23-d70e-424c-bc51-1222e320f902"
+        ]
+      ],
+      "map": {
+        "asset": "Azer-cel with zanubrutinib",
+        "modality": "Allogeneic CAR T cells plus a BTK inhibitor",
+        "stage": "Open-label phase 1b",
+        "targets": [
+          "CD19",
+          "BTK"
+        ]
+      },
+      "economics": {
+        "initial": "No upfront cash disclosed. BeOne supplies zanubrutinib at no cost.",
+        "contingent": "The trial supply announcement lists no milestones.",
+        "royalties": "No royalties disclosed for trial supply.",
+        "financing": "No separate fundraising announced with the supply agreement.",
+        "rights": "Drug supply for the phase 1b trial. No commercial license disclosed."
+      }
+    },
+    {
+      "id": "fronteo-rochester-pancreatic",
+      "parties": "FRONTEO × University of Rochester",
+      "event_date": "2026-12-17",
+      "transaction_type": "bd",
+      "status": "Research partnership started",
+      "amount": "Research budget undisclosed",
+      "title": "Six signals in pancreatic cancer cells follow a researcher to Rochester",
+      "terms": "FRONTEO announced a pancreatic cancer discovery collaboration with the University of Rochester on December 17. The project follows Professor Naoko Takebe’s move from the University of Oklahoma. The announcement leaves ownership of future discoveries, commercial rights and cost sharing open.",
+      "rationale": "FRONTEO says its analysis narrowed roughly 20,000 genes to 17 in two days. In its earlier cell study, suppressing six of those genes reduced growth by about 40% to 60% relative to untreated cells. Rochester plans to examine whether the findings hold in animals.",
+      "competition": "How many useful leads would expert review alone find with the same laboratory budget? The company reported no parallel comparison or patent claims for the individual targets.",
+      "risk": "The Oklahoma team also observed slower growth in several pancreatic cancer cell lines. A gene essential for healthy cells could produce the same result. The six initial signals give no estimate of a safe dose in patients.",
+      "watch": "Look for a named target and evidence that acting on it affects tumors more than healthy tissue. A change of research site alone adds no efficacy evidence.",
+      "anatomy": {
+        "target": "The collaborators have yet to disclose which candidate genes would anchor a drug program.",
+        "epitope": "The announcement identifies no antibody or binding site.",
+        "scaffold": "The work remains at target selection. The partners have yet to name a drug format.",
+        "binder": "Lower growth after gene suppression leaves open whether a drug can engage the same target.",
+        "format": "The published results concern cultured cells. Animal studies are planned."
+      },
+      "tools": {
+        "rfd4": "A protein-design tool such as RFD4 would need a defined target and a reason to choose a protein drug.",
+        "md": "No disclosed drug–target pair supports a specific molecular dynamics analysis.",
+        "rosalind": "Trace each claim to the original screen, the Oklahoma follow-up or the Rochester plan. These represent three different levels of evidence."
+      },
+      "course_lens": {
+        "focus": "learning",
+        "evidence_gate": "Can the next shortlist outperform expert selection on previously unseen targets? The report describes AI-assisted selection and laboratory review. It gives no evidence of model retraining or reinforcement learning.",
+        "capital_question": "The two-day figure covers selection. What does each confirmed lead cost once computing, laboratory capacity, failed tests and expert review are included?"
+      },
+      "references": [
+        [
+          "FRONTEO · Rochester collaboration",
+          "https://www.fronteo.com/news/pr/20261217"
+        ],
+        [
+          "FRONTEO · July 2025 screen of 17 genes",
+          "https://www.fronteo.com/news/pr/20250723_01"
+        ],
+        [
+          "FRONTEO · May 2026 Oklahoma follow-up",
+          "https://www.fronteo.com/news/pr/20260513_02"
+        ]
+      ],
+      "map": {
+        "asset": "Pancreatic cancer target discovery",
+        "modality": "AI-assisted target prioritization",
+        "stage": "Cell studies, animal work planned",
+        "targets": []
+      },
+      "economics": {
+        "initial": "No upfront payment disclosed for the research collaboration.",
+        "contingent": "Research milestones and payments undisclosed.",
+        "royalties": "The research announcement gives no royalty terms.",
+        "financing": "No separate financing announced for the project.",
+        "rights": "Joint research. Product rights, exclusivity and territory undisclosed."
+      }
+    },
+    {
+      "id": "astellas-genedata-bioprocess",
+      "parties": "Astellas × Genedata",
+      "event_date": "2026-12-17",
+      "transaction_type": "bd",
+      "status": "Astellas selected Genedata Bioprocess",
+      "amount": "Software and integration fees undisclosed",
+      "title": "Can Astellas trace a quality result back to the process that produced it?",
+      "terms": "On December 17, Genedata announced that Astellas selected its Bioprocess software for part of its global work in chemistry, manufacturing and controls (CMC). The parties did not disclose the price, sites covered, data rights or any exclusive terms.",
+      "rationale": "A quality result is hard to interpret when the instrument record and process settings live in separate systems. Genedata says the software connects experimental plans, operating conditions and product measurements so reviewers can reconstruct what happened.",
+      "competition": "Astellas could build its own interfaces or adapt a general laboratory system. The comparison turns on integration time, maintenance and how easily teams can retrieve records if they change vendors. The announcement specifies no patent license.",
+      "risk": "Genedata describes round-the-clock operation as a goal. Audit features help preserve records, but each site still needs to verify its own workflows. A faster instrument connection may simply move the queue to quality review.",
+      "watch": "Compare time from measurement to an approved decision across similar processes. Count missing records, reruns and reviewer hours alongside turnaround time.",
+      "anatomy": {
+        "target": "The software supports biologics process development across programs. Astellas named no individual drug target.",
+        "epitope": "The partnership concerns laboratory records and identifies no molecular binding site.",
+        "scaffold": "The disclosure identifies no specific therapeutic molecule.",
+        "binder": "A quality measurement can help characterize a batch. By itself it says little about benefit to patients.",
+        "format": "Genedata connects instruments and workflows through a cloud platform."
+      },
+      "tools": {
+        "rfd4": "RFD4 designs proteins. The immediate task is to trace existing measurements.",
+        "md": "A molecular simulation cannot verify a laboratory data transfer.",
+        "rosalind": "Compare the vendor’s claims with site validation records and applicable FDA guidance on electronic records."
+      },
+      "course_lens": {
+        "focus": "learning",
+        "evidence_gate": "Do predictions improve later process decisions on new batches? The announcement describes a feedback loop without specifying model updates, active learning or a reinforcement learning policy.",
+        "capital_question": "Do fewer repeat experiments offset initial equipment integration and validation costs, plus recurring software, computing and human review expenses?"
+      },
+      "references": [
+        [
+          "Genedata · Astellas selection and scope",
+          "https://www.genedata.com/company/news/details/press-release/genedata-announces-new-partnership-to-automate-cmc-operations"
+        ],
+        [
+          "Genedata · Bioprocess product description",
+          "https://www.genedata.com/platform/bioprocess"
+        ],
+        [
+          "FDA · electronic records guidance",
+          "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/part-11-electronic-records-electronic-signatures-scope-and-application"
+        ]
+      ],
+      "map": {
+        "asset": "Genedata Bioprocess",
+        "modality": "Biologics process software",
+        "stage": "Software deployment announced",
+        "targets": []
+      },
+      "economics": {
+        "initial": "Software and implementation costs undisclosed.",
+        "contingent": "No performance payments disclosed.",
+        "royalties": "No product royalty terms disclosed.",
+        "financing": "No separate financing disclosed in the software announcement.",
+        "rights": "Selected global CMC activities. No drug rights transfer announced."
+      }
+    },
+    {
+      "id": "surzen-seed-first-close",
+      "parties": "Surzen Biotherapeutics × Saisei Ventures",
+      "event_date": "2026-12-11",
+      "transaction_type": "venture",
+      "status": "Seed round first close on November 20",
+      "amount": "JPY 400M at first close",
+      "title": "Can a peptide reduce the opioid dose patients need after surgery?",
+      "terms": "On December 11, Surzen disclosed a JPY 400 million first close on November 20. Saisei Ventures led the seed round. OLtV Seed Fund, OSTC, Shinryo No. 1 and Aqumen also invested. Surzen did not disclose its valuation, dilution or a final round size.",
+      "rationale": "Most proceeds will advance SZN-001 for postoperative pain. An early test of the idea would ask whether patients need less rescue medication for the same pain relief. A second program, SZN-002, explores an intravenous formulation for cancer pain.",
+      "competition": "The relevant comparator is a standard pain regimen without the peptide. Okinawa Institute of Science and Technology (OIST) reports patents on the technology. Neither the financing announcement nor the university profile establishes which claims protect SZN-001.",
+      "risk": "A laboratory study found that receptor pairing changed G-protein signaling for kappa and delta opioid receptors. The researchers saw no such difference for the mu receptor in that assay. The study does not establish which receptor pair SZN-001 acts on or whether the drug reduces opioid toxicity in people.",
+      "watch": "Look for candidate-specific exposure and safety data. Less opioid use would have limited value if patients reported worse pain or needed more treatment for side effects.",
+      "anatomy": {
+        "target": "Opioid receptors can briefly pair up on the cell surface. The platform explores how changing those pairings alters the response to an opioid.",
+        "epitope": "The research concerns receptor contacts inside the cell. The company has not mapped a binding site for SZN-001 in this disclosure.",
+        "scaffold": "OIST describes a peptide platform. The financing release omits the candidate structures.",
+        "binder": "Research peptides disrupted receptor pairing in cells. Their activity cannot be assigned to either development candidate from these disclosures.",
+        "format": "Surzen intends its medicines to accompany existing opioids. The proposed intravenous route concerns SZN-002."
+      },
+      "tools": {
+        "rfd4": "RFD4 protein designs would not resolve whether the selected peptide reaches the relevant tissue.",
+        "md": "Molecular dynamics could probe receptor contacts. It cannot establish pain relief.",
+        "rosalind": "Keep the published receptor experiments separate from evidence for SZN-001 and SZN-002."
+      },
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "At comparable pain scores, can patients use fewer opioids without more sedation or breathing problems?",
+        "capital_question": "Can the first close fund an exposure and safety decision for SZN-001 while the second program still needs formulation work?"
+      },
+      "references": [
+        [
+          "Surzen · December 11 first-close announcement via PR TIMES",
+          "https://prtimes.jp/main/html/rd/p/000000001.000195967.html"
+        ],
+        [
+          "Saisei Ventures · lead investor announcement",
+          "https://prtimes.jp/main/html/rd/p/000000008.000155070.html"
+        ],
+        [
+          "OIST · peptide platform and preclinical work",
+          "https://www.oist.jp/news-center/news/2026/8/19/new-startup-surzen-biotherapeutics-aims-innovate-pain-management"
+        ],
+        [
+          "Nature Communications · receptor pairing in cells, indexed abstract",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1038/s41467-025-64694-3&resultType=core&format=json"
+        ]
+      ],
+      "map": {
+        "asset": "SZN-001 and SZN-002",
+        "modality": "Peptide platform for pain management",
+        "stage": "Investigational programs, clinical phase undisclosed",
+        "targets": [
+          "Opioid receptor pairing (platform hypothesis)"
+        ]
+      },
+      "economics": {
+        "initial": "No drug license upfront applies to this round.",
+        "contingent": "No contingent license consideration applies.",
+        "royalties": "No royalty arrangement disclosed in the seed announcement.",
+        "financing": "JPY 400 million in the first seed close on November 20. Final round size undisclosed.",
+        "rights": "Seed investment. No product rights transfer disclosed."
+      },
+      "funding": {
+        "round": "Seed, first closing",
+        "lead_investors": "Saisei Ventures",
+        "financing_status": "First closing completed November 20 and announced December 11, 2026.",
+        "amount_raised": "JPY 400 million at the first close",
+        "valuation": "Undisclosed",
+        "use_of_proceeds": "Advance SZN-001 for postoperative pain and support early research and formulation of SZN-002 for cancer pain."
+      }
+    }
+  ],
+  "context_snapshot": "2026-12-21-through-2026-12-27"
+}
