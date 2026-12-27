@@ -123,11 +123,11 @@
           "name": "ofoldx",
           "type": "Evaluation software",
           "status": "Source revision",
-          "version": "OFoldX · 51769eb, Dec 27, 2026 UTC",
+          "version": "OFoldX · 87ae5c9, Dec 27, 2026 UTC",
           "evidence": "The Dec 24 and Dec 27 Git snapshots share an author date but differ in the files they contain. Both record ofoldx_version. The later one separates the environments used for prediction and scoring.",
           "focus": "Which targets count when the top prediction cannot be read?",
           "checked_on": "2026-12-27",
-          "change": "Check inference_backend in manifest.json against score_backend in report.json. GPU names and CUDA builds can differ in an offline replay. Inference also records cuDNN. These additions document a run; they do not demonstrate a score change.",
+          "change": "Check inference_backend in manifest.json against score_backend in report.json. GPU names and CUDA builds can differ in an offline replay. Inference also records cuDNN. These additions document a run; they do not demonstrate a score change. Later on Dec 27, snapshot 87ae5c9 retained these fields but changed the automatic OpenFold3 alignment plan when no rows pair. Compare the actual rows, not just tensor dimensions.",
           "reproduction_value": "Compare n_expected, n_scored and n_no_native_contacts for the same predictions. Keep Top1 separate from metric-specific Best.",
           "references": [
             {
@@ -157,6 +157,14 @@
             {
               "label": "Runtime metadata",
               "url": "https://github.com/OTeam-AI4S/OFoldX/blob/51769eb71494d547312705df4852a3cee2323cf8/ofoldx/runners/environment.py#L33-L51"
+            },
+            {
+              "label": "Earlier row plan",
+              "url": "https://github.com/OTeam-AI4S/OFoldX/blob/51769eb71494d547312705df4852a3cee2323cf8/ofoldx/models/openfold3/processor.py#L345-L356"
+            },
+            {
+              "label": "Revised plan · 87ae5c9",
+              "url": "https://github.com/OTeam-AI4S/OFoldX/blob/87ae5c93651d1d100df47f3e4c416a4f629a901d/ofoldx/models/openfold3/processor.py#L352-L372"
             }
           ],
           "source_date": "2026-12-27"
@@ -171,7 +179,7 @@
           "checked_on": "2026-12-27",
           "focus": "Separate structural accuracy on known complexes from the binding of newly designed molecules.",
           "evidence": "The Dec 25 Unseen panel lists a Dec 31, 2023 training cutoff. With MSAs enabled, all 277 structures have scores. We counted 120 at DockQ ≥ 0.23. The mean remained 0.322 ± 0.039, with lineage rank range 3–4. The display does not identify the weight digest.",
-          "change": "Dec 23 is the date of the initial code commit. The Dec 18 BenchBench paper covers a different task: 55 of 408 tested designs received positive binding calls, spanning 15 of 17 targets. The model developer coauthored the paper. Neither the paper nor the public code date identifies the exact Arena binary.",
+          "change": "Dec 23 is the date of the initial code commit. The Dec 18 BenchBench paper covers a different task: 55 of 408 tested designs received positive binding calls, spanning 15 of 17 targets. The model developer coauthored the paper. Neither the paper nor the public code date identifies the exact Arena binary. In issue 1 a user reports running on B200 and L40S with PyTorch 2.11 and CUDA 13. That comparison changes hardware while holding the new stack fixed. It cannot establish parity with the published PyTorch 2.9 and CUDA 12.6 environment.",
           "reproduction_value": "Record a weight digest, seed count and test panel for any rerun. The model repository has no written model card. The README limits the tested design use to VHHs against single-chain proteins. Binding alone establishes neither selectivity nor functional activity.",
           "references": [
             {
@@ -197,6 +205,14 @@
             {
               "label": "Dataset · 96e8847",
               "url": "https://huggingface.co/datasets/benchling/benchbench-nanobodydesign/tree/96e88473df8a6df940e8d03268ec81e4a4df2add"
+            },
+            {
+              "label": "Dec 25 · user compatibility report",
+              "url": "https://github.com/DivergenceLabs/promera2/issues/1"
+            },
+            {
+              "label": "Published dependency pins",
+              "url": "https://github.com/DivergenceLabs/promera2/blob/7fecf765503c79498aa2259f65cb3393f199bb66/pyproject.toml"
             }
           ]
         },
@@ -204,14 +220,14 @@
           "id": "ofold-high",
           "name": "OFold-High",
           "type": "Antibody complex prediction",
-          "status": "External panel · weights not pinned",
-          "version": "Valhalla Technology · Dec 17, 2026 release per Arena",
+          "status": "Public model files · Arena build unconfirmed",
+          "version": "Dec 17 release per Arena · HF f1f1e85 (Dec 22) · code 6b2beaf (Dec 25)",
           "source_date": "2026-12-17",
           "checked_on": "2026-12-27",
           "focus": "How the reported score changes with antibody format and threshold.",
-          "evidence": "CoFold Arena labels this entry OFold-High, with a September 30, 2021 training cutoff. OFoldX is a separate software project. Its commit history cannot identify these model weights.",
-          "change": "On the Dec 25 panel the mean DockQ was 0.396, with 141 of 277 predictions at or above 0.23. The displayed 95% rank range was 1–2 with lineage ranking. We counted 105 of 192 Fabs and 36 of 85 VHHs over that threshold.",
-          "reproduction_value": "Use the same 277 targets, MSA setting and confidence-selected top prediction. Keep the 2021 cutoff separate from OpenDDE-v2’s 2025 cutoff. No checkpoint hash, equal GPU budget or measured binding follows from this comparison.",
+          "evidence": "The team dates experimental PDB structures and templates to September 30, 2021. Non-experimental sequence–ligand distillation pairs had no separate entry-level cutoff. The public OFold-High weight repository does not identify the exact Arena build. OFoldX is a separate project.",
+          "change": "On the Dec 25 panel the mean DockQ was 0.396, with 141 of 277 predictions at or above 0.23. The displayed 95% rank range was 1–2 with lineage ranking. We counted 105 of 192 Fabs and 36 of 85 VHHs over that threshold. In a separate FoldBench analysis the authors’ CSV gives 847 confidence-selected successes versus 992 with hindsight on 1,203 shared interfaces.",
+          "reproduction_value": "Preserve panel, sample count and selection rule separately. On Dec 27 the documented oteam-ofold package endpoint returned HTTP 404. The source lists ooperators under the oops extra; we did not test a package installation.",
           "references": [
             {
               "label": "CoFold Arena · live results",
@@ -220,6 +236,30 @@
             {
               "label": "Panel and scoring protocol",
               "url": "https://cofoldarena.ai/methodology.html"
+            },
+            {
+              "label": "FoldBench counts · 6b2beaf",
+              "url": "https://github.com/OTeam-AI4S/OFold/blob/6b2beafa318fb65f5e68956c6a35e667a4de8be5/report/results/foldbench.csv"
+            },
+            {
+              "label": "Technical report · pp. 20–21 and 38",
+              "url": "https://github.com/OTeam-AI4S/OFold/blob/6b2beafa318fb65f5e68956c6a35e667a4de8be5/report/OFold-Technical-Report.pdf"
+            },
+            {
+              "label": "December 25 · team clarification",
+              "url": "https://github.com/OTeam-AI4S/OFold/issues/1#issuecomment-8063895901"
+            },
+            {
+              "label": "Public weight repository · Dec 22",
+              "url": "https://huggingface.co/oteam/ofold-high/tree/f1f1e85865a2cd621ee65bcedf4ed5c8d7ac02d4"
+            },
+            {
+              "label": "Packaging report · Dec 27",
+              "url": "https://github.com/OTeam-AI4S/OFold/issues/2"
+            },
+            {
+              "label": "Declared dependencies",
+              "url": "https://github.com/OTeam-AI4S/OFold/blob/6b2beafa318fb65f5e68956c6a35e667a4de8be5/pyproject.toml"
             }
           ]
         }
@@ -270,7 +310,7 @@
           "evidence": "NVIDIA describes the native and Diffusers bundles as different layouts of the same tensors. The repository timestamp dates the snapshot, not a retraining run.",
           "focus": "Design constraints, joint generation, independent refolding, wet-lab evidence and sampling cost.",
           "checked_on": "2026-12-27",
-          "change": "NVIDIA’s native snapshot remains 5ec66c3. The Diffusers card (92fc3ae, Oct 20) describes the same EMA weights in another package. A separate Dec 23 BioNeMo runtime change distinguishes tokens used for attention from those producing local outputs in unified RFProteina autoencoders. That code change establishes neither new RFD4 weights nor a change in experimental performance.",
+          "change": "NVIDIA’s native snapshot remains 5ec66c3. The Diffusers card (92fc3ae, Oct 20) describes the same EMA weights in another package. A separate Dec 23 BioNeMo runtime change distinguishes tokens used for attention from those producing local outputs in unified RFProteina autoencoders. That code change establishes neither new RFD4 weights nor a change in experimental performance. The Dec 27 ColabFold-CUDA proposal 4050501 measures a third-party sampler. It reports 6.10 versus 4.82 seconds for mono-512 on H200. The published opt-out names do not match the source.",
           "reproduction_value": "BenchBench released records for seven methods but compared only six. The authors excluded their RFD4-Proteina run because it departed from the published protocol. Keep that run separate from the six-method SPR counts and from the software checks.",
           "references": [
             {
@@ -308,6 +348,22 @@
             {
               "label": "BioNeMo runtime · mask handling and batched decoding",
               "url": "https://github.com/NVIDIA-BioNeMo/bionemo-inference-runtime/commit/39c3a5a2665952bd41d976c39d5ba12cd211603d"
+            },
+            {
+              "label": "H200 timings and opt-out claim",
+              "url": "https://github.com/sokrypton/colabfold-cuda/pull/713"
+            },
+            {
+              "label": "Build argument handling",
+              "url": "https://github.com/kierandidi/colabfold-cuda/blob/40505012dc61c8d3f351f7dd2530f1a97cd69854/build.sh#L20-L38"
+            },
+            {
+              "label": "Triangle guard · 4050501",
+              "url": "https://github.com/kierandidi/colabfold-cuda/blob/40505012dc61c8d3f351f7dd2530f1a97cd69854/rfd4p/src/tri90.cu#L5-L7"
+            },
+            {
+              "label": "Workspace selection",
+              "url": "https://github.com/kierandidi/colabfold-cuda/blob/40505012dc61c8d3f351f7dd2530f1a97cd69854/rfd4p/src/lt16.cuh#L51-L60"
             }
           ],
           "source_date": "2026-10-19"
@@ -619,12 +675,12 @@
           "id": "ablab",
           "name": "AbLab",
           "type": "Antibody developability study",
-          "status": "Prior full-text review · PDF rate limited today",
+          "status": "Preprint · full text and supplement checked",
           "version": "AbLab v2 (SW-MIL) · bioRxiv v1, Dec 17, 2026",
           "evidence": "The authors report about 97,000 measurements across 35 endpoints for nearly 10,000 antibodies. A shared encoder scans sequence windows. Each assay head pools windows separately and incorporates five constant-region embeddings. Training uses labeled batches by task and adjusts conflicting gradients with PCGrad. The paper reports 22 deployed heads.",
           "focus": "Multi-instance and multi-task learning, external generalization, independent experiments and open resources.",
           "checked_on": "2026-12-27",
-          "change": "The bioRxiv index returned v1, dated December 17. The full PDF returned HTTP 429 today. The following assessment is from the earlier full-text review: MOAT balances sequence similarity against assay coverage rather than guaranteeing family separation. Small tasks had wider intervals. The rank gain above 3,000 examples was not significant. No new version or independent replication was established.",
+          "change": "The earlier request was rate limited. We retrieved the complete 28-page v1 on Dec 27. Only two of 11 assays in Table S4 had the same best prediction head across both external panels. MOAT balances similarity and assay coverage without guaranteeing family separation. Figure 6 shows wider intervals for small tasks; the rank gain above 3,000 examples was not significant. That leaves individual tasks at risk of negative transfer.",
           "reproduction_value": "The authors report no antibody overlap with training for GDPa1 (246) or GDPa3 (80). The two populations differ. Table 1 uses GDPa3 labels to pick the best fine-tuned model. A prospective comparison would fix the selection rule in advance and report assay-scale errors as well as rank correlation. No independently rerun model, complete training set, runnable weights or GPU-hour total verified.",
           "references": [
             {
@@ -642,6 +698,10 @@
             {
               "label": "bioRxiv version record",
               "url": "https://api.biorxiv.org/details/biorxiv/10.64898/2026.12.16.773401"
+            },
+            {
+              "label": "Table S4 · cross-panel comparison",
+              "url": "https://www.biorxiv.org/content/10.64898/2026.12.16.773401v1.full.pdf#page=27"
             }
           ],
           "source_date": "2026-12-17"
@@ -841,6 +901,33 @@
               "url": "https://github.com/PyLabRobot/pylabrobot/pull/1782"
             }
           ]
+        },
+        {
+          "id": "pylabrobot-shaker",
+          "name": "BigBear HT-91100",
+          "type": "PyLabRobot instrument driver",
+          "status": "Open patch · contributor device test",
+          "version": "Firmware 4.71 · driver d176232 · proposed fix b08dcdd",
+          "source_date": "2026-12-26",
+          "checked_on": "2026-12-27",
+          "focus": "Does the device confirm it is at rest before the scheduler releases it?",
+          "evidence": "The contributor tested two unloaded instruments individually on Dec 25. The driver returned before the device reported STOP. The Dec 26 report includes a serial log.",
+          "change": "The proposed patch waits for STOP and reports a timeout after 16 seconds. The contributor also tested reconnection after interruptions. No evidence of a merged release or an independently verified loaded workcell.",
+          "reproduction_value": "Compare command return, final device state and the scheduler’s next handoff in the same log. A confirmed stop does not establish assay throughput, recovery labor or cost.",
+          "references": [
+            {
+              "label": "Device log · d176232",
+              "url": "https://github.com/PyLabRobot/pylabrobot/issues/1784"
+            },
+            {
+              "label": "Recovery report · b08dcdd",
+              "url": "https://github.com/PyLabRobot/pylabrobot/pull/1785"
+            },
+            {
+              "label": "Driver and test changes",
+              "url": "https://github.com/PyLabRobot/pylabrobot/pull/1785/files"
+            }
+          ]
         }
       ],
       "references": [
@@ -862,5 +949,5 @@
     "Measure numerical correctness before performance; report hardware, dependencies and end-to-end timing.",
     "No verified update and inaccessible source are different outcomes. Do not label an old snapshot live."
   ],
-  "reviewed_at": "2026-12-27T02:08:55Z"
+  "reviewed_at": "2026-12-27T11:11:02Z"
 }

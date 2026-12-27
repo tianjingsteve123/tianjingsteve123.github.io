@@ -1,6 +1,6 @@
 {
   "checked_on": "2026-12-27",
-  "cutoff": "2026-12-27T02:08:55Z",
+  "cutoff": "2026-12-27T11:11:02Z",
   "review_window": "From the previous cutoff through the current check, with a 48-hour lookback. Source dates are separate from access dates.",
   "source_catalog": [
     {
@@ -148,12 +148,15 @@
       "official_url": "https://github.com/PyLabRobot/pylabrobot",
       "updates_urls": [
         "https://github.com/PyLabRobot/pylabrobot/commit/d17623222b13e44484bda24b2a2cac8581fb6c35",
-        "https://github.com/PyLabRobot/pylabrobot/pull/1782"
+        "https://github.com/PyLabRobot/pylabrobot/pull/1782",
+        "https://github.com/PyLabRobot/pylabrobot/issues/1784",
+        "https://github.com/PyLabRobot/pylabrobot/pull/1785",
+        "https://github.com/PyLabRobot/pylabrobot/pull/1786"
       ],
       "access": "Primary pull request, merged driver diff and mock tests read via the public GitHub API.",
       "use": "Separate contributor device checks from test doubles and production sample tracking.",
       "follow_up_on": "2026-12-27",
-      "follow_up": "The Dec 25 revision adds optional parsing of scanner-supplied identifiers. The author reports a physical DS2208 check, not an autonomous experiment."
+      "follow_up": "The Dec 25 revision adds optional parsing of scanner-supplied identifiers. The author reports a physical DS2208 check, not an autonomous experiment. Issue 1784 and PR 1785 describe two unloaded HT-91100 units with firmware 4.71. The Dec 26 driver proposal b08dcdd checks the instrument state. The Dec 27 resource guide PR 1786 is documentation only."
     }
   ],
   "daily_priorities": [
@@ -166,5 +169,5 @@
     "Commercial financing, acquisitions, distribution and partnership economics go to Deals unless the announcement discloses a separable material technical implementation; crosslink rather than duplicate transaction counts."
   ],
   "scope": "Global technical discovery catalog for the daily Lab automation track. Source access is a dated snapshot; new checks must record current access and publication dates. Financing and transaction terms belong in Deals.",
-  "previous_cutoff": "2026-12-24T10:16:56Z"
+  "previous_cutoff": "2026-12-27T02:08:55Z"
 }

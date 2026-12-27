@@ -2,10 +2,178 @@
   "week": "2026-12-21",
   "coverage_from": "2026-12-17",
   "through": "2026-12-27",
-  "dek": "CoFold Arena’s two leading models disagree on 76 antibody structures at the acceptable DockQ threshold. We counted the split. Elsewhere, six missing residues explained a benchmark discrepancy, and a pressure conversion in OpenMM was off by a factor of 1,550.",
-  "technology_dek": "CoFold Arena’s two leading models disagree on 76 antibody structures at the acceptable DockQ threshold. We counted the split. Elsewhere, six missing residues explained a benchmark discrepancy, and a pressure conversion in OpenMM was off by a factor of 1,550.",
+  "dek": "An H200 patch cut one RFD4-Proteina sampling time by 21% in a contributor’s test. The switches listed for turning it off don’t match the code. We also checked how often OFold-High picked a passing structure and why a shaker kept moving after its driver logged a stop.",
+  "technology_dek": "An H200 patch cut one RFD4-Proteina sampling time by 21% in a contributor’s test. The switches listed for turning it off don’t match the code. We also checked how often OFold-High picked a passing structure and why a shaker kept moving after its driver logged a stop.",
   "items": {
     "aidd": [
+      {
+        "source_id": "rfd4p-hopper-switches",
+        "publisher": "ColabFold-CUDA contributors",
+        "date": "2026-12-27",
+        "checked_on": "2026-12-27",
+        "evidence_type": "Open PR 713 · contributor timings and source audit",
+        "title": "Did the RFD4-Proteina test switch off the new kernels?",
+        "summary": "On an H200, a contributor timed the second sample of a two-design run. The median for mono-512 fell from 6.10 to 4.82 seconds, while gate-fold stayed at 0.33 seconds. The patch changes triangle operations, pair bias and cuBLASLt algorithm selection together. Its write-up lists five switches for disabling those changes. We found none of those names in the submitted source tree. For example, the code uses RFD4P_HOPPER_TRI for both triangle directions, and build.sh passes definitions through by name. The discrepancy leaves the reported opt-out check unresolved. The stock comparison still merits a rerun with the compiler definitions and kernel trace attached. No binding assay or new model weights were reported.",
+        "references": [
+          {
+            "label": "H200 timings and opt-out claim",
+            "url": "https://github.com/sokrypton/colabfold-cuda/pull/713"
+          },
+          {
+            "label": "Build argument handling",
+            "url": "https://github.com/kierandidi/colabfold-cuda/blob/40505012dc61c8d3f351f7dd2530f1a97cd69854/build.sh#L20-L38"
+          },
+          {
+            "label": "Triangle guard · 4050501",
+            "url": "https://github.com/kierandidi/colabfold-cuda/blob/40505012dc61c8d3f351f7dd2530f1a97cd69854/rfd4p/src/tri90.cu#L5-L7"
+          },
+          {
+            "label": "Workspace selection",
+            "url": "https://github.com/kierandidi/colabfold-cuda/blob/40505012dc61c8d3f351f7dd2530f1a97cd69854/rfd4p/src/lt16.cuh#L51-L60"
+          }
+        ]
+      },
+      {
+        "source_id": "openbind-warm-calls",
+        "publisher": "ColabFold-CUDA contributors",
+        "date": "2026-12-27",
+        "checked_on": "2026-12-27",
+        "evidence_type": "Open PR 711 · warm times recomputed from individual calls",
+        "title": "An attention patch saved 294.5 ms at 1,400 tokens and nothing at 800",
+        "summary": "An A100 compiler can do less address arithmetic when the spacing between attention heads is fixed. A proposed OpenBind-0 path gives it those strides for four heads of width 32. We averaged the four warm calls per build in the contributor’s final runs. At 1,400 tokens, mean prediction time fell from 34,585.60 to 34,291.10 ms. At 800 it rose by 1.95 ms. The contributor reports identical files and the same peak memory within each pair. A separate CUPTI run used only 30 denoising steps, versus 200 for the full timings. Its kernel totals cannot explain a precise share of the 294.50 ms saving. Repeat across independent inputs of the same length before choosing a dispatch rule.",
+        "references": [
+          {
+            "label": "Raw call times and CUPTI summary",
+            "url": "https://github.com/sokrypton/colabfold-cuda/pull/711"
+          },
+          {
+            "label": "Stride specialization · 6114795",
+            "url": "https://github.com/sokrypton/colabfold-cuda/pull/711/files"
+          }
+        ]
+      },
+      {
+        "source_id": "openbind-confidence-transfer",
+        "publisher": "ColabFold-CUDA contributors",
+        "date": "2026-12-27",
+        "checked_on": "2026-12-27",
+        "evidence_type": "Open PR 709 · H100 observations and transfer accounting",
+        "title": "Why removing a 39.2 MB copy barely moved one H100 timing",
+        "summary": "Five samples at 1,400 tokens produce 5 × 1,400² single-precision terms. The patch sums each row on the GPU instead of copying that entire array back to the host. The GPU still stores the array. On OpenBind-0, the contributor reports that the confidence stage fell from 279.4 to 276.2 ms in mode 16a2 but only from 181.7 to 181.5 ms in 8a2. The author attributes the smaller difference to work already overlapping the copy. The 39.2 MB is the size of the omitted payload, not a measurement of memory bandwidth. A timeline of the copy and the first operation waiting for it would test that explanation.",
+        "references": [
+          {
+            "label": "Four warm pairs · 700 + 700 tokens",
+            "url": "https://github.com/sokrypton/colabfold-cuda/pull/709"
+          },
+          {
+            "label": "Row reduction and fallback · 8d9192f",
+            "url": "https://github.com/ramithuh/colabfold-cuda/blob/8d9192fc832222e19e2ef9e3a3f544a62a69d69a/af3/src/confidence.cuh#L860-L935"
+          }
+        ]
+      },
+      {
+        "source_id": "hopper-protein-lm",
+        "publisher": "ColabFold-CUDA contributors",
+        "date": "2026-12-27",
+        "checked_on": "2026-12-27",
+        "evidence_type": "Open PR 714 · H200, CUDA 13.4",
+        "title": "ESM-C and ESM-2 passed different numerical checks",
+        "summary": "On the u512x128 graph workload, the contributor reports that ESM-C 600M took 1.160 seconds per batch instead of 1.381. The proposed kernels fuse normalization with projections and combine weight preparation steps. ESM-C outputs matched the baseline byte for byte in the reported cases. For ESM-2 3B the stated bound is a relative RMS error of 0.00024. That distinction matters if a downstream program ranks near-tied candidates. Compare the selected candidates as well as the embedding errors. These three-repeat medians measure a warm language-model batch, not a complete fold.",
+        "references": [
+          {
+            "label": "Test matrix and timing table",
+            "url": "https://github.com/sokrypton/colabfold-cuda/pull/714"
+          },
+          {
+            "label": "ESM-C and ESM-2 paths · 3193f05",
+            "url": "https://github.com/sokrypton/colabfold-cuda/pull/714/files"
+          }
+        ]
+      },
+      {
+        "source_id": "ofoldx-query-row",
+        "publisher": "OTeam-AI4S",
+        "date": "2026-12-27",
+        "checked_on": "2026-12-27",
+        "evidence_type": "Source comparison · two December 27 snapshots",
+        "title": "One extra row in OpenFold3’s alignment",
+        "summary": "OFoldX changed what its OpenFold3 adapter supplies when sequence search finds no paired rows. In snapshot 51769eb the adapter returned the automatically built alignment plan as it stood. In 87ae5c9 it keeps a second copy of the query just below the first and trims the plan to its depth limit. A full plan can therefore lose its last row without changing shape. Explicitly supplied plans bypass this step. For a replay, compare the row identities and masks before blaming changes in the prediction on GPU arithmetic. This is an adapter change, not an upstream OpenFold3 checkpoint.",
+        "references": [
+          {
+            "label": "Earlier row plan",
+            "url": "https://github.com/OTeam-AI4S/OFoldX/blob/51769eb71494d547312705df4852a3cee2323cf8/ofoldx/models/openfold3/processor.py#L345-L356"
+          },
+          {
+            "label": "Revised plan · 87ae5c9",
+            "url": "https://github.com/OTeam-AI4S/OFoldX/blob/87ae5c93651d1d100df47f3e4c416a4f629a901d/ofoldx/models/openfold3/processor.py#L352-L372"
+          }
+        ]
+      },
+      {
+        "source_id": "deepchem-column-vector",
+        "publisher": "DeepChem contributors",
+        "date": "2026-12-27",
+        "checked_on": "2026-12-27",
+        "evidence_type": "Open PR 5382 · isolated NumPy replay",
+        "title": "Three labels turned into six positive entries",
+        "summary": "DeepChem’s one-hot encoder expects one class per example. Give its indexing expression the labels 0, 1, 0 as a three-row column and NumPy pairs every row index with every label. In our replay all three rows became [1, 1]. Flattening the labels first produced [1, 0], [0, 1], [1, 0]. We ran the two expressions under NumPy 1.26.4, not the whole DeepChem suite. The proposed regression test catches the shape error. To identify affected evaluations, check which callers passed column labels to this function before recomputing their metrics.",
+        "references": [
+          {
+            "label": "Bug report and test scope",
+            "url": "https://github.com/deepchem/deepchem/pull/5382"
+          },
+          {
+            "label": "Indexing change and fixture · 6d105f4",
+            "url": "https://github.com/deepchem/deepchem/pull/5382/files"
+          }
+        ]
+      },
+      {
+        "source_id": "pylabrobot-stop",
+        "publisher": "PyLabRobot contributors",
+        "date": "2026-12-26",
+        "checked_on": "2026-12-27",
+        "evidence_type": "December 25 hardware check · reported December 26 · open PR 1785",
+        "title": "The log said “stopped” while the shaker was still moving",
+        "summary": "A contributor tested two unloaded BigBear HT-91100 shakers, one at a time. On firmware 4.71 the driver returned from stop_shaking after 0.2 seconds. The instrument reported rest roughly four to six seconds later, depending on the run. A scheduler relying on the return alone could hand control to another device too early. The proposed driver waits for the instrument’s STOP status and raises an error after a 16-second timeout. The contributor also reports recovery after a process was killed, a cable disconnected and power interrupted. These are device checks without plates. The report gives no loaded handoff tests, accepted assays per hour or cost per valid result.",
+        "references": [
+          {
+            "label": "Device log · d176232",
+            "url": "https://github.com/PyLabRobot/pylabrobot/issues/1784"
+          },
+          {
+            "label": "Recovery report · b08dcdd",
+            "url": "https://github.com/PyLabRobot/pylabrobot/pull/1785"
+          },
+          {
+            "label": "Driver and test changes",
+            "url": "https://github.com/PyLabRobot/pylabrobot/pull/1785/files"
+          }
+        ]
+      },
+      {
+        "source_id": "ofold-high-shared-cohort",
+        "publisher": "Valhalla Technology / OTeam-AI4S",
+        "date": "2026-12-25",
+        "checked_on": "2026-12-27",
+        "evidence_type": "December 25 source snapshot and cutoff clarification · earlier benchmark revisited",
+        "title": "OFold-High: 145 passing predictions the ranker missed",
+        "summary": "On 1,203 shared FoldBench interfaces, OFold-High’s confidence ranking chose 847 passing structures. Looking at the references after prediction raises the count to 992 from the same candidate sets. The gap is especially visible for protein–RNA: 32 of 66 versus 54 of 66. Neither figure includes the 34 official targets dropped because at least one of seven predictors could not handle them. The team also clarified that its September 2021 cutoff applies to experimental structures and templates. The distillation pairs had no separate entry-level date filter. A fair test of a new ranker would freeze it before scoring a later panel and retain failed jobs in a separate count.",
+        "references": [
+          {
+            "label": "FoldBench counts · 6b2beaf",
+            "url": "https://github.com/OTeam-AI4S/OFold/blob/6b2beafa318fb65f5e68956c6a35e667a4de8be5/report/results/foldbench.csv"
+          },
+          {
+            "label": "Technical report · pp. 20–21 and 38",
+            "url": "https://github.com/OTeam-AI4S/OFold/blob/6b2beafa318fb65f5e68956c6a35e667a4de8be5/report/OFold-Technical-Report.pdf"
+          },
+          {
+            "label": "December 25 · team clarification",
+            "url": "https://github.com/OTeam-AI4S/OFold/issues/1#issuecomment-8063895901"
+          }
+        ]
+      },
       {
         "source_id": "ofoldx-environment",
         "publisher": "OTeam-AI4S",
@@ -808,6 +976,94 @@
       "checked_on": "2026-12-27"
     },
     {
+      "id": "rfd4p-h200-mono512",
+      "title": "RFD4-Proteina on H200: 1.28 seconds off the second sample",
+      "unit": "seconds",
+      "kind": "bars",
+      "series": [
+        {
+          "label": "Stock",
+          "value": 6.1
+        },
+        {
+          "label": "Patch",
+          "value": 4.82
+        }
+      ],
+      "max_value": 7,
+      "conditions": "ColabFold-CUDA cf-rfd4p, mono-512. H200, CUDA 13.4. Median second-sample time from three interleaved warm repetitions per build, two designs per run. Parent d946bb3 and patch 4050501.",
+      "evidence": "Contributor report, PR 713. The patch took 21% less time here; gate-fold stayed at 0.33 s. The code and write-up use different opt-out names. No independent GPU replay, single-kernel attribution or experimental yield measurement.",
+      "url": "https://github.com/sokrypton/colabfold-cuda/pull/713",
+      "source_date": "2026-12-27",
+      "checked_on": "2026-12-27"
+    },
+    {
+      "id": "ofold-high-foldbench-selection",
+      "title": "OFold-High: what the ranker left on the table",
+      "unit": "interfaces",
+      "kind": "bars",
+      "series": [
+        {
+          "label": "Top 1",
+          "value": 847
+        },
+        {
+          "label": "Best of 25",
+          "value": 992
+        }
+      ],
+      "max_value": 1203,
+      "conditions": "FoldBench v1.0, 1,203 of 1,237 interfaces shared by seven predictors. Five seeds × five samples, ten recycles, 200 steps. Polymers: DockQ ≥ 0.23 and no inter-chain clash. Ligands: RMSD < 2 Å and lDDT-PLI > 0.8 on the same candidate.",
+      "evidence": "Sum of four interface rows per protocol in OTeam’s Dec 25 Git snapshot 6b2beaf. Top 1 uses model confidence. Best of 25 uses the reference. This recount of earlier results excludes monomers and does not rerun prediction.",
+      "url": "https://github.com/OTeam-AI4S/OFold/blob/6b2beafa318fb65f5e68956c6a35e667a4de8be5/report/results/foldbench.csv",
+      "source_date": "2026-12-25",
+      "checked_on": "2026-12-27"
+    },
+    {
+      "id": "openbind-a100-warm",
+      "title": "OpenBind-0 at 1,400 tokens: a 0.85% change in prediction time",
+      "unit": "ms",
+      "kind": "bars",
+      "series": [
+        {
+          "label": "Parent",
+          "value": 34585.6
+        },
+        {
+          "label": "Fixed strides",
+          "value": 34291.1
+        }
+      ],
+      "max_value": 36000,
+      "conditions": "One A100 SXM4 40 GB, CUDA 13.0.88, OpenBind-0, FP8 off, approximation level 2, seed 1, ten recycles, 200 steps and five samples. Final builds 311128d and 6114795 ran in B/A/A/B order, B with the patch.",
+      "evidence": "Mean of calls two and three from each of two processes per build, recomputed from the contributor’s table. The two calls within a process are not independent trials. This comparison excludes the shorter profiling runs.",
+      "url": "https://github.com/sokrypton/colabfold-cuda/pull/711",
+      "source_date": "2026-12-27",
+      "checked_on": "2026-12-27"
+    },
+    {
+      "id": "ablab-head-stability",
+      "title": "AbLab: how often did the same predictor rank first on both panels?",
+      "unit": "assays",
+      "kind": "bars",
+      "series": [
+        {
+          "label": "Same head",
+          "value": 2
+        },
+        {
+          "label": "Different head",
+          "value": 9
+        }
+      ],
+      "max_value": 11,
+      "conditions": "AbLab v2, preprint v1, Table S4. For each of 11 shared assays, the authors selected the head with the highest absolute Spearman correlation among 22 heads on each panel. GDPa1: 246 antibodies. GDPa3: 80.",
+      "evidence": "Recount of the preprint table, pp. 27–28. Only thermal onset and AC-SINS at pH 7.4 retained the same winner. This measures retrospective selection stability, not prediction accuracy or a new experimental validation.",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.16.773401v1.full.pdf#page=27",
+      "source_date": "2026-12-17",
+      "checked_on": "2026-12-27"
+    },
+    {
       "id": "openfold3-residues",
       "title": "What the OpenFold3 input parser left out",
       "unit": "Cα positions",
@@ -1074,5 +1330,5 @@
       "checked_on": "2026-12-22"
     }
   ],
-  "checked_at": "2026-12-27T02:08:55Z"
+  "checked_at": "2026-12-27T11:11:02Z"
 }
