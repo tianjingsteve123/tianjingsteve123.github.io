@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8faf9">
+  <title>107 个“AI 发现”的候选药，临床进展如何？</title>
+  <meta name="description" content="读 Georgi Tancev 对 107 个候选药的临床审计。用同一组 25 个分子，比较Ⅱ期结果阳性与进入Ⅲ期或获批两种统计口径，辨别生成式模型的证据范围。">
+  <meta property="og:title" content="107 个“AI 发现”的候选药，临床进展如何？">
+  <meta property="og:description" content="Ⅱ期结果阳性占 48%，进入Ⅲ期或获批占 28%。同一组 25 个分子，两个问题。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://tianjingsteve123.github.io/digital-biology/ai-discovered-zh/">
+  <link rel="canonical" href="https://tianjingsteve123.github.io/digital-biology/ai-discovered-zh/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Tianjing Zhang · Notes and briefings" href="/feed.xml">
+  <style>
+    :root {
+      --ink:#162e2a; --muted:#506762; --leaf:#006a5b; --paper:#f8faf9;
+      --rule:#d1dfda; --amber:#a3571a; --light:#e5f1ec;
+      --serif:Georgia,"Songti SC","Noto Serif CJK SC",serif;
+      --mono:ui-monospace,"SFMono-Regular",Consolas,monospace;
+      color-scheme:light;
+    }
+    * {box-sizing:border-box}
+    body {margin:0;background:var(--paper);color:var(--ink);font:1.05rem/1.85 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+    main,nav,footer {width:min(91%,51rem);margin:auto}
+    a {color:var(--leaf);text-underline-offset:.22em;text-decoration-thickness:1px}
+    a:hover {text-decoration-thickness:2px}
+    :focus-visible {outline:3px solid var(--amber);outline-offset:4px}
+    nav,footer,.meta,.bar {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem 1rem}
+    nav,footer {font-size:.9rem;padding:1rem 0}
+    nav {border-bottom:1px solid var(--rule)}
+    nav a {font-weight:600;text-decoration:none}
+    footer {margin-top:2.4rem;padding-bottom:2rem;border-top:1px solid var(--rule)}
+    header {padding-top:clamp(1.5rem,5vw,3.2rem)}
+    .meta, .small, figcaption, footer, .source {color:var(--muted);font-size:.91rem;line-height:1.7}
+    .meta {font: .82rem/1.5 var(--mono);color:var(--leaf)}
+    .meta span {letter-spacing:.08em;font-weight:600}
+    h1,h2 {font-family:var(--serif);font-weight:700;line-height:1.38;letter-spacing:-.026em;text-wrap:balance}
+    h1 {font-size:clamp(1.82rem,5.1vw,3rem);margin:.65rem 0 1.05rem}
+    h2 {font-size:clamp(1.35rem,3.3vw,1.8rem);margin:0 0 .9rem}
+    h1 span {display:block}
+    p {margin:.75rem 0;overflow-wrap:anywhere}
+    .lead {font-size:clamp(1.06rem,2.4vw,1.23rem);line-height:1.75}
+    .source {margin:1rem 0 1.55rem}
+    section {margin-top:2.25rem}
+    figure {background:white;border:1px solid var(--rule);border-radius:.9rem;margin:0;padding:clamp(1rem,4vw,2rem)}
+    .bar h2 {font-family:inherit;font-weight:650;line-height:1.5;font-size:1.06rem;margin:0}
+    .switch {display:flex;gap:.25rem;background:#ecf2ef;padding:.26rem;border-radius:.55rem}
+    .switch[hidden] {display:none}
+    button {color:var(--muted);background:transparent;border:none;font-family:inherit;font-weight:600;line-height:1.4;font-size:.9rem;
+      min-height:2.55rem;padding:.5rem .95rem;border-radius:.36rem;cursor:pointer;touch-action:manipulation}
+    button[aria-pressed="true"] {background:var(--leaf);color:white}
+    .plot {display:grid;align-items:center;grid-template-columns:1fr 1.5fr;gap:clamp(1.3rem,4vw,2.75rem);margin:1.45rem 0}
+    .matrix {display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(.55rem,1.6vw,1.1rem);max-width:15rem;width:100%;justify-self:center}
+    .matrix i,.key i {display:block;border-radius:50%;background:#dce5e2}
+    .matrix i::before {content:"";display:block;padding-top:100%}
+    .matrix i:nth-child(-n+7),.key .passed {background:var(--leaf)}
+    .matrix i:nth-child(n+8):nth-child(-n+12),.key .pending {background:#fff6eb;box-shadow:inset 0 0 0 2px var(--amber)}
+    [data-mode="positive"] .matrix i:nth-child(n+8):nth-child(-n+12),[data-mode="positive"] .key .pending {background:var(--amber)}
+    .number {display:flex;align-items:baseline;flex-wrap:wrap;gap:.3rem 1rem;font:1rem/1.35 var(--mono);color:var(--muted);margin:.3rem 0 .8rem}
+    .number b {margin-right:.72rem;font:normal clamp(3.1rem,7.5vw,4.7rem)/1.03 Georgia,serif;color:var(--leaf);letter-spacing:-.045em}
+    .result p {margin:.4rem 0;line-height:1.7}
+    .result strong {font-size:1.03rem}
+    .key {list-style:none;padding:0;display:flex;flex-wrap:wrap;row-gap:.4rem;margin:0 0 .9rem;font-size:.88rem}
+    .key i {margin-right:.42rem}
+    .key li {margin-right:1.25rem;display:flex;align-items:center;gap:.12rem}
+    .key i {width:.85rem;height:.85rem;flex:none}
+    .key .pending {box-shadow:inset 0 0 0 1.5px var(--amber)}
+    figcaption {border-top:1px solid var(--rule);padding-top:.88rem}
+    table {border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.98rem;line-height:1.65}
+    th,td {border-bottom:1px solid var(--rule);padding:.75rem .4rem;text-align:right;vertical-align:middle}
+    th:first-child,td:first-child {text-align:left;padding-left:0}
+    th:last-child,td:last-child {padding-right:0}
+    thead {color:var(--muted);font-size:.86rem}
+    td:nth-child(2) {font-weight:650;color:var(--leaf)}
+    td span {color:var(--muted);font-weight:400;white-space:nowrap}
+    .note {border-left:3px solid var(--leaf);padding:.85rem 1.1rem;background:var(--light);margin-top:1.35rem}
+    .refs {border-top:1px solid var(--rule);padding-top:1.5rem}
+    .refs h2 {font-family:inherit;font-size:1.07rem;margin:0}
+    .refs p {font-size:.97rem;line-height:1.65}
+    .refs .links {display:flex;gap:.6rem 1.35rem;flex-wrap:wrap}
+    @media(max-width:620px) {
+      body {font-size:1rem}
+      h1 {font-size:clamp(1.3rem,6.45vw,2.2rem)}
+      .number span {display:block;flex-basis:100%}
+      nav, footer {font-size:.83rem}
+      .bar {gap:.8rem}
+      .switch {width:100%}
+      button {flex:1;padding:.45rem .25rem;min-height:2.7rem}
+      .plot {grid-template-columns:1fr 1.06fr;gap:1rem;margin:1.15rem 0 .75rem}
+      .matrix {gap:.48rem;max-width:11.2rem}
+      .result {display:contents}
+      .result>p {grid-column:1/-1;margin:0}
+      .result strong {font-size:.91rem}
+      .number {gap:.35rem .7rem;margin:0;font-size:.9rem}
+      .number b {font-size:clamp(2.6rem,11vw,3.4rem)}
+      .key {display:grid;gap:.2rem}
+      .key li {margin-right:0}
+      th,td {padding:.7rem .2rem}
+      table {font-size:.89rem}
+      thead {font-size:.79rem}
+      td span {display:block;font-size:.79rem}
+      .meta {font-size:.78rem}
+    }
+    @media(max-width:360px) {
+      .plot {gap:.8rem}
+      .matrix {gap:.36rem}
+      .result strong {font-size:.82rem}
+      button {font-size:.83rem}
+      table {font-size:.8rem}
+      thead {font-size:.74rem}
+    }
+    @media print {body {background:white;font-size:11pt} nav,footer,.switch {display:none} figure,table,.refs {break-inside:avoid} * {print-color-adjust:exact}}
+  </style>
+</head>
+<body>
+  <nav aria-label="站点导航">
+    <a href="/digital-biology/workspace/">← Digital Biology Workspace</a>
+    <a href="https://www.mdpi.com/3042-6723/1/4/23/pdf" rel="noreferrer">原文 PDF ↗</a>
+  </nav>
+  <main>
+    <article>
+      <header>
+        <div class="meta"><span>临床研究 · 论文导读</span><time datetime="2026-12-27">2026-12-27</time></div>
+        <h1>107 个“AI 发现”的候选药，<span>临床进展如何？</span></h1>
+        <p class="lead">Georgi Tancev 追踪了 107 个候选分子。25 个已有明确的Ⅱ期结局，其中 <strong>48%</strong> 取得阳性结果，<strong>28%</strong> 进入Ⅲ期或获批。这 20 个百分点从何而来？</p>
+        <p class="source"><i>AI Chemistry</i> · 2026-12-18 发表 · <span style="white-space:nowrap">数据截至 2026-11-06</span></p>
+      </header>
+      <figure data-mode="progress" aria-labelledby="plot-title">
+        <div class="bar">
+          <h2 id="plot-title">同一组 25 个分子</h2>
+          <div class="switch" role="group" aria-label="选择Ⅱ期统计口径" hidden>
+            <button type="button" data-view="positive" aria-pressed="false">Ⅱ期结果阳性</button>
+            <button type="button" data-view="progress" aria-pressed="true">进入Ⅲ期或获批</button>
+          </div>
+        </div>
+        <div class="plot">
+          <div class="matrix" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <div class="result" aria-live="polite" aria-atomic="true">
+            <div><strong id="endpoint">进入Ⅲ期或获批</strong>
+              <div class="number"><b id="rate">28%</b><span id="fraction">7 / 25</span></div>
+            </div>
+            <p id="interpretation">行业基准统计项目是否继续推进。12 个结果阳性的分子中，截至 11 月 6 日仍有 5 个未进入Ⅲ期或获批。</p>
+          </div>
+        </div>
+        <ul class="key">
+          <li><i class="passed"></i>7 个已进入Ⅲ期或获批</li>
+          <li><i class="pending"></i>5 个结果阳性，尚未进入Ⅲ期或获批</li>
+          <li><i></i>13 个未归为阳性</li>
+        </ul>
+        <figcaption>每个圆点代表一个分子，按结局分组。两种口径的分母相同，差额为 5 ÷ 25 = 20 个百分点。仅凭截止日的状态，还不能判断这 5 个项目最终会怎样。</figcaption>
+      </figure>
+
+      <section aria-labelledby="comparison">
+        <h2 id="comparison">怎样和行业数据比较？</h2>
+        <p>作者把所有已宣布终止的项目计为失败，再与五组行业基准的中位数比较。每一期只计算已有明确结局的分子，所以两行的分母不同。</p>
+        <table aria-label="与行业基准定义对齐后的结果">
+          <thead><tr><th scope="col">临床结局</th><th scope="col">审计队列</th><th scope="col">95% 置信区间</th><th scope="col">行业中位数</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Ⅰ期通过</th><td>71% <span>35/49</span></td><td>58–82%</td><td>54%</td></tr>
+            <tr><th scope="row">Ⅱ期后进入<br>Ⅲ期或获批</th><td>28% <span>7/25</span></td><td>14–48%</td><td>32%</td></tr>
+          </tbody>
+        </table>
+        <p><strong>Ⅰ期的 35 个通过项目中，有 6 个只在Ⅰ/Ⅱ期联合试验中选定了Ⅱ期剂量。</strong>如果要求另行启动下一期试验，观察到的优势就会缩小。与行业中位数相比，Ⅰ期差异经多重比较校正后未达到统计显著性。Ⅱ期的置信区间也包含行业中位数。</p>
+      </section>
+
+      <section aria-labelledby="attribution">
+        <h2 id="attribution">其中有多少能说明生成式 AI 的表现？</h2>
+        <p>作者按原研公司追踪候选药，纳入了物理建模、结构设计和老药新用等多种路线。107 个分子中，作者把 <strong>15 个</strong>归为生成式机器学习。其中 11 个在 2024 年或之后才首次用于人体。截至 2026 年 11 月 6 日，这组中只有 <strong>rentosertib</strong> 有明确的Ⅱ期结局。</p>
+        <p>项目起点也有差异。首次人体给药时，36 个分子的靶点已有获批药物，另有 43 个的靶点已有其他药物进入临床。合计 79 个，约占全组的 74%。</p>
+        <p>要核实模型究竟改变了哪项决策，还得查到具体分子的设计记录。作者只找到 6 个分子有原研团队发表的同行评审设计论文，另有 61 个查不到针对该分子的 AI 贡献说明。缺少公开记录也可能源于企业未披露。</p>
+        <p class="note"><strong>读这类数据，先问三个问题。</strong>模型参与了哪一步？项目开始时，同一靶点和适应证已有多少临床证据？能否找到条件相近、采用常规方法开发的项目作对照？这项审计缺少这样的匹配对照，无法把临床成功率的差异归因于 AI。</p>
+      </section>
+
+      <section class="refs" aria-labelledby="sources">
+        <h2 id="sources">原文与数据</h2>
+        <p lang="en">Georgi Tancev. <a href="https://doi.org/10.3390/aichem1040023" rel="noreferrer">What “AI-Discovered” Means in the Clinic: An Audit of 107 AI-Derived Drug Candidates</a>. <i>AI Chemistry</i> 2026, 1(4), 23.</p>
+        <p class="small">点图根据论文图 2 和第 3.2 节的汇总计数重绘。技术分组、靶点先例和证据等级见第 3.4–3.5 节。</p>
+        <div class="links">
+          <a href="https://www.mdpi.com/3042-6723/1/4/23" rel="noreferrer">期刊全文 ↗</a>
+          <a href="https://www.mdpi.com/article/10.3390/aichem1040023/s1" rel="noreferrer">补充材料 ↗</a>
+          <a href="https://doi.org/10.5281/zenodo.24180556" rel="noreferrer">Zenodo 数据与代码 ↗</a>
+        </div>
+      </section>
+    </article>
+  </main>
+  <footer><a href="/digital-biology/workspace/">← 返回 Digital Biology Workspace</a><a href="/">Tianjing Zhang</a></footer>
+  <script>
+    const figure = document.querySelector('figure');
+    const modes = figure.querySelector('.switch');
+    const facts = {
+      positive: [12, '7 个已推进的分子加上另外 5 个结果阳性的分子，共 12 个。这一比例回答的是Ⅱ期研究报告了什么结果。'],
+      progress: [7, document.getElementById('interpretation').textContent]
+    };
+    for (const button of modes.querySelectorAll('button')) {
+      button.addEventListener('click', () => {
+        const view = button.dataset.view;
+        const [count, text] = facts[view];
+        figure.dataset.mode = view;
+        for (const option of modes.querySelectorAll('button')) {
+          option.setAttribute('aria-pressed', String(option === button));
+        }
+        document.getElementById('endpoint').textContent = button.textContent;
+        document.getElementById('fraction').textContent = count + ' / 25';
+        document.getElementById('rate').textContent = Math.round(count * 100 / 25) + '%';
+        document.getElementById('interpretation').textContent = text;
+      });
+    }
+    modes.hidden = false;
+  </script>
+</body>
+</html>

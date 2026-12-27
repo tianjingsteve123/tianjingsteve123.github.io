@@ -442,6 +442,13 @@ details[open]>summary::after {content:"−"}
           <p data-daily-briefs><time datetime="2026-12-23">Dec&nbsp;23</time> · <a href="/digital-biology/deals/2026-12-23/#formation-medivir" aria-label="Digital Biology · Why pay US$30 million upfront for a drug that missed its pain endpoint?">Why pay US$30 million upfront for a drug that missed its pain endpoint?</a> · <a href="/computer-science/#daily/2026-12-23/hugging-face" aria-label="Computer Science · Hugging Face Trending · A second pass helps NVIDIA’s Dory2.0 solve more coding tasks">Hugging Face Trending · A second pass helps NVIDIA’s Dory2.0 solve more coding tasks</a></p>
         </div>
       </header>
+      <aside class="project-item" lang="zh-CN" aria-labelledby="ai-discovered-title" data-keywords="AI-discovered AI-derived drug candidates Georgi Tancev AI Chemistry clinical trials rentosertib 10.3390/aichem1040023">
+        <div><div class="sub">论文导读 · 2026-12-27</div>
+          <h2 id="ai-discovered-title"><a class="project-title" href="/digital-biology/ai-discovered-zh/">107 个“AI 发现”的候选药，临床进展如何？</a></h2>
+          <p>25 个分子有明确的Ⅱ期结局。12 个结果阳性，7 个进入Ⅲ期或获批。切换统计口径，看看这两个数字各自回答了什么问题。</p>
+        </div>
+        <a class="btn primary" href="/digital-biology/ai-discovered-zh/">阅读中文导读 →</a>
+      </aside>
       <aside class="project-item" lang="zh-CN" aria-labelledby="pairformer-lesson-title">
         <div><div class="sub">中文图解 · 2026-12-26</div>
           <h2 id="pairformer-lesson-title"><a class="project-title" href="/digital-biology/pairformer-zh/">从 400 个残基到三维复合物</a></h2>
@@ -946,8 +953,8 @@ function route() {
     path = 'home';
   }
   const [page, tab] = path.split('/');
-  view = page === 'cupotential' ? 'openmm' : page === 'lab' || Object.hasOwn(studies,page) ? page : 'home';
-  sub = Object.hasOwn(notebookTabs,tab) ? tab : 'Projects';
+  view = page === 'cupotential' ? 'openmm' : page === 'lab' || Object.prototype.hasOwnProperty.call(studies,page) ? page : 'home';
+  sub = Object.prototype.hasOwnProperty.call(notebookTabs,tab) ? tab : 'Projects';
   q = group = stat = wk = '';
   if ($('dialog').open) close();
   render();
@@ -968,7 +975,7 @@ function detail(id){
  if (!inWorkspace(r)) throw Error('Record unavailable');
  let h='<h2>'+esc(r.title)+'</h2>';
  if(r.kind==='topic'){
- if (Object.hasOwn(studies, id)) h += '<p><a class="btn primary" href="#'+id+'" data-study-link>View project</a></p>';
+ if (Object.prototype.hasOwnProperty.call(studies, id)) h += '<p><a class="btn primary" href="#'+id+'" data-study-link>View project</a></p>';
  h+='<div class="dtags">'+pill(r.status,'purple')+pill(r.category,'gray')+'</div>'+fields([['Week',weekLabel(monday(r.date))],['Evidence',r.note||'Pending'],['Next step',r.next]])+'<h3>Sources</h3>'+(r.sources.map(s=>'<div class="sourceline">'+ext(s.url,s.title)+'  '+pill(s.type,'gray')+' '+pill(s.grade,'purple')+'</div>').join('')||'<p class="smallnote">No sources yet.</p>')+'<h3>Run log and issues</h3>'+(all('report').filter(x=>x.topic===id).map(x=>button('detail',x.title,'','linkbtn',x.id)).join('')||'<p class="smallnote">No additional run reports.</p>')+all('task').filter(x=>inWorkspace(x)&&x.link===id).map(taskrow).join('')+'<div class="actions">'+button('edit','Edit project','','btn',id)+button('source','Add source','plus','btn',id)+button('topic-plan','Export notes','down','btn',id)+'</div>';
  }else if(r.kind==='task'){
  h+=fields([['Area',r.area],['Type',r.type],['Date',r.date],['Status',r.done?'Done':'Open'],['Notes',r.note]])+(get(r.link)?.kind==='topic'?button('detail',topicName(r.link),'','linkbtn',r.link):'')+'<div class="actions">'+button('edit','Edit task','','btn',id)+'</div>';
@@ -979,7 +986,7 @@ function detail(id){
  modal(({topic:'PROJECT NOTES',task:'TASK',report:'BENCHMARK REPORT'})[r.kind],h);
 }
 function openSearch() {
-  modal('WORKSPACE SEARCH','<h2>Search the workspace</h2><input class="input" style="width:100%" data-global placeholder="Search projects, runs or tasks" aria-label="Workspace search"><div id="matches"></div>');
+  modal('WORKSPACE SEARCH','<h2>Search the workspace</h2><input class="input" style="width:100%" data-global placeholder="Search articles, projects, runs or tasks" aria-label="Workspace search"><div id="matches"></div>');
   searchResults('');
   $('dialogbody').querySelector('input').focus();
 }
@@ -988,7 +995,13 @@ function searchResults(s) {
   const res = [...records.values()].filter(inWorkspace).filter(r =>
     [r.title, r.category, r.note, r.next, r.hardware, r.model_variant, r.sources?.map(x=>x.title).join(' ')]
       .join(' ').toLowerCase().includes(query)).slice(0,40);
-  $('matches').innerHTML = res.map(r => `<button class="lookup" data-act="detail" data-id="${esc(r.id)}">
+  const articles = [...document.querySelectorAll('#projects aside.project-item')]
+    .filter(item => (item.textContent + ' ' + (item.dataset.keywords || '')).toLowerCase().includes(query))
+    .map(item => {
+      const link = item.querySelector('a.project-title');
+      return `<a class="lookup" lang="zh-CN" href="${esc(link.getAttribute('href'))}">${esc(link.textContent)}<small>${esc(item.querySelector('.sub').textContent)}</small></a>`;
+    }).join('');
+  $('matches').innerHTML = articles + res.map(r => `<button class="lookup" data-act="detail" data-id="${esc(r.id)}">
     ${esc(r.title)}<small>${({topic:'Project',report:'Run',task:'Task'})[r.kind]} · ${esc(r.date)}</small></button>`).join('') || empty('No matches');
 }
 
@@ -1003,7 +1016,7 @@ function lab() {
 
   function projectList() {
     const list = filteredTopics().map(t => {
-      const study = Object.hasOwn(studies, t.id);
+      const study = Object.prototype.hasOwnProperty.call(studies, t.id);
       const open = study ? `<a class="project-title" href="#${t.id}">${esc(t.title)}</a>`
         : button('detail',t.title,'','project-title',t.id);
       return `<article class="project-item">
