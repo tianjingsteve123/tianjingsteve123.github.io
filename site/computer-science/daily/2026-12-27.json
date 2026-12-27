@@ -1,0 +1,115 @@
+{
+  "date": "2026-12-27",
+  "start": "2026-12-26 09:18",
+  "cutoff": "2026-12-27 09:18",
+  "lead": "vLLM 为 LoRA 前缀缓存增加版本标识。同名同路径替换权重时，调用方要主动更新版本，才能避免新请求误用旧 KV。 Strata 和 Hugging Face 本期未核实到需单列的更新，模型卡及许可为抽查。",
+  "communities": [
+    {
+      "project": "vLLM",
+      "articles": [
+        {
+          "id": "pr-77789",
+          "status": "已合并 · 正式发版待核",
+          "sourceDate": "2026-12-26",
+          "title": "LoRA 热更新可按版本隔离前缀缓存",
+          "body": "LoRARequest 和 /v1/load_lora_adapter 新增可选 lora_version。传入后版本参与缓存块哈希，省略时仍沿用原逻辑。已有请求不会重新计算 KV。",
+          "implication": "优先复测原地更新适配器的服务。先等旧请求结束或中止，再换权重并更新版本。用相同提示词对照关闭缓存的输出，检查是否仍复用旧结果。",
+          "refs": [
+            [
+              "PR #77789",
+              "https://github.com/vllm-project/vllm/pull/77789"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "SGLang",
+      "articles": [
+        {
+          "id": "pr-61539",
+          "status": "已合并 · 正式发版待核",
+          "sourceDate": "2026-12-26",
+          "title": "跨设备读取结束前延迟释放 KV 页",
+          "body": "Supernode 现在按物理内存池和槽位追踪读取者。即使缓存键已被淘汰或重新映射，旧页也会等最后一个读取者退出后才释放，避免被后续批次覆盖。",
+          "implication": "使用跨设备 KV 共享的服务优先复测并发淘汰和同键重插，核对输出及空闲页计数。",
+          "refs": [
+            [
+              "PR #61539",
+              "https://github.com/sgl-project/sglang/pull/61539"
+            ]
+          ]
+        },
+        {
+          "id": "pr-61694",
+          "status": "已合并 · 正式发版待核",
+          "sourceDate": "2026-12-26",
+          "title": "HiCache 预取完成后恢复预填充组批",
+          "body": "在预填充与解码分离的重叠执行路径上，同时开启等待期间轮询 HiCache 和持续轮询输入时，L3 预取完成可解除跳过组批的状态。此前即使数据就绪，也可能等到当前前向计算结束。",
+          "implication": "长短请求混跑时复测预取完成到入批的间隔和首 token 延迟。暂无可量化的线上收益。",
+          "refs": [
+            [
+              "PR #61694",
+              "https://github.com/sgl-project/sglang/pull/61694"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "Strata",
+      "articles": [],
+      "note": "核对发行页和近期提交后，未发现上期 v0.2.44 之后可确认的窗口内新变化。"
+    },
+    {
+      "project": "Hugging Face",
+      "articles": [],
+      "note": "抽查 Transformers、Hub 等工具仓库和热门模型卡，未核实值得单列的新修订。权重和许可未全量覆盖。"
+    },
+    {
+      "project": "InferenceX",
+      "articles": [
+        {
+          "id": "pr-6015",
+          "status": "已合并并入库 · 项目实测",
+          "sourceDate": "2026-12-27",
+          "title": "GLM-5.4 在 GB200 上的首条 SGLang AgentX 曲线",
+          "body": "运行 51931985099 含 12 个并发点。8 张 GB200、TP8、MXFP8 权重、FP8 E4M3 KV、MTP 三步，SGLang 0.0.0.dev1+g2e64d25d1。并发 8 起启用 HiCache，每个进程配置 180 GB 主机 KV。并发 14 时每卡 9,452 token/s，P90 端到端 17.0 秒。并发 18 时吞吐达到每卡 11,015 token/s，P90 增至 34.4 秒。",
+          "implication": "若要求 P90 端到端不超过 20 秒，先复测并发 14。AgentX 输入输出变长，未固定长度，不能归因于 HiCache 或推算单位成本与达标吞吐。并发 6 和 24 的计数异常，构建来源也有告警。",
+          "refs": [
+            [
+              "PR #6015",
+              "https://github.com/SemiAnalysisAI/InferenceX/pull/6015"
+            ],
+            [
+              "原始运行",
+              "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/51931985099"
+            ],
+            [
+              "校验",
+              "https://github.com/SemiAnalysisAI/InferenceX/pull/6015#issuecomment-8103630990"
+            ],
+            [
+              "入库",
+              "https://github.com/SemiAnalysisAI/InferenceX/pull/6015#issuecomment-8103941038"
+            ]
+          ]
+        },
+        {
+          "id": "pr-6025",
+          "status": "已合并 · 规则修订",
+          "sourceDate": "2026-12-26",
+          "title": "GLM-5.4 线性层激活精度规则修订",
+          "body": "基准规则优先推荐 MXFP8 或 BF16，仍允许 FP8。修订仅涉及线性层激活。",
+          "implication": "提交新结果时分开标注权重、激活和 KV 精度。现有 FP8 激活结果无需仅因本次修订重跑。",
+          "refs": [
+            [
+              "PR #6025",
+              "https://github.com/SemiAnalysisAI/InferenceX/pull/6025"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
