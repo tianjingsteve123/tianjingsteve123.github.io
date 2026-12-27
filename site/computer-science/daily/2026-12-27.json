@@ -1,23 +1,67 @@
 {
   "date": "2026-12-27",
-  "start": "2026-12-26 09:18",
-  "cutoff": "2026-12-27 09:18",
-  "lead": "vLLM 为 LoRA 前缀缓存增加版本标识。同名同路径替换权重时，调用方要主动更新版本，才能避免新请求误用旧 KV。 Strata 和 Hugging Face 本期未核实到需单列的更新，模型卡及许可为抽查。",
+  "start": "2026-12-26 12:39",
+  "cutoff": "2026-12-27 19:08",
+  "lead": "On eight GB200s, GLM-5.4 generated 4.7% more tokens per second at 18 concurrent requests than at 14. At the 90th percentile, the wait for the first token rose from 1.68 to 18.26 seconds. In a separate vLLM test, splitting mixed batches cut the 99th percentile gap between tokens by 31%.",
   "communities": [
     {
       "project": "vLLM",
       "articles": [
         {
-          "id": "pr-77789",
-          "status": "已合并 · 正式发版待核",
+          "id": "pr-58013",
+          "status": "Merged · Developer benchmark",
           "sourceDate": "2026-12-26",
-          "title": "LoRA 热更新可按版本隔离前缀缓存",
-          "body": "LoRARequest 和 /v1/load_lora_adapter 新增可选 lora_version。传入后版本参与缓存块哈希，省略时仍沿用原逻辑。已有请求不会重新计算 KV。",
-          "implication": "优先复测原地更新适配器的服务。先等旧请求结束或中止，再换权重并更新版本。用相同提示词对照关闭缓存的输出，检查是否仍复用旧结果。",
+          "title": "Splitting mixed batches cuts long pauses between tokens",
+          "body": "When prompts and replies share a batch, FlashAttention 2 can assign as many GPU blocks to a single token as to a long prompt. Most of those blocks do no work. vLLM now processes those requests in a separate call. At six requests per second, the 99th percentile gap between tokens fell 31%, from 245.5 to 168.6 ms. Median time to first token fell from 281 to 211 ms.",
+          "implication": "The developer ran Llama-3.1-8B-Instruct on one 80 GB A800. Each setup ran twice with 600 random prompts per run, 1,024 input tokens and 256 output tokens. At this arrival rate, output throughput barely changed. The report omits serving precision. FlashAttention 3 and 4 are unaffected.",
           "refs": [
             [
-              "PR #77789",
+              "vLLM #58013",
+              "https://github.com/vllm-project/vllm/pull/58013"
+            ],
+            [
+              "Batch split",
+              "https://github.com/vllm-project/vllm/blob/8a24dabe22883c1640cc81b5e1f8a55b7b558cbf/vllm/v1/attention/backends/flash_attn.py#L934-L943"
+            ],
+            [
+              "Llama model card",
+              "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct"
+            ]
+          ],
+          "chart": {
+            "label": "P99 inter-token latency · 6 requests/s",
+            "unit": "ms",
+            "rows": [
+              [
+                "One call",
+                245.5
+              ],
+              [
+                "Split calls",
+                168.6
+              ]
+            ]
+          }
+        },
+        {
+          "id": "pr-77789",
+          "status": "Merged · Cache safety",
+          "sourceDate": "2026-12-26",
+          "title": "A version tag keeps old and new LoRA caches separate",
+          "body": "When a service replaces an adapter but keeps its name and path, vLLM can reuse attention data from the old weights. In a GB200 test with Qwen3-0.6B, the first request after the swap reused 192 tokens. Changing the version brought that count to zero. The second request could reuse the fresh cache.",
+          "implication": "The caller must update lora_version in LoRARequest or /v1/load_lora_adapter. Leaving it out preserves the old behavior. Finish or cancel requests using the old adapter before replacing it. Their cached keys and values stay as they were.",
+          "refs": [
+            [
+              "vLLM #77789",
               "https://github.com/vllm-project/vllm/pull/77789"
+            ],
+            [
+              "Adapter guide",
+              "https://github.com/vllm-project/vllm/blob/8215411643d993d06e1fbcc9b0806f58b68cdfef/docs/features/lora.md#L289-L304"
+            ],
+            [
+              "Model card",
+              "https://huggingface.co/Qwen/Qwen3-0.6B"
             ]
           ]
         }
@@ -27,30 +71,64 @@
       "project": "SGLang",
       "articles": [
         {
-          "id": "pr-61539",
-          "status": "已合并 · 正式发版待核",
-          "sourceDate": "2026-12-26",
-          "title": "跨设备读取结束前延迟释放 KV 页",
-          "body": "Supernode 现在按物理内存池和槽位追踪读取者。即使缓存键已被淘汰或重新映射，旧页也会等最后一个读取者退出后才释放，避免被后续批次覆盖。",
-          "implication": "使用跨设备 KV 共享的服务优先复测并发淘汰和同键重插，核对输出及空闲页计数。",
+          "id": "pr-58953",
+          "status": "Merged · Developer benchmark",
+          "sourceDate": "2026-12-27",
+          "title": "Inkling-2-Small generates more tokens but takes longer to start on average",
+          "body": "SGLang can split long attention histories across more GPU compute units when it checks draft tokens. With 64 concurrent requests, total output rose 6.6%, from 2,627 to 2,800 tokens/s. Mean time per output token fell from 11.84 to 9.98 ms. The first token took 668 ms on average, up from 573 ms, even as the median fell from 212 to 191 ms.",
+          "implication": "The developer tested one hour per setting on an internal multi-turn workload with eight MI355X GPUs, TP8, EP8 and eight-token DSpark verification. The baseline included patch #58804. Weight precision was unspecified. Short prompts showed no clear gain. A follow-up change improved throughput by less than the variation between runs.",
           "refs": [
             [
-              "PR #61539",
+              "SGLang #58953",
+              "https://github.com/sgl-project/sglang/pull/58953"
+            ],
+            [
+              "Baseline #58804",
+              "https://github.com/sgl-project/sglang/pull/58804"
+            ],
+            [
+              "Follow-up #59339",
+              "https://github.com/sgl-project/sglang/pull/59339"
+            ],
+            [
+              "Inkling-2-Small",
+              "https://huggingface.co/thinkingmachines/Inkling-2-Small"
+            ]
+          ]
+        },
+        {
+          "id": "pr-61539",
+          "status": "Merged · Cache safety",
+          "sourceDate": "2026-12-26",
+          "title": "An evicted cache page stays put until the last reader finishes",
+          "body": "One GPU could still be reading a page when another evicted its cache entry and gave the memory to a new batch. SGLang’s Supernode cache now tracks readers by physical memory pool and slot. Reusing the same key elsewhere leaves the original page protected.",
+          "implication": "The developer reported 186 passing tests on an H200. When the cache releases only some slots, the CPU may still have to wait for the GPU to identify them. The tests measured correctness only.",
+          "refs": [
+            [
+              "SGLang #61539",
               "https://github.com/sgl-project/sglang/pull/61539"
+            ],
+            [
+              "Reader tracking",
+              "https://github.com/sgl-project/sglang/blob/18d1810b87b183902d357d70e200fa4756aca8c8/python/sglang/srt/mem_cache/storage/supernode/peer.py#L62-L150"
             ]
           ]
         },
         {
           "id": "pr-61694",
-          "status": "已合并 · 正式发版待核",
+          "status": "Merged · Scheduling",
           "sourceDate": "2026-12-26",
-          "title": "HiCache 预取完成后恢复预填充组批",
-          "body": "在预填充与解码分离的重叠执行路径上，同时开启等待期间轮询 HiCache 和持续轮询输入时，L3 预取完成可解除跳过组批的状态。此前即使数据就绪，也可能等到当前前向计算结束。",
-          "implication": "长短请求混跑时复测预取完成到入批的间隔和首 token 延迟。暂无可量化的线上收益。",
+          "title": "HiCache can return a waiting prompt to the next batch sooner",
+          "body": "A prompt could sit idle after HiCache fetched its data from storage while the GPU was still processing another batch. The scheduler can now reconsider the prompt on the next poll, before the other batch finishes.",
+          "implication": "This change applies to UnifiedRadixCache with separate prefill and decode workers. Both continuous input polling and HiCache polling during waits must be on. Both default to off. The developer simulated a forward pass and reported no latency measurements.",
           "refs": [
             [
-              "PR #61694",
+              "SGLang #61694",
               "https://github.com/sgl-project/sglang/pull/61694"
+            ],
+            [
+              "Scheduler",
+              "https://github.com/sgl-project/sglang/blob/607ec2575359ded10e44387b74d92d24b9368f5f/python/sglang/srt/disaggregation/prefill.py#L1655-L1668"
             ]
           ]
         }
@@ -58,54 +136,211 @@
     },
     {
       "project": "Strata",
-      "articles": [],
-      "note": "核对发行页和近期提交后，未发现上期 v0.2.44 之后可确认的窗口内新变化。"
+      "articles": [
+        {
+          "id": "pr-11898",
+          "status": "Open proposal · Developer benchmark",
+          "sourceDate": "2026-12-27",
+          "title": "A Radeon patch speeds up long prompts with little change in decoding",
+          "body": "A Strata contributor rearranged expert calculations and reused unpacked attention weights on a 16 GB Radeon RX 6800. In two runs with a 9,477-token prompt, the card processed 174.7 and 176.2 tokens/s on v0.2.44 and 236.2 tokens/s both times with the patch. Generation speed barely changed in separate 400-token tests.",
+          "implication": "The Linux test used a fresh process each time and DeepSeek-V4.1-Flash with IQ2_XXS weights and IQ4_NL Engram. The author did not identify the checkpoint revision. First-token scores matched. Retrieval fell from 10 correct answers to 9 out of 10, but even the baseline produced different text across runs. The patch is off by default and remains unmerged.",
+          "refs": [
+            [
+              "Strata #11898",
+              "https://github.com/Niko1221/Strata/pull/11898"
+            ],
+            [
+              "Baseline v0.2.44",
+              "https://github.com/Niko1221/Strata/releases/tag/v0.2.44"
+            ],
+            [
+              "Patch",
+              "https://github.com/Niko1221/Strata/pull/11898/files"
+            ],
+            [
+              "Model family",
+              "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash"
+            ]
+          ]
+        }
+      ]
     },
     {
       "project": "Hugging Face",
-      "articles": [],
-      "note": "抽查 Transformers、Hub 等工具仓库和热门模型卡，未核实值得单列的新修订。权重和许可未全量覆盖。"
+      "trending": {
+        "observedAt": "2026-12-27T19:02:47+08:00",
+        "models": [
+          "meta-models/Muse-Glimmer-1.5-30B",
+          "zai-org/GLM-5.4",
+          "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+          "Qwen/Qwen4-35B-A3B",
+          "deepseek-ai/DeepSeek-V4.1-Flash-1214"
+        ]
+      },
+      "note": "Muse Glimmer 1.5 30B held first place on the public chart. Since December 26, GLM-5.4 has moved from third to second and Qwen4-35B-A3B from sixth to fourth. Nemotron Labs Cascade 3 slipped from fourth to sixth. These ranks reflect public interest in the original models.",
+      "articles": [
+        {
+          "id": "uni-merge-qwen4",
+          "sourceDate": "2026-12-27",
+          "status": "Open weights · Multimodal",
+          "title": "Uni-Merge gains on coding but slips on AIME 2025",
+          "body": "On December 27, inclusionAI released Uni-Merge-Qwen4-35B-A3B-General-10in1 under Apache 2.0. Its CalibFlow method combined three full models and seven adapters built on Qwen4-35B-A3B without another round of training. Hugging Face hosts the BF16 weights and smaller GGUF files.",
+          "implication": "The team’s original results show the trade-off. With the same 8,192-token limit in BF16, first-attempt success on LiveCodeBench rose from 48.00% to 50.86%. On AIME 2025 math problems, the average over four attempts fell from 77.5% to 67.5%. The current highlights table leaves out that decline.",
+          "refs": [
+            [
+              "Model card",
+              "https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1"
+            ],
+            [
+              "Full results at release",
+              "https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1/blob/b20861ebb5ecebb80a0de91c27eef11001f91f72/README.md"
+            ],
+            [
+              "Weights",
+              "https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1/tree/main"
+            ],
+            [
+              "CalibFlow paper",
+              "https://arxiv.org/abs/2612.38977"
+            ],
+            [
+              "Original Qwen4",
+              "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+            ]
+          ]
+        },
+        {
+          "id": "domainmix-16in1",
+          "sourceDate": "2026-12-27",
+          "status": "New to the top 100 · Multimodal",
+          "title": "A 0.8B model brings 16 specialists together",
+          "body": "Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1 entered the public top 100 at No. 97. Using ModuleFit, inclusionAI matched the internal activations of 16 text and vision specialists to build one 1.75 GB checkpoint. It uploaded BF16 weights on December 25 and added GGUF files on December 27 under Apache 2.0.",
+          "implication": "On the English MMBench vision test, the team reports a rise from 62.7 to 80.2 points over Qwen3.5-0.8B. The math scores need more caution. With the same reasoning settings, the original model sometimes kept thinking until it ran out of tokens. Finishing an answer accounts for part of the difference.",
+          "refs": [
+            [
+              "Model card",
+              "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1"
+            ],
+            [
+              "BF16 upload",
+              "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1/commit/84cb468ffbc4b56b883f104847d26b6cfde0b67f"
+            ],
+            [
+              "December 27 files",
+              "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1/commit/39ec1d56a5377609abde0db15f8dc1ab7292fd6a"
+            ],
+            [
+              "Qwen3.5 base",
+              "https://huggingface.co/Qwen/Qwen3.5-0.8B"
+            ]
+          ]
+        },
+        {
+          "id": "edama-server-context",
+          "sourceDate": "2026-12-26",
+          "status": "Updated evaluation · Coding agents",
+          "title": "Why the same coding agent stopped after 18 turns",
+          "body": "Third Intelligence updated its edama-petit-0.1-31b-a3b model card on December 26. With mini-swe-agent 3.1.0, most runs on a 65,536-token server hit the context limit after about 18 turns. Raising the server limit to 131,072 tokens lifted the share of SWE-bench Verified issues resolved from 20.8% to 51.1%.",
+          "implication": "The agent had one attempt per issue. The agent kept its 65,536-token window and requested room for 36,864 output tokens per call. The larger server budget let more calls go through. This test used the same December 16 Apache 2.0 research preview throughout. Third Intelligence has checked response quality only up to about 64K tokens.",
+          "chart": {
+            "label": "SWE-bench Verified · Issues resolved by server limit",
+            "unit": "%",
+            "rows": [
+              [
+                "65,536",
+                20.8
+              ],
+              [
+                "131,072",
+                51.1
+              ]
+            ]
+          },
+          "refs": [
+            [
+              "December 26 findings",
+              "https://huggingface.co/third-intelligence/edama-petit-0.1-31b-a3b/commit/15269aceba000a84f845d3d95a29697ccceca53b"
+            ],
+            [
+              "Model and limits",
+              "https://huggingface.co/third-intelligence/edama-petit-0.1-31b-a3b#known-issues"
+            ],
+            [
+              "Preview weights",
+              "https://huggingface.co/third-intelligence/edama-petit-0.1-31b-a3b/commit/eb2fb0ad4ab1a16b7a15d3a857ff9e35865d35c1"
+            ],
+            [
+              "Agent version",
+              "https://github.com/SWE-agent/mini-swe-agent/releases/tag/v3.1.0"
+            ]
+          ]
+        }
+      ]
     },
     {
       "project": "InferenceX",
       "articles": [
         {
           "id": "pr-6015",
-          "status": "已合并并入库 · 项目实测",
+          "status": "Published · AgentX benchmark",
           "sourceDate": "2026-12-27",
-          "title": "GLM-5.4 在 GB200 上的首条 SGLang AgentX 曲线",
-          "body": "运行 51931985099 含 12 个并发点。8 张 GB200、TP8、MXFP8 权重、FP8 E4M3 KV、MTP 三步，SGLang 0.0.0.dev1+g2e64d25d1。并发 8 起启用 HiCache，每个进程配置 180 GB 主机 KV。并发 14 时每卡 9,452 token/s，P90 端到端 17.0 秒。并发 18 时吞吐达到每卡 11,015 token/s，P90 增至 34.4 秒。",
-          "implication": "若要求 P90 端到端不超过 20 秒，先复测并发 14。AgentX 输入输出变长，未固定长度，不能归因于 HiCache 或推算单位成本与达标吞吐。并发 6 和 24 的计数异常，构建来源也有告警。",
+          "title": "GLM-5.4 reaches peak throughput at a cost to first-token latency",
+          "body": "At 14 concurrent AgentX requests on eight GB200s, SGLang processed 9,452 input and output tokens/s per GPU. At 18, throughput peaked at 11,015, up 16.5%. Generated output rose just 4.7%, from 75.35 to 78.85 tokens/s per GPU. The server had 16 active slots. At the 90th percentile, the wait for the first token jumped from 1.68 to 18.26 seconds and the gap between tokens rose from 9.12 to 14.74 ms.",
+          "implication": "InferenceX published the December 26 UTC run on December 27 Beijing time. Both points used TP8, MXFP8 weights, FP8 E4M3 cache, 180 GB of HiCache per rank and three-step prediction with simulated acceptance length 2.98. Prompt and reply lengths varied, so the test cannot isolate HiCache’s effect. The validator flagged server counts at 6 and 24 requests and could not trace the SGLang build to an upstream commit.",
           "refs": [
             [
-              "PR #6015",
+              "December 25 model overview",
+              "https://inferencex.semianalysis.com/news/2026-12-25-glm-5-4-loop-transformer-agentx"
+            ],
+            [
+              "InferenceX #6015",
               "https://github.com/SemiAnalysisAI/InferenceX/pull/6015"
             ],
             [
-              "原始运行",
+              "Benchmark run",
               "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/51931985099"
             ],
             [
-              "校验",
+              "GB200 latency curve",
+              "https://inferencex.semianalysis.com/infx/inference?g_model=GLM-5.4&g_rundate=2026-12-26&i_seq=agentic-traces&i_prec=fp8&i_metric=y_tpPerGpu&i_gpus=gb200_sglang&i_dates=2026-12-26%7Er51931985099&i_focus=gb200_sglang&i_e2e_xmetric=&i_xmode=e2e"
+            ],
+            [
+              "GLM-5.4 checkpoint",
+              "https://huggingface.co/zai-org/GLM-5.4/tree/cd20088dd857fdd2f08cf7a040e7d82a1133e32c"
+            ],
+            [
+              "Raw data",
+              "https://inferencex.semianalysis.com/api/v1/benchmarks?model=GLM-5.4&runId=51931985099&exactRun=true"
+            ],
+            [
+              "Validation notes",
               "https://github.com/SemiAnalysisAI/InferenceX/pull/6015#issuecomment-8103630990"
             ],
             [
-              "入库",
+              "Publication record",
               "https://github.com/SemiAnalysisAI/InferenceX/pull/6015#issuecomment-8103941038"
             ]
           ]
         },
         {
           "id": "pr-6025",
-          "status": "已合并 · 规则修订",
-          "sourceDate": "2026-12-26",
-          "title": "GLM-5.4 线性层激活精度规则修订",
-          "body": "基准规则优先推荐 MXFP8 或 BF16，仍允许 FP8。修订仅涉及线性层激活。",
-          "implication": "提交新结果时分开标注权重、激活和 KV 精度。现有 FP8 激活结果无需仅因本次修订重跑。",
+          "status": "Rules clarified · AgentX",
+          "sourceDate": "2026-12-27",
+          "title": "When can a compressed GLM-5.4 model count as BF16?",
+          "body": "On December 27, InferenceX clarified that NF12 storage qualifies wherever AgentX requires BF16 if it restores every original bit. Groups that cannot fit stay in BF16. An index tells the decoder where to find them. Rounding or clipping disqualifies the result.",
+          "implication": "That distinction matters when comparing submissions. The December 26 guidance on GLM-5.4 recommends MXFP8 or BF16 for linear layer activations and still allows FP8. Neither rule reports a speed gain.",
           "refs": [
             [
-              "PR #6025",
+              "December 27 clarification",
+              "https://github.com/SemiAnalysisAI/InferenceX/pull/6033"
+            ],
+            [
+              "Activation policy",
               "https://github.com/SemiAnalysisAI/InferenceX/pull/6025"
+            ],
+            [
+              "Precision rules",
+              "https://github.com/SemiAnalysisAI/InferenceX/blob/3aaeaa10d71ebf308435013ee8a91caf0d02ff65/inferencex-e2e/docs/MODELS.md"
             ]
           ]
         }
