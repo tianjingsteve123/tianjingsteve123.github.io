@@ -7,7 +7,8 @@ import re
 import xml.etree.ElementTree as ET
 
 HOME = 'https://tianjingsteve123.github.io/'
-ESSAYS = ('digital-biology/ai-discovered-zh/', 'digital-biology/pairformer-zh/',
+ESSAYS = ('digital-biology/biomni-swarm-zh/', 'digital-biology/ai-discovered-zh/',
+          'digital-biology/pairformer-zh/',
           'research/context-memory/', 'luv-sic/en/', 'research/imaging-notes/', 'coffee/')
 ATOM = 'http://www.w3.org/2005/Atom'
 

@@ -404,6 +404,9 @@ details[open]>summary::after {content:"−"}
 }
 </style>
   <style>
+    #biomni-actions {grid-template-columns:1fr;gap:.6rem}
+    @media(max-width:38rem) { #projects #biomni-actions {display:grid;grid-template-columns:repeat(auto-fit,minmax(8.6rem,1fr));width:100%} }
+    #biomni-actions a {min-height:2.75rem;white-space:nowrap}
     @media screen and (min-width: 78rem) {
       .workspace-layout { display:grid; grid-template-columns:11rem minmax(0,1fr); gap:2rem; width:min(94%,85rem); margin:auto }
       .workspace-layout main { width:100%; min-width:0 }
@@ -442,6 +445,16 @@ details[open]>summary::after {content:"−"}
           <p data-daily-briefs><time datetime="2026-12-23">Dec&nbsp;23</time> · <a href="/digital-biology/deals/2026-12-23/#formation-medivir" aria-label="Digital Biology · Why pay US$30 million upfront for a drug that missed its pain endpoint?">Why pay US$30 million upfront for a drug that missed its pain endpoint?</a> · <a href="/computer-science/#daily/2026-12-23/hugging-face" aria-label="Computer Science · Hugging Face Trending · A second pass helps NVIDIA’s Dory2.0 solve more coding tasks">Hugging Face Trending · A second pass helps NVIDIA’s Dory2.0 solve more coding tasks</a></p>
         </div>
       </header>
+      <aside class="project-item" lang="zh-CN" aria-labelledby="biomni-title" data-keywords="知识图谱 100 种罕见病 Phylo Biomni Lab Swarm agent replay multi-agent rare disease atlas Orphanet knowledge graph OpenADMET CYP inhibition macro-RMSE checkpoint therapy immunotherapy Elo 多智能体 免疫检查点 假设">
+        <div><div class="sub">多智能体研究回放 · 2026-12-28</div>
+          <h2 id="biomni-title"><a class="project-title" href="/digital-biology/biomni-swarm-zh/">Biomni Swarm 罕见病图谱</a></h2>
+          <p>500 个智能体从 100 种罕见病的资料中整理出 4,539 条关系。另两段回放展示了 50 次 CYP 抑制预测实验，以及 33 个肿瘤免疫治疗假说的评比。</p>
+        </div>
+        <div id="biomni-actions">
+          <a class="btn primary" href="/digital-biology/biomni-swarm-zh/">三组案例图解 →</a>
+          <a class="btn" href="https://biomni.phylo.bio/replay/share_e0967dcbdf52481e8ce09892bf190be8" target="_blank" rel="noopener noreferrer">罕见病回放 ↗</a>
+        </div>
+      </aside>
       <aside class="project-item" lang="zh-CN" aria-labelledby="ai-discovered-title" data-keywords="AI-discovered AI-derived drug candidates Georgi Tancev AI Chemistry clinical trials rentosertib 10.3390/aichem1040023">
         <div><div class="sub">论文导读 · 2026-12-27</div>
           <h2 id="ai-discovered-title"><a class="project-title" href="/digital-biology/ai-discovered-zh/">107 个“AI 发现”的候选药，临床进展如何？</a></h2>

@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8faf9">
+  <meta name="referrer" content="no-referrer">
+  <title>Biomni Swarm 的三次研究回放 · Digital Biology</title>
+  <meta name="description" content="从 100 种罕见病的知识图谱，到 50 次 CYP 抑制预测实验和 33 个免疫治疗假说，读懂 Biomni Swarm 的分工、结果与证据。">
+  <meta property="og:title" content="Biomni Swarm 的三次研究回放">
+  <meta property="og:description" content="用三张交互图查看罕见病疗法覆盖、模型验证误差和假说排名区间，回到 Phylo 的原始记录。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://tianjingsteve123.github.io/digital-biology/biomni-swarm-zh/">
+  <link rel="canonical" href="https://tianjingsteve123.github.io/digital-biology/biomni-swarm-zh/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Tianjing Zhang · Notes and briefings" href="/feed.xml">
+  <style>
+    :root {
+      --ink:#162e2a; --muted:#526863; --leaf:#006a5b; --paper:#f8faf9; --rule:#cdded8;
+      --mint:#e4f1eb; --amber:#995018; --mono:ui-monospace,"SFMono-Regular",Consolas,monospace;
+      --serif:Georgia,"Songti SC","Noto Serif CJK SC",serif;
+    }
+    * {box-sizing:border-box}
+    [hidden] {display:none!important}
+    body {margin:0;background:var(--paper);color:var(--ink);font:1.03rem/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+    main,.bar,footer {width:min(91%,68rem);margin:auto}
+    a {color:var(--leaf);text-decoration-thickness:1px;text-underline-offset:.21em}
+    a:hover {text-decoration-thickness:2px}
+    a:focus-visible,button:focus-visible {outline:3px solid #b76020;outline-offset:3px}
+    .bar,footer,.meta,.figure-top,.links {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem}
+    .bar,footer {font-size:.9rem;border-bottom:1px solid var(--rule);padding:.45rem 0}
+    .bar a,footer a,.links a {display:inline-flex;align-items:center;min-height:44px}
+    .bar a,footer a {text-decoration:none}
+    .bar a:first-child {font-weight:600}
+    .bar a:hover,footer a:hover {text-decoration:underline}
+    header {padding:clamp(1.6rem,3.4vw,3.2rem) 0 1.55rem}
+    .meta,.step {font:600 .8rem/1.5 var(--mono);letter-spacing:.06em;color:var(--leaf)}
+    .meta {justify-content:flex-start;column-gap:0}
+    .meta time {margin-left:.9rem}
+    time {font-weight:400;letter-spacing:0;color:var(--muted)}
+    h1,h2,h3,figure,p,ul,ol {margin:0}
+    h1,h2 {font-family:var(--serif);text-wrap:balance}
+    h1 {font-size:clamp(2rem,4.75vw,3.35rem);letter-spacing:-.035em;line-height:1.26;margin:.55rem 0 .75rem}
+    h1 span {white-space:nowrap}
+    header p {max-width:48em;color:var(--muted);font-size:1.07rem}
+    .index {display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--rule)}
+    .index a {display:flex;align-items:baseline;justify-content:center;gap:0;font-weight:600;padding:.82rem .3rem;text-decoration:none}
+    .index a:hover,.index a:focus-visible {background:var(--mint)}
+    .index span {margin-right:.65rem;font:400 .85rem var(--mono);color:var(--muted)}
+    section {padding:clamp(2.1rem,4.6vw,3.75rem) 0;border-bottom:1px solid var(--rule)}
+    .case {display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:clamp(1.7rem,4.4vw,3.75rem);align-items:start}
+    h2 {font-size:clamp(1.55rem,2.66vw,2.12rem);letter-spacing:-.02em;line-height:1.45;margin:.62rem 0 1rem}
+    .story p+p {margin-top:.88rem}
+    .story strong {color:var(--leaf)}
+    .links {justify-content:flex-start;margin-top:1.3rem;gap:.4rem 0;font-size:.92rem}
+    .links + p {margin-top:1.1rem}
+    .links a+a {margin-left:1rem}
+    .replay {padding:.4rem 1.05rem;border-radius:.42rem;background:var(--leaf);color:white;text-decoration:none;font-weight:600}
+    .replay:hover {background:#084c43}
+    figure {background:white;border:1px solid var(--rule);border-radius:.85rem;padding:clamp(1rem,2.2vw,1.7rem);font-variant-numeric:tabular-nums}
+    h3 {font-size:1.07rem;line-height:1.55}
+    .figure-top {margin-bottom:1rem;gap:.6rem}
+    .switch {display:flex;gap:2px;border:1px solid var(--rule);border-radius:.5rem;padding:3px;background:var(--paper)}
+    button {border:0;color:var(--muted);background:none;font:inherit;cursor:pointer;touch-action:manipulation}
+    .switch button {font-size:.85rem;font-weight:600;min-height:2.45rem;padding:0 .75rem;border-radius:.31rem}
+    .switch button[aria-pressed=true] {color:white;background:var(--leaf)}
+    .switch button[aria-pressed=false]:hover {background:var(--mint)}
+    figcaption {font-size:.9rem;line-height:1.65;color:var(--muted);border-top:1px solid var(--rule);padding-top:.85rem;margin-top:1rem}
+    .readout {color:var(--ink);font-weight:600;display:block;margin-bottom:.2rem}
+    .atlas-grid,.rounds {list-style:none;padding:0}
+    .atlas-grid li {display:grid;grid-template-columns:5.1rem 1fr 3.25rem;gap:.7rem;align-items:center;font-size:.92rem;min-height:1.94rem}
+    .atlas-grid b,.rounds b {font-family:var(--mono);font-weight:500;text-align:right}
+    .dots {display:grid;grid-template-columns:repeat(10,1fr);justify-items:center}
+    .dots i {width:clamp(.58rem,1vw,.85rem);height:clamp(.58rem,1vw,.85rem);background:white;border:1px solid #92aaa2;border-radius:50%}
+    .dots .lit {background:var(--leaf);border-color:var(--leaf)}
+    [data-gaps] .lit,[data-gaps] .switch button[aria-pressed=true] {background:var(--amber);border-color:var(--amber)}
+    .axis {display:flex;justify-content:space-between;color:var(--muted);font:.8rem var(--mono);margin:0 4.25rem .45rem 4.8rem}
+    .rounds li {display:grid;grid-template-columns:4.1rem minmax(0,1fr) 3.55rem;align-items:center;gap:.7rem;font-size:.93rem;min-height:2.55rem}
+    .track {position:relative;height:2px;background:#e1ebe6}
+    .track::before {content:"";display:block;width:var(--x);height:100%;background:var(--leaf)}
+    .track::after {content:"";position:absolute;left:var(--x);top:50%;transform:translate(-50%,-50%);width:.72rem;height:.72rem;background:var(--leaf);border-radius:50%;outline:2px solid white}
+    .rounds li:first-child .track::after {background:#788984}
+    .rounds li:last-child {font-weight:600;color:var(--leaf)}
+    .rounds li:last-child .track::after {width:.92rem;height:.92rem}
+    .track:not([style]),.range i:not([style]) {visibility:hidden}
+    [data-matches] .range {display:block}
+    [data-matches] .axis-note {display:none}
+    table {width:100%;border-collapse:collapse;font-size:.9rem;line-height:1.5}
+    th,td {text-align:right;border-bottom:1px solid #e1ebe6;padding:.65rem .12rem}
+    thead th {color:var(--muted);font-weight:500;font-size:.82rem;padding-top:0}
+    th:first-child {text-align:left;padding-left:0}
+    tbody th {font-weight:500}
+    tr:last-child>* {border-bottom:0}
+    td {font-family:var(--mono);white-space:nowrap}
+    th small {display:inline-block;min-width:2.5em;color:var(--muted);font:400 .84rem var(--mono)}
+    .ranks th:last-child {width:41%}
+    .ranks td:last-child {padding-left:.55rem}
+    .range {display:grid;grid-template-columns:1fr 2.75rem;align-items:center;gap:.45rem}
+    .range i {display:block;height:.54rem;border-radius:1rem;background:linear-gradient(to right,#e3eee9 var(--left),var(--leaf) var(--left) var(--right),#e3eee9 var(--right))}
+    .detail {color:var(--muted);font-size:.91rem;line-height:1.75;border-left:3px solid var(--rule);padding-left:1rem;margin-top:1.15rem}
+    .sources {padding:1.9rem 0;color:var(--muted);font-size:.94rem}
+    .sources h2 {color:var(--ink);font-weight:600;line-height:1.5;font-family:inherit;font-size:1.15rem;margin:0 0 .5rem}
+    .sources p {max-width:61em}
+    footer {border:0;padding:.8rem 0 2.7rem}
+    @media(max-width:58rem) {
+      .case {grid-template-columns:1fr;gap:1.45rem}
+      main,.bar,footer {width:min(91%,40rem)}
+      h2 {font-size:1.75rem;text-wrap:pretty}
+      .index span {margin-right:.45rem}
+      .dots i {width:.78rem;height:.78rem}
+    }
+    @media(max-width:36rem) {
+      body,header p {font-size:1rem}
+      .bar,footer {font-size:.8rem;column-gap:.5rem}
+      .bar a,footer a {min-height:44px}
+      h1 {font-size:clamp(1.3rem,6.6vw,2.35rem)}
+      h2 {font-size:clamp(1.36rem,5.6vw,1.7rem)}
+      .index a {display:block;text-align:center;font-size:.9rem;padding:.65rem .05rem}
+      .index span {display:block;margin:0 0 .18rem;font-size:.74rem}
+      .meta,.step {font-size:.75rem}
+      .links {margin-top:1rem}
+      .dots i {width:clamp(.48rem,2.26vw,.79rem);height:clamp(.48rem,2.26vw,.79rem)}
+      .atlas-grid li {grid-template-columns:4.65rem 1fr 2.8rem;gap:.35rem;font-size:.86rem}
+      .rounds li {font-size:.85rem;grid-template-columns:3.3rem 1fr 3.35rem}
+      .axis {margin-inline:4rem 4.05rem;font-size:.74rem}
+      .switch {width:100%}
+      .figure-top {display:grid;grid-template-columns:1fr;gap:.6rem}
+      .links {font-size:.86rem}
+      .replay {padding-inline:.8rem}
+      .switch button {flex:1;padding-inline:.3rem}
+      th small {display:block;font-size:.74rem}
+      table {font-size:.84rem}
+      .ranks th:last-child {width:35%}
+      .range {grid-template-columns:1fr}
+      .range {gap:.3rem}
+    }
+    @media(max-width:22rem) {
+      .bar,footer {font-size:.74rem}
+      figure {padding:.86rem}
+      .links {font-size:.82rem}
+      .links a+a {margin-left:.6rem}
+      .ranks th:last-child {width:30%}
+    }
+    @media print {
+      .case {display:block}
+      .index,.switch,.bar,footer {display:none}
+      figure {break-inside:avoid;margin-top:1rem}
+      .replay {background:none;color:var(--leaf);padding:0}
+      * {print-color-adjust:exact}
+    }
+  </style>
+</head>
+<body>
+  <nav class="bar" aria-label="站点导航">
+    <a href="/digital-biology/workspace/">← Digital Biology Workspace</a>
+    <a href="https://phylo.bio/blog/biomni-agent-swarm" target="_blank" rel="noopener noreferrer">Phylo 原文 ↗</a>
+  </nav>
+  <main>
+    <header id="top">
+      <div class="meta"><span>研究笔记 · 多智能体</span><time datetime="2026-12-28">2026-12-28</time></div>
+      <h1><span>Biomni Swarm</span> 研究回放</h1>
+      <p>500 个智能体怎样整理 100 种罕见病的证据？对照三次回放，看研究团队如何分工建图谱、筛选模型和评议假说。</p>
+    </header>
+    <nav class="index" aria-label="跳转到案例">
+      <a href="#atlas"><span>01</span>罕见病图谱</a>
+      <a href="#cyp"><span>02</span>CYP 预测</a>
+      <a href="#hypotheses"><span>03</span>假说评比</a>
+    </nav>
+    <section class="case" id="atlas" aria-labelledby="atlas-title">
+      <div class="story">
+        <div class="step">01 / 03　并行检索与汇总</div>
+        <h2 id="atlas-title">多少种罕见病已有获批疗法？</h2>
+        <p>Phylo 从 Orphanet 选取 100 种罕见病，分成 10 组，每组 10 种。500 个智能体按器官系统、疾病和研究主题分工，为每种疾病整理遗传、诊断、治疗和临床试验等 9 个方面的证据。</p>
+        <div class="links">
+          <a class="replay" href="https://biomni.phylo.bio/replay/share_e0967dcbdf52481e8ce09892bf190be8" target="_blank" rel="noopener noreferrer">打开罕见病图谱回放 ↗</a>
+          <a href="https://cdn.sanity.io/images/68oocy6x/production/9cbcdc758e61478b382b381b1461533822fef564-2000x1168.png" target="_blank" rel="noopener noreferrer">核对原图 2 ↗</a>
+        </div>
+        <p>100 张图谱共包含 <strong>4,539 条三元组</strong>。每条三元组记录两个实体和它们之间的关系。譬如，成骨不全症与 <strong>COL1A1</strong> 有关联。沿着这个基因，还能找到心血管章节中的血管型 Ehlers-Danlos 综合征。图谱里共有 11 个基因连接了不同系统的疾病。</p>
+        <p>在这 100 种病中，<strong>50 种</strong>已有针对该病获批的疗法。团队还检索到 1,794 项开放的干预性试验，但有 14 种病一项也没查到。</p>
+        <p class="detail">500 个智能体分批参与。Phylo 发布时给出的并发上限为 10 个，仅凭参与总数无法推算 GPU 用量。</p>
+      </div>
+      <figure id="coverage" aria-labelledby="coverage-title">
+        <div class="figure-top">
+          <h3 id="coverage-title">每组 10 种病的疗法覆盖情况</h3>
+          <div class="switch" role="group" aria-label="选择疗法状态" hidden>
+            <button type="button" aria-pressed="true">有获批疗法</button>
+            <button type="button" aria-pressed="false">未见获批疗法</button>
+          </div>
+        </div>
+        <ul class="atlas-grid" aria-label="各系统有获批疗法的疾病数">
+          <li>神经系统<span class="dots" aria-hidden="true"></span><b>8/10</b></li>
+          <li>神经肌肉<span class="dots" aria-hidden="true"></span><b>4/10</b></li>
+          <li>代谢<span class="dots" aria-hidden="true"></span><b>7/10</b></li>
+          <li>溶酶体<span class="dots" aria-hidden="true"></span><b>9/10</b></li>
+          <li>线粒体<span class="dots" aria-hidden="true"></span><b>3/10</b></li>
+          <li>血液系统<span class="dots" aria-hidden="true"></span><b>8/10</b></li>
+          <li>免疫系统<span class="dots" aria-hidden="true"></span><b>4/10</b></li>
+          <li>骨骼系统<span class="dots" aria-hidden="true"></span><b>3/10</b></li>
+          <li>肾脏<span class="dots" aria-hidden="true"></span><b>3/10</b></li>
+          <li>心血管<span class="dots" aria-hidden="true"></span><b>1/10</b></li>
+        </ul>
+        <figcaption>
+          <span class="readout" aria-live="polite">溶酶体组有 9 种病已有获批疗法，心血管组仅 1 种。</span>
+          每行代表选取的 10 种病。数据来自 2026 年 11 月 13 日的回放，不能据此估计所有罕见病的疗法覆盖率。
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="case" id="cyp" aria-labelledby="cyp-title">
+      <div class="story">
+        <div class="step">02 / 03　分轮比较模型</div>
+        <h2 id="cyp-title">CYP 抑制预测误差降了多少？</h2>
+        <p>团队用 OpenADMET 数据预测化合物对 4 种药物代谢酶的抑制强度。基线模型用 RDKit 分子描述符训练 LightGBM。每轮 10 个智能体并行尝试不同方案，下一轮从当轮最好的方案出发。5 轮共完成 50 次实验。</p>
+        <div class="links">
+          <a class="replay" href="https://biomni.phylo.bio/replay/share_643d7f678f054848b66a3df33c839ab7" target="_blank" rel="noopener noreferrer">打开 CYP 预测回放 ↗</a>
+          <a href="https://cdn.sanity.io/images/68oocy6x/production/355c78e03129e202c1bc9c31b370eb6235aafcb5-2000x1168.png" target="_blank" rel="noopener noreferrer">核对原图 1 ↗</a>
+        </div>
+        <p>团队在同一组 981 个验证化合物上，分别计算 4 种酶的均方根误差，再取平均值（macro-RMSE）。这个指标从 <strong>0.7838 降至 0.7037</strong>。第一轮就贡献了总降幅的 51.6%。后续改进主要来自组合多个模型。比如，ChemBERTa 单独使用时误差为 0.852，加入组合后却能降低误差。</p>
+        <p class="detail">五轮选择反复使用同一个验证集。官方测试集的 750 个化合物没有参与评估，10.2% 的降幅能否在新数据上保持，仍需独立测试。</p>
+      </div>
+      <figure id="error" aria-labelledby="error-title">
+        <div class="figure-top">
+          <h3 id="error-title">五轮实验的验证集表现</h3>
+          <div class="switch" role="group" aria-label="比较预测表现" hidden>
+            <button type="button" aria-pressed="true">验证误差</button>
+            <button type="button" aria-pressed="false">相对基线降幅</button>
+          </div>
+        </div>
+        <div class="axis" aria-hidden="true" hidden><span>0.70</span><span>0.75</span><span>0.80</span></div>
+        <ol class="rounds" aria-label="各轮验证误差">
+          <li>基线<span class="track" aria-hidden="true"></span><b>0.7838</b></li>
+          <li>第 1 轮<span class="track" aria-hidden="true"></span><b>0.7425</b></li>
+          <li>第 2 轮<span class="track" aria-hidden="true"></span><b>0.7243</b></li>
+          <li>第 3 轮<span class="track" aria-hidden="true"></span><b>0.7214</b></li>
+          <li>第 4 轮<span class="track" aria-hidden="true"></span><b>0.7060</b></li>
+          <li>第 5 轮<span class="track" aria-hidden="true"></span><b>0.7037</b></li>
+        </ol>
+        <figcaption>
+          <span class="readout" aria-live="polite">误差越低越好。第 1 轮从基线下降 0.0413，最后一轮再下降 0.0023。</span>
+          每轮的结果都来自同一验证集。4 种酶分别是 CYP1A2、CYP2C9、CYP2D6 和 CYP3A4。
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="case" id="hypotheses" aria-labelledby="hypotheses-title">
+      <div class="story">
+        <div class="step">03 / 03　提出与评议假说</div>
+        <h2 id="hypotheses-title">同一患者接受免疫治疗后，转移灶为何有的缩小、有的增大？</h2>
+        <p>围绕免疫检查点治疗后的不同反应，5 个智能体分别从器官环境、肿瘤遗传、免疫遗传、治疗史和测量方式提出解释。4 个评审智能体提出质疑，两轮修订后，假说从 25 个增至 33 个。</p>
+        <div class="links">
+          <a class="replay" href="https://biomni.phylo.bio/replay/share_2c62339c302d43039099d0707d2d91dd" target="_blank" rel="noopener noreferrer">打开假说评比回放 ↗</a>
+          <a href="https://cdn.sanity.io/images/68oocy6x/production/67f03402d384fdf773903fc0077a9c849ab37a96-2000x1168.png" target="_blank" rel="noopener noreferrer">核对原图 3 ↗</a>
+        </div>
+        <p>主智能体对 33 个假说做了 <strong>180 次两两比较</strong>。每个假说的 Elo 评分从 1,200 分起步，随每次胜负更新。排名最靠前的两个解释指向不同问题，一个关注抗原呈递，另一个关注治疗前各病灶的生长速度。</p>
+        <p class="detail">所有比较都由同一个主智能体裁决。排名反映它对论证的判断。假说仍待实验验证，分数也不能用来预测患者的治疗反应。</p>
+      </div>
+      <figure id="ranking" aria-labelledby="ranking-title">
+        <div class="figure-top">
+          <h3 id="ranking-title">33 个假说中的前 6 名</h3>
+          <div class="switch" role="group" aria-label="选择假说比较指标" hidden>
+            <button type="button" aria-pressed="true">排名区间</button>
+            <button type="button" aria-pressed="false">胜负记录</button>
+          </div>
+        </div>
+        <table class="ranks">
+          <thead><tr><th scope="col">假说简述</th><th scope="col">Elo</th><th scope="col">90% 排名区间</th></tr></thead>
+          <tbody>
+            <tr data-match="17–1"><th scope="row"><small>H21</small>有条件的抗原呈递逃逸</th><td>1,368</td><td><span class="range"><i aria-hidden="true"></i><span>1–3</span></span></td></tr>
+            <tr data-match="13–1"><th scope="row"><small>H11</small>治疗前生长趋势延续</th><td>1,335</td><td><span class="range"><i aria-hidden="true"></i><span>1–3</span></span></td></tr>
+            <tr data-match="9–3"><th scope="row"><small>H12</small>测量阈值造成的假象</th><td>1,290</td><td><span class="range"><i aria-hidden="true"></i><span>2–8</span></span></td></tr>
+            <tr data-match="12–5"><th scope="row"><small>H16</small>放疗或消融后的瘢痕</th><td>1,265</td><td><span class="range"><i aria-hidden="true"></i><span>3–10</span></span></td></tr>
+            <tr data-match="9–5"><th scope="row"><small>H15</small>器官差异影响影像和 ctDNA</th><td>1,258</td><td><span class="range"><i aria-hidden="true"></i><span>4–12</span></span></td></tr>
+            <tr data-match="7–2"><th scope="row"><small>E06</small>抗体与 CD8 免疫 PET 联合评估</th><td>1,255</td><td><span class="range"><i aria-hidden="true"></i><span>2–9</span></span></td></tr>
+          </tbody>
+        </table>
+        <figcaption>
+          <span class="readout" aria-live="polite">前两名相差 33 分，重采样得到的 90% 排名区间却同为第 1 至 3 名。</span>
+          <span class="axis-note">图中横线从左到右对应第 1 至 12 名，深色段表示重采样后各假说的排名区间。</span> 评分与胜负均来自主智能体的评判。
+        </figcaption>
+      </figure>
+    </section>
+    <section class="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title">资料与口径</h2>
+      <p>三段回放均来自 Phylo 于 2026 年 11 月 24 日发布的 <a href="https://phylo.bio/blog/biomni-agent-swarm" rel="noopener noreferrer" target="_blank">Biomni Swarm 介绍文章 ↗</a>。图表按原文图 2、图 1、图 3 的数值重绘，中文解读和降幅换算由本站整理。结果由 Phylo 报告，本站未独立复现。原始回放在 Biomni Lab 打开，需要启用 JavaScript。</p>
+    </section>
+  </main>
+  <footer><a href="/digital-biology/workspace/">← 返回 Digital Biology Workspace</a><a href="/">Tianjing Zhang</a></footer>
+  <script>
+    // The printed numbers are the data source. Every case is readable without JavaScript.
+    function comparison(figure, draw) {
+      const group = figure.querySelector('.switch');
+      const buttons = [...group.querySelectorAll('button')];
+      const summary = figure.querySelector('.readout');
+      const original = summary.textContent;
+      function setView(index) {
+        buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(index === i)));
+        summary.textContent = draw(index === 1) || original;
+      }
+      buttons.forEach((button, i) => button.addEventListener('click', () => setView(i)));
+      setView(0);
+      group.hidden = false;
+    }
+
+    const atlas = document.getElementById('coverage');
+    const groups = [...atlas.querySelectorAll('li')].map(row => {
+      const count = row.querySelector('b');
+      const [approved, total] = count.textContent.split('/').map(Number);
+      const dots = row.querySelector('.dots');
+      for (let i = 0; i < total; i++) dots.appendChild(document.createElement('i'));
+      return {count, approved, total, dots};
+    });
+    comparison(atlas, gaps => {
+      atlas.toggleAttribute('data-gaps', gaps);
+      atlas.querySelector('ul').setAttribute('aria-label', gaps ? '各系统未见获批疗法的疾病数' : '各系统有获批疗法的疾病数');
+      for (const {count, approved, total, dots} of groups) {
+        count.textContent = (gaps ? total - approved : approved) + '/' + total;
+        [...dots.children].forEach((dot, i) => dot.classList.toggle('lit', gaps ? i >= approved : i < approved));
+      }
+      return gaps ? '心血管组中有 9 种病未见获批疗法，线粒体、骨骼和肾脏组各有 7 种。' : '';
+    });
+
+    const errors = document.getElementById('error');
+    const rounds = [...errors.querySelectorAll('li')].map(row => ({
+      field: row.querySelector('b'), track: row.querySelector('.track'), score: Number(row.querySelector('b').textContent)
+    }));
+    const baseline = rounds[0].score;
+    const axis = errors.querySelector('.axis');
+    comparison(errors, reduction => {
+      const labels = reduction ? ['0%', '6%', '12%'] : ['0.70', '0.75', '0.80'];
+      [...axis.children].forEach((tick, i) => tick.textContent = labels[i]);
+      axis.hidden = false;
+      errors.querySelector('ol').setAttribute('aria-label', reduction ? '相对基线的验证误差降幅' : '各轮验证误差');
+      for (const {field, track, score} of rounds) {
+        const delta = 100 * (baseline - score) / baseline;
+        const fraction = reduction ? delta / 12 : (score - .70) / .10;
+        field.textContent = reduction ? delta.toFixed(1) + '%' : score.toFixed(4);
+        track.style.setProperty('--x', (100 * fraction) + '%');
+      }
+      return reduction ? '降幅越大越好。第 5 轮相对基线下降了 (0.7838 − 0.7037) ÷ 0.7838 ≈ 10.2%。' : '';
+    });
+
+    const ranking = document.getElementById('ranking');
+    const rows = [...ranking.querySelectorAll('tbody tr')].map(row => {
+      const label = row.querySelector('.range span');
+      const interval = label.textContent;
+      const [low, high] = interval.split('–').map(Number);
+      const mark = row.querySelector('.range i');
+      mark.style.setProperty('--left', (100 * (low - 1) / 12) + '%');
+      mark.style.setProperty('--right', (100 * high / 12) + '%');
+      return {label, interval, record: row.dataset.match, mark};
+    });
+    comparison(ranking, matches => {
+      ranking.querySelector('thead th:last-child').textContent = matches ? '胜 – 负' : '90% 排名区间';
+      for (const {label, interval, record, mark} of rows) {
+        mark.hidden = matches;
+        label.textContent = matches ? record : interval;
+      }
+      ranking.toggleAttribute('data-matches', matches);
+      return matches ? 'H21 参加了 18 次比较，H11 参加了 14 次。每个假说参与比较的次数不同。' : '';
+    });
+  </script>
+</body>
+</html>

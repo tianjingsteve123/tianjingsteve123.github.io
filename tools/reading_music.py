@@ -108,6 +108,7 @@ def destinations(site):
             if (site / "digital-biology/course") not in page.parents and page not in (
                 site / "digital-biology/pairformer-zh/index.html",
                 site / "digital-biology/ai-discovered-zh/index.html",
+                site / "digital-biology/biomni-swarm-zh/index.html",
             ):
                 yield page
 
