@@ -1,0 +1,219 @@
+{
+  "date": "2026-12-28",
+  "cutoff": "2026-12-28T10:53:04+08:00",
+  "editorial_version": 2,
+  "headline": "Can one injection control psoriasis for 24 weeks?",
+  "summary": "Everest agreed to pay CNY 220 million upfront for regional rights to SCT650C. The phase 3 trial measures skin clearance at week 16. Patients will also want to know whether symptoms return before their next injection. Two earlier disclosures cover a cell therapy plant in Hefei and a US public offering.",
+  "coverage_note": "We checked public sources from December 27 at 20:38 to December 28 at 10:53 Shanghai time and revisited the preceding 48 hours. Everest disclosed its license today. We added two earlier announcements with their original dates, the December 24 Series A+ and Prelude’s December 17 US pricing. We checked six publications and ten investors. Endpoints, Fierce Biotech, ARCH and some SEC filings were inaccessible. We could not verify participation by any investor on the watchlist. Coverage is selective.",
+  "cases": [
+    {
+      "id": "everest-sinocelltech-sct650c",
+      "parties": "Everest Medicines × Sinocelltech",
+      "event_date": "2026-12-28",
+      "transaction_type": "bd",
+      "status": "Exclusive license signed December 25",
+      "amount": "CNY 220M upfront, payment unconfirmed",
+      "title": "Can SCT650C keep psoriasis under control between injections?",
+      "terms": "On December 25, Sinocelltech granted Everest Medicines (China) exclusive Greater China rights to products with SCT650C as the sole active ingredient. Everest owes CNY 220 million on invoice by December 31. The fee is nonrefundable and neither party confirmed receipt. Four indications account for 14 milestones worth up to CNY 810 million, including filing acceptance, approval and reimbursement. Annual sales could trigger up to CNY 3.35 billion more, plus tiered royalties in the low double digits.",
+      "rationale": "Everest adds a late-stage autoimmune drug to its commercial portfolio. Sinocelltech pays for mainland development in psoriasis and ankylosing spondylitis (phase 3), and hidradenitis suppurativa and rheumatoid arthritis (phase 2). It remains the sole supplier. Everest can focus on market access, but the companies still have to agree on supply and quality terms.",
+      "competition": "Secukinumab also blocks IL-17A. Its pivotal psoriasis trials used maintenance injections every four weeks. Sinocelltech tested a 24-week interval in phase 2 but gave no response rates by arm in its announcement. A fair comparison would count flares, extra treatment and discontinuations over the same follow-up period.",
+      "risk": "The phase 3 registry lists a planned 300 adults with moderate to severe plaque psoriasis and a placebo control. At week 16, investigators assess a 90% or greater improvement in the area and severity score (PASI 90) and clear or almost clear skin (sPGA 0 or 1). Both endpoints fall before a full 24-week maintenance interval has elapsed. The registry has no posted results.",
+      "watch": "Sinocelltech expects to file for psoriasis in the second half of 2027. Before then, look for response just before each repeat dose, drug levels and antibodies against the drug. The registry follows these measures for up to 104 weeks. Falling response near the next dose would weaken the case for a longer interval.",
+      "anatomy": {
+        "target": "IL-17A signals through the IL-17RA and IL-17RC receptor pair on skin cells. Keratinocytes respond by producing inflammatory signals that contribute to raised, scaly plaques.",
+        "epitope": "The companies did not identify the exact part of IL-17A that the antibody recognizes.",
+        "scaffold": "SCT650C is a humanized monoclonal antibody. The filing identifies a granted Chinese patent and related know-how but gives no patent expiry date.",
+        "binder": "Sinocelltech reports that SCT650C neutralizes IL-17A/A and IL-17A/F while sparing IL-17F/F. Whether patients have fewer infections requires comparative safety data.",
+        "format": "In the phase 2 psoriasis study, patients received two injections under the skin during the first 16 weeks, then one every 24 weeks."
+      },
+      "tools": {
+        "rfd4": "RFD4 could propose new proteins. This license concerns an existing antibody whose main uncertainty is how long patients benefit.",
+        "md": "Molecular dynamics could explore a proposed binding site. It cannot predict the number of flares between injections.",
+        "rosalind": "A Rosalind-style review could match each claim to a trial, visit and denominator, keeping the phase 2 schedule separate from the phase 3 endpoints."
+      },
+      "course_lens": {
+        "focus": "function",
+        "evidence_gate": "How many of the original participants still have clear or nearly clear skin just before the next scheduled injection, without extra treatment?",
+        "capital_question": "With Sinocelltech funding development, how many patients must continue treatment at the reimbursed price for Everest to recover its fee, supply costs and royalties?"
+      },
+      "map": {
+        "asset": "SCT650C",
+        "modality": "Humanized monoclonal antibody",
+        "targets": [
+          "IL-17A"
+        ],
+        "stage": "Phase 3 in psoriasis and ankylosing spondylitis"
+      },
+      "economics": {
+        "initial": "CNY 220M nonrefundable, noncreditable fee due by December 31, 2026 following invoice. Receipt unconfirmed.",
+        "contingent": "Up to CNY 810M across 14 milestones for four indications. Up to CNY 3.35B separately for first reaching annual regional net sales thresholds from CNY 1B to CNY 10B. If several trigger in one year, only the smallest payment falls due that year.",
+        "royalties": "Tiered low double-digit percentages of annual net sales from first commercial sale to loss of market exclusivity in the territory. Quarterly payments with annual reconciliation.",
+        "financing": "Everest plans to use internal cash. No separate financing disclosed. Sinocelltech bears mainland R&D costs for the four indications.",
+        "rights": "Exclusive development and commercialization across mainland China, Hong Kong, Macao and Taiwan for all uses of SCT650C as sole active ingredient. Everest or its designee holds marketing authorizations. Transfer is permitted. Sublicensing requires prior written notice. A sublicense transferring mainland authorization needs written consent. Sinocelltech retains combinations and multispecific derivatives, subject to first negotiation."
+      },
+      "references": [
+        [
+          "Everest · December 28 license terms, HKEX (PDF)",
+          "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1228/2026122800049.pdf"
+        ],
+        [
+          "Sinocelltech · indication stages and phase 2 dosing",
+          "https://www.sinocelltech.com/Detail/desc/pid/23/sid/490.html"
+        ],
+        [
+          "Sinocelltech · filing 2026-040, mirrored PDF",
+          "https://pdf.dfcfw.com/pdf/H2_AN202612281833205005_1.pdf"
+        ],
+        [
+          "NCT07972757 · phase 3 registry and endpoints",
+          "https://clinicaltrials.gov/api/v2/studies/NCT07972757"
+        ],
+        [
+          "ERASURE and FIXTURE · secukinumab trial abstract",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1056/NEJMoa1314258&format=json&resultType=core"
+        ],
+        [
+          "Keratinocyte study · IL-17 signaling, full text (XML)",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11988555/fullTextXML"
+        ]
+      ]
+    },
+    {
+      "id": "hefei-ucar-t-series-a-plus",
+      "parties": "恩瑞恺诺 × 合肥生命健康公司 × 合肥国投 × 肥西产投",
+      "event_date": "2026-12-24",
+      "transaction_type": "venture",
+      "status": "Series A+ participation confirmed on December 24",
+      "amount": "Hundreds of millions of yuan in the A+ round",
+      "title": "What can a new cell therapy plant in Hefei deliver for patients?",
+      "terms": "On December 24, 合肥产投集团 confirmed that its subsidiary 合肥生命健康公司 took part in a Series A+ round for 深圳恩瑞恺诺生物技术集团有限公司 alongside 合肥国投 and 肥西产投. The group put the round in the hundreds of millions of yuan. It gave no exact amount, closing date, ownership stakes or payment schedule.",
+      "rationale": "The investors want Hefei to handle cell preparation, quality control and supply for the company’s universal CAR-T programs. A local site could shorten the wait for treatment. If too few patients qualify, the plant could cost more per treated patient than outsourcing.",
+      "competition": "In membranous nephropathy, the randomized MENTOR trial found complete or partial remission of proteinuria at 24 months in 39 of 65 patients on rituximab and 13 of 65 on cyclosporine. The difference was 40 percentage points (95% CI 25–55). The cell therapy has no head-to-head result here. The financing notice identifies no patent claims specific to the kidney program.",
+      "risk": "The strongest published evidence cited by the investor concerns different cells and a different disease. In a 2025 single-arm study of KN5501, a CD19 CAR-NK therapy, 18 people with relapsed or refractory lupus received treatment. Only nine had more than 12 months of follow-up. Six of those nine reached both DORIS remission and low disease activity. Safety and tolerability were the primary endpoints.",
+      "watch": "The investor mentions an investigator-initiated study of triple-target CAR-T in membranous nephropathy but gives no patient count, follow-up or safety results. Look for sustained remission of proteinuria, preserved kidney function and serious infections across all treated patients.",
+      "anatomy": {
+        "target": "The notice leaves the three kidney program targets unnamed. CD19 is the B-cell marker in the separate lupus study.",
+        "epitope": "The investor gives no binding sites for the kidney candidate.",
+        "scaffold": "The kidney program uses T cells. KN5501 uses natural killer cells.",
+        "binder": "The announcement does not describe which part of the receptor recognizes each target.",
+        "format": "The proposed site will support universal CAR-T products. The size of the facility and its opening date remain unknown."
+      },
+      "tools": {
+        "rfd4": "RFD4 protein design cannot tell investors how many patients will receive treatment.",
+        "md": "Molecular dynamics cannot predict the durability of kidney remission from this disclosure.",
+        "rosalind": "An evidence review should keep the KN5501 lupus cohort separate from the kidney study and retain the follow-up denominator."
+      },
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "How many eligible patients actually received cells, how long did they wait and how many sustained remission without serious complications?",
+        "capital_question": "Can the round cover construction and ongoing quality costs until patient volume justifies running a dedicated facility?"
+      },
+      "references": [
+        [
+          "合肥产投集团 · December 24 investor announcement",
+          "https://www.hfctjt.com/col25/51034.html"
+        ],
+        [
+          "ClinicalTrials.gov · NCT06010472, KN5501 lupus study",
+          "https://clinicaltrials.gov/api/v2/studies/NCT06010472"
+        ],
+        [
+          "Gao et al., The Lancet · 2025 lupus case series, indexed abstract",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:41240964%20AND%20SRC:MED&resultType=core&format=json"
+        ],
+        [
+          "ClinicalTrials.gov · NCT01180036, MENTOR trial",
+          "https://clinicaltrials.gov/api/v2/studies/NCT01180036"
+        ],
+        [
+          "Fervenza et al., NEJM · MENTOR results, indexed abstract",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1056/NEJMoa1814427&resultType=core&format=json"
+        ]
+      ],
+      "map": {
+        "asset": "Hefei universal CAR-T production site",
+        "modality": "Universal CAR-T cell therapy",
+        "stage": "Site planned, investigator-initiated kidney study reported",
+        "targets": []
+      },
+      "economics": {
+        "initial": "No license upfront applies to this investment.",
+        "contingent": "No license milestones apply to the A+ round.",
+        "royalties": "The investment notice describes no royalty arrangement.",
+        "financing": "Series A+ in the hundreds of millions of yuan. The amount received and the allocation to the site are undisclosed.",
+        "rights": "The investor reports no transfer of product rights or territorial license."
+      },
+      "funding": {
+        "round": "Series A+",
+        "lead_investors": "Undisclosed",
+        "financing_status": "Investor participation confirmed on December 24, 2026. Timing of cash receipt undisclosed.",
+        "amount_raised": "Hundreds of millions of yuan, exact figure undisclosed",
+        "valuation": "Undisclosed",
+        "use_of_proceeds": "Support a Hefei site for universal CAR-T production, quality control and supply."
+      }
+    },
+    {
+      "id": "prelude-public-offering",
+      "parties": "Prelude Therapeutics",
+      "event_date": "2026-12-17",
+      "transaction_type": "financing",
+      "status": "Public offering priced December 17, closing unverified",
+      "amount": "About US$35M gross before fees",
+      "title": "How far could Prelude take its blood cancer studies?",
+      "terms": "On December 17 in the US, Prelude priced 6.25 million shares at $4 each and pre-funded warrants for 2.5 million shares at $3.9999 each. The exercise price is $0.0001 per share. The company expected to close around December 21, subject to conditions. Its pricing release leaves actual net proceeds and final allocations open.",
+      "rationale": "Before the offering, Prelude expected existing resources to fund operations into the second quarter of 2028. The company listed research, trials, capital spending and working capital as possible uses of proceeds without specifying amounts by drug. One program to watch is PRT12396, in phase 1 for polycythemia vera and myelofibrosis.",
+      "competition": "In a randomized myelofibrosis trial, 41.9% of patients on ruxolitinib and 0.7% on placebo saw spleen volume fall by at least 35% at week 24. Prelude’s open-label study plans to enroll 100 people across two diseases. It measures early toxicity and symptoms. Comparing response rates across the two studies would be misleading.",
+      "risk": "Prelude reported in November that Incyte held an exclusive option on this program through February 2027, with a possible three-month extension. The offering announcement gives neither a patent expiry nor a decision on that option.",
+      "watch": "Check the next filing for cash received after fees, shares issued and any use of the underwriters’ option. For the trial, look for symptom changes alongside adverse events in each disease.",
+      "anatomy": {
+        "target": "The JAK2 V617F mutation can keep growth signals active in blood-forming cells, driving abnormal blood cell production.",
+        "epitope": "Prelude describes a pocket in JAK2’s regulatory JH2 domain. The pricing notice gives no structural data.",
+        "scaffold": "PRT12396 is a small-molecule inhibitor in the JAK2 program.",
+        "binder": "The proposed advantage is preferential inhibition of the mutant protein. Evidence from models leaves the effect on normal blood counts in patients uncertain.",
+        "format": "Patients in the phase 1 study take an oral capsule. Investigators track exposure and tolerability alongside symptoms."
+      },
+      "tools": {
+        "rfd4": "Protein design has little bearing on this public offering or its small-molecule example.",
+        "md": "Simulations could examine a proposed interaction with JH2. They cannot predict symptom relief.",
+        "rosalind": "A review could track the financing, the Incyte option and trial results on separate timelines."
+      },
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "Will the study report symptom improvement at exposures patients can tolerate, separately for both diseases?",
+        "capital_question": "How much additional trial time does the net cash buy after operating costs and equipment spending?"
+      },
+      "map": {
+        "asset": "Prelude public offering",
+        "modality": "Company financing across several programs",
+        "stage": "Offering priced, settlement unconfirmed",
+        "targets": []
+      },
+      "economics": {
+        "initial": "No licensing fee applies to this public offering.",
+        "contingent": "The underwriters had a 30-day option on up to 1,312,000 extra shares. Exercise unverified.",
+        "royalties": "No product royalties arise from the securities offering.",
+        "financing": "Approximately US$35M gross at pricing, before underwriting and other expenses. Closing and net cash unverified.",
+        "rights": "Voting common stock and pre-funded warrants. The separate Incyte option relates to the JAK2 program."
+      },
+      "references": [
+        [
+          "Prelude · December 17 pricing release via GlobeNewswire",
+          "https://www.globenewswire.com/news-release/2026/12/18/3424165/0/en/prelude-therapeutics-announces-pricing-of-35-0-million-public-offering.html"
+        ],
+        [
+          "Prelude · November 16 financial and program update",
+          "https://www.globenewswire.com/news-release/2026/11/16/3403368/0/en/prelude-therapeutics-reports-third-quarter-2026-financial-results-and-provides-corporate-update.html"
+        ],
+        [
+          "NCT07469891 · PRT12396 phase 1 trial",
+          "https://clinicaltrials.gov/api/v2/studies/NCT07469891"
+        ],
+        [
+          "COMFORT-I · ruxolitinib trial abstract",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1056/NEJMoa1110557&format=json&resultType=core"
+        ]
+      ]
+    }
+  ],
+  "context_snapshot": "2026-12-28-through-2026-12-28"
+}

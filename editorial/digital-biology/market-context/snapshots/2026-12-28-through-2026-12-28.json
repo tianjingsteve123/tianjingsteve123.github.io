@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-28",
+  "coverage_from": "2026-12-28",
+  "through": "2026-12-28",
+  "summary": "Longer intervals between injections, fewer hospital visits and years of royalties each depend on a different piece of evidence.",
+  "items": {
+    "pipeline": [
+      {
+        "source_id": "innovent-ibi302-nda",
+        "publisher": "Innovent Biologics",
+        "date": "2026-12-28",
+        "evidence_type": "China accepted the application for review",
+        "title": "How many patients could wait 16 weeks between eye injections?",
+        "summary": "On December 28, Innovent reported that China had accepted its application for efdamrofusp alfa (IBI302) in neovascular age-related macular degeneration. Approval is pending. This fusion protein targets VEGF and complement. In STAR, 600 patients were randomized equally to IBI302 8 mg or aflibercept 2 mg. The filing reports noninferior vision gains and cites weeks 44, 48 and 52. In March, Innovent reported adjusted gains at week 52 of 10.37 versus 10.11 letters. It said 72.8% of the IBI302 group reached a 16-week maintenance interval. The registry excludes people who discontinued from interval calculations. The control group followed a fixed eight-week maintenance schedule. At week 52, macular atrophy rates were 1.5% versus 2.9%. The 1.4 percentage point difference is descriptive. Event counts and confidence intervals would clarify how much weight to give it.",
+        "references": [
+          {
+            "label": "Innovent · December 28 filing, HKEX (PDF)",
+            "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1228/2026122800035.pdf"
+          },
+          {
+            "label": "STAR · NCT05972473, endpoints and denominators",
+            "url": "https://clinicaltrials.gov/api/v2/studies/NCT05972473"
+          },
+          {
+            "label": "Innovent · March 23 results by arm",
+            "url": "https://en.innoventbio.com/InvestorsAndMedia/PressReleaseDetail?key=583"
+          }
+        ]
+      },
+      {
+        "source_id": "eisai-cn-lecanemab-sc-launch",
+        "publisher": "Eisai and Biogen",
+        "date": "2026-12-28",
+        "evidence_type": "Launch in China",
+        "title": "Home injections change the trip to the hospital",
+        "summary": "Eisai announced a Chinese launch for weekly subcutaneous lecanemab to start treatment for mild cognitive impairment or mild dementia due to Alzheimer’s disease. Home injections can replace trips for infusions every two weeks. Patients still need brain MRI scans to monitor for amyloid-related imaging abnormalities. In the 1,795-person Clarity AD trial, the Clinical Dementia Rating sum of boxes (CDR-SB) score rose by 1.21 points with intravenous lecanemab and 1.66 with placebo over 18 months. Higher scores mean worse function. The adjusted difference was −0.45 points (95% CI −0.67 to −0.23). To judge the benefit of changing routes, compare time spent on care and the proportion who stay on treatment.",
+        "references": [
+          {
+            "label": "Eisai · December 28 China launch",
+            "url": "https://www.eisai.com/news/2026/news202673.html"
+          },
+          {
+            "label": "Clarity AD · NCT03887455 trial record",
+            "url": "https://clinicaltrials.gov/api/v2/studies/NCT03887455"
+          },
+          {
+            "label": "Clarity AD · intravenous trial results, abstract",
+            "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1056/NEJMoa2212948&format=json&resultType=core"
+          }
+        ]
+      }
+    ],
+    "investment": [
+      {
+        "source_id": "sct650c-royalty-term",
+        "publisher": "Everest Medicines",
+        "date": "2026-12-28",
+        "evidence_type": "License terms and cash flow",
+        "title": "When do royalties end?",
+        "summary": "The initial SCT650C license term runs until 20 years after the first approval in the territory, with five-year renewals if no termination event occurs. Royalties start at the first commercial sale and end when market exclusivity lapses. Those dates can differ. A forecast that assumes 20 years of royalties would need evidence of the exclusivity period. The price Sinocelltech charges for supply will also affect how much Everest earns per sale.",
+        "references": [
+          {
+            "label": "Everest · license and royalty periods, pages 2–4",
+            "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1228/2026122800049.pdf"
+          }
+        ]
+      }
+    ]
+  }
+}
