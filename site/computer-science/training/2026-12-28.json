@@ -1,0 +1,342 @@
+{
+  "date": "2026-12-28",
+  "start": "2026-12-27 20:21",
+  "cutoff": "2026-12-28 10:37",
+  "lead": "Ray Tune reported a learning rate the winning checkpoint never used. In a separate verl test, 38 of 40 responses received the wrong training signal. Both errors can hide behind plausible scores. The proposed fixes check which settings and examples actually produced each update.",
+  "communities": [
+    {
+      "project": "Ray",
+      "articles": [
+        {
+          "id": "ray-69448",
+          "sourceDate": "2026-12-28",
+          "status": "Open proposal · Ray Tune",
+          "title": "Which learning rate trained the winning checkpoint?",
+          "body": "In a Ray 2.61.0 run, Tune picked a winner and reported a learning rate of 0.3. The checkpoint had used 0.8 throughout. In synchronous population-based training, a trial can copy a better trial’s checkpoint and choose a new learning rate, then finish before taking a single step at that rate.",
+          "implication": "The proposal keeps the original settings with the copied score until the next report. In the regression test, a trial that ends at step two reports 0.8. One that trains for a third step reports its new rate of 0.9. Before repeating a winning run, check the settings saved with the weights.",
+          "refs": [
+            [
+              "Ray #69448",
+              "https://github.com/ray-project/ray/pull/69448"
+            ],
+            [
+              "Original run",
+              "https://github.com/ray-project/ray/issues/69439"
+            ],
+            [
+              "Restore logic",
+              "https://github.com/ray-project/ray/blob/f55a9277420a365749ed914122d10f10bc768406/python/ray/tune/schedulers/pbt.py#L959-L970"
+            ],
+            [
+              "Two or three steps",
+              "https://github.com/ray-project/ray/blob/f55a9277420a365749ed914122d10f10bc768406/python/ray/tune/tests/test_trial_scheduler_pbt.py#L311-L355"
+            ]
+          ]
+        },
+        {
+          "id": "ray-69451",
+          "status": "Open proposal · Ray Train",
+          "sourceDate": "2026-12-28",
+          "title": "A second health check would share the first one’s deadline",
+          "body": "A dropped connection can make a healthy worker look dead. A Ray Train proposal would retry a failed health check within the original timeout. In a test with a simulated clock, a check hangs for eight seconds and then returns a connection error. With a ten-second timeout, the retry has two seconds left.",
+          "implication": "At 11 seconds, the test expects a timeout. A confirmed worker death still fails the check immediately. This could spare a job a full restart after a brief outage. The tests simulate failures. A cluster run would show how often workers actually recover.",
+          "refs": [
+            [
+              "Ray #69451",
+              "https://github.com/ray-project/ray/pull/69451"
+            ],
+            [
+              "Connection reset",
+              "https://github.com/ray-project/ray/issues/69444"
+            ],
+            [
+              "Retry logic",
+              "https://github.com/ray-project/ray/blob/0addae79d5ce37a6efbb859b2ae7646f02465619/python/ray/train/v2/_internal/execution/worker_group/worker_group.py#L830-L900"
+            ],
+            [
+              "Simulated clock",
+              "https://github.com/ray-project/ray/blob/0addae79d5ce37a6efbb859b2ae7646f02465619/python/ray/train/v2/tests/test_worker_group_poll_status.py#L271-L304"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "PyTorch",
+      "articles": [
+        {
+          "id": "pytorch-157781",
+          "sourceDate": "2026-12-28",
+          "status": "User report · Checkpoint restore",
+          "title": "One worker can finish loading a checkpoint with its old weights",
+          "body": "When only rank 0 reads a checkpoint, other workers can pass an empty dictionary and wait for rank 0 to send the weights. A contributor reports that PyTorch’s combined loader can interpret that empty dictionary as a request to restore just the optimizer. Rank 0 waits for peers that skip the broadcast. In a DDP test, a peer returned with its old weights.",
+          "implication": "The December 28 report covers PyTorch 2.16.0 and the December 27 nightly with broadcast_from_rank0 enabled. Loading the model and optimizer separately worked for the contributor. Compare weights on every rank after restoring. The proposed local fix has only been tested on two or three CPU ranks with Gloo.",
+          "refs": [
+            [
+              "December 28 report",
+              "https://github.com/pytorch/pytorch/issues/157781#issuecomment-8133231396"
+            ],
+            [
+              "2.16 loader",
+              "https://github.com/pytorch/pytorch/blob/27e20e8715c941909a0fabc8d9efb408936a04b1/torch/distributed/checkpoint/state_dict.py#L1535-L1550"
+            ],
+            [
+              "Broadcast decision",
+              "https://github.com/pytorch/pytorch/blob/27e20e8715c941909a0fabc8d9efb408936a04b1/torch/distributed/checkpoint/state_dict.py#L561-L615"
+            ],
+            [
+              "Separate loads in the test",
+              "https://github.com/pytorch/pytorch/blob/27e20e8715c941909a0fabc8d9efb408936a04b1/test/distributed/checkpoint/test_state_dict.py#L658-L680"
+            ]
+          ]
+        },
+        {
+          "id": "pytorch-211265",
+          "sourceDate": "2026-12-27",
+          "status": "On main · Activation checkpointing",
+          "title": "Dropout can reuse the original mask on Apple GPUs",
+          "body": "To save memory, activation checkpointing repeats part of the forward pass while computing gradients. On Apple GPUs, that replay could draw a new dropout mask and send gradients through different neurons. PyTorch’s MPS backend now exposes the device and initialization state so checkpointing can restore the original random sequence.",
+          "implication": "The author’s example compares first-layer weight gradients with and without checkpointing, using the same seed and 50% dropout. It includes no numerical results. The change landed on December 27 and has yet to ship in a stable release.",
+          "refs": [
+            [
+              "PyTorch #211265",
+              "https://github.com/pytorch/pytorch/pull/211265"
+            ],
+            [
+              "Main commit",
+              "https://github.com/pytorch/pytorch/commit/627e55ec4dfa2c43035e3d3bfcded2f887e5ca29"
+            ],
+            [
+              "MPS device",
+              "https://github.com/pytorch/pytorch/blob/627e55ec4dfa2c43035e3d3bfcded2f887e5ca29/torch/mps/__init__.py#L16-L58"
+            ],
+            [
+              "RNG capture and replay",
+              "https://github.com/pytorch/pytorch/blob/627e55ec4dfa2c43035e3d3bfcded2f887e5ca29/torch/utils/checkpoint.py#L1996-L2039"
+            ]
+          ]
+        },
+        {
+          "id": "pytorch-211134",
+          "sourceDate": "2026-12-28",
+          "status": "On main · Collective test",
+          "title": "What should all-gather return when every tensor is empty?",
+          "body": "Every worker should receive one empty tensor per rank, with the original shape intact. An older Gloo implementation could abort the process instead. PyTorch now tests both a one-dimensional empty tensor and a tensor shaped (1, 0, 2), with blocking and asynchronous calls.",
+          "implication": "PyTorch already used a version of Gloo with the fix. The new regression test checks that every rank gets the right shape when all ranks agree. It leaves mixed sizes untested.",
+          "refs": [
+            [
+              "PyTorch #211134",
+              "https://github.com/pytorch/pytorch/pull/211134"
+            ],
+            [
+              "Main commit",
+              "https://github.com/pytorch/pytorch/commit/cbd3bcd8140ae8c594e000e19fbfa8c0de08e590"
+            ],
+            [
+              "Empty-tensor test",
+              "https://github.com/pytorch/pytorch/blob/cbd3bcd8140ae8c594e000e19fbfa8c0de08e590/test/distributed/test_c10d_collectives.py#L234-L246"
+            ],
+            [
+              "Original report",
+              "https://github.com/pytorch/pytorch/issues/85234"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "Megatron Core",
+      "articles": [
+        {
+          "id": "megatron-10979",
+          "sourceDate": "2026-12-28",
+          "status": "Revised proposal · Step retries",
+          "title": "A discarded training step can still shrink attention weights",
+          "body": "When Megatron retries a step after dropping tokens, it discards the gradients but can retain the largest attention score. The author forced that score to 300 on the discarded attempt and 50 on the successful one. With a clipping threshold of 100, the old score shrank the query and key weight norms to 57.7% of their original values.",
+          "implication": "The December 28 revision clears the maximum while keeping its memory address stable for CUDA graph replay. Both norms stayed unchanged in the author’s example. A separate mock test checks that after scores of 200 and 50, only 50 survives the retry. Neither test measures convergence.",
+          "refs": [
+            [
+              "Megatron-LM #10979",
+              "https://github.com/NVIDIA/Megatron-LM/pull/10979"
+            ],
+            [
+              "December 28 revision",
+              "https://github.com/NVIDIA/Megatron-LM/commit/c60b335c2477dc7a4a89d9ad137364b3283f7fed"
+            ],
+            [
+              "Reset logic",
+              "https://github.com/NVIDIA/Megatron-LM/blob/c60b335c2477dc7a4a89d9ad137364b3283f7fed/megatron/core/transformer/moe/paged_stash.py#L1329-L1335"
+            ],
+            [
+              "Mock retry",
+              "https://github.com/NVIDIA/Megatron-LM/blob/c60b335c2477dc7a4a89d9ad137364b3283f7fed/tests/unit_tests/transformer/moe/test_paged_stash_runner.py#L233-L264"
+            ]
+          ]
+        },
+        {
+          "id": "megatron-11043",
+          "sourceDate": "2026-12-28",
+          "status": "Open draft · SGD checkpoints",
+          "title": "An SGD checkpoint needs room for momentum on restart",
+          "body": "A user reported nine failed restarts with replicated SGD and torch_dist checkpoints across Megatron Core 0.21.0 and the main branch. The loader tried to call a missing initializer. Skipping that call would leave nowhere to load momentum, the running record of past gradients that shapes the next update.",
+          "implication": "The draft creates matching buffers before loading. In a single-rank CPU test, the author saved after three steps. The next update matched uninterrupted training at momentum 0 and 0.9. The test simulated BF16 device checks. CUDA, fused SGD and recovery across multiple workers remain unverified.",
+          "refs": [
+            [
+              "Megatron-LM #11043",
+              "https://github.com/NVIDIA/Megatron-LM/pull/11043"
+            ],
+            [
+              "Original report",
+              "https://github.com/NVIDIA/Megatron-LM/issues/11036"
+            ],
+            [
+              "Momentum buffers",
+              "https://github.com/NVIDIA/Megatron-LM/blob/0f1f0652006713f1b9c5759dbff951ed5f7cab8f/megatron/core/optimizer/__init__.py#L625-L633"
+            ],
+            [
+              "Proposed test",
+              "https://github.com/NVIDIA/Megatron-LM/blob/0f1f0652006713f1b9c5759dbff951ed5f7cab8f/tests/unit_tests/test_optimizer.py#L2185-L2217"
+            ]
+          ]
+        },
+        {
+          "id": "megatron-7813",
+          "status": "Backfill · Merged into dev",
+          "sourceDate": "2026-12-27",
+          "title": "Which two keys survive an eight-way tie?",
+          "body": "In a sparse attention test, eight keys score zero and only two fit. Megatron’s new small setting keeps positions 0 and 1. The large setting keeps 6 and 7. Native cuDNN selection avoids adding a tiny bias that could also change the order of scores that differ slightly.",
+          "implication": "Choose a tie rule when comparing runs. With the option omitted, the CPU prefers lower indices in this example and CUDA can choose any pair. The author reports 24 passing CUDA selector cases on one node with eight B300 GPUs. The change covers fused cuDNN DSA without key pooling and has yet to ship.",
+          "refs": [
+            [
+              "Megatron-LM #7813",
+              "https://github.com/NVIDIA/Megatron-LM/pull/7813"
+            ],
+            [
+              "Tie handling",
+              "https://github.com/NVIDIA/Megatron-LM/blob/5266b522086eb6758641761fa1fca01899f53191/megatron/core/transformer/experimental_attention_variant/dsa_cudnn_kernels.py#L568-L588"
+            ],
+            [
+              "Eight-key test",
+              "https://github.com/NVIDIA/Megatron-LM/blob/5266b522086eb6758641761fa1fca01899f53191/tests/unit_tests/transformer/experimental_attention_variant/test_dsa_native_parity.py#L464-L526"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "verl",
+      "articles": [
+        {
+          "id": "verl-9581",
+          "sourceDate": "2026-12-28",
+          "status": "Open draft · PF-PPO",
+          "title": "How one answer got another answer’s training signal",
+          "body": "An advantage estimate tells the policy how much better an answer did than expected. In PF-PPO, the trainer can sample the same answer more than once. In verl’s V1 trainer, the estimates could follow the new order while the answers stayed in place. The draft keeps each pair together and gives the actor and critic the same sample.",
+          "implication": "The author ran Qwen3-0.6B on GSM8K with FSDP2 and vLLM on one RTX 4090. The first batch contained eight prompts and five responses per prompt. With the same random draw, both roles went from 38 mismatches to zero. The test checks alignment. Long-term reward and multi-GPU behavior remain unverified.",
+          "refs": [
+            [
+              "verl #9581",
+              "https://github.com/verl-project/verl/pull/9581"
+            ],
+            [
+              "Paired runs",
+              "https://github.com/verl-project/verl/issues/7956#issuecomment-8134095979"
+            ],
+            [
+              "Repeated draw test",
+              "https://github.com/verl-project/verl/blob/ba3028bc6b3060146a9642c0392c4ed8385c42c6/tests/trainer/ppo/v1/test_trainer_base_on_cpu.py#L678-L723"
+            ],
+            [
+              "Batch planning",
+              "https://github.com/verl-project/verl/blob/ba3028bc6b3060146a9642c0392c4ed8385c42c6/verl/trainer/ppo/v1/trainer_base.py#L1730-L1754"
+            ]
+          ],
+          "chart": {
+            "label": "First batch · Mismatched responses out of 40 per role",
+            "unit": "rows",
+            "rows": [
+              [
+                "Original",
+                38
+              ],
+              [
+                "Draft",
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "id": "verl-9583",
+          "sourceDate": "2026-12-28",
+          "status": "Open proposal · Shared GPUs",
+          "title": "Freeing 3.75 GiB per GPU during rollout takes time",
+          "body": "When training and sampling share GPUs, idle NCCL communication buffers still occupy memory. In a Megatron run on eight H100s, a proposed option freed a median 3,840 MiB per GPU during sampling. Across steps 2–60, the slowest worker took a median 4.54 seconds to suspend communication and 9.86 seconds to resume it.",
+          "implication": "The team used GRPO on Qwen3-VL-4B-Instruct and Geo3K, with two-way tensor, pipeline and context parallelism. Each step sampled five answers per prompt for 512 prompts. With fixed sampling and deterministic attention, validation outputs matched in all 13 checks. Both runs used an extra rollout patch and predate the latest revision. Peak memory and overall speed remain unknown.",
+          "refs": [
+            [
+              "verl #9583",
+              "https://github.com/verl-project/verl/pull/9583"
+            ],
+            [
+              "Phase boundaries",
+              "https://github.com/verl-project/verl/blob/b12087decea927694e8bd9acb43a8ce5c429aa3d/docs/advance/v1_async_trainer.md#L31-L63"
+            ],
+            [
+              "Transition test",
+              "https://github.com/verl-project/verl/blob/b12087decea927694e8bd9acb43a8ce5c429aa3d/tests/checkpoint_engine/test_comm_suspend_on_cpu.py#L117-L142"
+            ]
+          ]
+        },
+        {
+          "id": "verl-9574",
+          "sourceDate": "2026-12-27",
+          "status": "Open proposal · Turn rewards",
+          "title": "When should a policy learn to keep going?",
+          "body": "Suppose stopping earns zero. Continuing earns 1 now and costs 0.5 next turn. The agent should learn to continue. Subtracting a baseline for every remaining turn can reverse that signal because the agent itself chooses how many turns remain.",
+          "implication": "The proposed turn_rloo estimator compares future rewards with those of other sessions that reached the same turn on the same prompt. With equal odds of stopping or continuing, the derivative of expected reward with respect to the decision logit is 0.5 × 0.5 × 0.5 = 0.125. A CPU test recovered that derivative by averaging over all 16 combinations of four binary choices. Effects on real tasks remain unknown.",
+          "refs": [
+            [
+              "verl #9574",
+              "https://github.com/verl-project/verl/pull/9574"
+            ],
+            [
+              "Stopping test",
+              "https://github.com/verl-project/verl/blob/df657ed528426725120681881fe077f5f7c29840/tests/trainer/ppo/test_turn_rloo_on_cpu.py#L38-L54"
+            ],
+            [
+              "Baseline calculation",
+              "https://github.com/verl-project/verl/blob/df657ed528426725120681881fe077f5f7c29840/verl/trainer/ppo/core_algos.py#L739-L757"
+            ]
+          ]
+        },
+        {
+          "id": "verl-9577",
+          "status": "Closed without merge · PPO",
+          "sourceDate": "2026-12-28",
+          "title": "Why a batched lookup stalled on long responses",
+          "body": "A proposal to collect predictions for a whole batch cut scalar reads from 386 to two in a 128-row trace. But every padding position in a short response pointed to the same token. During backpropagation, more than 200,000 updates could pile up at that one index.",
+          "implication": "A reviewer tested four FP32 sequences ranging from 32K to 256K tokens. The isolated forward and backward operation took 18 ms with the patch versus 0.30 ms on main. The reviewer did not specify the GPU. These timings cover one operation. The team closed the proposal on December 28.",
+          "refs": [
+            [
+              "verl #9577",
+              "https://github.com/verl-project/verl/pull/9577"
+            ],
+            [
+              "Long-context review",
+              "https://github.com/verl-project/verl/pull/9577#issuecomment-8136808646"
+            ],
+            [
+              "Index selection",
+              "https://github.com/verl-project/verl/blob/7e08b94e3b8a28eb8324739f861ad060543a07e3/verl/utils/tensor/padding.py#L312-L332"
+            ],
+            [
+              "Gradient test",
+              "https://github.com/verl-project/verl/blob/7e08b94e3b8a28eb8324739f861ad060543a07e3/tests/utils/test_padding_on_cpu.py#L241-L286"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
