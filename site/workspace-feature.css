@@ -722,6 +722,8 @@
 /* Keep deferred controls from moving the navigation and track title on load.
    With scripting disabled the track link still gets the full available width. */
 @media screen and (scripting: enabled) {
+  /* Don't flash the full bar while the deferred player reads this tab's preference. */
+  .music-starts-closed .site-music:has([data-music-reopen][hidden]) { display: none; }
   #find[hidden], .site-music-inner .site-music-button[hidden] {
     display: grid;
     visibility: hidden;

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-nEiAT8VOHU3g8wVtEj8yos41UC2E9NJk9khZYx/ky6g='; style-src 'self'; img-src 'self'; media-src 'self' data:; frame-src https://w.soundcloud.com; connect-src 'self' https://abacus.jasoncameron.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-yLezjRmbqBgK9e+Cg+max12drarCQOKCfTdPu2RqANg='; style-src 'self'; img-src 'self'; media-src 'self' data:; frame-src https://w.soundcloud.com; connect-src 'self' https://abacus.jasoncameron.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="color-scheme" content="only light">
   <meta name="theme-color" content="#fbf8f1">
@@ -24,6 +24,11 @@
     } else {
       document.documentElement.classList.add('section-entry');
     }
+    try {
+      if (self === top && sessionStorage.getItem('background-music') === 'closed') {
+        document.documentElement.classList.add('music-starts-closed');
+      }
+    } catch { /* Storage may be disabled. Keep the normal track link. */ }
     document.addEventListener('readystatechange', () => {
       const byId = id => document.getElementById(id);
       let id = location.hash.slice(1);
@@ -77,7 +82,7 @@
   </script>
   <link rel="stylesheet" href="styles.css?v=26068d03e3ba">
   <link rel="stylesheet" href="proposal.css?v=5cd11093100b">
-  <link rel="stylesheet" href="workspace-feature.css?v=628bcc3e7b29">
+  <link rel="stylesheet" href="workspace-feature.css?v=94553aa560d1">
   <script src="site-navigation.js?v=e2db8ad8c7a4" defer fetchpriority="high"></script>
   <script src="demo-motion.js?v=8fdc2d386980" defer></script>
   <script src="site-music.js?v=5489aee678b2" defer></script>
