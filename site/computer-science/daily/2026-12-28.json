@@ -1,0 +1,121 @@
+{
+  "date": "2026-12-28",
+  "start": "2026-12-27 09:11",
+  "cutoff": "2026-12-28 09:11",
+  "lead": "SGLang 修复 Gemma-4 31B 长提示词触发的非法显存访问，作者报告同一组 80 个请求从失败八成变为全部通过。Hugging Face 工具链及热门模型卡抽查未发现可确认的窗口内重大更新。",
+  "communities": [
+    {
+      "project": "vLLM",
+      "articles": [
+        {
+          "id": "pr-77526",
+          "status": "已合并 · 正式发版待核",
+          "sourceDate": "2026-12-27",
+          "title": "被抢占的请求恢复后也能保留解码检查点",
+          "body": "使用 OffloadingConnector 默认 on-compute 策略、offload_prompt_only=False 且 prefix_cache_retention_interval=0 时，正常结束的恢复请求可将核心引擎已验证的有效检查点存入 CPU。on_preemption 策略不变。",
+          "implication": "多轮对话服务值得复测 GPU 缓存淘汰后的前缀复用和首 token 延迟，同时监控新增传输与 CPU 缓存占用。",
+          "refs": [
+            [
+              "PR #77526",
+              "https://github.com/vllm-project/vllm/pull/77526"
+            ]
+          ]
+        },
+        {
+          "id": "pr-78311",
+          "status": "已合并 · 正式发版待核",
+          "sourceDate": "2026-12-28",
+          "title": "修复 Dots3 NOTE 首次前向计算崩溃",
+          "body": "Dots3 NOTE 继承的前向逻辑读取了未初始化的残差序列并行开关。补丁将其显式设为关闭。作者在单张 H200 上使用小配置和模拟权重验证。",
+          "implication": "遇到该属性错误的部署可试用修复提交，仍需用实际权重验证启动和生成。",
+          "refs": [
+            [
+              "PR #78311",
+              "https://github.com/vllm-project/vllm/pull/78311"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "SGLang",
+      "articles": [
+        {
+          "id": "pr-48594",
+          "status": "已合并 · 正式发版待核",
+          "sourceDate": "2026-12-27",
+          "title": "修复 Gemma-4 31B 冻结 KV 草稿模型访问错误",
+          "body": "FA4 草稿分支此前直接使用全注意力页号访问滑窗池，现按目标模型的映射转换页号。作者在单张 H200 上用 Gemma-4 31B FP8-block、NEXTN 四步、top-k 1、5 个草稿 token，关闭 Radix 缓存。基于 v0.5.23 镜像覆盖分支代码，输入 8192、输出 1024、并发 8。基线 af98fcd545 失败率 80%，修复后 80 个请求全部通过，平均接受长度从 1.01 升至 2.39。",
+          "implication": "该配置优先复测长提示词。基线崩溃且两组日志样本数不同，接受长度变化不能换算为吞吐提速。",
+          "refs": [
+            [
+              "PR #48594",
+              "https://github.com/sgl-project/sglang/pull/48594"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "Strata",
+      "articles": [
+        {
+          "id": "pr-12050",
+          "status": "未合并 · 作者自测",
+          "sourceDate": "2026-12-28",
+          "title": "Qwen4 Vision 表格数字误读定位到缩放取整",
+          "body": "提案将 672×336 表格图从补黑边至 672×352 改为直接缩放至 672×320，视觉 token 从 231 减至 210。作者在相同 CPU 视觉编码器和投影层上测试四张合成表，读对的编号从 2/8 增至 8/8。",
+          "implication": "表格识别服务可用真实票据复测，尤其关注尺寸落在半个网格的位置。样本很小，暂不据此切换生产版本。",
+          "refs": [
+            [
+              "PR #12050",
+              "https://github.com/Niko1221/Strata/pull/12050"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "Hugging Face",
+      "articles": [],
+      "note": "未核实到需单列的新修订，模型权重及许可未全量覆盖。"
+    },
+    {
+      "project": "InferenceX",
+      "articles": [
+        {
+          "id": "pr-6035",
+          "status": "未合并 · 作者自测",
+          "sourceDate": "2026-12-27",
+          "title": "MiniMax-M3.1-Flash 提案修正推测解码测试口径",
+          "body": "12 张 MI355X 上的 ATOM 0b26dffa4 方案采用 MXFP4 主模型、4 卡预填充、8 卡解码和并发 256。提案按无损采样开关选择概率分块验证曲线。作者 12 月 26 日自测的性能阶段强制平均接受长度为 4.04，评测阶段才使用真实接受结果。",
+          "implication": "没有对应的 InferenceX CI 运行编号。复测应核对 ATOM 构建是否支持该开关，并分别报告自然接受和强制接受结果，暂不作成本排名。",
+          "refs": [
+            [
+              "PR #6035",
+              "https://github.com/SemiAnalysisAI/InferenceX/pull/6035"
+            ]
+          ]
+        },
+        {
+          "id": "pr-6040",
+          "status": "未合并 · 配置提案",
+          "sourceDate": "2026-12-27",
+          "title": "GLM-5.4 的两套 vLLM 基准拟更换镜像",
+          "body": "GB300 和 B300 配置拟把 glm54 镜像摘要从 bde579c2…4238 换成 d8f90346…98e0。测试配方和采样点不变。",
+          "implication": "复现旧曲线应继续固定旧摘要。等新镜像有同条件运行记录后再比较。",
+          "refs": [
+            [
+              "PR #6040",
+              "https://github.com/SemiAnalysisAI/InferenceX/pull/6040"
+            ],
+            [
+              "B300 PR #6041",
+              "https://github.com/SemiAnalysisAI/InferenceX/pull/6041"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
