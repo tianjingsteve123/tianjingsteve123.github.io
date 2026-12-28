@@ -1,37 +1,99 @@
 {
   "date": "2026-12-28",
-  "start": "2026-12-27 09:11",
-  "cutoff": "2026-12-28 09:11",
-  "lead": "SGLang 修复 Gemma-4 31B 长提示词触发的非法显存访问，作者报告同一组 80 个请求从失败八成变为全部通过。Hugging Face 工具链及热门模型卡抽查未发现可确认的窗口内重大更新。",
+  "start": "2026-12-27 19:08",
+  "cutoff": "2026-12-28 10:23",
+  "lead": "SGLang cut the wait for Qwen3.6’s first token by a third on a B200 using FlashInfer’s TRT-LLM backend. In a separate vLLM test, a proposed change to Muse Spark reduced the pause in a streaming reply when a second prompt arrived.",
   "communities": [
     {
       "project": "vLLM",
       "articles": [
         {
-          "id": "pr-77526",
-          "status": "已合并 · 正式发版待核",
-          "sourceDate": "2026-12-27",
-          "title": "被抢占的请求恢复后也能保留解码检查点",
-          "body": "使用 OffloadingConnector 默认 on-compute 策略、offload_prompt_only=False 且 prefix_cache_retention_interval=0 时，正常结束的恢复请求可将核心引擎已验证的有效检查点存入 CPU。on_preemption 策略不变。",
-          "implication": "多轮对话服务值得复测 GPU 缓存淘汰后的前缀复用和首 token 延迟，同时监控新增传输与 CPU 缓存占用。",
+          "id": "pr-78310",
+          "status": "Proposed · Developer benchmark",
+          "sourceDate": "2026-12-28",
+          "title": "Muse Spark pauses less when a second prompt arrives",
+          "body": "A new prompt can interrupt a reply already in progress. A proposed vLLM change lets Muse Spark route up to 3,072 tokens directly to experts, up from 2,048, without copying each token for every expert. With 3,000 new tokens after a cached prefix of 98,304, the median delay in the other reply fell 24.6%, from 111.0 to 83.7 ms.",
+          "implication": "The developer compared 12 trials per setting against commit 15ed2a49b5 on eight MI355X GPUs with ROCm 10.1, AMD’s Muse Spark Open 816B-A42B Quark MXFP4, DFlash2 and an FP8 KV cache. The gain depended on splitting the model eight ways. With a four-way split, the delay fell just 2%, from 145.3 to 142.5 ms.",
           "refs": [
             [
-              "PR #77526",
-              "https://github.com/vllm-project/vllm/pull/77526"
+              "vLLM #78310",
+              "https://github.com/vllm-project/vllm/pull/78310"
+            ],
+            [
+              "AMD weights",
+              "https://huggingface.co/amd/Muse-Spark-Open-816B-A42B-Quark-MXFP4"
+            ],
+            [
+              "DFlash2",
+              "https://huggingface.co/RadixArk/Muse-Spark-Open-DFlash2"
+            ]
+          ],
+          "chart": {
+            "label": "Extra delay in the active stream · TP8",
+            "unit": "ms",
+            "rows": [
+              [
+                "Baseline",
+                111.0
+              ],
+              [
+                "Proposal",
+                83.7
+              ]
+            ]
+          }
+        },
+        {
+          "id": "pr-71013",
+          "status": "Merged · Compatibility fix",
+          "sourceDate": "2026-12-27",
+          "title": "An FP8 cache no longer stops startup on the H20 and RTX 5060 Ti",
+          "body": "FlashInfer’s XQA decoder could not read an FP8 E5M2 cache. The engine failed during warmup on an RTX 5060 Ti and an H20. vLLM now selects native FlashInfer decoding for that cache format and fixes the H20 prompt setup.",
+          "implication": "The developer’s December 1 tests used Qwen3-0.6B. On each GPU, all 24 greedy first tokens matched a BF16 cache. That check leaves longer answers and speed untested.",
+          "refs": [
+            [
+              "vLLM #71013",
+              "https://github.com/vllm-project/vllm/pull/71013"
+            ],
+            [
+              "Qwen3-0.6B",
+              "https://huggingface.co/Qwen/Qwen3-0.6B"
             ]
           ]
         },
         {
           "id": "pr-78311",
-          "status": "已合并 · 正式发版待核",
+          "status": "Merged · Startup fix",
           "sourceDate": "2026-12-28",
-          "title": "修复 Dots3 NOTE 首次前向计算崩溃",
-          "body": "Dots3 NOTE 继承的前向逻辑读取了未初始化的残差序列并行开关。补丁将其显式设为关闭。作者在单张 H200 上使用小配置和模拟权重验证。",
-          "implication": "遇到该属性错误的部署可试用修复提交，仍需用实际权重验证启动和生成。",
+          "title": "Dots3 NOTE gets past its first forward pass",
+          "body": "Dots3 NOTE inherited a check for parallel processing without setting the flag the check reads. vLLM now explicitly disables that option. On one H200, the developer’s three-layer model generated eight tokens where the previous build failed to start.",
+          "implication": "The test used dummy BF16 weights. It checks startup with full and sliding-window attention. The public dots3-note preview weights still need a separate test.",
           "refs": [
             [
-              "PR #78311",
+              "vLLM #78311",
               "https://github.com/vllm-project/vllm/pull/78311"
+            ],
+            [
+              "Dots studio preview",
+              "https://huggingface.co/dots-studio/dots3-note-prev"
+            ]
+          ]
+        },
+        {
+          "id": "pr-77526",
+          "status": "Earlier merge · Developer test",
+          "sourceDate": "2026-12-27",
+          "title": "A resumed conversation can reuse more of its history",
+          "body": "After an interrupted request resumes and finishes normally, vLLM can save a verified checkpoint on the CPU. In a Qwen3.5-0.8B test, the next turn reused 1,152 tokens instead of 48 after other requests displaced the GPU cache. All four generated token IDs matched.",
+          "implication": "This applies to the default on-compute policy with prompt-only offloading disabled and a zero prefix retention interval. It costs CPU memory and transfer bandwidth. The developer did not measure latency. The separate on-preemption policy is unchanged.",
+          "refs": [
+            [
+              "vLLM #77526",
+              "https://github.com/vllm-project/vllm/pull/77526"
+            ],
+            [
+              "Qwen3.5-0.8B",
+              "https://huggingface.co/Qwen/Qwen3.5-0.8B"
             ]
           ]
         }
@@ -41,16 +103,78 @@
       "project": "SGLang",
       "articles": [
         {
-          "id": "pr-48594",
-          "status": "已合并 · 正式发版待核",
-          "sourceDate": "2026-12-27",
-          "title": "修复 Gemma-4 31B 冻结 KV 草稿模型访问错误",
-          "body": "FA4 草稿分支此前直接使用全注意力页号访问滑窗池，现按目标模型的映射转换页号。作者在单张 H200 上用 Gemma-4 31B FP8-block、NEXTN 四步、top-k 1、5 个草稿 token，关闭 Radix 缓存。基于 v0.5.23 镜像覆盖分支代码，输入 8192、输出 1024、并发 8。基线 af98fcd545 失败率 80%，修复后 80 个请求全部通过，平均接受长度从 1.01 升至 2.39。",
-          "implication": "该配置优先复测长提示词。基线崩溃且两组日志样本数不同，接受长度变化不能换算为吞吐提速。",
+          "id": "pr-55703",
+          "status": "Merged · Developer benchmark",
+          "sourceDate": "2026-12-28",
+          "title": "Qwen3.6 delivers the first token 60 ms sooner on a B200",
+          "body": "With FlashInfer’s TRT-LLM backend selected, SGLang now routes some FP8 matrix operations to CUTLASS. In a developer test of Qwen3.6-35B-A3B-FP8, median time to first token for one 8,192-token prompt fell from 178.0 to 117.9 ms. With four concurrent 2,048-token prompts it fell from 151.3 to 100.7 ms.",
+          "implication": "Each server used one B200. The developer alternated test order over three rounds. In a separate single-request test with 512 input and 256 output tokens, time per output token stayed at 2.42 ms. DeepGEMM remains the default on B200 and ran faster in the developer’s kernel tests.",
           "refs": [
             [
-              "PR #48594",
+              "SGLang #55703",
+              "https://github.com/sgl-project/sglang/pull/55703"
+            ],
+            [
+              "Backend choice",
+              "https://github.com/sgl-project/sglang/pull/55703#issuecomment-8072774317"
+            ],
+            [
+              "Qwen FP8 weights",
+              "https://huggingface.co/Qwen/Qwen3.6-35B-A3B-FP8"
+            ]
+          ],
+          "chart": {
+            "label": "Median time to first token · 8,192 tokens, one request",
+            "unit": "ms",
+            "rows": [
+              [
+                "TRT-LLM",
+                178.0
+              ],
+              [
+                "Patched",
+                117.9
+              ]
+            ]
+          }
+        },
+        {
+          "id": "pr-61066",
+          "status": "Merged · Developer benchmark",
+          "sourceDate": "2026-12-27",
+          "title": "A faster Gemma kernel adds about 1% to server throughput",
+          "body": "SGLang now combines the GeGLU activation and NVFP4 quantization, saving a write and a read of an intermediate tensor. For Gemma 4 31B IT on one B300, the operation alone ran about twice as fast at small batch sizes. With four concurrent requests of 559 input and 256 output tokens each, total output rose just 1.44%, from 513.54 to 520.91 tokens/s.",
+          "implication": "On December 26 the developer repeated that workload on a GB300 and measured a 1.23% gain. All 48 greedy sequences matched. With 30–109 input and 64 output tokens the gain fell to 0.60%. Both tests used NVIDIA’s NVFP4 weights with prefix caching off.",
+          "refs": [
+            [
+              "SGLang #61066",
+              "https://github.com/sgl-project/sglang/pull/61066"
+            ],
+            [
+              "NVIDIA weights",
+              "https://huggingface.co/nvidia/Gemma-4-31B-IT-NVFP4"
+            ]
+          ]
+        },
+        {
+          "id": "pr-48594",
+          "status": "Earlier merge · Reliability fix",
+          "sourceDate": "2026-12-27",
+          "title": "A cache fix lets Gemma finish all 80 long requests",
+          "body": "Gemma 4’s draft model used full-attention page numbers to read a smaller sliding-window cache. SGLang now translates those numbers before reading. On one H200, the baseline at af98fcd545 crashed and 80% of requests failed. All 80 finished with the fix.",
+          "implication": "The developer ran Red Hat’s block-FP8 Gemma 4 31B IT with Google’s assistant, FlashAttention 4 and eight concurrent requests of 8,192 input and 1,024 output tokens each. Only one of six long greedy answers matched a separate run without speculation. The crash rules out a throughput comparison.",
+          "refs": [
+            [
+              "SGLang #48594",
               "https://github.com/sgl-project/sglang/pull/48594"
+            ],
+            [
+              "Red Hat FP8 weights",
+              "https://huggingface.co/RedHatAI/gemma-4-31B-it-FP8-block"
+            ],
+            [
+              "Google assistant",
+              "https://huggingface.co/google/gemma-4-31B-it-assistant"
             ]
           ]
         }
@@ -60,16 +184,42 @@
       "project": "Strata",
       "articles": [
         {
-          "id": "pr-12050",
-          "status": "未合并 · 作者自测",
+          "id": "issue-11997",
+          "status": "User report · Dec 26 tests",
           "sourceDate": "2026-12-28",
-          "title": "Qwen4 Vision 表格数字误读定位到缩放取整",
-          "body": "提案将 672×336 表格图从补黑边至 672×352 改为直接缩放至 672×320，视觉 token 从 231 减至 210。作者在相同 CPU 视觉编码器和投影层上测试四张合成表，读对的编号从 2/8 增至 8/8。",
-          "implication": "表格识别服务可用真实票据复测，尤其关注尺寸落在半个网格的位置。样本很小，暂不据此切换生产版本。",
+          "title": "Two Qwen4 servers competed for the same CPU cores",
+          "body": "A Strata 0.2.42 user ran two Qwen4-35B-A3B engines on a Threadripper 1920X, each with its own GTX 1080 Ti. Both pinned 11 workers to the same cores. The per-card median decode rates added up to 10.5 tokens/s. With five workers each and separate cores for workers and hosts, the two runs reached 128.8 and 125.8 tokens/s.",
+          "implication": "The user tested UD-IQ4_NL weights, an INT8 KV cache and multi-token prediction with 43–45 input tokens and 256 requested. The baseline had one reply per card. Worker count and placement changed together. Splitting the cores sometimes slowed a single busy engine. The user did not test 0.2.44.",
           "refs": [
             [
-              "PR #12050",
+              "Strata #11997",
+              "https://github.com/Niko1221/Strata/issues/11997"
+            ],
+            [
+              "Run logs",
+              "https://github.com/randomchaos7800-hub/inference-research/tree/master/pascal-p40-1080ti/threadripper-20261226"
+            ],
+            [
+              "GGUF files",
+              "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/tree/main/UD-IQ4_NL"
+            ]
+          ]
+        },
+        {
+          "id": "pr-12050",
+          "status": "Draft · Developer test",
+          "sourceDate": "2026-12-28",
+          "title": "A resize change helps Qwen4 read small tables",
+          "body": "A 672 × 336 image falls halfway between two valid heights. Strata padded it to 352 pixels. The proposal resizes it directly to 320, reducing visual tokens from 231 to 210. Across four synthetic tables, Qwen4-35B-A3B read eight of eight codes correctly, up from two.",
+          "implication": "On 1,120 × 576 images, the score stayed at seven of eight for both font sizes. The developer used Unsloth UD-Q5_K_XL weights, a CPU vision encoder and a modified language engine on a Radeon AI PRO R9700. The test harness is private and the draft awaits human review.",
+          "refs": [
+            [
+              "Strata #12050",
               "https://github.com/Niko1221/Strata/pull/12050"
+            ],
+            [
+              "GGUF files",
+              "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/tree/main/UD-Q5_K_XL"
             ]
           ]
         }
@@ -77,41 +227,198 @@
     },
     {
       "project": "Hugging Face",
-      "articles": [],
-      "note": "未核实到需单列的新修订，模型权重及许可未全量覆盖。"
+      "trending": {
+        "observedAt": "2026-12-28T10:18:47+08:00",
+        "models": [
+          "zai-org/GLM-5.4",
+          "meta-models/Muse-Glimmer-1.5-30B",
+          "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+          "Qwen/Qwen4-35B-A3B",
+          "deepseek-ai/DeepSeek-V4.1-Flash-1214"
+        ]
+      },
+      "note": "GLM-5.4 moved from second to first on the public chart since December 27, trading places with Muse Glimmer 1.5 30B. The next three models held their ranks. The chart tracks public interest. Benchmark results appear separately below.",
+      "articles": [
+        {
+          "id": "transcribe-2-nano",
+          "status": "Trending · Speech recognition",
+          "sourceDate": "2026-12-28",
+          "title": "Cohere Transcribe 2 Nano enters the top 100 at No. 99",
+          "body": "Cohere announced Transcribe 2 Nano on December 7. The 450M-parameter model detects the language, timestamps words and can keep or remove hesitations in 14 languages. Cohere trained it from scratch with two extra prediction heads for word timing. Its Apache 2.0 weights run offline in Transformers.",
+          "implication": "On six long-form English datasets, Cohere reports an average word error rate of 8.20%, down from 14.07% for its March 2026 model. The larger Transcribe 2 scored 7.77%. Nano was outside the top 100 in the December 27 snapshot.",
+          "chart": {
+            "label": "Long-form English · Average word error rate, lower is better",
+            "unit": "%",
+            "rows": [
+              [
+                "March 2026",
+                14.07
+              ],
+              [
+                "2 Nano",
+                8.2
+              ],
+              [
+                "Full 2",
+                7.77
+              ]
+            ]
+          },
+          "refs": [
+            [
+              "Nano results",
+              "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano"
+            ],
+            [
+              "December 7 launch",
+              "https://cohere.com/blog/transcribe-2"
+            ],
+            [
+              "Full model",
+              "https://huggingface.co/CohereLabs/cohere-transcribe-2.0"
+            ],
+            [
+              "March model",
+              "https://huggingface.co/CohereLabs/cohere-transcribe-03-2026"
+            ]
+          ]
+        },
+        {
+          "id": "refineicl-2",
+          "status": "New evaluation · Tabular data",
+          "sourceDate": "2026-12-28",
+          "title": "RefineICL-2 lowers error on 137 of 193 datasets with the same weights",
+          "body": "On December 28, inclusionAI released a new evaluation of RefineICL-2 on TabArena and BeyondArena. The team kept the model weights fixed and tested different ways to encode columns and combine predictions. It chose corrections on held-out training rows, keeping groups together and respecting time order.",
+          "implication": "Using one policy per task across both benchmarks, the team found lower mean error on 90 of 136 classification datasets and 47 of 57 regression datasets. The search adds work during fitting. The MITNC-1.0 license for the weights and code excludes Anthropic and its affiliates. The TabArena adapter uses MIT.",
+          "refs": [
+            [
+              "Model card",
+              "https://huggingface.co/inclusionAI/LingSante-Pulse-RefineICL-2"
+            ],
+            [
+              "December 28 update",
+              "https://huggingface.co/inclusionAI/LingSante-Pulse-RefineICL-2/commit/4d0484b84403857dd72f3876de41e695833b825d"
+            ],
+            [
+              "Full results",
+              "https://huggingface.co/inclusionAI/LingSante-Pulse-RefineICL-2/blob/4d0484b84403857dd72f3876de41e695833b825d/integrations/tabarena/full.csv"
+            ],
+            [
+              "Method",
+              "https://huggingface.co/inclusionAI/LingSante-Pulse-RefineICL-2/blob/4d0484b84403857dd72f3876de41e695833b825d/integrations/thinking/README.md"
+            ],
+            [
+              "License terms",
+              "https://huggingface.co/inclusionAI/LingSante-Pulse-RefineICL-2/blob/4d0484b84403857dd72f3876de41e695833b825d/LICENSE"
+            ]
+          ]
+        },
+        {
+          "id": "sanotts-voices-v7",
+          "status": "Voice weights · Speech synthesis",
+          "sourceDate": "2026-12-27",
+          "title": "sanoTTS adds 74 languages for offline speech",
+          "body": "Ampixa Labs released voices-v7 on December 27, expanding its local speech library from 50 to 124 languages. The release adds 10 Piper voices and nine trained on AI4Bharat’s single-speaker Rasa recordings. Another 55 use a shared 761 KB decoder to turn their predictions into audio.",
+          "implication": "The files are available on Hugging Face and GitHub. The nine Rasa voices allow commercial use with attribution. The 55 MMS voices restrict use to noncommercial projects. Terms vary across the Piper voices, and the release gives no comparable quality scores across all 74 additions.",
+          "refs": [
+            [
+              "Voice catalog",
+              "https://huggingface.co/ampixa/sanoTTS"
+            ],
+            [
+              "New files",
+              "https://huggingface.co/ampixa/sanoTTS/commit/6a23c5a523377b444af700258dfdc4f4b64ea80d"
+            ],
+            [
+              "Release and licenses",
+              "https://github.com/Ampixa/sanoTTS/releases/tag/voices-v7"
+            ],
+            [
+              "Rasa recordings",
+              "https://huggingface.co/datasets/ai4bharat/Rasa"
+            ]
+          ]
+        }
+      ]
     },
     {
       "project": "InferenceX",
       "articles": [
         {
-          "id": "pr-6035",
-          "status": "未合并 · 作者自测",
-          "sourceDate": "2026-12-27",
-          "title": "MiniMax-M3.1-Flash 提案修正推测解码测试口径",
-          "body": "12 张 MI355X 上的 ATOM 0b26dffa4 方案采用 MXFP4 主模型、4 卡预填充、8 卡解码和并发 256。提案按无损采样开关选择概率分块验证曲线。作者 12 月 26 日自测的性能阶段强制平均接受长度为 4.04，评测阶段才使用真实接受结果。",
-          "implication": "没有对应的 InferenceX CI 运行编号。复测应核对 ATOM 构建是否支持该开关，并分别报告自然接受和强制接受结果，暂不作成本排名。",
+          "id": "pr-6038",
+          "status": "Closed without merge",
+          "sourceDate": "2026-12-28",
+          "title": "DeepSeek-V4.1-Flash starts later on two GPUs and sooner on four",
+          "body": "InferenceX tested SGLang images v1.0.0 and v1.0.1 with FP4 weights, DSpark and four concurrent AgentX sessions. On two MI355X GPUs, the 90th percentile wait for the first token rose 36%, from 1.94 seconds on December 12 to 2.63 on December 27. On four GPUs it fell from 500 to 366 ms.",
+          "implication": "The two-GPU result exceeded the 20% limit. InferenceX closed the change on December 28 Beijing time. That server handled one request at a time. More arrivals overlapped, and average draft acceptance fell from 3.51 to 3.44 tokens. The trial cannot isolate the effect of the image. Neither run identifies the December 14 checkpoint.",
           "refs": [
             [
-              "PR #6035",
+              "Review decision",
+              "https://github.com/SemiAnalysisAI/InferenceX/pull/6038#issuecomment-8131983422"
+            ],
+            [
+              "Dec 12 baseline",
+              "https://inferencex.semianalysis.com/api/v1/benchmarks?model=DeepSeek-V4.1-Flash&date=2026-12-12&exact=true"
+            ],
+            [
+              "Dec 27 trial",
+              "https://inferencex.semianalysis.com/infx/inference?unofficialRun=52129818214"
+            ],
+            [
+              "Raw data",
+              "https://inferencex.semianalysis.com/api/unofficial-run?runId=52129818214"
+            ]
+          ]
+        },
+        {
+          "id": "pr-6035",
+          "status": "Closed trial · Separate proposal",
+          "sourceDate": "2026-12-28",
+          "title": "MiniMax-M3.1-Flash starts sooner but streams more slowly",
+          "body": "With 240 concurrent AgentX sessions, the 90th percentile wait for the first token fell from 7.53 seconds on December 10 to 5.70 on December 27. The gap between tokens at the same percentile grew from 6.54 to 7.77 ms. Output fell 3%, from 1,253 to 1,215 tokens/s per GPU. Both ATOM runs used FP4, DSpark and 12 MI355X GPUs, four for prefill and eight for decoding.",
+          "implication": "InferenceX closed #6037 on December 28 Beijing time. The trial changed both the ATOM image and the forced average draft acceptance length, from 4.04 to 3.55 tokens. In separate proposal #6035, the author forced 4.04 with block verification at 256 sessions on December 26. Only the quality test used actual acceptance.",
+          "refs": [
+            [
+              "Review decision",
+              "https://github.com/SemiAnalysisAI/InferenceX/pull/6037#issuecomment-8129312844"
+            ],
+            [
+              "Dec 10 baseline",
+              "https://inferencex.semianalysis.com/api/v1/benchmarks?model=MiniMax-M3.1-Flash&date=2026-12-10&exact=true"
+            ],
+            [
+              "Dec 27 trial",
+              "https://inferencex.semianalysis.com/infx/inference?unofficialRun=52105302672"
+            ],
+            [
+              "Raw data",
+              "https://inferencex.semianalysis.com/api/unofficial-run?runId=52105302672"
+            ],
+            [
+              "Separate proposal",
               "https://github.com/SemiAnalysisAI/InferenceX/pull/6035"
             ]
           ]
         },
         {
           "id": "pr-6040",
-          "status": "未合并 · 配置提案",
+          "status": "Proposed",
           "sourceDate": "2026-12-27",
-          "title": "GLM-5.4 的两套 vLLM 基准拟更换镜像",
-          "body": "GB300 和 B300 配置拟把 glm54 镜像摘要从 bde579c2…4238 换成 d8f90346…98e0。测试配方和采样点不变。",
-          "implication": "复现旧曲线应继续固定旧摘要。等新镜像有同条件运行记录后再比较。",
+          "title": "Two vLLM updates for GLM-5.4 await measurements",
+          "body": "Two open proposals change the vLLM container for GLM-5.4 on B300 and GB300. Both keep FP8 precision, multi-token prediction and the same test loads.",
+          "implication": "The GB300 change covers both shared and separate GPU pools for prefill and decoding. Neither proposal reports a speedup.",
           "refs": [
             [
-              "PR #6040",
+              "GB300",
               "https://github.com/SemiAnalysisAI/InferenceX/pull/6040"
             ],
             [
-              "B300 PR #6041",
+              "B300",
               "https://github.com/SemiAnalysisAI/InferenceX/pull/6041"
+            ],
+            [
+              "GLM-5.4",
+              "https://huggingface.co/zai-org/GLM-5.4"
             ]
           ]
         }
