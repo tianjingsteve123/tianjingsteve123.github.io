@@ -142,6 +142,27 @@ class DailyLinks(unittest.TestCase):
         self.assertIn('<p data-home-brief="computing"><span>Inference Daily · <time datetime="2026-12-22">Dec&nbsp;22</time></span><a href="/computer-science/#daily/2026-12-21/hugging-face"', home)
         self.assertIn('<p data-home-brief="biology"><span>Deals · <time datetime="2026-12-21">Dec&nbsp;21</time></span><a href="/digital-biology/deals/2026-12-21/#biology"', home)
 
+    def test_chinese_preview_tracks_the_exact_story_then_yields_to_english(self):
+        url = "/computer-science/#daily/2026-12-21/pr-123"
+        self.cs.update(id="pr-123", title='新检查点 "A"')
+        self.publish_cs(self.day)
+        self.write("editorial/home-previews.json", {
+            url: {"original": self.cs["title"], "english": "Checkpoint A & B"}
+        })
+        preview = sync(self.root)
+        self.assertIn(f'href="{url}" hreflang="zh"', preview)
+        self.assertIn('data-original-title="新检查点 &quot;A&quot;"', preview)
+        self.assertIn(">Checkpoint A &amp; B (in Chinese)</a>", preview)
+        self.cs.update(title="修订后的标题")
+        self.publish_cs(self.day)
+        self.assertIn(">vLLM · PR #123 (in Chinese)</a>", sync(self.root))
+        self.cs.update(title="Updated report")
+        self.publish_cs(self.day)
+        preview = sync(self.root)
+        self.assertIn(">Updated report</a>", preview)
+        self.assertNotIn("in Chinese", preview)
+        self.assertNotIn("data-original-title", preview)
+
     def test_drafts_and_unindexed_issues_do_not_leak(self):
         self.write("editorial/digital-biology/deals/2026-12-22.json", {})
         self.write("site/computer-science/daily/2026-12-22.json", {})

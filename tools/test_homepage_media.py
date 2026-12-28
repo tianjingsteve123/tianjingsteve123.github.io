@@ -2,6 +2,7 @@
 from base64 import b64encode
 from decimal import Decimal
 from hashlib import sha256
+from html import unescape
 from pathlib import Path
 import json
 import re
@@ -31,7 +32,13 @@ class MediaTests(unittest.TestCase):
     def test_personal_profile(self):
         profile = HOME.split('id="profile"', 1)[1].split('</section>', 1)[0]
         self.assertNotIn('class="role"', profile)
-        self.assertNotIn('Developer Relations Manager', profile)
+        # Check the full document, including metadata, alternate panels and
+        # role descriptions split across inline spans or HTML entities.
+        plain = " ".join(unescape(re.sub(r"<[^>]+>", " ", HOME)).split())
+        retired = r"(?i)developer relations manager|digital biology at nvidia"
+        self.assertNotRegex(plain, retired)
+        self.assertNotRegex(unescape(HOME), retired)
+        self.assertNotRegex(profile, r"(?i)\bNVIDIA\b")
         self.assertIn('href="https://www.linkedin.com/in/', profile)
         data = HOME.split('<script type="application/ld+json">', 1)[1].split('</script>', 1)[0]
         person = next(item for item in json.loads(data)['@graph'] if item['@type'] == 'Person')

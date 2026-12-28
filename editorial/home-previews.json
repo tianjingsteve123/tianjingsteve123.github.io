@@ -1,0 +1,6 @@
+{
+  "/computer-science/#daily/2026-12-28/pr-77526": {
+    "original": "被抢占的请求恢复后也能保留解码检查点",
+    "english": "vLLM can save decode checkpoints after preemption"
+  }
+}

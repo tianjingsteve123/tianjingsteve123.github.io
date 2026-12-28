@@ -1,4 +1,5 @@
 """Keep map content accessible and embedded editorial data safe to parse."""
+from html import escape
 from html.parser import HTMLParser
 import json
 from pathlib import Path
@@ -37,11 +38,20 @@ class DealMapViewTests(unittest.TestCase):
         for path in sorted(DATA.glob("*.json")):
             issue = json.loads(path.read_text())
             payload = build_map_data(issue)
-            parsed = MapMarkup(render_map(payload))
+            markup = render_map(payload)
+            parsed = MapMarkup(markup)
             nodes = [attrs for tag, attrs in parsed.elements if "data-map-id" in attrs]
             self.assertEqual(len(nodes), len(issue["cases"]))
             self.assertEqual({node["href"] for node in nodes}, {"#"+row["id"] for row in issue["cases"]})
-            self.assertTrue(all(node.get("aria-label") for node in nodes))
+            # The translated number and asset supply the name. A second, separately
+            # translated aria-label can diverge from the visible text in either language.
+            cases = {row["id"]: row for row in payload["cases"]}
+            for node in nodes:
+                row = cases[node["data-map-id"]]
+                self.assertIn(f'<span class="dm-node-index">{row["index"]:02d}</span>'
+                              f'<span class="dm-node-name">{escape(row["asset"])}</span>', markup)
+                self.assertNotIn("aria-label", node)
+                self.assertTrue(node.get("title"))
             self.assertEqual(json.loads(parsed.payload), payload)
             self.assertFalse(any(tag == "article" for tag, _ in parsed.elements))
 

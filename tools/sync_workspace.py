@@ -18,14 +18,29 @@ def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def headline(day, item, base, field, category):
+def headline(day, item, base, field, category, *, root=None, project=None):
     key, title = item["id"], item["title"].strip()
     if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", key) or not title:
         raise ValueError(f"Invalid {category} headline for {day}")
     if not any(url.startswith("https://") for _, url in item[field]):
         raise ValueError(f"Missing source for {key}")
     # Links are built from the local routes, never from feed-supplied URLs or HTML.
-    return day, f'<a href="{base}{key}" aria-label="{category} · {escape(title)}">{escape(title)}</a>'
+    href = base + key
+    attrs = ""
+    if project and re.search(r"[一-鿿]", title):
+        # Only display an approved translation for the exact published wording.
+        # Revisions and the subsequent English edition can arrive independently.
+        path = root / "editorial/home-previews.json"
+        preview = read(path).get(href, {}) if path.is_file() else {}
+        attrs = f' hreflang="zh" data-original-title="{escape(title)}"'
+        if preview.get("original") == title:
+            title = preview["english"]
+        elif re.fullmatch(r"pr-\d+", key):
+            title = f"{project} · PR #{key[3:]}"
+        else:
+            title = f"{project} update"
+        title += " (in Chinese)"
+    return day, f'<a href="{href}"{attrs} aria-label="{category} · {escape(title)}">{escape(title)}</a>'
 
 
 def biology(root):
@@ -55,11 +70,11 @@ def computing(root):
                 observed = datetime.fromisoformat(group["trending"]["observedAt"]).date()
                 lead = group["articles"][0]
                 return headline(observed, dict(lead, id="hugging-face", title="Hugging Face Trending · " + lead["title"]),
-                                f"/computer-science/#daily/{day}/", "refs", "Computer Science")
+                                f"/computer-science/#daily/{day}/", "refs", "Computer Science", root=root, project=group["project"])
         for group in groups:
             if group["articles"]:
                 return headline(day, group["articles"][0], f"/computer-science/#daily/{day}/",
-                                "refs", "Computer Science")
+                                "refs", "Computer Science", root=root, project=group["project"])
     raise ValueError("No published developer articles")
 
 

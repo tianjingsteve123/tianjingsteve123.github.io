@@ -90,9 +90,14 @@ def decorate(text, player):
     if START in text:
         text = re.sub(re.escape(START) + '.*?' + re.escape(END), lambda _: player, text, flags=re.S)
     else:
-        if text.count('</body>') != 1 or 'id="site-music"' in text:
+        # A standalone notebook can omit both optional body tags. In that
+        # case insert at the document end, still rejecting ambiguous markup.
+        end = '</body>'
+        if not re.search(r'</?body\b', text, re.I) and text.rstrip().endswith('</html>'):
+            end = '</html>'
+        if text.count(end) != 1 or 'id="site-music"' in text:
             raise ValueError("Unexpected player or body markup")
-        text = text.replace('</body>', player + '\n</body>')
+        text = text.replace(end, player + '\n' + end)
     return text
 
 

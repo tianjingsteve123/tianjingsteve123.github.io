@@ -41,7 +41,7 @@
 .context-byline time{font-family:var(--mono);font-variant-numeric:tabular-nums}
 .context-evidence{font-style:italic}
 .context-refs{display:flex;flex-wrap:wrap;gap:.35rem .85rem;margin-top:.8rem;font-size:.76rem;line-height:1.5}
-.context-refs a{color:#3c6074;text-underline-offset:3px;overflow-wrap:anywhere}
+.context-refs a{min-height:24px;color:#3c6074;text-underline-offset:3px;overflow-wrap:anywhere}
 .context-daily-links{display:grid;gap:.3rem;border-left:2px solid #547c90;padding:.4rem .75rem;margin-top:.85rem;font-size:.8rem;line-height:1.5}
 .context-daily-links span{font:600 .66rem/1.5 var(--mono);text-transform:uppercase;letter-spacing:.035em;color:#5f737c}
 .context-daily-links a{color:#24566f;text-underline-offset:3px;overflow-wrap:anywhere}

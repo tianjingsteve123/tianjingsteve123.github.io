@@ -5,7 +5,7 @@ from pathlib import Path
 import unittest
 import xml.etree.ElementTree as ET
 
-from notebook_feed import HOME, render_feed
+from notebook_feed import ATOM, HOME, render_feed
 
 SITE = Path(__file__).resolve().parents[1] / "site"
 
@@ -39,4 +39,10 @@ class FeedTests(unittest.TestCase):
                 route = {'Inference Daily': 'daily', 'Training Daily': 'training'}[item.findtext('category')]
                 self.assertEqual(fragment, route + '/' + str(dates[-1].date()))
                 self.assertTrue((SITE / path / (fragment + '.json')).is_file())
+                issue = json.loads((SITE / path / (fragment + '.json')).read_text())
+                related = item.findall(f"{{{ATOM}}}link[@rel='related']")
+                self.assertEqual([(a.get('href'), a.get('title')) for a in related], [
+                    (link + '/' + article['id'], group['project'] + ' · ' + article['title'])
+                    for group in issue['communities'] for article in group['articles']
+                ])
         self.assertEqual(dates, sorted(dates, reverse=True))

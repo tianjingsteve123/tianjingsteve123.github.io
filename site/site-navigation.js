@@ -140,8 +140,9 @@
         const field = node.getAttribute('aria-label')?.split(' · ')[0] || 'Briefing';
         const topic = field + ' · ' + label(date);
         const title = label(node);
-        const text = searchable([topic, date.dateTime, title].join(' '));
-        return { node, topic, title, key: searchable(title), id: '', href: node.getAttribute('href'), text };
+        const href = node.getAttribute('href');
+        const text = searchable([topic, date.dateTime, title, node.dataset.originalTitle, href.split('/').pop()].join(' '));
+        return { node, topic, title, key: searchable(title), id: '', href, text };
       }
       if (node.matches('.feature-links a, .project-index a, .field-link')) {
         const title = label(node);
@@ -186,8 +187,33 @@
       const href = url.pathname + url.hash;
       const story = index.find(row => row.node?.matches('.story') &&
         row.node.querySelector('.story-entry')?.pathname === url.pathname);
-      if (story) story.text += ' ' + text;
-      else index.push({ topic, title, text, key: searchable(title), id:'', href, edition:true });
+      if (story) {
+        story.text += ' ' + text;
+        continue;
+      }
+      index.push({ topic, title, text, key: searchable(title), id:'', href, edition:true });
+      // A date still opens the whole issue. Match specific queries to a
+      // published report, even when its title isn't the issue headline.
+      if (!/^\/computer-science\/#(?:daily|training)\/\d{4}-\d{2}-\d{2}$/.test(href)) continue;
+      for (const link of item.getElementsByTagNameNS('http://www.w3.org/2005/Atom', 'link')) {
+        const target = link.getAttribute('href') || '';
+        const name = link.getAttribute('title') || '';
+        if (link.getAttribute('rel') !== 'related' || !target.startsWith(url.href + '/')) continue;
+        const id = target.slice(url.href.length + 1);
+        const split = name.indexOf(' · ');
+        if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id) || split < 1) continue;
+        const project = name.slice(0, split), heading = name.slice(split + 3);
+        const path = href + '/' + id;
+        const detail = searchable(name + ' ' + id);
+        const headline = index.find(row => row.href === path);
+        if (headline) {
+          headline.text += ' ' + detail;
+          headline.parentIssue = href;
+          continue;
+        }
+        index.push({ topic: project + ' · ' + topic, title: heading, key: searchable(heading),
+          text: searchable(topic + ' ' + iso) + ' ' + detail, detail, parentIssue:href, id:'', href:path, edition:true });
+      }
     }
   }
 
@@ -195,7 +221,8 @@
     const query = clean(field.value);
     const terms = /^\d{4} \d{2} \d{2}$/.test(query) ? [query] : query.split(' ');
     const matches = field.value.trim() && !query ? [] : index.filter(row =>
-      (!row.edition || query) && terms.every(t => row.text.includes(t)));
+      (!row.edition || query) && (!row.detail || terms.some(t => row.detail.includes(t))) &&
+      terms.every(t => row.text.includes(t)));
     if (query) {
       // An exact title wins over a slug in another section (Digital Biology).
       // Keep explicit fragment searches such as #digital-biology unambiguous.
@@ -208,16 +235,25 @@
       matches.sort((a, b) => score(b) - score(a));
     }
     results.replaceChildren();
+    // Prefer the direct article over an identical RSS headline. Leave the
+    // edition available for searches matching only its date or summary.
+    const direct = new Set(matches.filter(row => row.parentIssue).map(row =>
+      row.parentIssue + ' ' + clean(row.node?.dataset.originalTitle || row.title)));
     const shown = new Set();
     for (const {node, topic, title, href, id} of matches) {
+      if (href && direct.has(href + ' ' + clean(title))) continue;
       const link = document.createElement('a');
+      if (node?.hreflang) link.hreflang = node.hreflang;
       const useFragment = id && field.value.trim().startsWith('#') && id === query;
       link.href = !useFragment && href ? href : '#' + node.id;
       if (shown.has(link.href)) continue;
       shown.add(link.href);
       const category = document.createElement('small');
       category.textContent = topic;
-      link.append(category, title);
+      const heading = document.createElement('span');
+      if (/[一-鿿]/.test(title)) heading.lang = 'zh';
+      heading.textContent = title;
+      link.append(category, heading);
       link.addEventListener('click', event => {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         dialog.close();

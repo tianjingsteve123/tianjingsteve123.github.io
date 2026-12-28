@@ -34,6 +34,16 @@ class ReadingMusicTests(unittest.TestCase):
                     self.assertIn("media-src 'self' data:", markup)
                     self.assertNotIn('unsafe-inline', markup)
 
+    def test_implicit_body_in_standalone_notebook(self):
+        bar = player.bar(player.ROOT)
+        page = '<!doctype html><html><title>Note</title><main>Text</main></html>'
+        result = player.decorate(page, bar)
+        self.assertEqual(result, page.replace('</html>', bar + '\n</html>'))
+        self.assertEqual(player.decorate(result, bar), result)
+        for broken in (page + '</html>', '<html><body>Broken</html>', '<main>Fragment</main>'):
+            with self.assertRaises(ValueError):
+                player.decorate(broken, bar)
+
     def test_catalog_links_are_ordinary_pages(self):
         bar = player.bar(player.ROOT)
         self.assertNotIn("<iframe", bar)

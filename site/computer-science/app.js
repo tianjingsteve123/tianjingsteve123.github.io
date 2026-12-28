@@ -453,10 +453,12 @@ $('report').addEventListener('click',e=>{
   const button=e.target.closest('.rank-choice button');
   if(button) pairRanks(button);
 });
+// English navigation surrounds both English and Chinese editions.
+const reportLanguage = text => /[一-鿿]/.test(text) ? ' lang="zh"' : '';
 function news(feed, day, item) {
   const id=slug(item.id);
   const stamp=item.sourceDate ? `<time datetime="${esc(item.sourceDate)}">${dateLabel(item.sourceDate).split(',')[0]}</time>` : '';
-  return `<article id="story-${id}" class="event">
+  return `<article id="story-${id}" class="event"${reportLanguage(item.body)}>
     <div class="byline"><span>${esc(item.status)}</span>${stamp}
       <a href="#${feed}/${day}/${id}" rel="bookmark" aria-label="Permanent link to ${esc(item.title)}"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2m3 6a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"/></svg></a></div>
     <h3>${esc(item.title)}</h3>
@@ -469,7 +471,7 @@ function news(feed, day, item) {
 }
 function dailyHTML(feed,data) {
   const day=data.date;
-  const lead=data.lead ? `<p class="lead">${esc(data.lead)}</p>` : '';
+  const lead=data.lead ? `<p class="lead"${reportLanguage(data.lead)}>${esc(data.lead)}</p>` : '';
   if(!data.communities){
     // Only an explicit, pre-brief bookmark can open an old industry issue.
     return lead+`<div class="legacy">${data.events.map(e=>`<article class="event">
@@ -494,7 +496,7 @@ function dailyHTML(feed,data) {
       const stories=articles.map(a=>news(feed,day,a));
       return `<section class="project" aria-labelledby="heading-${id}" id="story-${id}">
         <h2 id="heading-${id}">${esc(project)}${alias}</h2>
-        ${note?`<p class="project-note">${trendingLine(trending)}${esc(note)}</p>`:''}
+        ${note?`<p class="project-note"${reportLanguage(note)}>${trendingLine(trending)}${esc(note)}</p>`:''}
         ${trendingModels(trending)}
         ${families.length>1 && (!trending || families.length===articles.length)?`<nav class="model-index" aria-label="Model families">
           ${families.map(a=>`<a href="#${feed}/${day}/${slug(a.id)}">${esc(a.family)}</a>`).join('')}
@@ -991,7 +993,7 @@ function match(){
   dialog.querySelector('[role=status]').textContent=terms[0]?list.length+' result'+(list.length===1?'':'s'):'Quick links';
   $('matches').scrollTop=0;
   $('matches').innerHTML=list.slice(0,terms[0]?list.length:5).map(c=>
-    `<a href="${esc(c.url)}"><small>${esc(c.label)}</small>${esc(c.title)}</a>`).join('');
+    `<a href="${esc(c.url)}"><small>${esc(c.label)}</small><span${reportLanguage(c.title)}>${esc(c.title)}</span></a>`).join('');
 }
 function indexIssue(feed,issue){
   if(reportIndex.get(feed)?.date===issue.date) return;

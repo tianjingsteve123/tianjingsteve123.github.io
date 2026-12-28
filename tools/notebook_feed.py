@@ -27,21 +27,21 @@ def public_page(page, category, day=None):
 
 def entries(site):
     for path in ESSAYS:
-        yield (*public_page(site / path / 'index.html', 'Notebook'), HOME + path)
+        yield (*public_page(site / path / 'index.html', 'Notebook'), HOME + path, ())
     for path, category in [('deals', 'Deals'), ('weeks', 'Technology')]:
         pages = (site / 'digital-biology' / path).glob('????-??-??/index.html')
         for page in sorted(pages, reverse=True)[:14]:
             day = date.fromisoformat(page.parent.name)
-            yield (*public_page(page, category, day), HOME + page.parent.relative_to(site).as_posix() + '/')
+            yield (*public_page(page, category, day), HOME + page.parent.relative_to(site).as_posix() + '/', ())
     cs = site / 'computer-science'
     for category, index, route in [('Inference Daily', 'issues.json', 'daily'),
                                    ('Training Daily', 'training-issues.json', 'training')]:
         for stamp in json.loads((cs / index).read_text())[:14]:
             day = date.fromisoformat(stamp)
             issue = json.loads((cs / f'{route}/{day}.json').read_text())
-            title = next((a['title'] for g in issue.get('communities', []) for a in g['articles']), None)
-            if title:
-                yield day, category, title, issue['lead'], HOME + f'computer-science/#{route}/{day}'
+            stories = [(g['project'], a) for g in issue.get('communities', []) for a in g['articles']]
+            if stories:
+                yield day, category, stories[0][1]['title'], issue['lead'], HOME + f'computer-science/#{route}/{day}', stories
 
 
 def render_feed(site):
@@ -53,7 +53,7 @@ def render_feed(site):
                         ('language', 'en')]:
         ET.SubElement(channel, field).text = text
     ET.SubElement(channel, f'{{{ATOM}}}link', href=HOME + 'feed.xml', rel='self', type='application/rss+xml')
-    for day, category, title, description, link in sorted(entries(site), key=lambda row: row[0], reverse=True):
+    for day, category, title, description, link, stories in sorted(entries(site), key=lambda row: row[0], reverse=True):
         item = ET.SubElement(channel, 'item')
         # Entries have edition dates only. Normalize to the start of the issue day in Shanghai.
         published = datetime.combine(day, datetime.min.time(), timezone(timedelta(hours=8)))
@@ -61,6 +61,11 @@ def render_feed(site):
                              ('description', description), ('pubDate', format_datetime(published))]:
             ET.SubElement(item, field).text = value
         ET.SubElement(item, 'guid', isPermaLink='true').text = link
+        # Keep one subscription item per issue. Search uses these permalinks
+        # without fetching the individual daily JSON files or indexing drafts.
+        for project, article in stories:
+            ET.SubElement(item, f'{{{ATOM}}}link', rel='related',
+                          href=link + '/' + article['id'], title=project + ' · ' + article['title'])
     ET.indent(rss)
     return ET.tostring(rss, encoding='utf-8', xml_declaration=True).decode('utf-8') + '\n'
 

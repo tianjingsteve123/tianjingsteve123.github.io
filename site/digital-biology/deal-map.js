@@ -118,7 +118,6 @@
     root.querySelector('[data-compare-scroll]').hidden = !visibleRows.length;
     root.querySelector('[data-compare-empty]').hidden = !!visibleRows.length;
     downloadButton.disabled = !visibleRows.length;
-    downloadButton.setAttribute('aria-label', `Download CSV of ${visibleRows.length} filtered cases`);
   };
   const applyFilters = (announce = true) => {
     const needle = query.value.trim().toLocaleLowerCase();

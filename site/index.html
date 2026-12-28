@@ -78,7 +78,7 @@
   <link rel="stylesheet" href="styles.css?v=26068d03e3ba">
   <link rel="stylesheet" href="proposal.css?v=5cd11093100b">
   <link rel="stylesheet" href="workspace-feature.css?v=628bcc3e7b29">
-  <script src="site-navigation.js?v=e038c574f87c" defer fetchpriority="high"></script>
+  <script src="site-navigation.js?v=e2db8ad8c7a4" defer fetchpriority="high"></script>
   <script src="demo-motion.js?v=8fdc2d386980" defer></script>
   <script src="site-music.js?v=5489aee678b2" defer></script>
   <meta property="og:type" content="website">
@@ -147,7 +147,7 @@
         <h2 id="search-heading">Search the site</h2>
         <button type="button" aria-label="Close search">×</button>
       </header>
-      <input type="search" autofocus enterkeyhint="search" aria-label="Search topics, titles and recent editions" placeholder="Try Fold-CP, coffee or a date" autocomplete="off" spellcheck="false">
+      <input type="search" autofocus enterkeyhint="search" aria-label="Search topics, titles, report IDs and recent editions" placeholder="Try Fold-CP, a PR number or a date" autocomplete="off" spellcheck="false">
       <p role="status"></p>
       <div class="matches"></div>
     </dialog>
@@ -351,6 +351,7 @@
                 <a href="demos/rfd4/?embed=1&amp;autoplay=0">Replay six designs</a>
                 <a href="demos/rfd4/" hreflang="zh-CN">Full 3D viewer (desktop, Chinese)</a>
                 <a href="/digital-biology/workspace/#rfd4">435M model run records</a>
+                <a class="field-link" href="/digital-biology/proteina-weekly/">Multi-GPU scaling weekly</a>
                 <a href="https://github.com/tianjingsteve123/digital-bio/tree/aee2d097e2df240fd4112a3235498a9184c1a62f/projects/26-rfd4-proteina">Code &amp; reproduction notes</a>
               </div>
             </li>
@@ -425,8 +426,8 @@
               </a>
               <div>
                 <h4><a href="#paper-proteina">Proteína-Complexa</a> · What did the screen count?</h4>
-                <p>The model designs sequence and structure together. With reward-guided search, it yielded a specific binder for <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13596280/#F3">92 of 127 targets</a>. A target could have several designs. To calculate a hit rate per design, we’d need the number tested.</p>
-                <p>In a <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13596280/#F6">separate experiment</a>, one design distinguished type A₂ red blood cells from type B cells.</p>
+                <p>The model designs sequence and structure together. With reward-guided search, it yielded a specific binder for <a href="https://www.biorxiv.org/content/10.64898/2026.09.12.751118v1.full#F3">92 of 127 targets</a>. Each target counted once, even if several designs worked. The fraction of successful designs is a different measure.</p>
+                <p>In a <a href="https://www.biorxiv.org/content/10.64898/2026.09.12.751118v1.full#F6">separate experiment</a>, one design distinguished type A₂ red blood cells from type B cells.</p>
               </div>
             </div>
           </div>
@@ -461,7 +462,7 @@
               <div class="paper-copy">
                 <h3><a href="https://doi.org/10.64898/2026.09.12.751118">Latent generative search unlocks de novo design of untapped biomolecular interactions at scale</a></h3>
                 <p>Kieran Didi et al. · 2026 · <span class="paper-type">bioRxiv preprint</span></p>
-                <p class="paper-context"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13596280/#F2">Figure 2f</a> (cropped) · <a href="https://creativecommons.org/licenses/by/4.0/">CC&nbsp;BY&nbsp;4.0</a></p>
+                <p class="paper-context"><a href="https://www.biorxiv.org/content/10.64898/2026.09.12.751118v1.full#F2">Figure 2f</a> (cropped) · <a href="https://creativecommons.org/licenses/by/4.0/">CC&nbsp;BY&nbsp;4.0</a></p>
               </div>
             </li>
             <li class="publication" id="paper-t1">
