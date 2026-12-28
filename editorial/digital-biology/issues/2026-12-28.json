@@ -1,0 +1,463 @@
+{
+  "week": "2026-12-28",
+  "coverage_from": "2026-12-27",
+  "through": "2026-12-28",
+  "dek": "BioNeMo now divides some pair updates into smaller batches. We checked the memory arithmetic against the code. In separate GPU tests, a faster matrix multiply sometimes came with a slower prediction.",
+  "technology_dek": "BioNeMo now divides some pair updates into smaller batches. We checked the memory arithmetic against the code. In separate GPU tests, a faster matrix multiply sometimes came with a slower prediction.",
+  "items": {
+    "aidd": [
+      {
+        "source_id": "bioir-pair-memory",
+        "publisher": "NVIDIA BioNeMo",
+        "date": "2026-12-28",
+        "checked_on": "2026-12-28",
+        "evidence_type": "Source and test review · 6c0b278",
+        "title": "What the 40% memory check leaves out",
+        "summary": "The runtime can alternate between two pair buffers when it owns the storage. It can also process fewer inputs at once. The test for this second change starts with eight inputs of 128 tokens and 256 pair channels. It subtracts the starting allocation and the returned tensor from the peak. The test requires the remaining temporary memory with one input per wave to fall below 40% of the single-wave value. That is an assertion in the test, not a measured 60% reduction in model memory. A separate BF16 test uses four inputs of 256 tokens and checks the output against a version that allocates fresh buffers.",
+        "references": [
+          {
+            "label": "Temporary-memory assertion",
+            "url": "https://github.com/NVIDIA-BioNeMo/bionemo-inference-runtime/blob/9ca2d37c89eb16d0e2f9cbe0999c18979f493a81/tests/_torch/test_rfproteina_pair_subbatch.py#L166-L185"
+          },
+          {
+            "label": "Buffer reuse and output comparison",
+            "url": "https://github.com/NVIDIA-BioNeMo/bionemo-inference-runtime/blob/9ca2d37c89eb16d0e2f9cbe0999c18979f493a81/tests/_torch/test_rfproteina_pair_pingpong.py#L742-L803"
+          },
+          {
+            "label": "Implementation",
+            "url": "https://github.com/NVIDIA-BioNeMo/bionemo-inference-runtime/commit/6c0b2789e22ce4ffae51a32f2bd16ca345e5596e"
+          }
+        ]
+      },
+      {
+        "source_id": "bioir-rollout",
+        "publisher": "NVIDIA BioNeMo",
+        "date": "2026-12-28",
+        "checked_on": "2026-12-28",
+        "evidence_type": "Runtime change · 9ca2d37",
+        "title": "One output can wait until the last step",
+        "summary": "RFProteina’s insertion head produces a square table for each input. When a predictor supports deferral, the simulator now asks for that table only at the end of the requested interval. The sequence readout still runs at each step when enabled. In the four-step regression case, the expected insertion-head count falls from four to one. The test compares final states and logits with zero tolerance. Counting calls tells us which work disappeared. It cannot tell us the change in latency without timing the rest of the rollout.",
+        "references": [
+          {
+            "label": "Simulator branch",
+            "url": "https://github.com/NVIDIA-BioNeMo/bionemo-inference-runtime/blob/9ca2d37c89eb16d0e2f9cbe0999c18979f493a81/bionemo_ir/_torch/modules/rfproteina/simulator.py#L184-L199"
+          },
+          {
+            "label": "One- and four-step cases",
+            "url": "https://github.com/NVIDIA-BioNeMo/bionemo-inference-runtime/blob/9ca2d37c89eb16d0e2f9cbe0999c18979f493a81/tests/_torch/test_rfd4_sampling.py#L2181-L2197"
+          },
+          {
+            "label": "Call counts and numerical checks",
+            "url": "https://github.com/NVIDIA-BioNeMo/bionemo-inference-runtime/blob/9ca2d37c89eb16d0e2f9cbe0999c18979f493a81/tests/_torch/test_rfd4_sampling.py#L2339-L2355"
+          }
+        ]
+      },
+      {
+        "source_id": "bioir-capture",
+        "publisher": "NVIDIA BioNeMo",
+        "date": "2026-12-28",
+        "checked_on": "2026-12-28",
+        "evidence_type": "CUDA Graph changes · 413bd2a and b3278d0",
+        "title": "A successful prediction can hide a CUDA Graph fallback",
+        "summary": "CUDA Graph replay relies on stable memory addresses. If copying inputs into static storage runs out of memory, BioNeMo can now mark that input signature for ordinary eager execution. An upstream test injects the allocation error, checks the answer and inspects the fallback flag. A related change bypasses a cache of precomputed weights during capture so that eviction cannot invalidate addresses the graph uses. A latency trace needs the execution mode beside each input shape. Otherwise an eager retry can look like a slower GPU kernel.",
+        "references": [
+          {
+            "label": "Capture and replay",
+            "url": "https://github.com/NVIDIA-BioNeMo/bionemo-inference-runtime/commit/413bd2a17755d1b9dbae43d3bc19ba8c26334442"
+          },
+          {
+            "label": "Simulated allocation failure",
+            "url": "https://github.com/NVIDIA-BioNeMo/bionemo-inference-runtime/blob/9ca2d37c89eb16d0e2f9cbe0999c18979f493a81/tests/_torch/graph_optimization/cuda_graph/test_stable_input_kwargs.py#L174-L193"
+          },
+          {
+            "label": "Cache eviction test",
+            "url": "https://github.com/NVIDIA-BioNeMo/bionemo-inference-runtime/blob/9ca2d37c89eb16d0e2f9cbe0999c18979f493a81/tests/_torch/test_rfproteina_folded_weights.py#L190-L232"
+          }
+        ]
+      },
+      {
+        "source_id": "ofold-a100-memory",
+        "publisher": "ColabFold-CUDA contributors",
+        "date": "2026-12-28",
+        "checked_on": "2026-12-28",
+        "evidence_type": "Port merged to main · 126f7f6",
+        "title": "OFold ran out of memory after it had generated the coordinates",
+        "summary": "On a 40 GB A100, the contributor’s 2,000-token test reached the confidence head with the denoiser’s temporary arrays still in memory. The 24 pair-bias arrays alone occupied about 3 GB. Releasing those arrays and other intermediates before confidence scoring let the run finish at a reported 38.2 GB peak. At 2,250 tokens it still failed. This was a random protein with one pass and one sample. The longer timing runs used different inputs, ten passes and five samples. No one measured the original PyTorch implementation on this card in this comparison.",
+        "references": [
+          {
+            "label": "Memory ceiling and separate timing tests",
+            "url": "https://github.com/sokrypton/colabfold-cuda/pull/802"
+          },
+          {
+            "label": "Pinned developer notes",
+            "url": "https://github.com/sokrypton/colabfold-cuda/blob/126f7f6ebed879ec44b301e67ab2730dd54b6a70/dev/af3.md#L2766-L2773"
+          }
+        ]
+      },
+      {
+        "source_id": "esmfold2-h100-tiles",
+        "publisher": "ColabFold-CUDA contributors",
+        "date": "2026-12-28",
+        "checked_on": "2026-12-28",
+        "evidence_type": "H100 measurements · PR 887 merged to faster",
+        "title": "A faster multiply and a slower ESMFold2 run",
+        "summary": "At 576 tokens, the contributor’s profiled matrix multiplies took 436.46 ms instead of 440.97 ms. The warm run took 25.2 ms longer. At 1,088 tokens the reported run time fell by 562.3 ms, or 5.10%. These are separate profiling and timing runs. They show why the matrix size matters when cuBLASLt chooses a tile. The patch enables the table for library versions from 120900 onward, but the measurements used 120901. The contributor reports matching output hashes at seven lengths. More repetitions on a second library version would show how much of the gain persists.",
+        "references": [
+          {
+            "label": "Seven lengths and output checks",
+            "url": "https://github.com/sokrypton/colabfold-cuda/pull/887"
+          },
+          {
+            "label": "Version selector · 8e4f0cf",
+            "url": "https://github.com/sokrypton/colabfold-cuda/blob/8e4f0cf5df67a48a9624d96e568a74525f678253/af3/src/tricontract.cuh#L82-L106"
+          }
+        ]
+      },
+      {
+        "source_id": "colabfold-trainer-width",
+        "publisher": "ColabFold-CUDA contributors",
+        "date": "2026-12-28",
+        "checked_on": "2026-12-28",
+        "evidence_type": "Training compatibility · 6009c24",
+        "title": "Two missing columns kept two trainers from loading",
+        "summary": "The inference port had added two DNA features for Protenix-2 and Mol-1. Training still built a 447-column input. The discrepancy surfaced downstream as a normalization width error. The training code now builds 449 columns and checks the widths at load time. The contributor reports training steps for both models on 1BRS using an A100, with OpenBind-0 retaining its 447-column input. That establishes a small compatibility check. It says nothing about long-run convergence or training throughput.",
+        "references": [
+          {
+            "label": "Training-only patch",
+            "url": "https://github.com/sokrypton/colabfold-cuda/commit/6009c242fc5ed10015786b45b7fa955d94486701"
+          },
+          {
+            "label": "Input cases and control",
+            "url": "https://github.com/sokrypton/colabfold-cuda/pull/877"
+          }
+        ]
+      },
+      {
+        "source_id": "hydenovo-coverage",
+        "publisher": "Tencent Hyra Team",
+        "date": "2026-12-28",
+        "checked_on": "2026-12-28",
+        "evidence_type": "Revised report · original December 22, weights December 26",
+        "title": "One pass in 200 is enough to count a condition as covered",
+        "summary": "HyDeNovo-1.0 recorded at least one computational pass in 167 of 168 conditions. The count includes repeated targets under different input conditions. It does not mean 167 of every 168 designs passed. We summed the published rows, counting the shared ligand cohort once: 33,600 attempts. The authors report 33,467 complete scores and count the other 133 as failures. The December 28 revision clarifies what each model received as input. These are AlphaFold 3 assessments, with no experimental binding or functional measurements in this table.",
+        "references": [
+          {
+            "label": "December 28 revision",
+            "url": "https://github.com/Tencent-Hunyuan/Hyra-results/commit/e7d695a19a2a6551d44749d06df7af3f60964caa"
+          },
+          {
+            "label": "Count table",
+            "url": "https://github.com/Tencent-Hunyuan/Hyra-results/blob/e7d695a19a2a6551d44749d06df7af3f60964caa/AI4Science/hydenovo/docs/benchmark-results.csv"
+          },
+          {
+            "label": "Report · Table 2 and Appendix A",
+            "url": "https://github.com/Tencent-Hunyuan/Hyra-results/blob/e7d695a19a2a6551d44749d06df7af3f60964caa/AI4Science/hydenovo/HyDeNovo_Technical_Report.pdf"
+          }
+        ]
+      },
+      {
+        "source_id": "hydenovo-accounting",
+        "publisher": "Tencent Hyra Team and RFD4-Proteina authors",
+        "date": "2026-12-28",
+        "checked_on": "2026-12-28",
+        "evidence_type": "Cross-check of published tables · no new inference",
+        "title": "Equal attempts still leave the compute bill open",
+        "summary": "For the all-atom protein input, each method had 4,800 attempts across 24 targets. We checked the RFD4-Proteina High rows in the October 21 reference snapshot: all 4,800 had scores, 813 passed and 21 targets had at least one pass. The published batch totals average 4.01 GPU-seconds for generation plus 2.88 for AF3 scoring per attempt. HyDeNovo reports a mean 15.9 seconds for generation alone under a different setup. Dividing those numbers would mix hardware, batching and timing boundaries. A cost comparison still needs the same accounting for both methods, including failures.",
+        "references": [
+          {
+            "label": "Revised comparison and scope",
+            "url": "https://github.com/Tencent-Hunyuan/Hyra-results/blob/e7d695a19a2a6551d44749d06df7af3f60964caa/AI4Science/hydenovo/BENCHMARKS.md"
+          },
+          {
+            "label": "Reference rows · October 21",
+            "url": "https://rfd4-proteina.org/benchmarks/data.json"
+          },
+          {
+            "label": "Timing notes · pp. 77 and 81",
+            "url": "https://github.com/Tencent-Hunyuan/Hyra-results/blob/e7d695a19a2a6551d44749d06df7af3f60964caa/AI4Science/hydenovo/HyDeNovo_Technical_Report.pdf"
+          }
+        ]
+      },
+      {
+        "source_id": "biomni-spatial",
+        "publisher": "Biomni contributors",
+        "date": "2026-12-28",
+        "checked_on": "2026-12-28",
+        "evidence_type": "Open pull request 398 · 776705b",
+        "title": "What does a spatial analysis test prove about an agent?",
+        "summary": "A proposed Biomni extension registers ten spatial analysis tools. One test asks whether a spatial statistic distinguishes a smooth gradient from a checkerboard. Another checks whether the declared tool signatures agree with the registry. The contributor reports twelve new tests passing. The tests supply the inputs and choose the function. They do not show that an agent can select the right statistic, notice a poor choice or recover without help on an unseen dataset. The proposal is separate from the released package.",
+        "references": [
+          {
+            "label": "Proposed tools and test results",
+            "url": "https://github.com/snap-stanford/Biomni/pull/398"
+          },
+          {
+            "label": "Code, schemas and fixtures",
+            "url": "https://github.com/snap-stanford/Biomni/commit/776705b113bc279c8119cd84fc722a578c8703da"
+          }
+        ]
+      },
+      {
+        "source_id": "opentrons-offsets",
+        "publisher": "Opentrons contributors",
+        "date": "2026-12-28",
+        "checked_on": "2026-12-28",
+        "evidence_type": "Draft PR 22602 · revision f7ebb61",
+        "title": "A calibration check needs a reference independent of the device under test",
+        "summary": "The draft now separates the station’s fixed reference from the instrument undergoing quality control. It records offsets that the later check can reuse. A change of fixture invalidates the assumption behind that reuse, so the record needs to identify the physical setup. The patch adds a protocol-analysis case. Its author reports no robot or peripheral validation for this review. The open question is whether the station catches a stale calibration after an interruption, and how often a person has to intervene.",
+        "references": [
+          {
+            "label": "December 28 revision",
+            "url": "https://github.com/Opentrons/opentrons/commit/f7ebb615b7b3c4a8c61e08fc45ba83fe00fde6cc"
+          },
+          {
+            "label": "Draft status and limits",
+            "url": "https://github.com/Opentrons/opentrons/pull/22602"
+          }
+        ]
+      },
+      {
+        "source_id": "mol1-attention-scale",
+        "publisher": "Molence Bio contributors",
+        "date": "2026-12-27",
+        "checked_on": "2026-12-28",
+        "evidence_type": "Open PR 25 · isolated CPU arithmetic",
+        "title": "Mol-1’s short queries can miss a scale factor",
+        "summary": "Mol-1 chooses Torch for queries of length 16 or less. In the reported case the projection had already skipped a scale factor because the caller requested cuEquivariance, which normally applies it internally. For a head of width four, the two logits should be 0.5 and 0. Our NumPy replay gave 0.622459 for the first softmax weight, versus 0.731059 for logits of 1 and 0. The proposed fix selects the backend before projection. This checks the arithmetic of a two-query example, not the effect on a trained checkpoint or on the Arena leaderboard.",
+        "references": [
+          {
+            "label": "Reporter’s identity-projection case",
+            "url": "https://github.com/molence/Mol-1/issues/24"
+          },
+          {
+            "label": "Dispatch order on main",
+            "url": "https://github.com/molence/Mol-1/blob/442a4df50f0b299c52dc89d0fd30491cae39f0a8/mol/model/triangular/layers.py#L509-L522"
+          },
+          {
+            "label": "Proposed regression test · 271a777",
+            "url": "https://github.com/molence/Mol-1/pull/25"
+          }
+        ]
+      }
+    ],
+    "pipeline": [],
+    "investment": []
+  },
+  "highlights": {
+    "aidd": {
+      "title": "How big is one RFProteina pair tensor?",
+      "summary": "The comment in BioNeMo Inference Runtime says 768 MiB. The limit on the next line allows 2,097,152 rows. At 384 channels and two bytes per BF16 value, one dense tensor at that limit takes 1,610,612,736 bytes, or 1,536 MiB. The discrepancy is in the comment. It does not show a failed allocation.",
+      "takeaway": "Take eight inputs with 1,024 tokens each. The code updates two at a time, in four waves. Each wave still contains every token pair for its two inputs. The full output can stay allocated throughout. To measure the saving, compare peak allocation for the same batch and check that the output agrees.",
+      "references": [
+        {
+          "date": "2026-12-28",
+          "label": "Row limit and wave calculation",
+          "url": "https://github.com/NVIDIA-BioNeMo/bionemo-inference-runtime/blob/9ca2d37c89eb16d0e2f9cbe0999c18979f493a81/bionemo_ir/_torch/layers/transformers/blocks.py#L54-L81"
+        },
+        {
+          "date": "2026-12-28",
+          "label": "RFProteina channel count",
+          "url": "https://github.com/NVIDIA-BioNeMo/bionemo-inference-runtime/blob/9ca2d37c89eb16d0e2f9cbe0999c18979f493a81/bionemo_ir/models/rfproteina/config.py#L211-L219"
+        },
+        {
+          "date": "2026-12-28",
+          "label": "Wave-size tests",
+          "url": "https://github.com/NVIDIA-BioNeMo/bionemo-inference-runtime/blob/9ca2d37c89eb16d0e2f9cbe0999c18979f493a81/tests/_torch/test_rfproteina_pair_subbatch.py#L85-L103"
+        },
+        {
+          "date": "2026-12-28",
+          "label": "Output lifetime",
+          "url": "https://github.com/NVIDIA-BioNeMo/bionemo-inference-runtime/blob/9ca2d37c89eb16d0e2f9cbe0999c18979f493a81/bionemo_ir/_torch/layers/transformers/blocks.py#L403-L415"
+        }
+      ]
+    }
+  },
+  "prior_background": [
+    {
+      "source_id": "hydenovo-weights",
+      "publisher": "Tencent Hunyuan",
+      "date": "2026-12-26",
+      "checked_on": "2026-12-28",
+      "discovered_on": "2026-12-28",
+      "evidence_type": "Earlier release · December 26",
+      "title": "The weight release predates the revised benchmark notes",
+      "summary": "Tencent published HyDeNovo-1.0 weights on December 26. The December 28 edit updates the technical report and descriptions of the benchmark inputs. We verified the release metadata, not the downloaded tensors. The two dates do not identify two trained models.",
+      "references": [
+        {
+          "label": "Release inventory and published checksums",
+          "url": "https://github.com/Tencent-Hunyuan/Hyra-results/releases/tag/hydenovo-weights"
+        },
+        {
+          "label": "Versioned model card",
+          "url": "https://github.com/Tencent-Hunyuan/Hyra-results/blob/e7d695a19a2a6551d44749d06df7af3f60964caa/AI4Science/hydenovo/MODEL_CARD.md"
+        }
+      ]
+    }
+  ],
+  "checked_on": "2026-12-28",
+  "technical_metrics": [
+    {
+      "id": "ef2-576-warm",
+      "title": "ESMFold2 at 576 tokens: 25.2 ms longer",
+      "unit": "ms",
+      "kind": "bars",
+      "series": [
+        {
+          "label": "Base 550f5539",
+          "value": 2768.8
+        },
+        {
+          "label": "Patch 0fca2777",
+          "value": 2794
+        }
+      ],
+      "max_value": 3000,
+      "conditions": "576 tokens. H100 80 GB HBM3, CUDA 12.9.86, cuBLASLt 120901. The cf-ef2 run used 21 passes, 200 steps, five samples, seed 1 and no FP8. Warm calls 1 and 2 per arm, in ABBA order.",
+      "evidence": "PR 887, contributor timings. Output hashes matched. In a separate profile the matrix multiplies fell from 440.97 to 436.46 ms. The short timing series cannot establish a repeatable slowdown.",
+      "url": "https://github.com/sokrypton/colabfold-cuda/pull/887",
+      "source_date": "2026-12-28",
+      "checked_on": "2026-12-28"
+    },
+    {
+      "id": "ef2-1088-warm",
+      "title": "ESMFold2 at 1,088 tokens: 562.3 ms faster",
+      "unit": "ms",
+      "kind": "bars",
+      "series": [
+        {
+          "label": "Base 550f5539",
+          "value": 11024.6
+        },
+        {
+          "label": "Patch 0fca2777",
+          "value": 10462.3
+        }
+      ],
+      "max_value": 12000,
+      "conditions": "1,088 tokens. H100 80 GB HBM3, CUDA 12.9.86, cuBLASLt 120901. The cf-ef2 run used 21 passes, 200 steps, five samples, seed 1 and no FP8. Warm calls 1 and 2 per arm, in ABBA order.",
+      "evidence": "PR 887, contributor timings. Output hashes matched. The tile changed from 128 × 160 to 192 × 192 with a cooperative kernel. The separate profile shows 503.12 ms less in matrix multiplies; those calls were not timed in this pair.",
+      "url": "https://github.com/sokrypton/colabfold-cuda/pull/887",
+      "source_date": "2026-12-28",
+      "checked_on": "2026-12-28"
+    },
+    {
+      "id": "ofold-device-memory",
+      "title": "OFold on a 40 GB A100: where the run stopped",
+      "unit": "GB",
+      "kind": "bars",
+      "series": [
+        {
+          "label": "1,500 tokens",
+          "value": 26.9
+        },
+        {
+          "label": "2,000 tokens",
+          "value": 38.2
+        }
+      ],
+      "max_value": 40,
+      "conditions": "ColabFold-CUDA PR 802, OFold-High port, one random protein per length, one pass and one sample. The 2,250-token run failed for lack of memory. It has no peak value in this chart.",
+      "evidence": "Contributor’s reported peaks after releasing denoiser buffers before confidence scoring. These are not the memory needs of the five-sample run. Submitted Dec 27, merged Dec 28 as 126f7f6.",
+      "url": "https://github.com/sokrypton/colabfold-cuda/pull/802",
+      "source_date": "2026-12-27",
+      "checked_on": "2026-12-28"
+    },
+    {
+      "id": "ofold-5caj-timing",
+      "title": "OFold on 5CAJ: two versions of the same port",
+      "unit": "s",
+      "kind": "bars",
+      "series": [
+        {
+          "label": "Initial TF32",
+          "value": 27.4
+        },
+        {
+          "label": "FP16 weights",
+          "value": 23.3
+        }
+      ],
+      "max_value": 30,
+      "conditions": "A100 40 GB, 261 tokens and 7,841 alignment rows. Median of five seeds, ten trunk passes and five samples of 200 steps. The new default keeps pair values in BF16 and accumulates products in FP32.",
+      "evidence": "PR 802, contributor’s total times for 5CAJ with an alignment and no self-template. The port changed more than precision. The authors list weight loading separately and did not time upstream PyTorch on this GPU.",
+      "url": "https://github.com/sokrypton/colabfold-cuda/pull/802",
+      "source_date": "2026-12-27",
+      "checked_on": "2026-12-28"
+    },
+    {
+      "id": "hydenovo-completeness",
+      "title": "HyDeNovo: 133 attempts lacked a complete score",
+      "unit": "attempts",
+      "kind": "bars",
+      "series": [
+        {
+          "label": "Generated",
+          "value": 33600
+        },
+        {
+          "label": "Complete AF3 scores",
+          "value": 33467
+        },
+        {
+          "label": "Incomplete",
+          "value": 133
+        }
+      ],
+      "max_value": 33600,
+      "conditions": "HyDeNovo-1.0, 168 target conditions with 200 attempts each. We counted the ligand cohort once despite its two scoring rules. The complete and incomplete rows partition the generated total.",
+      "evidence": "Revised report e7d695a, Appendix A. The authors count the 133 as failures: 79 unknown-residue cases, four exclusions by a sequence filter and 50 incomplete measurements. A complete score can still fail.",
+      "url": "https://github.com/Tencent-Hunyuan/Hyra-results/blob/e7d695a19a2a6551d44749d06df7af3f60964caa/AI4Science/hydenovo/HyDeNovo_Technical_Report.pdf",
+      "source_date": "2026-12-28",
+      "checked_on": "2026-12-28"
+    },
+    {
+      "id": "hydenovo-coverage",
+      "title": "HyDeNovo: one pass covers a condition",
+      "unit": "conditions",
+      "kind": "bars",
+      "series": [
+        {
+          "label": "Evaluated",
+          "value": 168
+        },
+        {
+          "label": "One or more passes",
+          "value": 167
+        }
+      ],
+      "max_value": 168,
+      "conditions": "HyDeNovo-1.0, 200 attempts per condition. A target can appear under multiple input conditions. One passing attempt and 200 passing attempts each contribute one covered condition.",
+      "evidence": "Recount of the December 28 table, revision e7d695a. This counts AlphaFold 3 assessments, not distinct biological targets, successful designs per attempt or experimental binding.",
+      "url": "https://github.com/Tencent-Hunyuan/Hyra-results/blob/e7d695a19a2a6551d44749d06df7af3f60964caa/AI4Science/hydenovo/docs/benchmark-results.csv",
+      "source_date": "2026-12-28",
+      "checked_on": "2026-12-28"
+    },
+    {
+      "id": "rfd4-high-ppi",
+      "title": "RFD4-Proteina High: 813 passes in 4,800 attempts",
+      "unit": "attempts",
+      "kind": "funnel",
+      "series": [
+        {
+          "label": "Generated",
+          "value": 4800
+        },
+        {
+          "label": "Scored",
+          "value": 4800
+        },
+        {
+          "label": "Passed",
+          "value": 813
+        }
+      ],
+      "max_value": 4800,
+      "conditions": "October reference data, ppi_all_atom, 24 targets with 200 attempts each. At least one AF3 pass on 21 of 24 targets. The thresholds apply to computational scores, not experimental measurements.",
+      "evidence": "Recount of snapshot 18b7fc2. Summed batch charges were 19,224.34 GPU-seconds for generation and 13,815.94 for scoring. No matched timing comparison with HyDeNovo is available.",
+      "url": "https://rfd4-proteina.org/benchmarks/data.json",
+      "source_date": "2026-10-21",
+      "checked_on": "2026-12-28"
+    }
+  ],
+  "checked_at": "2026-12-28T10:05:27Z"
+}

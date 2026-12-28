@@ -206,6 +206,12 @@ class TechnologyWatchTests(unittest.TestCase):
             for other in self.metrics:
                 if other["id"] != metric["id"]:
                     self.assertNotIn(other["conditions"], figure.text)
+
+    def test_dec_21_scoring_denominators_remain_explicit(self):
+        issue = next(issue for issue in self.issues if issue["week"] == "2026-12-21")
+        metrics = issue["technical_metrics"]
+        root = Document(technology_watch.render_metrics(metrics)).root
+        figures = {metric["id"]: root.by_id("tw-metric-" + metric["id"]) for metric in metrics}
         coverage = figures["foldbench-coverage"]
         self.assertIn("150/150 targets completed", coverage.text)
         self.assertIn("25/27 antibody–antigen interfaces", coverage.text)
@@ -238,7 +244,7 @@ class TechnologyWatchTests(unittest.TestCase):
             technology_watch.render_metrics([self.metrics[0], deepcopy(self.metrics[0])])
 
     def test_invalid_observation_in_a_mixed_series_rejects_the_chart(self):
-        invalid = (float("nan"), float("inf"), -float("inf"), -1, True, False, None, "40", {}, [], self.metrics[0]["max_value"] + 1)
+        invalid = (float("nan"), float("inf"), -float("inf"), -1, True, False, None, "40", {}, [], self.metrics[-1]["max_value"] + 1)
         for value in invalid:
             with self.subTest(value=value):
                 metrics = deepcopy(self.metrics)
