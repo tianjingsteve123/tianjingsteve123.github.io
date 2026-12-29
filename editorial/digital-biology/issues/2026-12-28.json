@@ -1,11 +1,295 @@
 {
   "week": "2026-12-28",
   "coverage_from": "2026-12-27",
-  "through": "2026-12-28",
-  "dek": "BioNeMo now divides some pair updates into smaller batches. We checked the memory arithmetic against the code. In separate GPU tests, a faster matrix multiply sometimes came with a slower prediction.",
-  "technology_dek": "BioNeMo now divides some pair updates into smaller batches. We checked the memory arithmetic against the code. In separate GPU tests, a faster matrix multiply sometimes came with a slower prediction.",
+  "through": "2026-12-29",
+  "dek": "A GPU returned zero energy without raising an error. We checked the reference calculation for 15 OpenMM cases. Elsewhere, BioNeMo changed when Protenix stops, and two FoldBench fixes changed what counts as a score.",
+  "technology_dek": "A GPU returned zero energy without raising an error. We checked the reference calculation for 15 OpenMM cases. Elsewhere, BioNeMo changed when Protenix stops, and two FoldBench fixes changed what counts as a score.",
   "items": {
     "aidd": [
+      {
+        "source_id": "openmm-exclusion-order",
+        "publisher": "OpenMM contributors",
+        "date": "2026-12-29",
+        "checked_on": "2026-12-29",
+        "evidence_type": "Issue 5697 · open PR 5698, faba12d",
+        "title": "The GPU skipped the wrong pair",
+        "summary": "In a separate 27-particle example, excluding pair (0, 2) gave exactly the displayed energy for excluding (0, 1). The cutoff kernel skipped the first index less than or equal to the requested one. An equality check fixes that mistake, but both kernels also assume sorted exclusions. In the contributor’s regression test, changing the comparison alone still failed. The proposed patch also sorts the list. The tests used zero-strength exceptions on Apple hardware.",
+        "references": [
+          {
+            "label": "Pair-by-pair energy table",
+            "url": "https://github.com/openmm/openmm/issues/5697"
+          },
+          {
+            "label": "Comparison and sorting tests",
+            "url": "https://github.com/openmm/openmm/pull/5698"
+          },
+          {
+            "label": "Kernel diff",
+            "url": "https://github.com/openmm/openmm/pull/5698/files"
+          }
+        ]
+      },
+      {
+        "source_id": "openmm-sphere-reference",
+        "publisher": "Digital Biology",
+        "date": "2026-12-29",
+        "checked_on": "2026-12-29",
+        "evidence_type": "Independent numerical check · Reference only",
+        "title": "A check that does not need the GPU",
+        "summary": "The examples use identical spheres. For each included pair at distance r in nm, set q = (0.2/r)⁶. Its energy is 2(q² − q) kJ/mol. We summed each pair once in NumPy 1.26.4, using the contributor’s grids and RandomState(1) offsets. Across five periodic cutoffs and ten exclusion cases, all 15 energies agreed with our local OpenMM 8.1.1.dev-54c1306 Reference backend within 10⁻⁹ kJ/mol. The five force arrays agreed within 10⁻¹⁰ kJ/mol/nm per component. That checks the expected values. We did not run the reported 8.6.1 GPU binaries or either patch.",
+        "references": [
+          {
+            "label": "OpenMM Reference · interaction energy",
+            "url": "https://github.com/openmm/openmm/blob/8.6.1/platforms/reference/src/SimTKReference/ReferenceGayBerneForce.cpp#L211-L263"
+          },
+          {
+            "label": "Periodic inputs",
+            "url": "https://github.com/openmm/openmm/issues/5695"
+          },
+          {
+            "label": "Exclusion inputs",
+            "url": "https://github.com/openmm/openmm/issues/5697"
+          }
+        ]
+      },
+      {
+        "source_id": "protenix-recycle-stop",
+        "publisher": "NVIDIA BioNeMo",
+        "date": "2026-12-29",
+        "checked_on": "2026-12-29",
+        "evidence_type": "Development commit 1144f22 · H100 timings from NVIDIA",
+        "title": "How Protenix decides it has seen enough",
+        "summary": "BioNeMo now compares the expected distances between token pairs on successive passes. It ignores padding and stops only when the root mean square change is at most 0.5 Å for every item in the batch. This measures agreement with the previous pass, not with a known structure. NVIDIA reports that all 17 samples stopped after two to four of six passes, with a geometric mean forward speedup of 1.67×. The commit mentions two marginal lDDT flags but gives no per-sample table. To test mixed batches, compare actual pass counts, time and accuracy against the same inputs with stopping disabled.",
+        "references": [
+          {
+            "label": "Reported benchmark and limitations",
+            "url": "https://github.com/NVIDIA-BioNeMo/BioNeMo-Inference-Runtime/commit/1144f223e440a7b6499bffbc50aa2fdf06f19441"
+          },
+          {
+            "label": "Distance calculation",
+            "url": "https://github.com/NVIDIA-BioNeMo/BioNeMo-Inference-Runtime/blob/1144f223e440a7b6499bffbc50aa2fdf06f19441/bionemo_ir/_torch/modules/protenix/trunk.py#L327-L340"
+          },
+          {
+            "label": "All-items condition",
+            "url": "https://github.com/NVIDIA-BioNeMo/BioNeMo-Inference-Runtime/blob/1144f223e440a7b6499bffbc50aa2fdf06f19441/bionemo_ir/_torch/modules/protenix/trunk.py#L475-L490"
+          },
+          {
+            "label": "Tolerance and fixed-loop option",
+            "url": "https://github.com/NVIDIA-BioNeMo/BioNeMo-Inference-Runtime/blob/1144f223e440a7b6499bffbc50aa2fdf06f19441/bionemo_ir/models/protenix/config.py#L423-L432"
+          },
+          {
+            "label": "Batch and padding tests",
+            "url": "https://github.com/NVIDIA-BioNeMo/BioNeMo-Inference-Runtime/blob/1144f223e440a7b6499bffbc50aa2fdf06f19441/tests/_torch/test_protenix_recycle_early_stop.py"
+          }
+        ]
+      },
+      {
+        "source_id": "foldbench-reference-pair",
+        "publisher": "ColabFold-CUDA contributors",
+        "date": "2026-12-28",
+        "checked_on": "2026-12-29",
+        "evidence_type": "External scorer · f071253, then 383dc9b",
+        "title": "Two ways to count the wrong FoldBench result",
+        "summary": "First, each interface record contains two reference chain names and two predicted names. Searching all four could assign another interface’s DockQ score. The port now matches only the reference pair, adopting FoldBench’s December 7 correction. Second, coverage used to accept a score from any sample even when the highest-ranked prediction had none. Now the evaluator picks one sample per target before it counts interfaces. The author reports changed DockQ values for 16% of retained protein interfaces but gives no total. That percentage cannot stand in for a benchmark-wide accuracy change.",
+        "references": [
+          {
+            "label": "Interface correction and scope",
+            "url": "https://github.com/sokrypton/colabfold-cuda/commit/f071253534e26d7f3282280fbb4f163fecace268"
+          },
+          {
+            "label": "Upstream correction · Dec 7",
+            "url": "https://github.com/BEAM-Labs/FoldBench/commit/9eb9e9a19ee8a970f7961402d5077cb0009268e0"
+          },
+          {
+            "label": "Coverage correction",
+            "url": "https://github.com/sokrypton/colabfold-cuda/commit/383dc9b2c0d3e7096d3fa429bc7a2b3dea8612d9"
+          },
+          {
+            "label": "Ranking before coverage",
+            "url": "https://github.com/sokrypton/colabfold-cuda/blob/383dc9b2c0d3e7096d3fa429bc7a2b3dea8612d9/bench/foldbench/foldbench_eval.py#L41-L73"
+          }
+        ]
+      },
+      {
+        "source_id": "foldbench-missing-score",
+        "publisher": "ColabFold-CUDA and OFoldX contributors",
+        "date": "2026-12-28",
+        "checked_on": "2026-12-29",
+        "evidence_type": "Test fixtures · not benchmark runs",
+        "title": "If the best-ranked sample is missing a score, what counts?",
+        "summary": "Three predictions tie at 0.9 in the ColabFold-CUDA test. Seed 6, sample 1 wins the tie. It has a score for interface C but none for B. The other samples cannot fill in B. OFoldX tests a different question: of four references, two have native contacts. Only one of those two has a scored prediction, and it passes. The test expects 1/2, not 1/1 or 1/4. The OFoldX test file is identical in the December 28 and 29 snapshots.",
+        "references": [
+          {
+            "label": "Dec 28 regression case",
+            "url": "https://github.com/sokrypton/colabfold-cuda/blob/383dc9b2c0d3e7096d3fa429bc7a2b3dea8612d9/bench/foldbench/test_foldbench_eval.py"
+          },
+          {
+            "label": "OFoldX · denominator test",
+            "url": "https://github.com/OTeam-AI4S/OFoldX/blob/04358ba5cf48736ba006c176707ef877aff335c9/tests/benchmarks/foldbench/test_suite.py"
+          },
+          {
+            "label": "OFoldX · rules",
+            "url": "https://github.com/OTeam-AI4S/OFoldX/blob/04358ba5cf48736ba006c176707ef877aff335c9/ofoldx/benchmarks/README.md"
+          }
+        ]
+      },
+      {
+        "source_id": "promera-panel-accounting",
+        "publisher": "Divergence Labs and coauthors",
+        "date": "2026-12-28",
+        "checked_on": "2026-12-29",
+        "evidence_type": "Preprint v1 · BenchBench experimental data",
+        "title": "A 22-call gap came mostly from one target",
+        "summary": "The Promera-2 paper compares two panels of 24 designs for each of 17 targets. We counted 55 binding calls for Top 24 and 33 for Diverse 24. One target accounted for 14 of the 22 extra calls. Across targets, Top 24 led seven times, tied six and trailed four. The lab tested the union of the panels by surface plasmon resonance. Some designs appear in both, and the Top 24 result already appeared in BenchBench. Neither the second paper nor a second panel membership makes a new independent experiment.",
+        "references": [
+          {
+            "label": "Figure 3A · per-target counts",
+            "url": "https://www.biorxiv.org/content/10.64898/2026.12.23.776524v1.full.pdf#page=7"
+          },
+          {
+            "label": "Budget and panel overlap",
+            "url": "https://www.biorxiv.org/content/10.64898/2026.12.23.776524v1.full.pdf#page=6"
+          },
+          {
+            "label": "Original benchmark",
+            "url": "https://www.benchling.com/benchbench/nanobodydesign"
+          },
+          {
+            "label": "Experimental records · 96e8847",
+            "url": "https://huggingface.co/datasets/benchling/benchbench-nanobodydesign/tree/96e88473df8a6df940e8d03268ec81e4a4df2add"
+          }
+        ]
+      },
+      {
+        "source_id": "ef2-residue-identity",
+        "publisher": "ColabFold-CUDA contributors",
+        "date": "2026-12-29",
+        "checked_on": "2026-12-29",
+        "evidence_type": "A100 output check · fda7bbb",
+        "title": "The same residue had two numbers",
+        "summary": "The structure file numbered a 22-residue chain from 101 to 122. Its companion confidence file used 1 to 22. Joining these files by residue number could leave every score unmatched. The port now preserves the structure’s numbering in both files. In the contributor’s second case without custom numbering, the chain and residue identifiers were unchanged. The Metal implementation was not tested.",
+        "references": [
+          {
+            "label": "Numbered example and control",
+            "url": "https://github.com/sokrypton/colabfold-cuda/pull/1111"
+          },
+          {
+            "label": "CUDA change",
+            "url": "https://github.com/sokrypton/colabfold-cuda/commit/fda7bbb17b754f9dee5f17de945c6953d14e9f88"
+          }
+        ]
+      },
+      {
+        "source_id": "af3-hit-validation",
+        "publisher": "AlphaFold 3 contributors",
+        "date": "2026-12-29",
+        "checked_on": "2026-12-29",
+        "evidence_type": "Open PR 828 · 518950f",
+        "title": "One bad template can interrupt the search",
+        "summary": "AlphaFold 3 checks a hit’s validity before entering the block that catches alignment failures. That first check can itself trigger realignment. The proposed change moves it inside the handler so one failed hit can be logged and skipped. The author reports 666 tests passing and seven deselected in two test files. The excluded cases depend on external resources. Those results do not measure the effect of a missing template on a prediction.",
+        "references": [
+          {
+            "label": "Failure and test selection",
+            "url": "https://github.com/google-deepmind/alphafold3/pull/828"
+          },
+          {
+            "label": "Proposed change and regression case",
+            "url": "https://github.com/google-deepmind/alphafold3/pull/828/files"
+          }
+        ]
+      },
+      {
+        "source_id": "biomni-ms-tools",
+        "publisher": "Biomni contributors",
+        "date": "2026-12-28",
+        "checked_on": "2026-12-29",
+        "evidence_type": "Open PRs 399 and 400 · offline tests",
+        "title": "What the two mass spectrometry test suites leave out",
+        "summary": "One proposal checks whether an analysis recovers a known dilution. Another tests protein measurements and tandem mass spectra. The authors report 14 and 12 passing tests, respectively. The example agent prompt in PR 399 already names the analysis methods. A stronger test would withhold those choices, record which method the agent selects and count corrections by a scientist. Neither proposal documents an instrument run or its full cost.",
+        "references": [
+          {
+            "label": "Metabolomics · 03f2129",
+            "url": "https://github.com/snap-stanford/Biomni/pull/399"
+          },
+          {
+            "label": "Proteomics · 5f6f6d5",
+            "url": "https://github.com/snap-stanford/Biomni/pull/400"
+          }
+        ]
+      },
+      {
+        "source_id": "bioir-pair-fusion",
+        "publisher": "NVIDIA BioNeMo",
+        "date": "2026-12-28",
+        "checked_on": "2026-12-29",
+        "evidence_type": "Hopper source change · a9d4f2a",
+        "title": "One fewer trip through the pair tensor",
+        "summary": "A pair update used to write a 384-channel tensor and read it back for the attention bias. The new Hopper kernel combines the 384→768→384 transition, residual update and bias projection. It can also accumulate row sums of squares. The FP8 path checks the device and weights and can fall back to the original implementation. The code shows which intermediate read it avoids. It provides no measured HBM bandwidth or whole-model speedup.",
+        "references": [
+          {
+            "label": "Kernel and integration",
+            "url": "https://github.com/NVIDIA-BioNeMo/BioNeMo-Inference-Runtime/commit/a9d4f2a1f35ff045ecc93e59aea43b021cd9bc8e"
+          },
+          {
+            "label": "Dispatch and weight checks",
+            "url": "https://github.com/NVIDIA-BioNeMo/BioNeMo-Inference-Runtime/blob/a9d4f2a1f35ff045ecc93e59aea43b021cd9bc8e/bionemo_ir/_torch/custom_ops/kf_pair_transition_sm90.py"
+          },
+          {
+            "label": "Fallback and parity tests",
+            "url": "https://github.com/NVIDIA-BioNeMo/BioNeMo-Inference-Runtime/blob/a9d4f2a1f35ff045ecc93e59aea43b021cd9bc8e/tests/_torch/test_kf_pair_transition_sm90.py"
+          }
+        ]
+      },
+      {
+        "source_id": "bioir-metric-reference",
+        "publisher": "NVIDIA BioNeMo",
+        "date": "2026-12-28",
+        "checked_on": "2026-12-29",
+        "evidence_type": "B200 software checks · 80c36d2",
+        "title": "A lower RMSD after fixing the reference",
+        "summary": "A runtime check used placeholder coordinates in place of the intended reference. In one reported case the all-atom RMSD changed from 17.58 Å to 0.303 Å after the software correction. That is a change in how the example was scored. It cannot establish that a new model learned a better structure. NVIDIA reports 667 software tests passed and four skipped on B200. Experimental performance remains a separate question.",
+        "references": [
+          {
+            "label": "Parity review and test counts",
+            "url": "https://github.com/NVIDIA-BioNeMo/BioNeMo-Inference-Runtime/commit/80c36d20b6c6e5afe634f1a7e330d0775584b438"
+          },
+          {
+            "label": "Reference code · f9c7483",
+            "url": "https://github.com/RosettaCommons/RFD4-Proteina/commit/f9c7483ecdb9057bd0d54b0ee6acc38c1903cc36"
+          }
+        ]
+      },
+      {
+        "source_id": "bioir-pair-size",
+        "publisher": "NVIDIA BioNeMo",
+        "date": "2026-12-28",
+        "checked_on": "2026-12-29",
+        "evidence_type": "December 28 lead · source arithmetic",
+        "title": "How big is one RFProteina pair tensor?",
+        "summary": "The comment in BioNeMo Inference Runtime says 768 MiB. The limit on the next line allows 2,097,152 rows. At 384 channels and two bytes per BF16 value, one dense tensor at that limit takes 1,610,612,736 bytes, or 1,536 MiB. The discrepancy is in the comment. It does not show a failed allocation. Take eight inputs with 1,024 tokens each. The code updates two at a time, in four waves. Each wave still contains every token pair for its two inputs. The full output can stay allocated throughout. To measure the saving, compare peak allocation for the same batch and check that the output agrees.",
+        "references": [
+          {
+            "date": "2026-12-28",
+            "label": "Row limit and wave calculation",
+            "url": "https://github.com/NVIDIA-BioNeMo/bionemo-inference-runtime/blob/9ca2d37c89eb16d0e2f9cbe0999c18979f493a81/bionemo_ir/_torch/layers/transformers/blocks.py#L54-L81"
+          },
+          {
+            "date": "2026-12-28",
+            "label": "RFProteina channel count",
+            "url": "https://github.com/NVIDIA-BioNeMo/bionemo-inference-runtime/blob/9ca2d37c89eb16d0e2f9cbe0999c18979f493a81/bionemo_ir/models/rfproteina/config.py#L211-L219"
+          },
+          {
+            "date": "2026-12-28",
+            "label": "Wave-size tests",
+            "url": "https://github.com/NVIDIA-BioNeMo/bionemo-inference-runtime/blob/9ca2d37c89eb16d0e2f9cbe0999c18979f493a81/tests/_torch/test_rfproteina_pair_subbatch.py#L85-L103"
+          },
+          {
+            "date": "2026-12-28",
+            "label": "Output lifetime",
+            "url": "https://github.com/NVIDIA-BioNeMo/bionemo-inference-runtime/blob/9ca2d37c89eb16d0e2f9cbe0999c18979f493a81/bionemo_ir/_torch/layers/transformers/blocks.py#L403-L415"
+          }
+        ]
+      },
       {
         "source_id": "bioir-pair-memory",
         "publisher": "NVIDIA BioNeMo",
@@ -245,29 +529,24 @@
   },
   "highlights": {
     "aidd": {
-      "title": "How big is one RFProteina pair tensor?",
-      "summary": "The comment in BioNeMo Inference Runtime says 768 MiB. The limit on the next line allows 2,097,152 rows. At 384 channels and two bytes per BF16 value, one dense tensor at that limit takes 1,610,612,736 bytes, or 1,536 MiB. The discrepancy is in the comment. It does not show a failed allocation.",
-      "takeaway": "Take eight inputs with 1,024 tokens each. The code updates two at a time, in four waves. Each wave still contains every token pair for its two inputs. The full output can stay allocated throughout. To measure the saving, compare peak allocation for the same batch and check that the output agrees.",
+      "title": "When a successful OpenMM run returns zero",
+      "summary": "At a cutoff of 0.7 nm, OpenMM’s Reference and OpenCL backends both gave −698.104 kJ/mol for the same 1,000 particles. At 0.9 nm, Reference gave −712.704. OpenCL returned zero, twice. The contributor’s installation test had passed on that same Apple M3.",
+      "takeaway": "The larger cutoff put more neighbors on the list. The host allocated more room but the GPU kernels still saw the old limit, and the retry kept the previous count. PR 5696 updates both kernels and clears the counter. The author reports passing tests on Metal and OpenCL. The patch remains open. A matching CUDA or HIP run would tell us whether the failure extends to those backends.",
       "references": [
         {
           "date": "2026-12-28",
-          "label": "Row limit and wave calculation",
-          "url": "https://github.com/NVIDIA-BioNeMo/bionemo-inference-runtime/blob/9ca2d37c89eb16d0e2f9cbe0999c18979f493a81/bionemo_ir/_torch/layers/transformers/blocks.py#L54-L81"
+          "label": "OpenMM 8.6.1 · five cutoffs",
+          "url": "https://github.com/openmm/openmm/issues/5695"
         },
         {
           "date": "2026-12-28",
-          "label": "RFProteina channel count",
-          "url": "https://github.com/NVIDIA-BioNeMo/bionemo-inference-runtime/blob/9ca2d37c89eb16d0e2f9cbe0999c18979f493a81/bionemo_ir/models/rfproteina/config.py#L211-L219"
+          "label": "Proposed repair and test limits",
+          "url": "https://github.com/openmm/openmm/pull/5696"
         },
         {
           "date": "2026-12-28",
-          "label": "Wave-size tests",
-          "url": "https://github.com/NVIDIA-BioNeMo/bionemo-inference-runtime/blob/9ca2d37c89eb16d0e2f9cbe0999c18979f493a81/tests/_torch/test_rfproteina_pair_subbatch.py#L85-L103"
-        },
-        {
-          "date": "2026-12-28",
-          "label": "Output lifetime",
-          "url": "https://github.com/NVIDIA-BioNeMo/bionemo-inference-runtime/blob/9ca2d37c89eb16d0e2f9cbe0999c18979f493a81/bionemo_ir/_torch/layers/transformers/blocks.py#L403-L415"
+          "label": "Kernel arguments · 622540d",
+          "url": "https://github.com/openmm/openmm/pull/5696/files"
         }
       ]
     }
@@ -294,8 +573,124 @@
       ]
     }
   ],
-  "checked_on": "2026-12-28",
+  "checked_on": "2026-12-29",
   "technical_metrics": [
+    {
+      "id": "openmm-list-error",
+      "title": "Absolute energy error as the cutoff grows",
+      "unit": "kJ/mol",
+      "kind": "bars",
+      "series": [
+        {
+          "label": "0.5 nm",
+          "value": 0
+        },
+        {
+          "label": "0.7 nm",
+          "value": 0
+        },
+        {
+          "label": "0.9 nm",
+          "value": 712.704
+        },
+        {
+          "label": "1.1 nm",
+          "value": 719.541
+        },
+        {
+          "label": "1.3 nm",
+          "value": 722.561
+        }
+      ],
+      "max_value": 750,
+      "conditions": "OpenMM 8.6.1, Apple M3, single-precision OpenCL versus Reference. Same 1,000 spheres in a 3 nm periodic cube at five cutoffs. One fixed configuration, evaluated twice per cutoff.",
+      "evidence": "Absolute differences of the printed energies in issue 5695. Zero means agreement to three decimals. OpenCL returned zero energy at the last three cutoffs. No CUDA or HIP measurement.",
+      "url": "https://github.com/openmm/openmm/issues/5695",
+      "source_date": "2026-12-28",
+      "checked_on": "2026-12-29"
+    },
+    {
+      "id": "openmm-pair-error",
+      "title": "The first exclusion worked. The next two did not.",
+      "unit": "J/mol",
+      "kind": "bars",
+      "series": [
+        {
+          "label": "No exclusions",
+          "value": 0
+        },
+        {
+          "label": "Pair 0, 1",
+          "value": 0
+        },
+        {
+          "label": "Pair 0, 2",
+          "value": 137.68
+        },
+        {
+          "label": "Pair 0, 13",
+          "value": 135.99
+        },
+        {
+          "label": "Two pairs",
+          "value": 135.98
+        }
+      ],
+      "max_value": 150,
+      "conditions": "OpenMM 8.6.1, 27 spheres, nonperiodic 0.8 nm cutoff. Apple M3 OpenCL in single precision versus Reference. The last case excludes (0, 13) followed by (0, 2).",
+      "evidence": "Absolute energy differences calculated from five-decimal figures in issue 5697, converted from kJ/mol to J/mol. No exclusion and the first pair agree to the displayed precision. Open PR 5698 tests a fix.",
+      "url": "https://github.com/openmm/openmm/issues/5697",
+      "source_date": "2026-12-29",
+      "checked_on": "2026-12-29"
+    },
+    {
+      "id": "promera-spr-panels",
+      "title": "Two overlapping panels, 408 slots apiece",
+      "unit": "binding calls",
+      "kind": "bars",
+      "series": [
+        {
+          "label": "Top 24",
+          "value": 55
+        },
+        {
+          "label": "Diverse 24",
+          "value": 33
+        }
+      ],
+      "max_value": 60,
+      "conditions": "Promera-2 preprint v1, Figure 3A. Each panel has 24 slots on each of 17 targets. The authors allocated 192 GPU-hours per target to the shared campaign, not to each panel separately.",
+      "evidence": "Recount of the author-reported SPR calls: 13.5% and 8.1% of panel slots. Overlap means the counts cannot be added to obtain unique binders. Binding alone does not establish specificity or function.",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.23.776524v1.full.pdf#page=7",
+      "source_date": "2026-12-28",
+      "checked_on": "2026-12-29"
+    },
+    {
+      "id": "promera-paired-targets",
+      "title": "How often did each panel have more binding calls?",
+      "unit": "targets",
+      "kind": "bars",
+      "series": [
+        {
+          "label": "Top 24 led",
+          "value": 7
+        },
+        {
+          "label": "Tied",
+          "value": 6
+        },
+        {
+          "label": "Diverse 24 led",
+          "value": 4
+        }
+      ],
+      "max_value": 17,
+      "conditions": "Paired comparison within each of the 17 BenchBench targets. Each target contributes once, regardless of the size of the gap. Both panels came from the same Promera-2 campaign.",
+      "evidence": "We compared the two counts printed for each target in Figure 3A. At least one binding call appeared for 15 targets in Top 24 and 14 in Diverse 24. These are descriptive counts, not independent replications.",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.23.776524v1.full.pdf#page=7",
+      "source_date": "2026-12-28",
+      "checked_on": "2026-12-29"
+    },
     {
       "id": "ef2-576-warm",
       "title": "ESMFold2 at 576 tokens: 25.2 ms longer",
@@ -459,5 +854,5 @@
       "checked_on": "2026-12-28"
     }
   ],
-  "checked_at": "2026-12-28T10:05:27Z"
+  "checked_at": "2026-12-29T12:51:42Z"
 }
