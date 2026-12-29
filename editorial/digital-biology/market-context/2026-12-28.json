@@ -1,10 +1,46 @@
 {
   "date": "2026-12-28",
   "coverage_from": "2026-12-28",
-  "through": "2026-12-28",
-  "summary": "Longer intervals between injections, fewer hospital visits and years of royalties each depend on a different piece of evidence.",
+  "through": "2026-12-29",
+  "summary": "A change in a lab value, a new trial and a debt repayment each tell us something different about a drug company’s prospects.",
   "items": {
     "pipeline": [
+      {
+        "source_id": "micot-mt1013-iii",
+        "publisher": "Shaanxi Micot Pharmaceutical Technology",
+        "date": "2026-12-29",
+        "evidence_type": "Phase 3 topline results",
+        "title": "More dialysis patients met the hormone targets. How many more?",
+        "summary": "Micot reported that MT1013 beat cinacalcet on both primary measures in a randomized, double-blind trial of 435 patients on maintenance hemodialysis with secondary hyperparathyroidism. The trial counted patients whose mean intact parathyroid hormone level fell by more than 50% or more than 30% from baseline over weeks 22 to 27. For the 30% threshold, the trial tested superiority after meeting its noninferiority criterion. The filing gives no rates by arm or confidence intervals. The registry has no posted results. Bone density at 26 weeks cannot establish that patients suffered fewer fractures or lived longer.",
+        "references": [
+          {
+            "label": "Micot · December 29 HKEX filing (PDF)",
+            "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1229/2026122900087.pdf"
+          },
+          {
+            "label": "NCT07122401 · enrollment and endpoints",
+            "url": "https://clinicaltrials.gov/api/v2/studies/NCT07122401"
+          }
+        ]
+      },
+      {
+        "source_id": "verastem-target-d-301",
+        "publisher": "Verastem Oncology",
+        "date": "2026-12-28",
+        "evidence_type": "Phase 3 enrollment update",
+        "title": "Two first-line strategies for KRAS G12D pancreatic cancer",
+        "summary": "Verastem reported active enrollment in TARGET-D 301 for newly diagnosed metastatic pancreatic ductal adenocarcinoma with a KRAS G12D mutation. The trial plans 354 participants across three groups. One combines VS-7375 with an EGFR antibody. Another adds it to gemcitabine and nab-paclitaxel, then continues VS-7375 alone. Controls receive that chemotherapy doublet or modified FOLFIRINOX. The registry lists progression-free survival and confirmed objective response at six months, both assessed by blinded independent review. Enrollment says nothing yet about overall survival. A second-line study would involve a different group of patients.",
+        "references": [
+          {
+            "label": "Verastem · December 28 release via BioSpace",
+            "url": "https://www.biospace.com/press-releases/verastem-oncology-advances-vs-7375-kras-g12d-clinical-program-and-provides-year-end-portfolio-update"
+          },
+          {
+            "label": "TARGET-D 301 · three treatment groups",
+            "url": "https://clinicaltrials.gov/api/v2/studies/NCT07963059"
+          }
+        ]
+      },
       {
         "source_id": "innovent-ibi302-nda",
         "publisher": "Innovent Biologics",
@@ -51,6 +87,20 @@
       }
     ],
     "investment": [
+      {
+        "source_id": "veraxa-high-trail-final-payment",
+        "publisher": "VERAXA Biotech",
+        "date": "2026-12-28",
+        "evidence_type": "Secured note repaid",
+        "title": "What changed when VERAXA paid off its note?",
+        "summary": "On December 28, VERAXA said it paid the last US$9.25 million in cash on a US$27.5 million secured note due in 2027. The lender, a High Trail Capital affiliate, released the liens. VERAXA issued no shares to settle the balance. That frees up collateral and removes a future payment, but also uses cash today. The company raised no new money in this transaction.",
+        "references": [
+          {
+            "label": "VERAXA · final cash repayment via GlobeNewswire",
+            "url": "https://www.globenewswire.com/news-release/2026/12/28/3427666/0/en/veraxa-biotech-completes-full-repayment-of-high-trail-senior-secured-note.html"
+          }
+        ]
+      },
       {
         "source_id": "sct650c-royalty-term",
         "publisher": "Everest Medicines",

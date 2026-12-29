@@ -1,0 +1,1068 @@
+{
+  "date": "2026-12-29",
+  "cutoff": "2026-12-29T12:53:50+08:00",
+  "editorial_version": 2,
+  "headline": "Why J&J agreed to pay US$2.2 billion upfront for Ollin",
+  "summary": "Johnson & Johnson has completed the acquisition. The test for Ollin’s eye drug is whether patients can go longer between injections without losing vision. In Shanghai, the developer of HepaCure raised another CNY 110 million for its liver programs, bringing the Series B+ round to CNY 430 million.",
+  "coverage_note": "We checked public disclosures from December 28 at 10:53 through December 29 at 12:53 Shanghai time and reviewed the preceding 48 hours for omissions. The 16 entries include closings, a payment and a contract extension. We checked six publications and ten investors. Endpoints, Fierce Biotech, ARCH, some SEC filings and direct Korean filing pages were inaccessible. We read Korean disclosures through KOSCOM and Naver, two US filings through Quartr and an investor release reproduced by ByDrug. Coverage is selective.",
+  "cases": [
+    {
+      "id": "jnj-ollin-close",
+      "parties": "Johnson & Johnson × Ollin Biosciences",
+      "event_date": "2026-12-28",
+      "transaction_type": "acquisition",
+      "status": "Acquisition closed",
+      "amount": "US$2.2B upfront",
+      "title": "Can patients keep their vision with fewer injections?",
+      "terms": "Johnson & Johnson closed its acquisition of Ollin on December 28. The November agreement set the upfront price at US$2.2 billion, with up to about US$1.125 billion more if OLN324 meets regulatory and commercial milestones. Innovent discovered the drug as IBI324. Its original license to Ollin included cash and equity, milestones and tiered royalties. The closing notice gives no revised license terms.",
+      "rationale": "In wet age-related macular degeneration and diabetic macular edema, leaking vessels can blur central vision. J&J wants a treatment that keeps fluid from returning between eye injections. Blackstone Life Sciences separately agreed to fund phase 3 over several years. The US$750 million goes to J&J. Blackstone stands to earn regulatory and sales milestones and single-digit royalties.",
+      "competition": "Faricimab already allowed intervals of up to 16 weeks in two phase 3 wet AMD trials. In phase 1b JADE, 164 people across both diseases received three monthly injections. Over the next 12 weeks, 93% on OLN324 4 mg and 89% on faricimab 6 mg completed follow-up without retreatment in diabetic macular edema. In wet AMD the figures were 82% and 81%. The randomized groups used the same retreatment rules.",
+      "risk": "JADE primarily assessed safety. The release omits subgroup denominators and confidence intervals. Less fluid on a scan may leave a patient reading the same line on an eye chart. The phase 3 comparators also differ from JADE’s, so those trials cannot settle a head-to-head claim against faricimab.",
+      "watch": "Three phase 3 protocols measure change in best corrected vision. One plans 400 people with wet AMD against ranibizumab at week 36. Two compare with aflibercept at week 48, with 500 planned in wet AMD and 450 in diabetic macular edema. Read the letter scores alongside injection counts, missed visits and ocular adverse events.",
+      "anatomy": {
+        "target": "VEGF promotes leakage. Angiopoietin-2 can destabilize retinal vessels.",
+        "epitope": "The notices do not identify the exact contact sites on either protein.",
+        "scaffold": "Ollin describes a compact fusion protein called a minibody.",
+        "binder": "OLN324 binds both signals. Binding alone cannot predict how long an eye stays free of fluid.",
+        "format": "A single bispecific drug is injected into the vitreous of the eye."
+      },
+      "tools": {
+        "rfd4": "RFD4 can propose binders but cannot assess patent coverage. MsAb-PatKG lists 434 publications in 20 families for ANGPT2 and VEGFA through June 1, 2026. Innovent’s European application EP4349861A1 names neither OLN324 nor IBI324. Current ownership, coverage and freedom to operate remain unverified.",
+        "md": "Molecular dynamics could examine contact stability. The clinical question is how long the eye retains useful drug exposure.",
+        "rosalind": "A Rosalind-style review would keep the two diseases separate and compare the rules for retreatment before comparing rates."
+      },
+      "course_lens": {
+        "focus": "function",
+        "evidence_gate": "Will patients retain comparable letter scores with fewer injections over a full year?",
+        "capital_question": "How much of the savings from outside trial funding will future milestones and royalties absorb?"
+      },
+      "map": {
+        "asset": "OLN324 (IBI324)",
+        "modality": "Bispecific fusion protein",
+        "stage": "Phase 3 in retinal disease",
+        "targets": [
+          "VEGF",
+          "Ang2"
+        ]
+      },
+      "economics": {
+        "initial": "US$2.2B upfront under the acquisition agreement.",
+        "contingent": "Up to approximately US$1.125B in regulatory and commercial milestones.",
+        "royalties": "No acquisition royalty disclosed. Innovent’s original license provides for tiered royalties. Blackstone separately qualifies for single-digit royalties and milestones.",
+        "financing": "Blackstone committed US$750M to J&J over several years for phase 3. Draws to date are undisclosed.",
+        "rights": "J&J acquired Ollin, the licensee of IBI324. The closing notice does not specify territorial carve-outs."
+      },
+      "references": [
+        [
+          "J&J · December 28 closing",
+          "https://www.jnj.com/media-center/press-releases/johnson-johnson-completes-acquisition-of-ollin-biosciences-strengthening-ophthalmology-pipeline"
+        ],
+        [
+          "J&J · November 16 price and Blackstone funding",
+          "https://www.jnj.com/media-center/press-releases/johnson-johnson-to-acquire-ollin-biosciences-and-late-stage-bispecific-antibody-with-best-in-class-potential-in-ophthalmology"
+        ],
+        [
+          "Innovent · IBI324 license and acquisition (PDF)",
+          "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1116/2026111601601.pdf"
+        ],
+        [
+          "Innovent · original consideration (PDF)",
+          "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0326/2026032600970.pdf"
+        ],
+        [
+          "Ollin · JADE follow-up through week 20",
+          "https://ollin.bio/press-releases/ollin-biosciences-announces-final-data-from-randomized-head-to-head-study-of-oln324-compared-to-faricimab-vabysmo-in-wet-age-related-macular-degeneration-and-diabetic-macular-edema/"
+        ],
+        [
+          "JADE · primary safety measures",
+          "https://clinicaltrials.gov/api/v2/studies/NCT07484074"
+        ],
+        [
+          "CP-05 · wet AMD, 36 weeks",
+          "https://clinicaltrials.gov/api/v2/studies/NCT07816289"
+        ],
+        [
+          "CP-04 · wet AMD, 48 weeks",
+          "https://clinicaltrials.gov/api/v2/studies/NCT07816315"
+        ],
+        [
+          "CP-03 · diabetic macular edema",
+          "https://clinicaltrials.gov/api/v2/studies/NCT07842016"
+        ],
+        [
+          "The Lancet · faricimab trials, abstracts",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&resultType=core&query=EXT_ID%3A35085502+OR+EXT_ID%3A35085503"
+        ],
+        [
+          "MsAb-PatKG · target pair explorer",
+          "https://msab-patkg.org/#report-canvas"
+        ],
+        [
+          "European Patent Office · Innovent application EP4349861A1",
+          "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20240410/patents/EP4349861NWA1/document.html"
+        ]
+      ]
+    },
+    {
+      "id": "hepacure-series-b-plus-extension",
+      "parties": "微知卓生物 × 国科嘉和 × 慧德沣坤 × 中信建投投资 × 铱创资本",
+      "event_date": "2026-12-28",
+      "transaction_type": "venture",
+      "status": "Investor reports a completed Series B+ extension",
+      "amount": "CNY 110M added, CNY 430M across the B+ round",
+      "title": "Can HepaCure help patients survive 12 weeks without a liver transplant?",
+      "terms": "On December 28, 国科嘉和 reported that 上海微知卓生物科技有限公司 had raised another CNY 110 million. It named itself, 慧德沣坤, 中信建投投资 and 铱创资本 among the participants. The CNY 430 million total includes earlier B+ funding. The announcement gives no lead investor, valuation, ownership stakes or date of cash receipt.",
+      "rationale": "The company plans to fund HepaCure trials, production improvements, commercial manufacturing capacity and other liver programs. A hospital treating acute deterioration needs access to viable cells on short notice. A larger plant helps only if hospitals can start treatment in time.",
+      "competition": "The open-label, randomized phase 1/2 study NCT05989958 plans to enroll 92 patients with acute-on-chronic liver failure. It compares HepaCure combination therapy with a noncellular blood purification system. The financing announcement identifies no patents or exclusive rights that would prevent competitors from offering other forms of liver support.",
+      "risk": "A 2023 study of related cell-based support reported safety and feasibility in seven patients after extensive liver surgery. The authors observed improved ammonia clearance in pigs. Neither observation establishes a survival benefit in acute-on-chronic liver failure.",
+      "watch": "The investor says HepaCure has reached phase 2. The November 23 registry update listed recruitment and no results. Compare both arms on survival without transplant at week 12, serious adverse events and the number of transplants. An improvement in the week 4 MELD score alone would leave the survival question open.",
+      "anatomy": {
+        "target": "The aim is temporary metabolic support during liver failure. No single receptor target is specified.",
+        "epitope": "No antibody binding site applies.",
+        "scaffold": "Induced human liver-like cells provide the biological component.",
+        "binder": "No therapeutic binding protein is identified.",
+        "format": "An extracorporeal system brings the patient’s circulation into contact with a liver support circuit."
+      },
+      "tools": {
+        "rfd4": "RFD4 protein design cannot establish how long the cells retain metabolic function.",
+        "md": "Molecular dynamics cannot predict survival from a change in ammonia levels.",
+        "rosalind": "An evidence review should separate surgical patients from those with acute-on-chronic disease and record transplant access at each center."
+      },
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "Do more patients survive without a transplant at 12 weeks, and at what safety cost?",
+        "capital_question": "How many treatment courses can the round support after equipment purchases, batch testing, transport and hospital staffing?"
+      },
+      "references": [
+        [
+          "国科嘉和 · December 28 investor announcement, reproduced by ByDrug",
+          "https://bydrug.pharmcube.com/news/detail/5d549ff947fc9d578aa5f093b4e2213e"
+        ],
+        [
+          "ClinicalTrials.gov · HepaCure study NCT05989958",
+          "https://clinicaltrials.gov/api/v2/studies/NCT05989958"
+        ],
+        [
+          "Wang et al., Cell Stem Cell · 2023 surgical study, indexed abstract",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:37059100%20AND%20SRC:MED&resultType=core&format=json"
+        ]
+      ],
+      "map": {
+        "asset": "HepaCure liver support",
+        "modality": "Cell-based bioartificial liver",
+        "targets": [],
+        "stage": "Phase 2 reported, phase 1/2 registered"
+      },
+      "economics": {
+        "initial": "No license upfront applies to the B+ extension.",
+        "contingent": "No license milestones apply to this extension.",
+        "royalties": "The investor disclosed no royalty terms.",
+        "financing": "CNY 110 million in new financing brings the B+ round to CNY 430 million. Net proceeds are undisclosed.",
+        "rights": "No product license or transfer of territorial rights was disclosed."
+      },
+      "funding": {
+        "round": "Series B+ extension",
+        "lead_investors": "Undisclosed",
+        "financing_status": "Completion announced December 28, 2026. Cash receipt date undisclosed.",
+        "amount_raised": "CNY 110 million in the extension",
+        "valuation": "Undisclosed",
+        "use_of_proceeds": "HepaCure trials, process improvements, production capacity and other liver programs."
+      }
+    },
+    {
+      "id": "gi-innovation-yuhan-ige-il4ra",
+      "parties": "GI Innovation × Yuhan",
+      "event_date": "2026-12-28",
+      "transaction_type": "bd",
+      "status": "Exclusive license signed December 28",
+      "amount": "KRW 2.5B upfront within KRW 503.5B maximum",
+      "title": "Can one allergy drug block two routes to inflammation?",
+      "terms": "Yuhan licensed exclusive development and commercialization rights outside Japan to three preclinical allergy candidates. GI Innovation is due KRW 2.5 billion within 30 days of signing. The disclosed maximum is KRW 503.5 billion, with sublicense sharing separate. Each milestone is due within 30 days of achievement. GI-301 remains under a separate agreement.",
+      "rationale": "Yuhan can build on its earlier GI-301 agreement. Capturing free IgE could reduce the amount available to prime mast cells. Blocking IL-4Rα could also dampen signals from IL-4 and IL-13 that sustain allergic inflammation. The commercial case depends on whether patients gain enough from both effects to justify a more complex protein.",
+      "competition": "Chinese publication CN116348605A names GI-305 and shares the July 14, 2021 filing date in the deal notice. Its family includes WO2022015049A1, Korean grant KR102468170B1 and US and European applications. The record does not identify GI-307 or GI-308 by those names. Current title, encumbrances, claim coverage and freedom to operate remain unverified.",
+      "risk": "The patent reports that GI-305 reduced IgE production in cultured blood cells more than individual controls including omalizumab and dupilumab. This comparison cannot establish an advantage over giving both drugs together. Earlier human data on the separate IgE trap YH35324 concern free IgE levels. None of these findings shows that the three licensed candidates relieve symptoms.",
+      "watch": "The filing names no specific allergic disorder. Look for a named lead, a defined patient population and evidence that both functions persist at tolerated exposure. A fall in IgE without symptom relief would weaken the investment case.",
+      "anatomy": {
+        "target": "IgE and the IL-4 receptor alpha chain.",
+        "epitope": "The license notice gives no binding sites.",
+        "scaffold": "The GI-305 patent example uses an Fc-linked protein dimer.",
+        "binder": "The example pairs an IgE receptor fragment with a single-chain antibody fragment against IL-4Rα.",
+        "format": "Three dual-target fusion proteins. Their individual structures may differ."
+      },
+      "tools": {
+        "rfd4": "RFD4 protein design cannot establish which licensed molecule has a clinical advantage.",
+        "md": "Molecular dynamics cannot infer a tolerable human dose from the patent example.",
+        "rosalind": "An evidence review should keep each fusion protein separate from GI-301 and the single-drug controls."
+      },
+      "course_lens": {
+        "focus": "function",
+        "evidence_gate": "Do both mechanisms remain active in patients, and does that translate into fewer symptoms than a single mechanism?",
+        "capital_question": "Can the partners support manufacturing and safety work across three candidates before choosing one? Cost sharing is undisclosed."
+      },
+      "references": [
+        [
+          "GI Innovation · December 28 filing via KOSCOM and Naver",
+          "https://m.stock.naver.com/api/stock/358570/disclosure/248623223"
+        ],
+        [
+          "CN116348605A · GI-305 example and patent family",
+          "https://patents.google.com/patent/CN116348605A/en"
+        ],
+        [
+          "Ye et al. · YH35324 phase 1, indexed abstract",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:38382265%20AND%20SRC:MED&resultType=core&format=json"
+        ]
+      ],
+      "map": {
+        "asset": "GI-305, GI-307, GI-308",
+        "modality": "Dual-target fusion proteins",
+        "stage": "Preclinical allergy programs",
+        "targets": [
+          "IgE",
+          "IL-4Rα"
+        ]
+      },
+      "economics": {
+        "initial": "KRW 2.5 billion nonrefundable upfront. Receipt unconfirmed.",
+        "contingent": "Development and commercial milestones include sales thresholds. Amounts are confidential. Sublicensing all rights replaces development milestones with revenue sharing.",
+        "royalties": "Net sales royalty rate undisclosed. GI Innovation gets 50% of sublicense proceeds within 30 days of receipt. A joint sublicense of all rights including GI-301 applies that split to the combined proceeds.",
+        "financing": "No separate financing announced with this license.",
+        "rights": "Worldwide except Japan. Each product and country runs to the latest of patent expiry, 12 years after first sale or expiry of regulatory exclusivity. July 14, 2041 is indicative."
+      }
+    },
+    {
+      "id": "gl-pharmtech-lotus-recoflavone-thailand",
+      "parties": "GL PharmTech × Lotus Pharmaceutical (Thailand)",
+      "event_date": "2026-12-29",
+      "transaction_type": "bd",
+      "status": "Thai sublicense and supply agreement signed December 29",
+      "amount": "US$250,000 upfront, up to US$12.5M in total",
+      "title": "Thai sales account for 96% of the Recoflavone deal ceiling",
+      "terms": "GL PharmTech will supply finished Recoflavone 5% eye drops for dry eye in 5 mL multidose and 0.4 mL single-dose packs. Lotus is responsible for obtaining and maintaining Thai approval and gains exclusive local sales rights upon approval. The agreement runs through the tenth anniversary of first Thai sale and renews in two-year periods unless terminated.",
+      "rationale": "GL PharmTech gains a local partner for registration and distribution while retaining supply revenue. Lotus gets a product with Korean regulatory experience. The US$12 million sales pool divided by the US$12.5 million ceiling shows how much depends on repeat prescriptions.",
+      "competition": "GL PharmTech reports that it obtained rights from Dong-A ST in 2017 and completed phase 3 with AJU Pharm. Korean approval does not establish Thai approval, local patent coverage or an advantage over lubricating drops. The notices give no comparative effect size.",
+      "risk": "Supply failures or delays could cut prices by up to 10%. Missing minimum purchase quantities in two consecutive contract years can trigger termination. The thresholds and unit prices remain confidential.",
+      "watch": "Look for Thai authorization, the first commercial order and repeat purchases. Symptom relief and tolerability will matter alongside any change in corneal staining.",
+      "anatomy": {
+        "target": "Cultured human conjunctival cells implicate P2Y signaling and calcium in mucin secretion.",
+        "epitope": "An antibody epitope does not apply.",
+        "scaffold": "Recoflavone is a small flavone derivative also called DA-6034.",
+        "binder": "The cellular study does not establish direct receptor binding.",
+        "format": "Topical drops could support the tear film through mucin secretion. The cell study cannot predict symptom relief."
+      },
+      "tools": {
+        "rfd4": "RFD4 protein design has little bearing on a finished small-molecule drop.",
+        "md": "Molecular dynamics cannot establish how long patients benefit after dosing.",
+        "rosalind": "Review symptom scores and ocular signs separately for the marketed formulation."
+      },
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "Does local authorization lead to repeat orders for both pack sizes?",
+        "capital_question": "Can supply margins cover inventory and delivery costs before sales milestones fall due? Cost sharing is undisclosed."
+      },
+      "references": [
+        [
+          "GL PharmTech · December 29 notice via KOSCOM and Naver",
+          "https://m.stock.naver.com/api/stock/204840/disclosure/249401332"
+        ],
+        [
+          "GL PharmTech · Korean approval announcement",
+          "https://www.glpt.co.kr/finance/?idx=173919423&bmode=view"
+        ],
+        [
+          "PubChem · Recoflavone synonyms",
+          "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/recoflavone/synonyms/JSON"
+        ],
+        [
+          "Conjunctival cell study · indexed abstract",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:25212776%20AND%20SRC:MED&resultType=core&format=json"
+        ]
+      ],
+      "map": {
+        "asset": "Recoflavone 5% eye drops",
+        "modality": "Topical small molecule",
+        "stage": "Approved in Korea, Thai approval pending",
+        "targets": []
+      },
+      "economics": {
+        "initial": "US$250,000 nonrefundable upfront. Receipt unconfirmed.",
+        "contingent": "US$250,000 upon Thai approval plus up to US$12 million in sales milestones.",
+        "royalties": "Royalty terms and supply prices undisclosed.",
+        "financing": "No separate capital raise disclosed.",
+        "rights": "Exclusive Thai sublicense and finished-product supply."
+      }
+    },
+    {
+      "id": "henlius-wanbang-saf189s",
+      "event_date": "2026-12-28",
+      "transaction_type": "bd",
+      "parties": "Fosun Wanbang × Henlius",
+      "status": "Mainland China license signed December 28",
+      "amount": "CNY 100M upfront, CNY 68M potentially refundable",
+      "title": "Why the timing of first-line approval matters for SAF-189s",
+      "terms": "Henlius owes Fosun Wanbang CNY 100 million upfront. It can ask for CNY 68 million back if agreed conditions fail, including a delay in first-line approval. China’s regulator has accepted a marketing application. Its decision is still pending in the filing.",
+      "rationale": "The companies share a controlling group. Henlius can offer its lung cancer teams another drug for patients whose tumors carry an ALK or ROS1 alteration. Wanbang supplies the medicine. In provinces where local rules prevent direct resale, Henlius manages distributors and earns a promotion fee.",
+      "competition": "The first-line trial compares SAF-189s with crizotinib. A favorable result would still leave its place among newer ALK inhibitors open. Competition and national procurement can also lower royalties. The filing gives no final patent expiry date.",
+      "risk": "The phase 3 registry lists 275 people with advanced ALK-positive lung cancer. Independent reviewers assess progression-free survival. The record has no posted results and cannot establish survival benefit or efficacy in ROS1-positive disease.",
+      "watch": "Check the first approved label and its date. Then compare progression, treatment discontinuations and brain metastasis control by arm.",
+      "anatomy": {
+        "target": "ALK or ROS1 fusion proteins can keep growth signals active in non-small cell lung cancer.",
+        "epitope": "A kinase binding pocket matters here. Antibody epitopes do not apply.",
+        "scaffold": "SAF-189s is a second-generation small molecule.",
+        "binder": "It inhibits ALK and ROS1. Activity against resistant ROS1 variants in models still needs confirmation in patients.",
+        "format": "The first-line trial tests an oral drug against crizotinib."
+      },
+      "tools": {
+        "rfd4": "RFD4 designs proteins. This license covers a small molecule.",
+        "md": "Molecular dynamics could examine how a mutation affects binding. It cannot establish tumor control.",
+        "rosalind": "A Rosalind-style review could separate ALK trial outcomes from ROS1 laboratory findings."
+      },
+      "course_lens": {
+        "evidence_gate": "Does the first-line ALK trial show a clinically meaningful delay in progression with tolerable toxicity?",
+        "capital_question": "How much of the upfront fee can Henlius recover through sales if procurement cuts the price soon after launch?",
+        "focus": "function"
+      },
+      "map": {
+        "modality": "Small-molecule kinase inhibitor",
+        "stage": "China marketing application accepted",
+        "asset": "SAF-189s",
+        "targets": [
+          "ALK",
+          "ROS1"
+        ]
+      },
+      "economics": {
+        "initial": "CNY 100M due within 45 days of effectiveness and invoice. Receipt unconfirmed. Conditional refund of CNY 68M.",
+        "contingent": "CNY 30M for first-line approval and up to CNY 625M for launch and annual net sales milestones. The highest sales threshold is CNY 3B.",
+        "royalties": "Tiered low double digits to high teens. Specified events can cut annual royalties by up to 50%. Payments run from first sale until the later of 15 years or the last valid licensed claim expiring.",
+        "financing": "No separate financing disclosed. Supply pricing is separate. The parties will renegotiate profit sharing if procurement conditions apply.",
+        "rights": "Mainland China, all human diagnostic, preventive and therapeutic uses. Henlius has exclusive commercial rights and co-exclusive development rights for commercialization. Both allow sublicensing."
+      },
+      "references": [
+        [
+          "Henlius · December 28 agreements (PDF)",
+          "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1228/2026122801451.pdf"
+        ],
+        [
+          "Henlius · Chinese filing (PDF)",
+          "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1228/2026122801452_c.pdf"
+        ],
+        [
+          "NCT06569420 · first-line ALK trial",
+          "https://clinicaltrials.gov/api/v2/studies/NCT06569420"
+        ],
+        [
+          "ROS1 models · original study abstract",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1038/s41401-020-00513-3&format=json&resultType=core"
+        ],
+        [
+          "SAF-189s · exposure study abstract",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.3389/fphar.2024.1418549&format=json&resultType=core"
+        ]
+      ]
+    },
+    {
+      "id": "henlius-wanbang-hlx15",
+      "event_date": "2026-12-28",
+      "transaction_type": "bd",
+      "parties": "Henlius and Henlius Chengdu × Fosun Wanbang",
+      "status": "Two formulations licensed December 28",
+      "amount": "CNY 300M nonrefundable upfront",
+      "title": "Why Wanbang wants both forms of a myeloma antibody",
+      "terms": "In a second, separate agreement, Fosun Wanbang owes Henlius CNY 300 million for mainland rights to intravenous and subcutaneous HLX15. A late launch could cost Henlius and its Chengdu subsidiary up to CNY 60 million in compensation. That obligation is separate from the upfront fee.",
+      "rationale": "Henlius can concentrate on solid tumors while a related company prepares the myeloma launch. Wanbang gets two ways to serve clinics with different infusion capacity. The timing of the first competing injection affects one of the milestones.",
+      "competition": "The originator has clinical evidence in newly diagnosed patients ineligible for transplant. HLX15 must establish similarity for each formulation. The contract gives no patent clearance opinion.",
+      "risk": "The intravenous phase 1 study enrolled 172 healthy men. A separate subcutaneous study plans 258 patients and compares exposure over seven days after dose one. Neither registry posts results. Exposure alone cannot establish durable myeloma control.",
+      "watch": "The registered intravenous phase 3 study plans 386 patients. Look for the share achieving a very good partial response or better at week 24, its confidence interval and adverse events in each arm.",
+      "anatomy": {
+        "target": "CD38 on myeloma cells lets an antibody recruit immune mechanisms to clear them.",
+        "epitope": "The announcement gives no binding-site comparison with the originator.",
+        "scaffold": "HLX15 is a fully human monoclonal antibody.",
+        "binder": "It binds CD38 and is being developed as a daratumumab biosimilar.",
+        "format": "Intravenous infusion and subcutaneous injection have separate development programs."
+      },
+      "tools": {
+        "rfd4": "RFD4 would design a different protein. The question here is similarity to an existing one.",
+        "md": "Molecular dynamics cannot establish comparable exposure or immune reactions across formulations.",
+        "rosalind": "A Rosalind-style review could track the comparator, route and endpoint in each trial."
+      },
+      "course_lens": {
+        "evidence_gate": "Do the exposure intervals meet the prespecified bounds for the matching reference formulation?",
+        "capital_question": "Can the partners qualify both production lines and reach clinics before a competing launch reduces the commercial window?",
+        "focus": "capital"
+      },
+      "map": {
+        "modality": "Daratumumab biosimilar",
+        "stage": "IV phase 1 completed, SC phase 1 dosing started",
+        "asset": "HLX15",
+        "targets": [
+          "CD38"
+        ]
+      },
+      "economics": {
+        "initial": "CNY 300M nonrefundable and noncreditable, due within 45 days of effectiveness and payment notice. Receipt unconfirmed.",
+        "contingent": "Development milestones include CNY 10M per formulation approval. Commercial milestones up to CNY 810M. Separately, up to CNY 60M may flow back for launch delays, subject to exceptions.",
+        "royalties": "Tiered double-digit royalties on annual net sales until first national procurement implementation. The parties will negotiate subsequent profit sharing separately.",
+        "financing": "No separate financing disclosed. Henlius supplies at a negotiated floor or a share of terminal price, whichever is higher, before procurement.",
+        "rights": "Exclusive, sublicensable mainland commercialization for current and future locally approved originator indications. Nonexclusive development and registration rights. Initial term through ten years after first sale."
+      },
+      "references": [
+        [
+          "Henlius · Chinese filing (PDF)",
+          "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1228/2026122801452_c.pdf"
+        ],
+        [
+          "Henlius · December 28 agreements (PDF)",
+          "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1228/2026122801451.pdf"
+        ],
+        [
+          "NCT05679258 · intravenous exposure",
+          "https://clinicaltrials.gov/api/v2/studies/NCT05679258"
+        ],
+        [
+          "NCT07477587 · subcutaneous comparison",
+          "https://clinicaltrials.gov/api/v2/studies/NCT07477587"
+        ],
+        [
+          "NCT06895512 · planned efficacy study",
+          "https://clinicaltrials.gov/api/v2/studies/NCT06895512"
+        ],
+        [
+          "MAIA · originator trial abstract",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1056/NEJMoa1817249&format=json&resultType=core"
+        ]
+      ]
+    },
+    {
+      "id": "veritas-eisai-e7766",
+      "event_date": "2026-12-28",
+      "transaction_type": "bd",
+      "parties": "Eisai × Veritas In Silico",
+      "status": "Worldwide license announced December 28",
+      "amount": "Upfront amount undisclosed",
+      "title": "Can a new delivery route change the outcome for E7766?",
+      "terms": "Veritas In Silico (VIS) secured exclusive worldwide rights to E7766 across all diseases. Eisai retains a financial interest through milestones, royalties and a share of sublicense proceeds. The grant covers the standalone compound and excludes products whose active ingredient is a conjugate containing E7766.",
+      "rationale": "VIS wants to test whether its Perfusio system can concentrate the drug in a target organ and limit exposure elsewhere. It plans to use the resulting evidence to seek a sublicensee. The same molecule gives VIS a way to assess the value of its delivery system.",
+      "competition": "Direct tumor injection is the closest comparison. A regional procedure would need to justify its added staffing and equipment. The public notice gives no patent expiry or evidence that this approach improves on checkpoint inhibitors.",
+      "risk": "In the earlier phase 1 trial, none of 24 patients had a complete or partial response to intratumoral E7766 by modified RECIST. Eight had stable disease as their best response. Blood interferon levels rose briefly. The registry attributes early termination to a business decision unrelated to safety. The study had no control arm.",
+      "watch": "VIS expects to plan further studies from early 2027 with input from Japan’s PMDA. Look for evidence that greater local exposure translates into durable tumor shrinkage without unacceptable toxicity. No Perfusio trial schedule was announced.",
+      "anatomy": {
+        "target": "STING activates innate immune signaling that can increase type I interferons. Tumor shrinkage remains a separate clinical question.",
+        "epitope": "E7766 acts at a small-molecule binding site on STING. No antibody epitope is involved.",
+        "scaffold": "A chemical bridge holds the cyclic dinucleotide in a curved shape.",
+        "binder": "The molecule activates STING. The prior study found changes in immune markers and frequent chills and fever.",
+        "format": "Perfusio pairs selective delivery to an organ with recovery from its venous outflow. VIS proposes using the original molecule unchanged."
+      },
+      "tools": {
+        "rfd4": "RFD4 generates protein designs. The drug here is a small molecule.",
+        "md": "Molecular dynamics could explore binding but cannot measure drug distribution in an organ.",
+        "rosalind": "A Rosalind-style review could compare the registry’s response counts with the paper’s immune markers and identify which route each study used."
+      },
+      "course_lens": {
+        "evidence_gate": "Does the new route improve tumor outcomes beyond a temporary rise in circulating cytokines?",
+        "capital_question": "Will the development budget cover equipment, clinical staff and follow-up long enough to assess durability before VIS needs a partner?",
+        "focus": "function"
+      },
+      "map": {
+        "modality": "Small-molecule STING agonist",
+        "stage": "Prior phase 1, new delivery approach under review",
+        "asset": "E7766",
+        "targets": [
+          "STING"
+        ]
+      },
+      "economics": {
+        "initial": "VIS says the fee is just under one tenth of its projected JPY 509M ordinary loss for 2026. The precise amount and receipt remain unconfirmed.",
+        "contingent": "Development and sales milestones, amounts undisclosed.",
+        "royalties": "Royalties on sales and a share of sublicense income. Rates undisclosed.",
+        "financing": "VIS will apply existing warrant exercise proceeds to the fee. It bears development and sales costs. No new round was announced.",
+        "rights": "Exclusive global research, development and commercial rights with sublicensing across all diseases for standalone E7766."
+      },
+      "references": [
+        [
+          "VIS · December 28 TDnet disclosure in Japanese (PDF)",
+          "https://www.release.tdnet.info/inbs/140120261228504502.pdf"
+        ],
+        [
+          "NCT04144140 · dose escalation results",
+          "https://clinicaltrials.gov/api/v2/studies/NCT04144140"
+        ],
+        [
+          "Phase 1 · published clinical abstract",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1136/jitc-2024-010511&format=json&resultType=core"
+        ],
+        [
+          "E7766 · original chemistry abstract",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1002/cmdc.202100068&format=json&resultType=core"
+        ]
+      ]
+    },
+    {
+      "id": "innogen-arcera-upfront",
+      "event_date": "2026-12-28",
+      "transaction_type": "bd",
+      "parties": "Hong Kong Innogen × Arcera Life Sciences",
+      "status": "Receipt confirmed December 28 under November 19 license",
+      "amount": "US$15M upfront received",
+      "title": "What does Arcera’s US$15 million payment secure?",
+      "terms": "Hong Kong Innogen confirmed receipt of the nonrefundable upfront fee under its November 19 license. The US$15 million counts toward the US$38 million ceiling for upfront and near-term payments. That leaves at most US$23 million in further near-term milestones by subtraction. The company put total potential value above US$1 billion.",
+      "rationale": "Arcera can use its existing sales network to bring a long-acting GLP-1 drug to selected markets. Commercial success depends on local approvals, an affordable price and a reliable supply of injections. The announcement gives no country list or manufacturing terms.",
+      "competition": "Fewer injections could appeal to patients taking weekly alternatives. But the longest interval came with less reported weight loss in the Australian study. The disclosure gives no direct comparison with a rival drug or patent expiry dates.",
+      "risk": "Innogen reported 22-week results for a 200-person phase 2 study on December 23. Mean weight changes from baseline were −9.14% with 80 mg every four weeks and −11.66% with 40 mg every two weeks. It gave no arm sizes, placebo estimate or confidence intervals. These figures cannot establish a difference between schedules.",
+      "watch": "Look for the first local filing and its proposed dose. In the obesity study, compare placebo-adjusted weight change and discontinuation rates by schedule after dose escalation.",
+      "anatomy": {
+        "target": "GLP-1 receptor activation promotes insulin release when glucose is elevated. Blood glucose and body weight are separate outcomes.",
+        "epitope": "The drug activates a receptor through GLP-1. Antibody epitope mapping is peripheral here.",
+        "scaffold": "Two human GLP-1 molecules are linked to an IgG2 Fc fragment.",
+        "binder": "The GLP-1 components act as receptor agonists. The Fc fragment helps extend exposure.",
+        "format": "The Australian trial tested several subcutaneous schedules after weekly dose escalation."
+      },
+      "tools": {
+        "rfd4": "RFD4 could propose other protein designs. It cannot decide which regimen a regulator will accept.",
+        "md": "Molecular dynamics cannot establish whether patients stay on treatment for a year.",
+        "rosalind": "A Rosalind-style review could separate the Australian weight results from the metformin add-on trial in diabetes."
+      },
+      "course_lens": {
+        "evidence_gate": "Does the four-week schedule maintain weight loss over longer follow-up with fewer withdrawals?",
+        "capital_question": "How many local filings and launch inventories can the partners fund before sales trigger additional payments?",
+        "focus": "capital"
+      },
+      "map": {
+        "modality": "Long-acting GLP-1 fusion protein",
+        "stage": "Australian obesity phase 2 completed",
+        "asset": "Efsubaglutide Alfa",
+        "targets": [
+          "GLP-1 receptor"
+        ]
+      },
+      "economics": {
+        "initial": "US$15M nonrefundable upfront received by Hong Kong Innogen.",
+        "contingent": "Up to US$23M more in near-term payments, calculated from the combined US$38M cap. Sales milestones are additional and undisclosed.",
+        "royalties": "Tiered royalties reaching double-digit percentages of aggregate annual net sales in the territory.",
+        "financing": "No separate financing or cost split disclosed.",
+        "rights": "Initial 15-year exclusive license for human therapy in selected countries in Africa, Latin America, the Middle East and Eastern Europe. Development rights cover only work needed to obtain and maintain regulatory approvals. Arcera holds commercialization rights."
+      },
+      "references": [
+        [
+          "Innogen · December 28 receipt (PDF)",
+          "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1228/2026122800231.pdf"
+        ],
+        [
+          "Innogen · November 19 agreement (PDF)",
+          "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1119/2026111900512.pdf"
+        ],
+        [
+          "Innogen · December 23 weight data (PDF)",
+          "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1223/2026122300631.pdf"
+        ],
+        [
+          "SPARKLE · NCT07114419",
+          "https://clinicaltrials.gov/api/v2/studies/NCT07114419"
+        ],
+        [
+          "Fusion structure · study abstract",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1007/s40262-025-01569-2&format=json&resultType=core"
+        ],
+        [
+          "SUPER 2 · diabetes study abstract",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1038/s41467-026-72574-7&format=json&resultType=core"
+        ]
+      ]
+    },
+    {
+      "id": "werewolf-ambros-close",
+      "parties": "Werewolf Therapeutics × Ambros Therapeutics",
+      "event_date": "2026-12-28",
+      "transaction_type": "acquisition",
+      "status": "All-stock merger completed",
+      "amount": "US$500M and about US$51M implied values",
+      "title": "Can a bone scan help identify who will get pain relief?",
+      "terms": "After shareholder approval, Werewolf completed the acquisition and took the Ambros name. Adjusted for a 1-for-16 reverse split, each old Ambros common share converted into 0.5889 combined shares or equivalent pre-funded warrants. RA Capital Management and Janus Henderson Investors co-led a separate private placement immediately before closing.",
+      "rationale": "The combined company is concentrating on neridronate for complex regional pain syndrome type 1. An 82-person randomized study reported pain relief, but two subsequent phase 3 trials stopped early. CRPS-RISE narrows enrollment to patients with warm, swollen limbs, symptoms for six months or less and a positive three-phase bone scan.",
+      "competition": "A placebo comparison can measure added pain relief. It leaves comparisons with other pain treatments open. The merger notice gives no patent expiry date.",
+      "risk": "Even a positive result would leave one question open. Patients with negative scans are excluded, so the study cannot show whether a positive scan predicts a larger benefit.",
+      "watch": "The 270-person trial could stop early for efficacy. Compare the week 12 change in pain on a 0–10 scale and the share of patients whose pain falls by at least half in each arm.",
+      "anatomy": {
+        "target": "The hypothesis links abnormal bone turnover and local inflammation to persistent limb pain.",
+        "epitope": "Bone mineral has no antibody epitope in this treatment.",
+        "scaffold": "Neridronate is a small molecule in the bisphosphonate family.",
+        "binder": "Binding to bone mineral can concentrate the drug at sites of active turnover. Pain relief requires clinical evidence.",
+        "format": "Four intravenous infusions in ten days require repeated clinic visits."
+      },
+      "tools": {
+        "rfd4": "Protein design has little bearing on this small molecule.",
+        "md": "A simulation of mineral binding cannot predict a patient’s pain score.",
+        "rosalind": "Compare symptom duration and scan eligibility across trials before interpreting differences in pain scores."
+      },
+      "course_lens": {
+        "focus": "function",
+        "evidence_gate": "Would the pain difference at week 12 be large enough to justify four infusions?",
+        "capital_question": "Ambros expects funding into the second half of 2029. If screening takes longer than planned, will that still cover phase 3 results and a US filing?"
+      },
+      "map": {
+        "asset": "Neridronate",
+        "modality": "Small-molecule bisphosphonate",
+        "stage": "Phase 3 CRPS-RISE recruiting",
+        "targets": []
+      },
+      "economics": {
+        "initial": "The stock exchange implied US$500M for Ambros before financing and about US$51M for Werewolf. No cash purchase price.",
+        "contingent": "Eligible Werewolf holders expect one contingent value right per pre-split share on December 31. Payouts depend on legacy asset proceeds and contract terms.",
+        "royalties": "The closing notice gives no merger royalty terms.",
+        "financing": "US$150M gross at closing. Net proceeds undisclosed. The approximately US$250M total includes the placement.",
+        "rights": "Former Ambros became a wholly owned subsidiary. No separate regional license was announced."
+      },
+      "references": [
+        [
+          "Ambros · December 28 closing announcement via GlobeNewswire",
+          "https://www.globenewswire.com/news-release/2026/12/28/3427864/0/en/ambros-therapeutics-announces-closing-of-merger-with-werewolf-therapeutics-and-previously-announced-oversubscribed-private-placement-of-150-million.html"
+        ],
+        [
+          "CRPS-RISE · trial design and outcomes",
+          "https://clinicaltrials.gov/api/v2/studies/NCT07210515"
+        ],
+        [
+          "Varenna et al. · randomized study, indexed abstract",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:23204550&resultType=core&format=json"
+        ],
+        [
+          "Earlier trials · registry records",
+          "https://clinicaltrials.gov/api/v2/studies?query.term=neridronate%20AND%20CRPS&pageSize=50"
+        ],
+        [
+          "December 18 · shareholder vote",
+          "https://tianjingsteve123.github.io/digital-biology/deals/2026-12-18/#werewolf-ambros"
+        ]
+      ],
+      "biotech_scope": "The financing supports phase 3 development of neridronate for complex regional pain syndrome type 1.",
+      "fund_links": [
+        {
+          "fund_id": "ra-capital",
+          "entity": "RA Capital Management",
+          "role": "Co-led the separate US$150M placement with Janus Henderson Investors. No acquisition role was disclosed.",
+          "reference_index": 0
+        }
+      ]
+    },
+    {
+      "id": "cormedix-heron-hsr",
+      "parties": "CorMedix × Heron Therapeutics",
+      "event_date": "2026-12-28",
+      "transaction_type": "acquisition",
+      "status": "US antitrust waiting period expired, shareholder vote pending",
+      "amount": "US$145M cash plus 14,583,333 shares at closing",
+      "title": "A hospital pain drug gives CorMedix a sales target for 2028",
+      "terms": "Both companies reported on December 28 that the US antitrust waiting period expired on December 23. They signed the asset purchase agreement on November 8. Heron shareholders still have to approve the sale. The stock component uses a fixed share count, so its value can change before closing.",
+      "rationale": "CorMedix already sells to hospitals. It would add ZYNRELEF for postoperative pain and three medicines that prevent nausea and vomiting after surgery or chemotherapy. The same pharmacy committees may review all four. Only ZYNRELEF drives the 2028 sales payment.",
+      "competition": "In a randomized study of 418 people undergoing open inguinal hernia repair, 51% on ZYNRELEF needed no opioid analgesic over 72 hours, versus 40% on bupivacaine HCl and 22% on saline. This secondary outcome depends on the procedure and rescue regimen. Remaining patent protection was not verified.",
+      "risk": "Hospitals may keep a familiar local anesthetic if reimbursement falls or the added benefit varies by procedure. Supply interruptions could also erase savings from a shared sales team.",
+      "watch": "Check the shareholder vote and closing notice first. After closing, compare repeat orders with net sales to see whether hospitals actually change prescribing.",
+      "anatomy": {
+        "target": "Bupivacaine blocks nerve impulses. Meloxicam inhibits COX enzymes involved in producing prostaglandins that sensitize nerves.",
+        "epitope": "No antibody binding site applies.",
+        "scaffold": "Two small molecules in one formulation.",
+        "binder": "Bupivacaine and meloxicam are the active drugs.",
+        "format": "Extended-release solution applied at the surgical site."
+      },
+      "tools": {
+        "rfd4": "Protein design has little bearing on this purchase.",
+        "md": "Molecular dynamics cannot predict repeat orders.",
+        "rosalind": "Compare surgical procedures and rescue medication rules before pooling opioid use."
+      },
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "Will ZYNRELEF net sales reach the first US$65 million threshold in 2028?",
+        "capital_question": "Can a shared sales force cover debt service without reducing support for surgical teams?"
+      },
+      "references": [
+        [
+          "Heron · December 28 Form 8-K via Quartr",
+          "https://files.quartr.com/reports/57d3bfe3e117676dd5522df78550ad00-2026-12-28-12-38-52.pdf?ref=U0E="
+        ],
+        [
+          "CorMedix · December 28 Form 8-K via Quartr",
+          "https://files.quartr.com/reports/7de6aeabdc6b3dc787822b5d0995f832-2026-12-28-13-09-20.pdf?ref=U0E="
+        ],
+        [
+          "Heron and CorMedix · November 9 purchase terms",
+          "https://www.globenewswire.com/news-release/2026/11/09/3398281/0/en/cormedix-therapeutics-to-acquire-substantially-all-assets-of-heron-therapeutics-expanding-its-portfolio-of-products-used-in-institutional-settings-of-care.html"
+        ],
+        [
+          "ZYNRELEF · US label, Study 2",
+          "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dab484a7-9353-43ba-9e74-7fab910c712b"
+        ]
+      ],
+      "map": {
+        "asset": "ZYNRELEF, APONVIE, CINVANTI, SUSTOL",
+        "modality": "Pain relief and antiemetics",
+        "stage": "Four marketed medicines",
+        "targets": [
+          "COX-1",
+          "COX-2"
+        ]
+      },
+      "economics": {
+        "initial": "US$145 million cash subject to adjustments plus 14,583,333 CorMedix shares at closing.",
+        "contingent": "US$25 million if 2028 ZYNRELEF net sales reach US$65 million, plus US$30 million if they reach US$95 million.",
+        "royalties": "In each year from 2027 to 2029, 5% of combined net sales above US$25 million for CINVANTI, SUSTOL and products under the development and license agreement.",
+        "financing": "Separate US$150 million secured loan facility. CorMedix expects to draw US$75 million at closing.",
+        "rights": "Substantially all Heron assets and certain liabilities, with exclusions. Territory limits unspecified."
+      }
+    },
+    {
+      "id": "radiopharm-direct-close",
+      "parties": "Radiopharm Theranostics",
+      "event_date": "2026-12-28",
+      "transaction_type": "financing",
+      "status": "Registered direct offering closed",
+      "amount": "About US$1M gross",
+      "title": "Radiopharm closed the offering. What would bring in more cash?",
+      "terms": "Radiopharm confirmed the close of the offering covered on December 23. One institutional investor bought 1,740,000 American depositary shares (ADSs) and pre-funded warrants for up to 343,334 more. Each ADS represents 300 ordinary shares. The approximately US$1M is the same financing reported at signing.",
+      "rationale": "The funds cover working capital and general corporate expenses. No amount was earmarked for a particular study. For a radiopharmaceutical developer, isotope supply and access to treatment sites can limit the number of patients treated even when cash is available.",
+      "competition": "The company’s RAD204 study illustrates the challenge. A competing treatment could reach the same tumor with less radiation to healthy organs. The offering discloses no change to patent rights.",
+      "risk": "Separate warrants for up to 6,250,002 ADSs at US$0.48 require shareholder approval before exercise. Even a favorable vote cannot guarantee that investors will exercise them.",
+      "watch": "Look for net proceeds after fees, the shareholder vote expected in February 2027 and any actual exercises.",
+      "anatomy": {
+        "target": "One portfolio example is RAD204, which targets PD-L1 on cells in metastatic solid tumors. The trial evaluates delivery of radiation rather than relying on immune checkpoint blockade alone.",
+        "epitope": "The registry identifies PD-L1 without specifying the exact antibody binding site.",
+        "scaffold": "The targeting component is a single-domain antibody.",
+        "binder": "The antibody binds PD-L1. Organ dose measurements show where the radiation goes.",
+        "format": "Lutetium-177 supplies the radiation. The phase 0/1 study prioritizes safety and dose selection."
+      },
+      "tools": {
+        "rfd4": "Protein design could suggest alternative binders. The financing identifies no design software.",
+        "md": "A binding simulation cannot establish a safe radiation dose for healthy organs.",
+        "rosalind": "Compare actual organ doses and toxicity across dose levels before interpreting early tumor responses."
+      },
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "What net cash remains after fees, and how much of it reaches clinical operations?",
+        "capital_question": "Can the company pay for isotope supply and trial visits without relying on warrant exercises?"
+      },
+      "map": {
+        "asset": "Radiopharm registered direct offering",
+        "modality": "Oncology radiopharmaceuticals",
+        "stage": "Offering closed, additional warrants subject to a vote",
+        "targets": []
+      },
+      "economics": {
+        "initial": "No license upfront applies to this securities sale.",
+        "contingent": "Additional investor warrants require approval. The five-year exercise period starts on the effective approval date.",
+        "royalties": "The offering includes no disclosed product royalties.",
+        "financing": "Approximately US$1M gross. Placement fees and expenses reduce the amount available. Net proceeds undisclosed.",
+        "rights": "ADSs and warrants. The company disclosed no transfer of drug rights."
+      },
+      "references": [
+        [
+          "Radiopharm · December 28 closing announcement via GlobeNewswire",
+          "https://www.globenewswire.com/news-release/2026/12/28/3427869/0/en/radiopharm-theranostics-announces-closing-of-us-1-0-million-registered-direct-offering.html"
+        ],
+        [
+          "Radiopharm · December 22 offering announcement",
+          "https://www.globenewswire.com/news-release/2026/12/22/3425932/0/en/radiopharm-theranostics-announces-registered-direct-offering.html"
+        ],
+        [
+          "RAD204 · phase 0/1 trial registry",
+          "https://clinicaltrials.gov/api/v2/studies/NCT06305962"
+        ],
+        [
+          "December 23 · original offering terms",
+          "https://tianjingsteve123.github.io/digital-biology/deals/2026-12-23/#radiopharm-direct"
+        ]
+      ]
+    },
+    {
+      "id": "synkrino-mayo-collaboration",
+      "parties": "Synkrino Development Company × Mayo Clinic",
+      "event_date": "2026-12-28",
+      "transaction_type": "bd",
+      "status": "Collaboration signed, equity investment reported",
+      "amount": "Investment amount undisclosed",
+      "title": "Which projects will Mayo and Synkrino advance first?",
+      "terms": "Synkrino says Mayo Clinic invested in the company and signed a collaboration agreement. Neither the size of the stake nor a valuation was disclosed. The announcement names no financing round, transferred drug or exclusive field.",
+      "rationale": "Synkrino finances early and mid-stage therapies. Clinicians at Mayo could help it ask a practical question earlier. If the drug works as proposed, which change would a patient notice and how soon could a trial detect it?",
+      "competition": "An independent clinical adviser could also review a program. To justify an equity partnership, the partners would need to show where shared decisions saved time or ruled out a weak project before a costly trial.",
+      "risk": "Choosing only the most promising projects could make development look faster. Without a record of the projects declined, it is hard to separate selection from faster execution.",
+      "watch": "Look for the first named program, who holds its rights, the patient population and a dated decision to continue or stop. No AI training method or automated selection process was disclosed.",
+      "anatomy": {
+        "target": "The partners have yet to name a biological target.",
+        "epitope": "No antibody or binding site was identified.",
+        "scaffold": "The portfolio spans small molecules, antibodies and gene therapies. No common molecular structure was specified.",
+        "binder": "The release gives no binding or functional data for a candidate.",
+        "format": "The agreement covers project selection and development across several types of therapy."
+      },
+      "tools": {
+        "rfd4": "RFD4 has little bearing on which clinical question deserves funding.",
+        "md": "Without a specified molecule, a dynamics calculation cannot resolve the investment decision.",
+        "rosalind": "A Rosalind-style review could link each clinical claim to a patient group, comparator and source. An expert still has to judge whether the outcome matters."
+      },
+      "course_lens": {
+        "focus": "learning",
+        "evidence_gate": "Will the partners publish a decision that changed after clinicians reviewed a patient outcome?",
+        "capital_question": "For each decision, how much did design, computing, lab work and clinical review cost, including the time spent on abandoned projects?"
+      },
+      "map": {
+        "asset": "Therapy portfolio",
+        "modality": "Multiple modalities",
+        "stage": "Early to mid-stage portfolio",
+        "targets": []
+      },
+      "economics": {
+        "initial": "No upfront collaboration fee disclosed.",
+        "contingent": "Milestones and cost sharing undisclosed.",
+        "royalties": "No royalty terms disclosed.",
+        "financing": "Mayo invested in Synkrino. Amount, valuation and stake undisclosed.",
+        "rights": "No named asset, territory or exclusive license disclosed."
+      },
+      "references": [
+        [
+          "Synkrino · issuer release via GlobeNewswire",
+          "https://www.globenewswire.com/news-release/2026/12/28/3427705/0/en/synkrino-development-company-announces-collaboration-with-mayo-clinic.html"
+        ]
+      ]
+    },
+    {
+      "id": "lexaria-mta-extension",
+      "event_date": "2026-12-28",
+      "transaction_type": "bd",
+      "parties": "Lexaria Bioscience × undisclosed pharmaceutical company",
+      "status": "Material transfer agreement extended",
+      "amount": "Extension fee undisclosed",
+      "title": "Lexaria’s partner gets more time to review oral semaglutide data",
+      "terms": "The agreement now runs through August 30, 2027, up from December 31, 2026. Lexaria’s original notice described a temporary exclusive license option for specific formulations and concepts. The extension calls it a temporary exclusive license. Neither notice confirms a commercial license.",
+      "rationale": "The partner can review human data before deciding whether to test its own additional compounds. Any broader rights remain under discussion.",
+      "competition": "Wegovy tablets set the benchmark. Lexaria would need to show consistent absorption and tolerability across production lots. The announcements give no patent coverage for specific formulations.",
+      "risk": "Five weeks of blood concentrations and safety observations cannot establish lasting weight loss. The partner’s own drug remains unnamed.",
+      "watch": "Lexaria expects full laboratory results in early 2027. Look for the number assessed in each arm, variation in exposure and withdrawals due to adverse events.",
+      "anatomy": {
+        "target": "Semaglutide activates the GLP-1 receptor in Lexaria’s pilot. The agreement’s target is undisclosed.",
+        "epitope": "The study compares oral absorption, so antibody epitopes play no role.",
+        "scaffold": "DehydraTECH is a formulation platform for oral delivery.",
+        "binder": "Semaglutide is the active drug in all three pilot arms.",
+        "format": "GLP-1-H26-7 compared a DehydraTECH tablet and capsule with Wegovy tablets under fasting conditions. Dosing is complete."
+      },
+      "tools": {
+        "rfd4": "RFD4 protein design offers little insight into oral absorption.",
+        "md": "Molecular dynamics cannot predict the spread of blood concentrations across participants on its own.",
+        "rosalind": "A Rosalind-style review could separate the partner’s evaluation from Lexaria’s human study."
+      },
+      "course_lens": {
+        "evidence_gate": "Does either formulation match exposure to oral Wegovy with fewer adverse events?",
+        "capital_question": "Who will pay for larger trials and manufacturing validation if the partner proceeds?",
+        "focus": "function"
+      },
+      "map": {
+        "modality": "Oral drug delivery platform",
+        "stage": "Preclinical evaluation under the agreement",
+        "asset": "DehydraTECH",
+        "targets": []
+      },
+      "economics": {
+        "initial": "No upfront or extension payment disclosed.",
+        "contingent": "No milestones disclosed for this extension.",
+        "royalties": "No royalty terms disclosed for this extension.",
+        "financing": "No separate financing or cost sharing disclosed.",
+        "rights": "Temporary exclusivity for the concepts and formulations under review. Territory undisclosed."
+      },
+      "references": [
+        [
+          "Lexaria · December 28 extension",
+          "https://lexariabioscience.com/2026/12/28/material-transfer-agreement-between-pharmaceutical-company-and-lexaria-is-extended-3/"
+        ],
+        [
+          "Lexaria · original scope in 2024",
+          "https://lexariabioscience.com/2024/09/03/lexaria-enters-a-material-transfer-agreement-for-dehydratech-research/"
+        ],
+        [
+          "Lexaria · prior expiry date",
+          "https://lexariabioscience.com/2026/04/29/material-transfer-agreement-between-pharmaceutical-company-and-lexaria-is-extended-2/"
+        ],
+        [
+          "Lexaria · three-arm study design",
+          "https://lexariabioscience.com/2026/11/19/lexarias-human-study-glp-1-h26-7-completes-dosing-as-scheduled/"
+        ],
+        [
+          "Lexaria · December 11 reporting timeline",
+          "https://lexariabioscience.com/2026/12/11/lexarias-human-study-glp-1-h26-7-update/"
+        ]
+      ]
+    },
+    {
+      "id": "psyence-psylabs-us-supply",
+      "parties": "Psyence BioMed / TIRC × PsyLabs",
+      "event_date": "2026-12-28",
+      "transaction_type": "bd",
+      "status": "Definitive agreement dated December 14",
+      "amount": "Up to about US$1.3M for first-candidate milestones",
+      "title": "What does a conditional US supply license buy?",
+      "terms": "On December 28, Psyence announced a December 14 agreement between its Texas subsidiary TIRC and PsyLabs, in which Psyence holds about 43%. TIRC gets exclusive US rights, including territories, across indications for ibogaine candidates and exclusive wholesale distribution. It must meet development or purchase thresholds and source US requirements from PsyLabs.",
+      "rationale": "TIRC can retain its drug intellectual property, clinical data and regulatory filings. PsyLabs keeps improvements to manufacturing and shares resale margins above an agreed threshold. The split matters if research customers place orders before a drug wins approval.",
+      "competition": "Volume discounts and most-favored-customer pricing may limit the cost of relying on one supplier. The release gives neither the price nor an independent benchmark. TIRC can exit on six months’ notice.",
+      "risk": "In a separate open-label observation of 14 people with opioid use disorder, seven had a corrected QT interval above 500 milliseconds after ibogaine exposure. That heart rhythm warning warrants scrutiny. This study cannot establish efficacy or quantify the risk of a future TIRC product.",
+      "watch": "Both parties to a US shipment need the applicable authorizations. Look for permitted customer orders, actual margins and independently reviewed safety data for a named drug.",
+      "anatomy": {
+        "target": "The agreement names ibogaine without tying a clinical benefit to a specific receptor.",
+        "epitope": "An antibody epitope does not apply to this small molecule.",
+        "scaffold": "Ibogaine is the chemical basis for the programs covered here.",
+        "binder": "The announcement reports no candidate-specific binding measurements.",
+        "format": "The rights cover drug development and wholesale supply. A finished drug formulation was not specified."
+      },
+      "tools": {
+        "rfd4": "RFD4 protein design has little relevance to this supply contract.",
+        "md": "Simulating a molecular interaction would not tell us the frequency of heart rhythm problems in patients.",
+        "rosalind": "A Rosalind-style review should distinguish a study of ibogaine from evidence for any later proprietary product."
+      },
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "Will licensed customers place repeat orders at prices that leave TIRC a margin?",
+        "capital_question": "Can wholesale revenue cover compliance costs and purchase commitments before clinical milestones come due?"
+      },
+      "map": {
+        "asset": "US ibogaine rights",
+        "modality": "Small molecule and supply",
+        "stage": "Definitive license, development stage unspecified",
+        "targets": []
+      },
+      "economics": {
+        "initial": "Upfront payment undisclosed.",
+        "contingent": "Up to about US$1.3M in development and regulatory milestones for the first candidate, less for related successors.",
+        "royalties": "Low single digits on net sales. An inflation-adjustable fee starts one year after first FDA approval and offsets that year’s royalties.",
+        "financing": "No new financing announced. Psyence holds about 43% of PsyLabs.",
+        "rights": "Conditional US exclusivity across indications, including territories. Limited exceptions for compassionate use and veterans’ programs."
+      },
+      "references": [
+        [
+          "Psyence · signed terms via GlobeNewswire",
+          "https://www.globenewswire.com/news-release/2026/12/28/3427657/0/en/psyence-biomed-signs-definitive-agreement-securing-u-s-ibogaine-license-supply-and-distribution-rights.html"
+        ],
+        [
+          "Addiction · 14-person safety observation, abstract",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&resultType=core&query=DOI%3A10.1111%2Fadd.15448"
+        ]
+      ]
+    },
+    {
+      "id": "nrx-defense-strengthen-triad",
+      "parties": "NRx Defense Systems × US government",
+      "event_date": "2026-12-28",
+      "transaction_type": "bd",
+      "status": "Three-year research agreement signed",
+      "amount": "Financial terms undisclosed",
+      "title": "Can one day of treatment improve depression outcomes in military care?",
+      "terms": "NRx Defense Systems signed a cooperative research and development agreement with the US government. Defense Health Agency institutions will provide scientific and medical oversight for STRENGTHEN-TRIAD. The study still needs ethics approval and a Defense Department human research review.",
+      "rationale": "Military hospitals could test whether a single day of robot-guided transcranial magnetic stimulation (TMS) plus oral NRX-101 improves depression more than usual military care. The agreement opens a path to testing the regimen in active-duty personnel. It carries no disclosed procurement commitment.",
+      "competition": "The separate SPARC-TMS trial aims to enroll 240 adults. It compares active TMS plus NRX-101 with active TMS plus placebo and sham TMS plus NRX-101. Those controls can help isolate each component. A comparison with usual care tests the whole regimen.",
+      "risk": "A lower depression score does not establish a faster return to duty. The military study’s primary endpoint and sample size remain unverified.",
+      "watch": "Look for the approved military protocol, its definition of usual care, follow-up duration and a measure of daily functioning.",
+      "anatomy": {
+        "target": "The hypothesis is that changing NMDA receptor signaling helps brain circuits respond to stimulation.",
+        "epitope": "The release describes receptor activity without mapping a binding site.",
+        "scaffold": "NRX-101 combines two small molecules at fixed doses.",
+        "binder": "D-cycloserine modulates NMDA receptors. Lurasidone blocks serotonin 5-HT2A and dopamine D2 receptors.",
+        "format": "The oral combination accompanies MRI-guided robotic magnetic stimulation."
+      },
+      "tools": {
+        "rfd4": "Protein design has little relevance to this drug and device comparison.",
+        "md": "A receptor simulation cannot establish the durability of symptom relief.",
+        "rosalind": "Separate studies of D-cycloserine alone as an add-on from trials of the fixed combination."
+      },
+      "course_lens": {
+        "focus": "function",
+        "evidence_gate": "Does a randomized advantage over usual care persist beyond the first day?",
+        "capital_question": "How many staff hours and equipment slots does each completed course require at a military site?"
+      },
+      "map": {
+        "asset": "STRENGTHEN-TRIAD",
+        "modality": "Oral NRX-101 plus robotic TMS",
+        "stage": "Military study awaiting review",
+        "targets": [
+          "NMDA receptor",
+          "5-HT2A",
+          "D2"
+        ]
+      },
+      "economics": {
+        "initial": "No upfront payment or cost split was disclosed.",
+        "contingent": "No milestone payments were disclosed for the three-year study.",
+        "royalties": "No royalty terms were announced.",
+        "financing": "The US$11.25M DARPA contract announced in October is separate. No new award amount was given here.",
+        "rights": "US military research collaboration. Commercial exclusivity and patent ownership terms undisclosed."
+      },
+      "references": [
+        [
+          "NRx · December 28 research agreement via GlobeNewswire",
+          "https://www.globenewswire.com/news-release/2026/12/28/3427655/0/en/nrx-pharmaceuticals-announces-cooperative-research-and-development-agreement-to-advance-rapid-depression-trial-for-active-duty-military.html"
+        ],
+        [
+          "SPARC-TMS · separate trial and comparators",
+          "https://clinicaltrials.gov/api/v2/studies/NCT07227103"
+        ]
+      ]
+    },
+    {
+      "id": "mira-wep-ketamir-2",
+      "parties": "MIRA Pharmaceuticals × WEP Clinical",
+      "event_date": "2026-12-28",
+      "transaction_type": "bd",
+      "status": "Clinical research organization engaged",
+      "amount": "Service fee undisclosed",
+      "title": "Can an oral drug ease pain that persists after chemotherapy?",
+      "terms": "MIRA hired WEP Clinical to support a phase 2a trial of Ketamir-2 for persistent, moderate to severe chemotherapy-induced peripheral neuropathy. MIRA aims to activate a New York site and enroll its first patient in the first half of 2027.",
+      "rationale": "MIRA is moving from safety testing in healthy adults to measuring pain relief in patients. The phase 1 registry records 57 people enrolled. MIRA reports that 56 completed the study. Neither figure counts patients who benefited.",
+      "competition": "Duloxetine reduced pain by an additional 0.73 points versus placebo at five weeks in a separate randomized study (95% CI 0.26 to 1.20). The planned trial has no duloxetine arm. MIRA expects US compound patent protection into 2044, but a patent cannot establish comparative benefit.",
+      "risk": "The crossover design lets each patient try both doses and placebo. Lingering effects from an earlier period could distort the next comparison.",
+      "watch": "MIRA plans about 24 evaluable adults. Compare changes in average weekly pain on the 0–10 scale across periods and check how many people complete all three.",
+      "anatomy": {
+        "target": "Reducing NMDA receptor activity could dampen pain signaling after nerve injury. Animal results establish a rationale for testing in people.",
+        "epitope": "Researchers report binding at the receptor’s phencyclidine site.",
+        "scaffold": "Ketamir-2 is a small molecule related to ketamine.",
+        "binder": "The compound antagonizes NMDA receptors with low affinity. Patient exposure and tolerability still matter.",
+        "format": "Patients would take 300 mg, 600 mg and placebo orally in separate periods."
+      },
+      "tools": {
+        "rfd4": "Designing new proteins would not resolve the dose choice for Ketamir-2.",
+        "md": "Simulations could explore binding but cannot predict pain relief or dissociation in patients.",
+        "rosalind": "Review pain diaries, treatment order and reasons for dropout together."
+      },
+      "course_lens": {
+        "focus": "function",
+        "evidence_gate": "Do more patients achieve at least 30% pain relief on the drug than on placebo without troublesome dissociation?",
+        "capital_question": "Can the site retain enough participants across three periods to compare both doses within individuals?"
+      },
+      "map": {
+        "asset": "Ketamir-2",
+        "modality": "Oral NMDA receptor antagonist",
+        "stage": "Phase 2a in preparation",
+        "targets": [
+          "NMDA receptor"
+        ]
+      },
+      "economics": {
+        "initial": "WEP’s service fee and payment schedule are undisclosed.",
+        "contingent": "The announcement gives no performance payment terms.",
+        "royalties": "No sales royalty was disclosed for WEP.",
+        "financing": "No capital raise was announced with the engagement.",
+        "rights": "WEP supports trial operations. No geographic drug license or commercial rights transfer was announced."
+      },
+      "references": [
+        [
+          "MIRA · December 28 CRO engagement via GlobeNewswire",
+          "https://www.globenewswire.com/news-release/2026/12/28/3427690/0/en/mira-pharmaceuticals-engages-wep-clinical-as-cro-to-advance-ketamir-2-into-phase-2a-proof-of-concept-study-for-neuropathic-pain.html"
+        ],
+        [
+          "Ketamir-2 · phase 1 registry, 57 enrolled",
+          "https://clinicaltrials.gov/api/v2/studies/NCT07791303"
+        ],
+        [
+          "Ketamir-2 · receptor binding and rodent study",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:40963677&resultType=core&format=json"
+        ],
+        [
+          "Smith et al. · duloxetine randomized trial",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:23549581&resultType=core&format=json"
+        ]
+      ]
+    }
+  ],
+  "context_snapshot": "2026-12-28-through-2026-12-29"
+}
