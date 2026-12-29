@@ -1,37 +1,63 @@
 {
   "date": "2026-12-29",
-  "start": "2026-12-28 09:11",
-  "cutoff": "2026-12-29 09:16",
-  "lead": "SGLang 修复了预填充与解码分离时可能卡住整个服务的发送时序问题。使用节点内 NVLink 显存池的部署应优先复测首 token 超时。",
+  "start": "2026-12-28 10:23",
+  "cutoff": "2026-12-29 12:05",
+  "lead": "In one GLM-5.4 test, spacing out prompt processing raised throughput by 72%. The developer did not report how long new requests waited. MiniMax M4 results show the trade-off. At higher load, SGLang served 60% more output tokens per GPU while the p90 wait for the first token more than doubled.",
   "communities": [
     {
       "project": "vLLM",
       "articles": [
         {
           "id": "pr-78458",
-          "status": "已合并 · 回退",
+          "status": "Merged · ROCm rollback",
           "sourceDate": "2026-12-28",
-          "title": "ROCm 回退显存预留调整，给权重更新留出空间",
-          "body": "回退 #73673，将可扩展 KV 的预留下限从 1 恢复至 2 GiB，非 Torch 预留从 0.5 恢复至 1 GiB。作者在 3 张 MI355X 上复现 RLHF 权重更新，基线 8cd4b9d1f3 通过 3/11 次，回退后通过 23/23 次。报告的 KV 容量从 282.56 降至 281.58 GiB。",
-          "implication": "在线更新权重的 ROCm 服务优先复测通信初始化、更新成功率和最大并发。这组结果只衡量稳定性，不能推算推理吞吐。",
+          "title": "A smaller KV cache gives ROCm room for weight updates",
+          "body": "vLLM restored the ROCm memory margin from 1 to 2 GiB and the reserve for allocations outside PyTorch from 0.5 to 1 GiB. A developer used three MI355X GPUs to send OPT-125M weights from one BF16 trainer to two FP8 serving workers. It succeeded in 23 of 23 trials after the rollback, up from 3 of 11 on commit 8cd4b9d1f3.",
+          "implication": "The developer adjusted reported free memory by 0.47 GiB to reproduce the CI environment. The KV cache shrank from 282.56 to 281.58 GiB. The test measured whether updates finished. It gives no throughput estimate.",
           "refs": [
             [
-              "PR #78458",
+              "vLLM #78458",
               "https://github.com/vllm-project/vllm/pull/78458"
+            ],
+            [
+              "Test configuration",
+              "https://github.com/vllm-project/vllm/blob/8cd4b9d1f3/examples/rl/rlhf_http_nccl.py"
+            ],
+            [
+              "OPT-125M",
+              "https://huggingface.co/facebook/opt-125m"
             ]
           ]
         },
         {
           "id": "pr-78488",
-          "status": "已合并 · 正式发版待核",
+          "status": "Merged · Prefix caching",
           "sourceDate": "2026-12-28",
-          "title": "Nemotron Shortcut 优先保留活跃对话的提示状态",
-          "body": "长回复期间，注意力 KV 仍在使用时配套状态可能已被淘汰，导致下一轮重新预填充。现在默认每 16 个调度步及正常完成时刷新活跃提示检查点的淘汰顺序。",
-          "implication": "复测长回复后的续写首 token 延迟，也检查闲置会话的缓存命中率是否下降。",
+          "title": "Why vLLM sometimes reread a prompt on the next turn",
+          "body": "A conversation could keep its attention cache throughout a long reply and still lose the matching prompt state needed for the next turn. vLLM’s Nemotron Shortcut code now moves active checkpoints to the back of the eviction queue every 16 scheduler steps by default and once more when the reply finishes.",
+          "implication": "Idle conversations may lose their checkpoints sooner. The developer held draft acceptance fixed and did not identify a public checkpoint revision. The test tells us little about the speed of any particular Nemotron release.",
           "refs": [
             [
-              "PR #78488",
+              "vLLM #78488",
               "https://github.com/vllm-project/vllm/pull/78488"
+            ],
+            [
+              "Merged change",
+              "https://github.com/vllm-project/vllm/commit/16772ee79699a0d8e3619cb4779eeb4ccdcd88dc"
+            ]
+          ]
+        },
+        {
+          "id": "pr-78596",
+          "status": "Merged · Split serving",
+          "sourceDate": "2026-12-29",
+          "title": "A partially cached prompt could stop the prefill worker",
+          "body": "When the cache ended partway through a block, vLLM sometimes discarded new expert-routing records before a later step needed them. In split prefill and decode, the worker could then exit. It now holds those records until it returns them to the request.",
+          "implication": "The developer reports that all 12 cases returned the same rows as a run without cache reuse. Retaining a partial block costs up to one extra buffer slot per active request.",
+          "refs": [
+            [
+              "vLLM #78596",
+              "https://github.com/vllm-project/vllm/pull/78596"
             ]
           ]
         }
@@ -41,18 +67,102 @@
       "project": "SGLang",
       "articles": [
         {
-          "id": "pr-62631",
-          "status": "已合并 · 正式发版待核",
+          "id": "pr-58321",
+          "status": "Merged · Developer benchmark",
           "sourceDate": "2026-12-29",
-          "title": "最后一次 KV 发送等待首 token 元数据写完",
-          "body": "设置 SGLANG_CUSTOM_MEM_POOL=INTRA_NODE_NVLINK 时，发送端此前只等页号复制完成，可能在请求标识写入前读取显存。解码端因而一直等待，最终占满槽位。补丁改为等待元数据写入后的事件，默认主机内存路径不变。",
-          "implication": "优先验证连续请求下的首 token 超时和槽位回收。作者在写入前额外插入 8 毫秒 GPU 工作，基线两次启动均卡住，补丁两次都通过。样本不足以估计生产故障率。",
+          "title": "Muse Spark gains 7.7% at 32 requests, but the result flips at 16",
+          "body": "On 16 GB300 GPUs across four nodes, SGLang overlapped computation with communication and combined the final expert outputs in one operation. At 32 concurrent requests, aggregate output rose from 7,338 to 7,901 tokens/s with seed 42. The test used Muse Spark Open 816B-A42B NVFP4, DFlash2, an FP8 KV cache, TP16 and EP16. Each request had 1,024 random input tokens and 1,024 output tokens.",
+          "implication": "At 16 requests, throughput fell 5.75% with seed 42 as the model accepted fewer draft tokens. With seeds 1, 2 and 3, the average change was a 3.72% gain. A companion patch was part of the comparison. GSM8K accuracy went from 97.57% to 97.50%.",
           "refs": [
             [
-              "PR #62631",
+              "SGLang #58321",
+              "https://github.com/sgl-project/sglang/pull/58321"
+            ],
+            [
+              "Meta NVFP4",
+              "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B-NVFP4"
+            ],
+            [
+              "DFlash2",
+              "https://huggingface.co/RadixArk/Muse-Spark-Open-DFlash2"
+            ],
+            [
+              "Companion change",
+              "https://github.com/sgl-project/sglang/pull/58318"
+            ]
+          ],
+          "chart": {
+            "label": "Aggregate output · 32 requests, seed 42",
+            "unit": "tok/s",
+            "rows": [
+              [
+                "Before",
+                7337.59
+              ],
+              [
+                "After",
+                7901.11
+              ]
+            ]
+          }
+        },
+        {
+          "id": "pr-62631",
+          "status": "Merged · Split serving",
+          "sourceDate": "2026-12-29",
+          "title": "A request ID could arrive too late for the first token",
+          "body": "When SGLang stored first-token metadata in the local NVLink memory pool, it could send the last KV block before writing the request ID. The decoder kept waiting, and stalled requests could fill every slot. The sender now waits for the metadata write to finish. The default host-memory path is unchanged.",
+          "implication": "The developer added 8 ms of GPU work before the write to expose the race in the Qwen3-8B test. Both baseline starts stalled. Both patched starts completed. Four starts under induced delay cannot establish a production failure rate.",
+          "refs": [
+            [
+              "SGLang #62631",
               "https://github.com/sgl-project/sglang/pull/62631"
+            ],
+            [
+              "Qwen3-8B",
+              "https://huggingface.co/Qwen/Qwen3-8B"
+            ],
+            [
+              "Transfer tests",
+              "https://github.com/sgl-project/sglang/actions/runs/52416185404"
             ]
           ]
+        },
+        {
+          "id": "pr-60361",
+          "status": "Merged · Developer benchmark",
+          "sourceDate": "2026-12-29",
+          "title": "GLM-5.3-Flash gains 4.2% in input throughput on Ascend",
+          "body": "An optional SGLang change folds shared experts into MegaMoE, removing a separate computation and addition. On two groups of eight Ascend 950 NPUs, the developer measured 34,089 input tokens/s against 32,729 with AllGather. The test used GLM-5.3-Flash W8A8 MXFP8 with 16 concurrent requests, each with 128K input tokens and one output token.",
+          "implication": "Both configurations used FlashKDA, so its contribution cannot be isolated. The single output token leaves sustained decoding untested. On a separate eight-NPU GSM8K run, the optimized configuration answered 1,277 of 1,319 questions correctly, three more than the baseline.",
+          "refs": [
+            [
+              "SGLang #60361",
+              "https://github.com/sgl-project/sglang/pull/60361"
+            ],
+            [
+              "GLM-5.3-Flash",
+              "https://huggingface.co/zai-org/GLM-5.3-Flash"
+            ],
+            [
+              "Z.ai release notes",
+              "https://docs.z.ai/release-notes/new-released"
+            ]
+          ],
+          "chart": {
+            "label": "Aggregate input · 128K prompt, concurrency 16",
+            "unit": "tok/s",
+            "rows": [
+              [
+                "AllGather",
+                32729
+              ],
+              [
+                "MegaMoE",
+                34089
+              ]
+            ]
+          }
         }
       ]
     },
@@ -61,72 +171,376 @@
       "articles": [
         {
           "id": "pr-12169",
-          "status": "未合并 · 作者自测",
+          "status": "Proposed · Developer benchmark",
           "sourceDate": "2026-12-29",
-          "title": "为从 SSD 读取的 MoE 专家权重增加可选内存缓存",
-          "body": "STRATA_FILE_CACHE_MIB 默认关闭。作者用 RX 7800 XT、Qwen4-35B-A3B UD Q4_K_XL 和 262K 上下文配置做四轮交叉测试。输入 6,356 token 时，设置 2,500 MiB 后预填充中位数从 587.5 升至 802.3 token/s，解码从 66.8 降至 66.2 token/s。",
-          "implication": "仅建议频繁回退到文件读取且有空闲内存的部署试验。短输入收益不稳定，卡数、输出长度、并发、构建和延迟门槛未完整核实，不推算服务成本。",
+          "title": "A RAM cache speeds up long prompts when experts spill to SSD",
+          "body": "An optional Strata cache keeps frequently read expert weights in RAM during prefill. In four alternating test rounds on a Windows PC with a Radeon RX 7800 XT, a 2,500 MiB cache raised median prefill speed 36.6%, from 587.5 to 802.3 tokens/s for a 6,356-token prompt. Decode slipped from 66.8 to 66.2 tokens/s.",
+          "implication": "The developer used Qwen4-35B-A3B UD Q4_K_XL with a 262K context setting. Both configurations used the same development build. The exact weight revision is missing. Short prompts showed mixed results, and the cache is off by default.",
           "refs": [
             [
-              "PR #12169",
+              "Strata #12169",
               "https://github.com/Niko1221/Strata/pull/12169"
+            ],
+            [
+              "Qwen base weights",
+              "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+            ],
+            [
+              "Unsloth UD-Q4_K_XL",
+              "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/tree/main/UD-Q4_K_XL"
+            ]
+          ],
+          "chart": {
+            "label": "Median prefill · 6,356-token prompt",
+            "unit": "tok/s",
+            "rows": [
+              [
+                "Off",
+                587.5
+              ],
+              [
+                "2,500 MiB",
+                802.3
+              ]
+            ]
+          }
+        },
+        {
+          "id": "pr-12193",
+          "status": "Proposed · Developer benchmark",
+          "sourceDate": "2026-12-29",
+          "title": "Faster text replies after a photo in a NemoChonk chat",
+          "body": "Strata switches off speculative decoding while processing an image. A saved conversation could leave it off for every later text reply. A proposed fix restores it for text. When the developer resumed a chat from host memory, the next reply averaged 168.5 tokens/s, up from 105.3. The first token took 101 ms, up from 98 ms.",
+          "implication": "The developer compared two runs per build on an RTX 4070 Ti and an RTX 2080 Ti with NemoChonk-Nano-95B-A7B-Preview GSQ-RCO-IQ3_S and DMTP-5. The 1,523-token prompt reused 1,501 tokens. All four 256-token replies matched. That small sample leaves other conversations untested.",
+          "refs": [
+            [
+              "Strata #12193",
+              "https://github.com/Niko1221/Strata/pull/12193"
+            ],
+            [
+              "Mistral preview",
+              "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
+            ],
+            [
+              "GGUF files",
+              "https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF"
+            ]
+          ],
+          "chart": {
+            "label": "Decode after a photo · restored chat",
+            "unit": "tok/s",
+            "rows": [
+              [
+                "464a7bde8",
+                105.3
+              ],
+              [
+                "59d236bad",
+                168.5
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "project": "Hugging Face",
+      "trending": {
+        "observedAt": "2026-12-29T11:57:46+08:00",
+        "models": [
+          "zai-org/GLM-5.4",
+          "TelegramMessenger/TinyASR",
+          "meta-models/Muse-Glimmer-1.5-30B",
+          "Qwen/Qwen4-35B-A3B",
+          "FermionResearch/Neutrino-2"
+        ]
+      },
+      "note": "GLM-5.4 held first place. Since December 28, TinyASR climbed from eighth to second, Muse Glimmer slipped from second to third, Qwen4 stayed fourth and Neutrino-2 rose from sixth to fifth. The chart tracks public interest.",
+      "articles": [
+        {
+          "id": "magi-2",
+          "status": "Weights released",
+          "sourceDate": "2026-12-28",
+          "title": "Sand.ai releases MAGI-2 weights for video with sound",
+          "body": "Sand.ai announced MAGI-2 on November 24 and posted the weights on December 28. The model entered the public top 100 at No. 17 in today’s snapshot. It generates video and stereo audio together. The released transformer has 482 billion parameters, about 27 billion active per token. The August preview had about 114 billion. Sand.ai says it tripled pretraining data to four trillion tokens and used reinforcement learning to refine detail.",
+          "implication": "The November system used an extra upscaling stage for 1080p. The downloadable version renders at 540p or 720p. The BF16 transformer alone takes about 965 GB. Sand.ai’s reference setup uses eight GPUs with about 240 GB each. The community license requires written permission for commercial use, including evaluation inside a for-profit company.",
+          "refs": [
+            [
+              "Weights and hardware",
+              "https://huggingface.co/sand-ai/MAGI-2"
+            ],
+            [
+              "December 28 upload",
+              "https://huggingface.co/sand-ai/MAGI-2/commit/43a3c128df8df62625dde2742306ce401c3cef34"
+            ],
+            [
+              "November launch and training",
+              "https://sand.ai/blog/magi-2/"
+            ],
+            [
+              "Community license",
+              "https://huggingface.co/sand-ai/MAGI-2/blob/main/LICENSE"
+            ]
+          ]
+        },
+        {
+          "id": "mobius-1-flash",
+          "status": "Weights released",
+          "sourceDate": "2026-12-28",
+          "title": "MOBIUS-1 Flash reads a document once for many decisions",
+          "body": "Semantic Router Labs released MOBIUS-1 Flash on December 28. The model, labeled 9B in the evaluation, can read a PDF once, extract fields and point to the passages that support an answer. It runs the same 12 middle layers twice, giving a 32-layer network 44 processing steps. It entered the public top 100 at No. 71.",
+          "implication": "On Decision Bench, the team reports 997 correct answers out of 1,071 in BF16, compared with 1,019 for the larger MOBIUS-1. The Flash result fell to 988 in INT4. The team ran those tests itself. The Apache 2.0 weights are available on Hugging Face. The card gives no detailed training recipe.",
+          "refs": [
+            [
+              "Flash model card",
+              "https://huggingface.co/vllm-sr/mobius-1-flash"
+            ],
+            [
+              "Release commit",
+              "https://huggingface.co/vllm-sr/mobius-1-flash/commit/4b60ab29d4ad62381f4af3deffca7c731031cc88"
+            ],
+            [
+              "Evaluation by precision",
+              "https://huggingface.co/vllm-sr/mobius-1-flash/blob/main/EVALUATION.md"
+            ],
+            [
+              "MOBIUS-1",
+              "https://huggingface.co/vllm-sr/mobius-1"
+            ]
+          ],
+          "chart": {
+            "label": "Decision Bench · Flash accuracy by precision",
+            "unit": "%",
+            "rows": [
+              [
+                "BF16",
+                93.1
+              ],
+              [
+                "FP8",
+                92.8
+              ],
+              [
+                "INT4",
+                92.3
+              ]
+            ]
+          }
+        },
+        {
+          "id": "c-radio-v5",
+          "status": "Weights released",
+          "sourceDate": "2026-12-28",
+          "title": "NVIDIA fits four vision tasks into a smaller encoder",
+          "body": "NVIDIA distilled four vision models into C-RADIOv5-H, then trained C-RADIOv5-B from it. The backbone shrank from 652 million to 86 million parameters. The smaller model can help classify a photo, caption it, outline objects and estimate relative depth. Its last training stage included handwritten, curved and printed text.",
+          "implication": "On 50,000 ImageNet validation images, NVIDIA reports that nearest-neighbor accuracy rose from 81.64% for C-RADIOv3-B to 85.12% for v5-B. This compares the two B models. The weights use the NVIDIA Open Model License. Estimating depth still requires a separate prediction head.",
+          "refs": [
+            [
+              "C-RADIOv5-B and test protocol",
+              "https://huggingface.co/nvidia/C-RADIOv5-B"
+            ],
+            [
+              "C-RADIOv5-H",
+              "https://huggingface.co/nvidia/C-RADIOv5-H"
+            ],
+            [
+              "NVIDIA RADIO",
+              "https://github.com/NVlabs/RADIO"
+            ]
+          ],
+          "chart": {
+            "label": "ImageNet-1K · top-1 accuracy, 20 neighbors",
+            "unit": "%",
+            "rows": [
+              [
+                "v3-B",
+                81.64
+              ],
+              [
+                "v5-B",
+                85.12
+              ]
+            ]
+          }
+        },
+        {
+          "id": "dt-ocr-1",
+          "status": "Public weights",
+          "sourceDate": "2026-12-28",
+          "title": "DT-OCR-1.0 reads tables, formulas and printed text",
+          "body": "Ant Digital Technologies opened the weights and code on December 28, a week after the date in its release log. The team fine-tuned a 0.8B model from Qwen3.5 to recognize content inside a cropped region. Full pages need a separate layout detector to find those regions and put them in reading order.",
+          "implication": "The team reports 97.83 on OmniDocBench v1.6 and 94.07 on Real5-OmniDocBench. Most competing scores on the latter came from another report. The Apache 2.0 release works with Transformers or vLLM. It can split numbers and does not join tables across page breaks.",
+          "refs": [
+            [
+              "Model card and scores",
+              "https://huggingface.co/inclusionAI/DT-OCR-1.0"
+            ],
+            [
+              "Release history",
+              "https://github.com/ant-research/DT-OCR"
+            ],
+            [
+              "Weights commit",
+              "https://huggingface.co/inclusionAI/DT-OCR-1.0/commit/cee6d9c16fba1ee81d8701832f0c7605fcf469ef"
+            ]
+          ]
+        },
+        {
+          "id": "tinyasr-store",
+          "status": "License update",
+          "sourceDate": "2026-12-29",
+          "title": "TinyASR adds an exception for app stores",
+          "body": "TinyASR rose to second on the chart. Separately, Telegram updated its distribution terms. Its original December 17 release includes streaming speech recognition across 75 languages and script variants. A second pass can revise a finished recording. The team trained primarily on YODAS v3 and published both INT4 models and full-precision checkpoints.",
+          "implication": "The December 29 exception lets developers distribute TinyASR and its model files through stores whose rules conflict with the GPL. Developers still have to supply the corresponding source and license text and cannot impose extra restrictions of their own. The weights stayed the same.",
+          "refs": [
+            [
+              "Model card",
+              "https://huggingface.co/TelegramMessenger/TinyASR"
+            ],
+            [
+              "App store exception",
+              "https://huggingface.co/TelegramMessenger/TinyASR/blob/main/LICENSE-EXCEPTION.md"
+            ],
+            [
+              "License change",
+              "https://huggingface.co/TelegramMessenger/TinyASR/commit/f17c83f53337c979cf07c4d7417494b3e7fbfb67"
+            ],
+            [
+              "Original files",
+              "https://huggingface.co/TelegramMessenger/TinyASR/commit/444b8ff30da9237f4b0e9532bf483d158dde40cb"
+            ]
+          ]
+        },
+        {
+          "id": "pr-52461",
+          "status": "Merged · Model export",
+          "sourceDate": "2026-12-28",
+          "title": "Why an FP32 export could give different answers on a CPU",
+          "body": "Transformers could drop the recorded FP32 preference when OpenVINO selected a device automatically. On CPUs with AMX, the model could run in BF16 instead. The exporter now passes the setting to each available device.",
+          "implication": "The developer reported 17 failures before the fix and 268 passing tests afterward on a Xeon 8568Y+. These tests check numerical behavior during export and execution. They provide no evidence of a speedup.",
+          "refs": [
+            [
+              "Transformers #52461",
+              "https://github.com/huggingface/transformers/pull/52461"
             ]
           ]
         }
       ]
     },
     {
-      "project": "Hugging Face",
-      "articles": [
-        {
-          "id": "pr-52461",
-          "status": "已合并 · 正式发版待核",
-          "sourceDate": "2026-12-28",
-          "title": "Transformers 修复 OpenVINO AUTO 丢失精度提示",
-          "body": "AUTO 设备未列出推理精度提示，导出时记录的 FP32 要求可能被过滤，导致 AMX CPU 实际运行 BF16。补丁按设备传递配置。作者在 Xeon 8568Y+ 上报告修复前 17 项失败，修复后相关 268 项测试全部通过。",
-          "implication": "依赖 FP32 复现或数值验收的服务应核对运行时精度及输出误差，再重新测量延迟。",
-          "refs": [
-            [
-              "PR #52461",
-              "https://github.com/huggingface/transformers/pull/52461"
-            ]
-          ]
-        }
-      ],
-      "note": "部分热门模型的提交历史无法读取，权重与许可变更未全量核实。"
-    },
-    {
       "project": "InferenceX",
       "articles": [
         {
-          "id": "pr-6048",
-          "status": "已合并 · 启动器测试通过",
+          "id": "minimax-m4-agentx-preview",
           "sourceDate": "2026-12-28",
-          "title": "视频基准修复测试结束后结果打包失败",
-          "body": "运行 52307667518 的 2 卡和 4 卡 H100、8 卡 A100 任务在生成结果包时缺少 PyYAML。修复后用启动器的 Python 读取工作负载配置，结果校验仍沿用原环境。",
-          "implication": "启动器测试已通过，仍待真实视频任务验证。排查缺失结果时应先检查打包日志，不能据此认定推理失败。",
+          "status": "Official preview",
+          "title": "MiniMax M4 serves more sessions at the cost of a longer wait",
+          "body": "On December 28, InferenceX published two MiniMax M4 previews for the AgentX workload on GB300 NVL72 in FP4. In RadixArk’s SGLang run, increasing concurrency from 960 to 2,432 sessions raised output from 808 to 1,291 tokens/s per GPU. At the 90th percentile, the wait for the first token rose from 4.52 to 11.29 seconds and the gap between tokens grew from 6.55 to 10.14 ms.",
+          "implication": "Inferact’s Dynamo-vLLM run showed an unusual drop from 842 to 676 output tokens/s per GPU as sessions rose from 936 to 960. The p90 first-token wait fell from 7.00 to 5.25 seconds. SemiAnalysis verified the vLLM files on December 22 and SGLang files on December 26. Test times and GPU counts are undisclosed. Different speculative decoding settings prevent a direct engine comparison.",
           "refs": [
             [
-              "PR #6048",
-              "https://github.com/SemiAnalysisAI/InferenceX/pull/6048"
+              "SGLang preview",
+              "https://inferencex.semianalysis.com/news/2026-12-28-minimax-m4-gb300-official-preview-sglang"
             ],
             [
-              "失败运行",
-              "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/52307667518"
+              "vLLM preview",
+              "https://inferencex.semianalysis.com/news/2026-12-28-minimax-m4-gb300-official-preview-vllm"
+            ],
+            [
+              "AgentX data",
+              "https://inferencex.semianalysis.com/api/v1/benchmarks?model=MiniMax-M4&date=2026-12-28&exact=true"
+            ],
+            [
+              "Verification dates",
+              "https://inferencex.semianalysis.com/api/v1/workflow-info?date=2026-12-28"
+            ],
+            [
+              "Preview caveats",
+              "https://inferencex.semianalysis.com/infx/inference/minimax-m4?g_engine=sglang"
+            ],
+            [
+              "MiniMax M4",
+              "https://www.minimax.io/blog/m4"
             ]
           ]
         },
         {
-          "id": "pr-6049",
-          "status": "未合并 · 测试方案",
-          "sourceDate": "2026-12-28",
-          "title": "DeepSeek-V4.1-Flash 的 B300 测试方案拟从 8 点扩至 11 点",
-          "body": "SGLang FP4 聚合部署提案覆盖 TP4、TP2 和 DEP4，拟统一开启推测解码的分块验证。作者早期 TP4 并发 8 至 32 的本地数据未启用此选项。",
-          "implication": "等待统一设置下的 CI 重跑。旧数据与新方案不能直接拼成一条吞吐和延迟曲线，暂不调整成本判断。",
+          "id": "pr-6055",
+          "sourceDate": "2026-12-29",
+          "status": "Proposed · developer test",
+          "title": "Spacing out prompt work lifted GLM-5.4 throughput by 72% in one test",
+          "body": "On eight MI355X GPUs, SGLang often paused all replies to process a 2,048-token prompt chunk. Limiting that work to once every eight decode rounds raised combined input and output throughput from 9,023 to 15,556 tokens/s per GPU. The developer ran each setting for 20 minutes with 64 concurrent AgentX sessions, GLM-5.4 MXFP8 at cd20088d, FP8 KV and multi-token prediction.",
+          "implication": "New prompts may wait longer. The Dec 29 proposal gives no first-token latency or test date for that pair. A related test reached 16,116 tokens/s/GPU with a host cache of 120 GB per rank. Two communication settings also changed, so the extra 3.6% cannot be credited to the cache alone. Both changes await independent runs.",
           "refs": [
             [
-              "PR #6049",
+              "Scheduling test",
+              "https://github.com/SemiAnalysisAI/InferenceX/pull/6055"
+            ],
+            [
+              "Host memory test",
+              "https://github.com/SemiAnalysisAI/InferenceX/pull/6056"
+            ],
+            [
+              "Baseline settings",
+              "https://github.com/SemiAnalysisAI/InferenceX/pull/5982"
+            ],
+            [
+              "GLM-5.4 weights",
+              "https://huggingface.co/zai-org/GLM-5.4"
+            ]
+          ],
+          "chart": {
+            "label": "GLM-5.4 · input plus output per GPU, 64 sessions",
+            "unit": "tok/s",
+            "rows": [
+              [
+                "Baseline",
+                9023
+              ],
+              [
+                "Spaced",
+                15556
+              ]
+            ]
+          }
+        },
+        {
+          "id": "pr-6049",
+          "sourceDate": "2026-12-28",
+          "status": "Proposed",
+          "title": "A B300 test plan changes how SGLang checks draft tokens",
+          "body": "A proposed DeepSeek-V4.1-Flash FP4 sweep expands the combined prefill and decode test from eight configurations to eleven. All would verify draft tokens in blocks. The author’s earlier four-way tensor-parallel tests at 8 to 32 concurrent sessions ran without that option.",
+          "implication": "The developer has yet to repeat the sweep with a consistent setting. InferenceX identifies the model as DeepSeek-V4.1-Flash. The proposal does not establish that the December 14 revision was used.",
+          "refs": [
+            [
+              "Proposal and test conditions",
               "https://github.com/SemiAnalysisAI/InferenceX/pull/6049"
+            ],
+            [
+              "Original weights",
+              "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash"
+            ],
+            [
+              "Dec 14 update",
+              "https://api-docs.deepseek.com/news/news261214/"
+            ]
+          ]
+        },
+        {
+          "id": "pr-6048",
+          "sourceDate": "2026-12-28",
+          "status": "Merged · launcher tests passed",
+          "title": "A missing Python package hid completed video benchmarks",
+          "body": "Jobs on two and four H100s and eight A100s finished measuring video generation, then failed to package the results. The launcher now reads the workload file in the Python environment that includes PyYAML. Validation still runs separately.",
+          "implication": "A missing bundle can mean the reporting step failed. The fix passed the launcher tests. The pull request gives no rerun of the affected jobs or evidence of faster inference.",
+          "refs": [
+            [
+              "Launcher fix",
+              "https://github.com/SemiAnalysisAI/InferenceX/pull/6048"
+            ],
+            [
+              "Failed run",
+              "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/52307667518"
             ]
           ]
         }
