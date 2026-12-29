@@ -1,0 +1,314 @@
+{
+  "date": "2026-12-29",
+  "start": "2026-12-28 10:37",
+  "cutoff": "2026-12-29 12:20",
+  "lead": "A Ray Train job finished one report short. In PyTorch, a shared layer ran once instead of twice, changing all six parameter gradients in a small network. And in verl, the order in which two replies arrived changed the next training batch.",
+  "communities": [
+    {
+      "project": "Ray",
+      "articles": [
+        {
+          "id": "ray-69451-reports",
+          "sourceDate": "2026-12-28",
+          "status": "Revised proposal · Ray Train",
+          "title": "A training run finished with one report missing",
+          "body": "A reviewer briefly blocked replies from a Ray Train worker. The job finished, but rank 1 delivered only 29 of 30 reports in each of three runs. The worker had removed a report from its queue before the controller received it. A retry could pick up the next report and leave the workers reporting different steps.",
+          "implication": "The revised patch keeps each report until the controller confirms its sequence number. In three repeat runs, both workers delivered all 30 reports. The test covered lost replies while the workers stayed alive. Restarting a worker from a checkpoint is a separate recovery path.",
+          "refs": [
+            [
+              "Ray #69451",
+              "https://github.com/ray-project/ray/pull/69451"
+            ],
+            [
+              "First three runs",
+              "https://github.com/ray-project/ray/pull/69451#pullrequestreview-6528377983"
+            ],
+            [
+              "Repeat runs",
+              "https://github.com/ray-project/ray/pull/69451#issuecomment-8146295080"
+            ],
+            [
+              "Worker logic",
+              "https://github.com/ray-project/ray/blob/2bcf381d4882b72ad77c2e3fb0b376869a684055/python/ray/train/v2/_internal/execution/worker_group/worker.py#L244-L263"
+            ],
+            [
+              "Retry test",
+              "https://github.com/ray-project/ray/blob/2bcf381d4882b72ad77c2e3fb0b376869a684055/python/ray/train/v2/tests/test_worker_group_poll_status.py#L327-L369"
+            ]
+          ],
+          "chart": {
+            "label": "Rank 1 · Reports received out of 30 in each run",
+            "unit": "reports",
+            "rows": [
+              [
+                "First patch",
+                29
+              ],
+              [
+                "Revision",
+                30
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ray-69335",
+          "sourceDate": "2026-12-29",
+          "status": "Merged into master · Ray Data",
+          "title": "What survives when a data worker runs out of memory?",
+          "body": "A single worker killed by Ray’s memory monitor could stop an entire training input pipeline. With the actor-only backend and Ray Data lineage reconstruction enabled, Ray now retries the affected task twice by default. A third consecutive kill stops the pipeline.",
+          "implication": "A regression test uses two workers to process 200 rows. The test injects one memory failure and checks that each row appears exactly once. Each task on the worker counts the failure toward its own retry limit, even if another task used up the memory. Errors raised inside the preprocessing function follow the usual error policy.",
+          "refs": [
+            [
+              "Ray #69335",
+              "https://github.com/ray-project/ray/pull/69335"
+            ],
+            [
+              "Retry limit",
+              "https://github.com/ray-project/ray/blob/908ea72f3fb0ea4bb1c9156b21dc3c57452c15b5/python/ray/data/context.py#L566-L569"
+            ],
+            [
+              "Failure counter",
+              "https://github.com/ray-project/ray/blob/908ea72f3fb0ea4bb1c9156b21dc3c57452c15b5/python/ray/data/_internal/execution/streaming_executor_state.py#L1055-L1076"
+            ],
+            [
+              "Input rows",
+              "https://github.com/ray-project/ray/blob/908ea72f3fb0ea4bb1c9156b21dc3c57452c15b5/python/ray/data/tests/actor_only/test_actor_only_lineage_recovery.py#L21-L52"
+            ],
+            [
+              "Injected failures",
+              "https://github.com/ray-project/ray/blob/908ea72f3fb0ea4bb1c9156b21dc3c57452c15b5/python/ray/data/tests/actor_only/test_actor_only_lineage_recovery.py#L106-L153"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "PyTorch",
+      "articles": [
+        {
+          "id": "pytorch-211571",
+          "sourceDate": "2026-12-29",
+          "status": "Open draft · Activation checkpointing",
+          "title": "Why checkpointing skipped the second call to a shared layer",
+          "body": "A developer used the same ReLU layer twice, with a linear layer between the calls. On PyTorch 2.16.0 and the December 28 CPU nightly, checkpoint_sequential called it only once. The output changed, and all six parameter gradients differed. The helper takes its list of layers from children(), which lists a shared module only once.",
+          "implication": "Passing list(model) preserved both calls in the developer’s test. The draft would make that change inside PyTorch. The author tested the patch on a CPU with PyTorch 2.14.0. If your model reuses layers, compare outputs and gradients on the same batch with checkpointing on and off.",
+          "refs": [
+            [
+              "PyTorch #211571",
+              "https://github.com/pytorch/pytorch/pull/211571"
+            ],
+            [
+              "CPU reproduction",
+              "https://github.com/pytorch/pytorch/issues/211469"
+            ],
+            [
+              "Proposed change",
+              "https://github.com/pytorch/pytorch/blob/782218ccb5dde4fddc676d13ee43d3bb6648f846/torch/utils/checkpoint.py#L785-L799"
+            ],
+            [
+              "Repeated layers",
+              "https://github.com/pytorch/pytorch/blob/782218ccb5dde4fddc676d13ee43d3bb6648f846/test/test_utils.py#L260-L296"
+            ]
+          ]
+        },
+        {
+          "id": "pytorch-211629",
+          "sourceDate": "2026-12-29",
+          "status": "Open proposal · FSDP checkpoints",
+          "title": "A failed export can leave FSDP set to save the full model",
+          "body": "In a PyTorch 2.15.0 report, a test of Fully Sharded Data Parallel (FSDP) started in sharded mode, switched temporarily to a full state dictionary and deliberately raised an exception. The code that should have restored the old settings never ran. A later save in the same process could gather the full weights again.",
+          "implication": "The proposal restores the previous settings on both success and failure. Its CPU tests inspect the internal state and use a mock to check the public API. They stop short of writing a distributed checkpoint. After a failed export, check the save format before retrying.",
+          "refs": [
+            [
+              "PyTorch #211629",
+              "https://github.com/pytorch/pytorch/pull/211629"
+            ],
+            [
+              "2.15.0 example",
+              "https://github.com/pytorch/pytorch/issues/211547"
+            ],
+            [
+              "Internal settings",
+              "https://github.com/pytorch/pytorch/blob/ddc5d4181cc0179178346e9ec6e236bbefd054f0/torch/distributed/fsdp/_state_dict_utils.py#L683-L693"
+            ],
+            [
+              "Public API",
+              "https://github.com/pytorch/pytorch/blob/ddc5d4181cc0179178346e9ec6e236bbefd054f0/torch/distributed/fsdp/fully_sharded_data_parallel.py#L829-L843"
+            ],
+            [
+              "CPU checks",
+              "https://github.com/pytorch/pytorch/blob/ddc5d4181cc0179178346e9ec6e236bbefd054f0/test/distributed/fsdp/test_fsdp_state_dict.py#L1381-L1442"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "Megatron Core",
+      "articles": [
+        {
+          "id": "megatron-9920",
+          "sourceDate": "2026-12-28",
+          "status": "On main · Megatron FSDP v2",
+          "title": "How three scalars and a bias broke a matrix multiply",
+          "body": "Three scalar gains and a 24-element bias put a weight matrix 27 elements into an FP32 buffer. That misaligned address caused a matrix multiplication to fail on the first backward pass of a scaled-down DeepSeek-V4 model. Megatron now starts each tensor on a 64-element boundary in the unpadded layout. It can leave gaps between tensors while keeping matrix rows intact across shards.",
+          "implication": "The author reports an eight-GPU run with MXFP8 and the Muon optimizer. The first gradient norm was close to the reference value (7.232 versus 7.233). A separate layout test models four workers and omits the bias. Its three scalars start at offsets 0, 64 and 128, so the matrix starts at 192.",
+          "refs": [
+            [
+              "Megatron-LM #9920",
+              "https://github.com/NVIDIA/Megatron-LM/pull/9920"
+            ],
+            [
+              "Layout logic",
+              "https://github.com/NVIDIA/Megatron-LM/blob/c0c649b0e3dd66bb57ce75c4f6336a4b200313ff/megatron/core/distributed/fsdp/src/megatron_fsdp/experimental/layout_builder.py#L177-L228"
+            ],
+            [
+              "Four-rank layout test",
+              "https://github.com/NVIDIA/Megatron-LM/blob/c0c649b0e3dd66bb57ce75c4f6336a4b200313ff/tests/unit_tests/distributed/mfsdp_v2/test_layout.py#L66-L72"
+            ],
+            [
+              "Related layout fix",
+              "https://github.com/NVIDIA/Megatron-LM/pull/10958"
+            ]
+          ]
+        },
+        {
+          "id": "megatron-10934",
+          "sourceDate": "2026-12-28",
+          "status": "Merged into dev · Checkpoints",
+          "title": "Saving Adam’s state one shard at a time",
+          "body": "Keeping Adam’s running averages in FP16 saves memory during training. A checkpoint could still exhaust host RAM if Megatron converted every average to FP32 before writing the first shard. The dev branch now converts each shard as the writer requests it. The synchronous torch.save path releases each temporary tensor after writing it.",
+          "implication": "A regression test tracks 32 temporary FP32 tensors of 4 MiB each. It allows at most five to be live at once with one writer thread and two with two threads. It then checks every restored value for exact equality. These limits apply to the test tensors. They don’t measure total host memory or asynchronous saves.",
+          "refs": [
+            [
+              "Megatron-LM #10934",
+              "https://github.com/NVIDIA/Megatron-LM/pull/10934"
+            ],
+            [
+              "Shard conversion",
+              "https://github.com/NVIDIA/Megatron-LM/blob/0ceb80066ddc47325ded565129f9af309e02e272/megatron/core/dist_checkpointing/strategies/torch.py#L546-L560"
+            ],
+            [
+              "Writer loop",
+              "https://github.com/NVIDIA/Megatron-LM/blob/0ceb80066ddc47325ded565129f9af309e02e272/megatron/core/dist_checkpointing/strategies/torch.py#L1049-L1057"
+            ],
+            [
+              "Lifetime and reload test",
+              "https://github.com/NVIDIA/Megatron-LM/blob/0ceb80066ddc47325ded565129f9af309e02e272/tests/unit_tests/dist_checkpointing/test_optimizer.py#L1449-L1511"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "verl",
+      "articles": [
+        {
+          "id": "verl-9573",
+          "sourceDate": "2026-12-28",
+          "status": "Merged into main · DAPO sampling",
+          "title": "How a faster reply changed the next training batch",
+          "body": "In a two-step DAPO test, the trainer kept prompts B and D because each produced answers with different rewards. The answers to A all tied, as did the answers to C. When C finished before D, the sampler could ask for a replacement too soon and use up prompt E. The next step then began with F and G.",
+          "implication": "In synchronous V1 training with full_determinism enabled, verl now waits for the whole round before requesting replacements. In the contributor’s synthetic CPU test, the next batch began with E and F regardless of which reply arrived first. Asynchronous sampling keeps its existing behavior.",
+          "refs": [
+            [
+              "verl #9573",
+              "https://github.com/verl-project/verl/pull/9573"
+            ],
+            [
+              "Two-step test",
+              "https://github.com/verl-project/verl/blob/414dbe46c2368fe39a4a17266e327047e10067bd/tests/trainer/ppo/v1/test_streaming_dataloader_sampling_on_cpu.py#L1154-L1191"
+            ],
+            [
+              "Refill rule",
+              "https://github.com/verl-project/verl/blob/414dbe46c2368fe39a4a17266e327047e10067bd/verl/trainer/ppo/v1/streaming_dataloader.py#L391-L401"
+            ],
+            [
+              "CPU comparison",
+              "https://github.com/verl-project/verl/pull/9573#issuecomment-8140857654"
+            ]
+          ]
+        },
+        {
+          "id": "verl-9560",
+          "sourceDate": "2026-12-28",
+          "status": "Merged into main · Weight sync",
+          "title": "When can the trainer reuse a transfer buffer?",
+          "body": "With sharded_p2p, the vLLM worker that generates responses can now receive updated policy weights directly. The trainer needs to know when it can safely overwrite each buffer. The worker copies the data and waits for device operations to finish before sending an acknowledgement.",
+          "implication": "A CPU test sends a 1,280-byte tensor through two reusable 512-byte buffers and checks every value after reassembly. When the test forces the receiver to fail, it checks that no acknowledgement goes out. The test leaves GPU transfer speed open. Deployments that separate prefill and decoding still use an intermediary.",
+          "refs": [
+            [
+              "verl #9560",
+              "https://github.com/verl-project/verl/pull/9560"
+            ],
+            [
+              "Receiver",
+              "https://github.com/verl-project/verl/blob/1d6b2e14d244df007ef1820aa8937ba7efea0943/verl/checkpoint_engine/sharded_p2p_checkpoint_engine.py#L1353-L1377"
+            ],
+            [
+              "CPU loopback test",
+              "https://github.com/verl-project/verl/blob/1d6b2e14d244df007ef1820aa8937ba7efea0943/tests/checkpoint_engine/test_direct_sharded_p2p_on_cpu.py#L822-L915"
+            ],
+            [
+              "Deployment modes",
+              "https://github.com/verl-project/verl/blob/1d6b2e14d244df007ef1820aa8937ba7efea0943/verl/checkpoint_engine/README.md#L86-L114"
+            ]
+          ]
+        },
+        {
+          "id": "verl-9589",
+          "sourceDate": "2026-12-28",
+          "status": "Open proposal · PPO rewards",
+          "title": "When a penalty turns into a reward",
+          "body": "A KL penalty discourages the policy from drifting too far from a reference model. In a synthetic CPU example, the adaptive controller starts with a coefficient of 0.001. With a measured KL of zero and a target of 0.1, the controller clips the relative error to −0.2. For 4,096 responses and a horizon of 512, the multiplier is 1 − 0.2 × 8. That takes the coefficient to −0.0006. On the next batch, a positive divergence would add to the reward.",
+          "implication": "The proposal caps each adjustment at 20%, leaving the coefficient at 0.0008 in this example. The default fixed controller is unaffected. The author checked the arithmetic and added four regression cases. Whether the cap improves policy stability over a training run remains open.",
+          "refs": [
+            [
+              "verl #9589",
+              "https://github.com/verl-project/verl/pull/9589"
+            ],
+            [
+              "CPU example",
+              "https://github.com/verl-project/verl/issues/9588"
+            ],
+            [
+              "Reward calculation",
+              "https://github.com/verl-project/verl/blob/8cbf2fe24c5eaf359170a88ca4c6ef715411b9d3/verl/trainer/ppo/trainer_utils.py#L61-L82"
+            ],
+            [
+              "Proposed cap",
+              "https://github.com/verl-project/verl/blob/a23a7e02e45a9552beeda9b5c85dd0728546e71e/verl/trainer/ppo/core_algos.py#L191-L210"
+            ],
+            [
+              "Four cases",
+              "https://github.com/verl-project/verl/blob/a23a7e02e45a9552beeda9b5c85dd0728546e71e/tests/trainer/ppo/test_core_algos_on_cpu.py#L385-L413"
+            ]
+          ]
+        },
+        {
+          "id": "verl-9614",
+          "sourceDate": "2026-12-29",
+          "status": "Open proposal · Rollout correction",
+          "title": "Why two tiny weights escaped normalization",
+          "body": "Importance weights adjust how strongly each sampled answer influences the policy update. Even with normalization enabled, verl skipped rescaling a batch if its mean weight fell to 10⁻⁸ or below. In a test with two 2,048-token answers, both weights fell below that threshold. The proposed fix divides both by their mean, giving 1.462 and 0.538. The new average is one.",
+          "implication": "Rescaling preserves each answer’s share of the total. In one CPU test with 1,024 sequences, a single sequence still carried 74.45% of the weight. Check for outliers even when the average looks right. The test used FP32 and leaves FP16 underflow unresolved.",
+          "refs": [
+            [
+              "verl #9614",
+              "https://github.com/verl-project/verl/pull/9614"
+            ],
+            [
+              "Normalization",
+              "https://github.com/verl-project/verl/blob/9d073a8894d293bd7858a2eef11740531d1bcaec/verl/trainer/ppo/rollout_corr_helper.py#L650-L670"
+            ],
+            [
+              "Padding test",
+              "https://github.com/verl-project/verl/blob/9d073a8894d293bd7858a2eef11740531d1bcaec/tests/trainer/ppo/test_rollout_corr_empty_rows_on_cpu.py#L280-L297"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
