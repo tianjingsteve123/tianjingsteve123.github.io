@@ -1,0 +1,136 @@
+{
+  "date": "2026-12-29",
+  "start": "2026-12-28 09:11",
+  "cutoff": "2026-12-29 09:16",
+  "lead": "SGLang 修复了预填充与解码分离时可能卡住整个服务的发送时序问题。使用节点内 NVLink 显存池的部署应优先复测首 token 超时。",
+  "communities": [
+    {
+      "project": "vLLM",
+      "articles": [
+        {
+          "id": "pr-78458",
+          "status": "已合并 · 回退",
+          "sourceDate": "2026-12-28",
+          "title": "ROCm 回退显存预留调整，给权重更新留出空间",
+          "body": "回退 #73673，将可扩展 KV 的预留下限从 1 恢复至 2 GiB，非 Torch 预留从 0.5 恢复至 1 GiB。作者在 3 张 MI355X 上复现 RLHF 权重更新，基线 8cd4b9d1f3 通过 3/11 次，回退后通过 23/23 次。报告的 KV 容量从 282.56 降至 281.58 GiB。",
+          "implication": "在线更新权重的 ROCm 服务优先复测通信初始化、更新成功率和最大并发。这组结果只衡量稳定性，不能推算推理吞吐。",
+          "refs": [
+            [
+              "PR #78458",
+              "https://github.com/vllm-project/vllm/pull/78458"
+            ]
+          ]
+        },
+        {
+          "id": "pr-78488",
+          "status": "已合并 · 正式发版待核",
+          "sourceDate": "2026-12-28",
+          "title": "Nemotron Shortcut 优先保留活跃对话的提示状态",
+          "body": "长回复期间，注意力 KV 仍在使用时配套状态可能已被淘汰，导致下一轮重新预填充。现在默认每 16 个调度步及正常完成时刷新活跃提示检查点的淘汰顺序。",
+          "implication": "复测长回复后的续写首 token 延迟，也检查闲置会话的缓存命中率是否下降。",
+          "refs": [
+            [
+              "PR #78488",
+              "https://github.com/vllm-project/vllm/pull/78488"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "SGLang",
+      "articles": [
+        {
+          "id": "pr-62631",
+          "status": "已合并 · 正式发版待核",
+          "sourceDate": "2026-12-29",
+          "title": "最后一次 KV 发送等待首 token 元数据写完",
+          "body": "设置 SGLANG_CUSTOM_MEM_POOL=INTRA_NODE_NVLINK 时，发送端此前只等页号复制完成，可能在请求标识写入前读取显存。解码端因而一直等待，最终占满槽位。补丁改为等待元数据写入后的事件，默认主机内存路径不变。",
+          "implication": "优先验证连续请求下的首 token 超时和槽位回收。作者在写入前额外插入 8 毫秒 GPU 工作，基线两次启动均卡住，补丁两次都通过。样本不足以估计生产故障率。",
+          "refs": [
+            [
+              "PR #62631",
+              "https://github.com/sgl-project/sglang/pull/62631"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "Strata",
+      "articles": [
+        {
+          "id": "pr-12169",
+          "status": "未合并 · 作者自测",
+          "sourceDate": "2026-12-29",
+          "title": "为从 SSD 读取的 MoE 专家权重增加可选内存缓存",
+          "body": "STRATA_FILE_CACHE_MIB 默认关闭。作者用 RX 7800 XT、Qwen4-35B-A3B UD Q4_K_XL 和 262K 上下文配置做四轮交叉测试。输入 6,356 token 时，设置 2,500 MiB 后预填充中位数从 587.5 升至 802.3 token/s，解码从 66.8 降至 66.2 token/s。",
+          "implication": "仅建议频繁回退到文件读取且有空闲内存的部署试验。短输入收益不稳定，卡数、输出长度、并发、构建和延迟门槛未完整核实，不推算服务成本。",
+          "refs": [
+            [
+              "PR #12169",
+              "https://github.com/Niko1221/Strata/pull/12169"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "Hugging Face",
+      "articles": [
+        {
+          "id": "pr-52461",
+          "status": "已合并 · 正式发版待核",
+          "sourceDate": "2026-12-28",
+          "title": "Transformers 修复 OpenVINO AUTO 丢失精度提示",
+          "body": "AUTO 设备未列出推理精度提示，导出时记录的 FP32 要求可能被过滤，导致 AMX CPU 实际运行 BF16。补丁按设备传递配置。作者在 Xeon 8568Y+ 上报告修复前 17 项失败，修复后相关 268 项测试全部通过。",
+          "implication": "依赖 FP32 复现或数值验收的服务应核对运行时精度及输出误差，再重新测量延迟。",
+          "refs": [
+            [
+              "PR #52461",
+              "https://github.com/huggingface/transformers/pull/52461"
+            ]
+          ]
+        }
+      ],
+      "note": "部分热门模型的提交历史无法读取，权重与许可变更未全量核实。"
+    },
+    {
+      "project": "InferenceX",
+      "articles": [
+        {
+          "id": "pr-6048",
+          "status": "已合并 · 启动器测试通过",
+          "sourceDate": "2026-12-28",
+          "title": "视频基准修复测试结束后结果打包失败",
+          "body": "运行 52307667518 的 2 卡和 4 卡 H100、8 卡 A100 任务在生成结果包时缺少 PyYAML。修复后用启动器的 Python 读取工作负载配置，结果校验仍沿用原环境。",
+          "implication": "启动器测试已通过，仍待真实视频任务验证。排查缺失结果时应先检查打包日志，不能据此认定推理失败。",
+          "refs": [
+            [
+              "PR #6048",
+              "https://github.com/SemiAnalysisAI/InferenceX/pull/6048"
+            ],
+            [
+              "失败运行",
+              "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/52307667518"
+            ]
+          ]
+        },
+        {
+          "id": "pr-6049",
+          "status": "未合并 · 测试方案",
+          "sourceDate": "2026-12-28",
+          "title": "DeepSeek-V4.1-Flash 的 B300 测试方案拟从 8 点扩至 11 点",
+          "body": "SGLang FP4 聚合部署提案覆盖 TP4、TP2 和 DEP4，拟统一开启推测解码的分块验证。作者早期 TP4 并发 8 至 32 的本地数据未启用此选项。",
+          "implication": "等待统一设置下的 CI 重跑。旧数据与新方案不能直接拼成一条吞吐和延迟曲线，暂不调整成本判断。",
+          "refs": [
+            [
+              "PR #6049",
+              "https://github.com/SemiAnalysisAI/InferenceX/pull/6049"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
