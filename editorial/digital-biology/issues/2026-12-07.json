@@ -7,7 +7,7 @@
       {
         "source_id": "embl-ebi",
         "date": "2026-12-10",
-        "title": "How the AlphaFold Database will report kinase predictions",
+        "title": "Kinase–substrate predictions in the AlphaFold Database",
         "summary": "EMBL-EBI plans to link predicted kinase associations in six organisms to UniProtKB identifiers. The database will give each kinase–substrate pair a score and report a separate confidence estimate for the substrate itself.",
         "references": [
           {
@@ -22,7 +22,7 @@
       {
         "source_id": "labiotech",
         "date": "2026-12-11",
-        "title": "Where AI helps medicinal chemists",
+        "title": "AI in medicinal chemistry",
         "summary": "Curia medicinal chemist Douglas Kitchen told Labiotech how data quality and chemists’ judgment guide the use of AI in small-molecule and antibody design.",
         "references": [
           {
@@ -37,7 +37,7 @@
       {
         "source_id": "biopharmatrend",
         "date": "2026-12-07",
-        "title": "Can you trace each number in an AI-generated table?",
+        "title": "Tracing clinical trial data to its sources",
         "summary": "GXL’s Christine Lemke explained how her team organizes clinical trial data so researchers can trace each value in a table to its source and judge whether differences between studies support their conclusions.",
         "references": [
           {
@@ -170,7 +170,7 @@
   "coverage_from": "2026-12-07",
   "highlights": {
     "aidd": {
-      "title": "What did the models get right?",
+      "title": "Kinase prediction and cryo-EM reconstruction",
       "summary": "In Google DeepMind’s tests, AlphaFold Kinome typically ranked a known kinase among the top 12 candidates, compared with the top 33 in peptide screens. OpenAI and Ligo Biosciences tested a different skill. On three standard cryo-EM specimens, GPT‑6.2 Astra came within 0.1 Å of the resolution of the deposited maps.",
       "takeaway": "A shorter list could help researchers narrow the search for a kinase. In cryo-EM, even a close match in map resolution can hide errors in the positions of individual atoms.",
       "references": [

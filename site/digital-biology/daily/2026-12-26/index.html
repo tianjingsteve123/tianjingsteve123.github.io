@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#153d36">
-<title>Digital Biology · Technology Daily · December 26, 2026 · Tianjing Zhang</title><meta name="description" content="The log said “stopped” while the shaker was still moving">
+<title>Digital Biology · Technology Daily · December 26, 2026 · Tianjing Zhang</title><meta name="description" content="Shaker status monitoring in PyLabRobot">
 <link rel="alternate" type="application/rss+xml" title="Tianjing Zhang · Notes and briefings" href="/feed.xml">
 <link rel="canonical" href="https://tianjingsteve123.github.io/digital-biology/daily/2026-12-26/"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website"><meta property="og:locale" content="en_US">
-<meta property="og:title" content="Digital Biology · Technology Daily · December 26, 2026"><meta property="og:description" content="The log said “stopped” while the shaker was still moving"><meta property="og:url" content="https://tianjingsteve123.github.io/digital-biology/daily/2026-12-26/">
+<meta property="og:title" content="Digital Biology · Technology Daily · December 26, 2026"><meta property="og:description" content="Shaker status monitoring in PyLabRobot"><meta property="og:url" content="https://tianjingsteve123.github.io/digital-biology/daily/2026-12-26/">
 <meta property="og:image" content="https://tianjingsteve123.github.io/assets/demos/digital-biology-course-desktop.png?v=db6145b8d7de"><meta property="og:image:alt" content="Digital Biology on desktop">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/digital-biology/weekly.css?v=f23e3815dabd">
@@ -44,16 +44,16 @@
 <g fill="url(#atom)"><circle cx="28" cy="93" r="8"/><circle cx="131" cy="26" r="10"/>
 <circle cx="207" cy="116" r="8"/><circle cx="101" cy="172" r="10"/></g></svg>
 <h2 id="aidd-title">AI drug discovery</h2>
-<h3>The log said “stopped” while the shaker was still moving</h3></header>
+<h3>Shaker status monitoring in PyLabRobot</h3></header>
 <div class="byline"><time datetime="2026-12-26">December 26</time> <span>· PyLabRobot contributors</span></div>
 <p>A contributor tested two BigBear HT-91100 shakers one at a time, both without plates. On firmware 4.71, the driver returned from stop_shaking after 0.2 seconds. Depending on the run, the instrument took roughly another four to six seconds to report that it had stopped. A scheduler that relies on the driver’s return alone could hand control to another device too soon. The proposed driver waits for the instrument’s STOP status and raises an error after a 16-second timeout. The contributor also reports recovery after a process was killed, a cable was disconnected and power was interrupted. The report includes no handoff tests under load and no figures for accepted assays per hour or cost per valid result.</p>
 
 <div class="refs" role="group" aria-label="References"><a href="https://github.com/PyLabRobot/pylabrobot/issues/1784" rel="noreferrer">Device log · d176232</a> <a href="https://github.com/PyLabRobot/pylabrobot/pull/1785" rel="noreferrer">Recovery report · b08dcdd</a> <a href="https://github.com/PyLabRobot/pylabrobot/pull/1785/files" rel="noreferrer">Driver and test changes</a></div>
 </article>
-<div class="more"><article class="story"><h3>The pressure was 0.000654 bar. The input said 14.7 psi.</h3>
+<div class="more"><article class="story"><h3>Pressure unit conversion in OpenMM</h3>
 <div class="byline"><time datetime="2026-12-26">December 26</time> <span>· OpenMM contributors</span></div>
 <p>In our local build of OpenMM 8.1.1.dev-54c1306, multiplying the named psi unit by 14.7 gave 0.000653856 bar. Expressing the same pressure in pounds-force per square inch gave 1.013479 bar. OpenMM’s Python code applied the inch–metre conversion in the wrong direction and dropped the exponent on square inches. Commit 4cdcf2b fixes the conversion on master. The contributor tested the patched Python code on top of 8.6.1 and reports 6,894.41 Pa per psi, close to NIST’s 6,894.757. Our own check covered only the old conversion. We didn’t test the patched build or run a trajectory. Before interpreting an old run, check what pressure the barostat actually received.</p><div class="refs" role="group" aria-label="References"><a href="https://github.com/openmm/openmm/commit/4cdcf2b8ed3ca9471a14c1c8c1d08359dc091bab" rel="noreferrer">Unit conversion patch and test</a> <a href="https://github.com/openmm/openmm/issues/5691" rel="noreferrer">Original report</a> <a href="https://github.com/openmm/openmm/pull/5692" rel="noreferrer">Test scope and prefix caveat</a> <a href="https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8" rel="noreferrer">NIST conversion table</a></div></article>
-<article class="story"><h3>ColabFold-CUDA could report success after a file was cut short</h3>
+<article class="story"><h3>Output validation in ColabFold-CUDA</h3>
 <div class="byline"><time datetime="2026-12-26">December 26</time> <span>· ColabFold-CUDA contributors</span></div>
 <p>A buffered write can appear to succeed until the program closes the file. If the disk filled up, ColabFold-CUDA could report success even though the file containing a structure or its confidence record was incomplete. Revision 174ba4b checks whether the file closed successfully and identifies which output failed. The maintainers report that ordinary jobs produced identical bytes and the full-disk test returned a failure. Benchmark reports should count completed jobs, readable predictions and predictions that pass the metric separately.</p><div class="refs" role="group" aria-label="References"><a href="https://github.com/sokrypton/colabfold-cuda/commit/174ba4ba5015aace43d21d6bf541890fe13606e7" rel="noreferrer">Close checks · 174ba4b</a></div></article></div></section></div>
 

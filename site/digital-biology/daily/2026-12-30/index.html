@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#153d36">
-<title>Digital Biology · Technology Daily · December 30, 2026 · Tianjing Zhang</title><meta name="description" content="A missing file broke BioNeMo’s wheel build">
+<title>Digital Biology · Technology Daily · December 30, 2026 · Tianjing Zhang</title><meta name="description" content="BioNeMo support for RFProteina on Hopper GPUs">
 <link rel="alternate" type="application/rss+xml" title="Tianjing Zhang · Notes and briefings" href="/feed.xml">
 <link rel="canonical" href="https://tianjingsteve123.github.io/digital-biology/daily/2026-12-30/"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website"><meta property="og:locale" content="en_US">
-<meta property="og:title" content="Digital Biology · Technology Daily · December 30, 2026"><meta property="og:description" content="A missing file broke BioNeMo’s wheel build"><meta property="og:url" content="https://tianjingsteve123.github.io/digital-biology/daily/2026-12-30/">
+<meta property="og:title" content="Digital Biology · Technology Daily · December 30, 2026"><meta property="og:description" content="BioNeMo support for RFProteina on Hopper GPUs"><meta property="og:url" content="https://tianjingsteve123.github.io/digital-biology/daily/2026-12-30/">
 <meta property="og:image" content="https://tianjingsteve123.github.io/assets/demos/digital-biology-course-desktop.png?v=db6145b8d7de"><meta property="og:image:alt" content="Digital Biology on desktop">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/digital-biology/weekly.css?v=f23e3815dabd">
@@ -44,19 +44,19 @@
 <g fill="url(#atom)"><circle cx="28" cy="93" r="8"/><circle cx="131" cy="26" r="10"/>
 <circle cx="207" cy="116" r="8"/><circle cx="101" cy="172" r="10"/></g></svg>
 <h2 id="aidd-title">AI drug discovery</h2>
-<h3>A missing file broke BioNeMo’s wheel build</h3></header>
+<h3>BioNeMo support for RFProteina on Hopper GPUs</h3></header>
 <div class="byline"><time datetime="2026-12-30">December 30</time> <span>· NVIDIA BioNeMo</span></div>
 <p>The RFProteina pair transition kernel for Hopper compiled from a Git checkout. Building a wheel from the source archive failed because the archive lacked bindings.cpp. BioNeMo now packages the C++, CUDA and header files together and checks the manifest against the native source files tracked in Git. NVIDIA reports that 281 contract tests passed. Two separate clipping checks still failed, with a discrepancy between 492 and 512. The build checks neither explain the discrepancy nor measure inference speed. The latest stable tag we found was v0.3.0.</p>
 
 <div class="refs" role="group" aria-label="References"><a href="https://github.com/NVIDIA-BioNeMo/BioNeMo-Inference-Runtime/commit/c87fe605f79b1f3e1dc4a05b40df182a2e44cc8f" rel="noreferrer">Manifest and test diff · c87fe60</a> <a href="https://github.com/NVIDIA-BioNeMo/BioNeMo-Inference-Runtime/commit/c87fe605f79b1f3e1dc4a05b40df182a2e44cc8f/checks" rel="noreferrer">Public build checks</a></div>
 </article>
-<div class="more"><article class="story"><h3>OFoldX can score a prediction before it reaches disk</h3>
+<div class="more"><article class="story"><h3>In-memory scoring for FoldBench in OFoldX</h3>
 <div class="byline"><time datetime="2026-12-30">December 30</time> <span>· OFoldX contributors</span></div>
 <p>The FoldBench update touched three of the 15 files in the comparison. With the new score_case entry point, OFoldX can read predictions directly from memory, check for missing candidates and pass the scores to the summary without writing prediction files. The CPU test gives the top-ranked prediction an lDDT of 1 because it uses the reference itself as the prediction. The next check is to score the same outputs from memory and from disk, then compare which sample each run selects, what it counts in the denominator and how much time it spends on file I/O.</p><div class="refs" role="group" aria-label="References"><a href="https://github.com/OTeam-AI4S/OFoldX/blob/4c43c567b24287ac8a01379f69e71afdf902478b/ofoldx/benchmarks/foldbench/suite.py#L453-L469" rel="noreferrer">Scoring entry point</a> <a href="https://github.com/OTeam-AI4S/OFoldX/blob/4c43c567b24287ac8a01379f69e71afdf902478b/tests/benchmarks/foldbench/test_suite.py#L219" rel="noreferrer">CPU fixture and assertions</a></div></article>
-<article class="story"><h3>Why a 120 ms test appeared to take half a second</h3>
+<article class="story"><h3>GPU monitoring and timing in ColabFold-CUDA</h3>
 <div class="byline"><time datetime="2026-12-30">December 30</time> <span>· ColabFold-CUDA contributors</span></div>
 <p>On a host with two RTX 4070 Ti cards, the monitor could pick the busier GPU and include a final polling delay. Matching devices by UUID and timing the subprocess directly changed the one-GPU reading from 457 MiB and 0.5 s to 4 MiB and 0.1 s. The test ran a stub, so the shorter time reflects a measurement fix. No inference ran faster. The monitor still reports whole-card usage and leaves unmatched devices blank. A separate fix preserves the GPU record when a FoldBench run resumes.</p><div class="refs" role="group" aria-label="References"><a href="https://github.com/sokrypton/colabfold-cuda/pull/1480" rel="noreferrer">Device mapping and timer</a> <a href="https://github.com/sokrypton/colabfold-cuda/pull/1474" rel="noreferrer">Resuming a run</a></div></article>
-<article class="story"><h3>A missing score silently changed the top prediction</h3>
+<article class="story"><h3>Prediction ranking in ColabFold-CUDA</h3>
 <div class="byline"><time datetime="2026-12-30">December 30</time> <span>· ColabFold-CUDA contributors</span></div>
 <p>Removing the score from the last row of a two-target ranking file changed the scorer’s choice from sample 1 to sample 0. The scorer still reported success. The proposed fix would reject rows with too few fields and tables with no entries. The author reports 50 passing tests with a stub evaluator and no evidence that any published scores changed. A separate fix has already landed on main. If the coordinates contain nonfinite values, the job stops before writing any predictions.</p><div class="refs" role="group" aria-label="References"><a href="https://github.com/sokrypton/colabfold-cuda/pull/1509" rel="noreferrer">Truncated table and proposed check</a> <a href="https://github.com/sokrypton/colabfold-cuda/commit/6bba1e74cd64e71f7322dbcc119d01473587be73" rel="noreferrer">Main · invalid coordinates</a></div></article></div></section></div>
 

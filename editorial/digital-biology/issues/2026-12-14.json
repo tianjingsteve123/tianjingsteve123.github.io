@@ -10,7 +10,7 @@
         "publisher": "Google DeepMind",
         "date": "2026-12-15",
         "evidence_type": "Developer benchmark",
-        "title": "Five more predictions reached the 0.90 TM-score threshold",
+        "title": "Sequence alignment and AlphaFold 3 accuracy at CASP17",
         "summary": "The comparison covered 15 CASP17 targets whose experimental structures were public by November 29. The number of predictions with a TM-score of at least 0.90 rose from five to ten. For target T1331, Pengfei Tian and colleagues added more than 500 distant relatives to the sequence alignment without using their structures as templates. The score rose from 0.40 to 0.98.",
         "references": [
           {
@@ -28,7 +28,7 @@
         "publisher": "Nature",
         "date": "2026-12-16",
         "evidence_type": "Peer-reviewed research",
-        "title": "A scattering curve can fit even when the interface is wrong",
+        "title": "Experimental evaluation of IDPFold2 ensembles",
         "summary": "Junjie Zhu and colleagues compared IDPFold2 predictions with X-ray scattering data for 439 proteins and NMR chemical shifts for 659. In a separate test of protein complexes, the model reproduced the scattering curve for SASDTZ8 even though few of the structures it sampled captured the contacts between the two proteins.",
         "references": [
           {
@@ -42,7 +42,7 @@
         "publisher": "Anthropic",
         "date": "2026-12-17",
         "evidence_type": "Research announcement",
-        "title": "Which leads deserve lab time?",
+        "title": "Evaluating research hypotheses proposed by Claude",
         "summary": "Claude agents proposed tens of thousands of ideas while examining public biological data. Anthropic scientists selected several hundred, published the evidence behind each claim and reported preliminary lab support for four. Without a representative test set, those four results tell us little about the overall success rate of the catalog.",
         "references": [
           {
@@ -131,7 +131,7 @@
   },
   "highlights": {
     "aidd": {
-      "title": "How many shapes can one protein take?",
+      "title": "Protein structure prediction and conformational diversity",
       "summary": "Google DeepMind reports that changing the sequence alignments supplied to AlphaFold 3 raised the mean TM-score from 0.66 to 0.84 across 15 CASP17 targets. The score measures how closely a prediction matches a single reference structure. A new paper in Nature asks what other shapes the same protein can adopt.",
       "takeaway": "Compared with molecular simulations, IDPFold2 often found the right shapes but misjudged how often each occurred. For a drug that can bind to just one shape, it matters how often the protein takes that shape.",
       "references": [

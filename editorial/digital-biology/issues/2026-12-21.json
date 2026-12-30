@@ -12,7 +12,7 @@
         "date": "2026-12-27",
         "checked_on": "2026-12-27",
         "evidence_type": "Open PR 713 · contributor timings and source audit",
-        "title": "Did the RFD4-Proteina test switch off the new kernels?",
+        "title": "RFD4-Proteina performance on Hopper GPUs",
         "summary": "A contributor timed the second sample of a two-design run on an H200. With the patch, the median time for mono-512 fell from 6.10 to 4.82 seconds, while gate-fold stayed at 0.33 seconds. The patch changes triangle operations, pair bias and cuBLASLt algorithm selection together. The write-up lists five switches to turn those changes off, but we couldn’t find any of those names in the submitted source tree. For example, the code uses RFD4P_HOPPER_TRI for both triangle directions, and build.sh passes definitions through by name. We can’t tell which changes the reported opt-out test actually disabled. It’s worth repeating the comparison with the stock build and including the compiler definitions and kernel trace. The report describes no binding assay or new model weights.",
         "references": [
           {
@@ -39,7 +39,7 @@
         "date": "2026-12-27",
         "checked_on": "2026-12-27",
         "evidence_type": "Open PR 711 · warm times recomputed from individual calls",
-        "title": "An attention patch saved 294.5 ms at 1,400 tokens but took longer at 800",
+        "title": "OpenBind-0 attention kernels on A100",
         "summary": "When the compiler knows the spacing between attention heads, it can simplify address calculations on an A100. A proposed change to OpenBind-0 supplies those strides for four heads of width 32. For each build, we averaged the four calls the contributor timed after warm-up in the final runs. At 1,400 tokens, mean prediction time fell from 34,585.60 to 34,291.10 ms. At 800 tokens, it rose by 1.95 ms. The contributor reports identical files and the same peak memory within each pair of runs. The separate CUPTI run covered only 30 denoising steps, compared with 200 in the full runs. Its kernel totals can’t tell us precisely how much of the 294.50 ms saving came from the attention change. Choosing a dispatch rule would take more tests with independent inputs of the same length.",
         "references": [
           {
@@ -58,7 +58,7 @@
         "date": "2026-12-27",
         "checked_on": "2026-12-27",
         "evidence_type": "Open PR 709 · H100 observations and transfer accounting",
-        "title": "Why skipping a 39.2 MB copy barely changed one H100 timing",
+        "title": "GPU memory transfers in OpenBind-0 confidence scoring",
         "summary": "Five samples at 1,400 tokens produce an array of 5 × 1,400² single-precision values. The patch keeps the array on the GPU and sums each row there, avoiding a copy of the entire array back to the host. The contributor reports that the time OpenBind-0 spent on confidence scoring fell from 279.4 to 276.2 ms in mode 16a2. In 8a2 it barely changed, from 181.7 to 181.5 ms. The 39.2 MB figure describes the size of the transfer alone. It tells us nothing about memory bandwidth. The author attributes the smaller gain to other work that already overlapped the copy. A timeline showing when the copy ran and which operation first had to wait for it would test that explanation.",
         "references": [
           {
@@ -77,7 +77,7 @@
         "date": "2026-12-27",
         "checked_on": "2026-12-27",
         "evidence_type": "Open PR 714 · H200, CUDA 13.4",
-        "title": "ESM-C and ESM-2 passed different numerical checks",
+        "title": "Numerical precision in ESM-C and ESM-2",
         "summary": "The proposed kernels fuse normalization with projections and combine several steps in preparing the weights. On the u512x128 graph workload, the contributor reports a batch time of 1.160 seconds for ESM-C 600M, down from 1.381. Each median covers three runs of a language-model batch after warm-up. The timings exclude the rest of the fold. In the reported cases, ESM-C matched the baseline byte for byte. For ESM-2 3B, the contributor gives a relative RMS error bound of 0.00024. If a downstream program ranks nearly tied candidates, it’s worth checking which candidates it selects as well as how much the embeddings differ.",
         "references": [
           {
@@ -96,7 +96,7 @@
         "date": "2026-12-27",
         "checked_on": "2026-12-27",
         "evidence_type": "Source comparison · two December 27 snapshots",
-        "title": "One extra row in OpenFold3’s alignment",
+        "title": "Sequence alignments in OFoldX’s OpenFold3 adapter",
         "summary": "OFoldX changed how its OpenFold3 adapter handles a sequence search that finds no paired rows. In snapshot 51769eb, the adapter returned the automatically generated alignment plan unchanged. In 87ae5c9, it keeps a second copy of the query just below the first and trims the plan to its depth limit. If the plan was already full, its last row can disappear even though the shape stays the same. Explicitly supplied plans bypass this step. The update changes only the adapter and introduces no new upstream OpenFold3 checkpoint. If predictions differ on replay, the row identities and masks are worth comparing before attributing the difference to GPU arithmetic.",
         "references": [
           {
@@ -115,7 +115,7 @@
         "date": "2026-12-27",
         "checked_on": "2026-12-27",
         "evidence_type": "Open PR 5382 · isolated NumPy replay",
-        "title": "Three labels turned into six positive entries",
+        "title": "Class label encoding in DeepChem",
         "summary": "DeepChem’s one-hot encoder expects one class per example. When we passed the labels 0, 1, 0 as a three-row column, NumPy paired every row index with every label. All three rows came out as [1, 1]. Flattening the labels first gave [1, 0], [0, 1], [1, 0]. Our replay covered just the two expressions under NumPy 1.26.4. We didn’t run the full DeepChem suite. The proposed regression test catches the shape error. Before recomputing any metrics, check which callers passed a column of labels to this function.",
         "references": [
           {
@@ -134,7 +134,7 @@
         "date": "2026-12-26",
         "checked_on": "2026-12-27",
         "evidence_type": "December 25 hardware check · reported December 26 · open PR 1785",
-        "title": "The log said “stopped” while the shaker was still moving",
+        "title": "Shaker status monitoring in PyLabRobot",
         "summary": "A contributor tested two BigBear HT-91100 shakers one at a time, both without plates. On firmware 4.71, the driver returned from stop_shaking after 0.2 seconds. Depending on the run, the instrument took roughly another four to six seconds to report that it had stopped. A scheduler that relies on the driver’s return alone could hand control to another device too soon. The proposed driver waits for the instrument’s STOP status and raises an error after a 16-second timeout. The contributor also reports recovery after a process was killed, a cable was disconnected and power was interrupted. The report includes no handoff tests under load and no figures for accepted assays per hour or cost per valid result.",
         "references": [
           {
@@ -157,7 +157,7 @@
         "date": "2026-12-25",
         "checked_on": "2026-12-27",
         "evidence_type": "December 25 source snapshot and cutoff clarification · earlier benchmark revisited",
-        "title": "OFold-High’s ranker missed 145 passing predictions",
+        "title": "Ranking OFold-High predictions on FoldBench",
         "summary": "Across 1,203 shared FoldBench interfaces, OFold-High’s confidence ranking selected 847 passing structures. Using the reference structures to choose from the same candidates after prediction raised the count to 992. The gap was especially wide for protein–RNA interfaces. Ranking by confidence yielded 32 passes out of 66, compared with 54 of 66 when the references were available. Both counts exclude 34 official targets that at least one of the seven predictors couldn’t handle. The team clarified that its September 2021 cutoff applies to experimental structures and templates. Individual distillation pairs had no separate date filter. A fair comparison would freeze a new ranker before scoring a later panel and count failed jobs separately.",
         "references": [
           {
@@ -180,7 +180,7 @@
         "date": "2026-12-27",
         "checked_on": "2026-12-27",
         "evidence_type": "Source comparison · December 24 and 27 snapshots",
-        "title": "Which machine scored the fold?",
+        "title": "Tracking inference and scoring environments in OFoldX",
         "summary": "One process can predict a structure on a GPU and another can score the saved structure on a different machine. OFoldX now records inference_backend in the prediction manifest and score_backend in the FoldBench report. For CUDA runs, both records identify the GPU model and PyTorch’s CUDA build. The inference record also lists cuDNN. We compared 5601fe8 with 51769eb. Both have a December 2 author date, but the commit dates and files differ. The new fields can help explain why runs disagree. They provide no speedup or new FoldBench score.",
         "references": [
           {
@@ -207,7 +207,7 @@
         "date": "2026-12-26",
         "checked_on": "2026-12-27",
         "evidence_type": "Merged unit conversion fix · local reproduction on an older build",
-        "title": "The pressure was 0.000654 bar. The input said 14.7 psi.",
+        "title": "Pressure unit conversion in OpenMM",
         "summary": "In our local build of OpenMM 8.1.1.dev-54c1306, multiplying the named psi unit by 14.7 gave 0.000653856 bar. Expressing the same pressure in pounds-force per square inch gave 1.013479 bar. OpenMM’s Python code applied the inch–metre conversion in the wrong direction and dropped the exponent on square inches. Commit 4cdcf2b fixes the conversion on master. The contributor tested the patched Python code on top of 8.6.1 and reports 6,894.41 Pa per psi, close to NIST’s 6,894.757. Our own check covered only the old conversion. We didn’t test the patched build or run a trajectory. Before interpreting an old run, check what pressure the barostat actually received.",
         "references": [
           {
@@ -234,7 +234,7 @@
         "date": "2026-12-26",
         "checked_on": "2026-12-27",
         "evidence_type": "Maintainer fault-injection test on H100",
-        "title": "ColabFold-CUDA could report success after a file was cut short",
+        "title": "Output validation in ColabFold-CUDA",
         "summary": "A buffered write can appear to succeed until the program closes the file. If the disk filled up, ColabFold-CUDA could report success even though the file containing a structure or its confidence record was incomplete. Revision 174ba4b checks whether the file closed successfully and identifies which output failed. The maintainers report that ordinary jobs produced identical bytes and the full-disk test returned a failure. Benchmark reports should count completed jobs, readable predictions and predictions that pass the metric separately.",
         "references": [
           {
@@ -249,7 +249,7 @@
         "date": "2026-12-25",
         "checked_on": "2026-12-27",
         "evidence_type": "Public scores re-counted by structure · no new inference",
-        "title": "The Fab and VHH results point in different directions",
+        "title": "Fab and VHH predictions on CoFold Arena",
         "summary": "The 277 structures with scores for both models included 192 Fabs and 85 VHHs. At DockQ ≥ 0.23, OFold-High cleared the threshold on five more Fabs than OpenDDE-v2 (105 vs 100) but nine fewer VHHs (36 vs 45). We resampled the paired structures 10,000 times. Across the full panel, the mean difference in DockQ was +0.0095, with a 95% percentile interval of −0.0350 to +0.0540. The interval reflects how the choice of targets affects the result. It doesn’t capture variation across seeds. The next test would repeat the comparison on a later set with no overlapping targets, keeping the two formats separate.",
         "references": [
           {
@@ -272,7 +272,7 @@
         "date": "2026-12-25",
         "checked_on": "2026-12-27",
         "evidence_type": "Driver change · contributor hardware check and mock serial tests",
-        "title": "When the first three characters come from the scanner",
+        "title": "Barcode identification in PyLabRobot",
         "summary": "A Zebra reader can add a three-character AIM identifier to the start of a sample label. PyLabRobot can now return the barcode payload on its own and put the barcode type in a separate field. Parsing is off by default because a genuine sample identifier can start with the very same characters. The contributor reports testing five code types on a DS2208 under macOS. The unit tests use a simulated serial port. Neither test tells us how often a workcell matches a scan to the correct sample after a retry.",
         "references": [
           {
@@ -291,7 +291,7 @@
         "date": "2026-12-25",
         "checked_on": "2026-12-27",
         "evidence_type": "Draft hardware-testing revision · no physical validation",
-        "title": "A saved QC report can describe a failed instrument",
+        "title": "Quality control for Opentrons Flex pipettes",
         "summary": "Under the draft changes to Flex pipette diagnostics, counting saved reports would overstate how many tests ran to completion. In combined mode, a failed current or speed check stops further diagnostics, but the software saves a report before it flags the failure. The update to the October draft also reuses a communication session during device scans and checks device identity after firmware changes. The author reports using mocked data I/O for this review, with no physical test and no repeat of the legacy CSV audit. The stable v10.2.0 release excludes these draft changes. We still lack figures for valid runs per shift, operator time and cost.",
         "references": [
           {
@@ -310,7 +310,7 @@
         "date": "2026-12-24",
         "checked_on": "2026-12-27",
         "evidence_type": "Corrected developer comparison · independent count from PDB 5CAJ",
-        "title": "The two programs folded different numbers of residues",
+        "title": "Residue selection in OpenFold3 comparisons",
         "summary": "In an OpenFold3 preview-2 comparison, one query came from ATOM records alone. We counted 255 distinct Cα positions that way in chain A of 5CAJ. The HETATM records accounted for another six selenomethionines. With all 261 residues and the deposited chain as a template, the authors report Cα RMSD ranges of 0.27–0.60 Å for ten JAX samples and 0.25–0.58 Å for the CUDA port. They also matched the randomized conformers before comparing intermediate tensors. Revision ded70e9 corrects the report. Using the structure as its own template tests how closely the implementations agree. Accuracy on a blind prediction remains an open question.",
         "references": [
           {
@@ -337,7 +337,7 @@
         "date": "2026-12-23",
         "checked_on": "2026-12-27",
         "evidence_type": "Backfill · developer kernel timings, not model latency",
-        "title": "What took 634 microseconds in OpenDDE v2?",
+        "title": "BioNeMo kernel tuning on SM107",
         "summary": "After releasing v0.3.0, NVIDIA added eight BF16 configurations for 512-channel operations on SM107. The developers timed the K3 part of a triangular update at 634 μs for N = 1,024 and 1,412 μs for N = 1,536. Those figures cover one kernel at two input sizes. How long does a complete prediction take? A follow-up could time the same requests before and after f9c13ab, including data preparation and sampling, with the same precision and the same checks on the returned structures.",
         "references": [
           {
@@ -356,7 +356,7 @@
         "date": "2026-12-24",
         "checked_on": "2026-12-24",
         "evidence_type": "CUPTI accounting fix, device check and trace replay",
-        "title": "How can a GPU be 106% busy?",
+        "title": "Measuring GPU activity when kernels overlap",
         "summary": "If two kernels run at once, adding their durations counts the overlap twice. In an RTX A5000 test, the synthetic kernels ran for a combined 14.163 ms in a 13.346 ms window. For 10.627 ms, about 80% of that window, at least one kernel was running. Revision 10073d1 merges overlapping intervals before dividing by the full time span. In a replay of 4,797 archived GH200 launches, the reported share fell from 94.66% to 70.77%. The work ran no faster. The percentage tells us how much of the window kernels occupied. It doesn’t measure arithmetic utilization, memory bandwidth or the time to complete a request.",
         "references": [
           {
@@ -375,7 +375,7 @@
         "date": "2026-12-24",
         "checked_on": "2026-12-27",
         "evidence_type": "Source audit and independent arithmetic replay",
-        "title": "An exact 0.0100 change failed 13 of 16 checks",
+        "title": "Numerical tolerances in ESMFold2 regression tests",
         "summary": "In binary floating point, subtracting 0.9490 from 0.9590 gives 0.010000000000000009. That tiny excess mattered when we tested increases and decreases around eight published pTM baselines. Under the old rule, all 16 cases passed at 0.0099, just three passed at 0.0100 and none passed at 0.0101. Later on December 24, revision 28399fc began rounding the differences to four decimal places. When we replayed the arithmetic, all 16 ties passed and every case at 0.0101 still failed. We ran no GPU inference.",
         "references": [
           {
@@ -406,7 +406,7 @@
         "date": "2026-12-24",
         "checked_on": "2026-12-24",
         "evidence_type": "Comparison of two source snapshots",
-        "title": "OFoldX puts the scorer version in the report",
+        "title": "Scorer version tracking in OFoldX",
         "summary": "Two OFoldX snapshots share the same FoldBench commit subject. The December 24 code adds ofoldx_version to report.json, which also names the protocol and tells readers whether scoring ran during inference or later. This makes it easier to trace a score back to the evaluator. It’s still worth saving the commit because the package version alone can’t identify a local code change. The change from d49662f to 5601fe8 documents the scoring software and supplies no new model result.",
         "references": [
           {
@@ -429,7 +429,7 @@
         "date": "2026-12-24",
         "checked_on": "2026-12-24",
         "evidence_type": "Merged source change and two regression tests",
-        "title": "A missing charge and a charge of zero mean different things",
+        "title": "Formal charges in OpenMM topology updates",
         "summary": "When Modeller.addHydrogens() rebuilt a topology, OpenMM could lose the formal charge of an atom that was already there. The contributor reproduced the problem on 8.6.1 and tested two cases involving a zinc ion in an unchanged residue and a water oxygen with an explicit charge of zero. Both tests failed before the patch and passed afterward. The December 24 merge on master preserves the annotation without changing how a force field assigns partial charges. The contributor didn’t report a clean run of the full suite against the older wheel.",
         "references": [
           {
@@ -448,7 +448,7 @@
         "date": "2026-12-24",
         "checked_on": "2026-12-24",
         "evidence_type": "Reference checks and run status",
-        "title": "A missing result could look like a successful run",
+        "title": "Validation of RFD4-Proteina results in ColabFold-CUDA",
         "summary": "Two software failures could go unnoticed. The RFD4-Proteina port now rejects checks that yield nonfinite errors or make no valid comparison with a reference. Separately, if the server can’t write a job’s status, it now stops. Previously it could leave an empty file that a client might read as success. The maintainer reports that 46 RFD4-Proteina checks passed on an A100 at f9e9868. These tests cover software behavior. They provide no new weights, experimentally tested designs or evidence of improved binding.",
         "references": [
           {
@@ -471,7 +471,7 @@
         "date": "2026-12-23",
         "checked_on": "2026-12-24",
         "evidence_type": "Maintainer benchmark on an L40S",
-        "title": "How much time does one fused kernel save in Boltz-2?",
+        "title": "Kernel fusion in Boltz-2",
         "summary": "On an L40S, the ColabFold-CUDA team cut the time for a 400-token fold from 4,647 to 4,378 ms, a 1.06× speedup. At 1,000 tokens, the team saved 678 ms. That larger saving represented a smaller share of the original 20,905 ms, so the speedup fell to 1.03×. The multiple sequence alignment block used to launch normalization, two matrix products and a gated activation separately. With revision f02dd10, its 64-channel transition can run those operations in one kernel. The timings cover the whole fold. Comparing launch gaps and memory traffic with the same inputs and sampling budget would help show where the savings came from.",
         "references": [
           {
@@ -502,7 +502,7 @@
         "date": "2026-12-23",
         "checked_on": "2026-12-24",
         "evidence_type": "B200 warm runs and developer FoldBench analysis",
-        "title": "FP16 ran faster on B200. Did Boltz-2 keep its accuracy?",
+        "title": "Mixed precision in Boltz-2 on B200",
         "summary": "In a separate change to the 128-channel pair transition, both matrix products now take FP16 inputs and accumulate sums in FP32. On B200, warm Boltz-2 folds took 7% less time at 400 tokens and 10% less at 1,000. The runs used 11 passes, 200 steps and one sample, a different budget from the fusion study. The accuracy analysis pooled 966 interface observations from Boltz-2 and OpenBind-0 (three seeds each) and RoseTTAFold3 (one seed). The share reaching DockQ ≥ 0.23 changed by −0.31 percentage points (95% interval −1.94 to +1.49). The entire interval lay above the authors’ lower bound of −2 points. For Boltz-2 alone, the change was −1.21 points, with an interval of −3.39 to +0.49. That interval crosses the lower bound, leaving a meaningful loss possible but unproven.",
         "references": [
           {
@@ -521,7 +521,7 @@
         "date": "2026-12-23",
         "checked_on": "2026-12-24",
         "evidence_type": "Code release, weights metadata and external structural panel",
-        "title": "Why does Promera-2 appear on a panel that predates its release?",
+        "title": "Promera-2 evaluation on CoFold Arena",
         "summary": "Divergence Labs published the code on December 23, and the public weights repository shows a revision dated December 17. On December 24, CoFold Arena listed Promera-2 on its December 20 Unseen panel. The panel date refers to the structures. Across 277 Fab and VHH complexes with antibody alignments, Arena reported a mean DockQ of 0.322 ± 0.039, with 43.3% of scores at or above 0.23. The leaderboard gives a training cutoff of December 31, 2023 but omits the weight digest. These scores describe predicted structures. The separate BenchBench study asked whether new molecules actually bound.",
         "references": [
           {
@@ -548,7 +548,7 @@
         "date": "2026-12-23",
         "checked_on": "2026-12-24",
         "evidence_type": "Benchmark wrapper and offline CPU tests",
-        "title": "A leftover prediction could survive a failed retry",
+        "title": "Validating FoldBench outputs after retries",
         "summary": "A failed retry could leave a prediction from an earlier run in place. The FoldBench wrapper now clears old outputs and checks both the exit status and the prediction file. It counts a ligand prediction as scored only when RMSD and lDDT-PLI are both finite on the same row. When the contributor replayed four archived examples on CPU, the clean summaries remained byte-identical. The wrapper’s largest subset spans 1,493 targets across seven tasks. It excludes 14 DNA and 15 RNA monomers from the 1,522-assembly collection. Only the wrapper changed. Upstream FoldBench stayed at revision 97ce797.",
         "references": [
           {
@@ -567,7 +567,7 @@
         "date": "2026-12-23",
         "checked_on": "2026-12-23",
         "evidence_type": "December 22 timings and December 23 diagnostic request",
-        "title": "Why did cuPotential’s lead shrink when the restraint moved?",
+        "title": "Restraint placement and cuPotential performance",
         "summary": "On one RTX A4000, cuPotential simulated 233.98 nanoseconds per day with a fixed restraint, compared with 99.18 for native OpenMM. When Python moved the restraint every 100 steps, throughput fell to 133.50 and 97.60 nanoseconds per day, respectively. That left the cuPotential plugin with a 1.37× lead. In a separate observation on December 23, the developer reported that the whole-step graph capture count could stay at zero with an external CustomNonbondedForce. A proposed diagnostic would show why capture was skipped. The timing test used a different force, a centroid restraint, so the counter alone cannot explain those timings. A matched steering schedule and a trace of both host and GPU work would help isolate the cost of the updates. The developer tried a longer interval on a Tesla T4. Whether spacing out the updates would restore throughput on the A4000 remains open.",
         "references": [
           {
@@ -590,7 +590,7 @@
         "date": "2026-12-23",
         "checked_on": "2026-12-23",
         "evidence_type": "Source revisions",
-        "title": "Why renaming a chain changed a prediction",
+        "title": "Chain identifiers in RoseTTAFold3 predictions",
         "summary": "The ColabFold-CUDA maintainer reports that on one complex, 1BRS, swapping chain names could drop RoseTTAFold3’s predicted TM-score to 0.35. Revision d872f8d pins colabfold-cpp to 372897a, which assigns alignment rows to the correct chains. After the fix, three naming schemes produced identical coordinates and a pTM of 0.9264 on an A100. The results show consistency across names. Accuracy against the experimental structure remains untested in this comparison. A separate fix rejects malformed seeds such as 7x, which the parser used to read as 7. In OpenDDE, revision 1d3e1ef fixes empty template encoding in v1 only. The v2 weights are unchanged.",
         "references": [
           {
@@ -617,7 +617,7 @@
         "date": "2026-12-22",
         "checked_on": "2026-12-23",
         "evidence_type": "Merged GPU fix and contributor test",
-        "title": "Why one OpenMM coefficient was a trillion times too small",
+        "title": "Unit conversion in OpenMM’s AMOEBA solvation model",
         "summary": "OpenMM’s AMOEBA solvation kernel divided two coefficients by ten. That converts the first coefficient, a length, from angstroms to nanometers. The other coefficient has units of Å⁻¹¹ and needs a factor of 10¹¹. The old conversion made it a trillion times too small. The size of the resulting energy error depends on the system. In a two-particle test at 0.35 nm, switching on the neck correction changed the reference energy by 19.306163 kJ/mol. On an A100 in double precision, the change was zero at the printed precision before the patch and 19.306166 kJ/mol afterward. At 0.70 nm, outside the cutoff, all platforms gave zero. The contributor patched 8.6.1 for the test. The fix merged into master on December 22, separately from that release.",
         "references": [
           {
@@ -636,7 +636,7 @@
         "date": "2026-12-22",
         "checked_on": "2026-12-23",
         "evidence_type": "Development branch · developer demonstration",
-        "title": "A clip from the seconds before a robot stopped",
+        "title": "Video logs for Opentrons runs",
         "summary": "Opentrons merged optional error recording into its edge branch. When live streaming and error snapshots are enabled, the robot saves the video in its local buffer as an MP4 alongside the run files. The recorded command and step help the operator locate the failure. At the current settings, the developer reports about three seconds of footage, short of the ten seconds sought. The change is separate from v10.2.0. The recording documents what went wrong, and the operator still handles recovery. The demonstration gives no figures for valid results per elapsed hour, repeat attempts or labor saved.",
         "references": [
           {
@@ -655,7 +655,7 @@
         "date": "2026-12-22",
         "checked_on": "2026-12-22",
         "evidence_type": "Scoring code and upstream CPU CI",
-        "title": "Which interfaces count toward the FoldBench success rate?",
+        "title": "Interface coverage in FoldBench",
         "summary": "In ranked mode, FoldBench first picks the prediction with the highest ranking score. If its DockQ is missing or nonfinite, a lower-ranked prediction cannot take its place. By default, FoldBench leaves that unscored interface out of the denominator. The --success-denominator all-targets option keeps every requested target. A separate fix distinguishes two monomer chains from the same PDB entry. The maintainers’ CPU regression suite passed on 97ce797, including the 8E3R launcher example. The suite tests the evaluator. A passing result says nothing about a model’s predictive accuracy.",
         "references": [
           {
@@ -682,7 +682,7 @@
         "date": "2026-12-22",
         "checked_on": "2026-12-22",
         "evidence_type": "Implementation and documented budget",
-        "title": "OFoldX separates inference from scoring",
+        "title": "Independent scoring of saved OFoldX predictions",
         "summary": "With commit d49662f, analysts can rescore saved OFoldX predictions without rerunning inference on a GPU. Its standard FoldBench v1.0 setup requests five seeds with five samples each, ten recycles and 200 diffusion steps. The report lists the confidence-ranked Top1 separately from the best sample for each metric. What happens when a run is incomplete? An unreadable top prediction still counts against DockQ success if the reference is usable and has native contacts. References without native contacts drop out. That rule differs from counting only scored predictions or including every request. A direct comparison would use one prediction manifest and reconcile exclusions by target ID. No head-to-head rerun has established whether the scorers agree.",
         "references": [
           {
@@ -704,7 +704,7 @@
         "publisher": "ColabFold-CUDA maintainers",
         "date": "2026-12-21",
         "evidence_type": "Source-code change; maintainer-reported failure",
-        "title": "Why a weight conversion can wait until graph capture",
+        "title": "Weight conversion during CUDA Graph capture",
         "summary": "Under memory pressure, block sizes can change between passes. When that happens, the sm_100 pair-track implementation may first encounter an unconverted weight during graph capture. The old K-major weight-conversion path would allocate memory and perform a blocking host copy inside capture. Commit c820358 detects capture, uses a separate nonblocking stream for the copies, waits for them to finish and temporarily relaxes the thread’s capture mode. The commit cites a related failure on the Hopper branch when running Boltz-2 on 9g2g with --memory=14. The timestamp is December 20 at 22:13 UTC, or December 21 at 06:13 in Shanghai. The commit establishes neither a speedup nor a regression pass across GPU architectures. Independent GPU testing remains open.",
         "references": [
           {
@@ -719,7 +719,7 @@
         "date": "2026-12-20",
         "checked_on": "2026-12-24",
         "evidence_type": "Dated external leaderboard snapshot",
-        "title": "The same DockQ scores, a different rank interval",
+        "title": "Ranking uncertainty on CoFold Arena",
         "summary": "On the December 20 Unseen panel, each model had scores for 277 of 277 antibody complexes with Fab, VHH and antibody MSAs enabled. Mean DockQ held at 0.387 for OpenDDE-v2 and 0.349 for Mol-1. On December 22, both displayed rank intervals ran from first to second. On December 23, Mol-1’s interval extended to third. Paired resampling shows how sensitive the ranking is to the choice of structures. It does not test what would happen with a different inference seed. The display alone cannot explain the change or establish that the weights changed. Arena lists the models’ training cutoffs as June 30, 2025 and September 30, 2021, respectively.",
         "references": [
           {
@@ -737,7 +737,7 @@
         "publisher": "ColabFold-CUDA maintainers",
         "date": "2026-12-20",
         "evidence_type": "Benchmark harness and developer-reported baseline",
-        "title": "Finishing 150 targets still left some interfaces unscored",
+        "title": "Interface coverage in Protenix-2 benchmarks",
         "summary": "The new harness draws a fixed sample of 150 targets, stratified by task, from FoldBench’s 1,522 assemblies. It uses FoldBench’s evaluation code to score each target’s top-ranked sample. The maintainer reports that Protenix-2 completed all 150 targets in 55.5 minutes on an A100 40 GB with seed 42, ten recycles, five samples and 200 steps. Only 25 of 27 antibody–antigen interfaces could be scored. Of those, 56% passed. Across three tasks, five interfaces proved unscorable even when the evaluator received the experimental structure in the format an AF3-family model writes. The harness reports those cases separately from runs the model failed to finish. The lists and code are public, but the repository omits the 656 MB of searched inputs. The single seed and separate ColabFold alignments also prevent a direct comparison with the five-seed FoldBench leaderboard. OpenADMET’s November 5 final structure ranking illustrates a related problem. Test coverage and participant eligibility changed together, so we cannot attribute shifts in rank to either change alone.",
         "references": [
           {
@@ -760,7 +760,7 @@
         "date": "2026-12-18",
         "checked_on": "2026-12-24",
         "evidence_type": "December 18 preprint reviewed December 24 · experimental SPR panel",
-        "title": "Which method came first? It depends on what you count",
+        "title": "Comparing Promera-2 and BindCraft2 across targets and designs",
         "summary": "Promera-2 produced at least one binder for 15 of 17 targets, compared with 12 for BindCraft2. Counting individual designs reverses the order. BindCraft2 had 56 binding calls among 405 designs tested, and Promera-2 had 55 among 408. Across all six methods, the lab recorded 178 calls in 2,445 designs. Each method had a nominal budget of 192 H100 GPU-hours per target. After technical failures, Germinal used less than 75% of that budget on ten targets. The lab’s binding calls are still under review. Divergence Labs developed Promera-2 and coauthored the study. A fresh panel with audited calls and actual compute totals would give the ranking a stronger test.",
         "references": [
           {
@@ -782,7 +782,7 @@
         "publisher": "Lila Sciences",
         "date": "2026-12-18",
         "evidence_type": "Vendor technical reports; physical campaign and simulated comparison",
-        "title": "What Lila’s robotic workcell did in nine months",
+        "title": "Lila’s automated materials experiments",
         "summary": "Lila’s December 18 reports describe a robotic quantum-dot workcell that completed 29,000 physical experiments in nine months, about 200 per operating day. People set the objectives and bounds, stocked reagents and reviewed conclusions. Robots handled synthesis, and optical instruments supplied measurements that guided the choice of subsequent experiments. The team designed the hardware and software together and had yet to fully incorporate stability feedback into the next autonomous campaign. In a digital-twin simulation, the system matched a direct-proposal model’s final performance with 58% as many experiments. Prospective wet-lab validation is still pending. The companion report puts a 96-well cycle at about 90 minutes. Its estimate of more than 1,500 syntheses a day assumes continuous operation, which the team is still pursuing. The estimate of about US$2 per experiment covers only reagents and consumables. It excludes equipment, labor and compute. These materials experiments help assess workcell design but cannot establish biological assay performance or gains in therapeutic discovery. A reproducible comparison would require the runnable controller, experiment data, matched baselines, a record of failures and intervention time, and the full cost over the elapsed time.",
         "references": [
           {
@@ -801,7 +801,7 @@
         "date": "2026-12-17",
         "checked_on": "2026-12-23",
         "evidence_type": "December 17 preprint · full text reviewed December 23",
-        "title": "Which AbLab score could you choose before seeing the answers?",
+        "title": "Evaluating AbLab’s antibody property predictions",
         "summary": "The authors averaged the ranks from related AbLab prediction heads for 80 antibodies in the external GDPa3 panel. For hydrophobic interaction chromatography retention time, the correlation between predicted and measured ranks was 0.62. Table 1 reports 0.66 for the best of six fine-tuning strategies trained on a different panel, GDPa1. But the authors used the GDPa3 test labels to pick the winner. Choosing the best untuned head in hindsight also gave 0.66. The four-hundredths gap therefore cannot tell us how much fine-tuning would help on the next panel. A fair comparison would fix the selection rule in advance and assess both ranking and errors in the original assay units. Figure 8 shows why both matter. Fine-tuning brought predictions closer to the measured scale even though the tuned and best untuned heads ranked the antibodies equally well.",
         "references": [
           {
@@ -819,7 +819,7 @@
         "publisher": "Latent Labs",
         "date": "2026-12-17",
         "evidence_type": "Developer preprint with in-vitro experiments",
-        "title": "A bispecific needs both binding sites to remain accessible",
+        "title": "Binding site accessibility in Latent-X3 bispecifics",
         "summary": "In the December 17 Latent-X3 preprint, the developers tested whether independently designed binding regions remained accessible after assembly into intact bispecifics. Across six target pairs and three formats, 40 of 52 constructs yielded affinity fits for both intended targets. That included 14 of 16 knobs-into-holes antibodies, all 16 arm-swap bispecifics and 10 of 20 IgG–scFv fusions. In sequential-binding BLI, 37 of those 40 showed a second-antigen response in both orders of antigen addition. Three responded in just one order. Comparing both orders can reveal accessibility problems that separate binding measurements miss. The developers’ experiments support joint engagement in the constructs they tested. They leave functional synergy, in-vivo efficacy and an independent success rate across target pairs unresolved. The paper points to hosted model access. We did not run the model locally or independently reproduce the experiments for this brief.",
         "references": [
           {
@@ -833,7 +833,7 @@
         "publisher": "ComplexMPNN authors",
         "date": "2026-12-17",
         "evidence_type": "Preprint; selected computational comparison",
-        "title": "ComplexMPNN’s RMSD gain depends on which complexes are included",
+        "title": "ComplexMPNN benchmarks for protein–nucleic acid design",
         "summary": "ComplexMPNN designs protein sequences while keeping nucleic-acid partners fixed. Across the full LigandMPNN benchmark, the two methods had similar AlphaFold 3 refolding RMSD. The difference emerged on a subset where AlphaFold 3 predictions for the native sequences reached an ipTM of at least 0.6. On that subset, median RMSD was 1.05 Å for ComplexMPNN and 1.44 Å for LigandMPNN. The comparison depends on that selection rule, and RMSD here measures structural agreement after computational refolding. It gives no experimental measure of binding affinity. FineBio-Inv divides 145,494 structures into 129,524 for training, 11,272 for validation and 4,698 for testing. The split combines a January 1, 2022 deposition cutoff with sequence-homology filtering. The public repository documents a released checkpoint, the test environment and input/output conventions, giving others a starting point for an independent run. We reviewed the paper and repository documentation for this brief without running the model or verifying every dataset artifact.",
         "references": [
           {
@@ -852,7 +852,7 @@
         "date": "2026-12-17",
         "checked_on": "2026-12-22",
         "evidence_type": "Patch notes; earlier release revisited",
-        "title": "A changing box can leave a GPU kernel one step behind",
+        "title": "GPU synchronization at periodic boundaries in GROMACS",
         "summary": "When the simulation box changed, a nonlocal GPU kernel could use the previous step’s periodic shifts and calculate incorrect forces across a boundary. The race affected simulations that combined domain decomposition, GPU nonbonded forces and GPU coordinate buffers with a changing box. A separate graph synchronization bug could leave stale coordinates or velocities in the saved trajectory. A timing comparison would miss both errors, so a matched run should check forces and saved frames separately before comparing speed. The developers fixed both bugs in the December 17 maintenance release for the 2025 series, GROMACS 2025.6. The release notes establish no speedup and make no claim about the latest 2026 build.",
         "references": [
           {
@@ -867,7 +867,7 @@
         "date": "2026-12-18",
         "checked_on": "2026-12-24",
         "evidence_type": "Preprint exclusion reconciled with public dataset metadata",
-        "title": "Why the dataset has 408 more designs than the paper compares",
+        "title": "Dataset selection in the BenchBench comparison",
         "summary": "The data card lists 2,853 designs from seven methods. The December 18 paper compares 2,445 designs from six. As Figure 1 explains, the team tested RFD4-Proteina and found that the run departed from the published protocol. They released the records but excluded the result from the comparison. Those records matter for auditing what the team tested. They should stay out of the denominator for the paper’s 178 binding calls. The exclusion tells us nothing about how a run that followed the published protocol would perform.",
         "references": [
           {
@@ -890,7 +890,7 @@
   },
   "highlights": {
     "aidd": {
-      "title": "OFold-High led on mean DockQ but passed on four fewer structures",
+      "title": "Antibody structure prediction with OFold-High and OpenDDE",
       "summary": "On CoFold Arena’s December 25 panel, OFold-High averaged 0.396 and OpenDDE-v2 averaged 0.387. The order reversed when we counted predictions with DockQ ≥ 0.23. OFold-High cleared that threshold on 141 of 277 structures and OpenDDE-v2 on 145. The gap was only four, yet the models disagreed on 76 structures. Only OFold-High passed on 36, and only OpenDDE-v2 passed on 40.",
       "takeaway": "At that threshold, a score of 0.79 and a score of 0.24 each count as one acceptable prediction. Raise the threshold to 0.49 and the count swings back in OFold-High’s favor, 124 to 120. The panel compares the top-ranked structure predictions for the same targets. It doesn’t measure binding. The models have different training cutoffs, and these results don’t establish a general winner.",
       "references": [

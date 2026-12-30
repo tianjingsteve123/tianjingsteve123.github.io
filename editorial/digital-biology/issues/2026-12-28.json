@@ -12,7 +12,7 @@
         "date": "2026-12-29",
         "checked_on": "2026-12-30",
         "evidence_type": "PR 5690 · merged as 08dbd56 · independent count",
-        "title": "Why OpenMM dropped 26 atoms from 8GBW",
+        "title": "Residue numbering in OpenMM’s mmCIF reader",
         "summary": "Residues 52 and 52A can contain atoms with the same name. When the OpenMM 8.7 beta reader checked for alternate locations, it ignored the letter that distinguishes the residues. We counted all 4,463 atom rows in 8GBW, skipping a repeated key only when the alternate ID was something other than a dot. Using the chain, residue number and atom name as the key kept 3,980 rows. Including the insertion code brought that count to 4,006. The merged fix also preserves bond identities. We checked the file without running a simulation or testing the stable 8.6.1 release.",
         "references": [
           {
@@ -35,7 +35,7 @@
         "date": "2026-12-30",
         "checked_on": "2026-12-30",
         "evidence_type": "Development commit c87fe60 · build checks",
-        "title": "A missing file broke BioNeMo’s wheel build",
+        "title": "BioNeMo support for RFProteina on Hopper GPUs",
         "summary": "The RFProteina pair transition kernel for Hopper compiled from a Git checkout. Building a wheel from the source archive failed because the archive lacked bindings.cpp. BioNeMo now packages the C++, CUDA and header files together and checks the manifest against the native source files tracked in Git. NVIDIA reports that 281 contract tests passed. Two separate clipping checks still failed, with a discrepancy between 492 and 512. The build checks neither explain the discrepancy nor measure inference speed. The latest stable tag we found was v0.3.0.",
         "references": [
           {
@@ -54,7 +54,7 @@
         "date": "2026-12-30",
         "checked_on": "2026-12-30",
         "evidence_type": "4c43c56 compared with 04358ba · source and test",
-        "title": "OFoldX can score a prediction before it reaches disk",
+        "title": "In-memory scoring for FoldBench in OFoldX",
         "summary": "The FoldBench update touched three of the 15 files in the comparison. With the new score_case entry point, OFoldX can read predictions directly from memory, check for missing candidates and pass the scores to the summary without writing prediction files. The CPU test gives the top-ranked prediction an lDDT of 1 because it uses the reference itself as the prediction. The next check is to score the same outputs from memory and from disk, then compare which sample each run selects, what it counts in the denominator and how much time it spends on file I/O.",
         "references": [
           {
@@ -73,7 +73,7 @@
         "date": "2026-12-30",
         "checked_on": "2026-12-30",
         "evidence_type": "PRs 1480 and 1474 · faster branch 4dd48c3",
-        "title": "Why a 120 ms test appeared to take half a second",
+        "title": "GPU monitoring and timing in ColabFold-CUDA",
         "summary": "On a host with two RTX 4070 Ti cards, the monitor could pick the busier GPU and include a final polling delay. Matching devices by UUID and timing the subprocess directly changed the one-GPU reading from 457 MiB and 0.5 s to 4 MiB and 0.1 s. The test ran a stub, so the shorter time reflects a measurement fix. No inference ran faster. The monitor still reports whole-card usage and leaves unmatched devices blank. A separate fix preserves the GPU record when a FoldBench run resumes.",
         "references": [
           {
@@ -92,7 +92,7 @@
         "date": "2026-12-30",
         "checked_on": "2026-12-30",
         "evidence_type": "Open PR 1509 · ae684d0 · CPU fixture",
-        "title": "A missing score silently changed the top prediction",
+        "title": "Prediction ranking in ColabFold-CUDA",
         "summary": "Removing the score from the last row of a two-target ranking file changed the scorer’s choice from sample 1 to sample 0. The scorer still reported success. The proposed fix would reject rows with too few fields and tables with no entries. The author reports 50 passing tests with a stub evaluator and no evidence that any published scores changed. A separate fix has already landed on main. If the coordinates contain nonfinite values, the job stops before writing any predictions.",
         "references": [
           {
@@ -111,7 +111,7 @@
         "date": "2026-12-29",
         "checked_on": "2026-12-30",
         "evidence_type": "OpenDDE 2.0.1 · Kernel 1.1.1",
-        "title": "Two OpenDDE patches, no new checkpoint",
+        "title": "OpenDDE compatibility with earlier templates and kernels",
         "summary": "OpenDDE 2.0.1 restores template encoding for v1. On Linux x86-64 and ARM64, it accepts Kernel versions from 1.1.1 up to, but excluding, version 2. Kernel now checks the interfaces it calls, so it no longer requires the exact 2.0.0 source. It preserves the chunk size, attention bias, backend arguments and confidence inputs. The published GPU timings came from earlier 1.1.0 release candidates on x86-64. Those timings cover neither these patches nor ARM performance.",
         "references": [
           {
@@ -134,7 +134,7 @@
         "date": "2026-12-29",
         "checked_on": "2026-12-30",
         "evidence_type": "Kernel 1.1.0 RC10 vs ColabFold-CUDA · 117 H200 pairs",
-        "title": "The H200 timing advantage depends on which inputs you count",
+        "title": "OpenDDE and ColabFold-CUDA performance on H200",
         "summary": "On the 11 inputs selected by length for the README, Kernel saved a median of 8.0% in wall time. Across all 117 H200 pairs, the median saving was 5.4%. We divided Kernel’s wall time by ColabFold-CUDA’s for each input, calculated the percentage saved and then took the median. Kernel finished sooner in 80 cases and used less device memory in the sampled readings for all 117. Both engines returned five samples for each of two seeds. Only Kernel used head compression and early stopping, so the amount of work could differ. The CSV includes neither per-case accuracy nor kernel traces.",
         "references": [
           {
@@ -153,7 +153,7 @@
         "date": "2026-12-29",
         "checked_on": "2026-12-30",
         "evidence_type": "Issue 414 · client and server at 6543fea",
-        "title": "How a failed experiment ends up marked as completed",
+        "title": "Experiment status tracking in MADSci",
         "summary": "When the MADSci client sends a final status of failed to the end route, the server records completed. MADSci also has a separate route for failures. The code shows why the stored status can differ from the one the client sent, but it can’t tell us how often physical experiments fail or what a full run costs. A count of valid experiments per hour would need to reconcile the status the client sent with the stored record, the instrument result and its quality check.",
         "references": [
           {
@@ -176,7 +176,7 @@
         "date": "2026-12-29",
         "checked_on": "2026-12-30",
         "evidence_type": "Dec 29 data addition · sample ID audit at cc83d1a",
-        "title": "Only 65 of 105 score rows matched an experimental record",
+        "title": "Matching AbGround predictions to experimental records",
         "summary": "We used Sample ID to match four PD-L1 score sheets to the VHH experimental summary. We found matches for 0 of 40 BoltzGen rows, 20 of 20 Germinal rows, 20 of 20 HalluDesign rows and 25 of 25 OpenDDE rows. Of the 65 matches, 63 had a numeric single-point signal. None had a numeric dissociation constant. The 40 unmatched rows tell us which records we couldn’t link. They say nothing about whether binding failed. The sheets support neither an affinity ranking nor a claim about developability.",
         "references": [
           {
@@ -203,7 +203,7 @@
         "checked_on": "2026-12-29",
         "publisher": "OpenMM contributors",
         "evidence_type": "OpenMM 8.6.1 · issue 5695 and PR 5696",
-        "title": "When a successful OpenMM run returns zero",
+        "title": "Neighbor lists and energy calculations in OpenMM",
         "summary": "At a cutoff of 0.7 nm, OpenMM’s Reference and OpenCL backends both returned −698.104 kJ/mol for the same 1,000 particles. At 0.9 nm, Reference gave −712.704. OpenCL returned zero twice, even though OpenMM’s installation test had passed on the contributor’s Apple M3. The larger cutoff added more neighbors to the list. The host made room for them, but the GPU kernels still used the old limit and the retry kept the previous count. PR 5696 updates both kernels and clears the counter. The author reports that tests passed on Metal and OpenCL. The patch remains open, and a matching run on CUDA or HIP would tell us whether those backends share the problem.",
         "references": [
           {
@@ -229,7 +229,7 @@
         "date": "2026-12-29",
         "checked_on": "2026-12-29",
         "evidence_type": "Issue 5697 · open PR 5698, faba12d",
-        "title": "The GPU skipped the wrong pair",
+        "title": "Pair exclusions in OpenMM’s GPU kernels",
         "summary": "In a 27-particle example, OpenMM displayed exactly the same energy when asked to exclude pair (0, 2) as it did for (0, 1). The cutoff kernel skipped the first index less than or equal to the requested index. Requiring an exact match corrected that comparison, yet the contributor’s regression test still failed. Both kernels also assume the exclusions are in order, so the proposed patch sorts the list as well. The tests used zero-strength exceptions on Apple hardware.",
         "references": [
           {
@@ -252,7 +252,7 @@
         "date": "2026-12-29",
         "checked_on": "2026-12-29",
         "evidence_type": "Independent numerical check · Reference only",
-        "title": "Checking the OpenMM reference values without a GPU",
+        "title": "Independent checks of OpenMM reference energies and forces",
         "summary": "For the identical spheres in these examples, each included pair at distance r in nm contributes 2(q² − q) kJ/mol, where q = (0.2/r)⁶. We summed each pair once in NumPy 1.26.4 using the contributor’s grids and RandomState(1) offsets. Across five periodic cutoffs and ten exclusion cases, all 15 energies agreed with our local OpenMM 8.1.1.dev-54c1306 Reference backend to within 10⁻⁹ kJ/mol. For the five force arrays, each component agreed to within 10⁻¹⁰ kJ/mol/nm. That confirms the expected values. We did not run the reported 8.6.1 GPU binaries or test either patch.",
         "references": [
           {
@@ -275,7 +275,7 @@
         "date": "2026-12-29",
         "checked_on": "2026-12-29",
         "evidence_type": "Development commit 1144f22 · H100 timings from NVIDIA",
-        "title": "How Protenix decides when to stop",
+        "title": "Early stopping for Protenix inference in BioNeMo",
         "summary": "After each pass, BioNeMo compares the expected distances between token pairs with those from the previous pass. It ignores padding and stops only when the root mean square change is at most 0.5 Å for every item in the batch. Two passes can agree even if both differ from a known structure. NVIDIA reports that all 17 samples stopped after two to four of the six passes, with a geometric mean speedup of 1.67× for the forward pass. The commit mentions two marginal lDDT flags without giving per-sample results. For mixed batches, the open question is how pass counts, runtime and accuracy compare on the same inputs with early stopping disabled.",
         "references": [
           {
@@ -306,7 +306,7 @@
         "date": "2026-12-28",
         "checked_on": "2026-12-29",
         "evidence_type": "External scorer · f071253, then 383dc9b",
-        "title": "Two ways to count the wrong FoldBench result",
+        "title": "Interface matching and coverage in FoldBench",
         "summary": "Each interface record lists two reference chain names and two predicted chain names. By searching all four, the ColabFold-CUDA scorer could pick up another interface’s DockQ score. The port now matches only the reference pair, following FoldBench’s December 7 correction. Coverage had a separate problem. The scorer used to accept a score from any sample, even if the highest-ranked prediction had none. The evaluator now selects one sample per target before counting interfaces. The author reports that DockQ values changed for 16% of the retained protein interfaces but gives no total. That percentage cannot tell us how much accuracy changed across the benchmark.",
         "references": [
           {
@@ -333,7 +333,7 @@
         "date": "2026-12-28",
         "checked_on": "2026-12-29",
         "evidence_type": "Test fixtures · not benchmark runs",
-        "title": "If the best-ranked sample is missing a score, what counts?",
+        "title": "Handling missing scores in ColabFold-CUDA and OFoldX",
         "summary": "In a ColabFold-CUDA test, seed 6, sample 1 wins a three-way tie at 0.9. It has a score for interface C but none for B. The scorer cannot borrow B’s score from another sample. OFoldX tests a related question. Which references count in the denominator? Of four references, two have native contacts. Only one of those two has a scored prediction, and it passes. That makes the expected result 1/2. Counting only scored predictions would give 1/1, while counting every reference would give 1/4. The OFoldX test file is identical in the December 28 and 29 snapshots.",
         "references": [
           {
@@ -356,7 +356,7 @@
         "date": "2026-12-28",
         "checked_on": "2026-12-29",
         "evidence_type": "Preprint v1 · BenchBench experimental data",
-        "title": "One target accounted for most of the 22 extra binding calls",
+        "title": "Binding across targets in the Promera-2 benchmark",
         "summary": "The Promera-2 paper compares two panels of 24 designs for each of 17 targets. We counted 55 binding calls for Top 24 and 33 for Diverse 24. We traced 14 of the 22 extra calls to one target. Top 24 led on seven targets, tied on six and trailed on four. The lab used surface plasmon resonance to test the combined set of designs. Some designs belonged to both panels, and BenchBench had already reported the Top 24 result. Listing a design in both panels or reporting the same result in a second paper adds no independent experiment.",
         "references": [
           {
@@ -383,7 +383,7 @@
         "date": "2026-12-29",
         "checked_on": "2026-12-29",
         "evidence_type": "A100 output check · fda7bbb",
-        "title": "The same residue had two numbers",
+        "title": "Residue numbering across ColabFold-CUDA output files",
         "summary": "The structure file numbered a 22-residue chain from 101 to 122. The accompanying confidence file numbered it from 1 to 22. A program matching the files by residue number could miss every score. The port now uses the structure’s numbering in both files. In a second case, the contributor used no custom numbering and saw no change in the chain or residue identifiers. This comparison did not cover the Metal implementation.",
         "references": [
           {
@@ -402,7 +402,7 @@
         "date": "2026-12-29",
         "checked_on": "2026-12-29",
         "evidence_type": "Open PR 828 · 518950f",
-        "title": "How one bad template can interrupt a search",
+        "title": "Template realignment in AlphaFold 3",
         "summary": "AlphaFold 3 checks whether a hit is valid before it reaches the code that handles alignment failures. That validity check can itself trigger a realignment. The proposed change puts the check inside the handler so the program can log a failed hit, skip it and continue. The author reports 666 passing tests across two files. The run excluded seven tests that depend on external resources. The tests leave open how losing a template affects the prediction.",
         "references": [
           {
@@ -421,7 +421,7 @@
         "date": "2026-12-28",
         "checked_on": "2026-12-29",
         "evidence_type": "Open PRs 399 and 400 · offline tests",
-        "title": "What Biomni’s two mass spectrometry test suites leave out",
+        "title": "Mass spectrometry analysis with Biomni",
         "summary": "One proposed Biomni test suite checks whether an analysis recovers a known dilution. Its authors report 14 passing tests. The team behind the other suite reports 12 passing tests covering protein measurements and tandem mass spectra. In PR 399, the example prompt already tells the agent which methods to use. A stronger test would leave the choice to the agent, record which method it selects and count how often a scientist has to correct it. Neither proposal documents an instrument run or its full cost.",
         "references": [
           {
@@ -440,7 +440,7 @@
         "date": "2026-12-28",
         "checked_on": "2026-12-29",
         "evidence_type": "Hopper source change · a9d4f2a",
-        "title": "How BioNeMo avoids rereading the pair tensor",
+        "title": "Fused tensor operations in BioNeMo’s Hopper kernel",
         "summary": "BioNeMo used to write a 384-channel tensor during a pair update, then read it back to compute the attention bias. Its new Hopper kernel combines the 384→768→384 transition, residual update and bias projection. The kernel can also accumulate row sums of squares. The FP8 path checks the device and weights and can fall back to the original implementation. The code shows which read BioNeMo avoids, but the change comes with no measurements of HBM bandwidth or whole-model speedup.",
         "references": [
           {
@@ -463,7 +463,7 @@
         "date": "2026-12-28",
         "checked_on": "2026-12-29",
         "evidence_type": "B200 software checks · 80c36d2",
-        "title": "Why correcting the reference lowered RMSD",
+        "title": "Reference structures in BioNeMo’s RMSD calculations",
         "summary": "In one reported case, a BioNeMo runtime check scored an example against placeholder coordinates. When the software used the intended reference, the all-atom RMSD for that example fell from 17.58 Å to 0.303 Å. That drop reflects a correction to the scoring procedure. It cannot establish that a new model learned a better structure. NVIDIA reports that 667 software tests passed and four were skipped on B200. How the model performs in experiments remains an open question.",
         "references": [
           {
@@ -482,7 +482,7 @@
         "date": "2026-12-28",
         "checked_on": "2026-12-29",
         "evidence_type": "December 28 lead · source arithmetic",
-        "title": "How big is one RFProteina pair tensor?",
+        "title": "RFProteina pair tensors and GPU memory",
         "summary": "A comment in BioNeMo Inference Runtime says 768 MiB. The next line allows up to 2,097,152 rows. With 384 channels and two bytes per BF16 value, one dense tensor at that limit takes 1,610,612,736 bytes, or 1,536 MiB. The discrepancy is in the comment. It gives no indication that an allocation failed. Consider eight inputs of 1,024 tokens each. The code updates two inputs at a time over four waves. Each wave still includes every token pair for its two inputs, and the full output can stay allocated throughout. Measuring the savings requires a comparison of peak allocations for the same batch and a check that the outputs agree.",
         "references": [
           {
@@ -513,7 +513,7 @@
         "date": "2026-12-28",
         "checked_on": "2026-12-28",
         "evidence_type": "Source and test review · 6c0b278",
-        "title": "What BioNeMo’s 40% memory check leaves out",
+        "title": "Temporary memory use in BioNeMo",
         "summary": "When the runtime owns the storage, it can alternate between two pair buffers. It can also work on fewer inputs at a time. To test this second change, BioNeMo starts with eight inputs of 128 tokens and 256 pair channels. The test subtracts the starting allocation and the size of the returned tensor from peak memory. For the test to pass, processing one input per wave must use less than 40% of the temporary memory needed to process all inputs in a single wave. The threshold alone cannot establish a 60% reduction in total model memory. A separate BF16 test uses four inputs of 256 tokens and compares the output with that of a version that allocates fresh buffers.",
         "references": [
           {
@@ -536,7 +536,7 @@
         "date": "2026-12-28",
         "checked_on": "2026-12-28",
         "evidence_type": "Runtime change · 9ca2d37",
-        "title": "RFProteina’s insertion head can wait until the last step",
+        "title": "Scheduling RFProteina’s insertion head during inference",
         "summary": "RFProteina’s insertion head produces a square table for each input. If the predictor supports deferral, the simulator now requests the table only at the end of the specified interval. The sequence readout still runs at every step when enabled. In a four-step regression test, the expected number of calls to the insertion head drops from four to one. The test compares the final states and logits with zero tolerance. The call count shows which work the simulator skips. To know how much latency changes, we’d still need timings for the rest of the rollout.",
         "references": [
           {
@@ -559,7 +559,7 @@
         "date": "2026-12-28",
         "checked_on": "2026-12-28",
         "evidence_type": "CUDA Graph changes · 413bd2a and b3278d0",
-        "title": "A successful prediction can hide a CUDA Graph fallback",
+        "title": "CUDA Graph replay and fallback in BioNeMo",
         "summary": "CUDA Graph replay depends on stable memory addresses. If BioNeMo runs out of memory while copying inputs into static storage, it can now flag that input signature for ordinary eager execution. An upstream test simulates the allocation failure, checks the answer and inspects the fallback flag. A related change bypasses the cache of precomputed weights during capture so that eviction cannot invalidate addresses the graph uses. A latency trace needs to show the execution mode alongside each input shape. Without it, an eager retry can look like a slower GPU kernel.",
         "references": [
           {
@@ -582,7 +582,7 @@
         "date": "2026-12-28",
         "checked_on": "2026-12-28",
         "evidence_type": "Port merged to main · 126f7f6",
-        "title": "OFold ran out of memory after generating the coordinates",
+        "title": "Memory use during OFold confidence scoring",
         "summary": "On a 40 GB A100, the contributor’s 2,000-token test reached the confidence head while the denoiser’s temporary arrays were still in memory. The 24 pair-bias arrays alone took up about 3 GB. Once OFold released those arrays and other intermediates before confidence scoring, the run finished with a reported peak of 38.2 GB. It still failed at 2,250 tokens. The memory test used a random protein, one pass and one sample. The longer timing runs used different inputs, ten passes and five samples. The comparison included no measurement of the original PyTorch implementation on this card.",
         "references": [
           {
@@ -601,7 +601,7 @@
         "date": "2026-12-28",
         "checked_on": "2026-12-28",
         "evidence_type": "H100 measurements · PR 887 merged to faster",
-        "title": "A faster matrix multiply and a slower ESMFold2 run",
+        "title": "ESMFold2 performance across sequence lengths",
         "summary": "At 576 tokens, the contributor measured 436.46 ms for the matrix multiplies, down from 440.97 ms. Yet the warm run took 25.2 ms longer. At 1,088 tokens, the reported run time fell by 562.3 ms, or 5.10%. The contributor profiled the multiplies and timed the runs separately. The results show why matrix size matters when cuBLASLt chooses a tile. The patch enables the table for library versions from 120900 onward, though the measurements cover only 120901. The contributor reports matching output hashes at seven lengths. More repetitions on a second library version would show how much of the gain holds up.",
         "references": [
           {
@@ -620,7 +620,7 @@
         "date": "2026-12-28",
         "checked_on": "2026-12-28",
         "evidence_type": "Training compatibility · 6009c24",
-        "title": "Two missing columns kept two trainers from loading",
+        "title": "Training inputs for Protenix-2 and Mol-1",
         "summary": "The ColabFold-CUDA inference port added two DNA features for Protenix-2 and Mol-1, while the training code still built a 447-column input. The mismatch surfaced later as a normalization width error. The training code now builds 449 columns and checks the widths at load time. The contributor reports running training steps for both models on 1BRS using an A100. OpenBind-0 kept its 447-column input. This small compatibility check leaves long-run convergence and training throughput untested.",
         "references": [
           {
@@ -639,7 +639,7 @@
         "date": "2026-12-28",
         "checked_on": "2026-12-28",
         "evidence_type": "Revised report · original December 22, weights December 26",
-        "title": "One pass in 200 is enough to count a condition as covered",
+        "title": "Coverage and pass rates in HyDeNovo",
         "summary": "HyDeNovo-1.0 recorded at least one computational pass in 167 of 168 conditions. Some targets appear under several conditions. Reading that figure as 167 passes for every 168 designs would confuse coverage with the pass rate per attempt. We counted 33,600 attempts across the published rows, including the shared ligand cohort only once. The authors report 33,467 complete scores and count the remaining 133 attempts as failures. The December 28 revision clarifies which inputs each model received. The table reports AlphaFold 3 assessments and includes no experimental measurements of binding or function.",
         "references": [
           {
@@ -662,7 +662,7 @@
         "date": "2026-12-28",
         "checked_on": "2026-12-28",
         "evidence_type": "Cross-check of published tables · no new inference",
-        "title": "What did the same number of attempts cost each method?",
+        "title": "Comparing compute costs for protein design",
         "summary": "With all-atom protein inputs, each method had 4,800 attempts across 24 targets. We checked the RFD4-Proteina High rows in the October 21 reference snapshot. All 4,800 attempts had scores, 813 passed and 21 targets had at least one pass. The published batch totals work out to 4.01 GPU-seconds for generation plus 2.88 for AF3 scoring per attempt. HyDeNovo reports an average of 15.9 seconds for generation alone under a different setup. Dividing those times would ignore differences in hardware, batching and which stages each team timed. A fair cost comparison would require the same accounting for both methods, including failed attempts.",
         "references": [
           {
@@ -685,7 +685,7 @@
         "date": "2026-12-28",
         "checked_on": "2026-12-28",
         "evidence_type": "Open pull request 398 · 776705b",
-        "title": "What does a spatial analysis test prove about an agent?",
+        "title": "Testing Biomni’s spatial analysis tools",
         "summary": "A proposed Biomni extension registers ten spatial analysis tools. One test asks whether a spatial statistic can distinguish a smooth gradient from a checkerboard. Another checks the declared tool signatures against the registry. The contributor reports that twelve new tests passed. In each test, the code supplies the inputs and chooses the function. That leaves open whether an agent facing an unseen dataset can pick the right statistic, recognize a poor choice or recover without help. The proposed extension remains separate from the released package.",
         "references": [
           {
@@ -704,7 +704,7 @@
         "date": "2026-12-28",
         "checked_on": "2026-12-28",
         "evidence_type": "Draft PR 22602 · revision f7ebb61",
-        "title": "Why a calibration check needs an independent reference",
+        "title": "Calibration references for Opentrons instruments",
         "summary": "The Opentrons draft now distinguishes the station’s fixed reference from the instrument undergoing quality control. It records offsets that a later check can reuse. That assumes the fixture stays the same, so the record needs to identify the physical setup. The patch adds a protocol-analysis case, but the author reports no validation on a robot or peripheral for this review. Can the station detect a stale calibration after an interruption? How often does someone have to step in?",
         "references": [
           {
@@ -723,7 +723,7 @@
         "date": "2026-12-27",
         "checked_on": "2026-12-28",
         "evidence_type": "Open PR 25 · isolated CPU arithmetic",
-        "title": "Why Mol-1 can miss a scale factor on short queries",
+        "title": "Attention scaling for short queries in Mol-1",
         "summary": "Mol-1 uses Torch for queries of length 16 or less. In the reported case, the caller had requested cuEquivariance, which normally applies a scale factor internally. By the time the code switched to Torch, the projection had already skipped that factor. For a head of width four, the two logits should be 0.5 and 0. In our NumPy replay, those logits gave the first softmax weight a value of 0.622459. With logits of 1 and 0, it rose to 0.731059. The proposed fix chooses the backend before projection. Our two-query example checks only the arithmetic. We don’t know how the missing factor affects a trained checkpoint or the Arena leaderboard.",
         "references": [
           {
@@ -746,7 +746,7 @@
   },
   "highlights": {
     "aidd": {
-      "title": "OpenDDE cut memory failures from 24 to zero. What happened to accuracy?",
+      "title": "Memory use and prediction accuracy in OpenDDE",
       "summary": "Aureka tested two versions of OpenDDE-Kernel on the same 117 antibody–antigen complexes using an 80 GB A800. OpenBench assigns a score of zero to any run that exhausts device memory. Across 223 interfaces, the share of top-ranked predictions reaching a DockQ score of 0.23 rose from 57.85% to 62.33% with the 1.1.0 release candidates.",
       "takeaway": "Both versions produced all 25 outputs for 173 interfaces. On that subset, mean DockQ for the top-ranked prediction slipped from 0.4871 to 0.4752. The 95% bootstrap interval for the change includes zero. The reduction in memory failures is clear. To tell how much it contributed to the higher pass rate, we still need to compare the two versions at the same threshold on those 173 interfaces.",
       "references": [
