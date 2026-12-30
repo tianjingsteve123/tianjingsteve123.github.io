@@ -309,7 +309,7 @@ class TechnologyWatchTests(unittest.TestCase):
                     figure = root.by_id("tw-metric-" + metric["id"])
                     self.assertIn(metric["conditions"], figure.text)
 
-    def test_daily_tabs_merge_overlapping_issues_and_scope_reports_and_charts_to_publication(self):
+    def test_daily_editions_merge_overlapping_issues_and_scope_reports_and_charts_to_publication(self):
         reports = [row for issue in self.issues for row in issue["items"]["aidd"]]
         metrics = [row for issue in self.issues for row in issue.get("technical_metrics", [])]
         dates = sorted({row["date"] for row in reports}, reverse=True)
@@ -326,11 +326,16 @@ class TechnologyWatchTests(unittest.TestCase):
                 self.assert_technical_only(root)
                 root.by_id("weekly")
                 daily = root.by_id("daily")
-                tabs = daily.find_all("nav", **{"aria-label": "Daily editions"})[0].find_all("a")
-                self.assertEqual([a.attrs["href"] for a in tabs],
+                nav = daily.find_all("nav", **{"aria-label": "Technology editions"})[0]
+                disclosure = nav.find_all("details", **{"class": "edition-dates"})[0]
+                self.assertNotIn("open", disclosure.attrs)
+                self.assertEqual(disclosure.find_all("summary")[0].text, f"All published dates ({len(dates)})")
+                self.assertFalse(nav.find_all("button"))
+                links = disclosure.find_all("a")
+                self.assertEqual([a.attrs["href"] for a in links],
                                  [f"/digital-biology/daily/{day}/" for day in dates])
-                self.assertEqual([a.find_all("time")[0].attrs["datetime"] for a in tabs], dates)
-                self.assertEqual([a.attrs["href"] for a in tabs if a.attrs.get("aria-current") == "page"],
+                self.assertEqual([a.find_all("time")[0].attrs["datetime"] for a in links], dates)
+                self.assertEqual([a.attrs["href"] for a in links if a.attrs.get("aria-current") == "page"],
                                  [f"/digital-biology/daily/{selected}/"])
                 self.assertTrue(daily.find_all("a", rel="bookmark", href=f"/digital-biology/daily/{selected}/"))
                 self.assertNotIn("Weekly introduction for", root.text)
@@ -362,7 +367,6 @@ class TechnologyWatchTests(unittest.TestCase):
                 options = picker.find_all("option")
                 self.assertEqual([o.attrs["value"] for o in options], paths)
                 self.assertEqual([o.attrs["value"] for o in options if "selected" in o.attrs], [paths[i]])
-                self.assertEqual(root.by_id("edition-tabs").find_all("a", href=paths[i])[0].attrs["aria-current"], "page")
                 adjacent = root.find_all("div", **{"class": "edition-adjacent"})[0]
                 self.assertTrue(adjacent.find_all("a", href=weekly.BASE))
                 for relation, index in (("prev", i + 1), ("next", i - 1)):

@@ -47,7 +47,7 @@ Run `python3 -m unittest discover -s tools -p 'test_*deal*.py'` after framework 
 
 [Technology Daily](/digital-biology/#daily) opens the most recent date with a published technical report. The old `#weekly` bookmark opens the same view. Keep the existing daily review at **18:00 Asia/Shanghai**. Pipeline, regulatory, financing and commercial news live in Deals. Courses and Workspace remain independent.
 
-Each `items.aidd` report belongs to the date in its `date` field. The renderer combines the same calendar day across source files, including overlapping coverage windows. Each published day has a permanent `/digital-biology/daily/YYYY-MM-DD/` page. Use the date tabs, the shared Deals date picker or the adjacent brief links to read a single day. Omit empty days. A new check of an older report keeps its publication date.
+Each `items.aidd` report belongs to the date in its `date` field. The renderer combines the same calendar day across source files, including overlapping coverage windows. Each published day has a permanent `/digital-biology/daily/YYYY-MM-DD/` page. Use the same date picker and adjacent brief links as Deals. Keep the list of all published dates collapsed by default. Omit empty days. A new check of an older report keeps its publication date.
 
 The highlight appears on the latest date cited by its references if that day has reports. Otherwise the first report leads its own date. Keep the lead and `technical_metrics` with supporting evidence. A figure appears on its `source_date` when that day has a report. Preserve prior background, standalone historical figures and the original introduction in the existing `/digital-biology/weeks/` archives. Research watch has separate filters and opens from the current landing page.
 

@@ -11,7 +11,7 @@ import deal_framework
 import deal_essays
 import deal_i18n
 import technology_watch
-from brief_editions import edition_controls
+from brief_editions import edition_navigation, time_label
 from illustrated_course import chapter_image, gallery_styles
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -367,25 +367,6 @@ def technology_days(issues):
     return dict(sorted(days.items(), reverse=True))
 
 
-def date_tabs(days, selected):
-    controls = edition_controls(selected, list(days), base=BASE + "daily/", latest=BASE, section="technology")
-    links = []
-    for key in days:
-        day = date.fromisoformat(key)
-        active = ' aria-current="page"' if key == selected else ''
-        links.append(f'<a href="{BASE}daily/{key}/"{active} aria-label="{day:%A}, {label(key)}">'
-                     f'<time datetime="{key}"><span>{day:%a}</span>{day:%b} {day.day}<small>, {day.year}</small></time></a>')
-    return f'''<div class="edition-tools">
-{controls}
-<button type="button" hidden class="all-dates" aria-expanded="false" aria-controls="edition-tabs">All published dates ({len(days)})</button>
-</div>
-<nav class="day-nav" id="edition-tabs" aria-label="Daily editions">
-<button type="button" hidden aria-label="Show newer dates"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 4-6 6 6 6"/></svg></button>
-<div class="day-tabs">{"".join(links)}</div>
-<button type="button" hidden aria-label="Show older dates"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 4 6 6-6 6"/></svg></button>
-</nav>'''
-
-
 def render_daily(days, selected, *, current=False):
     day = days[selected]
     reports, metrics = day["reports"], day["metrics"]
@@ -398,6 +379,7 @@ def render_daily(days, selected, *, current=False):
         origin = ""
     permalink = f"{BASE}daily/{selected}/"
     count = 1 + len(other)
+    navigation = edition_navigation(selected, days, base=BASE + "daily/", latest=BASE, section="technology")
     evidence = f'<a href="#technology-evidence">{len(metrics)} measurement{"s" if len(metrics) != 1 else ""}</a>' if metrics else ""
     watch = ""
     if current:
@@ -407,9 +389,9 @@ def render_daily(days, selected, *, current=False):
     body = f'''<div id="weekly"><div id="daily"{origin}>
 <header class="daily-heading">
 <h1>Technology Daily</h1>
-<nav aria-label="In this edition"><a class="date" href="{permalink}" rel="bookmark">{biology_deals.time_label(selected)}</a><a href="#aidd">{count} report{"s" if count != 1 else ""}</a>{evidence}<a href="{"" if current else BASE}#technology-watch">Research watch</a></nav>
+<nav aria-label="In this edition"><a class="date" href="{permalink}" rel="bookmark">{time_label(selected)}</a><a href="#aidd">{count} report{"s" if count != 1 else ""}</a>{evidence}<a href="{"" if current else BASE}#technology-watch">Research watch</a></nav>
 </header>
-{date_tabs(days, selected)}
+{navigation}
 <div class="tracks" id="sources">{column(lead, other, metrics)}</div>
 {technology_watch.render_metrics(metrics)}
 <footer class="daily-footer"><a href="#daily">Back to dates ↑</a></footer>

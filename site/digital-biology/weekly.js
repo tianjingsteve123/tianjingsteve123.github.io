@@ -7,47 +7,6 @@
   const find = document.getElementById('find');
 
   const daily = document.getElementById('daily');
-  const tabs = daily?.querySelector('.day-tabs');
-  if (tabs) {
-    const nav = tabs.parentElement;
-    const [newer, older] = nav.querySelectorAll('button');
-    const all = daily.querySelector('.all-dates');
-    const dates = Array.from(tabs.querySelectorAll('a'));
-    const selected = tabs.querySelector('[aria-current]');
-    const update = () => {
-      newer.disabled = tabs.scrollLeft < 1;
-      older.disabled = tabs.scrollLeft + tabs.clientWidth >= tabs.scrollWidth - 1;
-    };
-    const reveal = link => {
-      const width = link.getBoundingClientRect().width;
-      const left = link.offsetLeft;
-      if (left < tabs.scrollLeft - 1 || left + width > tabs.scrollLeft + tabs.clientWidth + 1) {
-        tabs.scrollLeft = left - Math.floor(tabs.clientWidth / width / 2) * width;
-      }
-      update();
-    };
-    const expand = open => {
-      all.setAttribute('aria-expanded', String(open));
-      nav.classList.toggle('compact', !open);
-      newer.hidden = older.hidden = open;
-      if (!open) reveal(selected);
-    };
-    all.hidden = false;
-    all.addEventListener('click', () => expand(all.getAttribute('aria-expanded') === 'false'));
-    newer.addEventListener('click', () => tabs.scrollLeft -= tabs.clientWidth);
-    older.addEventListener('click', () => tabs.scrollLeft += tabs.clientWidth);
-    tabs.addEventListener('scroll', update);
-    tabs.addEventListener('keydown', event => {
-      const index = dates.indexOf(event.target);
-      const target = {ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: dates.length - 1}[event.key];
-      if (event.altKey || event.metaKey || event.ctrlKey || !dates[target]) return;
-      event.preventDefault();
-      dates[target].focus({preventScroll:nav.classList.contains('compact')});
-      reveal(dates[target]);
-    });
-    expand(false);
-    window.addEventListener('resize', () => reveal(selected));
-  }
 
   // Keep queries on this device and search only the published edition.
   if (find && search?.showModal) {

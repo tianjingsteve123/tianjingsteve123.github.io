@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 from urllib.parse import urlsplit
 
-from brief_editions import edition_controls
+from brief_editions import edition_navigation, time_label
 from deal_map_data import build_map_data
 from deal_map_view import render_map
 import deal_context
@@ -82,11 +82,6 @@ def load_deals(folder):
     if not editions:
         raise ValueError("Missing daily deals edition")
     return editions
-
-
-def time_label(day):
-    d = date.fromisoformat(day)
-    return f'<time datetime="{d}">{d:%b} {d.day}, {d.year}</time>'
 
 
 def definitions(labels, data):
@@ -176,21 +171,6 @@ def article(row, index, day):
 </article>'''
 
 
-def edition_navigation(day, editions):
-    """Share archive dates across editions without importing another day's cases."""
-    dates = sorted({date.fromisoformat(edition["date"]).isoformat()
-                    for edition in editions} | {date.fromisoformat(day).isoformat()}, reverse=True)
-    controls = edition_controls(day, dates, base=BASE, latest=BASE, section="deal")
-    links = "".join(
-        f'<li><a href="{BASE}{value}/"' + (' aria-current="page"' if value == day else '')
-        + f'>{time_label(value)}</a></li>'
-        for value in dates)
-    return f'''<nav class="deal-archive" aria-label="Deal editions">
-{controls}
-<details class="edition-dates"><summary>All published dates ({len(dates)})</summary><ul>{links}</ul></details>
-</nav>'''
-
-
 def brief(issue, previous, editions=None, funds=None, contexts=None, context_cutoff=None, frozen_context=None, essays=()):
     rows = issue["cases"]
     items = "".join(f'''<li><a href="#{row['id']}"><span>{i:02d}</span>
@@ -214,7 +194,8 @@ def brief(issue, previous, editions=None, funds=None, contexts=None, context_cut
                     f'<div class="deal-lenses">{lenses}</div></section>')
     context = deal_context.render(contexts, context_cutoff or issue["date"], editions or [issue], frozen_context) if contexts else ""
     section_links = ('<nav class="deal-sections" aria-label="Deals research"><a href="#deal-map">Transactions &amp; comparison</a><a href="#pipeline">Pipeline evidence</a><a href="#investment">Investment context</a></nav>' if contexts else '')
-    archive = edition_navigation(issue["date"], editions or [issue])
+    archive = edition_navigation(issue["date"], [entry["date"] for entry in editions or [issue]],
+                                 base=BASE, latest=BASE, section="deal")
     if essays:
         mast = f'''<header class="deal-mast deals-front">
 <div class="deals-title"><h1>Biopharma deals</h1><div class="deal-dateline">
