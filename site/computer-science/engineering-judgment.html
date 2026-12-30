@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>代码交给 AI，工程判断力怎么练？ · Computer Science Daily</title>
+<style>
+body{margin:auto;max-width:740px;padding:32px 6vw 64px;color:#192f34;background:#fafbf8;font:17px/1.88 system-ui,sans-serif}a,small,b{color:#006958}a{text-underline-offset:4px}h1,h2,h3{line-height:1.35;text-wrap:balance}h1{font-size:clamp(31px,5vw,47px);letter-spacing:-.04em}h2{border-top:1px solid #c9d7d1;padding-top:26px;margin-top:42px;font-size:25px}h3{font-size:19px;margin-bottom:0}nav,footer{font-size:14px}aside,details{padding:18px 22px;background:#e6f3eb;border-left:3px solid #14715b;margin:24px 0}summary{cursor:pointer;font-weight:650}code{overflow-wrap:anywhere;font-size:.92em}li{margin:12px 0}ol{padding-left:1.4em}footer{margin-top:42px;border-top:1px solid #c9d7d1;padding-top:20px}
+</style>
+<nav><a href="./#daily/2026-12-30/engineering-judgment">← Computer Science Daily</a>　 /　2026.12.30</nav>
+<main><h1>代码交给 AI，工程判断力怎么练？</h1>
+<p>你预测 HTTP/2 在突发流量下会更慢。压测跑完，P99 果然差了几倍。此时你会建议团队放弃迁移，还是先检查测试机的 CPU 配置？</p>
+<p>Cindy Sridharan 在<a href="https://copyconstruct.medium.com/how-to-grow-as-an-engineer-when-you-no-longer-write-code-aa3cfb5c1d11">原文</a>中记录了这个真实的判断时刻。它揭示了使用编程智能体时最容易丢掉的一次学习机会。一个与预期相符的数字，可能让人过早停止追问。</p>
+<h2>01　把省下的实现时间用在哪里</h2>
+<p>作者用 goodput 描述有实际价值的产出。智能体可以让团队同时尝试更多设计，也可以让团队更快地堆积无人使用的功能。决定做什么时，先写清楚结果会改变谁的哪项决定。比如“新协议能否承受线上突发流量”关系到迁移决策，“再实现一个协议版本”本身没有回答这个问题。</p>
+<p>她把工程品味拆成选题与实现两部分。选题需要判断哪些需求值得投入，设计需要知道可以删掉哪些复杂性。跨领域借来的想法可以让智能体迅速做成多个原型。要辨别它们的优劣，工程师依然得理解线程调度、排队和带宽。最适合亲自参与的地方，恰恰是连验收条件都还在变化的地方。</p>
+<aside><b>动手前写三行</b><br>我预测会看到什么？为什么？<br>还有什么机制也能产生相同的曲线？<br>哪一次改动最能区分这两种解释？</aside>
+<h2>02　RPC 迁移中，三次证据改变了决策</h2>
+<small>以下数字来自作者的具体环境，不能当作 HTTP/2 的普遍性能参数。</small>
+<h3>第一次，发压端自己停了下来</h3>
+<p>本地测试中，请求没有按计划发出。一个智能体将停顿归因于操作系统，另一个发现停顿与大读请求相关。原来发送线程还负责给每份 8 MiB 的响应计算校验和。只看服务端延迟，就会漏掉客户端根本没能及时发出的流量。</p>
+<h3>第二次，预测对了，原因却错了</h3>
+<p>修好工具后，HTTP/2 在集群突发压测中的尾延迟仍然很差。作者原本怀疑协议额外开销，遥测却显示 CPU 受限。线上服务绑定了 CPU 核，测试环境没有。先对齐配置再测，差距大幅缩小。若直接接受调事件循环的建议，团队可能会把测试环境的问题带进产品设计。</p>
+<h3>第三次，CPU 用量降了，容量没有增加</h3>
+<p>性能剖析发现，单是逐请求日志就占去一成以上的服务端 CPU。清理多处共性开销后，CPU 用量下降约 20%，尾延迟恶化前能承受的请求量却没增加。继续加压时，网络流量在约 14 Gbit/s 处趋平，此时约一半核心仍然空闲。接下来最有信息量的比较，是在网络饱和前观察延迟。</p>
+<p>在饱和线以下，HTTP/2 达到 P99 目标。超过容量约 5% 时，两者都有超过一成的请求等待十秒以上。旧协议的中位延迟约 1.6 秒，HTTP/2 约 10 毫秒，但后者最慢的 1% 等待时间接近前者的两倍。对于一个需要等待多个下游结果才能返回的服务，少量极慢请求可能影响很多上游操作。此时应该让业务方明确超时与降级策略。继续优化平均值无法代替这项决定。</p>
+<h2>03　AI 会让人失去调试能力吗？</h2>
+<p><a href="https://www.anthropic.com/research/AI-assistance-coding-skills">Anthropic 的随机对照研究</a>让 52 名以初级工程师为主的参与者学习陌生的 Python 异步库 Trio。AI 组即时测验平均 50 分，手写组 67 分，差距最大的是调试题。AI 组平均快约两分钟，时间差没有达到统计显著。</p>
+<p>这项研究测量的是短时学习。它无法判断资深工程师长期使用智能体后的能力变化。研究中主动追问解释的人表现较好，但提问方式没有随机分配，不能据此认定某种提示词必然有效。一个更贴近个人成长的检验是隔天换一条故障曲线，关掉助手，独立写出下一步查什么、为什么。</p>
+<h2>04　迁移到 vLLM 与 SGLang 压测</h2>
+<small>以下为建议实验，未运行。示例阈值与算例均不代表框架实测结果。</small>
+<p>假设某次更新让总输出 tokens/s 上升，用户却更久才看到第一个字。先把问题改写成“给定响应时间要求，每秒能完成多少个达标请求”。这里的 goodput 是具体服务指标，和作者对工程价值的比喻有不同口径。</p>
+<ol>
+<li><b>事先定义成功。</b>例如首 token 等待时间 TTFT ≤ 500 ms，首 token 之后平均每个输出 token 耗时 TPOT ≤ 50 ms。限定输出至少两个 token。逐请求同时判定两项，成功且达标的请求数除以测量秒数。另报错误率、超时率和 P99，防止失败样本悄悄消失。<a href="https://docs.vllm.ai/en/latest/cli/bench/serve/">vLLM 文档</a>支持 <code>--goodput ttft:500 tpot:50</code>。</li>
+<li><b>重放同一份请求。</b>锁定模型版本、精度、硬件、并行度、输入输出长度分布及前缀复用比例。两端使用同一客户端、流式接口和到达时间表。分别测稳定到达与等平均速率的突发到达，区分冷缓存和热缓存。预热后交替运行，每档至少三轮，保留逐请求时间戳。</li>
+<li><b>先验证测量工具。</b>记录计划发送、实际发送、首 token、末 token 四个时刻。若实际发送落后计划，先分离客户端的响应解析工作并复测。若发送准时，TTFT 升高而 TPOT 稳定，再查排队时间、长提示词占比和 prefill 耗时。单看 TTFT 不能断定 GPU 算力不足。</li>
+<li><b>寻找能推翻判断的证据。</b>若怀疑 KV 缓存压力，记录缓存占用、抢占与重算，固定输入与到达轨迹，只调整可用缓存预算。在显存安全范围内，若抢占减少而尾延迟仍高，就要转查调度或其他瓶颈。若两端均达到业务目标且差异小于重复测量的波动，暂缓迁移。</li>
+</ol>
+<details><summary>自测题　两个引擎各跑 60 秒，哪个更值得部署？</summary>
+<p>同样发出 1,200 个请求。A 完成 1,200 个，其中 900 个同时达标。B 完成 1,100 个，其中 990 个同时达标，另有 100 个超时。</p>
+<p>A 的达标吞吐为 15 请求/秒，B 为 16.5 请求/秒。若业务要求超时率低于 1%，B 的 8.33% 已经越界。即使达标吞吐高 10%，它也无法通过验收。先检查超时集中在哪一类请求，再决定是否调整调度策略。</p></details>
+<h2>05　下一次读性能 PR 时</h2>
+<p>试着让智能体先隐藏作者的结论，只展示配置和数据。自己写一条因果解释，再要求它提出一个竞争解释，并找出成本最低的区分实验。最后打开原结论，记录哪一条证据改变了你的判断。四周后换一组没见过的数据，检查能否独立发现缺失的对照。</p>
+<p>这项练习留下的成果应该是一条有边界的建议。写清楚在哪种负载下值得采用、什么时候会失效，以及出现哪条新证据就撤回建议。</p></main>
+<footer>延伸阅读　<a href="https://copyconstruct.medium.com/how-to-grow-as-an-engineer-when-you-no-longer-write-code-aa3cfb5c1d11">Cindy Sridharan 原文</a>　·　<a href="https://www.anthropic.com/research/AI-assistance-coding-skills">技能形成研究</a>　·　<a href="https://docs.vllm.ai/en/latest/cli/bench/serve/">vLLM 压测参数</a></footer></html>
