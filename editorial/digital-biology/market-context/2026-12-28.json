@@ -1,10 +1,28 @@
 {
   "date": "2026-12-28",
   "coverage_from": "2026-12-28",
-  "through": "2026-12-29",
-  "summary": "A change in a lab value, a new trial and a debt repayment each tell us something different about a drug company’s prospects.",
+  "through": "2026-12-30",
+  "summary": "How many patients reached the endpoint, and how many people with coverage will fill a prescription? The denominator changes what each announcement means.",
   "items": {
     "pipeline": [
+      {
+        "source_id": "tennor-pji-12-month",
+        "publisher": "TenNor Therapeutics",
+        "date": "2026-12-29",
+        "evidence_type": "Phase IIa · 12-month follow-up",
+        "title": "Ten people enrolled. Why did only seven count toward efficacy?",
+        "summary": "TenNor included seven patients with confirmed Gram-positive infection after joint replacement. At 12 months, it reported treatment success in all five early or acute cases and one of two chronic cases. All seven received TNP-2092 plus systemic antibiotics without debridement or implant replacement. There was no parallel control to isolate the benefit of TNP-2092. The next study plans 40 participants and measures failure within six months. It compares two schedules in early or acute disease and follows chronic cases separately. It cannot directly compare this approach with surgery.",
+        "references": [
+          {
+            "label": "TenNor · December 29 HKEX filing (PDF)",
+            "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1229/2026122901615.pdf"
+          },
+          {
+            "label": "NCT07858916 · phase IIb groups and endpoint",
+            "url": "https://clinicaltrials.gov/api/v2/studies/NCT07858916"
+          }
+        ]
+      },
       {
         "source_id": "micot-mt1013-iii",
         "publisher": "Shaanxi Micot Pharmaceutical Technology",
@@ -87,6 +105,20 @@
       }
     ],
     "investment": [
+      {
+        "source_id": "tonix-tonmya-pbm-dec28",
+        "publisher": "Tonix Pharmaceuticals",
+        "date": "2026-12-28",
+        "evidence_type": "US reimbursement · expanded coverage",
+        "title": "What would wider insurance coverage mean for TONMYA sales?",
+        "summary": "Tonix said a new agreement with a US pharmacy benefit manager added about 16 million people to plans covering TONMYA for adults with fibromyalgia. That brings total reach to roughly 222 million of 314 million insured people in its estimate. Most of that population may never need the drug. To estimate revenue, start with eligible patients, then check approved claims, refills and what Tonix keeps after rebates. The company did not disclose those figures in this announcement.",
+        "references": [
+          {
+            "label": "Tonix · December 28 payer agreement",
+            "url": "https://ir.tonixpharma.com/news-events/press-releases/detail/1655/tonix-pharmaceuticals-announces-another-major-payer"
+          }
+        ]
+      },
       {
         "source_id": "veraxa-high-trail-final-payment",
         "publisher": "VERAXA Biotech",

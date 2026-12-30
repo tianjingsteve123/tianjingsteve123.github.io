@@ -1,0 +1,861 @@
+{
+  "date": "2026-12-30",
+  "cutoff": "2026-12-30T10:55:07+08:00",
+  "editorial_version": 2,
+  "headline": "What would it take for Yaojing to earn US$2.52 billion?",
+  "summary": "One heart drug is covered today. Two more depend on the partner exercising its options. The first US$28.5 million combines an upfront fee with near-term milestones. In Korea, a fund backed Atomatrix, whose software ranks drug candidates. The next test is whether that ranking saves time in the lab.",
+  "coverage_note": "We reviewed public disclosures from December 29 at 12:53 to December 30 at 10:55 Shanghai time and checked the preceding 48 hours for omissions. We added a December 23 oncology license under its original date. We checked six publications and ten investors. Endpoints, Fierce Biotech, STAT, ARCH and some direct regulatory pages were inaccessible. We used public copies of issuer filings where available. The search may have missed deals.",
+  "cases": [
+    {
+      "id": "yaojing-kardia-shuttle",
+      "event_date": "2026-12-30",
+      "transaction_type": "bd",
+      "parties": "Beijing Yaojing × undisclosed overseas partner",
+      "status": "Research agreement and license signed",
+      "amount": "US$28.5M upfront and near-term milestones combined",
+      "title": "Yaojing licenses one cardiac drug program with options for two more",
+      "terms": "Hotgen owns 38% of Yaojing. Its filing covers one program and options for up to two more. The US$2.52 billion ceiling assumes all options and milestones. Payments go to Yaojing. Hotgen has no stated right to 38% of each payment.",
+      "rationale": "The partner can assess whether the delivery system works in one program before expanding. Hotgen mentions heart failure and inherited cardiomyopathy as potential uses but does not identify the licensed indication.",
+      "competition": "A rival that delivers less material to the heart overall could still deliver more active drug to the relevant cells. Patent coverage and rights to use the platform outside these programs remain unclear.",
+      "risk": "An oligonucleotide can reach the heart without affecting its intended RNA. The filing supplies no cell-specific exposure, functional data or patient outcomes.",
+      "watch": "Look for a named candidate and the first confirmed receipt. Section III lists royalties separately, while the risk summary groups them under the cap. The parties need to reconcile the two descriptions.",
+      "anatomy": {
+        "target": "The heart is the destination. The molecular target remains undisclosed.",
+        "epitope": "The filing identifies no binding site on cardiac cells.",
+        "scaffold": "Kardia Shuttle is the delivery platform. The carrier chemistry is unknown.",
+        "binder": "Neither the targeting component nor the RNA sequence is public in this filing.",
+        "format": "A cardiac oligonucleotide candidate. The filing does not specify the oligonucleotide class."
+      },
+      "tools": {
+        "rfd4": "No protein component has been identified for RFD4 to design.",
+        "md": "Molecular dynamics would need a defined carrier and binding partner. It could not establish heart function.",
+        "rosalind": "An evidence review should separate whole-heart uptake, intracellular activity and cardiac function."
+      },
+      "course_lens": {
+        "evidence_gate": "Does the candidate change its intended target in the relevant cells at a tolerated exposure, and does cardiac function improve?",
+        "capital_question": "How much of the US$28.5M is available for delivery and safety work before the first milestone? The payment split and cost sharing are unknown.",
+        "focus": "function"
+      },
+      "map": {
+        "modality": "Cardiac oligonucleotide delivery",
+        "stage": "Research collaboration, clinical entry unconfirmed",
+        "asset": "Kardia Shuttle",
+        "targets": []
+      },
+      "economics": {
+        "initial": "US$28.5M includes the upfront and near-term milestones in installments after effectiveness. Upfront alone and receipt undisclosed.",
+        "contingent": "Section III caps upfront and milestones together at US$2.52B if all options and milestones are met. Do not add US$28.5M again.",
+        "royalties": "Section III lists net-sales royalties separately. A risk summary groups royalties into US$2.52B. The rate and exact perimeter of the cap need clarification.",
+        "financing": "No new equity investment disclosed. Hotgen reports a 38% holding as of disclosure.",
+        "rights": "Exclusive development, manufacturing and sales worldwide except mainland China, Hong Kong, Macao and Taiwan for one candidate."
+      },
+      "references": [
+        [
+          "Hotgen · filing 2026-064, section III (Chinese PDF via Eastmoney)",
+          "https://pdf.dfcfw.com/pdf/H2_AN202612291833322461_1.pdf"
+        ]
+      ]
+    },
+    {
+      "id": "atomatrix-jeju-canddie",
+      "parties": "Atomatrix × AX Startup Hub Open Innovation Fund",
+      "event_date": "2026-12-30",
+      "transaction_type": "venture",
+      "status": "Fund reports investment in Atomatrix",
+      "amount": "Investment amount undisclosed",
+      "title": "Can Atomatrix help a drug team rule out unpromising compounds sooner?",
+      "terms": "On December 30, the Jeju Center for Creative Economy & Innovation announced an investment in Atomatrix through a fund it manages with 큐네스티. Hana Securities is a limited partner in the fund. The notice discloses neither a direct investment by Hana in Atomatrix nor financial terms for the startup.",
+      "rationale": "Atomatrix combines AI with molecular dynamics to predict how tightly a compound binds a protein. Its CANDDIE service could help customers decide which molecules to test first. Jeju plans to connect the team with industry partners for evaluation. Atomatrix targets the first half of 2027 for a cloud release.",
+      "competition": "A medicinal chemist can already rank compounds with docking software and expert judgment. In a 2025 paper cited by Atomatrix, predicted binding affinities tracked measurements on selected receptors, but accuracy depended in part on the starting pose. The study does not establish that customers find useful compounds sooner.",
+      "risk": "Tight binding alone cannot tell a team whether the compound activates or blocks a receptor, changes the intended cell response or reaches the relevant tissue at a tolerable dose. The announcement names no disease, clinical candidate or patent rights.",
+      "watch": "Compare both rankings on unseen compounds with the same lab budget. Track how many meet a prespecified functional threshold, including the cost and time of failures. The release describes no use of new assay results for active learning, supervised updates or reinforcement learning.",
+      "anatomy": {
+        "target": "The study covers several receptors. No specific drug target is part of the investment.",
+        "epitope": "No antibody binding site is specified.",
+        "scaffold": "No chemical structure series is disclosed.",
+        "binder": "Candidate molecules are ranked by predicted binding to a protein.",
+        "format": "CANDDIE is drug design software."
+      },
+      "tools": {
+        "rfd4": "RFD4 designs proteins. The question here is how to rank small molecules.",
+        "md": "Atomatrix describes molecular dynamics as part of its binding calculations. Those estimates still need functional testing.",
+        "rosalind": "An evidence review should distinguish published receptor benchmarks from prospective customer results."
+      },
+      "course_lens": {
+        "focus": "learning",
+        "evidence_gate": "At the same cost, does the ranking yield more compounds with the intended cell response in a new project?",
+        "capital_question": "Include GPU time, software, any automated review, chemist time, synthesis and repeat testing. Does the service reduce total cost per useful result or shift spending from the lab to computing?"
+      },
+      "references": [
+        [
+          "Jeju CCEI · December 30 investment announcement",
+          "https://ccei.creativekorea.or.kr/jeju/info/pr_view.do?no=39986"
+        ],
+        [
+          "Atomatrix · CANDDIE cloud launch plan",
+          "https://www.atomatrix.co.kr/en/platform"
+        ],
+        [
+          "Atomatrix · BARon and the company’s cited research",
+          "https://www.atomatrix.co.kr/en/baron"
+        ],
+        [
+          "Kim et al., Chemical Science · receptor binding study",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC12118577/"
+        ]
+      ],
+      "map": {
+        "asset": "CANDDIE drug design platform",
+        "modality": "AI and molecular dynamics",
+        "targets": [],
+        "stage": "Cloud launch planned for H1 2027"
+      },
+      "economics": {
+        "initial": "No license upfront applies to this investment.",
+        "contingent": "No contingent financing terms disclosed.",
+        "royalties": "No product royalties disclosed.",
+        "financing": "The fund announced an investment without an amount or cash receipt date.",
+        "rights": "No ownership percentage, software exclusivity or drug rights disclosed."
+      },
+      "funding": {
+        "round": "Undisclosed",
+        "lead_investors": "Undisclosed",
+        "financing_status": "Investment announced December 30. Settlement date undisclosed.",
+        "amount_raised": "Undisclosed",
+        "valuation": "Undisclosed",
+        "use_of_proceeds": "Undisclosed"
+      }
+    },
+    {
+      "id": "clover-genhunter-termination",
+      "event_date": "2026-12-30",
+      "transaction_type": "bd",
+      "parties": "Sichuan Clover × GenHunter",
+      "status": "License ended December 29, royalties waived",
+      "amount": "No exit fee or outstanding payments",
+      "title": "Clover keeps more of a future vaccine deal",
+      "terms": "Sichuan Clover ended its 2019 license on December 29. GenHunter waived all payments irrevocably. Clover’s chair owns GenHunter and abstained from the vote, as did his son, a director.",
+      "rationale": "On US$100 of qualifying sublicense income, Clover would previously have owed US$20. On US$100 of covered product net sales, it would have owed US$2. The two rates apply to different income streams.",
+      "competition": "A combination vaccine could cover more viruses per visit than an RSV vaccine alone. The waiver leaves Clover’s own patents intact and grants no new patent exclusivity.",
+      "risk": "In the Australian phase 2 cohort of 420 adults aged 60–85, Clover reported roughly sixfold to ninefold rises in RSV neutralizing antibody titers at day 28 versus baseline. That comparison cannot quantify infections prevented.",
+      "watch": "Check disease rates by virus and trial arm, then the first sublicense that puts a value on the waiver.",
+      "anatomy": {
+        "target": "SCB-1022 presents RSV and hMPV fusion proteins. SCB-1033 adds PIV3.",
+        "epitope": "The antigens display surfaces present before viral fusion. The deal names no single epitope.",
+        "scaffold": "A human procollagen tag links three protein units through disulfide bonds.",
+        "binder": "Vaccination elicits antibodies. The license concerns the platform that presents the antigens.",
+        "format": "Recombinant protein vaccines, including combinations."
+      },
+      "tools": {
+        "rfd4": "RFD4 could explore protein shapes. It has little bearing on the payment waiver.",
+        "md": "Molecular dynamics could examine antigen stability but cannot estimate infections averted.",
+        "rosalind": "Separate the 420 phase 2 participants from the 612 enrolled across the registered phase 1/2 trial."
+      },
+      "course_lens": {
+        "evidence_gate": "What income would have attracted royalties under the old deal, and when does it arrive?",
+        "capital_question": "Can the retained income cover late-stage trials and production commitments before the next payment falls due?",
+        "focus": "capital"
+      },
+      "map": {
+        "modality": "Vaccine platform",
+        "stage": "License terminated, combination vaccines in phase 2",
+        "asset": "Trimer-Tag",
+        "targets": [
+          "RSV, hMPV and PIV3 prefusion F antigens"
+        ]
+      },
+      "economics": {
+        "initial": "Neither side owes a termination fee or compensation. No outstanding balance.",
+        "contingent": "GenHunter waived all payments under the old license, including its share of sublicense milestones.",
+        "royalties": "Waived 2% of covered net sales and 20% of sublicense income. Savings depend on actual revenue.",
+        "financing": "No financing accompanied the termination.",
+        "rights": "The former worldwide exclusive license ended. The name, marks and related copyrighted materials remain licensed worldwide, perpetually, nonexclusively, irrevocably and royalty-free."
+      },
+      "references": [
+        [
+          "Clover · December 30 HKEX filing (PDF)",
+          "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1230/2026123000003.pdf"
+        ],
+        [
+          "Clover · September 6 phase 2 data",
+          "https://www.cloverbiopharma.com/media/193.html"
+        ],
+        [
+          "NCT06984094 · trial population and endpoints",
+          "https://clinicaltrials.gov/api/v2/studies/NCT06984094"
+        ],
+        [
+          "Clover · how Trimer-Tag works",
+          "https://www.cloverbiopharma.com/science&technology/ourtechnology.html"
+        ]
+      ]
+    },
+    {
+      "id": "journey-maruho-china",
+      "parties": "Journey Medical × Maruho",
+      "event_date": "2026-12-29",
+      "transaction_type": "bd",
+      "status": "Exclusive license expanded",
+      "amount": "US$7.5m upfront",
+      "title": "When would China sales start paying Journey royalties?",
+      "terms": "Maruho added China to its exclusive license to develop and sell Qbrexza / Rapifort for hyperhidrosis. Journey is due US$7.5 million upfront. Maruho bears all development and commercial costs in the new territory. Double-digit royalties start only once annual net sales meet undisclosed thresholds.",
+      "rationale": "Maruho already sells Rapifort in Japan. That experience helps with a practical question for China. Will enough people keep using a daily underarm cloth after the first prescription to reach the royalty threshold?",
+      "competition": "The US trials compared the drug with the same cloth without the active ingredient. They cannot tell a buyer how the product fares against cheaper antiperspirants. Journey disclosed no Chinese patent expiry or local price.",
+      "risk": "In the US label, 24.2% reported dry mouth on treatment versus 5.6% on vehicle. If patients stop early, a strong initial response may generate few refills. The announcement gives no Chinese approval date.",
+      "watch": "Look for a local label and the share of first prescriptions refilled at three months. Compare realized net sales with the actual contract threshold if the parties disclose it.",
+      "anatomy": {
+        "target": "Acetylcholine signals sweat glands to secrete sweat. Glycopyrronium competes at their receptors and reduces that signal.",
+        "epitope": "This small molecule has no antibody epitope. The announcement does not map its contact sites.",
+        "scaffold": "The drug is a small molecule delivered on a cloth.",
+        "binder": "Glycopyrronium blocks the receptor locally. Dry mouth shows why tolerability beyond the application site matters.",
+        "format": "Japan markets Rapifort as glycopyrronium tosylate hydrate. The US label describes a 2.4% glycopyrronium cloth."
+      },
+      "tools": {
+        "rfd4": "RFD4 designs proteins. There is no protein design problem in this territorial extension.",
+        "md": "Molecular dynamics could examine receptor contacts, but it cannot estimate refill rates.",
+        "rosalind": "A Rosalind-style review could compare patient diaries with measured sweat output, then check the proposed local label against the trial population."
+      },
+      "course_lens": {
+        "focus": "function",
+        "evidence_gate": "Two trials enrolled 697 people with primary underarm hyperhidrosis. At week four, 53% versus 28% and 66% versus 27% improved by at least four points on the sweating diary item. Sustained benefit and tolerability in local practice would matter more for repeat sales.",
+        "capital_question": "Maruho funds local development and distribution. Can sales after discounts and the cost of supplying each cloth support sustained promotion?"
+      },
+      "map": {
+        "asset": "Qbrexza / Rapifort",
+        "modality": "Topical anticholinergic",
+        "stage": "Marketed in Japan, China rights added",
+        "targets": [
+          "Acetylcholine receptors"
+        ]
+      },
+      "economics": {
+        "initial": "US$7.5m due to Journey. Receipt unconfirmed.",
+        "contingent": "No separate milestone schedule disclosed.",
+        "royalties": "Double-digit percentage once annual net sales clear specified thresholds in China.",
+        "financing": "No separate financing disclosed.",
+        "rights": "Exclusive development and commercialization in China for hyperhidrosis. Maruho pays both costs."
+      },
+      "references": [
+        [
+          "Journey Medical · December 29 China amendment",
+          "https://ir.journeymedicalcorp.com/new-events/press-releases/detail/114/journey-medical-corporation-expands-exclusive-license"
+        ],
+        [
+          "DailyMed · US label, Tables 1 and 5",
+          "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5b372650-e56e-47a5-93e2-c0c292017059"
+        ],
+        [
+          "NCT02530281 · first pivotal trial",
+          "https://clinicaltrials.gov/api/v2/studies/NCT02530281"
+        ],
+        [
+          "NCT02530294 · second pivotal trial",
+          "https://clinicaltrials.gov/api/v2/studies/NCT02530294"
+        ]
+      ]
+    },
+    {
+      "id": "egc-therapeutics-snu-bridge",
+      "parties": "EGC Therapeutics × Seoul National University Technology Holdings",
+      "event_date": "2026-12-29",
+      "transaction_type": "venture",
+      "status": "December investment confirmed by the investor",
+      "amount": "About KRW 200M in reported bridge funding",
+      "title": "What would show that EGC’s transplanted cells can keep making insulin?",
+      "terms": "Seoul National University Technology Holdings confirmed its December investment in EGC on December 29. MoneyToday, in a report linked by EGC, cited the company’s announcement of a bridge investment of about KRW 200 million. Neither source allocates the money between the diabetes and dental programs.",
+      "rationale": "In type 1 diabetes the immune system destroys insulin-producing beta cells. EGC aims to protect transplanted islet cells with a thin coating while letting them respond to glucose and release insulin. The potential benefit is sustained glucose control without long-term systemic immunosuppression.",
+      "competition": "The FDA reports that 21 of 30 Lantidra recipients went at least a year without insulin in two single-arm studies. Most had at least one serious adverse reaction linked to infusion or immunosuppression. That experience shows why immune protection matters. It supplies no direct comparison with EGC.",
+      "risk": "The coating could protect cells yet leave them unable to secrete enough insulin over time. EGC’s December 21 authorization to study OssDentix covers a dental bone graft. It provides no clinical evidence for the diabetes therapy. The investment notice lists no patent terms.",
+      "watch": "Look for human data on severe hypoglycemia, daily insulin use and graft function at one year. Count everyone treated, including people whose grafts fail or who need immunosuppression.",
+      "anatomy": {
+        "target": "The aim is to replace lost insulin secretion.",
+        "epitope": "No antibody epitope applies to the cell coating.",
+        "scaffold": "A thin membrane surrounds the transplanted cells.",
+        "binder": "Living cells supply the therapeutic activity.",
+        "format": "Encapsulated pancreatic islet cells for type 1 diabetes."
+      },
+      "tools": {
+        "rfd4": "Protein design cannot establish whether a graft will survive.",
+        "md": "Molecular simulations cannot establish durable blood glucose control.",
+        "rosalind": "Keep dental device studies separate from the cell therapy and distinguish animal findings from patient outcomes."
+      },
+      "course_lens": {
+        "focus": "function",
+        "evidence_gate": "Can recipients avoid severe hypoglycemia for a year without systemic immunosuppression?",
+        "capital_question": "What share of the bridge can fund cell manufacturing, quality checks and follow-up alongside the dental trial?"
+      },
+      "references": [
+        [
+          "Seoul National University Technology Holdings · December 29 investment record",
+          "https://snutechholdings.snu.ac.kr/portfolio/?mod=document&uid=399"
+        ],
+        [
+          "EGC · December 29 link to the financing report",
+          "https://www.egcbio.com/ko/board/view?bd_id=notice&wr_id=28&main=1"
+        ],
+        [
+          "MoneyToday · bridge amount attributed to EGC",
+          "https://www.mt.co.kr/future/2026/12/29/2026122909264732522"
+        ],
+        [
+          "EGC · type 1 diabetes program",
+          "https://www.egcbio.com/en/page/business01"
+        ],
+        [
+          "EGC · December 21 dental device trial authorization",
+          "https://www.egcbio.com/ko/board/view?bd_id=notice_en&wr_id=27&main=1"
+        ],
+        [
+          "FDA · Lantidra studies and safety",
+          "https://www.fda.gov/news-events/press-announcements/fda-approves-first-cellular-therapy-treat-patients-type-1-diabetes"
+        ]
+      ],
+      "map": {
+        "asset": "EGC bridge investment",
+        "modality": "Cell therapy and dental biomaterials",
+        "targets": [],
+        "stage": "Cell therapy in development"
+      },
+      "economics": {
+        "initial": "No license upfront applies to the bridge.",
+        "contingent": "No milestone payments reported.",
+        "royalties": "No royalty arrangement reported.",
+        "financing": "About KRW 200 million for the bridge according to MoneyToday. Net proceeds and valuation undisclosed.",
+        "rights": "No product license or geographic rights reported."
+      },
+      "funding": {
+        "round": "Bridge round, according to the issuer-linked report",
+        "lead_investors": "Undisclosed",
+        "financing_status": "Investor confirms a December investment. Cash receipt date undisclosed.",
+        "amount_raised": "About KRW 200 million, reported by MoneyToday",
+        "valuation": "Undisclosed",
+        "use_of_proceeds": "Undisclosed"
+      }
+    },
+    {
+      "id": "junshi-topalliance-amendment",
+      "event_date": "2026-12-29",
+      "transaction_type": "acquisition",
+      "parties": "Junshi Biosciences × Particle Future Venture Fund I × Great Valley Creek",
+      "status": "Amended agreement, both closings pending",
+      "amount": "US$15M secondary sale and US$5M subscription",
+      "title": "Only the new shares bring cash into TopAlliance",
+      "terms": "Junshi’s December 29 Hong Kong filing separates a sale of 656,250 existing shares from a new share issue. Slower overseas procedures prompted the change. The amendment cancels the earlier advance payment obligations.",
+      "rationale": "The investors can take existing shares separately from funding the business. Junshi receives the sale proceeds. Only the subscription directly finances TopAlliance.",
+      "competition": "The amendment changes who gets paid and when. It confers no disclosed drug exclusivity, patent advantage or preferential manufacturing access.",
+      "risk": "If the transfer or final payment misses February 28, 2027, the parties must negotiate alternatives. The deadline does not guarantee collection.",
+      "watch": "Check for two confirmations, one from Junshi on sale proceeds and another on TopAlliance’s receipt of the subscription.",
+      "anatomy": {
+        "target": "The transaction concerns equity. No disease target is specified.",
+        "epitope": "No epitope is linked to the shares.",
+        "scaffold": "The amendment identifies no molecular structure.",
+        "binder": "No binding agent is named.",
+        "format": "Existing ordinary shares convert to Series A preferred shares upon full payment. Preferred terms apply from transfer closing."
+      },
+      "tools": {
+        "rfd4": "Protein design cannot determine whether new shares can be issued.",
+        "md": "Simulation cannot resolve the timing of a cross-border payment.",
+        "rosalind": "Reconcile share certificates, corporate approvals and payments to each recipient."
+      },
+      "course_lens": {
+        "evidence_gate": "Has TopAlliance issued the new shares and received US$5M independently of the secondary sale?",
+        "capital_question": "How long can TopAlliance fund operations if the secondary sale closes before its own subscription?",
+        "focus": "capital"
+      },
+      "map": {
+        "modality": "Secondary sale and primary subscription",
+        "stage": "Two separate closings pending",
+        "asset": "TopAlliance equity",
+        "targets": []
+      },
+      "economics": {
+        "initial": "US$10M to Junshi at transfer closing, US$5M per investor. Prior advances canceled.",
+        "contingent": "US$5M deferred transfer balance after preferred issuance authorization, due by February 28, 2027. No product milestones.",
+        "royalties": "No drug royalty in the share amendment.",
+        "financing": "Separate US$5M subscription at a US$20M pre-money valuation. Closing requires conditions including approval of amended articles.",
+        "rights": "656,250 existing TopAlliance shares plus a separate issue of new shares. No product license specified."
+      },
+      "references": [
+        [
+          "Junshi · December 29 HKEX disclosure and amendment terms (PDF)",
+          "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1229/2026122901064.pdf"
+        ]
+      ]
+    },
+    {
+      "id": "gland-pharma-jtw-subscription",
+      "parties": "Gland Pharma × JTW Therapeutics",
+      "event_date": "2026-12-29",
+      "transaction_type": "financing",
+      "status": "Board approval, closing subject to conditions",
+      "amount": "US$2M initially, up to US$8M more subject to milestones",
+      "title": "What does a stake in JTW give Gland in India?",
+      "terms": "On December 29, Gland Pharma’s board approved a US$2 million cash subscription by its Singapore subsidiary for 19.90% of JTW. Gland expects the first closing by January 31, 2027, subject to conditions. Two further investments of up to US$8 million in total depend on milestones and would bring the stake to 49.91%.",
+      "rationale": "Gland wants to expand beyond generic injectables in India. JTW seeks medicines in China and other markets to license, develop and sell in India and other emerging markets. As a founding strategic investor, Gland would get preferential access to potential manufacturing and commercial opportunities in India.",
+      "competition": "Gland could also negotiate directly with a drug owner. JTW would have to find medicines sooner or secure better local terms to justify the extra cost. The filing names no product, Indian patent, exclusive territory or guaranteed manufacturing order.",
+      "risk": "JTW reported no turnover. A license could still require local clinical evidence and investment in a production line. Without a named indication, there is no basis for comparing patient outcomes or estimating demand at a given price.",
+      "watch": "First confirm that the shares were issued. For the first named medicine, check who owns the Indian rights, which trials support the proposed use and who pays for local registration and manufacturing changes.",
+      "anatomy": {
+        "target": "The filing names no drug target.",
+        "epitope": "No binding site is identified.",
+        "scaffold": "No molecular structure is described.",
+        "binder": "No candidate molecule is named.",
+        "format": "JTW seeks drug licenses. The filing leaves the treatment format open."
+      },
+      "tools": {
+        "rfd4": "The filing identifies no protein design project for RFD4.",
+        "md": "Without a molecule and target, molecular dynamics cannot clarify the value of the stake.",
+        "rosalind": "An evidence review could match the first license to its patent owners, trial populations and local alternatives."
+      },
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "Does a signed license give Gland enforceable product rights or manufacturing work in India?",
+        "capital_question": "How much additional cash would Gland need for trials, plant upgrades and inventory before its first local sale?"
+      },
+      "references": [
+        [
+          "Gland Pharma · December 29 board filing and Annexure A, BSE",
+          "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=ee0468e1-381e-4587-80de-2afa909c3e0b.pdf"
+        ]
+      ],
+      "map": {
+        "asset": "JTW Therapeutics equity",
+        "modality": "Strategic share subscription",
+        "targets": [],
+        "stage": "Board approved, first closing pending"
+      },
+      "economics": {
+        "initial": "No drug license upfront applies to this subscription.",
+        "contingent": "Two further equity tranches total up to US$8 million. The filing does not specify the milestones.",
+        "royalties": "No product royalties specified.",
+        "financing": "US$2 million cash for 19.90% at the first closing, with the stake potentially rising to 49.91%.",
+        "rights": "Preferential access to potential manufacturing and commercialization in India. No exclusive product license disclosed."
+      }
+    },
+    {
+      "id": "newron-evenamide-tranche-three",
+      "parties": "Newron Pharmaceuticals × investor group",
+      "event_date": "2026-12-29",
+      "transaction_type": "financing",
+      "status": "Third tranche received",
+      "amount": "€5.5m gross this tranche",
+      "title": "Newron has received €26 million. What unlocks the last €12 million?",
+      "terms": "Newron reports €5.5 million in new gross proceeds for 597,776 shares at €9.20 each. The February agreement, amended in November, allows up to €38 million. Total gross receipts now stand at €26 million. The last €12 million requires positive results in both ENIGMA-TRS trials.",
+      "rationale": "The company expects this funding to carry it past key results in 2027. Two readouts come from the same 618 randomized patients in the first trial. The second trial provides the independent test that matters for the remaining capital.",
+      "competition": "Evenamide must add benefit to stable antipsychotic therapy, including clozapine in some patients. Earlier evidence included an uncontrolled study in resistant illness and a four-week controlled study in a broader population. Neither resolves that comparison over 12 weeks. The financing release gives no patent timetable.",
+      "risk": "If one trial disappoints, the company could lose funding just when it needs time to investigate the result. Newron reported on December 10 that US sites remained on clinical hold. The subscription does not resolve that restriction.",
+      "watch": "Compare the placebo-adjusted change in PANSS symptom scores at week 12 in both trials, confidence intervals and withdrawals. Check whether the first trial sustains benefit at week 26 and whether investors subscribe again.",
+      "anatomy": {
+        "target": "Evenamide blocks voltage-gated sodium channels. The hypothesis is that reducing excess glutamate release may ease persistent symptoms of treatment-resistant schizophrenia.",
+        "epitope": "There is no antibody epitope. The clinical update gives no detailed channel binding site.",
+        "scaffold": "Evenamide is an oral small molecule.",
+        "binder": "The channel blocker acts upstream of glutamate release. Symptom scores do not measure channel occupancy.",
+        "format": "Patients continue their existing antipsychotic and receive evenamide or placebo as an add-on."
+      },
+      "tools": {
+        "rfd4": "Protein design with RFD4 would not answer whether this small molecule adds clinical benefit.",
+        "md": "Simulating a channel could test a binding hypothesis. It cannot predict psychiatric symptom scores.",
+        "rosalind": "A Rosalind-style review should separate repeat observations from independent trials and compare background medication and missing data by arm."
+      },
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "One positive 12-week result would leave a second trial outstanding. The registry for that trial lists 400 planned participants and no posted results.",
+        "capital_question": "Can the cash already raised cover site costs, follow-up and safety review if the second readout slips? A budget that includes the contingent €12 million would assume success in advance."
+      },
+      "map": {
+        "asset": "Evenamide",
+        "modality": "Oral small molecule",
+        "stage": "Phase 3 add-on trials",
+        "targets": [
+          "Voltage-gated sodium channels"
+        ]
+      },
+      "economics": {
+        "initial": "No license payment. Investors subscribed for equity.",
+        "contingent": "€12m of further subscriptions depend on positive results from both trials.",
+        "royalties": "No royalty in this share subscription.",
+        "financing": "€5.5m gross received this time. €26m gross to date under a €38m ceiling. Net proceeds undisclosed.",
+        "rights": "597,776 new shares at €9.20. SIX trading expected around December 30 after settlement. No product rights disclosed."
+      },
+      "references": [
+        [
+          "Newron · December 29 share subscription",
+          "https://www.newron.com/news-and-events/news/2026/newron-announces-million-share-subscription"
+        ],
+        [
+          "November amendment · conditions for the next tranche",
+          "https://www.newron.com/news-and-events/news/2026/newron-reports-amendment-of-terms-of-up-to-eur-38-million-financing-agreement"
+        ],
+        [
+          "Newron · December 10 trial update and US hold",
+          "https://www.newron.com/news-and-events/news/2026/newron-pharmaceuticals-anticipates-three-pivotal-phase-3-data"
+        ],
+        [
+          "NCT07184619 · second phase 3 trial",
+          "https://clinicaltrials.gov/api/v2/studies/NCT07184619"
+        ],
+        [
+          "Studies 014/015 and 008A · post hoc analysis, full text (XML)",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12835518/fullTextXML"
+        ]
+      ]
+    },
+    {
+      "id": "tarsus-pharmakon-loan",
+      "parties": "Tarsus Pharmaceuticals × Pharmakon-managed funds",
+      "event_date": "2026-12-29",
+      "transaction_type": "financing",
+      "status": "Loan amended and first tranche funded",
+      "amount": "US$100M new borrowing before fees",
+      "title": "Tarsus borrows another US$100 million at a lower rate",
+      "terms": "On December 29, Tarsus reported borrowing US$100 million on December 24 from two funds managed by Pharmakon Advisors. The US$175 million balance includes US$75 million carried over. A US$2.25 million prepayment premium and about US$2.3 million in fees leave roughly US$95.45 million of new cash before lender expenses.",
+      "rationale": "Tarsus can tap two more loans without hitting sales milestones. It may use the cash to expand sales, acquire companies or license products, subject to the loan restrictions. US net sales of Xdemvy eye drops reached US$194.6 million in the third quarter.",
+      "competition": "In Saturn-1, 68% of patients taking Xdemvy had no detectable mites in the study eye at day 43, versus 17% with the vehicle alone. The comparison tells us little about repeat prescriptions, competition from other treatments or the duration of patent protection.",
+      "risk": "Loss of US marketing authorization for Xdemvy could trigger default. The lenders hold security over substantially all assets of the company and its guarantors, with exceptions.",
+      "watch": "The minimum annual rate fell from 10.50% to 8.65%. On US$175 million, that still implies about US$15.14 million in annual interest at the floor, up from US$7.88 million on the old balance. Both figures exclude fees.",
+      "anatomy": {
+        "target": "Lotilaner blocks GABA-gated chloride channels in mites, causing paralysis and death.",
+        "epitope": "The US label identifies the channel without specifying a binding site.",
+        "scaffold": "Lotilaner belongs to the isoxazoline class of small molecules.",
+        "binder": "The active ingredient acts on the mite. Eyelid redness is a separate clinical outcome.",
+        "format": "Xdemvy is an ophthalmic solution for Demodex blepharitis."
+      },
+      "tools": {
+        "rfd4": "Protein design cannot value this loan or predict product demand.",
+        "md": "A simulation of channel binding would tell us little about prescription renewals.",
+        "rosalind": "Reconcile the loan filing with cash receipts, fees and interest expense in the next accounts."
+      },
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "Does cash from operations cover the higher interest bill after commercial spending?",
+        "capital_question": "Removing the sales hurdle gives Tarsus more control over when to borrow. Does an acquisition earn enough to justify the extra debt?"
+      },
+      "map": {
+        "asset": "Xdemvy and corporate borrowing",
+        "modality": "Secured term debt",
+        "stage": "Commercial ophthalmology",
+        "targets": []
+      },
+      "economics": {
+        "initial": "US$100M new borrowing before charges, plus US$75M of existing principal.",
+        "contingent": "Two optional draws of up to US$50M each remain subject to conditions. Each carries a 1.75% funding fee.",
+        "royalties": "No product royalty specified in the loan summary.",
+        "financing": "US$175M outstanding, due December 24, 2031. Interest is three-month Term SOFR with a 3.25% floor plus 5.40 percentage points.",
+        "rights": "Lenders receive collateral rights. The filing specifies no warrant obligation and describes no drug license."
+      },
+      "references": [
+        [
+          "Tarsus · December 29 Form 8-K, public copy via BamSEC",
+          "https://www.bamsec.com/filing/181979026000081?cik=1819790"
+        ],
+        [
+          "Tarsus · third-quarter Form 10-Q via BamSEC",
+          "https://www.bamsec.com/filing/181979026000076?cik=1819790"
+        ],
+        [
+          "DailyMed · Xdemvy, Tables 1 and 2",
+          "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ccd9e37c-654e-4e84-8c85-6523457df979"
+        ]
+      ]
+    },
+    {
+      "id": "santhera-highbridge-amendment",
+      "parties": "Santhera × Highbridge Capital Management",
+      "event_date": "2026-12-29",
+      "transaction_type": "financing",
+      "status": "Debt repayment terms amended",
+      "amount": "About 187,000 shares for the amendment",
+      "title": "Santhera can now repay principal in shares",
+      "terms": "Santhera can settle future principal instalments in shares. It could already do so for part of the interest. Highbridge will receive about 187,000 shares for agreeing to the change. Santhera’s index and German release date the announcement December 29. The English PDF says November 29. The signing date remains uncertain.",
+      "rationale": "Highbridge funds lent Santhera CHF35 million in 2024. Quarterly principal payments were scheduled to start in the third quarter of 2026. The option preserves cash as the company expands sales of Agamree for Duchenne muscular dystrophy. The amendment provides no new loan proceeds.",
+      "competition": "In a trial of 121 boys, the higher dose of Agamree improved the speed of standing up from the floor at week 24 versus placebo. The difference was 0.060 rises per second (95% CI 0.023 to 0.098). The primary comparison leaves open the advantage over prednisone. The amendment says nothing about patent life.",
+      "risk": "Highbridge receives shares for the amendment itself. Settling principal in shares could dilute shareholders further. Santhera did not disclose the pricing formula in the announcement.",
+      "watch": "First-half operating cash flow was CHF14.8 million. The period also included CHF24.2 million in upfront cash from Nxera. Look for cash generated by recurring sales and royalties before assuming that repayment in shares will be temporary.",
+      "anatomy": {
+        "target": "Vamorolone acts through the glucocorticoid receptor to reduce inflammation. Its precise effect on muscle function remains incompletely understood.",
+        "epitope": "The US label does not identify a binding site that predicts functional improvement.",
+        "scaffold": "Vamorolone is a modified corticosteroid.",
+        "binder": "The active drug acts on the receptor. The trial assessed how fast boys could stand up.",
+        "format": "Agamree is an oral suspension."
+      },
+      "tools": {
+        "rfd4": "Protein design does not address the cost of paying lenders in shares.",
+        "md": "Molecular dynamics cannot predict which health systems will reimburse Agamree.",
+        "rosalind": "Match the repayment schedule to issued shares and separate one-time license receipts from recurring sales."
+      },
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "How much of each instalment will Santhera pay in cash, and how many shares will it issue for the rest?",
+        "capital_question": "Can cash retained through share settlement fund launches until reimbursement translates into collections?"
+      },
+      "map": {
+        "asset": "Agamree and debt repayments",
+        "modality": "Term loan amendment",
+        "stage": "Commercial neuromuscular therapy",
+        "targets": []
+      },
+      "economics": {
+        "initial": "About 187,000 shares promised to Highbridge for the amendment. Issuance unconfirmed.",
+        "contingent": "The number of shares for future principal settlements is unknown.",
+        "royalties": "The amendment discloses no change to drug royalties.",
+        "financing": "CHF35M was the original 2024 loan. The announcement gives no updated principal balance.",
+        "rights": "Santhera may repay principal in shares. The disclosure describes no change to Agamree licenses."
+      },
+      "references": [
+        [
+          "Santhera · December 29 announcement index",
+          "https://www.santhera.com/investors-and-media/news-and-media-center/ad-hoc-news-releases"
+        ],
+        [
+          "Santhera · English amendment notice, conflicting dateline",
+          "https://www.santhera.com/assets/files/press-releases/261229-Highbridge-Amendment-Final.pdf"
+        ],
+        [
+          "Santhera · German release via GlobeNewswire",
+          "https://www.globenewswire.com/news-release/2026/12/29/3427903/0/de/%C3%A4nderung-des-darlehensvertrags-sorgt-f%C3%BCr-zus%C3%A4tzliche-finanzielle-flexibilit%C3%A4t.html"
+        ],
+        [
+          "Santhera · 2026 interim report, including note 6.3",
+          "https://www.santhera.com/assets/files/financial_reports/Consolidated_HY_Report_2026-28_09_26_FINAL_260930_070220.pdf"
+        ],
+        [
+          "DailyMed · Agamree, Table 2",
+          "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fb376f09-cf9c-42b5-b4dd-02d5bcd73211"
+        ],
+        [
+          "EMA · Agamree assessment",
+          "https://www.ema.europa.eu/en/medicines/human/EPAR/agamree"
+        ]
+      ]
+    },
+    {
+      "id": "transcode-defj-notes",
+      "parties": "TransCode Therapeutics × DEFJ",
+      "event_date": "2026-12-29",
+      "transaction_type": "financing",
+      "status": "First convertible note sold",
+      "amount": "US$1M issued, US$1M conditional",
+      "title": "TransCode’s controlling shareholder buys the first of two notes",
+      "terms": "On December 29, TransCode sold a US$1 million unsecured note to DEFJ, its controlling shareholder and a subsidiary of CK Life Sciences. A second US$1 million sale is due January 28, 2027 if closing conditions are met. Each note pays 6% annual interest and matures one year after issue.",
+      "rationale": "The money is for working capital and general expenses. In October, TransCode hired an adviser to explore partnerships and licenses. The notes buy time for those discussions. They do not give DEFJ rights to the cancer drug TTX-MC138.",
+      "competition": "In an early solid tumor study, 10 of 14 evaluable patients had stable disease as their best response. The new colorectal cancer study plans to enroll up to 45 people with detectable tumor DNA in blood but no visible disease on scans after treatment. Whether they relapse less often than comparable patients under surveillance remains unknown.",
+      "risk": "Conversion across both notes is capped at 19.99% of the shares outstanding on December 29. Any principal and accrued interest that cannot convert because of that limit remain payable in cash.",
+      "watch": "A qualifying equity raise of at least US$10 million gross, excluding the notes, can trigger conversion at the lower of US$0.78 per share or 80% of the new investors’ price. A sale of the company can also trigger conversion. Watch for the second closing and any cash balance left to repay.",
+      "anatomy": {
+        "target": "The drug targets miR-10b, a small RNA linked to the survival of cancer cells after they spread.",
+        "epitope": "The target is RNA, so an antibody epitope does not apply.",
+        "scaffold": "TTX-MC138 is an investigational antisense oligonucleotide.",
+        "binder": "The drug is designed to inhibit miR-10b. A blood test for tumor DNA cannot establish that the drug engaged its target.",
+        "format": "The PRE-ISPY platform lists TTX-MC138 as an intravenous therapy in arm PRE4."
+      },
+      "tools": {
+        "rfd4": "Protein design has little bearing on the cost of these convertible notes.",
+        "md": "Molecular dynamics cannot establish whether treatment delays recurrence.",
+        "rosalind": "Check the two closing dates against subsequent filings. Track colorectal cancer recurrence separately from stable disease in advanced tumors."
+      },
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "Did the second sale close, and did new funding extend the time available to follow patients for relapse?",
+        "capital_question": "The filing does not earmark money for the trial. Compare unrestricted cash with operating costs before assuming follow-up is funded."
+      },
+      "map": {
+        "asset": "Working capital and TTX-MC138",
+        "modality": "Unsecured convertible notes",
+        "stage": "Phase 2a per TransCode",
+        "targets": [
+          "miR-10b"
+        ]
+      },
+      "economics": {
+        "initial": "First US$1M note sold December 29. Net proceeds undisclosed.",
+        "contingent": "A further US$1M is conditional on a second closing.",
+        "royalties": "The note terms give DEFJ no product royalties.",
+        "financing": "Up to US$2M of one-year debt at 6% annually. The rate rises to 12% during default.",
+        "rights": "DEFJ may elect to convert at a US$0.78 base price, subject to adjustments and the share cap. The filing discloses no patent transfer."
+      },
+      "references": [
+        [
+          "TransCode · December 29 Form 8-K via BamSEC",
+          "https://www.bamsec.com/filing/110465926141356?cik=1829635"
+        ],
+        [
+          "TransCode · note purchase agreement, Exhibit 10.1",
+          "https://www.bamsec.com/filing/110465926141356/2?cik=1829635"
+        ],
+        [
+          "TransCode · conversion and cash settlement, Exhibit 10.2",
+          "https://www.bamsec.com/filing/110465926141356/3?cik=1829635"
+        ],
+        [
+          "TransCode · October 28 clinical and strategic update",
+          "https://www.bamsec.com/filing/110465926119658/2?cik=1829635"
+        ],
+        [
+          "ClinicalTrials.gov · NCT05868226, PRE4 arm",
+          "https://clinicaltrials.gov/api/v2/studies/NCT05868226"
+        ]
+      ]
+    },
+    {
+      "id": "samsung-biologics-october-order",
+      "event_date": "2026-12-29",
+      "transaction_type": "bd",
+      "parties": "Samsung Biologics × unnamed European client, October agreement",
+      "status": "Order increase disclosed December 29",
+      "amount": "Up US$132,608,088 to US$201,362,590",
+      "title": "A larger October order crosses Korea’s disclosure threshold",
+      "terms": "Samsung initially disclosed the October 2, 2026 contract voluntarily at US$68,754,502. The higher confirmed value triggered a mandatory filing. The contract runs through December 31, 2031, subject to change by agreement.",
+      "rationale": "A customer can expand an existing manufacturing arrangement without qualifying a second supplier. The filing leaves open whether the increase reflects more batches, new services or pricing.",
+      "competition": "A competing plant would need to match delivery windows and quality requirements. No exclusivity or product patent rights are disclosed.",
+      "risk": "Samsung reports no advance. The order value does not identify cash collected, product demand or incremental margin.",
+      "watch": "Check when the customer accepts deliveries and what Samsung recognizes as revenue.",
+      "anatomy": {
+        "target": "The filing gives neither the product nor the indication.",
+        "epitope": "The filing names no binding site.",
+        "scaffold": "No molecular structure is disclosed for this order.",
+        "binder": "No binding molecule is identified.",
+        "format": "Drug manufacturing services under the October 2026 agreement."
+      },
+      "tools": {
+        "rfd4": "RFD4 cannot infer a molecule from an order value.",
+        "md": "Molecular dynamics cannot price plant time or forecast acceptance.",
+        "rosalind": "Match the original date and dollar base before treating a filing as a new order."
+      },
+      "course_lens": {
+        "evidence_gate": "Do accepted shipments and recognized revenue increase in line with the revised order?",
+        "capital_question": "Without an advance, how much working capital must Samsung commit to materials and labor before collection?",
+        "focus": "capital"
+      },
+      "map": {
+        "modality": "Contract drug manufacturing",
+        "stage": "Confirmed order increase through 2031",
+        "asset": "October 2026 manufacturing order",
+        "targets": []
+      },
+      "economics": {
+        "initial": "No deposit or advance. US$68,754,502 was the original order size.",
+        "contingent": "US$132,608,088 is a confirmed increase to US$201,362,590. No milestone schedule disclosed.",
+        "royalties": "No royalty stream stated for this service order.",
+        "financing": "No financing disclosed with the October contract update.",
+        "rights": "Contract manufacturing for a European company. Supply territory and product rights undisclosed."
+      },
+      "references": [
+        [
+          "Samsung Biologics · December 29 KOSCOM filing via Naver (Korean)",
+          "https://m.stock.naver.com/api/stock/207940/disclosure/249757174"
+        ]
+      ]
+    },
+    {
+      "id": "samsung-biologics-june-order",
+      "event_date": "2026-12-28",
+      "transaction_type": "bd",
+      "parties": "Samsung Biologics × unnamed European client, June agreement",
+      "status": "Amendment disclosed December 28",
+      "amount": "Up US$27,621,000 to US$103,013,300",
+      "title": "A separate June 2025 order grows at the customer’s request",
+      "terms": "This amendment surfaced in the lookback. It revises a June 10, 2025 contract, distinct from the October 2026 order despite their shared December 2031 end date. Neither filing identifies the customer.",
+      "rationale": "The existing customer has asked for a larger commitment. Without the delivery schedule, the increase cannot show whether Samsung needs more plant capacity this year.",
+      "competition": "Other manufacturers can compete for future supply. The filing establishes no exclusive capacity reservation or product rights.",
+      "risk": "The old terms show US$75,392,300. One revised line says US$75,392,000. Only the first figure reconciles with the stated increase and total. The US$300 discrepancy remains unresolved.",
+      "watch": "Watch for a correction to the base and any change to the amount or delivery deadline.",
+      "anatomy": {
+        "target": "No drug target or disease is named in this amendment.",
+        "epitope": "The contract discloses no epitope.",
+        "scaffold": "The filing omits the product structure.",
+        "binder": "The filing gives no molecule name.",
+        "format": "Manufacturing services dating to June 2025."
+      },
+      "tools": {
+        "rfd4": "No disclosed protein design problem calls for RFD4.",
+        "md": "Molecular simulation cannot distinguish a price revision from added volume.",
+        "rosalind": "Reconcile earlier terms against both the increase and the revised total."
+      },
+      "course_lens": {
+        "evidence_gate": "Do later filings confirm the baseline, accepted orders and payment timing?",
+        "capital_question": "Can Samsung deliver the increase on existing lines without extra capital expenditure?",
+        "focus": "capital"
+      },
+      "map": {
+        "modality": "Contract drug manufacturing",
+        "stage": "June order amended, December 2031 end date",
+        "asset": "June 2025 manufacturing order",
+        "targets": []
+      },
+      "economics": {
+        "initial": "No advance. Prior amount US$75,392,300 in the old terms, with a US$300 inconsistency in the revised text.",
+        "contingent": "US$27,621,000 confirmed increase to US$103,013,300. Parties may revise value and end date by agreement.",
+        "royalties": "No royalty stream stated for this service order.",
+        "financing": "No financing disclosed with the June contract update.",
+        "rights": "Manufacturing contract only. Product IP and territorial exclusivity undisclosed."
+      },
+      "references": [
+        [
+          "Samsung Biologics · December 28 KOSCOM amendment via Naver (Korean)",
+          "https://m.stock.naver.com/api/stock/207940/disclosure/248597976"
+        ]
+      ]
+    },
+    {
+      "id": "chemiphar-gsh-nc2600",
+      "event_date": "2026-12-23",
+      "transaction_type": "bd",
+      "parties": "Nippon Chemiphar × Georg-Speyer-Haus",
+      "status": "Worldwide oncology license signed",
+      "amount": "Financial terms undisclosed",
+      "title": "A pain drug candidate enters oncology with a question about resistance",
+      "terms": "This December 23 license surfaced in a later news search. Chemiphar granted Georg-Speyer-Haus worldwide oncology rights to NC-2600, including production of the active ingredient. Chemiphar had completed a phase 1 trial in its pain program.",
+      "rationale": "In colorectal tumor models, dying cells released ATP. Nearby cells sensed it through P2X4 and activated an mTOR survival response. Blocking this signal might make chemotherapy more effective.",
+      "competition": "Direct mTOR blockade is an alternative in the models. A clinical comparison would have to weigh tolerability as well as tumor control. The license notice gives no patent expiry.",
+      "risk": "A 2026 organoid study found that adding BAY-1797 to fluorouracil increased cell death only in lines expressing the canonical receptor at the membrane. That finding concerns a different drug. It cannot establish whether NC-2600 helps patients.",
+      "watch": "Look for NC-2600 combination safety and response data stratified by membrane P2X4 expression.",
+      "anatomy": {
+        "target": "P2X4 is an ATP-sensitive ion channel on the cell surface.",
+        "epitope": "The notice does not identify a drug binding pocket.",
+        "scaffold": "NC-2600 is a chemical compound from a neuropathic pain program.",
+        "binder": "The compound inhibits P2X4. RNA abundance alone can miss whether a functional channel reaches the membrane.",
+        "format": "Oncology development rights. No human combination regimen is specified."
+      },
+      "tools": {
+        "rfd4": "RFD4 designs proteins and has little bearing on this compound license.",
+        "md": "A channel simulation might address binding. It cannot predict which patients respond.",
+        "rosalind": "Keep NC-2600’s early human experience separate from BAY-1797 organoid data."
+      },
+      "course_lens": {
+        "evidence_gate": "Does NC-2600 add benefit over chemotherapy alone in patients with membrane P2X4, at a tolerable exposure?",
+        "capital_question": "Who pays for clinical supply, biomarker testing and follow-up? The rights include manufacturing, but the cost split is unknown.",
+        "focus": "function"
+      },
+      "map": {
+        "modality": "P2X4 inhibitor",
+        "stage": "Oncology license, prior phase 1 in pain program",
+        "asset": "NC-2600",
+        "targets": [
+          "P2X4 (P2RX4)"
+        ]
+      },
+      "economics": {
+        "initial": "Upfront undisclosed. An unchanged annual forecast does not imply a zero payment.",
+        "contingent": "Development and sales milestones undisclosed.",
+        "royalties": "Royalty terms undisclosed.",
+        "financing": "Earlier public research funding covered the pain program. No new financing is reported.",
+        "rights": "Exclusive worldwide oncology development, sales and manufacturing rights, including the active ingredient."
+      },
+      "references": [
+        [
+          "Nippon Chemiphar · December 23 license (PDF)",
+          "https://www.chemiphar.co.jp/english/release/2026/20261223_1e.pdf"
+        ],
+        [
+          "Nature · P2X4 and mTOR in surviving tumor cells",
+          "https://www.nature.com/articles/s41586-022-05426-1"
+        ],
+        [
+          "The Journal of Pathology · receptor variants and organoid response, Figure 5",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC13431944/"
+        ]
+      ]
+    }
+  ],
+  "context_snapshot": "2026-12-28-through-2026-12-30"
+}
