@@ -1,0 +1,324 @@
+{
+  "date": "2026-12-30",
+  "start": "2026-12-29 12:20",
+  "cutoff": "2026-12-30 11:07",
+  "lead": "A checkpoint can contain weights from an earlier step even when the save succeeds. And a training run can finish five steps without changing a single decoder weight. This issue looks at how to catch both failures and why the choice of number format can erase small updates.",
+  "communities": [
+    {
+      "project": "Ray",
+      "articles": [
+        {
+          "id": "ray-69500",
+          "sourceDate": "2026-12-29",
+          "status": "Open proposal · Ray Train",
+          "title": "Why XGBoost can save round three twice after a restart",
+          "body": "Start with a model that has completed one round. Resume training for two more and save every two rounds. Ray saves round three on schedule, then can save it again at shutdown. The callback has counted two rounds since the restart. The model has counted three in all.",
+          "implication": "The proposal keeps the save schedule but uses the model’s cumulative counter to check whether the final round is already on disk. A test with a mock reporter expects a single save at round three. Add one more training round and the same test expects saves at rounds three and four.",
+          "refs": [
+            [
+              "Ray #69500",
+              "https://github.com/ray-project/ray/pull/69500"
+            ],
+            [
+              "Callback counters",
+              "https://github.com/ray-project/ray/blob/0b6a771e11610a40d6f9828595ba5cf8ddd7c986/python/ray/train/xgboost/_xgboost_utils.py#L124-L154"
+            ],
+            [
+              "Both resume cases",
+              "https://github.com/ray-project/ray/blob/0b6a771e11610a40d6f9828595ba5cf8ddd7c986/python/ray/train/tests/test_xgboost_trainer.py#L238-L278"
+            ]
+          ]
+        },
+        {
+          "id": "ray-69474",
+          "sourceDate": "2026-12-30",
+          "status": "Merged into master · Ray Data",
+          "title": "Two input workers start up. Why does one sit idle?",
+          "body": "Imagine two slow preprocessing tasks and two Ray actors that can each run one task at a time. The first actor to start could take both tasks. Once the second task joined that actor’s queue, the other actor could no longer pick it up.",
+          "implication": "Ray Data’s experimental actor-only backend now limits each actor to one task per execution slot during warmup, subject to its configured cap. The second task stays available to the next free actor. The usual prefetch limit returns after warmup. Other settings also changed in the reported runs, so the effect on training time remains unclear.",
+          "refs": [
+            [
+              "Ray #69474",
+              "https://github.com/ray-project/ray/pull/69474"
+            ],
+            [
+              "Warmup limit",
+              "https://github.com/ray-project/ray/blob/4105c668aa87a73ff0ab7acb483f351861458f1b/python/ray/data/_internal/experimental/execution/sizer/operator_sizer.py#L186-L193"
+            ],
+            [
+              "Task admission",
+              "https://github.com/ray-project/ray/blob/4105c668aa87a73ff0ab7acb483f351861458f1b/python/ray/data/_internal/experimental/execution/operators/actor_pool.py#L387-L407"
+            ],
+            [
+              "Steady state",
+              "https://github.com/ray-project/ray/blob/4105c668aa87a73ff0ab7acb483f351861458f1b/python/ray/data/_internal/experimental/execution/sizer/operator_sizer.py#L385-L394"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "PyTorch",
+      "articles": [
+        {
+          "id": "pytorch-211713",
+          "sourceDate": "2026-12-29",
+          "status": "Open draft · Distributed checkpoints",
+          "title": "An async checkpoint can copy weights before the GPU updates them",
+          "body": "On an NVIDIA H200, a contributor reported stale weights in three of four saves using a background thread and all four using a separate process. Once PyTorch reused its pinned CPU buffers, the copy could start while the GPU still had a weight update queued on another stream.",
+          "implication": "The draft makes the copy wait for an event on the training stream. Its CUDA test delays an update from 0 to 7 and checks the CPU copy. To verify a full save, reload the checkpoint and compare a known weight with its value at that step.",
+          "refs": [
+            [
+              "PyTorch #211713",
+              "https://github.com/pytorch/pytorch/pull/211713"
+            ],
+            [
+              "H200 results",
+              "https://github.com/pytorch/pytorch/issues/209889#issuecomment-8180562486"
+            ],
+            [
+              "Stream ordering",
+              "https://github.com/pytorch/pytorch/blob/a9204ceaf2df7557b5db01b806793937361e4383/torch/distributed/checkpoint/staging.py#L216-L255"
+            ],
+            [
+              "CUDA test",
+              "https://github.com/pytorch/pytorch/blob/a9204ceaf2df7557b5db01b806793937361e4383/test/distributed/checkpoint/test_state_dict_stager.py#L228-L272"
+            ]
+          ],
+          "chart": {
+            "label": "Contributor’s H200 test · Stale checkpoints out of four saves",
+            "unit": "saves",
+            "rows": [
+              [
+                "Background thread",
+                3
+              ],
+              [
+                "Separate process",
+                4
+              ]
+            ]
+          }
+        },
+        {
+          "id": "pytorch-206640",
+          "sourceDate": "2026-12-29",
+          "status": "On main · Collective debugging",
+          "title": "Why one all-reduce showed two different values in the debug log",
+          "body": "In a two-worker Gloo run, PyTorch logged a tensor hash of 4.0 when the all-reduce started and 8.0 once it finished. The first reading caught the local value before the workers had finished adding their results. The discrepancy came from when the debugger sampled the tensor.",
+          "implication": "On main, DebugMode now records hashes for functional collectives only after an explicit or implicit wait. The CPU tests use simulated workers to check which entries carry hashes. Record both traces with the same build, since the comparison tool can reject a pair if only one trace has a hash.",
+          "refs": [
+            [
+              "PyTorch #206640",
+              "https://github.com/pytorch/pytorch/pull/206640"
+            ],
+            [
+              "Main commit",
+              "https://github.com/pytorch/pytorch/commit/2d9d11f4e79f30eff5ca3eea4064b900cde27c68"
+            ],
+            [
+              "Which outputs count",
+              "https://github.com/pytorch/pytorch/blob/2d9d11f4e79f30eff5ca3eea4064b900cde27c68/torch/utils/_debug_mode/_utils.py#L216-L237"
+            ],
+            [
+              "Wait tests",
+              "https://github.com/pytorch/pytorch/blob/2d9d11f4e79f30eff5ca3eea4064b900cde27c68/test/distributed/tensor/debug/test_debug_mode.py#L1475-L1521"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "Megatron Core",
+      "articles": [
+        {
+          "id": "megatron-7083",
+          "sourceDate": "2026-12-29",
+          "status": "Merged into main · Gradient communication",
+          "title": "How far ahead should gradient transfers run?",
+          "body": "When a gradient transfer takes longer than a matrix multiply, the backward pass can stall. Megatron’s generalized tensor parallelism now lets dense layers keep up to four reduce-scatter operations in flight per chain. These operations add gradients across GPUs and leave each GPU with its share.",
+          "implication": "Grouped experts often need a buffer of the same shape again right away. In the author’s MXFP8 test of NT4-Ultra-proxy on 256 GB300 GPUs, raising the expert queue depth from one to two added 2.81 GiB of peak allocated memory with the dense queue held at one. The default stays at one for experts. The short test leaves the effect on time to a given training loss open.",
+          "refs": [
+            [
+              "Megatron-LM #7083",
+              "https://github.com/NVIDIA/Megatron-LM/pull/7083"
+            ],
+            [
+              "Queue defaults",
+              "https://github.com/NVIDIA/Megatron-LM/blob/1daa8df7d681bc4164dc9fde09a8d90ab34203f6/megatron/core/tensor_parallel/generalized_tensor_parallelism.py#L690-L694"
+            ],
+            [
+              "Queue and buffer reuse",
+              "https://github.com/NVIDIA/Megatron-LM/blob/1daa8df7d681bc4164dc9fde09a8d90ab34203f6/megatron/core/tensor_parallel/generalized_tensor_parallelism.py#L2831-L2882"
+            ],
+            [
+              "Gradient checks",
+              "https://github.com/NVIDIA/Megatron-LM/blob/1daa8df7d681bc4164dc9fde09a8d90ab34203f6/tests/unit_tests/generalized_tensor_parallel/test_gtp_grad_correctness.py#L730-L772"
+            ],
+            [
+              "Mode limits",
+              "https://github.com/NVIDIA/Megatron-LM/blob/1daa8df7d681bc4164dc9fde09a8d90ab34203f6/docs/api-guide/core/generalized_tensor_parallel.md#L1113-L1126"
+            ]
+          ]
+        },
+        {
+          "id": "megatron-11084",
+          "sourceDate": "2026-12-30",
+          "status": "Open draft · Activation checkpointing",
+          "title": "Five steps finished without changing a single decoder weight",
+          "body": "A contributor froze the embeddings in a four-layer GPT model and enabled full activation recomputation. The trainable output head kept the loss differentiable, but autograd skipped the decoder’s backward pass. After five steps on synthetic data across six RTX 3090 GPUs, none of the 793,088 decoder parameters had changed. All had changed in the run without recomputation.",
+          "implication": "The draft runs a block directly when none of its inputs require gradients. All 793,088 parameters then changed. The first trainable block must keep its activations. In a separate eight-layer test, grouping all layers into one block used as much peak memory as turning checkpointing off.",
+          "refs": [
+            [
+              "Megatron-LM #11084",
+              "https://github.com/NVIDIA/Megatron-LM/pull/11084"
+            ],
+            [
+              "Original wrapper",
+              "https://github.com/NVIDIA/Megatron-LM/blob/1daa8df7d681bc4164dc9fde09a8d90ab34203f6/megatron/core/activation_policy/recompute/checkpointing.py#L306-L314"
+            ],
+            [
+              "Proposed change",
+              "https://github.com/NVIDIA/Megatron-LM/blob/3c5cc937647360fb9d65ac159a4f1ee89709adaa/megatron/core/activation_policy/recompute/checkpointing.py#L310-L319"
+            ],
+            [
+              "Frozen input and replay tests",
+              "https://github.com/NVIDIA/Megatron-LM/blob/3c5cc937647360fb9d65ac159a4f1ee89709adaa/tests/unit_tests/tensor_parallel/test_random.py#L259-L292"
+            ]
+          ],
+          "chart": {
+            "label": "Eight-layer BF16 model · Peak allocated memory",
+            "unit": "MiB",
+            "rows": [
+              [
+                "One layer per block",
+                306.8
+              ],
+              [
+                "All eight together",
+                639.9
+              ],
+              [
+                "Checkpointing off",
+                639.9
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "project": "verl",
+      "articles": [
+        {
+          "id": "verl-9230",
+          "sourceDate": "2026-12-30",
+          "status": "Merged into main · vLLM rollouts",
+          "title": "Which conversations can reuse a prompt after a weight update?",
+          "body": "In a CPU test of the vLLM rollout path, a conversation starts on policy version 7. After the trainer sends version 8, that conversation can still look up its version 7 prefix cache. A new conversation uses version 8. With a two-version limit, the original conversation switches to the current cache key when it returns at version 10.",
+          "implication": "Reusing a cache key can save work on long prompts, but the test checks which key the server selects. It does not measure hit rates or reward quality. The option defaults to off. The standard colocated vLLM path clears its cache on weight updates, so it cannot benefit from this setting.",
+          "refs": [
+            [
+              "verl #9230",
+              "https://github.com/verl-project/verl/pull/9230"
+            ],
+            [
+              "Session test",
+              "https://github.com/verl-project/verl/blob/5ce18558edf344140dc046934cca7701e1358741/tests/workers/rollout/rollout_vllm/test_submitter_gate_on_cpu.py#L716-L745"
+            ],
+            [
+              "Version selection",
+              "https://github.com/verl-project/verl/blob/5ce18558edf344140dc046934cca7701e1358741/verl/workers/rollout/vllm/vllm_async_server.py#L1341-L1368"
+            ],
+            [
+              "Defaults",
+              "https://github.com/verl-project/verl/blob/5ce18558edf344140dc046934cca7701e1358741/verl/trainer/config/rollout/rollout.yaml#L106-L120"
+            ],
+            [
+              "Backend limits",
+              "https://github.com/verl-project/verl/blob/5ce18558edf344140dc046934cca7701e1358741/verl/workers/config/rollout.py#L566-L582"
+            ],
+            [
+              "Cache reset",
+              "https://github.com/verl-project/verl/blob/5ce18558edf344140dc046934cca7701e1358741/verl/checkpoint_engine/base.py#L769-L806"
+            ]
+          ]
+        },
+        {
+          "id": "verl-9628",
+          "sourceDate": "2026-12-29",
+          "status": "Open proposal · GRPO training",
+          "title": "Why 100 AdamW steps left every weight unchanged",
+          "body": "In a CPU check with PyTorch 2.8.0, we initialized 16 weights to 0.02 and set every gradient to one. AdamW then took 100 steps at a learning rate of 0.000001. With BF16 storage, each update rounded back to the previous value. All 16 weights changed with FP32 storage.",
+          "implication": "The proposal restores FP32 parameter storage in the GPT-OSS 20B GRPO example and the GB200 configuration for Qwen3-8B. The forward pass can still use BF16. To cover the extra memory, the GPT-OSS example moves parameters and optimizer state to the CPU between uses. The contributor checked both configurations without running either full model.",
+          "refs": [
+            [
+              "verl #9628",
+              "https://github.com/verl-project/verl/pull/9628"
+            ],
+            [
+              "Small CPU test",
+              "https://github.com/verl-project/verl/blob/739902acd3a9d5c170692016d8ff91b13c2bd573/tests/workers/test_fsdp_low_precision_optimizer_warning_on_cpu.py#L24-L42"
+            ],
+            [
+              "Optimizer warning",
+              "https://github.com/verl-project/verl/blob/739902acd3a9d5c170692016d8ff91b13c2bd573/verl/workers/engine/fsdp/transformer_impl.py#L513-L533"
+            ],
+            [
+              "Storage precision",
+              "https://github.com/verl-project/verl/blob/739902acd3a9d5c170692016d8ff91b13c2bd573/verl/trainer/config/engine/fsdp.yaml#L32-L34"
+            ],
+            [
+              "GPT-OSS recipe",
+              "https://github.com/verl-project/verl/blob/739902acd3a9d5c170692016d8ff91b13c2bd573/examples/grpo_trainer/run_gpt_oss_20b_fsdp.sh#L88-L98"
+            ],
+            [
+              "Qwen GB200 recipe",
+              "https://github.com/verl-project/verl/blob/739902acd3a9d5c170692016d8ff91b13c2bd573/examples/grpo_trainer/run_qwen3_8b_fsdp.sh#L75-L90"
+            ]
+          ],
+          "chart": {
+            "label": "CPU check · Weights that changed out of 16 after 100 steps",
+            "unit": "weights",
+            "rows": [
+              [
+                "BF16",
+                0
+              ],
+              [
+                "FP32",
+                16
+              ]
+            ]
+          }
+        },
+        {
+          "id": "verl-9659",
+          "sourceDate": "2026-12-30",
+          "status": "Open proposal · Megatron router replay",
+          "title": "How do you replay expert choices for an empty sample?",
+          "body": "When a mixture-of-experts model trains, verl can record which experts handled each token and replay those choices later. A test batch has sequences of three, zero and five tokens. The middle sequence needs a place in the record even though it contributes no expert IDs.",
+          "implication": "The patch exchanges the sequence boundaries first. When they match across pipeline stages, each stage can send its expert IDs in a padded byte buffer and avoid serializing a whole tensor as a Python object. The contributor reports that all nine checks passed on each of four H800 GPUs. The test harness skipped the trainer, so the effect on training time is unknown.",
+          "refs": [
+            [
+              "verl #9659",
+              "https://github.com/verl-project/verl/pull/9659"
+            ],
+            [
+              "Packed routes",
+              "https://github.com/verl-project/verl/blob/fb0aad471810d06fd9a8d033e30dfde7d56ac23c/verl/workers/engine/megatron/utils/router_replay_utils.py#L705-L745"
+            ],
+            [
+              "Fallback path",
+              "https://github.com/verl-project/verl/blob/fb0aad471810d06fd9a8d033e30dfde7d56ac23c/verl/workers/engine/megatron/utils/router_replay_utils.py#L753-L776"
+            ],
+            [
+              "Empty sample test",
+              "https://github.com/verl-project/verl/blob/fb0aad471810d06fd9a8d033e30dfde7d56ac23c/tests/special_distributed/test_router_replay_empty_pp.py#L77-L115"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
