@@ -1,11 +1,228 @@
 {
   "week": "2026-12-28",
   "coverage_from": "2026-12-27",
-  "through": "2026-12-29",
-  "dek": "A GPU returned zero energy without raising an error. We checked the reference calculation for 15 OpenMM cases. Elsewhere, BioNeMo changed when Protenix stops, and two FoldBench fixes changed what counts as a score.",
-  "technology_dek": "A GPU returned zero energy without raising an error. We checked the reference calculation for 15 OpenMM cases. Elsewhere, BioNeMo changed when Protenix stops, and two FoldBench fixes changed what counts as a score.",
+  "through": "2026-12-30",
+  "dek": "OpenDDE’s pass rate rose on the A800. On the interfaces both versions finished, the mean score barely moved. A separate H200 timing study shows how much the choice of inputs matters.",
+  "technology_dek": "OpenDDE’s pass rate rose on the A800. On the interfaces both versions finished, the mean score barely moved. A separate H200 timing study shows how much the choice of inputs matters.",
   "items": {
     "aidd": [
+      {
+        "source_id": "openmm-insertion-codes",
+        "publisher": "OpenMM contributors and RCSB PDB",
+        "date": "2026-12-29",
+        "checked_on": "2026-12-30",
+        "evidence_type": "PR 5690 · merged as 08dbd56 · independent count",
+        "title": "Why OpenMM dropped 26 atoms from 8GBW",
+        "summary": "Residues such as 52 and 52A can share atom names. The 8.7 beta reader ignored the letter when it checked for alternate locations. We counted the 4,463 atom rows in 8GBW, skipping an already seen atom key only when the alternate ID was not a dot. With chain, residue number and atom name, 3,980 rows survived. Adding the insertion code kept 4,006. The merged fix also preserves bond identities. This was a file check, not a simulation or a test of stable 8.6.1.",
+        "references": [
+          {
+            "label": "Reader, writer and regression tests",
+            "url": "https://github.com/openmm/openmm/pull/5690"
+          },
+          {
+            "label": "Original 8.7 beta report",
+            "url": "https://github.com/openmm/openmm/issues/5689"
+          },
+          {
+            "label": "8GBW · mmCIF",
+            "url": "https://files.rcsb.org/download/8GBW.cif"
+          }
+        ]
+      },
+      {
+        "source_id": "bioir-sdist-hopper",
+        "publisher": "NVIDIA BioNeMo",
+        "date": "2026-12-30",
+        "checked_on": "2026-12-30",
+        "evidence_type": "Development commit c87fe60 · build checks",
+        "title": "The kernel compiled from Git but never made it into the source package",
+        "summary": "The RFProteina pair transition for Hopper built from a checkout. A wheel build starting from the source archive could not find bindings.cpp. BioNeMo now includes the C++, CUDA and header files and checks the package manifest against tracked native sources. NVIDIA reports 281 passing contract tests. Two separate clipping checks still failed, with 492 versus 512. The build checks do not resolve that discrepancy or measure inference speed. The latest stable tag we found was v0.3.0.",
+        "references": [
+          {
+            "label": "Manifest and test diff · c87fe60",
+            "url": "https://github.com/NVIDIA-BioNeMo/BioNeMo-Inference-Runtime/commit/c87fe605f79b1f3e1dc4a05b40df182a2e44cc8f"
+          },
+          {
+            "label": "Public build checks",
+            "url": "https://github.com/NVIDIA-BioNeMo/BioNeMo-Inference-Runtime/commit/c87fe605f79b1f3e1dc4a05b40df182a2e44cc8f/checks"
+          }
+        ]
+      },
+      {
+        "source_id": "ofoldx-in-memory",
+        "publisher": "OFoldX contributors",
+        "date": "2026-12-30",
+        "checked_on": "2026-12-30",
+        "evidence_type": "4c43c56 compared with 04358ba · source and test",
+        "title": "OFoldX can score a prediction before it reaches disk",
+        "summary": "Three of 15 files in the FoldBench comparison changed. The new score_case entry point accepts predictions in memory, checks for missing candidates and can feed the summary without writing prediction files. The CPU test gets a top-ranked lDDT of 1 because it supplies the reference itself as the prediction. The next comparison is to score identical saved and in-memory outputs and check the selected sample, denominator and time spent on file I/O.",
+        "references": [
+          {
+            "label": "Scoring entry point",
+            "url": "https://github.com/OTeam-AI4S/OFoldX/blob/4c43c567b24287ac8a01379f69e71afdf902478b/ofoldx/benchmarks/foldbench/suite.py#L453-L469"
+          },
+          {
+            "label": "CPU fixture and assertions",
+            "url": "https://github.com/OTeam-AI4S/OFoldX/blob/4c43c567b24287ac8a01379f69e71afdf902478b/tests/benchmarks/foldbench/test_suite.py#L219"
+          }
+        ]
+      },
+      {
+        "source_id": "colabfold-monitor-scope",
+        "publisher": "ColabFold-CUDA contributors",
+        "date": "2026-12-30",
+        "checked_on": "2026-12-30",
+        "evidence_type": "PRs 1480 and 1474 · faster branch 4dd48c3",
+        "title": "A 120 ms test appeared to take half a second",
+        "summary": "On a host with two RTX 4070 Ti cards, the monitor could pick the busier card and include a final polling delay. Matching devices by UUID and timing the subprocess changed the one-GPU report from 457 MiB and 0.5 s to 4 MiB and 0.1 s. The test ran a stub. No inference got faster. The tool still measures whole-card use and leaves an unmatched device blank. A companion fix protects the GPU record when a FoldBench run resumes.",
+        "references": [
+          {
+            "label": "Device mapping and timer",
+            "url": "https://github.com/sokrypton/colabfold-cuda/pull/1480"
+          },
+          {
+            "label": "Resuming a run",
+            "url": "https://github.com/sokrypton/colabfold-cuda/pull/1474"
+          }
+        ]
+      },
+      {
+        "source_id": "colabfold-ranking-truncation",
+        "publisher": "ColabFold-CUDA contributors",
+        "date": "2026-12-30",
+        "checked_on": "2026-12-30",
+        "evidence_type": "Open PR 1509 · ae684d0 · CPU fixture",
+        "title": "One missing field changes the top prediction",
+        "summary": "Removing the score from the last row of a two-target ranking file switched the selected sample from 1 to 0. The scorer reported success. The proposed check rejects short rows and empty tables. The author reports 50 passing tests with a stub evaluator and no evidence that published scores changed. A separate change on main already stops jobs that produce nonfinite coordinates before writing any predictions.",
+        "references": [
+          {
+            "label": "Truncated table and proposed check",
+            "url": "https://github.com/sokrypton/colabfold-cuda/pull/1509"
+          },
+          {
+            "label": "Main · invalid coordinates",
+            "url": "https://github.com/sokrypton/colabfold-cuda/commit/6bba1e74cd64e71f7322dbcc119d01473587be73"
+          }
+        ]
+      },
+      {
+        "source_id": "opendde-compatibility",
+        "publisher": "Aureka",
+        "date": "2026-12-29",
+        "checked_on": "2026-12-30",
+        "evidence_type": "OpenDDE 2.0.1 · Kernel 1.1.1",
+        "title": "Two patch releases, no new checkpoint",
+        "summary": "OpenDDE 2.0.1 restores template encoding for v1 and accepts Kernel 1.1.1 or later below 2 on Linux x86-64 and ARM64. Kernel now checks the interfaces it calls instead of requiring the exact 2.0.0 source. It preserves chunk size, attention bias and backend arguments and leaves confidence inputs intact. The published GPU timings used earlier 1.1.0 candidates on x86-64. They do not measure these patches or ARM performance.",
+        "references": [
+          {
+            "label": "OpenDDE · 41f404a",
+            "url": "https://github.com/aurekaresearch/OpenDDE/releases/tag/v2.0.1"
+          },
+          {
+            "label": "Kernel · 44bc0eb",
+            "url": "https://github.com/aurekaresearch/OpenDDE-Kernel/releases/tag/v1.1.1"
+          },
+          {
+            "label": "Linux wheels",
+            "url": "https://pypi.org/project/opendde-kernel/1.1.1/"
+          }
+        ]
+      },
+      {
+        "source_id": "opendde-h200-inputs",
+        "publisher": "Aureka · analysis of published timings",
+        "date": "2026-12-29",
+        "checked_on": "2026-12-30",
+        "evidence_type": "Kernel 1.1.0 RC10 vs ColabFold-CUDA · 117 H200 pairs",
+        "title": "On H200, the median time saving depends on the input list",
+        "summary": "We divided Kernel wall time by ColabFold-CUDA wall time for each input and took the median percentage saved. The 11 cases selected by length for the README give 8.0%. All 117 H200 pairs give 5.4%. Kernel finished sooner in 80 and used less sampled device memory in all 117. Both engines returned five samples for each of two seeds. Only Kernel used head compression and early stopping, so the work can differ. The CSV has no per-case accuracy or kernel traces.",
+        "references": [
+          {
+            "label": "183 rows across three GPUs",
+            "url": "https://github.com/aurekaresearch/OpenDDE-Kernel/blob/v1.1.0/docs/performance/cf-single-gpu.csv"
+          },
+          {
+            "label": "Input selection and timing boundaries",
+            "url": "https://github.com/aurekaresearch/OpenDDE-Kernel/blob/v1.1.0/docs/PERFORMANCE.md"
+          }
+        ]
+      },
+      {
+        "source_id": "madsci-failed-complete",
+        "publisher": "Argonne AD-SDL · MADSci",
+        "date": "2026-12-29",
+        "checked_on": "2026-12-30",
+        "evidence_type": "Issue 414 · client and server at 6543fea",
+        "title": "A failed experiment can enter the log as completed",
+        "summary": "The MADSci client sends a final status to the end route. The server sets it to completed even when the client sent failed. A separate failure route exists. The discrepancy is visible in the code. To count valid experiments per hour, reconcile the requested status with the stored record, the instrument result and its quality check. Neither a physical failure rate nor a full run cost follows from this report.",
+        "references": [
+          {
+            "label": "Failure report",
+            "url": "https://github.com/AD-SDL/MADSci/issues/414"
+          },
+          {
+            "label": "Status sent by the client",
+            "url": "https://github.com/AD-SDL/MADSci/blob/6543feafebb0645321b3c418bd9b505a34b2ce2e/src/madsci_client/madsci/client/experiment_client.py#L332-L351"
+          },
+          {
+            "label": "Record saved by the server",
+            "url": "https://github.com/AD-SDL/MADSci/blob/6543feafebb0645321b3c418bd9b505a34b2ce2e/src/madsci_experiment_manager/madsci/experiment_manager/experiment_server.py#L207-L220"
+          }
+        ]
+      },
+      {
+        "source_id": "abground-record-linkage",
+        "publisher": "SpiriteinTech · AbGround",
+        "date": "2026-12-29",
+        "checked_on": "2026-12-30",
+        "evidence_type": "Dec 29 data addition · sample ID audit at cc83d1a",
+        "title": "105 score rows, 65 matches and no numeric affinity among them",
+        "summary": "We matched the four PD-L1 score sheets to the VHH experimental summary by Sample ID. The matches were 0 of 40 for BoltzGen, 20 of 20 for Germinal, 20 of 20 for HalluDesign and 25 of 25 for OpenDDE. Of the 65 matched rows, 63 carried a numeric single-point signal. None had a numeric dissociation constant. The 40 unmatched rows tell us about record linkage, not binding failure. These sheets cannot support an affinity ranking or a developability claim.",
+        "references": [
+          {
+            "label": "Data addition · fd26a2c",
+            "url": "https://github.com/SpiriteinTech/AbGround/commit/fd26a2c235263a2f2b6302269c2803a97ccc3f45"
+          },
+          {
+            "label": "Join field and sheet sizes",
+            "url": "https://github.com/SpiriteinTech/AbGround/blob/cc83d1a8c3fcd0c973efeb33345c265723b007b5/data/README.md"
+          },
+          {
+            "label": "Score workbook",
+            "url": "https://github.com/SpiriteinTech/AbGround/blob/cc83d1a8c3fcd0c973efeb33345c265723b007b5/data/PDL1_scores.xlsx"
+          },
+          {
+            "label": "Experimental summary",
+            "url": "https://github.com/SpiriteinTech/AbGround/blob/cc83d1a8c3fcd0c973efeb33345c265723b007b5/data/VHH_Literature_Retest_and_Prospective_Design.xlsx"
+          }
+        ]
+      },
+      {
+        "source_id": "openmm-neighbor-list",
+        "date": "2026-12-28",
+        "checked_on": "2026-12-29",
+        "publisher": "OpenMM contributors",
+        "evidence_type": "OpenMM 8.6.1 · issue 5695 and PR 5696",
+        "title": "When a successful OpenMM run returns zero",
+        "summary": "At a cutoff of 0.7 nm, OpenMM’s Reference and OpenCL backends both gave −698.104 kJ/mol for the same 1,000 particles. At 0.9 nm, Reference gave −712.704. OpenCL returned zero, twice. The contributor’s installation test had passed on that same Apple M3. The larger cutoff put more neighbors on the list. The host allocated more room but the GPU kernels still saw the old limit, and the retry kept the previous count. PR 5696 updates both kernels and clears the counter. The author reports passing tests on Metal and OpenCL. The patch remains open. A matching CUDA or HIP run would tell us whether the failure extends to those backends.",
+        "references": [
+          {
+            "date": "2026-12-28",
+            "label": "OpenMM 8.6.1 · five cutoffs",
+            "url": "https://github.com/openmm/openmm/issues/5695"
+          },
+          {
+            "date": "2026-12-28",
+            "label": "Proposed repair and test limits",
+            "url": "https://github.com/openmm/openmm/pull/5696"
+          },
+          {
+            "date": "2026-12-28",
+            "label": "Kernel arguments · 622540d",
+            "url": "https://github.com/openmm/openmm/pull/5696/files"
+          }
+        ]
+      },
       {
         "source_id": "openmm-exclusion-order",
         "publisher": "OpenMM contributors",
@@ -529,24 +746,21 @@
   },
   "highlights": {
     "aidd": {
-      "title": "When a successful OpenMM run returns zero",
-      "summary": "At a cutoff of 0.7 nm, OpenMM’s Reference and OpenCL backends both gave −698.104 kJ/mol for the same 1,000 particles. At 0.9 nm, Reference gave −712.704. OpenCL returned zero, twice. The contributor’s installation test had passed on that same Apple M3.",
-      "takeaway": "The larger cutoff put more neighbors on the list. The host allocated more room but the GPU kernels still saw the old limit, and the retry kept the previous count. PR 5696 updates both kernels and clears the counter. The author reports passing tests on Metal and OpenCL. The patch remains open. A matching CUDA or HIP run would tell us whether the failure extends to those backends.",
+      "title": "OpenDDE cut memory failures from 24 to zero. What happened to accuracy?",
+      "summary": "On an 80 GB A800, Aureka tested two versions of OpenDDE-Kernel on the same 117 antibody–antigen complexes. OpenBench scores an out-of-memory failure as zero. Across 223 interfaces, the share of top-ranked predictions reaching DockQ 0.23 rose from 57.85% to 62.33% with the 1.1.0 release candidates.",
+      "takeaway": "How well did the two versions predict the interfaces they both finished? For the 173 with all 25 outputs on each side, mean top-ranked DockQ slipped from 0.4871 to 0.4752. The 95% bootstrap interval for the change spans zero. The memory gain is clear. To isolate its contribution to the pass rate, we still need the same threshold comparison on those 173 interfaces.",
       "references": [
         {
-          "date": "2026-12-28",
-          "label": "OpenMM 8.6.1 · five cutoffs",
-          "url": "https://github.com/openmm/openmm/issues/5695"
+          "label": "OpenBench · all interfaces and matched pairs",
+          "url": "https://github.com/aurekaresearch/OpenDDE-Kernel/blob/v1.1.0/docs/PERFORMANCE.md",
+          "date": "2026-12-29",
+          "checked_on": "2026-12-30"
         },
         {
-          "date": "2026-12-28",
-          "label": "Proposed repair and test limits",
-          "url": "https://github.com/openmm/openmm/pull/5696"
-        },
-        {
-          "date": "2026-12-28",
-          "label": "Kernel arguments · 622540d",
-          "url": "https://github.com/openmm/openmm/pull/5696/files"
+          "label": "Six tasks · memory and time",
+          "url": "https://github.com/aurekaresearch/OpenDDE-Kernel/blob/v1.1.0/README.md",
+          "date": "2026-12-29",
+          "checked_on": "2026-12-30"
         }
       ]
     }
@@ -573,8 +787,148 @@
       ]
     }
   ],
-  "checked_on": "2026-12-29",
+  "checked_on": "2026-12-30",
   "technical_metrics": [
+    {
+      "id": "opendde-memory-failures",
+      "title": "How many OpenBench targets ran out of memory?",
+      "unit": "targets",
+      "kind": "bars",
+      "series": [
+        {
+          "label": "1.0.0",
+          "value": 74
+        },
+        {
+          "label": "1.1.0 RCs",
+          "value": 3
+        }
+      ],
+      "max_value": 80,
+      "conditions": "OpenDDE v2 on one A800 (80 GB). The same 1,319 targets across six tasks, including 160 sampled ligand complexes. BF16, 10 cycles, 25 diffusion steps and 25 samples per target.",
+      "evidence": "Aureka reports 24 failures falling to zero for the 117 antibody complexes. All three remaining failures were protein–protein cases. Avoiding a memory error does not tell us how many interfaces scored well.",
+      "url": "https://github.com/aurekaresearch/OpenDDE-Kernel/blob/v1.1.0/README.md",
+      "source_date": "2026-12-29",
+      "checked_on": "2026-12-30"
+    },
+    {
+      "id": "opendde-rank-pass",
+      "title": "How often did the first choice pass?",
+      "unit": "%",
+      "kind": "bars",
+      "series": [
+        {
+          "label": "1.0.0",
+          "value": 57.85
+        },
+        {
+          "label": "1.1.0 RCs",
+          "value": 62.33
+        }
+      ],
+      "max_value": 100,
+      "conditions": "OpenBench, 223 antibody–antigen interfaces across 117 targets. Top-ranked DockQ ≥ 0.23. OpenDDE v2 on A800, seeds 101–105, five samples each. Out-of-memory failures score zero.",
+      "evidence": "Aureka’s pass rate rose by 4.48 percentage points. Choosing the best of 25 after seeing the reference would give 68.61% and 75.34%. That is an oracle, not the model’s first choice.",
+      "url": "https://github.com/aurekaresearch/OpenDDE-Kernel/blob/v1.1.0/docs/PERFORMANCE.md",
+      "source_date": "2026-12-29",
+      "checked_on": "2026-12-30"
+    },
+    {
+      "id": "opendde-paired-mean",
+      "title": "What changed on the interfaces both versions finished?",
+      "unit": "mean DockQ",
+      "kind": "bars",
+      "series": [
+        {
+          "label": "1.0.0",
+          "value": 0.4871
+        },
+        {
+          "label": "1.1.0 RCs",
+          "value": 0.4752
+        }
+      ],
+      "max_value": 1,
+      "conditions": "OpenBench, 173 antibody–antigen interfaces with 25 predictions from each version. Top-ranked output only. Same A800, OpenDDE v2, 10 cycles, MSA on, templates, compression and early stopping off.",
+      "evidence": "Aureka reports a mean change of −0.0119, with a 95% interval of −0.0265 to +0.0011 from 2,000 bootstrap draws. This is a mean on matched interfaces, not the percentage passing 0.23.",
+      "url": "https://github.com/aurekaresearch/OpenDDE-Kernel/blob/v1.1.0/docs/PERFORMANCE.md",
+      "source_date": "2026-12-29",
+      "checked_on": "2026-12-30"
+    },
+    {
+      "id": "opendde-h200-wall",
+      "title": "Where did the 83 seconds go?",
+      "unit": "s",
+      "kind": "bars",
+      "series": [
+        {
+          "label": "First seed",
+          "value": 43.953
+        },
+        {
+          "label": "Second seed",
+          "value": 38.882
+        },
+        {
+          "label": "Full process",
+          "value": 83.428
+        }
+      ],
+      "max_value": 90,
+      "conditions": "One H200, OpenDDE v2, Kernel 1.1.0 RC10, 9hxl-assembly1.json (1,092 tokens). Seeds 101 and 102, five samples each, 25 steps. Compression and early stopping enabled.",
+      "evidence": "Aureka timed the first seed from launch. The second used the resident model. Total wall time includes both and 0.59 s from the last output to process exit. One input cannot establish typical latency.",
+      "url": "https://github.com/aurekaresearch/OpenDDE-Kernel/blob/v1.1.0/docs/performance/cf-single-gpu.csv",
+      "source_date": "2026-12-29",
+      "checked_on": "2026-12-30"
+    },
+    {
+      "id": "opendde-h200-peak",
+      "title": "Peak device memory on the same H200 input",
+      "unit": "GiB",
+      "kind": "bars",
+      "series": [
+        {
+          "label": "ColabFold-CUDA",
+          "value": 46.231
+        },
+        {
+          "label": "Kernel RC10",
+          "value": 20.911
+        }
+      ],
+      "max_value": 50,
+      "conditions": "OpenDDE v2, 9hxl-assembly1.json, one H200. NVML samples across two seeds with five outputs each and 25 steps. ColabFold-CUDA used ten passes. Kernel 1.1.0 RC10 could stop early and compress attention heads.",
+      "evidence": "We divided the two published MiB readings by 1,024. These are whole-device peaks under different execution settings, not memory bandwidth or proof of equal work. The CSV does not pin the ColabFold-CUDA build.",
+      "url": "https://github.com/aurekaresearch/OpenDDE-Kernel/blob/v1.1.0/docs/performance/cf-single-gpu.csv",
+      "source_date": "2026-12-29",
+      "checked_on": "2026-12-30"
+    },
+    {
+      "id": "abground-join",
+      "title": "Which score rows have a numeric measurement?",
+      "unit": "rows",
+      "kind": "funnel",
+      "series": [
+        {
+          "label": "Score sheets",
+          "value": 105
+        },
+        {
+          "label": "Matched ID",
+          "value": 65
+        },
+        {
+          "label": "Numeric signal",
+          "value": 63
+        }
+      ],
+      "max_value": 105,
+      "conditions": "AbGround cc83d1a. We used Sample ID to look up the four PD-L1 worksheets in the public VHH summary. Counts refer to worksheet rows, not independent targets.",
+      "evidence": "None of the 65 matched rows had a numeric dissociation constant. A single-point signal is a different measurement. A missing match is not a failed assay.",
+      "url": "https://github.com/SpiriteinTech/AbGround/blob/cc83d1a8c3fcd0c973efeb33345c265723b007b5/data/README.md",
+      "source_date": "2026-12-29",
+      "checked_on": "2026-12-30"
+    },
     {
       "id": "openmm-list-error",
       "title": "Absolute energy error as the cutoff grows",
@@ -854,5 +1208,5 @@
       "checked_on": "2026-12-28"
     }
   ],
-  "checked_at": "2026-12-29T12:51:42Z"
+  "checked_at": "2026-12-30T10:17:45Z"
 }

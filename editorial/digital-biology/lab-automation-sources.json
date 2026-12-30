@@ -1,6 +1,6 @@
 {
-  "checked_on": "2026-12-29",
-  "cutoff": "2026-12-29T12:51:42Z",
+  "checked_on": "2026-12-30",
+  "cutoff": "2026-12-30T10:17:45Z",
   "review_window": "From the previous cutoff through the current check, with a 48-hour lookback. Source dates are separate from access dates.",
   "source_catalog": [
     {
@@ -14,8 +14,8 @@
       ],
       "access": "Homepage and the two December 18 technical reports read in full, HTTP 200. RSS URL is linked by the official articles; feed itself not inspected.",
       "use": "Track dated experimental architecture/results and disclosed failure boundaries; distinguish physical campaigns, simulated benchmarks and future targets.",
-      "follow_up_on": "2026-12-29",
-      "follow_up": "The quantum-dot article still carries Dec 18. Its RSS entry is Dec 23 and the feed timestamp is Dec 24. None establishes another physical campaign."
+      "follow_up_on": "2026-12-30",
+      "follow_up": "The materials report is dated Dec 18. The RSS entry appeared on Dec 23. Neither the entry nor the Dec 24 feed timestamp identifies another physical campaign."
     },
     {
       "id": "opentrons-code-docs",
@@ -35,8 +35,8 @@
       ],
       "access": "Marketing homepage returned 403. Official GitHub public releases API returned 200; v10.2.0 full release text read. Current official API/module documentation returned 200.",
       "use": "Prefer release tags, exact patches, API-version requirements and hardware restrictions over marketing release summaries.",
-      "follow_up_on": "2026-12-29",
-      "follow_up": "Stable release v10.2.0, edge e17f591 and draft PR 22602 (f7ebb61) remain distinct. No new hardware test or recovery log for the Dec 28 draft was available."
+      "follow_up_on": "2026-12-30",
+      "follow_up": "Stable v10.2.0, edge e17f591 and draft f7ebb61 remain separate. No independent instrument or recovery log verified for PR 22602."
     },
     {
       "id": "eli-lilly-official",
@@ -52,8 +52,8 @@
       ],
       "access": "Lilly homepage, sitemap and investor index/RSS were blocked in this pass. Two exact official joint/partner releases on NVIDIA Newsroom were fully read, HTTP 200. A February 26 AI-factory article was discovered in the official search index but its body was not readable; no claims are based on that unread body.",
       "use": "Require a named assay, software/hardware implementation and measured workflow outcome before labeling pharma lab deployment validated.",
-      "follow_up_on": "2026-12-29",
-      "follow_up": "Lilly’s news page was accessible but the investor page returned HTTP 403. Toolkit main remains f53daaa. Open skill updates such as PR 72 do not document an instrument deployment."
+      "follow_up_on": "2026-12-30",
+      "follow_up": "News page readable, investor page HTTP 403. Toolkit main f53daaa is unchanged. PR 72 (ef8b756) remains open and does not identify a Lilly deployment."
     },
     {
       "id": "sila-official",
@@ -67,8 +67,8 @@
       ],
       "access": "Homepage, standard overview and Python documentation read, HTTP 200. Active alternatives are linked at https://gitlab.com/unitelabs/cdk/python-cdk and https://gitlab.com/unitelabs/sila2/sila-python but were not audited.",
       "use": "Monitor standards, implementation maintenance, observable command semantics and instrument-driver interoperability.",
-      "follow_up_on": "2026-12-29",
-      "follow_up": "The standard page lists SiLA 2 v1.1. Python 0.14.0 remains the legacy package. No newer measured interoperability result verified."
+      "follow_up_on": "2026-12-30",
+      "follow_up": "SiLA 2 v1.1 and the legacy Python package 0.14.0 remain distinct. No new measured interoperability result verified."
     },
     {
       "id": "megarobo-official",
@@ -82,8 +82,8 @@
       ],
       "access": "Official homepage (including browser rendering), Scilia, Megalaxy homepage and API page read, HTTP 200. megarobo.tech redirected to megarobo.com. No dated release index was established.",
       "use": "Separate platform/interface demonstrations and pricing claims from actual raw assay results and sustained autonomous production.",
-      "follow_up_on": "2026-12-29",
-      "follow_up": "The public platform and example API were readable. The Scilia request failed at the HTTP/2 transport layer. No dated production logs verified."
+      "follow_up_on": "2026-12-30",
+      "follow_up": "The public API example is not a production log. The Scilia request failed at the HTTP/2 transport layer. No dated throughput or recovery data verified."
     },
     {
       "id": "automata-official",
@@ -97,8 +97,8 @@
       ],
       "access": "Homepage read, HTTP 200. It describes LINQ Python SDK, Canvas, hybrid static/dynamic scheduling, digital-workcell simulation, driver/engine version control, MCP and REST integration. Listed detail pages were discovered from official links but not fully read in this bounded pass.",
       "use": "Next-cycle priority: obtain dated CellVoyant/Crick/Royal Marsden deployment methods, actual operator interactions, assay acceptance, queue time and end-to-end throughput. Homepage multipliers alone are insufficient.",
-      "follow_up_on": "2026-12-29",
-      "follow_up": "The resources page, UK case and CellVoyant announcement did not supply new measured totals for an end-to-end experimental cycle."
+      "follow_up_on": "2026-12-30",
+      "follow_up": "The UK case and the CellVoyant announcement do not give a new measured count of valid experiments per elapsed hour."
     },
     {
       "id": "tecan-official",
@@ -113,8 +113,8 @@
       ],
       "access": "Homepage read, HTTP 200; official links to FluentControl, Veya, reader software and technical literature found. Detailed release pages not reviewed.",
       "use": "Watch named hardware/software integration releases and application validation; commercial purchase or distribution announcements go to Deals.",
-      "follow_up_on": "2026-12-29",
-      "follow_up": "The archive, Fluent page and Dec 1 OpenShell announcement were inspected. No new full-cycle QC, labor or cost series verified."
+      "follow_up_on": "2026-12-30",
+      "follow_up": "The archive was readable. The blog returned HTTP 429. We could not verify new end-to-end measurements including QC, labor and retries."
     },
     {
       "id": "aria-ai-scientists",
@@ -126,8 +126,8 @@
       ],
       "access": "Official funder page returned HTTP 200 but only a minimal rendered-text shell in requests. Lila explicitly links it as the supporting research program; no independent validation inferred.",
       "use": "Follow program-linked scientific methods, publications and independent demonstrations. Seek academic raw data and reproducible workflows, beyond vendor reports.",
-      "follow_up_on": "2026-12-29",
-      "follow_up": "Programme page returned navigation text. Fraunhofer IPA’s English press index supplied no new independently measured workcell result."
+      "follow_up_on": "2026-12-30",
+      "follow_up": "The programme and press pages do not establish a new independently measured workcell deployment."
     },
     {
       "id": "madsci-public-project",
@@ -136,12 +136,14 @@
       "official_url": "https://github.com/AD-SDL/MADSci",
       "updates_urls": [
         "https://github.com/AD-SDL/MADSci/commits/main/",
-        "https://github.com/AD-SDL/wei/commits/main/"
+        "https://github.com/AD-SDL/wei/commits/main/",
+        "https://github.com/AD-SDL/MADSci/issues/414",
+        "https://github.com/AD-SDL/MADSci/issues/416"
       ],
       "access": "Public project commit history read on Dec 24. Related WEI history timed out and PyLabRobot returned HTTP 429.",
       "use": "Track orchestration changes and distinguish simulated task completion from validated physical observations, including recovery and provenance.",
-      "follow_up_on": "2026-12-29",
-      "follow_up": "AD-SDL/MADSci 6543fea (Dec 8) and WEI c31b6a1 (May 2025) are the latest visible main snapshots. PyLabRobot is now tracked separately."
+      "follow_up_on": "2026-12-30",
+      "follow_up": "At MADSci 6543fea, issue 414 describes a discrepancy visible in the client and server code. Issue 416 reports missing results. Neither report measures a physical failure rate. WEI remains at c31b6a1."
     },
     {
       "id": "pylabrobot-public-project",
@@ -156,12 +158,13 @@
         "https://github.com/PyLabRobot/pylabrobot/pull/1786",
         "https://github.com/PyLabRobot/pylabrobot/pull/1695",
         "https://github.com/PyLabRobot/pylabrobot/commit/494ce60ea6bce39cf097eb1b844a6795bd3042a0",
-        "https://github.com/PyLabRobot/pylabrobot/pull/1726"
+        "https://github.com/PyLabRobot/pylabrobot/pull/1726",
+        "https://github.com/PyLabRobot/pylabrobot/issues/1787"
       ],
       "access": "Primary pull request, merged driver diff and mock tests read via the public GitHub API.",
       "use": "Separate contributor device checks from test doubles and production sample tracking.",
-      "follow_up_on": "2026-12-29",
-      "follow_up": "The Dec 25 revision adds optional parsing of scanner-supplied identifiers. The author reports a physical DS2208 check, not an autonomous experiment. Issue 1784 and PR 1785 describe two unloaded HT-91100 units with firmware 4.71. The Dec 26 driver proposal b08dcdd checks the instrument state. The Dec 27 resource guide PR 1786 is documentation only. Main remains at d176232. Dec 27 revision 494ce60 of open PR 1695 handles a path conflict with an idle pod. The author reports planner tests, not a physical run. PR 1726 (Dec 9, branch head 012d097 on Dec 27) reports a log comparison and simulated sensor behavior. This is not independent evidence of a live run. No new all-in cost or valid throughput figure was verified."
+      "follow_up_on": "2026-12-30",
+      "follow_up": "The Dec 25 revision adds optional parsing of scanner-supplied identifiers. The author reports a physical DS2208 check, not an autonomous experiment. Issue 1784 and PR 1785 describe two unloaded HT-91100 units with firmware 4.71. The Dec 26 driver proposal b08dcdd checks the instrument state. The Dec 27 resource guide PR 1786 is documentation only. Main remains at d176232. Dec 27 revision 494ce60 of open PR 1695 handles a path conflict with an idle pod. The author reports planner tests, not a physical run. PR 1726 (Dec 9, branch head 012d097 on Dec 27) reports a log comparison and simulated sensor behavior. This is not independent evidence of a live run. No new all-in cost or valid throughput figure was verified. Issue 1787 (Dec 30) tracks a contributor review at d176232. It is not a deployment record."
     }
   ],
   "daily_priorities": [
@@ -174,5 +177,5 @@
     "Commercial financing, acquisitions, distribution and partnership economics go to Deals unless the announcement discloses a separable material technical implementation; crosslink rather than duplicate transaction counts."
   ],
   "scope": "Global technical discovery catalog for the daily Lab automation track. Source access is a dated snapshot; new checks must record current access and publication dates. Financing and transaction terms belong in Deals.",
-  "previous_cutoff": "2026-12-28T10:05:27Z"
+  "previous_cutoff": "2026-12-29T12:51:42Z"
 }
