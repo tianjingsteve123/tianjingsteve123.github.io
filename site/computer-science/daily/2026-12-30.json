@@ -38,7 +38,7 @@
               ],
               [
                 "One batch",
-                379.0
+                379
               ]
             ]
           }
@@ -62,6 +62,31 @@
             [
               "Z Lab · DFlash drafter",
               "https://huggingface.co/z-lab/Qwen3-8B-DFlash-b16"
+            ]
+          ]
+        },
+        {
+          "id": "engineering-judgment",
+          "status": "工程方法专题 · 中文深读",
+          "title": "代码交给 AI，工程判断力怎么练？从 RPC 迁移到 vLLM 压测",
+          "body": "Cindy Sridharan 预判 HTTP/2 的突发尾延迟会更差。压测结果符合预期，她却发现测试机漏了生产环境的 CPU 绑核配置。修正环境、削减约 20% 的 CPU 用量后，服务容量仍未提高。网络流量已在约 14 Gbit/s 处触顶。",
+          "implication": "比较 vLLM 和 SGLang 时，先核对请求是否按时发出，再看同时满足首 token 和后续生成时延要求的请求数。下方中文专题拆解三次误判风险，附对照实验和一道部署决策题。",
+          "refs": [
+            [
+              "阅读全文与自测",
+              "https://tianjingsteve123.github.io/computer-science/engineering-judgment.html"
+            ],
+            [
+              "Cindy Sridharan · 原文",
+              "https://copyconstruct.medium.com/how-to-grow-as-an-engineer-when-you-no-longer-write-code-aa3cfb5c1d11"
+            ],
+            [
+              "Anthropic · 对照研究",
+              "https://www.anthropic.com/research/AI-assistance-coding-skills"
+            ],
+            [
+              "vLLM · Goodput",
+              "https://docs.vllm.ai/en/latest/cli/bench/serve/"
             ]
           ]
         }
