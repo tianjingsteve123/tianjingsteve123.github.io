@@ -91,9 +91,9 @@ def _item(item, track):
 <div><dt>Evidence</dt><dd>{escape(item['evidence'])}</dd></div>
 <div><dt>Checked on</dt><dd>{checked}</dd></div></dl>
 <div class="tw-reading"><section><h4>What changed</h4><p>{escape(item['change'])}</p></section>
-<section><h4>Reproduction value</h4><p>{escape(item['reproduction_value'])}</p></section></div>
+<section><h4>What’s worth checking</h4><p>{escape(item['reproduction_value'])}</p></section></div>
 <div class="tw-source-row"><div><h4>Sources</h4>{sources}</div>
-<a class="tw-permalink" href="#{item_id}" aria-label="Permanent link to {escape(item['name'], quote=True)}">Object link <span aria-hidden="true">↗</span></a></div></div></details>'''
+<a class="tw-permalink" href="#{item_id}" aria-label="Permanent link to {escape(item['name'], quote=True)}">Direct link <span aria-hidden="true">↗</span></a></div></div></details>'''
 
 
 def render(catalog):
@@ -118,19 +118,19 @@ def render(catalog):
 <div class="tw-lane-objects">{''.join(_item(item, track) for item in track['items'])}</div></section>''')
     return f'''<section class="technology-watch" id="technology-watch" data-technology-watch aria-labelledby="technology-watch-title">
 <header class="tw-heading"><div><p class="tw-kicker">Daily technology coverage</p><h2 id="technology-watch-title">Technology watch</h2>
-<p class="tw-intro">Follow the models, software and experimental methods behind the research. Open an object to inspect its evidence, changes and reproduction value.</p></div>
+<p class="tw-intro">I keep notes here on the models, software and experimental methods behind the reports. Each entry covers what changed, the evidence so far and what’s worth trying to reproduce.</p></div>
 <dl class="tw-overview"><div><dt>Tracks</dt><dd>{len(tracks):02d}</dd></div><div><dt>Objects</dt><dd>{total:02d}</dd></div>
 <div><dt>Awaiting a check</dt><dd>{pending:02d}</dd></div></dl></header>
-<p class="tw-review">Catalog reviewed {_date_label(catalog['updated'])}. This date records the coverage review; source checks and software versions are recorded separately for each object.</p>
+<p class="tw-review">I reviewed the list on {_date_label(catalog['updated'])}. Each entry has its own source check date and version details.</p>
 <nav class="tw-track-index" aria-label="Technology tracks">{''.join(navigation)}</nav>
 <form class="tw-controls" data-tw-controls hidden role="search" aria-label="Filter technology objects">
 <div><label for="tw-track-filter">Track</label><select id="tw-track-filter" data-tw-select><option value="all">All tracks ({len(tracks)})</option>{''.join(options)}</select></div>
 <div><label for="tw-status-filter">Evidence status</label><select id="tw-status-filter" data-tw-status-select><option value="all">All statuses</option>{status_options}</select></div>
-<div class="tw-search-field"><label for="tw-search">Find an object or method</label><input id="tw-search" type="search" data-tw-query placeholder="Search name, evidence or focus" autocomplete="off" aria-controls="tw-lanes"></div>
+<div class="tw-search-field"><label for="tw-search">Find a model, tool or method</label><input id="tw-search" type="search" data-tw-query placeholder="Search names, evidence or topics" autocomplete="off" aria-controls="tw-lanes"></div>
 <button type="reset" class="tw-reset" data-tw-reset>Clear filters</button></form>
 <p class="tw-results" data-tw-results role="status" aria-live="polite" aria-atomic="true">{total} objects across {len(tracks)} tracks</p>
 <div class="tw-lanes" id="tw-lanes">{''.join(lanes)}</div>
-<p class="tw-empty" data-tw-empty hidden>No objects match these filters. Try a broader term or choose all tracks.</p></section>'''
+<p class="tw-empty" data-tw-empty hidden>No matches. Try a broader search or choose all tracks.</p></section>'''
 
 
 def render_metrics(metrics):

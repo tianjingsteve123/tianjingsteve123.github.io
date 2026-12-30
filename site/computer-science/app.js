@@ -9,12 +9,12 @@ const src = pairs => (pairs || []).map(([title,url]) => /^https:\/\/[^\s]+$/.tes
   ? `<a rel="noopener noreferrer" href="${esc(url)}" target="_blank">${esc(title)}&nbsp;↗</a>` : '').join('');
 const chapters = 'https://zero-to-sglang.datawhale.cc/eng/';
 const series = [
-  ['0.1','Nov 2','03:08','Ethics in open source','part0/Part0-Coding-Ethics-and-Open-Source-Spirit','Document a performance claim with its source, software version, measurement scope, and limitations.',['profile']],
-  ['0.2','Nov 6','06:25','Deploy your first SGLang server','part0/Part0-Deploy-Your-First-SGLang-Server','Bind the server to localhost, send one request, and run a reproducible serving benchmark.',['serve']],
+  ['0.1','Nov 2','03:08','Ethics in open source','part0/Part0-Coding-Ethics-and-Open-Source-Spirit','A benchmark result needs its source and software version. Spell out what the test measured and where the comparison stops.',['profile']],
+  ['0.2','Nov 6','06:25','Deploy your first SGLang server','part0/Part0-Deploy-Your-First-SGLang-Server','A single request to localhost checks that the server responds. A repeatable benchmark measures how it handles a workload.',['serve']],
   ['I','Nov 10','16:34','How language models run inference','part1/Chapter2_Introduction%20to%20Inference','For two 128-token prompts of width 4,096, compare the hidden-state shapes before and after prefill. How many warps does a 48-thread block need?',['warp','hbm','tensor']],
-  ['II','Nov 13','36:29','KV caching, continuous batching, RadixAttention, and speculative decoding','part2/Chapter1_mini-sglang-What-an-Inference-Engine-Looks-Like','Test physical paging and logical prefix matching separately. Compare time to first token with the interval between subsequent tokens.',['kv','paged','radix','batch','speculate']],
-  ['III','Nov 18','20:57','Advanced inference techniques','part3/Chapter1_Attention-Backends','Estimate the ideal transfer time for 1 GiB of KV data over a 50 GB/s link. Compare the result with recomputing the prompt or restoring its cache locally.',['flash','pd','tier']],
-  ['IV','Nov 19','12:07','Contributing to SGLang','part4/Chapter3_SGLang-PR-Workflow','Give reviewers a minimal example, a correctness test, and a performance comparison. Explain what changed and why.',['profile']]
+  ['II','Nov 13','36:29','KV caching, continuous batching, RadixAttention, and speculative decoding','part2/Chapter1_mini-sglang-What-an-Inference-Engine-Looks-Like','Two requests can share a prefix even when their pages sit far apart. Test prefix matching and page placement separately, then compare the first-token wait with the gaps between later tokens.',['kv','paged','radix','batch','speculate']],
+  ['III','Nov 18','20:57','Advanced inference techniques','part3/Chapter1_Attention-Backends','Would it be faster to recompute a prompt or restore its cache locally? Compare both with the ideal time to transfer 1 GiB of KV data over a 50 GB/s link.',['flash','pd','tier']],
+  ['IV','Nov 19','12:07','Contributing to SGLang','part4/Chapter3_SGLang-PR-Workflow','Show reviewers what changed and why. A minimal example lets them reproduce it, a test checks correctness and a benchmark compares performance.',['profile']]
 ];
 const lessonMap = new Map([...gpuLessons,...inferenceLessons].map(l => [l.id,l]));
 const groups = [
@@ -56,9 +56,9 @@ function renderLesson(id) {
 }
 
 const paths={
-  engine:{page:'vllm',title:'vLLM Engine',version:'v0.35.0',intro:'The Python notebook follows a request through vLLM V1 and shows how two slow requests can raise p99 latency. You can run the examples on a CPU.'},
-  ray:{page:'vllm',title:'Ray',version:'v2.61.0',intro:'Follow the model from a single GPU worker to a distributed service. Each lesson links to the relevant Anyscale talks.'},
-  advanced:{page:'course',title:'SGLang in production',version:'v1.0.0',intro:'See how SGLang 1.0 handles launch flags, tokenization, KV memory and speculative decoding.'}
+  engine:{page:'vllm',title:'vLLM Engine',version:'v0.35.0',intro:'In the Python notebook, two slow requests are enough to push up p99 latency. Trace them through vLLM V1 and run the examples on a CPU.'},
+  ray:{page:'vllm',title:'Ray',version:'v2.61.0',intro:'A single GPU worker is enough to start. As the service spreads across machines, the examples cover where to put replicas and what happens if a worker fails. Each lesson links to the relevant Anyscale talks.'},
+  advanced:{page:'course',title:'SGLang in production',version:'v1.0.0',intro:'Start with the launch flags that changed in SGLang 1.0. The next examples cover tokenization, KV memory and speculative decoding.'}
 };
 const units=Object.entries(inferenceCourses).flatMap(([group,items])=>items.map((x,i)=>{
   const id=group+'-'+pad(i+1);
@@ -434,7 +434,7 @@ function rankExample(values){
       <div class="rank-inputs" aria-hidden="true">${values.map((v,i)=>`<span data-value="${v}">Rank ${i}<b>${num(v)}</b></span>`).join('')}</div>
       <output aria-live="polite" aria-atomic="true"></output>
     </div>
-    <small>Arithmetic from the PyTorch regression test. No GPU timing.</small>
+    <small>The inputs come from a PyTorch regression test. This example shows the arithmetic only, without GPU timings.</small>
   </figure>`;
 }
 function pairRanks(button){
@@ -536,7 +536,7 @@ async function renderIssue(feed,day,story,ticket) {
     if(day && !dates.includes(day)){
       delete report.dataset.day;
       select.selectedIndex=-1;
-      report.innerHTML=`<p>This issue is unavailable. <a href="#${feed}">Read the latest issue →</a></p>`;
+      report.innerHTML=`<p>This issue couldn’t be loaded. <a href="#${feed}">Read the latest issue →</a></p>`;
       return;
     }
     day=day || dates[0];
@@ -693,8 +693,8 @@ function labIndex(track,stage){
       ${active?studyNav(track,'#lab/'+track,active):''}
       <div class="exercise-set">${list.filter(x=>!active||active.ids.includes(x.id)).map(link).join('')}</div>`:`
     <div class="tools">
-      <a href="#lab/kv"><span>KV cache calculator →</span>Estimate GPU memory, prefix savings and transfer time.</a>
-      <a href="#lab/warp"><span>Warp access simulator →</span>Trace 32 lanes through memory as you vary stride and alignment.</a>
+      <a href="#lab/kv"><span>KV cache calculator →</span>How much GPU memory does a shared prefix save, and how long does the cache take to transfer?</a>
+      <a href="#lab/warp"><span>Warp access simulator →</span>Change stride and alignment to see which memory sectors the 32 lanes touch.</a>
     </div>
     <div class="lab-paths">${Object.entries(tracks).map(([k,name])=>`<section>
       <h2><a href="#lab/${k}">${name} →</a></h2>

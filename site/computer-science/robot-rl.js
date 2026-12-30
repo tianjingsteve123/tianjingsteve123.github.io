@@ -143,10 +143,10 @@ const robotRL = (() => {
       <article class="rr-lab">
         <div class="kicker">${t('Optional reading','应用选读')}</div>
         <h1>${t('Lab automation','实验室自动化')}</h1>
-        <p class="lead">${t('Start with the workcell in 01, compare the two arms in 02 and inspect the schedule in 05. For a closer look at the SO-101, compare the virtual and physical arms in 03.', '先看 01 的工作站布局、02 的双臂时序和 05 的调度。想了解 SO-101 怎样从仿真走向实物，再看 03 的真机演示。')}</p>
+        <p class="lead">${t('Two arms share a workstation. Project 01 shows the layout, 02 shows when each arm moves and 05 shows how to schedule the work. Project 03 puts the simulated SO-101 alongside the physical arm.', '两只机械臂共用一张工作台，什么时候得停下来等对方？01 里能看到工作站的布局，02 可以对照两只机械臂的动作时间，05 则讲任务怎么排。03 还可以对照 SO-101 的仿真和真机演示。')}</p>
         ${notes}
         <h2>${t('Ten projects to explore','十个开源项目与演示')}</h2>
-        <p>${t('This viewing order weighs relevance to lab automation, code quality, visual clarity and ease of reproduction. The links lead to the original projects and demos. GPU simulations have not been reproduced here. Check asset licenses before commercial use, especially for RoboClock and ChemLab.', '顺序综合考虑实验室自动化相关性、代码质量、演示效果和复现可行性。下列链接指向项目和演示原址，未逐一复现 GPU 仿真。企业展示前请核对素材授权，尤其是 RoboClock 和 ChemLab。')}</p>
+        <p>${t('I ordered the projects by how closely they fit lab automation, the quality of the code, how clearly the demos show the work and how easy they are to reproduce. The links go to the original projects and demos. These notes include no independent GPU runs. Check the asset licenses before commercial use, especially for RoboClock and ChemLab.', '我把和实验室自动化关系密切、代码质量好、演示清楚又便于复现的项目排在前面。链接指向原项目和演示，文中的 GPU 仿真没有逐项复现。企业展示前请核对素材授权，尤其是 RoboClock 和 ChemLab。')}</p>
         <ol>${robotProjects.map(([title,en,cn,repo,demo],n)=>`<li>
           <span class="rr-num">${number(n)}</span>
           <a href="${esc(repo)}" target="_blank" rel="noopener noreferrer">${esc(title)}</a>
@@ -177,8 +177,8 @@ const robotRL = (() => {
         <header>
           <div class="rr-topline"><span class="kicker">SO-101 · ${t('Field notes','实验笔记')}</span>${language}</div>
           <h1>${t('Robot RL','机器人强化学习')}</h1>
-          <p class="lead">${t('Train a robot arm to pick up a cube. Learn from demonstrations, change the reward, then test what the gripper can do on its own.', '让机械臂学会抓方块。从示范中学习，改变奖励，再测试它能否独立完成抓取。')}</p>
-          <p>${t('No arm yet? Try SmolVLA on public data in lesson 02 or change the reward in lesson 04.', '还没拿到机械臂？可以先用第 02 课的公开数据微调 SmolVLA，或在第 04 课试着改变奖励。')}</p>
+          <p class="lead">${t('The gripper closes, but did the cube leave the table? Start with a human demonstration, change the reward and see whether the SO-101 can pick up the cube on its own.', '夹爪合上了，方块离开桌面了吗？先让 SO-101 跟着人的示范学，再试着调整奖励，看看它能不能自己把方块拿起来。')}</p>
+          <p>${t('You can do two exercises without an arm. Fine-tune SmolVLA on public data in lesson 02 or try different rewards in lesson 04.', '手边没有机械臂也能做练习。第 02 课用公开数据微调 SmolVLA，第 04 课可以直接改奖励。')}</p>
           <div class="rr-actions"><a class="button" href="${link(zh,'act')}">${t('Start lesson 01','开始第 01 课')} &nbsp; →</a>
           <a class="back" href="#robotics">Robotics Daily ↗</a></div>
         </header>

@@ -5,7 +5,7 @@
   "topic": "Clinical evidence",
   "title": "What AI can miss in a trial readout",
   "summary": "A stroke trial, a remission rate and a hair count show how much a deal can turn on who was measured.",
-  "lead": "One of the most interesting numbers in Absci’s hair loss study was 2. That was the number of placebo participants behind a comparison that made the headlines. It is the sort of detail I want on the first page of an investment memo.",
+  "lead": "Only two people in the placebo group contributed to the comparison that made headlines in Absci’s hair loss study. That’s a number I’d want on the first page of an investment memo.",
   "sections": [
     {
       "id": "stroke",
@@ -141,5 +141,5 @@
       ]
     }
   ],
-  "decision": "If AI makes it cheaper to propose another molecule, I expect the harder decisions to move closer to the patient. I would ask an investigator who would actually switch treatments, a trial team how it would measure that difference, and the finance team whether the company can afford to wait for the answer. For these three assets, I would tie the next payment to clinical evidence on bleeding and stroke, sustained remission, or visible regrowth with acceptable tolerability. Each requires a different kind of proof."
+  "decision": "If AI makes it cheaper to propose another molecule, I expect more of the hard decisions to turn on patients’ lives. I’d ask the investigator which patients would actually switch treatments, the trial team how to measure the difference and the finance team whether the company can afford to wait. For milvexian I’d tie the next payment to evidence on bleeding and stroke. For tulisokibart I’d look for sustained remission. For ABS-201 I’d want regrowth people can see and side effects they can tolerate."
 }

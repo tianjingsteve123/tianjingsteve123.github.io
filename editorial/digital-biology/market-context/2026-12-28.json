@@ -2,7 +2,7 @@
   "date": "2026-12-28",
   "coverage_from": "2026-12-28",
   "through": "2026-12-30",
-  "summary": "How many patients reached the endpoint, and how many people with coverage will fill a prescription? The denominator changes what each announcement means.",
+  "summary": "TenNor enrolled ten patients and reported efficacy for seven. Tonix counted people whose insurance covers a drug, many of whom may never fill a prescription. The two announcements are easier to read once we know who was counted.",
   "items": {
     "pipeline": [
       {

@@ -1563,7 +1563,7 @@ function mountTrace() {
 function guides(lesson) {
   const videos = lesson.video_guides || [], assignments = lesson.assignments || [];
   if (!videos.length && !assignments.length) return '';
-  return `<details class="answer resource-guides"><summary>相关视频和作业（选学）</summary><div><p class="field-hint">只选看与本课问题有关的片段。完整视频与外部作业不计入今天的 20 分钟。</p>${videos.length ? '<h3>相关视频</h3>' : ''}<ul class="sources">${videos.map(video => `<li><a href="${esc(video.url)}" target="_blank" rel="noopener noreferrer">${esc(video.title)} ↗</a><p>${esc(video.focus)}</p></li>`).join('')}</ul>${assignments.length ? '<h3>配套作业</h3>' : ''}<ul class="sources">${assignments.map(assignment => `<li><a href="${esc(assignment.url)}" target="_blank" rel="noopener noreferrer">${esc(assignment.title)} ↗</a><p>环境：${esc(assignment.environment)}<br>练习内容：${esc(assignment.artifact)}</p></li>`).join('')}</ul></div></details>`;
+  return `<details class="answer resource-guides"><summary>相关视频和作业（选学）</summary><div><p class="field-hint">这节课只需看和当前问题有关的片段。看完整视频和做外部作业的时间另算，不占今天的 20 分钟。</p>${videos.length ? '<h3>相关视频</h3>' : ''}<ul class="sources">${videos.map(video => `<li><a href="${esc(video.url)}" target="_blank" rel="noopener noreferrer">${esc(video.title)} ↗</a><p>${esc(video.focus)}</p></li>`).join('')}</ul>${assignments.length ? '<h3>配套作业</h3>' : ''}<ul class="sources">${assignments.map(assignment => `<li><a href="${esc(assignment.url)}" target="_blank" rel="noopener noreferrer">${esc(assignment.title)} ↗</a><p>环境：${esc(assignment.environment)}<br>练习内容：${esc(assignment.artifact)}</p></li>`).join('')}</ul></div></details>`;
 }
 function variation(lesson, diagram) {
   const cases = practiceCases().filter(item => item.link_ids.includes(lesson.id));
@@ -2446,19 +2446,19 @@ function mountSerdes(host) {
 }
 
 const foundations = [
-  ['data','程序与数据','从一次 print 调用开始，看看同一串比特怎样表示整数、地址和浮点数。'],
-  ['machine','指令与电路','跟踪一条指令如何取数，再拆开加法器和寄存器，看看电路怎样配合。'],
+  ['data','程序与数据','同一串比特可以表示整数、地址或浮点数。调用 print 时，程序怎么知道该打印哪一个？'],
+  ['machine','指令与电路','一条加法指令从寄存器取数，送进加法器，再把结果写回寄存器。'],
   ['performance','算法与性能','改变循环顺序和数据布局，比较要做多少次运算、搬多少字节。'],
   ['runtime','编译与运行','一个变量从源码走到寄存器，途中谁决定它的类型、地址和生存期？'],
-  ['systems','系统与并发','沿着一次文件读写走进内核，看看线程在什么时候需要等对方。'],
+  ['systems','系统与并发','两个线程同时读写文件，内核什么时候会让其中一个等一等？'],
   ['distributed','分布式通信','一次远程调用迟迟没有返回。请求可能丢在哪里，服务又怎样找到彼此？'],
   ['consistency','时间与一致性','把几台机器的日志放在一起，判断事件先后，检查事务和副本的状态。'],
-  ['applications','系统案例','从移动设备断连、视频卡顿和大规模计算中，找出影响服务的资源限制。']
+  ['applications','系统案例','手机掉线、视频卡顿、大规模计算变慢，背后可能是不同的资源限制。']
 ];
 const engineering = [
-  ['cluster','GPU 集群','沿着 GPU 之间的路径，辨别机内互连与跨机网络。'],
-  ['kernel','CUDA 与性能','跟踪一个矩阵块的搬运、计算和写回。'],
-  ['inference','大模型推理','把一次请求拆成预填充、解码和缓存分配。']
+  ['cluster','GPU 集群','两张 GPU 互传数据，在一台机器里怎么走？跨机器时又经过哪段网络？'],
+  ['kernel','CUDA 与性能','以一个矩阵块为例，算一算从读入到乘加、写回，时间分别花在哪里。'],
+  ['inference','大模型推理','提示词先做预填充，回复再逐个 token 生成。两个阶段都需要分配缓存。']
 ];
 const groups = [...foundations, ...engineering];
 function category(id) {
@@ -2479,7 +2479,7 @@ function mapText(value) {
 }
 // The overview and each full lesson share the same frames and playback controls.
 const mapExamples = [
-  ['CS01','Python 输出','把 print(5) 接到管道，为什么读到的是 53 和 10？'],
+  ['CS01','Python 输出','运行 print(5)，为什么管道里读到的却是 53 和 10？'],
   ['INFRA-030','GPU 乘加','矩阵分块送进 Tensor Core 后，部分和存在哪里？'],
   ['INFRA-032','推理请求','按下发送后，请求到哪一步才用上 GPU？'],
   ['INFRA-023','多卡通信','跨机通信变慢，先查 GPU 互连还是网络？']
@@ -2601,7 +2601,7 @@ function renderMap(filter='all',example) {
 function renderLibrary() {
   document.title='教材与作业 · 计算机体系课程';
   $('#reader').innerHTML=`<header class="hero"><div class="breadcrumb"><a href="#map">课程目录</a> / 参考资料</div>
-    <h1>教材与作业</h1><p class="question">六本书按主题选读。原书、讲义和代码各自的授权以发布方说明为准。</p>
+    <h1>教材与作业</h1><p class="question">这六本书可以按主题挑着读。原书、讲义和代码的授权各有不同，请查阅相应发布方的说明。</p>
     <a href="#gpu/path">查看现代 GPU 编程的阅读路线与作业 →</a><br>
     <a href="#network/products">NVIDIA 网络产品、规格表与架构资料 →</a></header>
     <section class="public-notes" id="shelf" data-nav="基础教材">

@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#006a5b">
   <title>从400个残基到三维复合物：Pairformer与Diffusion中文图解</title>
-  <meta name="description" content="沿着120 aa VHH加280 aa抗原的400-token例子，交互图解single与pair表征、Pairformer三角更新、带pair bias的注意力，以及diffusion如何生成原子三维坐标。">
+  <meta name="description" content="一个 120 aa 的 VHH 和一个 280 aa 的抗原，共 400 个 token。图解 single 和 pair 表征、Pairformer 三角更新、带 pair bias 的注意力，以及扩散模型如何生成原子坐标。">
   <meta property="og:title" content="从400个残基到三维复合物">
-  <meta property="og:description" content="用中文交互图解看懂single、pair、Pairformer与Diffusion。120 aa VHH＋280 aa抗原，一条完整的信息流。">
+  <meta property="og:description" content="以 120 aa 的 VHH 和 280 aa 的抗原为例，图解 Pairformer 如何更新 single 和 pair，以及扩散模型怎样生成原子坐标。">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://tianjingsteve123.github.io/digital-biology/pairformer-zh/">
   <link rel="canonical" href="https://tianjingsteve123.github.io/digital-biology/pairformer-zh/">
@@ -25,33 +25,33 @@
 <main id="main" class="wrap">
   <div class="hero">
     <div class="eyebrow">从序列，到表征，再到坐标</div>
-    <h1>从400个残基<br>到三维复合物</h1>
-    <p class="lead">沿着 <strong>120 aa VHH＋280 aa 抗原</strong> 的例子，拆开 single、pair、Pairformer 和 diffusion。先看每张表里放什么，再看信息怎样更新，最后看坐标从哪里来。</p>
+    <h1>从 400 个残基<br>到三维复合物</h1>
+    <p class="lead"><strong>120 aa 的 VHH 和 280 aa 的抗原</strong>，在模型里是怎样表示的？我们先看 single 和 pair 两张表，再跟着 Pairformer 读一遍表中数值的变化，最后看扩散模型怎样用这些信息生成原子坐标。</p>
     <div class="meta"><time datetime="2026-12-26">2026年12月26日</time><span>中文图解 · 以 AlphaFold 3 官方实现为例</span></div>
-    <div class="scope">本页是机制教学，没有运行结构预测。长度是给定例子，未提供具体序列；图中的选定残基、索引和信息流用于解释计算，不代表真实界面、attention 权重或实验结果。本页按未补齐的400个token展示尺寸；实际AF3运行可能按编译bucket补齐token维度。其他 AF3 类模型的通道数、层数和实现可能不同。</div>
+    <div class="scope">这个例子只给出长度，没有具体序列，也没有运行结构预测。图中的残基、索引和信息流用来解释计算，不能据此判断真实界面、attention 权重或实验结果。图中按 400 个 token 计算尺寸，实际运行时 AF3 可能会将 token 数补齐到编译分桶（bucket）指定的长度。其他 AF3 类模型的通道数、层数和实现可能不同。</div>
   </div>
   <nav class="toc" aria-label="本页目录"><a href="#representations">01 两张表</a><a href="#pairformer">02 一个 Pairformer block</a><a href="#triangles">03 第三个残基 k</a><a href="#diffusion">04 生成原子坐标</a><a href="#recycling">05 循环与计算量</a><a href="#sources">原始来源</a></nav>
-  <noscript><p>正文、公式和表格均可直接阅读。启用 JavaScript 可查看可点击矩阵与逐步信息流图；这些交互只在本地运行，不发起网络请求。</p></noscript>
+  <noscript><p>正文、公式和表格可以直接阅读。启用 JavaScript 后，还可以点击矩阵，逐步查看信息流。交互都在本地运行，无需联网。</p></noscript>
 
   <section id="representations" class="section">
-    <div class="section-head"><span class="number">01</span><div><h2>Single 描述一个残基，pair 描述一对残基</h2><div class="prose"><p>把 VHH 的 120 个残基放在前面，抗原的 280 个残基接在后面，就得到 <strong>N＝400 个 token</strong>。这里假设都是标准蛋白残基，通常每个残基对应一个 token。编号 1–120 属于 VHH；编号 121–400 属于抗原。</p><p>模型把这些 token 编成两张数值表。<strong>Single 是“每个位置的上下文档案”；pair 是“每两个位置之间的关系档案”。</strong>档案中的每个通道都是学出来的特征，不能简单命名为“第1通道＝距离，第2通道＝氢键”。</p></div></div></div>
+    <div class="section-head"><span class="number">01</span><div><h2>Single 描述一个残基，pair 描述一对残基</h2><div class="prose"><p>把 VHH 的 120 个残基放在前面，抗原的 280 个残基接在后面，就得到 <strong>N＝400 个 token</strong>。这里假设都是标准蛋白残基，通常每个残基对应一个 token。编号 1–120 属于 VHH；编号 121–400 属于抗原。</p><p>模型用两张表记录这些 token 的信息。<strong>Single 记录每个位置的上下文，pair 记录两个位置之间的关系。</strong>每个通道里都是模型学到的特征。我们不能预先认定第 1 个通道表示距离，第 2 个通道表示氢键。</p></div></div></div>
     <figure class="figure" aria-labelledby="rep-title">
-      <div id="rep-title" class="figure-title">同一个400-token复合物，两种组织信息的方式</div>
-      <p class="figure-sub">左：每个 token 一条384维向量。右：每个有序 token 对一条128维向量；点击或选择一种关系。</p>
+      <div id="rep-title" class="figure-title">同样的 400 个 token，分别放进两张表</div>
+      <p class="figure-sub">左图中，每个 token 对应一条 384 维向量。右图中，每个有序 token 对对应一条 128 维向量。点击矩阵或选择一种关系。</p>
       <div class="fig-grid">
         <div><span class="pill">Single · S</span><div class="shape">[400, 384]</div><div class="token-rows" id="singleRows"></div><div class="vector-label">每行仅画12格作示意，实际是384个通道</div><div class="selected-info">一行 <code>s₅₀</code> 是 VHH 第50位的上下文表示；它会吸收其他位置的信息，所以不只是第50位氨基酸的身份。</div></div>
         <div><span class="pill violet">Pair · Z</span><div class="shape">[400, 400, 128]</div><svg id="pairMatrix" role="img" aria-label="400乘400的有序token对矩阵，按VHH120与抗原280分成四个区域"></svg><div class="controls"><label for="pairChoice">选择关系</label><select id="pairChoice"><option value="cross">VHH50 → 抗原80</option><option value="reverse">抗原80 → VHH50</option><option value="vhh">VHH50 → VHH52</option><option value="antigen">抗原80 → 抗原83</option></select></div><div id="pairReadout" class="selected-info" aria-live="polite"></div></div>
       </div>
       <figcaption>四个区域的大小由120∶280决定。这里没有绘制模型的真实特征值，也没有用颜色表示结合强度。Z 一般不要求对称：z<sub>ij</sub> 与 z<sub>ji</sub> 可以不同。</figcaption>
     </figure>
-    <div class="prose"><p>例如 VHH 第50位与抗原第80位对应全局编号 <strong>i＝50、j＝200</strong>。数学上写 z<sub>50,200</sub>；零起始的数组索引写 <code>Z[49,199,:]</code>。冒号表示取出这一对的全部128个通道。</p><div class="note"><p><strong>Pair 不是400×400的距离矩阵。</strong>距离矩阵每对通常只有一个距离值；这里每对有128个潜在特征。模型可以用这些特征推断几何关系，但它们还不是原子的 x、y、z。</p></div><p>初始表征来自序列和输入特征；trunk 还会整合 MSA、相对位置、可用模板等信息。并非只有这两张表在工作；它们是贯穿后续主干计算的两个关键状态。</p></div>
+    <div class="prose"><p>把两条链连着编号，VHH 第 50 位与抗原第 80 位就对应 <strong>i＝50、j＝200</strong>。这一项记作 z<sub>50,200</sub>。数组从 0 开始计数，所以索引写成 <code>Z[49,199,:]</code>。冒号表示取出这一对的全部 128 个通道。</p><div class="note"><p><strong>Pair 和 400×400 的距离矩阵有什么区别？</strong>距离矩阵通常为每一对残基存一个距离值。Pair 为每一对存 128 个潜在特征。模型可以用它们推断几何关系，此时还没有得到原子的 x、y、z 坐标。</p></div><p>序列和输入特征给出两张表的初值。主干网络（trunk）还会整合 MSA、相对位置和可用模板等信息，在后续计算中持续更新这两张表。</p></div>
   </section>
 
   <section id="pairformer" class="section">
-    <div class="section-head"><span class="number">02</span><div><h2>Pairformer：先改关系，再让关系引导位置</h2><div class="prose"><p>AF3 的一个 Pairformer block 先更新 pair，再用更新后的 pair 作为偏置，更新 single。每步产生的增量通过残差加回原表示。表的形状保持不变，变化的是表里的数值。</p><p><strong>在这个 block 内，信息方向是 pair → single。</strong>不要在图上添加“single 每层外积后回写 pair”的箭头；那不是这里的实际流程。</p></div></div></div>
+    <div class="section-head"><span class="number">02</span><div><h2>Pairformer：先改关系，再让关系引导位置</h2><div class="prose"><p>在 AF3 的每个 Pairformer block 里，模型先更新 pair，再用更新后的 pair 计算注意力偏置，更新 single。每一步都把算出的增量通过残差连接加回原表。两张表的形状不变，数值随之改变。</p><p><strong>在这个 block 内，信息从 pair 流向 single。</strong>这里没有反向的那一步，即每层都对 single 做外积再写回 pair。</p></div></div></div>
     <figure class="figure" aria-labelledby="block-title">
       <div id="block-title" class="figure-title">走完一个 Pairformer block</div>
-      <p class="figure-sub">选择步骤，观察哪一张表被更新。虚线表示 single 暂存等待；每个高亮操作都带有残差更新。</p>
+      <p class="figure-sub">切换步骤可以看到哪张表正在更新。虚线表示 single 暂时保持原值。每个高亮操作都包含一次残差更新。</p>
       <div class="controls"><button class="btn" id="blockPrev" type="button">上一步</button><label for="blockStep" class="sr-only">Pairformer操作</label><select id="blockStep"><option value="0">1 · 三角乘法：outgoing</option><option value="1">2 · 三角乘法：incoming</option><option value="2">3 · 三角注意力：starting</option><option value="3">4 · 三角注意力：ending</option><option value="4">5 · Pair transition</option><option value="5">6 · Single attention＋pair bias</option><option value="6">7 · Single transition</option></select><button class="btn" id="blockNext" type="button">下一步</button></div>
       <svg id="blockFlow" role="img" aria-label="Pairformer双泳道：五步更新pair，然后更新single；没有single到pair的块内回写"></svg>
       <div id="blockCopy" class="step-copy" aria-live="polite"></div>
@@ -89,7 +89,7 @@
     <div class="section-head"><span class="number">05</span><div><h2>把一个 block 放回完整推理过程</h2><div class="prose"><p>AF3 默认一个完整 trunk pass 内包含 <strong>48 个 Pairformer blocks</strong>。每个 block 的参数各自训练；recycling 再次调用的是同一套主干参数。10 passes 意味着这套48-block stack应用10遍，而不是保存480套独立权重。</p></div></div></div>
     <figure class="figure" aria-labelledby="passes-title"><div id="passes-title" class="figure-title">层数、循环与样本数，分别计数</div><div class="controls"><label for="passCount">总 trunk passes</label><input id="passCount" type="range" min="1" max="10" step="1" value="10"><output id="passOut" for="passCount">10</output></div><div class="pass-math" id="passMath">48 blocks × 10 passes = 480 次 block 应用</div><p id="recycleText" class="small muted">在 AF3 官方参数语义下：首遍1次＋额外recycles 9次。</p><figcaption>这只是在数 block 应用次数，不代表相同 FLOPs、相同耗时或峰值显存。完整 trunk 还包含其他模块。</figcaption></figure>
     <div class="prose"><p>Trunk 完成后，一个 seed 可以拆出多个随机子流，生成五条完整 diffusion 轨迹。典型 AF3 流程让这些候选共享已完成的 trunk 表征；增加 sample 数不意味着每个候选都重跑十遍 trunk。</p><div class="trio"><article><h3>10 passes</h3><p>反复更新条件表征。AF3 中对应首遍加9次额外 recycling。</p></article><article><h3>5 samples</h3><p>生成5个完整候选结构，各自拥有坐标和置信度。</p></article><article><h3>T steps</h3><p>每条 diffusion 轨迹内部的去噪步骤数。它不是候选数量。</p></article></div><p>最后 confidence head 结合候选坐标与模型表征，为每个候选评估可靠程度。按置信度选出一个，再由 benchmark 与实验参考结构比较 DockQ。<strong>生成得好与选得准是两件事</strong>；表征更新更多、采样更多，也不保证最终被选中的候选一定更准确。</p></div>
-    <div class="tablewrap"><table class="data-table"><caption class="sr-only">400-token案例的单份表征元素数与存储</caption><thead><tr><th>张量</th><th>元素数</th><th>仅该张量用2字节存储</th></tr></thead><tbody><tr><td>Single</td><td class="num">400 × 384 = 153,600</td><td class="num">0.293 MiB</td></tr><tr><td>Pair</td><td class="num">400 × 400 × 128 = 20,480,000</td><td class="num">39.063 MiB</td></tr></tbody></table></div><p class="small muted">这是对单份稠密张量的存储算术；实际 dtype、临时激活、attention、模型权重、多个候选和编译器分配会改变显存。它不是AF3实测峰值显存，也不意味着pair要为每个sample完整复制。</p>
+    <div class="tablewrap"><table class="data-table"><caption class="sr-only">400-token案例的单份表征元素数与存储</caption><thead><tr><th>张量</th><th>元素数</th><th>仅该张量用2字节存储</th></tr></thead><tbody><tr><td>Single</td><td class="num">400 × 384 = 153,600</td><td class="num">0.293 MiB</td></tr><tr><td>Pair</td><td class="num">400 × 400 × 128 = 20,480,000</td><td class="num">39.063 MiB</td></tr></tbody></table></div><p class="small muted">这里只算了一份稠密张量占多少空间。AF3 的实际峰值显存还取决于 dtype、临时激活、attention、模型权重、候选数量和编译器的内存分配。这个算例没有实测峰值，也没有假设每个 sample 都要复制一整份 pair。</p>
   </section>
 
   <section id="sources" class="section">

@@ -2,7 +2,7 @@
   "date": "2026-12-30",
   "start": "2026-12-29 12:20",
   "cutoff": "2026-12-30 11:07",
-  "lead": "A checkpoint can contain weights from an earlier step even when the save succeeds. And a training run can finish five steps without changing a single decoder weight. This issue looks at how to catch both failures and why the choice of number format can erase small updates.",
+  "lead": "A checkpoint saved successfully on an H200, but the weights were already out of date. In a separate test, a decoder went five steps without a single weight changing. A third example shows how BF16 rounding can erase a small update even when the optimizer does its job.",
   "communities": [
     {
       "project": "Ray",
@@ -12,7 +12,7 @@
           "sourceDate": "2026-12-29",
           "status": "Open proposal · Ray Train",
           "title": "Why XGBoost can save round three twice after a restart",
-          "body": "Start with a model that has completed one round. Resume training for two more and save every two rounds. Ray saves round three on schedule, then can save it again at shutdown. The callback has counted two rounds since the restart. The model has counted three in all.",
+          "body": "Start with a model that has completed one round. Resume training for two more and save every two rounds. Ray saves round three on schedule, then can save it again at shutdown. The callback counts the two rounds since the restart, while the model counts all three.",
           "implication": "The proposal keeps the save schedule but uses the model’s cumulative counter to check whether the final round is already on disk. A test with a mock reporter expects a single save at round three. Add one more training round and the same test expects saves at rounds three and four.",
           "refs": [
             [
@@ -34,7 +34,7 @@
           "sourceDate": "2026-12-30",
           "status": "Merged into master · Ray Data",
           "title": "Two input workers start up. Why does one sit idle?",
-          "body": "Imagine two slow preprocessing tasks and two Ray actors that can each run one task at a time. The first actor to start could take both tasks. Once the second task joined that actor’s queue, the other actor could no longer pick it up.",
+          "body": "Two Ray actors can each run one slow preprocessing task at a time. If the first actor took both tasks at startup, the second task had to wait in its queue even after the other actor was free.",
           "implication": "Ray Data’s experimental actor-only backend now limits each actor to one task per execution slot during warmup, subject to its configured cap. The second task stays available to the next free actor. The usual prefetch limit returns after warmup. Other settings also changed in the reported runs, so the effect on training time remains unclear.",
           "refs": [
             [
@@ -65,7 +65,7 @@
           "sourceDate": "2026-12-29",
           "status": "Open draft · Distributed checkpoints",
           "title": "An async checkpoint can copy weights before the GPU updates them",
-          "body": "On an NVIDIA H200, a contributor reported stale weights in three of four saves using a background thread and all four using a separate process. Once PyTorch reused its pinned CPU buffers, the copy could start while the GPU still had a weight update queued on another stream.",
+          "body": "A contributor saved four checkpoints with a background thread and four with a separate process on an NVIDIA H200. Three of the first four and all four of the second set contained stale weights. Once PyTorch reused its pinned CPU buffers, the copy could start while the GPU still had a weight update queued on another stream.",
           "implication": "The draft makes the copy wait for an event on the training stream. Its CUDA test delays an update from 0 to 7 and checks the CPU copy. To verify a full save, reload the checkpoint and compare a known weight with its value at that step.",
           "refs": [
             [
@@ -105,7 +105,7 @@
           "sourceDate": "2026-12-29",
           "status": "On main · Collective debugging",
           "title": "Why one all-reduce showed two different values in the debug log",
-          "body": "In a two-worker Gloo run, PyTorch logged a tensor hash of 4.0 when the all-reduce started and 8.0 once it finished. The first reading caught the local value before the workers had finished adding their results. The discrepancy came from when the debugger sampled the tensor.",
+          "body": "In a two-worker Gloo run, PyTorch logged a tensor hash of 4.0 when the all-reduce started and 8.0 once it finished. The debugger sampled the local value before the workers finished adding their results. The second reading captured the sum.",
           "implication": "On main, DebugMode now records hashes for functional collectives only after an explicit or implicit wait. The CPU tests use simulated workers to check which entries carry hashes. Record both traces with the same build, since the comparison tool can reject a pair if only one trace has a hash.",
           "refs": [
             [
@@ -137,7 +137,7 @@
           "status": "Merged into main · Gradient communication",
           "title": "How far ahead should gradient transfers run?",
           "body": "When a gradient transfer takes longer than a matrix multiply, the backward pass can stall. Megatron’s generalized tensor parallelism now lets dense layers keep up to four reduce-scatter operations in flight per chain. These operations add gradients across GPUs and leave each GPU with its share.",
-          "implication": "Grouped experts often need a buffer of the same shape again right away. In the author’s MXFP8 test of NT4-Ultra-proxy on 256 GB300 GPUs, raising the expert queue depth from one to two added 2.81 GiB of peak allocated memory with the dense queue held at one. The default stays at one for experts. The short test leaves the effect on time to a given training loss open.",
+          "implication": "Grouped experts often need a buffer of the same shape again right away. In the author’s MXFP8 test of NT4-Ultra-proxy on 256 GB300 GPUs, raising the expert queue depth from one to two added 2.81 GiB of peak allocated memory with the dense queue held at one. The default stays at one for experts. The test ended too soon to tell whether a deeper queue changes the time needed to reach a given training loss.",
           "refs": [
             [
               "Megatron-LM #7083",
@@ -216,7 +216,7 @@
           "status": "Merged into main · vLLM rollouts",
           "title": "Which conversations can reuse a prompt after a weight update?",
           "body": "In a CPU test of the vLLM rollout path, a conversation starts on policy version 7. After the trainer sends version 8, that conversation can still look up its version 7 prefix cache. A new conversation uses version 8. With a two-version limit, the original conversation switches to the current cache key when it returns at version 10.",
-          "implication": "Reusing a cache key can save work on long prompts, but the test checks which key the server selects. It does not measure hit rates or reward quality. The option defaults to off. The standard colocated vLLM path clears its cache on weight updates, so it cannot benefit from this setting.",
+          "implication": "Reusing a cached prefix could save work on long prompts. The test verifies which key the server picks. Hit rates and reward quality remain unmeasured. The option defaults to off. The standard colocated vLLM path clears its cache on weight updates, so it cannot benefit from this setting.",
           "refs": [
             [
               "verl #9230",
@@ -250,7 +250,7 @@
           "status": "Open proposal · GRPO training",
           "title": "Why 100 AdamW steps left every weight unchanged",
           "body": "In a CPU check with PyTorch 2.8.0, we initialized 16 weights to 0.02 and set every gradient to one. AdamW then took 100 steps at a learning rate of 0.000001. With BF16 storage, each update rounded back to the previous value. All 16 weights changed with FP32 storage.",
-          "implication": "The proposal restores FP32 parameter storage in the GPT-OSS 20B GRPO example and the GB200 configuration for Qwen3-8B. The forward pass can still use BF16. To cover the extra memory, the GPT-OSS example moves parameters and optimizer state to the CPU between uses. The contributor checked both configurations without running either full model.",
+          "implication": "The proposal restores FP32 parameter storage in the GPT-OSS 20B GRPO example and the GB200 configuration for Qwen3-8B. The forward pass can still use BF16. To cover the extra memory, the GPT-OSS example moves parameters and optimizer state to the CPU between uses. The contributor checked both configurations. Neither full model ran in that check.",
           "refs": [
             [
               "verl #9628",

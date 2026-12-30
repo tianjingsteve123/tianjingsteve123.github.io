@@ -2,13 +2,13 @@
   "version": 1,
   "updated": "2026-12-30",
   "title": "What is the buyer paying to learn?",
-  "subtitle": "A framework for reading daily BD and VC deals",
-  "summary": "A useful deal analysis connects the rights being transferred, the evidence behind a product and the next decision the capital can fund. A target pair, a headline price or a famous investor is only the start.",
-  "thesis": "We look for an identifiable asset, a credible reason for this buyer to own or fund it, and a test that could change the investment case. The same framework covers licensing, acquisitions and venture rounds; their economics remain distinct.",
+  "subtitle": "How I read licensing deals, acquisitions and venture rounds",
+  "summary": "A target pair, a headline price or a familiar investor’s name might catch my eye. To judge the deal, I want to know which rights changed hands, what the evidence says about the product and which decision the money could help settle.",
+  "thesis": "I start with the asset. Why would this particular buyer want to own or fund it now? Then I look for a result that could change my mind. I use those questions for a license, an acquisition or a venture round, but I work out the costs and potential returns differently for each.",
   "steps": [
     {
       "id": "rights",
-      "title": "Identify the asset and the rights",
+      "title": "The asset and its owner",
       "question": "What exactly changes hands, and what remains with someone else?",
       "analysis": "Name the molecule or platform, aliases, modality, indication and development stage at signing. Map the seller, current owner, licensed territories, field of use, exclusivity, sublicensing, existing obligations and control over data and manufacturing. Distinguish an announced agreement from a completed acquisition.",
       "gate": "A target combination is not a transferable product. An acquisition can include a team, several programs and a platform; a regional license can leave much of the commercial opportunity outside the deal.",
@@ -20,8 +20,8 @@
     },
     {
       "id": "economics",
-      "title": "Reconstruct the actual economic commitment",
-      "question": "How much is committed, what is conditional, and who pays to reach the next milestone?",
+      "title": "What the deal could cost",
+      "question": "What must the buyer pay, what depends on results, and who funds the work between payments?",
       "analysis": "Separate upfront cash, fixed deferred payments, contingent development and sales milestones, royalties, profit sharing, equity investment and development-cost obligations. Compare rights, stage, asset count and currency before using another deal as a benchmark. Fixed future payments still have timing and contractual risk; contingent maxima are not cash received or present value.",
       "gate": "For VC, report the specific round, new capital, closing status, disclosed valuation and intended use of proceeds. Investor names do not reveal dilution, runway or technical validation. Assess whether funded work can reach a decision before the next financing.",
       "fields": [
@@ -33,8 +33,8 @@
     },
     {
       "id": "buyer",
-      "title": "Explain why this buyer wants this asset now",
-      "question": "Which portfolio gap or development constraint does the transaction address?",
+      "title": "Why this buyer, why now?",
+      "question": "What’s missing from the buyer’s pipeline, or holding up development?",
       "analysis": "Test whether the buyer is adding a new indication, a combination partner, a differentiated mechanism, an engineering capability or control over future programs. Link the thesis to disclosed strategy and the buyer’s assets. Compare licensing with building internally, choosing a rival asset or delaying the decision.",
       "gate": "A plausible strategic fit is an interpretation unless management or contract disclosures establish it. Do not infer a competitive auction, defensive motive or price premium from the deal size alone.",
       "fields": [
@@ -44,8 +44,8 @@
     },
     {
       "id": "biology",
-      "title": "Follow the evidence from binding to patient benefit",
-      "question": "Which step in the causal chain has actually been measured?",
+      "title": "From binding to patient benefit",
+      "question": "How far does the evidence go for this particular drug?",
       "analysis": "Trace target engagement, cellular function, tissue exposure, dose and safety, then clinical outcomes. Keep a prediction, a binding assay, a patient-derived sample, an animal result and a patient outcome separate. Name the tested product: two monoclonal antibodies given together do not automatically validate a proposed bispecific. Cross-trial comparisons must account for differences in indication, treatment line, population, comparator, endpoint and follow-up; they cannot establish comparative superiority on their own.",
       "gate": "For a multispecific, ask what putting the functions in one molecule adds over a single agent or a combination. Consider spatial co-localization, receptor geometry, valency, conditional activation and exposure. Engineering differences matter only when linked to an observable advantage. PFS and overall survival answer different questions; refresh both when dated results change.",
       "fields": [
@@ -56,7 +56,7 @@
     },
     {
       "id": "competition",
-      "title": "Separate patent density from product differentiation",
+      "title": "Patents and competing treatments",
       "question": "What protects this product, and what could substitute for it?",
       "analysis": "Join the patent record to a named molecule, current ownership, clinical evidence and licensed rights. Record the dataset cutoff, target aliases, family definition, jurisdictions and claim scope. Compare relevant marketed and investigational alternatives, including other modalities. A crowded target pair can contain distinct products; a sparse pair can lack convincing biology.",
       "gate": "Neither few patent families nor a new target pair establishes freedom to operate, enforceable exclusivity, clinical success or commercial demand. Expression atlases and pathway annotations generate hypotheses; they do not prove that two targets can be safely modulated together.",
@@ -69,7 +69,7 @@
     },
     {
       "id": "execution",
-      "title": "Check whether the evidence can become a product",
+      "title": "What it takes to reach patients",
       "question": "What could prevent a promising mechanism from delivering useful treatment?",
       "analysis": "Examine therapeutic window, immunogenicity, exposure, route and dosing burden, manufacturing yield, stability, aggregation, scale-up and trial feasibility when disclosed. For AI or laboratory platforms, evaluate independent functional results, prospective decision value, assay throughput and complete compute, laboratory and review costs. Do not substitute generation counts or model confidence for validated output.",
       "gate": "Separate tool relevance from documented adoption. Protein design may help an early antibody problem; it may contribute little to the immediate question in a late clinical trial or a small-molecule transaction. No simulation, experiment or company tool use is implied by this analysis.",
@@ -81,10 +81,10 @@
     },
     {
       "id": "decision",
-      "title": "End with a falsifiable next decision",
-      "question": "What result would strengthen the thesis, weaken it or stop further spending?",
+      "title": "What would change my mind?",
+      "question": "Which result would justify investing more, spending less or stopping altogether?",
       "analysis": "State the strongest alternative explanation and the next observable clinical, functional, manufacturing or contractual milestone. Explain how the outcome would change the assessment. Separate published facts, company assertions, analytical judgments and missing evidence. Use a qualitative watch, investigate or defer conclusion only with a stated reason.",
-      "gate": "A signed deal records willingness to take risk, not proof that the risk has been resolved. Avoid numerical scores or valuation estimates whose inputs are unavailable. Quiet days can have no new verified transaction.",
+      "gate": "A signed deal tells me which risks the buyer will take. I still need evidence that those risks have fallen. I leave out scores and valuations when the inputs are missing. On a quiet day, there may be no new deal I can verify.",
       "fields": [
         "watch",
         "risk",
@@ -176,10 +176,10 @@
   },
   "daily_rule": {
     "title": "How each daily brief applies the framework",
-    "body": "Start with events since the last published cutoff, overlap the preceding 48 hours for delayed disclosures and preserve each issuer’s original announcement date. Search BD/M&A and VC separately. Deduplicate by parties, asset or round, rights and transaction stage. Verify material terms in original releases, exchange or regulatory filings; check trial claims in the specific registry and original results. Link each finding to its evidence and state what would change the judgment.",
-    "quiet": "If no new event is verified, keep the latest issue and its true date. Historical briefs remain dated snapshots. A later result or closing should be identified as an update; do not silently rewrite an earlier state of knowledge."
+    "body": "I check partnerships and acquisitions separately from venture rounds. Each review starts at the last cutoff and looks back another 48 hours for late disclosures. I keep the original announcement date and match the parties, asset or round, rights and stage so I count the same event only once. For terms I go back to the original announcement, exchange filing or regulatory document. For trial claims I check the registry and the original results. Each finding links to its source and spells out what might change my view.",
+    "quiet": "If I can’t confirm a new deal, the last edition stays up with its original date. When results arrive or a deal closes, I report the update separately so readers can still see what was known at signing."
   },
-  "sources_intro": "Endpoints is the anchor publication. Five complementary publications were selected for their BD usefulness, rather than a claim about global traffic or a quantitative ranking. Their roles overlap; syndicated releases and common source material are counted once. Reporting supplies leads and context. Original disclosures establish the transaction terms.",
+  "sources_intro": "I start with Endpoints and follow five other publications for their coverage of partnerships. I chose them for the reporting, without ranking sites by traffic. If several stories draw on one release, I count the source once. The reporting helps me find a deal and understand its background. I check the terms in the original disclosures.",
   "references": [
     {
       "id": "map",

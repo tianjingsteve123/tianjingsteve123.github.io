@@ -3,10 +3,10 @@ const inferenceCourses = {
   "engine": [
     {
       "title": "From a chat request to the first token",
-      "lead": "What happens between pressing Send and seeing the first word?",
+      "lead": "The first event in a chat stream can arrive before there’s a word to read. Which event tells you when the first text appeared?",
       "body": [
-        "The chat handler renders your messages into a prompt. For ordinary text generation, it passes the model inputs and a request ID to AsyncLLM. The engine schedules work across active requests. As it processes the prompt, a stage called prefill, the model builds a cache of attention keys and values. The final prompt position supplies the scores for the first output token.",
-        "A background task routes each result back to the right stream. The client sees text after the server decodes token IDs. An early event may carry only a role, and several tokens can arrive together. Measure the first visible text at the client. Use a server trace to separate queueing from model execution."
+        "The chat handler turns your messages into a prompt. For ordinary text generation, it passes the model inputs and a request ID to AsyncLLM. The engine schedules your request alongside the others. During prefill, the model reads the prompt and caches the attention keys and values. The sampler uses the scores at the final prompt position to pick the first output token.",
+        "A background task routes the result back to your stream. The server decodes token IDs into text, but the first event might carry only a role. Several tokens can also arrive together. Time the first visible text at the client, then use the server trace to see how much time went to queueing and how much to model execution."
       ],
       "trace": "serving.py → create_chat_completion → AsyncLLM.generate → EngineCore.step → chat_completion_stream_generator",
       "refs": [
@@ -45,7 +45,7 @@ const inferenceCourses = {
     },
     {
       "title": "Continuous batching and chunked prefill",
-      "lead": "How can a long prompt start while two other requests are still generating text?",
+      "lead": "Two users are already getting replies when a 13-token prompt arrives. How much of it can the scheduler fit into the next step?",
       "body": [
         "Continuous batching lets requests join and leave between engine steps. At each step the scheduler checks how many tokens each request still needs to process. A request generating text typically needs one new token position. A newly arrived prompt may need thousands. Both draw on a token budget that limits the work in one iteration.",
         "With chunked prefill, a long prompt can use the space left after ongoing decode work. In a simple configuration, max_num_batched_tokens sets the input budget. Increasing it can move more prompt tokens through each step, but longer steps may slow the stream for someone already reading an answer. Track both first-token latency and gaps during generation."
@@ -72,7 +72,7 @@ const inferenceCourses = {
     },
     {
       "title": "PagedAttention and the KV block table",
-      "lead": "Where does the tenth token go if the next free block sits halfway across memory?",
+      "lead": "The block table reads 7, 2, 9. With four slots per block, where does the tenth token go?",
       "body": [
         "Attention reuses the keys and values computed for earlier tokens. Reserving room for every request’s maximum length would leave much of that memory idle when answers are short. PagedAttention divides the key and value (KV) cache into fixed-size blocks. A request can grow by taking another available block from a shared pool.",
         "The block table lists physical block IDs in the order the request needs them. On a single device, divide a token’s position by the block size. The quotient selects a table entry and the remainder gives the offset within that block. Even when two consecutive blocks sit far apart, the model still sees the tokens in sequence."
@@ -99,7 +99,7 @@ const inferenceCourses = {
     },
     {
       "title": "Prefix caching and isolation",
-      "lead": "Why can adding one token to a prompt double the amount of work the cache saves?",
+      "lead": "An eight-token prompt exactly matches the cache. Appending one more token can double the amount of work the server skips.",
       "body": [
         "When two requests begin with the same tokens, vLLM can reuse complete KV blocks from the first prompt. Each block’s cache key includes its token IDs and the preceding block’s hash. A difference early in a conversation changes the keys downstream. A server can also assign a distinct cache salt to each trusted group. The salt enters the first block’s key and carries through the chain.",
         "Even an exact repeat needs a fresh calculation at the final prompt position to produce the next token’s scores. With full-block reuse, that can mean recomputing a whole block. Append one token and the old final block may become fully reusable."
@@ -126,7 +126,7 @@ const inferenceCourses = {
     },
     {
       "title": "The worker, model runner and sampler",
-      "lead": "Two prompts share a forward pass. Which scores decide what each user sees next?",
+      "lead": "Two prompts of three and two tokens share one forward pass. Which rows of scores belong to the two replies?",
       "body": [
         "The worker hands a scheduled batch to the model runner. The runner packs token positions from several requests into a single input. When two ordinary prompts finish prefill together, each needs one prediction. The runner selects the hidden state at each prompt’s last position and computes logits, one score per vocabulary entry.",
         "The sampler applies the decoding rules for each request. For example, a grammar can rule out tokens that would break a JSON response. Greedy decoding chooses the highest remaining score. Random sampling can produce a different result from the same scores. Follow the selected token IDs back to their requests before decoding them into text."
@@ -153,7 +153,7 @@ const inferenceCourses = {
     },
     {
       "title": "CUDA graph replay and eager fallback",
-      "lead": "What happens when a batch outgrows its largest captured CUDA graph?",
+      "lead": "A batch can use a larger CUDA graph if you pad it. What happens when even the largest graph is too small?",
       "body": [
         "Each decode step launches many small GPU kernels. A CUDA graph records a sequence of launches so the CPU can submit it again with less overhead. Replay needs compatible shapes and stable buffer addresses. For a mixed batch of five tokens, a runner with compatible capture sizes of four and eight can pad the input to eight.",
         "For uniform decode, V1 first looks for a graph that matches the query length and holds enough requests. It then considers graphs keyed by token count. The runner can replay a full graph, replay selected pieces or fall back to eager execution if none fits. Before adding another capture size, measure padding, graph memory and latency after warmup."
@@ -180,7 +180,7 @@ const inferenceCourses = {
     },
     {
       "title": "Split the model or replicate it?",
-      "lead": "How many independent copies of a dense model will fit on eight GPUs?",
+      "lead": "Eight GPUs each have 32 GiB left for weights. How many copies of a dense model can they hold?",
       "body": [
         "Tensor parallelism (TP) divides operations within a layer across GPUs. The workers exchange partial results as the model runs, so link speed matters at every layer. Pipeline parallelism (PP) assigns groups of layers to successive stages. Activations cross stage boundaries, and a stage can sit idle while it waits for work.",
         "Data parallelism (DP) gives each replica its own copy of the dense model and routes different requests to each. With prefill context parallelism set to one, multiply TP by PP to get the GPU count per replica, then divide the available GPUs by that number. Check the busiest GPU’s memory use, allowing for uneven layers, runtime buffers and the KV cache."
@@ -207,7 +207,7 @@ const inferenceCourses = {
     },
     {
       "title": "Which draft tokens survive verification?",
-      "lead": "Count how many tokens a target model can emit in one speculative decoding step.",
+      "lead": "The proposer drafts three tokens. A single verification step can return more than three.",
       "body": [
         "A fast proposer drafts several tokens. The target model scores the proposed continuation in one pass. With standard greedy verification, keep matching tokens up to the first mismatch, emit the target’s choice there, then discard the rest. Later predictions depended on a prefix that just changed. If every token matches, the target can supply one bonus token.",
         "Under standard token-by-token rejection sampling, each proposed token is accepted with probability min(1, target probability / draft probability). On rejection, the replacement comes from the normalized positive difference between the target and draft distributions. To judge a longer draft, compare tokens emitted per verification with the time spent proposing and verifying them at the same load."
@@ -234,7 +234,7 @@ const inferenceCourses = {
     },
     {
       "title": "From token timings to goodput",
-      "lead": "How many requests per second meet both the startup and streaming latency targets?",
+      "lead": "Three requests finish in two seconds. How many per second meet both latency targets?",
       "body": [
         "Client time to first token (TTFT) runs from sending a request to receiving its first token. Inter-token latency (ITL) measures successive gaps. Streaming clients may receive several tokens in one chunk, so observed gaps can reflect buffering. For a request with multiple output tokens, time per output token (TPOT) equals elapsed time after the first token divided by the remaining token count.",
         "Goodput counts successful requests meeting every selected objective per second of benchmark time. In vLLM 0.35.0, the bench serve command accepts goodput thresholds in milliseconds for TTFT, TPOT and end-to-end latency. Inspect ITL percentiles separately. A low average can hide a long pause between two tokens."
@@ -298,7 +298,7 @@ const inferenceCourses = {
   "ray": [
     {
       "title": "Tasks, actors and backpressure",
-      "lead": "A tokenizer outruns a GPU. Where should the queue live?",
+      "lead": "The tokenizer submits batches faster than the GPU can process them. When should the driver wait?",
       "body": [
         "Ray tasks return references to results. A dependent task can take a reference directly, which lets Ray move the data to the worker that needs it. A Ray actor keeps state across method calls. That makes it a natural place to load model weights once and reuse them for many batches.",
         "If a producer submits work faster than a consumer can finish it, the pending references grow. Use ray.wait to collect a ready result before submitting more work. Watch the number of outstanding batches alongside the memory each batch holds. A count limit alone can hide a single oversized batch."
@@ -336,7 +336,7 @@ const inferenceCourses = {
     },
     {
       "title": "Recovering a Ray Data pipeline",
-      "lead": "A worker loses one block of embeddings. Which work must run twice?",
+      "lead": "A worker fails halfway through writing a block of embeddings. Retrying it may write some rows twice.",
       "body": [
         "Ray Data passes blocks between operators. If the worker holding a block disappears, Ray can retrace the operations that produced it. The experimental lineage feature in Ray 2.61 moves that recovery work into Ray Data’s scheduling and memory limits. This matters when replay would otherwise compete with the live pipeline for memory.",
         "Draw the dependencies before estimating recovery time. A partition-local embedding stage can have a narrow recovery path. A shuffle may draw from many upstream producers. Give each output a stable key so a repeated write cannot create a second copy of a record."
@@ -421,7 +421,7 @@ const inferenceCourses = {
     },
     {
       "title": "Route a conversation to a warm replica",
-      "lead": "When does a cache hit outweigh a longer queue?",
+      "lead": "One replica has the prefix cached. Another can start sooner. How long is the cache hit worth waiting for?",
       "body": [
         "Ray’s alpha KVAwareRouter consumes vLLM block events. It estimates how much of a prompt each replica can reuse, then weighs the remaining prefill against work already in flight. A busy replica with a long matching prefix can finish sooner than an idle one.",
         "Ray 2.61 adds session pinning to this router. With pinning enabled, subsequent turns can stay on an eligible replica until the binding expires. A faster first turn can hide a long wait on the fifth. Compare latency by turn number and track skew across replicas."
@@ -448,7 +448,7 @@ const inferenceCourses = {
     },
     {
       "title": "Scale out before the queue peaks",
-      "lead": "How much of a traffic spike is over by the time a new replica is ready?",
+      "lead": "Requests arrive at 12 per second. One replica can serve 8. The queue grows while the second replica starts.",
       "body": [
         "Serve can adjust replica count as demand changes. Capacity arrives only after scheduling, loading weights and warming up kernels. A burst of long prompts can create more work than the same count of short requests. Ray 2.61 adds workload tracking in its KV router. That change alone does not enable a token-based scaling policy.",
         "ModelExpress can load weights and compilation caches from a live replica. Check the source replica’s bandwidth while measuring startup. Ray 2.61 also enables token authentication by default. Include your metrics collector in the upgrade test so missing data cannot masquerade as an empty queue."
@@ -483,7 +483,7 @@ const inferenceCourses = {
     },
     {
       "title": "Resume training without losing the run",
-      "lead": "Which state has to survive a worker failure?",
+      "lead": "The trainer fails at step 107. Its last checkpoint is at step 100. Which rollouts still match the restored policy?",
       "body": [
         "For a model that alternates training and rollout generation, tag each rollout with its policy version. A trainer can load a saved model and still make a different update if the optimizer, scheduler or data position drift. Save a consistent snapshot and verify the resumed step before allowing workers to produce more samples.",
         "Ray Train supports recovery from reported checkpoints. Ray 2.61 introduces an alpha health configuration for controller, node and worker probes. A probe may detect a stalled worker. The last durable checkpoint still determines the work you repeat. Use the Nemotron talk to trace where training workers and inference workers exchange state."
@@ -516,7 +516,7 @@ const inferenceCourses = {
   "advanced": [
     {
       "title": "Upgrade a 0.5 deployment to 1.0",
-      "lead": "Which failures show up before a single GPU request runs?",
+      "lead": "A retired launch option can stop the server before a request ever reaches the GPU.",
       "body": [
         "SGLang 1.0 rejects removed launch arguments and catches more invalid requests at the API boundary. The former flag for disabling CUDA graphs has separate replacements for prefill and decode. Compare the effective settings on both sides of an upgrade before attributing a latency change to the model.",
         "The routing package is now sgl-router. The experimental Rust HTTP frontend has a different job. Test an ordinary request, an invalid payload and a protected admin operation independently. Keep keys out of traces. An HTTP error from the frontend tells you little about GPU performance."
@@ -539,7 +539,7 @@ const inferenceCourses = {
     },
     {
       "title": "Trace a faster first token",
-      "lead": "Can a change to the tokenizer explain a large change in latency?",
+      "lead": "If you change just the tokenizer, how much can latency change?",
       "body": [
         "The DeepSeek recipe in SGLang bypassed the selected fastokens backend. The fix encodes segments at special-token boundaries. Check token IDs across those boundaries first. If segmentation changes the prompt, a speed comparison also changes the work the model sees.",
         "The contributor measured mean time to first token for DeepSeek-V4.1-Flash on four B300 GPUs. The improvement varied with concurrency. One warmed run per setting leaves run-to-run variation open. A shorter time to first token can come from the CPU path even when the GPU attention kernel stays the same."

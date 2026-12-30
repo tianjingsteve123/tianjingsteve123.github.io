@@ -143,8 +143,8 @@
   <main>
     <h1>OpenMM × cuPotential</h1>
     <article class="rbfe">
-    <p class="rbfe-lead">How much time does cuPotential save at matched accuracy and convergence in relative binding free energy (RBFE) calculations?</p>
-    <p class="rbfe-status"><strong>Protocol in development</strong>Synthetic CPU checks passed. Multi-edge GPU validation is pending.</p>
+    <p class="rbfe-lead">If OpenMM and cuPotential reach the same accuracy and convergence, does cuPotential save time on relative binding free energy (RBFE) calculations? If so, how much?</p>
+    <p class="rbfe-status"><strong>Protocol in development</strong>The synthetic CPU checks passed. GPU tests across multiple ligand pairs are still pending.</p>
 
     <section class="rbfe-section" aria-labelledby="rbfe-design">
       <h2 id="rbfe-design">Study design</h2>
@@ -194,7 +194,7 @@
         <div><span>Total production sampling</span><strong><span data-rbfe-length>3.96</span> µs</strong></div>
         <p class="rbfe-error" data-rbfe-error hidden>Use positive integers for pairs and seeds, at least two λ windows, and a positive duration.</p>
       </div>
-      <p class="rbfe-caption">Each pair, seed and λ window runs in two legs (complex and solvent) and two engines. The total counts production trajectory length only. GPU wall time also depends on throughput, setup, equilibration and retries.</p>
+      <p class="rbfe-caption">For each pair, seed and λ window, both engines run the complex and solvent legs. The total here is the simulated time in the production trajectories. Actual GPU time also depends on throughput, setup, equilibration and retries.</p>
       <details><summary>All proposed sampling budgets</summary>
         <div class="rbfe-scroll" tabindex="0" role="region" aria-label="Proposed stage matrix">
           <table><thead><tr><th scope="col">Stage</th><th scope="col">Pairs</th><th scope="col">Seeds</th>
@@ -249,7 +249,7 @@
         </dl>
       </details>
       <details><summary>What the analysis code covers</summary>
-        <p>The local Python module analyzes normalized edge estimates and screens user-supplied convergence diagnostics. It handles missing seeds, reverse traversal and unmatched edges. Validated maps for new edges, a general complex builder and multi-edge scheduling remain open.</p>
+        <p>The local Python module analyzes normalized edge estimates and checks the convergence diagnostics you provide. It handles missing seeds, reverse traversal and unmatched edges. Three tasks remain open. New edge maps still need validation, and the code lacks a general complex builder and a scheduler for multiple edges.</p>
         <p>Keep measured outputs in a private directory. This calculator uses configuration values only.</p>
       </details>
       <details><summary>Implementation and controls</summary>

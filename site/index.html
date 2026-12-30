@@ -88,7 +88,7 @@
   <script src="site-music.js?v=5489aee678b2" defer></script>
   <meta property="og:type" content="website">
   <meta property="og:title" content="Tianjing Zhang — Digital Biology & AI">
-  <meta property="og:description" content="I write about protein design, cardiac MRI and how AI models run on GPUs. I also share music, family stories and my weekend coffee routine.">
+  <meta property="og:description" content="I write about protein design, cardiac MRI and how AI models run on GPUs. On weekends my daughter sometimes helps me grind coffee. You’ll find a few songs I’ve recorded here, too.">
   <meta property="og:url" content="https://tianjingsteve123.github.io/">
   <meta property="og:site_name" content="Tianjing Zhang">
   <meta property="og:image" content="https://tianjingsteve123.github.io/assets/og-card.jpg?v=e616afd551a9">
@@ -208,8 +208,8 @@
           <img src="assets/tianjing-zhang.jpg" width="256" height="256" alt="Tianjing Zhang" loading="lazy" fetchpriority="high" decoding="async">
         </figure>
         <div class="intro-copy">
-          <p class="lead">I help developers use GPUs and generative AI to model biology and explore new therapies. I started with a <a href="#early-projects">brain–computer interface</a> and <a href="#imaging-ai">cardiac MRI</a>.</p>
-          <p class="lead">I love basketball. My four-year-old daughter is learning to play, and my wife and I are learning tennis.</p>
+          <p class="lead">I built a <a href="#early-projects">brain–computer interface</a> in college and later worked on <a href="#imaging-ai">cardiac&nbsp;MRI</a>. These days I help developers use GPUs and generative AI to model biology and explore new therapies.</p>
+          <p class="lead">I love basketball, and now my four-year-old daughter is learning to play. My wife and I are learning tennis together.</p>
           <div class="profile-links" role="group" aria-label="Public profiles">
             <a href="https://www.linkedin.com/in/tianjing-z-steve/"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="3"/><path d="M7 10v7m4-7v7m0-4a3 3 0 0 1 6 0v4"/><circle cx="7" cy="7" r=".6"/></svg>LinkedIn</a>
             <a href="https://scholar.google.com/citations?user=bsWjq1UAAAAJ&amp;hl=en"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="m1 9 11-6 11 6-11 6zM5 11.5V17q7 6 14 0v-5.5M22 10v7"/></svg>Google Scholar</a>
@@ -223,7 +223,7 @@
           <header class="workspace-home" id="computer-science-workspace">
             <div>
               <h2 id="cs-title"><a href="/computer-science/" class="workspace-home-cta">Computer Science<span aria-hidden="true">↗</span></a></h2>
-              <p class="workspace-home-description">I trace inference requests from Ray Serve to the GPU and track vLLM, SGLang and Strata.</p>
+              <p class="workspace-home-description">I trace inference requests from Ray Serve to the GPU and write about changes in vLLM, SGLang and Strata.</p>
             </div>
             <nav class="feature-links" aria-labelledby="cs-title">
               <a href="/computer-science/#vllm">vLLM</a>
@@ -252,7 +252,7 @@
           <header class="workspace-home" id="digital-biology-workspace">
             <div>
               <h2 id="workspace-title"><a href="/digital-biology/" class="workspace-home-cta">Digital Biology<span aria-hidden="true">↗</span></a></h2>
-              <p class="workspace-home-description">I read the clinical evidence behind biotech deals and share code for protein design and cardiac mapping.</p>
+              <p class="workspace-home-description">When I read about a biotech deal, I go back to the clinical data. I also share code for protein design and cardiac mapping.</p>
             </div>
             <nav class="feature-links" aria-labelledby="workspace-title">
               <a href="/digital-biology/#daily">Technology</a>
@@ -295,7 +295,7 @@
             </span>
             <span class="notebook-label">Workspace</span>
             <strong>RFD4 in motion</strong>
-            <span>Replay six protein designs from a small reference model.</span>
+            <span>Watch a small reference model turn noise into six protein backbones.</span>
           </a>
           <a href="#protein-design">
             <span class="notebook-art notebook-fold">
@@ -351,11 +351,11 @@
                 <p class="sr-only" id="rfd4-motion-description">Silent animation: a disordered backbone changes into a generated design as stored denoising frames play and the camera slowly rotates. The loop ends with a hold on the final structure. Playback timing does not represent physical folding time.</p>
                 <button class="motion-toggle" type="button" aria-label="Play RFD4 animation" hidden><span class="motion-symbol" aria-hidden="true">▶</span> <span data-motion-label>Play</span></button>
               </figure>
-              <p>Replay the denoising steps for six protein backbones and rotate each final design. A scaled-down reference model trained on synthetic geometry generated the designs on a GPU.</p>
-              <p class="demo-note">The replay interpolates model steps. The separate 435M runs test whether the model fits on one GPU. References · <a href="https://web.rfd4-proteina.org/" rel="noopener noreferrer" target="_blank">AtomWorks Studio ↗</a> · <a href="https://www.youtube.com/watch?v=pVfDxmH0awY" rel="noopener noreferrer" target="_blank">YouTube ↗</a></p>
+              <p>A small reference model trained on synthetic geometry generated these six protein backbones on a GPU. You can replay the denoising steps and rotate each finished design.</p>
+              <p class="demo-note">The replay fills in frames between recorded steps. Separate runs tested whether the 435M model would fit on one GPU. References · <a href="https://web.rfd4-proteina.org/" rel="noopener noreferrer" target="_blank">AtomWorks Studio ↗</a> · <a href="https://www.youtube.com/watch?v=pVfDxmH0awY" rel="noopener noreferrer" target="_blank">YouTube ↗</a></p>
               <div class="demo-links">
                 <a href="demos/rfd4/?embed=1&amp;autoplay=0">Replay six designs</a>
-                <a href="demos/rfd4/" hreflang="zh-CN">Full 3D viewer (desktop, Chinese)</a>
+                <a href="demos/rfd4/" hreflang="zh-CN">3D viewer in Chinese</a>
                 <a href="/digital-biology/workspace/#rfd4">435M model run records</a>
                 <a class="field-link" href="/digital-biology/proteina-weekly/">Multi-GPU scaling weekly</a>
                 <a href="https://github.com/tianjingsteve123/digital-bio/tree/aee2d097e2df240fd4112a3235498a9184c1a62f/projects/26-rfd4-proteina">Code &amp; reproduction notes</a>
@@ -372,8 +372,8 @@
                 <p class="sr-only" id="cupotential-motion-description">Silent animation: the camera rocks around a synthetic protein–ligand complex while two ligand groups fade between states and back. This illustrates a ligand transformation using sample coordinates, not a molecular dynamics trajectory.</p>
                 <button class="motion-toggle" type="button" aria-label="Play cuPotential animation" hidden><span class="motion-symbol" aria-hidden="true">▶</span> <span data-motion-label>Play</span></button>
               </figure>
-              <p>Inspect molecular trajectories, compare OpenMM runs with and without cuPotential, and follow a relative binding free energy workflow. The workbench includes a guided tour and sample report.</p>
-              <p class="demo-note">The data are synthetic. Any speedup at matched accuracy still needs a GPU benchmark.</p>
+              <p>Can cuPotential speed up relative binding free energy calculations in OpenMM? The guided tour shows the molecular trajectories, compares runs with and without cuPotential and walks through a sample report.</p>
+              <p class="demo-note">The demo uses synthetic data. We still need GPU results to see whether cuPotential saves time at the same accuracy.</p>
               <div class="demo-links">
                 <a href="demos/cupotential/?lang=en&amp;mode=workbench&amp;sel=edge%3Acomplex&amp;autoplay=0">Explore the complex (desktop)</a>
                 <a href="demos/cupotential/?lang=en&amp;mode=report&amp;autoplay=0">Read the sample report</a>
@@ -392,7 +392,7 @@
                 <p class="sr-only" id="cardiac-eam-motion-description">A yellow band traces electrical activation across a rotating model of the left ventricle. Blue areas activate later, orange areas have just activated, and teal areas activated earlier. Gray marks missing data. The replay aligns recordings from multiple heartbeats.</p>
                 <button class="motion-toggle" type="button" aria-label="Play 3D cardiac mapping animation" hidden><span class="motion-symbol" aria-hidden="true">▶</span> <span data-motion-label>Play</span></button>
               </figure>
-              <p>One of my former interns now works in cardiac electrophysiology. I see real promise in using 3D maps to trace an abnormal rhythm back to its source. I used GPT-6.3 Astra to study how catheter recordings become maps like this one.</p>
+              <p>One of my former interns now works in cardiac electrophysiology. I’m especially interested in how a 3D map might help a doctor trace an abnormal rhythm back to its source. I used GPT-6.3 Astra to study how catheter recordings become a map like this one.</p>
               <p class="demo-note">CARTO 3 activation map · Adapted from <a href="https://physionet.org/content/argo/1.0.0/">Orrù et al., ARGO</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></p>
               <div class="demo-links">
                 <a href="demos/cardiac-eam/">Explore the 3D map</a>
@@ -421,7 +421,7 @@
               </a>
               <div>
                 <h4><a href="#paper-fold-cp">Fold-CP</a> · One complex across four GPUs</h4>
-                <p>We split the work across four NVIDIA H100s to model all 3,605 residues of a PI4KA complex in one pass. <a href="https://arxiv.org/html/2603.14806v1#S5.F6">Boltz-2 placed the EFR3A tail</a> in a pocket between two other subunits. Whether that contact forms in a cell remains an open question.</p>
+                <p>We split the work across four NVIDIA H100s to model all 3,605 residues of a PI4KA complex in one pass. <a href="https://arxiv.org/html/2603.14806v1#S5.F6">Boltz-2 placed the EFR3A tail</a> in a pocket between two other subunits. We still don’t know whether the tail makes that contact in a cell.</p>
                 <a class="field-link" href="research/context-memory/">See how memory grows with sequence length →</a>
               </div>
             </div>
@@ -432,21 +432,21 @@
               </a>
               <div>
                 <h4><a href="#paper-proteina">Proteína-Complexa</a> · What did the screen count?</h4>
-                <p>The model designs sequence and structure together. With reward-guided search, it yielded a specific binder for <a href="https://www.biorxiv.org/content/10.64898/2026.09.12.751118v1.full#F3">92 of 127 targets</a>. Each target counted once, even if several designs worked. The fraction of successful designs is a different measure.</p>
+                <p>Proteína-Complexa designs a protein’s sequence and structure together. With reward-guided search, it found at least one specific binder for <a href="https://www.biorxiv.org/content/10.64898/2026.09.12.751118v1.full#F3">92 of 127 targets</a>. A target counted only once, even if several designs worked. That tally can’t tell us what fraction of all designs succeeded.</p>
                 <p>In a <a href="https://www.biorxiv.org/content/10.64898/2026.09.12.751118v1.full#F6">separate experiment</a>, one design distinguished type A₂ red blood cells from type B cells.</p>
               </div>
             </div>
           </div>
           <div class="research-feature" id="imaging-ai">
             <h3>AI in medical imaging</h3>
-            <p>Can MRI reveal signs of heart muscle fibrosis without contrast? As co-first author of a <a href="https://doi.org/10.1007/s00330-021-08228-7">study on hypertrophic cardiomyopathy</a>, I helped test whether native T1 maps could predict late gadolinium enhancement. Our best model correctly classified 79% of patients in the test set.</p>
-            <p>We used AI to map <a href="research/imaging-notes/#pulmonary-tb">tuberculosis</a> by lung lobe and flag possible <a href="research/imaging-notes/#aortic-dissection">aortic dissection</a> on noncontrast CT. Predicting <a href="research/imaging-notes/#mgmt">MGMT promoter methylation in glioblastoma</a> from preoperative MRI yielded 82.7% mean accuracy, but the FLAIR test set included just 15 patients.</p>
+            <p>Could we spot signs of heart muscle fibrosis without giving a patient contrast? I was a co-first author of a <a href="https://doi.org/10.1007/s00330-021-08228-7">study in patients with hypertrophic cardiomyopathy</a>. We tested whether native T1 maps could predict late gadolinium enhancement. Our best model correctly classified 79% of patients in the test set.</p>
+            <p>We also used AI to map <a href="research/imaging-notes/#pulmonary-tb">tuberculosis</a> by lung lobe and flag possible <a href="research/imaging-notes/#aortic-dissection">aortic dissection</a> on noncontrast CT. In another study, we tried to predict <a href="research/imaging-notes/#mgmt">MGMT promoter methylation in glioblastoma</a> from MRI scans taken before surgery. Mean accuracy was 82.7% on FLAIR images, with only 15 patients in the test set.</p>
           </div>
           <div class="research-feature" id="medical-technology">
-            <h3>What medical technology can reveal</h3>
-            <p>In <a href="research/imaging-notes/#match">MATCH</a>, which I helped coordinate, three aligned MRI contrasts let us examine the same spot in a carotid plaque. Noncontrast MRI revealed an open channel in <a href="research/imaging-notes/#qiss">leg arteries</a> where calcium obscured it on CT. In <a href="research/imaging-notes/#atrial-fibrillation">atrial fibrillation</a>, scan timing alone shifted mean myocardial T1 by 42 milliseconds.</p>
+            <h3>Reading MRI and CT scans</h3>
+            <p>I helped coordinate <a href="research/imaging-notes/#match">MATCH</a>, a study in which we could look at the same spot in a carotid plaque with three different MRI contrasts. In <a href="research/imaging-notes/#qiss">leg arteries</a>, calcium sometimes hid the open channel on CT. We could see it on MRI without contrast. In <a href="research/imaging-notes/#atrial-fibrillation">atrial fibrillation</a>, changing the scan timing alone shifted mean myocardial T1 by 42 milliseconds.</p>
             <p>Patients with <a href="research/imaging-notes/#extracellular-volume">diabetes</a> had a higher average myocardial extracellular volume fraction than controls, even without visible focal lesions. In <a href="research/imaging-notes/#amyloidosis">light-chain amyloidosis</a>, less circumferential shortening of the left ventricle was associated with higher mortality.</p>
-            <p>What can a scan leave unresolved? In an early <a href="research/imaging-notes/#pneumomediastinum">COVID-19 case</a>, CT showed air between the lungs but couldn’t tell us when the leak began.</p>
+            <p>In an early <a href="research/imaging-notes/#pneumomediastinum">COVID-19 case</a>, the CT scan showed air between the lungs. It couldn’t tell us when the leak began.</p>
             <p class="story-links"><a href="research/imaging-notes/">Read the notes on my ten most-cited papers <span aria-hidden="true">→</span></a></p>
           </div>
           <p class="section-intro" id="papers" tabindex="-1">I coauthored these papers. The first two images come from the preprints. The clinical illustrations are AI-generated.</p>
@@ -528,7 +528,7 @@
               <div>
                 <p class="eyebrow">Computing &amp; biology · <time datetime="2026-12-23">December 2026</time></p>
                 <h3><a class="story-entry" href="research/context-memory/">What does one more token cost? <span class="arrow" aria-hidden="true">→</span></a></h3>
-                <p>At 4,096 tokens, the pair tensor in my example takes eight times the space of a language model’s KV cache. The next token costs about sixteen times as much. Change the length to see why.</p>
+                <p>At 4,096 tokens, the pair tensor in my example takes up eight times as much memory as the language model’s KV cache. For the next token alone, it needs about sixteen times as much additional memory. Try changing the length.</p>
               </div>
             </div>
           </article>
@@ -541,7 +541,7 @@
               <div>
                 <p class="eyebrow">Music · <time datetime="2026-12-22">December 2026</time></p>
                 <h3><a class="story-entry" href="luv-sic/en/">Luv(sic) Part 3 <span class="arrow" aria-hidden="true">→</span></a></h3>
-                <p>I wanted to understand the Nujabes and Shing02 song I keep coming back to. I ended up thinking about my early work on brain–computer interfaces and the clinical problems worth spending years on.</p>
+                <p>I sat down to write about a song by Nujabes and Shing02. What came back to me was LabVIEW, the software I used in my early work on brain–computer interfaces. From there I got to thinking about which clinical problems are worth years of work.</p>
               </div>
             </div>
             <div class="story-links">
@@ -557,7 +557,7 @@
               <div>
                 <p class="eyebrow">Coffee · <time datetime="2026-11-30">November 2026</time></p>
                 <h3><a class="story-entry" href="coffee/">The Weekend Pour-Over <span class="arrow" aria-hidden="true">→</span></a></h3>
-                <p>On weekends I fill the hand grinder I brought home from a PharmCube workshop. Sometimes my daughter turns the crank. The guide includes a short kitchen video and a one-cup recipe from GPT-6.2 Sol.</p>
+                <p>I brought a hand grinder home from a PharmCube workshop. Now my daughter sometimes takes over the crank on weekends. Here’s a short clip from our kitchen, along with a recipe for one cup from GPT-6.2 Sol.</p>
               </div>
             </div>
           </article>
@@ -570,7 +570,7 @@
               <div>
                 <p class="eyebrow">Geology · October 2026</p>
                 <h3><a class="story-entry" href="https://tianjingsteve123.github.io/kilauea/en/">Kīlauea <span class="arrow" aria-hidden="true">→</span></a></h3>
-                <p>In October my wife and I watched a white plume rise over Kīlauea but didn’t see an eruption. I trace the history of the caldera and share our film of an evening above the clouds on Maunakea.</p>
+                <p>My wife and I saw a white plume over Kīlauea in October. We didn’t see an eruption. I wrote about how the caldera took shape and included a film we made one evening above the clouds on Maunakea.</p>
               </div>
             </div>
             <div class="story-links">
@@ -591,8 +591,8 @@
           <figure class="gallery-feature" id="days-off" data-lead>
             <figcaption>
               <strong id="days-off-title">A Little Duo of Our Own</strong>
-              <p>On my days off, I’ve been trying new places to eat and watching a documentary about Wang Yibo. An episode of <em>HOPICO</em> about musical duos moved me. I’ve been putting on JS during the day ever since.</p>
-              <p>At home, my daughter and I are a duo, too. We’re practicing “Five Little Monkeys Jumping on the Bed” for her English competition. I love that time with her.</p>
+              <p>I’ve spent part of my time off trying new places to eat and watching a documentary about Wang Yibo. An episode of <em>HOPICO</em> about musical duos really stayed with me. I’ve been listening to JS during the day ever since.</p>
+              <p>At home, my daughter and I have been rehearsing “Five Little Monkeys Jumping on the Bed” for her English competition. I love that time with her.</p>
             </figcaption>
             <div class="photo-strip">
               <div>
@@ -646,7 +646,7 @@
           <figure class="gallery-feature gallery-recordings" id="a-few-songs-i-sang" data-lead="wide">
             <figcaption>
               <strong>A Few Songs I Sang</strong>
-              <p>Two sets of my recordings with remastered vocals.</p>
+              <p>I put together two sets of songs I’ve recorded. Both have remastered vocals.</p>
             </figcaption>
             <div class="recording-pair">
               <div>
@@ -684,7 +684,7 @@
           <figure class="gallery-feature" id="guangzhou-drone-show">
             <figcaption>
               <strong>Drones over Guangzhou</strong>
-              <p>Stars, a giant guitarist, and three little cartoon characters lit up the night sky beside Canton Tower. It felt futuristic and wonderfully playful.</p>
+              <p>For a moment there was a giant guitarist in the sky beside Canton Tower. There were stars and three little cartoon characters, too. I loved how the drones could look so futuristic and so playful at once.</p>
             </figcaption>
             <div class="gallery-media gallery-portraits">
               <a href="assets/gallery/guangzhou-drones-welcome.jpg" aria-label="Enlarge the welcome formation">
@@ -732,13 +732,13 @@
             </video>
             <figcaption>
               <div class="clip-title"><strong>The sofa at Saturn</strong> <a class="original-video" href="assets/gallery/saturn.mp4" aria-label="Watch Saturn in 720p">720p</a></div>
-              <p>My friend Water Zhou from NVIDIA and I love Saturn (三吨), a café by day and a bar after dark. The sofa at its new location faces a TV that plays old commercials from Japan’s boom years every day. It’s a good spot to let your mind wander.</p>
+              <p>My friend Water Zhou from NVIDIA and I love Saturn (三吨). It’s a café by day and a bar after dark. At the new place, you can sink into the sofa and watch old commercials from Japan’s boom years. They’re on every day. It’s a good spot to let your mind wander.</p>
             </figcaption>
           </figure>
           <figure class="gallery-feature" id="liede">
             <figcaption>
               <div class="clip-title"><strong>A coffee stop in Liede</strong> <a class="original-video" href="assets/gallery/liede-cafe.mp4" aria-label="Watch Liede in 720p">720p</a></div>
-              <p>Yu Xiaoka (与小咖) has banyan trees overhead and a view of the Liede waterfront. I often walk over to sit for a while, or ask a friend to join me for a coffee and a catch-up.</p>
+              <p>I often walk over to Yu Xiaoka (与小咖) and sit under the banyan trees looking out at the Liede waterfront. Sometimes I ask a friend to meet me there for coffee.</p>
             </figcaption>
             <div class="gallery-media">
               <a href="assets/gallery/liede-cafe-exterior.jpg" aria-label="Open a larger photo of the café terrace">
@@ -780,10 +780,10 @@
           </nav>
           <div class="about-topic" id="family">
             <h3>Family</h3>
-            <p>My parents are both structural engineers. I grew up leafing through their architecture magazines, learning to notice how a room takes shape. They made time for accordion lessons, table tennis and basketball alongside math, physics and English.</p>
-            <p>My wife and I <a href="https://tianjingsteve123.github.io/kilauea/en/">travel slowly</a>, especially when there’s local food to try. We share a love of Hunan chilies and live concerts. She works in securities and has an eye for how things fit together, from the clothes she helps me choose to the furniture and plants at home.</p>
-            <p>My daughter comes looking for me after preschool, usually to build something with blocks or LEGO. Lately we’ve been practicing <a href="#days-off">“Five Little Monkeys”</a> for her English competition. On weekends she sometimes turns the crank on my coffee grinder.</p>
-            <p>She loves <i>Barbapapa</i> and <i>Bluey</i>, has tried ballet, and takes her bike or scooter along on weekends. She has vivid memories of Suzhou, Shanghai and Hong Kong Disneyland. When she loses her temper with me, I try to give her time. She’s learning to handle those feelings, too.</p>
+            <p>Both my parents are structural engineers. I grew up leafing through their architecture magazines, looking at how rooms were put together. Alongside math, physics and English, they made sure I had time for accordion lessons, table tennis and basketball.</p>
+            <p>My wife and I like to <a href="https://tianjingsteve123.github.io/kilauea/en/">take our time when we travel</a>, especially if there’s local food to try. We both love Hunan chilies and live concerts. She works in securities. At home, her eye for what goes together shows up in the furniture, the plants and the clothes she helps me pick out.</p>
+            <p>After preschool my daughter comes looking for me, usually with plans to build something out of blocks or LEGO. Lately we’ve been rehearsing <a href="#days-off">“Five Little Monkeys”</a> for her English competition. On weekends she sometimes takes over the coffee grinder.</p>
+            <p>She loves <i>Barbapapa</i> and <i>Bluey</i>, has tried ballet and brings her bike or scooter along on weekends. She remembers Suzhou, Shanghai and Hong Kong Disneyland in vivid detail. When she gets angry with me, I try to give her time. She’s still figuring out what to do with those feelings.</p>
           </div>
           <nav class="about-gallery" aria-label="Photos and stories from my weekends">
             <a href="coffee/"><picture>
@@ -801,44 +801,44 @@
           </nav>
           <div class="about-topic about-topic-illustrated" id="sport-and-music">
             <h3>Sport and music</h3>
-            <p>I played point guard and still get in a game now and then. I followed Chris Webber and Peja Stojaković’s Kings, then Steve Nash’s Suns and Stephen Curry’s Warriors. Nash is still my favorite. These days I watch Victor Wembanyama’s Spurs and the new-look Philadelphia 76ers. In football, my favorite is Dennis Bergkamp, the Dutch forward I remember from the 1990s.</p>
+            <p>I played point guard and still get in a game now and then. I followed the Kings when Chris Webber and Peja Stojaković played together, then Steve Nash’s Suns and Stephen Curry’s Warriors. Nash is still my favorite. These days I watch Victor Wembanyama’s Spurs and the new-look Philadelphia 76ers. In football, it’s still Dennis Bergkamp, the Dutch forward I remember from the 1990s.</p>
             <picture>
               <source type="image/avif" srcset="assets/about/sport-music.avif">
               <img class="about-topic-image" src="assets/about/sport-music.jpg" width="570" height="378" alt="Illustration of a basketball and headphones on a sunlit court" loading="lazy" decoding="async">
             </picture>
             <div>
-              <p>A severe asthma attack landed me in the hospital in March 2025. I quit smoking, started exercising regularly, and lost more than five kilos in just over a year. I feel much better day to day. A Tencent Sports subscription got me watching Formula 1 and tennis. My wife and I are learning together, and tennis is now the sport I play most.</p>
+              <p>In March 2025, a severe asthma attack put me in the hospital. I quit smoking and started exercising regularly. In just over a year I lost more than five kilos. I feel much better day to day. A Tencent Sports subscription got me watching Formula 1 and tennis. Now my wife and I are learning to play tennis together, and it’s the sport I play most.</p>
               <p>I have a soft spot for Taiwanese pop, especially the early albums by Nan Quan Mama, F.I.R., and Shin Band. I listen to Jay Chou and Eason Chan, along with Pets Tseng, Chang Chen-yue, TANK, Chen Jinglin, and puppiebelly. I enjoy orchestral music too. I’ve put <a href="#a-few-songs-i-sang">some of my own recordings</a> in the gallery.</p>
               <p>To unwind, I put on Tatsuro Yamashita’s city pop or the jazz-inflected hip-hop of Nujabes. For this page I chose “<a href="luv-sic/en/">Luv(sic.) pt3</a>,” his collaboration with Shing02.</p>
             </div>
           </div>
           <div class="about-topic about-topic-illustrated" id="markets-and-engineering">
             <h3>Markets and engineering</h3>
-            <p>I’ve followed Chinese A-shares and U.S. stocks in my spare time since 2019. As markets rose and fell, I kept seeing familiar patterns. Comparing notes with friends who know these markets well led me to macroeconomics and history. I follow tech stocks most closely, especially semiconductors, and keep an eye on pharmaceuticals.</p>
+            <p>I’ve followed Chinese A-shares and U.S. stocks in my spare time since 2019. I spend the most time on tech stocks, especially semiconductors, and keep an eye on pharmaceuticals too. After a few ups and downs, some of the patterns started to look familiar. Talking them over with friends who know the markets well got me reading about macroeconomics and history.</p>
             <picture>
               <source type="image/avif" srcset="assets/about/markets-engineering.avif">
               <img class="about-topic-image" src="assets/about/markets-engineering.jpg" width="570" height="378" alt="Illustrated still life of an MRI workstation, an open book, and a market chart" loading="lazy" decoding="async">
             </picture>
             <div>
-              <p id="early-projects">I got into machine learning by building a brain-computer interface for my undergraduate capstone at Northeastern University in China. At Northwestern University, classmates volunteered for my graduate MRI project. Scanning them and reconstructing the images showed me how much I enjoyed bringing engineering into medicine. I’m grateful to both schools for those opportunities.</p>
-              <p>In 2018 I left healthcare investing to work full-time on <a href="research/imaging-notes/">AI for medical imaging</a>. I drew on both projects.</p>
-              <p>Over the past year or two, I’ve taken up vibe coding at home. With Codex and Claude Code, I build small agents to track news I care about, find reading material for whatever I’m studying, and tell me when concert tickets go on sale.</p>
+              <p id="early-projects">I got into machine learning while building a brain–computer interface for my undergraduate capstone at Northeastern University in China. Later, at Northwestern University, my classmates volunteered for my graduate MRI project. I scanned them and reconstructed the images myself. That’s when I realized how much I liked working on medical problems as an engineer. I’m grateful to both schools for giving me the chance.</p>
+              <p>In 2018 I drew on both projects when I left healthcare investing to work full-time on <a href="research/imaging-notes/">AI for medical imaging</a>.</p>
+              <p>For the past year or two I’ve been vibe coding at home with Codex and Claude Code. I’ve built little agents to follow the news I care about and find things to read as I study. They also let me know when concert tickets go on sale.</p>
             </div>
           </div>
           <div class="about-topic about-topic-illustrated" id="digital-biology">
             <h3>Where I’m headed in digital biology</h3>
-            <p>What draws me to protein design is the chance to work backward. If we know what we want a protein to do, can we find an amino acid sequence that lets it do that?</p>
+            <p>I like the way protein design lets me work backward from a function. If I know what I want a protein to do, what sequence of amino acids might let it do that?</p>
             <picture>
               <source type="image/avif" srcset="assets/about/digital-biology-workbench.avif">
               <img class="about-topic-image" src="assets/about/digital-biology-workbench.jpg" width="720" height="480" alt="Illustrated lab workbench with a protein model on a monitor and an automated liquid-handling robot" loading="lazy" decoding="async">
             </picture>
             <p>I’ve worked on <a href="#protein-design">protein structure prediction and de novo design</a> as well as <a href="#cupotential">molecular dynamics simulations</a>. I’ve also worked with teams in China on AI tools for drug discovery.</p>
-            <p>I’m especially interested in how AI might change which drugs researchers choose to pursue. An agent could help a team weigh the evidence for a new target, flag conflicting results and decide which experiments to run next.</p>
-            <p>Over the next five to ten years, I want to work with researchers and engineers to build tools others can try, publish our findings, and bring more developers into digital biology.</p>
+            <p>I’m curious how AI might change which drugs researchers choose to pursue. If two studies disagree about a target, an agent could flag the discrepancy and help the team weigh the evidence before deciding what to test next.</p>
+            <p>Over the next five to ten years, I’d like to work with researchers and engineers on tools that other developers can try for themselves. I hope that sharing the tools and publishing what we learn will bring more developers into digital biology.</p>
             <ul class="about-directions">
-              <li><strong>Models and tools for biology.</strong> When is a prediction reliable enough to guide the next experiment? That question guides my interest in protein design, folding, and simulation tools.</li>
-              <li><strong>Laboratory automation.</strong> How do you take a workflow from simulation to the lab bench? I follow biotech and pharma teams using NVIDIA Isaac and Omniverse for simulation and Jetson for perception and control on lab robots.</li>
-              <li><strong>AI agents for digital biology.</strong> With the right tools and data, what can a general-purpose foundation model do, and when do researchers need a model trained specifically for biology? I follow Claude Science, Rosalind Workbench, and Tencent Healthcare BioNexus with that question in mind.</li>
+              <li><strong>Protein design, folding and simulation.</strong> When I look at a prediction, I want to know whether I’d trust it enough to choose the next experiment.</li>
+              <li><strong>Lab automation.</strong> I follow biotech and pharma teams taking their work from simulation to the bench. They use NVIDIA Isaac and Omniverse to simulate how lab robots will move, then Jetson for perception and control on the robots themselves.</li>
+              <li><strong>AI agents for biology.</strong> I follow Claude Science, Rosalind Workbench and Tencent Healthcare BioNexus. I want to see which jobs a general-purpose foundation model can do with the right tools and data, and which still call for a model trained on biology.</li>
             </ul>
           </div>
         </div>

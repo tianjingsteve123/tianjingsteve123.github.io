@@ -307,18 +307,18 @@ def course_gallery():
     cards = [
         ("central-dogma-reference", ATLAS,
          "Molecular atlas", "From DNA", "to drug action",
-         f'Trace the path from DNA to RNA to protein. Rotate a protein in 3D or <a href="{ATLAS}#benchmarks/openbench">compare model benchmarks</a>.',
+         f'See how a cell uses DNA to make RNA and then a protein. Rotate ubiquitin in 3D or <a href="{ATLAS}#benchmarks/openbench">compare model benchmarks</a>.',
          atlas_image, "#structure/4-66",
          "Rotate ubiquitin in 3D",
          "#network/protein", "View network"),
         ("receptor-ligand", chapter_urls["receptor-ligand"],
          "Receptor biology", "Receptor–ligand", "interactions",
-         "Follow a ligand from a binding pocket to a cellular response. Compare molecules that bind equally well but send different signals.",
+         "Two molecules can bind equally well to a receptor and still send different signals. What happens between the binding pocket and the cell’s response?",
          chapter_image("receptor-ligand"), "#interactive-lab", "Explore receptor binding models",
          "#interactive-lab", "Binding models"),
         ("techbio-economics", chapter_urls["techbio-economics"],
          "Research decisions", "ML systems and", "TechBio economics",
-         "Choose which molecules to test. Vary the budget, GPU hours and assay capacity to see when a different strategy yields more hits.",
+         "You have a limited budget for testing molecules. Try changing the budget, GPU hours or assay capacity and see when a different selection strategy yields more hits.",
          chapter_image("techbio-economics"), "#interactive-lab", "Explore the research budget model",
          "#interactive-lab", "Budget model"),
     ]
@@ -344,10 +344,10 @@ SEARCH_DIALOG = """<dialog id="search" aria-labelledby="search-title">
 
 
 RESEARCH_READING = '''<section class="research-reading" id="research-reading" aria-labelledby="research-reading-title">
-<header><h2 id="research-reading-title">From a technical result to a research decision</h2><p>Use the courses to interpret what a result measures, then follow its implications for a product or a funded program.</p></header>
-<ol><li><h3>Trace the biological claim</h3><p>Separate binding, function, exposure and patient outcomes. Identify which link in the evidence chain a new method actually tests.</p><a href="/digital-biology/course/receptor-ligand/#match-the-measurement-to-the-arrow-you-want-to-test">Read the receptor evidence chain →</a></li>
-<li><h3>Check what the system learns</h3><p>Distinguish candidate selection, model updates and policy learning. Compare the expected decision value of new evidence with compute, laboratory, review and delay costs.</p><a href="/digital-biology/course/techbio-economics/#experimental-information-has-value-through-the-decisions-it-changes">Read the research decision economics →</a></li>
-<li><h3>Follow the product decision</h3><p>Define the AI task across project selection, collaboration, clinical work and production. Clinical, commercial and valuation implications continue in Deals.</p><a href="/digital-biology/deals/framework/#ai-lifecycle">Apply the drug-lifecycle framework →</a><a href="/digital-biology/deals/framework/#valuation-evidence">Connect evidence to a valuation →</a></li></ol></section>
+<header><h2 id="research-reading-title">Which decisions could this result change?</h2><p>A new measurement can change which project a team funds or how it develops a drug. These two courses explain how to judge the evidence behind those choices.</p></header>
+<ol><li><h3>What the study measured</h3><p>A study can show that a molecule binds to a receptor and still tell us little about its effect on cells, how much reaches the tissue or whether patients benefit.</p><a href="/digital-biology/course/receptor-ligand/#match-the-measurement-to-the-arrow-you-want-to-test">From binding to patient outcomes →</a></li>
+<li><h3>What the team learned</h3><p>New evidence might change the shortlist, the prediction model or the policy for choosing the next experiment. How much would a better decision be worth, given the cost of computing, lab work, review and delay?</p><a href="/digital-biology/course/techbio-economics/#experimental-information-has-value-through-the-decisions-it-changes">The value of new evidence →</a></li>
+<li><h3>Where AI fits</h3><p>The work changes as teams choose projects, find partners, run trials and move into production. In Deals, I look at the role of AI at each stage and what the evidence means for patients, sales and valuation.</p><a href="/digital-biology/deals/framework/#ai-lifecycle">AI across the drug lifecycle →</a><a href="/digital-biology/deals/framework/#valuation-evidence">How evidence affects valuation →</a></li></ol></section>
 '''
 
 
@@ -390,7 +390,7 @@ def render_daily(days, selected, *, current=False):
     navigation = edition_navigation(selected, days, base=BASE + "daily/", latest=BASE, section="technology")
     evidence = f'<a href="#technology-evidence">{len(metrics)} measurement{"s" if len(metrics) != 1 else ""}</a>' if metrics else ""
     reading = RESEARCH_READING if current else ""
-    reading_link = '<a href="#research-reading">Apply the evidence</a>' if current else ""
+    reading_link = '<a href="#research-reading">Reading the results</a>' if current else ""
     watch = ""
     if current:
         catalog = read(DATA / "technology-watchlist.json")
@@ -455,16 +455,16 @@ def courses():
 <h2 id="workspace-heading">Computational studies</h2>
 <div class="study-list">
 <article><h3><a href="{BASE}rbfe/">OpenMM × cuPotential</a></h3>
-<p>Can cuPotential speed up relative binding free energy calculations at matched accuracy and convergence? Synthetic CPU checks passed. GPU validation is pending.</p>
+<p>The synthetic CPU checks passed. GPU tests still need to show whether cuPotential can speed up relative binding free energy calculations at the same accuracy and convergence.</p>
 <a href="/demos/cupotential/?lang=en&amp;mode=workbench&amp;autoplay=0"><img src="{previews["cupotential"]}" alt="" loading="lazy" width="960" height="600">Compare synthetic results →</a></article>
 <article><h3><a href="{BASE}workspace/#rfd4">RFD4-Proteina</a></h3>
-<p>The official 435M-parameter model completed 10 runs on a single 16 GB laptop GPU. The replay shows six designs from a smaller model.</p>
+<p>The official 435M-parameter model fit on a single 16 GB laptop GPU for all 10 runs. A smaller model produced the six designs in the replay.</p>
 <a href="/demos/rfd4/"><img src="{previews["rfd4"]}" alt="" loading="lazy" width="960" height="600">Replay the six designs →</a></article>
 </div></section>
 </div>
 <section class="reader" id="reader" hidden><p><a href="#home">← Courses &amp; studies</a></p><h1 tabindex="-1">Digital Biology course</h1><div id="lesson-panel"></div></section>'''
     return doc("Digital Biology courses and studies",
-               "Choose a lesson from Tianjing Zhang’s course library, explore three illustrated courses or compare computational studies.",
+               "Tianjing Zhang’s Digital Biology lessons, three illustrated courses and results from the OpenMM and RFD4-Proteina studies.",
                BASE+"courses/", body, section="courses")
 
 

@@ -1,7 +1,7 @@
 {
   "date": "2026-12-30",
   "cutoff": "2026-12-30 18:55",
-  "lead": "A gripper can close on cue and still drop the cube. This opening issue follows the signal from a recorded action to a simulated hold, with checks for fine-tuning, rollout cameras and shared workstations.",
+  "lead": "A gripper can close on cue and still drop the cube. In this first issue, I look at how a dataset records that command before fine-tuning and how long the simulated grip lasts. I also cover blank camera frames during rollouts and how two arms share a workstation.",
   "communities": [
     {
       "project": "Fine-tuning",
@@ -9,9 +9,9 @@
         {
           "id": "gripper-statistics",
           "status": "LeRobot · Merged",
-          "title": "LeRobot keeps the gripper absolute while joints move by deltas",
-          "body": "Some robot datasets group action names under keys such as arm and hand. A request to exclude the gripper from relative actions could fail while recomputing statistics. LeRobot now reads the name of each joint inside those groups before it decides which coordinates to subtract.",
-          "implication": "The regression test gives a useful check before training. Two chunks yield relative arm commands [1, 4] and [2, 7], with a mean of 3.5. The absolute gripper readings [1, 2] and [2, 3] average 2. Inspect the gripper column separately when adapting a new dataset.",
+          "title": "LeRobot can keep the gripper position absolute while arm commands use offsets",
+          "body": "Some robot datasets group action names under keys such as arm and hand. When LeRobot recomputed the dataset statistics, it could miss an instruction to keep the gripper position absolute. LeRobot now reads the name of each joint inside those groups before it decides which coordinates to subtract.",
+          "implication": "In the regression test, two chunks yield relative arm commands [1, 4] and [2, 7], with a mean of 3.5. The absolute gripper readings [1, 2] and [2, 3] average 2. Inspect the gripper column separately when adapting a new dataset.",
           "refs": [
             [
               "Change and test",
@@ -75,7 +75,7 @@
         {
           "id": "command-noise",
           "status": "MuJoCo Playground · Merged",
-          "title": "Which perturbations should survive deployment?",
+          "title": "Which commands still carry noise after export?",
           "body": "MuJoCo Playground added CommandNoise and extended the deployment builder to remove task-level command processors explicitly marked as privileged. In its test, a training configuration contains a noise processor and an action transform. The deployment copy keeps the transform.",
           "implication": "Inspect the exported list of processors before comparing a simulated rollout with a physical one. If a random perturbation survives export, two runs can send different commands even when the policy predicts the same action.",
           "refs": [
@@ -89,7 +89,7 @@
         {
           "id": "libero-render",
           "status": "RLinf · Merged",
-          "title": "RLinf gives black LIBERO frames a separate diagnostic",
+          "title": "Why LIBERO can return plausible rewards and blank camera frames",
           "body": "A simulator can keep returning plausible states and rewards while its cameras produce black images. RLinf documents an EGL failure on some driver and GPU combinations when several processes render on the same GPU. LIBERO can now run its environments inside a single worker process.",
           "implication": "Save frames from both training and evaluation. If either stream is black, compare with one worker per GPU and use_subproc_vector_env set to false for the affected stream. In-process stepping can cost throughput, so compare valid frames per second as well as total steps.",
           "refs": [
@@ -114,7 +114,7 @@
           "status": "Lab note · Visual references",
           "title": "Three ways to inspect a workstation handoff",
           "body": "Use SimReady Lab Bench to inspect the shared space, RoboClock to compare the timing of two arms, and OpenRSI to follow which device owns a tray. In the NVIDIA SO-101 workshop, compare the simulated scene with footage of the physical arm and note where the viewpoints differ.",
-          "implication": "For a simple review, sketch when an empty tray enters and leaves a marked area. Two robots can both reach their targets yet try to occupy the same space. These are reading and viewing suggestions. No GPU reproduction or physical trial is claimed.",
+          "implication": "Mark when an empty tray enters and leaves the shared area. Even if each arm can reach its target, both may need the same space at the same time. These notes draw on the projects and their videos. The examples here come from those sources, with no independent GPU run or physical test reported.",
           "refs": [
             [
               "SimReady Lab Bench",

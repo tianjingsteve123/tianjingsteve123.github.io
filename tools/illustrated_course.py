@@ -135,20 +135,20 @@ def stage_atlas(course_root):
 def research_bridge(slug):
     """Connect the preserved chapter to current research without changing its lessons."""
     if slug == 'receptor-ligand':
-        title = 'Use the evidence chain to evaluate a product'
-        intro = 'Read a biological claim from the measured step forward. Then ask which next observation would change a development decision or a valuation assumption.'
+        title = 'What would stronger binding mean for a drug?'
+        intro = 'Start with the result the team measured. Which finding would change the development plan or one of the assumptions behind a valuation?'
         steps = [
-            ('Locate the measurement', 'Binding, a cellular response, tissue exposure and patient benefit answer different questions. Name the measured endpoint and the arrow that remains untested.', '#match-the-measurement-to-the-arrow-you-want-to-test', 'Match the claim to its evidence'),
-            ('Connect biology to the decision', 'Follow the mechanism into disease context, relevant patients, alternatives and the next experiment. A stronger binding result changes value only through a defensible consequence for development or use.', '#the-biological-chain-determines-the-economic-argmax', 'Follow the biological decision chain'),
-            ('Revisit a dated investment case', 'Choose one disclosed deal. Identify the clinical probability, development time, cost or adoption assumption the next result could change; leave unsupported inputs unknown.', '/digital-biology/deals/framework/#valuation-evidence', 'Apply the valuation evidence table'),
+            ('What the study measured', 'An experiment might measure binding, a cellular response, tissue exposure or patient benefit. Find that endpoint on the diagram and look for a link the study left untested.', '#match-the-measurement-to-the-arrow-you-want-to-test', 'Read the diagram'),
+            ('Why the result might matter', 'Stronger binding matters to a valuation only if it could plausibly change how a drug is developed or used. That depends on the disease, the patients, their alternatives and what the next experiment can resolve.', '#the-biological-chain-determines-the-economic-argmax', 'How biology shapes a choice'),
+            ('A published deal', 'Pick a deal and see where new data could change an estimate of clinical success, development time, cost or adoption. Leave a figure blank if the evidence is missing.', '/digital-biology/deals/framework/#valuation-evidence', 'See the valuation table'),
         ]
     else:
-        title = 'Connect model work to a funded research decision'
-        intro = 'Distinguish a better candidate, a better predictor and a better decision process. Follow the learning across organizations and into clinical work, production and commercial delivery.'
+        title = 'Which research is worth funding?'
+        intro = 'A better candidate, a more accurate predictor and a better way to choose experiments are three different gains. Consider who can use each result as work moves between organizations, from clinical research to production and sales.'
         steps = [
-            ('Name what is learning', 'Experimental feedback can change candidate selection, a predictive model or a policy. Identify the actual update and its baseline before describing a system as reinforcement learning.', '#experimental-feedback-can-update-selection-prediction-or-a-policy', 'Separate the three learning objects'),
-            ('Price the information', 'Expected value of sample information (EVSI) concerns the decision improvement a study could enable. Compare it with study cost and delay; more data alone does not establish more value.', '#experimental-information-has-value-through-the-decisions-it-changes', 'Connect evidence to the next decision'),
-            ('Fund the complete workflow', 'Separate capacity investment from campaign spending. Include integration, people, failed runs and handoffs; then identify which lifecycle task and accountable decision the funding supports.', '#fixed-capex-creates-capacity-the-next-campaign-consumes-opex', 'Trace CAPEX, OPEX and capacity'),
+            ('What changed after the experiment?', 'A result can change the shortlist, a predictive model or a policy. To judge whether a system uses reinforcement learning, check what it updates and what the baseline was.', '#experimental-feedback-can-update-selection-prediction-or-a-policy', 'Compare the three kinds of updates'),
+            ('How much would the result help?', 'The expected value of sample information (EVSI) measures the expected gain from making a better decision with the study results. A larger dataset may leave the decision unchanged. The study still costs money and takes time.', '#experimental-information-has-value-through-the-decisions-it-changes', 'How to interpret EVSI'),
+            ('Where the money goes', 'Building capacity and running the next campaign have different costs. Include staff time, integration, failed runs and handoffs, then identify the task the money pays for and who owns the decision.', '#fixed-capex-creates-capacity-the-next-campaign-consumes-opex', 'CAPEX, OPEX and capacity'),
         ]
     items = ''.join(f'<li><h3>{escape(title)}</h3><p>{escape(body)}</p><a href="{url}">{escape(label)} →</a></li>' for title, body, url, label in steps)
     return (f'<section class="public-research-bridge" aria-labelledby="research-route-title"><h2 id="research-route-title">{title}</h2><p>{intro}</p><ol>{items}</ol>'

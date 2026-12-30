@@ -5,7 +5,7 @@
   "topic": "Indication selection",
   "title": "What counts as an unmet need?",
   "summary": "A morning pill and a child’s breathing at night pose different questions for the people funding a drug.",
-  "lead": "For someone with psoriasis, a tablet can mean one less injection. For a family living with a muscle disorder, a meaningful gain might be another year of breathing independently at night. Both belong in a discussion of unmet need. They call for very different evidence.",
+  "lead": "Someone with psoriasis might welcome a tablet that spares them an injection. For a family living with a muscle disorder, another year of breathing independently at night could make a world of difference. Both are unmet needs. How we’d know a treatment helped is different in each case.",
   "sections": [
     {
       "id": "oral",
@@ -148,5 +148,5 @@
       ]
     }
   ],
-  "decision": "My first question for a team choosing an indication is what a patient could do next year that is hard today. Then I want to know who can measure that change, how long the money will last and who will pay if the evidence holds. A weak revenue forecast can explain why a disease attracts little capital. It says nothing about how much a person’s life is worth."
+  "decision": "When a team is choosing an indication, I’d start with what a patient might manage next year that’s difficult today. Who could measure the change? Would the money last that long, and who would pay for treatment if it worked? A low revenue forecast helps explain why a disease attracts little funding. It tells us nothing about the value of a person’s life."
 }

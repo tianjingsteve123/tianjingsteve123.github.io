@@ -2,7 +2,7 @@
   "date": "2026-12-21",
   "coverage_from": "2026-12-21",
   "through": "2026-12-27",
-  "summary": "A hair count needs a control group. Sales forecasts need the terms for each territory. Here is what changes when we make those comparisons.",
+  "summary": "To interpret a hair count, I need to know how much it changed in the control group. To forecast revenue, I need to know how much of each sale the company keeps in each territory.",
   "items": {
     "pipeline": [
       {

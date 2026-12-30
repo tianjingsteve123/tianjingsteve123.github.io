@@ -2,7 +2,7 @@
   "date": "2026-12-30",
   "start": "2026-12-29 12:05",
   "cutoff": "2026-12-30 09:37",
-  "lead": "OpenBMB released the weights for a model that can keep talking while a tool runs. In a separate GLM-5.4 test, vLLM processed prompts faster and cut the wait for the first token by about a quarter at 16 concurrent requests.",
+  "lead": "OpenBMB released the weights for MiniCPM-o 5.5, which can keep talking while a tool runs. In a separate test, vLLM processed GLM-5.4 prompts faster. With 16 requests in flight, the wait for the first token fell by about a quarter at the 90th percentile.",
   "communities": [
     {
       "project": "vLLM",
@@ -70,7 +70,7 @@
           "status": "工程方法专题 · 中文深读",
           "title": "代码交给 AI，工程判断力怎么练？从 RPC 迁移到 vLLM 压测",
           "body": "Cindy Sridharan 预判 HTTP/2 的突发尾延迟会更差。压测结果符合预期，她却发现测试机漏了生产环境的 CPU 绑核配置。修正环境、削减约 20% 的 CPU 用量后，服务容量仍未提高。网络流量已在约 14 Gbit/s 处触顶。",
-          "implication": "比较 vLLM 和 SGLang 时，先核对请求是否按时发出，再看同时满足首 token 和后续生成时延要求的请求数。下方中文专题拆解三次误判风险，附对照实验和一道部署决策题。",
+          "implication": "换成 vLLM 和 SGLang 的压测，我会先核对客户端有没有按时发出请求，再数有多少请求的首 token 和后续生成时延都达标。中文专题回顾了三处容易误判的地方，附一组对照实验和一道部署选择题。",
           "refs": [
             [
               "阅读全文与自测",
@@ -102,7 +102,7 @@
           "sourceDate": "2026-12-29",
           "title": "SGLang prepares kernels before the first request",
           "body": "With an empty kernel cache on one GB300, a 12,098-token Qwen4 prompt took 6.81 seconds on its first run. The last slice was short enough to trigger a new compilation. SGLang now prepares those kernels at startup. The developer measured 0.18 seconds for that first request and 0.17 for a repeat.",
-          "implication": "The new step took 8 to 11 seconds on one GPU with an empty cache. Earlier tests with 24 concurrent requests found a 2.8% throughput gain with a 95% interval of ±4.7 percentage points, consistent with no change. The report names Qwen4-35B-A3B for accuracy tests but gives no checkpoint revision or precision for the cold run.",
+          "implication": "Some of the wait moved to startup. Preparing the kernels took 8 to 11 seconds on one GPU with an empty cache. Earlier tests with 24 concurrent requests found a 2.8% throughput gain with a 95% interval of ±4.7 percentage points, consistent with no change. The report names Qwen4-35B-A3B for accuracy tests but gives no checkpoint revision or precision for the cold run.",
           "refs": [
             [
               "SGLang #62699",
@@ -137,8 +137,8 @@
           "status": "Merged · Cache management",
           "sourceDate": "2026-12-29",
           "title": "Check that a request fits before evicting useful data",
-          "body": "One GPU could evict reusable attention data to make space for a prefetch that another GPU could never fit. SGLang now checks capacity for both the key-value cache and Mamba state across all participating workers before it evicts anything.",
-          "implication": "The server records allocation failures separately from refusals by the storage backend. The author’s CPU tests simulated agreement between workers. Of those tests, 71 passed and 26 were skipped. The report gives no multi-GPU measurement of time to first token.",
+          "body": "One GPU could throw away reusable attention data to make room for a prefetch, only for the operation to fail because another GPU lacked space. SGLang now checks capacity for both the key-value cache and Mamba state across all participating workers before it evicts anything.",
+          "implication": "The server records allocation failures separately from refusals by the storage backend. The author simulated worker agreement on a CPU. Of the tests, 71 passed and 26 were skipped. The report gives no multi-GPU measurement of time to first token.",
           "refs": [
             [
               "SGLang #61541",
@@ -177,7 +177,7 @@
           "id": "strata-0246",
           "status": "Released · Dec 30",
           "sourceDate": "2026-12-30",
-          "title": "Strata fixes a switch that left drafting off",
+          "title": "Strata fixes a setting that disabled drafting even when the switch was on",
           "body": "In v0.2.45, a saved setting could silently disable the DFlash-2 drafter for Muse Glimmer 1.5 even when the app showed it as enabled. Version 0.2.46 ignores that stale setting at launch and clears it when the user toggles the draft layer.",
           "implication": "The app also saves the conversation context and runtime settings directly. The release gives no controlled before-and-after timing for the drafting fix. Its impact depends on whether the old setting was preventing the drafter from loading.",
           "refs": [
@@ -203,7 +203,7 @@
           "id": "strata-0245",
           "status": "Released · Dec 29 benchmark",
           "sourceDate": "2026-12-29",
-          "title": "On an RTX 5080, longer context reverses the result",
+          "title": "Strata generates text more slowly at 8K and faster at 128K on an RTX 5080",
           "body": "Strata compared v0.2.45 with v0.2.44 on a 16 GB RTX 5080 using Muse Glimmer 1.5 30B, IQ2_XS weights and DFlash-2. At 8K context, prompt processing rose from 6,401 to 7,400 tokens/s, but generation slowed from 77 to 59 tokens/s. At 128K, generation rose from 52 to 80 tokens/s.",
           "implication": "The same release table shows almost no change in generation on an RTX 5090 at 128K, from 85 to 86 tokens/s. Strata does not identify the exact weight revision or isolate a single change. The figures describe the project’s drafting-enabled runs before v0.2.46.",
           "refs": [
@@ -249,7 +249,7 @@
           "Qwen/Qwen4-35B-A3B"
         ]
       },
-      "note": "TinyASR moved from second to first since the December 29 snapshot. Neutrino-2 climbed from fifth to third. The same five models hold the top spots. The ranking reflects interest.",
+      "note": "TinyASR moved from second to first since the December 29 snapshot. Neutrino-2 climbed from fifth to third. The top five changed order, but no new model entered the group. Trending tracks interest in these models.",
       "articles": [
         {
           "id": "minicpm-o-55",
@@ -257,7 +257,7 @@
           "sourceDate": "2026-12-29",
           "title": "OpenBMB releases MiniCPM-o 5.5 for live video and voice",
           "body": "You can change a request while the model is still speaking or waiting for a tool to finish. OpenBMB trained a single model to follow live audio and video, reply and use tools. It generates speech first in each time slice, then uses the remaining time to reason or call a tool. Longer reasoning can carry over to the next slice.",
-          "implication": "The API opened on December 23. On December 29, OpenBMB announced the Apache 2.0 release of the 35B model and its quantized versions. Each token uses 3B parameters. The team reports first-try success on 60% of multi-step tool tasks in Full-Duplex-Bench v3. A smooth conversation can still end with an unfinished task.",
+          "implication": "The API opened on December 23. On December 29, OpenBMB announced the Apache 2.0 release of the 35B model and its quantized versions. Each token uses 3B parameters. The team reports that the model completed 60% of multi-step tool tasks on its first try in Full-Duplex-Bench v3. A conversation can sound natural even when a task goes unfinished.",
           "refs": [
             [
               "Official model card",
@@ -283,7 +283,7 @@
           "sourceDate": "2026-12-29",
           "title": "LLaDA3.0-Live learns when to stop talking",
           "body": "Ant Group’s Inclusion AI published updated Thinker and Talker weights on December 29. Its Chinese and English speech model can hear a correction while speaking and pass it on to a background agent. Supervised training included overlapping voices, pauses and changes of mind. Reinforcement learning then rewarded turn timing and successful handoffs.",
-          "implication": "On Full-Duplex-Bench v1.5, the team reports an average of 600 ms to stop after an interruption begins and 990 ms to reply after it ends. Those clocks start at different moments. The Apache 2.0 checkpoint generates requests for tools. The application must check them and carry them out.",
+          "implication": "In Full-Duplex-Bench v1.5, the model took 600 ms on average to stop speaking once the user interrupted. The team measured the 990 ms average wait for a reply from the end of the interruption. The Apache 2.0 checkpoint generates requests for tools. The application must check them and carry them out.",
           "refs": [
             [
               "Model card",
@@ -335,7 +335,7 @@
           "sourceDate": "2026-12-30",
           "title": "Meta’s Stem Fission learns from songs without separate tracks",
           "body": "The team trained an encoder on millions of mixed songs, then used its features to help separate vocals, drums, bass and other instruments. The MIT-licensed weights date to December 26. The December 30 update changed the model card. The repository entered the top 100 at No. 38 in today’s snapshot.",
-          "implication": "On the same MUSDB18-HQ recordings, the authors report an average signal-to-distortion ratio of 14.97 dB when scoring tracks separately and 14.48 dB when scoring all four jointly. The joint rule drops a time window whenever any track is silent. That choice changes which passages count.",
+          "implication": "On the same MUSDB18-HQ recordings, the authors report an average signal-to-distortion ratio of 14.97 dB when scoring tracks separately and 14.48 dB when scoring all four jointly. The joint score leaves out any passage where even one of the four tracks is silent.",
           "refs": [
             [
               "Model sizes and license",
@@ -434,7 +434,7 @@
           "status": "Official results",
           "title": "How much of GLM-5.4’s throughput was generated text?",
           "body": "InferenceX reported 17,124 tokens/s per GPU for GLM-5.4 on December 29. In the AgentX test with 48 concurrent requests, each of eight AMD MI355X GPUs processed 17,005 input tokens and generated 119 output tokens per second. TokenSpeed used MXFP8 weights and three draft tokens per step. The run excluded 16 unfinished requests at the time limit.",
-          "implication": "The headline 226 tokens/s per user comes from a single request. It is the reciprocal of a 4.41 ms gap between tokens at the 90th percentile. At 48 requests the gap reached 40.25 ms and the 90th-percentile wait for the first token rose from 0.74 to 10.31 seconds. The busier setup also split the cache across GPUs and used host memory.",
+          "implication": "The headline rate of 226 tokens/s per user came from a single request. InferenceX took the reciprocal of the 90th-percentile gap between tokens, 4.41 ms. At 48 requests the gap reached 40.25 ms and the 90th-percentile wait for the first token rose from 0.74 to 10.31 seconds. The busier setup also split the cache across GPUs and used host memory.",
           "refs": [
             [
               "December 29 results",
@@ -516,7 +516,7 @@
           "status": "Merged · Results recovered",
           "title": "Striped video invalidated two Wan2.2 measurements",
           "body": "On December 30 Beijing time, InferenceX recovered the December 29 test of Wan2.2-T2V-A14B on NVIDIA VR200 GPUs. FlashInfer had read a strided tensor as if its values were contiguous. With the corrected vLLM-Omni image, the maintainers reported that all 20 clips in each of the one- and two-GPU runs passed the scene check. None had passed before.",
-          "implication": "Only the four-GPU control produced usable video in both runs. Its median time from submission to download fell from 62.47 to 52.98 seconds, a 15.2% drop. Each setup used BF16 at 1280 × 720, one request at a time, with one warmup before 20 measured clips. The image change prevents attributing the gain to the tensor fix alone. The recovery reused those measurements.",
+          "implication": "Only the four-GPU control produced usable video in both runs. Its median time from submission to download fell from 62.47 to 52.98 seconds, a 15.2% drop. Each setup used BF16 at 1280 × 720, one request at a time, with one warmup before 20 measured clips. InferenceX reused these measurements in the corrected report. Since the serving image also changed, the timings cannot isolate the effect of the tensor fix.",
           "refs": [
             [
               "Recovery",

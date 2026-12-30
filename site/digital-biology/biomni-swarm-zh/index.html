@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f8faf9">
   <meta name="referrer" content="no-referrer">
   <title>Biomni Swarm 的三次研究回放 · Digital Biology</title>
-  <meta name="description" content="从 100 种罕见病的知识图谱，到 50 次 CYP 抑制预测实验和 33 个免疫治疗假说，读懂 Biomni Swarm 的分工、结果与证据。">
+  <meta name="description" content="Biomni Swarm 的三次研究回放记录了 100 种罕见病的知识图谱、50 次 CYP 抑制预测实验和 33 个免疫治疗假说的评审过程。">
   <meta property="og:title" content="Biomni Swarm 的三次研究回放">
   <meta property="og:description" content="用三张交互图查看罕见病疗法覆盖、模型验证误差和假说排名区间，回到 Phylo 的原始记录。">
   <meta property="og:type" content="article">
@@ -159,7 +159,7 @@
     <header id="top">
       <div class="meta"><span>研究笔记 · 多智能体</span><time datetime="2026-12-28">2026-12-28</time></div>
       <h1><span>Biomni Swarm</span> 研究回放</h1>
-      <p>500 个智能体怎样整理 100 种罕见病的证据？对照三次回放，看研究团队如何分工建图谱、筛选模型和评议假说。</p>
+      <p>500 个智能体分批为 100 种罕见病整理知识图谱。另两段回放里，团队让智能体挑选预测模型、评议免疫治疗假说。</p>
     </header>
     <nav class="index" aria-label="跳转到案例">
       <a href="#atlas"><span>01</span>罕见病图谱</a>
@@ -177,7 +177,7 @@
         </div>
         <p>100 张图谱共包含 <strong>4,539 条三元组</strong>。每条三元组记录两个实体和它们之间的关系。譬如，成骨不全症与 <strong>COL1A1</strong> 有关联。沿着这个基因，还能找到心血管章节中的血管型 Ehlers-Danlos 综合征。图谱里共有 11 个基因连接了不同系统的疾病。</p>
         <p>在这 100 种病中，<strong>50 种</strong>已有针对该病获批的疗法。团队还检索到 1,794 项开放的干预性试验，但有 14 种病一项也没查到。</p>
-        <p class="detail">500 个智能体分批参与。Phylo 发布时给出的并发上限为 10 个，仅凭参与总数无法推算 GPU 用量。</p>
+        <p class="detail">Phylo 发布时给出的并发上限是 10 个。500 个智能体分批参与，知道总数也算不出用了多少 GPU。</p>
       </div>
       <figure id="coverage" aria-labelledby="coverage-title">
         <div class="figure-top">
@@ -215,8 +215,8 @@
           <a class="replay" href="https://biomni.phylo.bio/replay/share_643d7f678f054848b66a3df33c839ab7" target="_blank" rel="noopener noreferrer">打开 CYP 预测回放 ↗</a>
           <a href="https://cdn.sanity.io/images/68oocy6x/production/355c78e03129e202c1bc9c31b370eb6235aafcb5-2000x1168.png" target="_blank" rel="noopener noreferrer">核对原图 1 ↗</a>
         </div>
-        <p>团队在同一组 981 个验证化合物上，分别计算 4 种酶的均方根误差，再取平均值（macro-RMSE）。这个指标从 <strong>0.7838 降至 0.7037</strong>。第一轮就贡献了总降幅的 51.6%。后续改进主要来自组合多个模型。比如，ChemBERTa 单独使用时误差为 0.852，加入组合后却能降低误差。</p>
-        <p class="detail">五轮选择反复使用同一个验证集。官方测试集的 750 个化合物没有参与评估，10.2% 的降幅能否在新数据上保持，仍需独立测试。</p>
+        <p>团队在同一组 981 个验证化合物上，分别计算 4 种酶的均方根误差，再取平均值（macro-RMSE）。这个指标从 <strong>0.7838 降至 0.7037</strong>。总降幅中有 51.6% 来自第一轮。后面几轮，误差下降主要靠把多个模型的预测合在一起。比如，ChemBERTa 单独使用时误差为 0.852，加入组合后却能降低误差。</p>
+        <p class="detail">五轮都在同一个验证集上挑模型。官方测试集里的 750 个化合物没有参加这次评估。换一批数据，误差还能降低 10.2% 吗？这要靠独立测试来回答。</p>
       </div>
       <figure id="error" aria-labelledby="error-title">
         <div class="figure-top">
@@ -252,7 +252,7 @@
           <a href="https://cdn.sanity.io/images/68oocy6x/production/67f03402d384fdf773903fc0077a9c849ab37a96-2000x1168.png" target="_blank" rel="noopener noreferrer">核对原图 3 ↗</a>
         </div>
         <p>主智能体对 33 个假说做了 <strong>180 次两两比较</strong>。每个假说的 Elo 评分从 1,200 分起步，随每次胜负更新。排名最靠前的两个解释指向不同问题，一个关注抗原呈递，另一个关注治疗前各病灶的生长速度。</p>
-        <p class="detail">所有比较都由同一个主智能体裁决。排名反映它对论证的判断。假说仍待实验验证，分数也不能用来预测患者的治疗反应。</p>
+        <p class="detail">每一场都由同一个主智能体评判。排在前面，只代表它觉得论证更有说服力。假说仍待实验验证，分数也预测不了患者对治疗的反应。</p>
       </div>
       <figure id="ranking" aria-labelledby="ranking-title">
         <div class="figure-top">

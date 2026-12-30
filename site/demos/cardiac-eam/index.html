@@ -2742,7 +2742,7 @@
         <div>
           <div class="kicker">BIOSENSE WEBSTER &nbsp;/&nbsp; CARTO 3</div>
           <h1>3D cardiac mapping</h1>
-          <p>Select a dot to explore 157 recordings from 132 sites in the left ventricle.</p>
+          <p>The catheter recorded 157 signals at 132 sites in the left ventricle. Select a dot to see the signal there.</p>
         </div>
         <div class="shortcuts">
           <a href="#cycle" class="cycleLink">
@@ -2876,8 +2876,8 @@
             <div class="scale"><div id="fill"></div></div>
             <div id="orig">
               <p>
-                The catheter recorded 157 signals at 132 locations. White dots mark distinct sites. The published
-                map fills many more vertices. Gray marks the 617 vertices without data.
+                Each white dot marks one of 132 sites. Some sites have more than one recording, for 157 in all.
+                The published map fills in many more vertices. The 617 with no data are gray.
               </p>
               <button id="try" class="go">Try interpolation</button>
             </div>
@@ -2888,8 +2888,8 @@
               <input type="range" min="0" max="40" value="10" id="radius" />
               <div class="pair note"><span>Sites only</span><span>Entire mesh</span></div>
               <p>
-                Each estimate uses four distinct sites weighted by 1/d², with distance measured along mesh edges.
-                The slider limits how far the color extends beyond the nearest site.
+                Four distinct sites contribute to each estimate. A closer site carries more weight (1/d²), where d is
+                the distance along the mesh edges. The slider sets how far the color extends from the nearest site.
               </p>
             </div>
             <div id="offsetBox" hidden>
@@ -2899,9 +2899,9 @@
               <input id="offset" type="range" min="0" max="6" step=".5" value="2" />
               <p id="moved"></p>
               <p class="note">
-                Apply the same offset to all sites, then find the nearest mesh vertex in 3D. Gold marks the new
-                positions. Units follow the source coordinates. This is a sensitivity test, independent of device
-                accuracy.
+                The slider shifts every site by the same amount in the original coordinate units. Gold marks the nearest
+                mesh vertex in 3D after each shift. This shows how sensitive the map is to a shift. It can’t tell us
+                how accurate the device is.
               </p>
             </div>
             <hr />
@@ -2935,8 +2935,8 @@
             <div class="pair note" id="graphHead"><b id="neighborhood"></b><span>Distance ÷ ΔLAT (ms)</span></div>
             <div id="neighbors" role="group" aria-labelledby="neighborhood"></div>
             <p class="note">
-              Follow an arrow to a later LAT or trace it back. Only sites less than 7 units apart along the mesh
-              can connect. One LAT per site rules out loops.
+              Each arrow points to a later local activation time (LAT). You can follow it or trace it back.
+              Sites must be less than 7 units apart along the mesh to connect. With one LAT per site, a path can’t loop back.
             </p>
             <div class="actions">
               <button id="seeSignal" class="go">Inspect signal</button><a href="#cycle">Test a cycle ↓</a>
@@ -2955,9 +2955,9 @@
           <div class="kicker">CARTO 3 &nbsp;/&nbsp; ENGINEERING LAB</div>
           <h2>From catheter position to a propagation graph</h2>
           <p>
-            The CARTO 3 system from Johnson &amp; Johnson’s Biosense Webster brings a tracked position, an
-            electrogram and a reference beat into the same map. These four research projects let us test different
-            steps. Each has its own inputs and assumptions.
+            To place a signal on the map, CARTO 3 needs the catheter position, the electrogram and a reference beat.
+            Johnson &amp; Johnson’s Biosense Webster makes the system. We used four research projects to examine
+            different steps, each with its own data and assumptions.
           </p>
           <div class="steps">
             <div><b>01　Position</b>Anser EMT · sensor pose</div>

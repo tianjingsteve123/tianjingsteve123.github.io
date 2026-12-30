@@ -142,7 +142,7 @@ const books = [
     "title": "Code: The Hidden Language of Computer Hardware and Software",
     "author": "Charles Petzold",
     "subject": "Digital logic",
-    "intro": "How can a switch remember a bit? Start with relays, build a gate and follow a carry across an eight-bit adder.",
+    "intro": "A relay can open or close a circuit. Wire relays together to build a gate, store a bit and follow a carry through an eight-bit adder.",
     "original": "https://www.charlespetzold.com/code/",
     "refs": [
       [
@@ -204,7 +204,7 @@ const books = [
     "title": "Modern Operating Systems",
     "author": "Andrew S. Tanenbaum and Herbert Bos · 4th edition",
     "subject": "Operating systems",
-    "intro": "When two processes need the same CPU, who waits? Compare scheduling policies, then follow a system call into the xv6 kernel.",
+    "intro": "Two processes are ready to run on one CPU. The scheduling policy decides which one waits. A system call takes you inside the xv6 kernel.",
     "original": "https://www.informit.com/store/modern-operating-systems-9780133591620",
     "refs": [
       [
@@ -234,7 +234,7 @@ const books = [
     "title": "Compilers: Principles, Techniques, and Tools",
     "author": "Alfred V. Aho, Monica S. Lam, Ravi Sethi and Jeffrey D. Ullman · 2nd edition",
     "subject": "Compilers",
-    "intro": "Follow a branch from source code to a control-flow graph. The same representation helps explain which transformations a compiler can safely make.",
+    "intro": "A branch in the source code splits a path in the control-flow graph. The paths that meet again tell you which transformations a compiler can safely make.",
     "original": "https://www.informit.com/store/compilers-principles-techniques-and-tools-9780321486813",
     "refs": [
       [
@@ -259,7 +259,7 @@ const books = [
     "title": "Distributed Systems: Concepts and Design",
     "author": "George Coulouris, Jean Dollimore, Tim Kindberg and Gordon Blair · 5th edition",
     "subject": "Distributed systems",
-    "intro": "One worker fails after writing its output. How can a cluster retry the task without counting the same work twice? Follow the data through MapReduce.",
+    "intro": "A MapReduce worker fails just after writing its output. When the cluster retries the task, what keeps the same work from counting twice?",
     "original": "https://www.cdk5.net/",
     "refs": [
       [

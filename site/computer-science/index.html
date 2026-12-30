@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Computer Science · Inference, Training, Robotics Daily &amp; Robot RL | Tianjing Zhang">
   <meta property="og:url" content="https://tianjingsteve123.github.io/computer-science/">
-  <meta property="og:description" content="Read Inference Daily, Training Daily and Robotics Daily. Study reinforcement learning and robot fine-tuning with the SO-101 in Robot RL.">
+  <meta property="og:description" content="My daily notes on inference, training and robotics, plus a course on fine-tuning an SO-101 arm and teaching it to grasp a cube with reinforcement learning.">
   <meta property="og:image" content="https://tianjingsteve123.github.io/computer-science/share.png?v=8f318ff4207b">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -32,21 +32,21 @@
   <script defer src="course-icons.js?v=251c83fe34db"></script>
   <script defer src="gpu-controls.js?v=48b7b466c9e9"></script>
   <script defer src="experiments.js?v=cf03e28bd543"></script>
-  <script defer src="workflows.js?v=2acb9f895726"></script>
-  <script defer src="lessons-gpu.js?v=332bdfe9d22c"></script>
-  <script defer src="lessons-infer.js?v=1bbf6f75346f"></script>
-  <script defer src="curriculum.js?v=7ad98182c25d"></script>
-  <script defer src="inference.js?v=ee4ba4459a4c"></script>
+  <script defer src="workflows.js?v=c70625220883"></script>
+  <script defer src="lessons-gpu.js?v=de6608f0e8ca"></script>
+  <script defer src="lessons-infer.js?v=484bb56fd147"></script>
+  <script defer src="curriculum.js?v=63f3302ff8b7"></script>
+  <script defer src="inference.js?v=655dedaf7919"></script>
   <link rel="stylesheet" href="b300.css?v=a2e736d44ea6">
   <link rel="stylesheet" href="b300-matrix.css?v=d329c08b195a">
   <script defer src="b300-figures.js?v=ff96919798a3"></script>
   <script defer src="b300-matrix.js?v=265972dc87e6"></script>
   <script defer src="b300-pipeline.js?v=b68c94edbcee"></script>
-  <script defer src="b300.js?v=3d532113a78b"></script>
+  <script defer src="b300.js?v=b68825fb6c3e"></script>
   <link rel="stylesheet" href="robot-rl.css?v=b75c20516b56">
-  <script defer src="robot-lessons.js?v=18f93259f2ad"></script>
-  <script defer src="robot-rl.js?v=3f9e9875261a"></script>
-  <script defer src="app.js?v=41c9bd3a6273"></script>
+  <script defer src="robot-lessons.js?v=0263f0de7e39"></script>
+  <script defer src="robot-rl.js?v=5383e6e39f00"></script>
+  <script defer src="app.js?v=fff5a75a9420"></script>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -110,7 +110,7 @@
         <section id="unit-systems-course" class="systems-course" aria-label="Computer systems course in Chinese">
           <div>
             <h2 lang="zh-CN">计算机体系课程</h2>
-            <p>From a Python function call to GPU clusters and LLM inference.</p>
+            <p>What happens after a Python call? Trace the work through a processor, a GPU cluster and an LLM server.</p>
           </div>
           <div class="sources">
             <a class="button" href="systems/">Explore the course →</a>
@@ -128,7 +128,7 @@
           <div>
             <div class="kicker">MLC · Open textbook</div>
             <h2>Modern GPU Programming<br> for ML Systems</h2>
-            <p>Follow a tile of data from memory to a Blackwell Tensor Core. Build a matrix multiplication kernel in TIRx, then use the same techniques in FlashAttention.</p>
+            <p>A Blackwell Tensor Core needs a tile of data before it can multiply anything. The TIRx examples show how to move that tile from memory, first in a matrix multiplication kernel and then in FlashAttention.</p>
             <div class="sources">
               <a class="button" href="https://mlc.ai/modern-gpu-programming-for-mlsys/">Read the book ↗</a>
               <a href="#lab/mlc">Practice in Labs →</a>
@@ -158,7 +158,7 @@
         <details class="course-index" id="books">
           <summary>Books &amp; reading guides</summary>
           <h2>Five books on my shelf</h2>
-          <p class="lead">Each title links to the original English edition or its author’s site. The lectures, companion materials and labs below are public. Some books require purchase.</p>
+          <p class="lead">I’ve linked each book to its English edition or the author’s site. Some books cost money, but the lectures, companion materials and labs below are public.</p>
           <div id="shelf"></div>
         </details>
       </div>
@@ -178,7 +178,7 @@
         </div>
       <section id="kvLab" aria-labelledby="kvTitle">
         <h2 id="kvTitle">How much GPU memory does a prompt need?</h2>
-        <p class="lead">A batch fits in memory now. Will it still fit after each request grows by one token?</p>
+        <p class="lead">The batch fits now. Give every request one more token and some may need a whole new page of memory.</p>
         <div class="sources kv-cases" aria-label="Worked examples">
           <a href="#lab/kv/boundary">Fill 24 GiB</a><a href="#lab/kv/growth">Add one token</a><a href="#lab/kv/reuse">Share a prefix</a>
           <a href="kv-cache/">Why 128 KiB per token? →</a>
@@ -204,7 +204,7 @@
         </div>
         <div class="explain">
           <h3>How the estimate works</h3>
-          <p>The model assumes dense self-attention, 32 query heads, and the same configuration in every layer. Each token uses 2 × layers × KV heads × head dimension × bytes per element. The factor of two accounts for keys and values. Enter the memory left after weights and workspace allocations. The estimate excludes block tables, quantization metadata, tensor parallel replication or sharding, sliding windows, and multi-head latent attention (MLA).</p>
+          <p>Set aside space for the weights and workspace first. Enter what’s left as the KV budget. In dense self-attention, each layer stores a key and a value for every KV head at each token position. That gives 2 × layers × KV heads × head dimension × bytes per element per token. This example uses 32 query heads and the same configuration in every layer. The estimate excludes block tables, quantization metadata, tensor parallel replication or sharding, sliding windows, and multi-head latent attention (MLA).</p>
           <p>Requests share only full, identical prefix pages. Each request owns its remaining pages. With prefill and decode on separate servers, the estimate assumes an empty destination cache and transfers all valid KV data for one request. Measure link and HBM bandwidth separately. Here 1 GiB = 2³⁰ B and 1 GB/s = 10⁹ B/s. Queuing, handshakes, overlap with computation, and when the server sends the first token all affect time to first token.</p>
           <div class="sources"><a href="#notes/kv">KV math →</a><a href="#notes/paged">Page tables →</a><a href="#notes/radix">Prefix reuse →</a><a href="#notes/pd">Prefill and decode →</a></div>
         </div>
@@ -222,7 +222,7 @@
         <div class="explain">
           <h3>From addresses to memory traffic</h3>
           <p>Each lane reads at the aligned base address + offset + 4 × stride × lane ID. Divide each byte address by 32, round down, and count distinct sector IDs. This model uses the usual coalescing rules for compute capability 6.0 and later. It ignores compiler vectorization and instruction replay.</p>
-          <p>The count measures sectors touched by the instruction. L1 and L2 hits and reuse across neighboring warps affect actual HBM traffic. Before changing the data layout, compare global load sectors per request, L2 hit rate, and DRAM bytes read in Nsight Compute.</p>
+          <p>The instruction touches these sectors, but some data may already be in L1 or L2. Neighboring warps may also reuse the same data, so the sector count alone cannot tell you how many bytes came from HBM. Before changing the data layout, compare global load sectors per request, L2 hit rate, and DRAM bytes read in Nsight Compute.</p>
           <div class="sources"><a href="#notes/warp">Scheduling →</a><a href="#notes/hbm">Memory access →</a><a href="#notes/tensor">Matrix operations →</a><a href="#notes/profile">Profiling →</a></div>
         </div>
       </section>

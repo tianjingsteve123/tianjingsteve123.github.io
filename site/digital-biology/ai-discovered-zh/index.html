@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8faf9">
   <title>107 个“AI 发现”的候选药，临床进展如何？</title>
-  <meta name="description" content="读 Georgi Tancev 对 107 个候选药的临床审计。用同一组 25 个分子，比较Ⅱ期结果阳性与进入Ⅲ期或获批两种统计口径，辨别生成式模型的证据范围。">
+  <meta name="description" content="Georgi Tancev 追踪了 107 个候选药。同一组 25 个分子，按Ⅱ期结果算，阳性率是 48%，按是否进入Ⅲ期或获批算，比例是 28%。其中多少能归功于生成式 AI？">
   <meta property="og:title" content="107 个“AI 发现”的候选药，临床进展如何？">
   <meta property="og:description" content="Ⅱ期结果阳性占 48%，进入Ⅲ期或获批占 28%。同一组 25 个分子，两个问题。">
   <meta property="og:type" content="article">
@@ -124,7 +124,7 @@
       <header>
         <div class="meta"><span>临床研究 · 论文导读</span><time datetime="2026-12-27">2026-12-27</time></div>
         <h1>107 个“AI 发现”的候选药，<span>临床进展如何？</span></h1>
-        <p class="lead">Georgi Tancev 追踪了 107 个候选分子。25 个已有明确的Ⅱ期结局，其中 <strong>48%</strong> 取得阳性结果，<strong>28%</strong> 进入Ⅲ期或获批。这 20 个百分点从何而来？</p>
+        <p class="lead">Georgi Tancev 追踪的 107 个候选分子中，25 个已有明确的Ⅱ期结局。这 25 个分子里，<strong>48%</strong> 的Ⅱ期结果为阳性，<strong>28%</strong> 进入Ⅲ期或获批。同一批分子，为什么两个比例差了 20 个百分点？</p>
         <p class="source"><i>AI Chemistry</i> · 2026-12-18 发表 · <span style="white-space:nowrap">数据截至 2026-11-06</span></p>
       </header>
       <figure data-mode="progress" aria-labelledby="plot-title">
@@ -147,7 +147,7 @@
             <div><strong id="endpoint">进入Ⅲ期或获批</strong>
               <div class="number"><b id="rate">28%</b><span id="fraction">7 / 25</span></div>
             </div>
-            <p id="interpretation">行业基准统计项目是否继续推进。12 个结果阳性的分子中，截至 11 月 6 日仍有 5 个未进入Ⅲ期或获批。</p>
+            <p id="interpretation">行业基准看的是项目有没有继续推进。截至 11 月 6 日，12 个Ⅱ期结果阳性的分子中，有 5 个还没进入Ⅲ期，也没获批。</p>
           </div>
         </div>
         <ul class="key">
@@ -168,15 +168,15 @@
             <tr><th scope="row">Ⅱ期后进入<br>Ⅲ期或获批</th><td>28% <span>7/25</span></td><td>14–48%</td><td>32%</td></tr>
           </tbody>
         </table>
-        <p><strong>Ⅰ期的 35 个通过项目中，有 6 个只在Ⅰ/Ⅱ期联合试验中选定了Ⅱ期剂量。</strong>如果要求另行启动下一期试验，观察到的优势就会缩小。与行业中位数相比，Ⅰ期差异经多重比较校正后未达到统计显著性。Ⅱ期的置信区间也包含行业中位数。</p>
+        <p><strong>有 35 个项目被算作通过Ⅰ期，其中 6 个只是在Ⅰ/Ⅱ期联合试验中选定了Ⅱ期剂量。</strong>如果要求另行启动下一期试验，观察到的优势就会缩小。与行业中位数相比，Ⅰ期差异经多重比较校正后未达到统计显著性。Ⅱ期的置信区间也包含行业中位数。</p>
       </section>
 
       <section aria-labelledby="attribution">
-        <h2 id="attribution">其中有多少能说明生成式 AI 的表现？</h2>
+        <h2 id="attribution">107 个分子中，有多少用到了生成式 AI？</h2>
         <p>作者按原研公司追踪候选药，纳入了物理建模、结构设计和老药新用等多种路线。107 个分子中，作者把 <strong>15 个</strong>归为生成式机器学习。其中 11 个在 2024 年或之后才首次用于人体。截至 2026 年 11 月 6 日，这组中只有 <strong>rentosertib</strong> 有明确的Ⅱ期结局。</p>
         <p>项目起点也有差异。首次人体给药时，36 个分子的靶点已有获批药物，另有 43 个的靶点已有其他药物进入临床。合计 79 个，约占全组的 74%。</p>
-        <p>要核实模型究竟改变了哪项决策，还得查到具体分子的设计记录。作者只找到 6 个分子有原研团队发表的同行评审设计论文，另有 61 个查不到针对该分子的 AI 贡献说明。缺少公开记录也可能源于企业未披露。</p>
-        <p class="note"><strong>读这类数据，先问三个问题。</strong>模型参与了哪一步？项目开始时，同一靶点和适应证已有多少临床证据？能否找到条件相近、采用常规方法开发的项目作对照？这项审计缺少这样的匹配对照，无法把临床成功率的差异归因于 AI。</p>
+        <p>要弄清 AI 究竟影响了哪一步，还得回到每个分子的设计记录。作者找到的设计论文中，由原研团队发表并经过同行评审的只涉及 6 个分子。另有 61 个分子查不到 AI 具体做了什么。也可能只是企业没有公开这些细节。</p>
+        <p class="note"><strong>这些数字还不足以说明 AI 提高了临床成功率。</strong>除了弄清模型参与了哪一步，还得看项目启动时，同一靶点和适应证已有多少临床证据。要把成功率的差异归因于 AI，还需要条件相近、采用常规方法开发的项目作对照。这项审计缺少这样的匹配对照。</p>
       </section>
 
       <section class="refs" aria-labelledby="sources">
@@ -196,7 +196,7 @@
     const figure = document.querySelector('figure');
     const modes = figure.querySelector('.switch');
     const facts = {
-      positive: [12, '7 个已推进的分子加上另外 5 个结果阳性的分子，共 12 个。这一比例回答的是Ⅱ期研究报告了什么结果。'],
+      positive: [12, '把 7 个已进入Ⅲ期或获批的分子和另外 5 个Ⅱ期结果阳性的分子都算上，共有 12 个。'],
       progress: [7, document.getElementById('interpretation').textContent]
     };
     for (const button of modes.querySelectorAll('button')) {

@@ -5,7 +5,7 @@
   "topic": "J.P. Morgan Healthcare Conference · January to December",
   "title": "Which JPM predictions held up?",
   "summary": "What a faster FDA review, cheaper alternatives and Chinese licensing deals changed for the next company in line.",
-  "lead": "One question from January’s J.P. Morgan Healthcare Conference still shapes how I read a licensing deal. How long will a drug have the market to itself? A faster FDA decision can bring a launch forward. A new competitor, a cheaper biologic or an insurer’s coverage rule can change how much that lead is worth.",
+  "lead": "Since January’s J.P. Morgan Healthcare Conference, I’ve kept asking the same question about licensing deals. How long might this drug have the market to itself? A faster FDA review can bring the launch forward. The value of that head start also depends on when a rival arrives, what a cheaper biologic costs and which prescriptions insurers cover.",
   "sections": [
     {
       "id": "voucher",
@@ -188,5 +188,5 @@
       ]
     }
   ],
-  "decision": "Before the next conference, I would write down the comparator a competing trial will need, the number of eligible patients a site can enroll and the share of prescriptions a payer is likely to cover. Then I would give each assumption a date and name the disclosure that could prove it wrong. That creates a record of judgment a year of confident presentations cannot provide."
+  "decision": "Before the next conference I’d put three estimates on paper. Which comparator will a rival need? How many eligible patients can each site enroll? What share of prescriptions will insurers cover? I’d date each estimate and write down which disclosure would prove me wrong. A year later I could check my judgment against the record, however convincing the presentations sounded."
 }

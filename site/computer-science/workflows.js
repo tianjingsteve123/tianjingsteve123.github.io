@@ -2,7 +2,7 @@
 // Stable lesson IDs keep old bookmarks, practice links and local progress valid.
 const maps = {
   vllm: [
-    ['One request','When does the first word appear?', 'vLLM 0.35.0 · V1',
+    ['One request','What happens after you press Send?', 'vLLM 0.35.0 · V1',
       [['engine-01','Submit','MessageSquare'],['engine-02','Schedule','Rows3'],['engine-04','Reuse','GitBranch'],['engine-03','Map KV','Grid2X2'],['engine-05','Sample','Cpu']]],
     ['GPU execution','Which steps can the GPU skip?', 'Scheduling decisions',
       [['engine-02','Batch','Rows3'],['engine-06','Replay','RotateCcw'],['engine-05','Sample','Cpu'],['engine-08','Verify','Check']]],
@@ -10,11 +10,11 @@ const maps = {
       [['engine-07','Shard','Split'],['ray-03','Place','Boxes'],['ray-04','Serve','ServerCog'],['ray-05','Route','Waypoints'],['ray-06','Scale','Network']]],
     ['Service quality','Why did p99 rise while the median stayed flat?', 'Request timings',
       [['engine-01','Time','Timer'],['engine-09','Filter','ListFilter'],['engine-10','Find p99','ChartNoAxesCombined']]],
-    ['Recovery','What survives a failed worker?', 'Ray · Data and training',
+    ['Recovery','When a worker fails, which work has to run again?', 'Ray · Data and training',
       [['ray-01','Limit work','SlidersHorizontal'],['ray-02','Retry','History'],['ray-07','Resume','HardDrive']]]
   ],
   course: [
-    ['Prompt reuse','How much of a second prompt can the cache supply?', 'SGLang · Prompt reuse',
+    ['Prompt reuse','How much of the first prompt can SGLang reuse?', 'SGLang · Prompt reuse',
       [['radix','Match','GitBranch'],['advanced-03','Size KV','Database'],['batch','Batch','Rows3'],['advanced-04','Draft','Check']]],
     ['From scratch','How does SGLang turn a prompt into a reply?', 'Original video series',
       [['cp-0','Evidence','Files'],['cp-1','Deploy','ServerCog'],['cp-2','Prefill','Cpu'],['cp-3','Decode','Rows3']]],
@@ -28,7 +28,7 @@ const maps = {
       [['kv','Size KV','Database'],['paged','Map','Grid2X2'],['radix','Match','GitBranch'],['tier','Restore','HardDrive']]],
     ['Inference','What shortens the wait for the first token?', 'Serving path',
       [['serve','Baseline','Timer'],['batch','Batch','Rows3'],['pd','Transfer','Cable'],['speculate','Verify','Check']]],
-    ['GPU evidence','What can we tell from a GPU trace?', 'Public measurements',
+    ['GPU evidence','Where did the GPU spend its time?', 'Public measurements',
       [['trace','Timeline','Activity'],['stream','HBM','MemoryStick'],['interference','Overlap','Combine'],['fabric','NCCL','Network']]]
   ]
 };

@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#153d36">
   <title>Digital Biology Workspace</title>
   <link rel="alternate" type="application/rss+xml" title="Tianjing Zhang · Notes and briefings" href="/feed.xml">
-  <meta name="description" content="Explore RFD4-Proteina, cuPotential × OpenMM and 3D cardiac mapping with interactive viewers, source code, run records and reproducibility checks.">
+  <meta name="description" content="Interactive replays of RFD4-Proteina, cuPotential × OpenMM and 3D cardiac mapping, with the code, run logs and checks behind each project.">
   <meta property="og:title" content="Digital Biology Workspace">
   <meta property="og:description" content="Explore protein design, molecular simulation and cardiac mapping. Check the source code and run records behind each project.">
   <meta property="og:image" content="https://tianjingsteve123.github.io/assets/demos/cardiac-eam-poster-preview.jpg">
@@ -448,14 +448,14 @@ details[open]>summary::after {content:"−"}
       <aside class="project-item" lang="zh-CN" aria-labelledby="cyclic-title" data-keywords="RFD4 Proteina cyclic peptides reinforcement learning RL 环肽 强化学习 CADD MD 非天然氨基酸 LoRA Diffusers">
         <div><div class="sub">RFD4-Proteina · 环肽研究 · 2026-12-30</div>
           <h2 id="cyclic-title"><a class="project-title" href="/demos/rfd4/?embed=1&amp;autoplay=0#cyclic-evidence">接触数上升，闭环率也会提高吗？</a></h2>
-          <p>在一次公开微调中，二硫键组的闭环数从 12/16 降到 6/16。对照另一份独立的实验记录，看看结构指标能否说明生物活性。</p>
+          <p>一次公开微调后，二硫键组的接触数增加了，闭环数却从 12/16 降到 6/16。另一份独立记录测了生物活性。两份结果能放在一起比吗？</p>
         </div>
         <a class="btn primary" href="/demos/rfd4/?embed=1&amp;autoplay=0#cyclic-evidence">查看中英图解 →</a>
       </aside>
       <aside class="project-item" lang="zh-CN" aria-labelledby="biomni-title" data-keywords="知识图谱 100 种罕见病 Phylo Biomni Lab Swarm agent replay multi-agent rare disease atlas Orphanet knowledge graph OpenADMET CYP inhibition macro-RMSE checkpoint therapy immunotherapy Elo 多智能体 免疫检查点 假设">
         <div><div class="sub">多智能体研究回放 · 2026-12-28</div>
           <h2 id="biomni-title"><a class="project-title" href="/digital-biology/biomni-swarm-zh/">Biomni Swarm 罕见病图谱</a></h2>
-          <p>500 个智能体从 100 种罕见病的资料中整理出 4,539 条关系。另两段回放展示了 50 次 CYP 抑制预测实验，以及 33 个肿瘤免疫治疗假说的评比。</p>
+          <p>500 个智能体为 100 种罕见病整理出 4,539 条关系。另两段回放记录了 50 次 CYP 抑制预测实验，以及智能体如何给 33 个肿瘤免疫治疗假说排名。</p>
         </div>
         <div id="biomni-actions">
           <a class="btn primary" href="/digital-biology/biomni-swarm-zh/">三组案例图解 →</a>
@@ -465,14 +465,14 @@ details[open]>summary::after {content:"−"}
       <aside class="project-item" lang="zh-CN" aria-labelledby="ai-discovered-title" data-keywords="AI-discovered AI-derived drug candidates Georgi Tancev AI Chemistry clinical trials rentosertib 10.3390/aichem1040023">
         <div><div class="sub">论文导读 · 2026-12-27</div>
           <h2 id="ai-discovered-title"><a class="project-title" href="/digital-biology/ai-discovered-zh/">107 个“AI 发现”的候选药，临床进展如何？</a></h2>
-          <p>25 个分子有明确的Ⅱ期结局。12 个结果阳性，7 个进入Ⅲ期或获批。切换统计口径，看看这两个数字各自回答了什么问题。</p>
+          <p>25 个分子有明确的Ⅱ期结局，其中 12 个结果阳性，7 个进入Ⅲ期或获批。同一批分子，换个口径就差了 5 个。</p>
         </div>
         <a class="btn primary" href="/digital-biology/ai-discovered-zh/">阅读中文导读 →</a>
       </aside>
       <aside class="project-item" lang="zh-CN" aria-labelledby="pairformer-lesson-title">
         <div><div class="sub">中文图解 · 2026-12-26</div>
           <h2 id="pairformer-lesson-title"><a class="project-title" href="/digital-biology/pairformer-zh/">从 400 个残基到三维复合物</a></h2>
-          <p>沿用 120 aa VHH＋280 aa 抗原，交互查看 single、pair、Pairformer 的信息更新，以及 diffusion 如何生成原子坐标。图示解释算法，未运行结构预测。</p>
+          <p>以 120 aa 的 VHH 和 280 aa 的抗原为例，图解 Pairformer 怎样更新 single 和 pair，扩散模型又怎样生成原子坐标。这里用图示说明原理，没有运行结构预测。</p>
         </div>
         <a class="btn primary" href="/digital-biology/pairformer-zh/">打开中文图解 →</a>
       </aside>
@@ -490,7 +490,7 @@ details[open]>summary::after {content:"−"}
             <div class="project-intro">
               <div class="discipline">Protein design</div>
               <h2><a href="/demos/rfd4/?embed=1&amp;autoplay=0">RFD4-Proteina</a></h2>
-              <p>These six recorded designs come from a smaller model trained on synthetic backbones. <span class="references">References · <a href="https://web.rfd4-proteina.org/" rel="noopener noreferrer" target="_blank">AtomWorks Studio ↗</a> · <a href="https://www.youtube.com/watch?v=pVfDxmH0awY" rel="noopener noreferrer" target="_blank">YouTube ↗</a></span></p>
+              <p>A smaller model trained on synthetic backbones produced the six designs in this replay. <span class="references">References · <a href="https://web.rfd4-proteina.org/" rel="noopener noreferrer" target="_blank">AtomWorks Studio ↗</a> · <a href="https://www.youtube.com/watch?v=pVfDxmH0awY" rel="noopener noreferrer" target="_blank">YouTube ↗</a></span></p>
               <div class="project-links">
                 <a class="btn primary viewer" href="/demos/rfd4/?embed=1&amp;autoplay=0">Replay six designs</a>
                 <a class="linkbtn source" href="https://github.com/tianjingsteve123/digital-bio/tree/aee2d097e2df240fd4112a3235498a9184c1a62f/projects/26-rfd4-proteina" aria-label="RFD4-Proteina source code on GitHub">Code <span aria-hidden="true">↗</span></a>
@@ -498,7 +498,7 @@ details[open]>summary::after {content:"−"}
             </div>
             <div class="project-result">
               <h3>435M model · 10 of 10 runs completed</h3>
-              <p>On one 16 GB laptop GPU, 250-residue runs took 38–69 s including startup. The runs test memory feasibility.</p>
+              <p>These runs tested whether a laptop GPU with 16 GB of memory could hold the model. The 250-residue runs took 38–69 s, including startup.</p>
               <div class="project-links">
                 <a class="linkbtn evidence" href="#rfd4">Run records <span aria-hidden="true">→</span></a>
                 <a class="linkbtn" href="/digital-biology/proteina-weekly/">Multi-GPU Scaling Weekly ↗</a>
@@ -520,7 +520,7 @@ details[open]>summary::after {content:"−"}
             <div class="project-intro">
               <div class="discipline">Molecular simulation</div>
               <h2><a href="/demos/cupotential/?lang=en&amp;mode=workbench&amp;sel=edge%3Acomplex&amp;autoplay=0">cuPotential × OpenMM</a></h2>
-              <p>Explore a synthetic protein–ligand complex. Compare sample runs with and without cuPotential.</p>
+              <p>The viewer shows a synthetic protein–ligand complex alongside sample OpenMM runs with and without cuPotential.</p>
               <div class="project-links">
                 <a class="btn primary viewer" href="/demos/cupotential/?lang=en&amp;mode=workbench&amp;sel=edge%3Acomplex&amp;autoplay=0">Open workbench</a>
                 <a class="linkbtn source" href="https://github.com/tianjingsteve123/digital-bio/tree/aee2d097e2df240fd4112a3235498a9184c1a62f/projects/26-cupotential-openmm-md" aria-label="cuPotential × OpenMM source code on GitHub">Code <span aria-hidden="true">↗</span></a>
@@ -528,7 +528,7 @@ details[open]>summary::after {content:"−"}
             </div>
             <div class="project-result">
               <h3>Synthetic CPU checks passed</h3>
-              <p>The speedup at matched accuracy remains unknown until we test multiple ligand pairs on GPU.</p>
+              <p>We still need GPU tests across multiple ligand pairs to see whether cuPotential saves time at the same accuracy.</p>
               <div class="project-links">
                 <a class="linkbtn evidence" href="#openmm">Plan sampling <span aria-hidden="true">→</span></a>
                 <a class="alternative" href="/demos/cupotential/?lang=en&amp;mode=report&amp;autoplay=0">Sample report</a>
@@ -549,7 +549,7 @@ details[open]>summary::after {content:"−"}
             <div class="project-intro">
               <div class="discipline">Electrophysiology</div>
               <h2><a href="/demos/cardiac-eam/">3D cardiac mapping</a></h2>
-              <p>Trace electrical activation across the left ventricle using catheter recordings aligned across heartbeats.</p>
+              <p>The map lines up catheter recordings from several heartbeats to show how electrical activity spreads across the left ventricle.</p>
               <div class="project-links">
                 <a class="btn primary viewer" href="/demos/cardiac-eam/">Explore 3D map</a>
                 <a class="linkbtn source" href="https://github.com/tianjingsteve123/tianjingsteve123.github.io/tree/6b181c6bff86d9479603e0250004949740d2217f/site/demos/cardiac-eam" aria-label="3D cardiac mapping source code on GitHub">Code <span aria-hidden="true">↗</span></a>
@@ -1105,7 +1105,7 @@ document.addEventListener('input', e => {
 
 function cardiac() {
   return studyHeader('cardiac-eam') + `<article class="study-report">
-    <p class="lead">The same heartbeat can yield different peak-to-peak voltages. Change the width of the window centered at 2,050 ms in recording P71 to see why.</p>
+    <p class="lead">The peak-to-peak voltage of a single heartbeat depends on how much of the recording you measure. Try narrowing the window around 2,050 ms in recording P71.</p>
 
     <figure class="reading">
       <figcaption>Bipolar voltage at P71</figcaption>
@@ -1123,7 +1123,7 @@ function cardiac() {
     <pre><code>python3 workbench.py --export case.json
 python3 -m unittest test_workbench</code></pre>
     <h2>Check the result</h2>
-    <p>All four tests passed on ARGO Pt1. They check the software on one case. Clinical accuracy requires independent data.</p>
+    <p>The software passed all four tests on a single case, ARGO Pt1. Establishing clinical accuracy would require independent data.</p>
     <div class="tablewrap"><table>
       <caption>Expected values for ARGO Pt1</caption>
       <thead><tr><th scope="col">Check</th><th scope="col">Expected result</th></tr></thead>
@@ -1171,7 +1171,7 @@ function tierChart(metric) {
 
 function rfd4() {
   return studyHeader('rfd4') + `<article class="study-report">
-    <p class="lead">All ten runs of the official 435M model fit on one 16 GB RTX 5000 Ada laptop GPU. How did run time vary with the number of trunk passes?</p>
+    <p class="lead">The official 435M model fit on one 16 GB RTX 5000 Ada laptop GPU in all ten runs. Nine used the same 250 residues, so we can compare how long they took as the number of trunk passes changed.</p>
     <figure class="reading">
       <figcaption class="rowflex">Same 250 residues, nine cold runs
         <select aria-label="Compare GPU runs by" data-tier-metric>
@@ -1189,12 +1189,12 @@ function rfd4() {
     </details>
 
     <h2>What did the cyclic peptide study measure?</h2>
-    <p>In a Diffusers LoRA study, median contacts rose in all three groups. The disulfide group went from 12 closed rings to 6 out of 16. An independent, unverified report describes three of six selected peptides exceeding a reference in activity. Those samples are unrelated to the replay.</p>
+    <p>In a Diffusers LoRA study, the median contact count rose in all three groups. Yet in the disulfide group, the number of closed rings fell from 12 to 6 out of 16. A separate report says three of six selected peptides exceeded the reference in activity. That finding remains unverified. The six designs in this replay are unrelated to those samples.</p>
     <div class="actions"><a class="linkbtn" href="/demos/rfd4/?embed=1&amp;autoplay=0#cyclic-evidence">Compare contacts and closure →</a>
       <a class="linkbtn" href="https://github.com/tianjingsteve123/digital-bio/blob/main/rfd4-proteina/docs/cyclic-peptide-evidence.md" target="_blank" rel="noopener noreferrer">Sources and calculations ↗</a></div>
 
     <h2>Which model produced the replay?</h2>
-    <p>The smaller model trained from scratch on 2,048 synthetic 96-residue backbones in FP32. Training took 285.7 seconds. The final logged loss was 0.5537 after 1,500 flow-matching steps.</p>
+    <p>The replay uses a smaller model trained from scratch in FP32 on 2,048 synthetic backbones of 96 residues each. Training took 285.7 seconds. After 1,500 flow-matching steps, the last recorded loss was 0.5537.</p>
     <div class="actions">${ext(RUN_DATA+'docs/results.md','Training notes')}${ext(RUN_DATA+'outputs/checkpoint/history.json','Training log')}${ext('https://tianjingsteve123.github.io/demos/rfd4/','Recorded trajectory')}</div>
     <p>Interface references · <a href="https://web.rfd4-proteina.org/" rel="noopener noreferrer" target="_blank">AtomWorks Studio ↗</a> · <a href="https://www.youtube.com/watch?v=pVfDxmH0awY&amp;t=3930s" rel="noopener noreferrer" target="_blank">YouTube · 1:05:30 ↗</a></p>
     </article>`;
@@ -1261,8 +1261,8 @@ function openmmStudy() {
     <td>${stage.windows}</td><td>${stage.ns}</td><td>${rbfeBudget(stage).length}</td></tr>`).join('');
 
   return `<article class="rbfe">
-    <p class="rbfe-lead">How much time does cuPotential save at matched accuracy and convergence in relative binding free energy (RBFE) calculations?</p>
-    <p class="rbfe-status"><strong>Protocol in development</strong>Synthetic CPU checks passed. Multi-edge GPU validation is pending.</p>
+    <p class="rbfe-lead">If OpenMM and cuPotential reach the same accuracy and convergence, does cuPotential save time on relative binding free energy (RBFE) calculations? If so, how much?</p>
+    <p class="rbfe-status"><strong>Protocol in development</strong>The synthetic CPU checks passed. GPU tests across multiple ligand pairs are still pending.</p>
 
     <section class="rbfe-section" aria-labelledby="rbfe-design">
       <h2 id="rbfe-design">Study design</h2>

@@ -8,7 +8,7 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
   <title>Why one token takes 128 KiB of KV cache | Computer Science</title>
-  <meta name="description" content="Count one BF16 key, then scale to 32 layers. Work out the memory for a 32K request, fit requests into 24 GiB, and trace why decoding reuses K and V.">
+  <meta name="description" content="How much of a 24 GiB budget does a 32K request use? Count the BF16 keys and values in 32 layers and see why the decoder needs both.">
   <link rel="canonical" href="https://tianjingsteve123.github.io/computer-science/kv-cache/">
   <link rel="icon" href="../../favicon.svg?v=0617cb65e856">
   <link rel="stylesheet" href="../style.css?v=96166944a562">
@@ -30,7 +30,7 @@
     <header class="intro">
       <div class="kicker">Computer systems &nbsp; / &nbsp; Inference &nbsp; / &nbsp; Worked examples</div>
       <h1>Why one token takes 128&nbsp;KiB of KV cache</h1>
-      <p class="lead">Why can even a one-letter token cost so much GPU memory? The model keeps a numerical record of that position in every attention layer. Count the numbers in one record and you can size a whole conversation.</p>
+      <p class="lead">A token might be a single letter. In this model, every attention layer keeps a set of numbers for that letter’s position. Together they take 128 KiB. Counting them once tells us how much space a whole conversation will need.</p>
     </header>
     <div class="layout">
       <nav class="outline" aria-label="In this lesson">
@@ -95,13 +95,13 @@
               <tr><th>All 32 layers</th><td>32 × 4 KiB</td><td>128 KiB</td></tr>
             </tbody>
           </table>
-          <p>Here is a second way to check the result. Count all the numbers before converting any of them to bytes.</p>
+          <p>You can cross-check the answer by counting every number in the cache first, then converting that count to bytes.</p>
           <div class="work">
             <div>2 arrays × 32 layers × 8 KV heads × 128 numbers <b>= 65,536 numbers</b></div>
             <div>65,536 numbers × 2 bytes per number <b>= 131,072 bytes</b></div>
             <div>131,072 bytes ÷ 1,024 bytes per KiB <b>= 128 KiB per token</b></div>
           </div>
-          <p>The first factor of two counts K and V. The second counts bytes per number. Both are included in the final 128 KiB. When you multiply by sequence length later, count each token just once.</p>
+          <p>Both factors of two already appear in the 128 KiB total. One counts K and V, the other counts bytes per number. For a longer sequence, multiply by the token count just once.</p>
           <details>
             <summary>Does a 128-dimensional head always mean 128 KiB?</summary>
             <p>Keep the same 128 numbers in every vector and switch only the cache to FP8. Each number now needs one byte, so 65,536 numbers occupy <strong>64 KiB</strong> before scales and metadata. Or stay with BF16 and use four KV heads instead of eight. That also gives 64 KiB. Both changes leave the head width at 128.</p>
@@ -115,7 +115,7 @@
         <section id="one-request">
           <div class="kicker">02 &nbsp; / &nbsp; Worked example 1</div>
           <h2>How much KV memory does a 32,768-token request need?</h2>
-          <p>Each position adds a record of the same size. Multiply the size of one record by the number of <em>cached positions</em>. Include the prompt and any generated tokens already processed by the model. A model’s maximum context length only tells you how far it can go.</p>
+          <p>The context limit tells you how long a conversation could get. To estimate what it costs now, count the <em>cached positions</em> in the prompt and the generated tokens the model has already processed. Each position adds another record of the same size.</p>
           <div class="work">
             <div>128 KiB per token × 32,768 tokens <b>= 4,194,304 KiB</b></div>
             <div>4,194,304 KiB ÷ 1,024 <b>= 4,096 MiB</b></div>
@@ -245,7 +245,7 @@
             <div>Q₄ &nbsp;·&nbsp; 0.4 × 10 + 0.3 × 20 + 0.2 × 30 + 0.1 × 40 <b>= 4 + 6 + 6 + 4 = 20</b></div>
           </div>
           <p>The earlier values stayed the same. Their weights changed because Q₄ matched the keys differently. Repeat that weighted sum for every coordinate to obtain the whole head output.</p>
-          <p class="takeaway"><strong>One-sentence check.</strong> Each new position brings its own query, uses stored keys to decide where to look, and reads stored values, so future decoding steps have no use for past queries.</p>
+          <p class="takeaway"><strong>Why leave Q out of the cache?</strong> Each new position brings its own query. It compares that query with the stored keys and reads the corresponding values. There’s no step that needs an earlier query.</p>
         </section>
         <section id="bandwidth">
           <div class="kicker">05 &nbsp; / &nbsp; From storage to traffic</div>
@@ -274,7 +274,7 @@
             </tbody>
           </table>
           <h3>Estimate the read rate near 32K</h3>
-          <p>A single 32K request holds 4 GiB. Assume each decode step reads that history once. Approximate its size as constant over a short interval. If each sequence advances at 50 tokens per second, the logical traffic is substantial.</p>
+          <p>One 32K request has 4 GiB of history. Suppose the decoder reads that history once per step and produces 50 tokens per second for each sequence. Over a short interval we can treat the history size as constant.</p>
           <div class="work">
             <div>4 GiB per step × 50 steps per second <b>= 200 GiB/s per request</b></div>
             <div>10 requests × 200 GiB/s <b>= 2,000 GiB/s</b></div>
@@ -285,7 +285,7 @@
         <section id="practice">
           <div class="kicker">06 &nbsp; / &nbsp; Practice</div>
           <h2>Try three variations</h2>
-          <p>Start with the original BF16 example for each question. Work out the answer before opening each solution.</p>
+          <p>Go back to the original BF16 example for each problem. Try the arithmetic before opening the solution.</p>
           <details><summary>1. How much KV space do 16,384 cached tokens take?</summary>
             <p>One GiB holds 8,192 tokens. Divide 16,384 by 8,192 to get <strong>2 GiB</strong>. Check in bytes by multiplying 16,384 × 128 KiB = 2,097,152 KiB. Divide by 1,024 twice to reach the same answer.</p>
           </details>

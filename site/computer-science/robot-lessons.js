@@ -6,7 +6,7 @@ const robotLessons = [
     "tag": "ACT",
     "en": {
       "title": "Teach the SO-101 to pick up a cube",
-      "intro": "Watch the instant the fingers close. The camera can show whether the cube is centered, but the joint readings tell you how far the arm has moved. A demonstration pairs those observations with the command the operator chose next.",
+      "intro": "Pause the video just as the fingers close. The camera shows whether the cube sits between them. The joint readings tell you how far the arm has moved. A demonstration pairs what the robot saw and sensed with the command the operator gave next.",
       "sections": [
         [
           "Record the whole attempt",
@@ -25,7 +25,7 @@ const robotLessons = [
     },
     "zh": {
       "title": "用 ACT 教 SO-101 抓积木",
-      "intro": "看夹爪合拢的那一刻。相机拍下方块是否居中，关节读数告诉我们机械臂走到了哪里。示范数据把这些观测和操作者接下来发出的动作指令配在一起。",
+      "intro": "把画面停在夹爪合拢的一刻。从画面里能看出方块有没有对准夹爪中心，读一下关节数据，就知道机械臂移到了哪里。一条示范会把这些信息和操作者紧接着发出的指令配在一起。",
       "sections": [
         [
           "从一次完整的抓取开始",
@@ -33,7 +33,7 @@ const robotLessons = [
         ],
         [
           "一次预测一段动作",
-          "行为克隆（Behavior Cloning）让策略学习操作者当时发出的指令。动作分块 Transformer（ACT）一次预测接下来的多条指令。假设控制频率是 30 Hz，连续 15 条指令就覆盖半秒。方块如果在这半秒内滑落，等整段执行完才看相机，可能已经来不及调整。提前重新规划，就多了一次利用新画面纠偏的机会。"
+          "行为克隆（Behavior Cloning）让策略学习操作者当时发出的指令。动作分块 Transformer（ACT）一次预测接下来的多条指令。假设控制频率为 30 Hz，执行 15 条指令要半秒。方块要是在这半秒里滑了，等机械臂做完 15 个动作再看画面，可能已经来不及了。中途重新规划一次，就有机会根据新画面调整夹爪。"
         ],
         [
           "先验证训练流程",
@@ -138,7 +138,7 @@ const robotLessons = [
     "tag": "π0.5 · GR00T",
     "en": {
       "title": "Which layers can you tune on a 16 GB GPU?",
-      "intro": "A policy can fit in memory for inference and still run out of space on its first training step. Training also needs room for activations, gradients and optimizer state. Start by deciding which weights need to change.",
+      "intro": "A 16 GB GPU may run the policy comfortably and still run out of memory on the first training step. Activations, gradients and optimizer state all take space. How much you need depends in part on which weights you update.",
       "sections": [
         [
           "Choose what π0.5 learns",
@@ -165,7 +165,7 @@ const robotLessons = [
     },
     "zh": {
       "title": "用 16 GB 显卡微调 π0.5 和 GR00T，该动哪些层？",
-      "intro": "推理时装得下模型，训练第一步仍可能耗尽显存。训练还要存放中间激活值、梯度和优化器状态。先想清楚这次要更新哪些权重，才能估计显存开销。",
+      "intro": "同一张 16 GB 显卡，跑推理还有余量，一开始训练却可能耗尽显存。除了模型权重，训练还得存中间激活值、梯度和优化器状态。估算开销时，先确定哪些权重需要更新。",
       "sections": [
         [
           "决定让 π0.5 学什么",
@@ -472,7 +472,7 @@ const robotLabNotes = [
   {
     "en": {
       "title": "Why does the second tray have to wait?",
-      "intro": "Two empty trays share one marked spot on a virtual bench. A replay shows both trays reaching their destinations. Pause halfway through. Did they ever occupy the spot together? The final frame alone cannot tell you.",
+      "intro": "Both empty trays reach their destinations in the replay. To see whether they ever occupied the same marked spot on the virtual bench, rewind and check when each tray entered and left it.",
       "sections": [
         [
           "Read the scene and the event log",
@@ -491,7 +491,7 @@ const robotLabNotes = [
     },
     "zh": {
       "title": "第二只托盘为什么要等？",
-      "intro": "虚拟工作台上有两只空托盘，它们要轮流使用同一个标记区。回放的最后一帧里，两只托盘都到了目的地。可它们在中途有没有同时占用标记区？光看最后一帧还无法判断。",
+      "intro": "回放的最后一帧里，两只空托盘都到了目的地。它们本该轮流经过虚拟工作台上的标记区。想知道途中有没有挤到一起，得把回放往前拖，记下每只托盘进出标记区的时刻。",
       "sections": [
         [
           "对照场景和事件记录",

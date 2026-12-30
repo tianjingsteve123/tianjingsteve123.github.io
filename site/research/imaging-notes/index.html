@@ -34,8 +34,8 @@
           <p class="eyebrow">Medical technology · <time datetime="2026-12-12">December 12, 2026</time></p>
           <h1 id="review-title">What medical technology can reveal</h1>
           <p class="review-deck">Reading notes on my ten most-cited papers, all in medical imaging.</p>
-          <p>What makes a measurement useful in the clinic? In one of our studies, an irregular heartbeat could change an MRI reading even when the tissue itself was unchanged. We needed to understand exactly how the reading was made. In another, we followed patients with light-chain amyloidosis to learn whether the way their hearts moved on a routine scan was related to how long they lived.</p>
-          <p>These papers range from a single chest CT to studies that tested an algorithm across hospitals. They appear in citation order on my Google Scholar profile as of December 12, 2026. The two papers with 50 citations follow their order on the profile. <a href="https://scholar.google.com/citations?user=bsWjq1UAAAAJ&amp;hl=en">Google Scholar profile</a></p>
+          <p>In one of our studies, the same heart muscle gave us two different MRI readings. In patients with an irregular heartbeat, the result depended on when we took the measurement. In another study we followed patients with light-chain amyloidosis to see whether the way their hearts moved on a routine scan told us anything about how long they lived.</p>
+          <p>The papers range from a letter about a single chest CT to studies that tested an algorithm across hospitals. I’ve kept the citation order from my <a href="https://scholar.google.com/citations?user=bsWjq1UAAAAJ&amp;hl=en">Google Scholar profile</a> on December 12, 2026, including the order of the two papers tied at 50 citations.</p>
         </header>
         <nav aria-label="Papers in citation order">
           <details class="paper-index" id="paper-index">
@@ -64,19 +64,19 @@
           <li id="pulmonary-tb">
             <h2>Mapping pulmonary tuberculosis on CT</h2>
             <p class="study-meta">Yan et al. · <i>European Radiology</i> · 2022 · 92 citations</p>
-            <p>Given a scan from a patient with pulmonary tuberculosis, could software find the lesions and describe how much of each lung lobe was involved? The team tested the system on data from two outside hospitals and the NIH TB Portals. Its best-supported use was characterizing established disease. The development cohort excluded culture-negative cases and scans without typical TB findings, leaving open how the system would fare when another infection or a tumor looked similar.</p>
+            <p>The team tested whether software could find tuberculosis lesions on CT scans and measure how much of each lung lobe was affected. The external scans came from two other hospitals and the NIH TB Portals. The strongest evidence concerns patients already known to have pulmonary TB. The team excluded culture-negative cases and scans without typical findings during development. We still don’t know how the system would fare if another infection or a tumor looked much the same.</p>
             <p class="study-links"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8628489/">CT study and external tests</a></p>
           </li>
           <li id="match">
             <h2>Three views of the same carotid plaque</h2>
             <p class="study-meta">Fan et al. · <i>Journal of Cardiovascular Magnetic Resonance</i> · 2014 · 74 citations</p>
-            <p>A small movement between MRI scans can shift a plaque just enough to make its features hard to match. MATCH acquired three image contrasts in the same coordinates in <strong>4 minutes 45 seconds</strong>. A reader could look at a speck in one view and find the same spot in the other two. The pilot included six patients with carotid disease. A later study compared the scans with tissue removed during surgery in 13 patients, adding an independent check on what the images showed.</p>
+            <p>If a patient moves even slightly between MRI scans, a small feature in a carotid plaque can be hard to find again. MATCH recorded three contrasts in the same coordinates in <strong>4 minutes 45 seconds</strong>. A reader could pick out a speck in one view and find it in the other two. Six patients with carotid disease took part in the pilot. A later study checked the images against tissue removed during surgery in 13 patients.</p>
             <p class="study-links"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4222690/">Original MATCH study</a><a href="https://doi.org/10.1002/jmri.25444">Surgical histology follow-up</a></p>
           </li>
           <li id="atrial-fibrillation">
             <h2>Measuring myocardial T1 in an irregular rhythm</h2>
             <p class="study-meta">Zhao et al. · <i>Journal of Cardiovascular Magnetic Resonance</i> · 2016 · 70 citations</p>
-            <p>In atrial fibrillation, the interval between heartbeats varies. The study separated two ways this can affect a measurement of myocardial T1, an MRI property of heart muscle. Scanning during contraction reduced motion artifacts. Keeping that phase fixed and adjusting the recovery interval for heart rate raised mean T1 from <strong>1,263 to 1,305 milliseconds</strong>. The same tissue yielded a different value when the scanner changed how long it waited.</p>
+            <p>In atrial fibrillation, the time between heartbeats varies. That complicates the measurement of myocardial T1, an MRI property of heart muscle. Scanning during contraction reduced motion artifacts. Then, with the phase of the heartbeat held fixed, adjusting the recovery interval for heart rate raised mean T1 from <strong>1,263 to 1,305 milliseconds</strong>. The scanner waited a different length of time and got a different reading from the same tissue.</p>
             <p class="study-links"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4793619/#Tab3">Acquisition comparison in Table 3</a></p>
           </li>
           <li id="amyloidosis">
@@ -88,13 +88,13 @@
           <li id="mgmt">
             <h2>Can brain MRI predict MGMT promoter methylation?</h2>
             <p class="study-meta">Chen et al. · <i>BioMed Research International</i> · 2020 · 59 citations</p>
-            <p>The aim was to infer a molecular feature of glioblastoma, usually measured in tumor tissue, from an MRI available before surgery. On FLAIR images, the authors reported <strong>82.7% mean classification accuracy</strong> across ten experiments. The FLAIR test set contained only 15 patients, and the split pooled patients from four centers. In a later study, a different model that had won the BraTS challenge achieved an area under the ROC curve of just 0.562 at an outside hospital. The performance of the original model at a new center remains unknown.</p>
+            <p>Doctors usually test tumor tissue for MGMT promoter methylation in glioblastoma. Could an MRI taken before surgery predict the result? Across ten experiments with FLAIR images, the authors reported <strong>82.7% mean classification accuracy</strong>. The test set had only 15 patients, and the split pooled patients from four centers. A later study took a different model, a BraTS challenge winner, to an outside hospital. Its area under the ROC curve was just 0.562. We still don’t know how the original model would perform at a new center.</p>
             <p class="study-links"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7530505/#tab4">Original classification results</a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9562637/">Independent BraTS benchmark</a></p>
           </li>
           <li id="extracellular-volume">
             <h2>Diffuse changes in the diabetic heart</h2>
             <p class="study-meta">Shang et al. · <i>Journal of Diabetes Research</i> · 2017 · 50 citations</p>
-            <p>None of the participants showed a focal abnormality on late gadolinium enhancement imaging. Yet the fraction of heart muscle occupied by extracellular space averaged <strong>30.4% in 38 patients and 27.1% in 32 controls</strong>. Mapping brought a diffuse group difference into view. The patients already had impaired diastolic function when they entered the study, so the result leaves open whether the measurement can detect an earlier stage of disease.</p>
+            <p>No one in the study had a visible focal abnormality on late gadolinium enhancement imaging. The difference showed up when the researchers measured how much of the heart muscle was extracellular space. That fraction averaged <strong>30.4% in 38 patients and 27.1% in 32 controls</strong>. The patients already had impaired diastolic function at enrollment, so the study can’t tell us whether the measurement would pick up earlier disease.</p>
             <p class="study-links"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5534277/">Extracellular volume study</a></p>
           </li>
           <li id="qiss">
@@ -106,13 +106,13 @@
           <li id="aortic-dissection">
             <h2>Flagging aortic dissection on noncontrast CT</h2>
             <p class="study-meta">Xiong et al. · <i>IEEE Journal of Biomedical and Health Informatics</i> · 2022 · 46 citations</p>
-            <p>A noncontrast chest CT may already exist when nobody has yet suspected a dissection. This model learned to locate the aorta and outline its true and false channels as part of classifying the scan. It reached <strong>93.8% sensitivity in internal testing</strong>. The external test included just 15 patients with dissection and 15 without. Flagging a scan for closer review is a plausible use. Relying on a negative result to rule out dissection would require stronger evidence.</p>
+            <p>A patient may have had a noncontrast chest CT before anyone suspected a dissection. To classify the scan, this model learned to find the aorta and trace its true and false channels. It reached <strong>93.8% sensitivity in internal testing</strong>. The external test included just 15 patients with dissection and 15 without. The model might help flag a scan for a second look. We’d need more evidence before trusting a negative result to rule out a dissection.</p>
             <p class="study-links"><a href="https://pubmed.ncbi.nlm.nih.gov/35820011/">Published abstract</a><a href="https://mdpi-res.com/d_attachment/tomography/tomography-12-00166/article_deploy/tomography-12-00166-s001.zip">External cohort in Table S5 (ZIP)</a></p>
           </li>
           <li id="pulmonary-artery-sarcoma">
             <h2>When a suspected clot persists</h2>
             <p class="study-meta">Liu et al. · <i>Diagnostic and Interventional Radiology</i> · 2017 · 45 citations</p>
-            <p>Eleven patients had a pulmonary artery filling defect that had failed to improve with treatment for presumed thromboembolism. Surgery or biopsy established what each lesion was. On contrast MRI, <strong>five of the six sarcomas showed enhancement. None of the five chronic thrombi did.</strong> The sixth tumor matters clinically. A lesion that did not enhance could still be malignant.</p>
+            <p>Eleven patients had a filling defect in a pulmonary artery that persisted despite treatment for a suspected clot. Surgery or biopsy gave the diagnosis. On contrast MRI, <strong>five of the six sarcomas showed enhancement. None of the five chronic thrombi did.</strong> The sixth sarcoma looked like the clots on this measure. A lack of enhancement alone could not rule out cancer.</p>
             <p class="study-links"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5214071/#t3-dir-23-1-15">MRI findings in Table 3</a></p>
           </li>
         </ol>

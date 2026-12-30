@@ -148,9 +148,9 @@ def article(row, index, day):
     if lens:
         title, url, _ = COURSE_LENSES[lens["focus"]]
         course = (f'<section class="course-lens" aria-labelledby="{key}-lens"><h3 id="{key}-lens">Course lens: {esc(title)}</h3>'
-                  f'<p><strong>Evidence gate.</strong> {esc(lens["evidence_gate"])}</p>'
-                  f'<p><strong>Capital decision.</strong> {esc(lens["capital_question"])}</p>'
-                  f'<a href="{url}">Study this mechanism in the illustrated course →</a></section>')
+                  f'<p><strong>Evidence needed.</strong> {esc(lens["evidence_gate"])}</p>'
+                  f'<p><strong>Funding decision.</strong> {esc(lens["capital_question"])}</p>'
+                  f'<a href="{url}">See the illustrated lesson →</a></section>')
     return f'''<article class="deal" id="{key}" aria-labelledby="{key}-title" tabindex="-1">
 <header><div class="deal-label">{index:02d} / {transaction_label}{esc(row["parties"])}</div>
 <h2 id="{key}-title">{esc(row["title"])}</h2>
@@ -181,16 +181,16 @@ def brief(issue, previous, editions=None, funds=None, contexts=None, context_cut
     modern = issue.get("editorial_version", 1) >= 2
     cadence = "Daily BD & VC deals" if modern else "Daily deals"
     checked = "checked " if modern else ""
-    scope = ("Announcement dates belong to each event. Round size, valuation, upfront cash and potential milestones are different quantities. Tool use is attributed only when disclosed."
+    scope = ("We use each issuer’s announcement date. We report the size of a round, valuation, upfront cash and possible milestones separately. We name a tool a company used only if it disclosed that use."
              if modern else "I consider where RFD4, molecular dynamics and a Rosalind-style review could help. The companies’ use of these tools is unconfirmed.")
-    collection_note = ('<p>The daily review includes BD agreements, licenses, acquisitions and venture financings. It retains older dates when no new event is verified. Company-reported platform scale is not an independent measure of clinical success; undisclosed valuations, capital efficiency and causal advantages remain unknown.</p>' if modern else '')
+    collection_note = ('<p>We check partnerships, licenses, acquisitions and venture funding each day. If we can’t verify a new event, the last brief keeps its date. A company’s figures on the size of its platform can’t establish clinical success. Unless disclosed, valuation, the efficiency of spending and the cause of any advantage remain unknown.</p>' if modern else '')
     if issue.get("coverage_note"):
         collection_note += '<p><strong>Coverage for this edition.</strong> ' + esc(issue["coverage_note"]) + '</p>'
     coverage = ""
     if modern:
         lenses = "".join(f'<a href="{url}"><strong>{esc(title)}</strong><span>{esc(question)}</span></a>' for title, url, question in COURSE_LENSES.values())
-        coverage = ('<section class="course-reading" aria-labelledby="course-reading-title"><h2 id="course-reading-title">Read the deal through the science</h2>'
-                    '<p>Use the course to separate a binding claim, a learning system and the evidence a financing or partnership can buy.</p>'
+        coverage = ('<section class="course-reading" aria-labelledby="course-reading-title"><h2 id="course-reading-title">The science behind the deal</h2>'
+                    '<p>The courses explain what a binding result tells us, how a team learns from experiments and what a new round of funding can help it find out.</p>'
                     f'<div class="deal-lenses">{lenses}</div></section>')
     context = deal_context.render(contexts, context_cutoff or issue["date"], editions or [issue], frozen_context) if contexts else ""
     section_links = ('<nav class="deal-sections" aria-label="Deals research"><a href="#deal-map">Transactions &amp; comparison</a><a href="#pipeline">Pipeline evidence</a><a href="#investment">Investment context</a></nav>' if contexts else '')
