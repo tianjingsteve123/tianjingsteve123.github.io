@@ -1,23 +1,67 @@
 {
   "date": "2026-12-30",
-  "start": "2026-12-29 09:07",
-  "cutoff": "2026-12-30 09:07",
-  "lead": "OpenEvals 新增 AutomationBench 预览榜。DeepSeek-V4.1-Flash 本地 2 位量化版在综合榜位列第二，但与第一名 API 版的 95% 区间重叠，部署前更值得核算显存与单任务成本。",
+  "start": "2026-12-29 12:05",
+  "cutoff": "2026-12-30 09:37",
+  "lead": "OpenBMB released the weights for a model that can keep talking while a tool runs. In a separate GLM-5.4 test, vLLM processed prompts faster and cut the wait for the first token by about a quarter at 16 concurrent requests.",
   "communities": [
     {
       "project": "vLLM",
       "articles": [
         {
-          "id": "pr-78783",
-          "status": "已合并 · 正式发版待核",
+          "id": "pr-78695",
+          "status": "Merged · Developer benchmark",
           "sourceDate": "2026-12-29",
-          "title": "DFlash 草稿模型可在 SM100 使用非因果 NVFP4 KV",
-          "body": "FlashInfer 改用 TRTLLM-gen 上下文内核读取 NVFP4 块缩放因子，支持全注意力和双侧滑窗。此前该路径直接报不支持。作者在 GB300 上报告回归测试通过。",
-          "implication": "使用 DFlash 与 NVFP4 KV 的部署可复测滑窗边界和 CUDA Graph 回放。此次验证兼容性，没有可比较的吞吐增幅。",
+          "title": "vLLM encodes eight speech clips in one call",
+          "body": "vLLM used to split a batch of equal-length speech clips and run each one through the audio encoder separately. On a DGX Spark with a GB10, batching eight clips cut encoder and projector time from 36.49 to 16.70 ms for LFM3-Audio-2B in BF16. A single clip took about 4.65 ms either way.",
+          "implication": "Across three rounds of greedy decoding, median generation time for eight padded English clips fell 7.2%, from 408.6 to 379.0 ms. Output token IDs matched. In a separate test with eight 8-second clips, peak encoder activation memory rose from about 41 to 213 MiB. Unequal feature lengths still use the loop.",
           "refs": [
             [
-              "PR #78783",
+              "vLLM #78695",
+              "https://github.com/vllm-project/vllm/pull/78695"
+            ],
+            [
+              "Liquid AI · LFM3-Audio-2B",
+              "https://huggingface.co/LiquidAI/LFM3-Audio-2B"
+            ],
+            [
+              "LFM3 release · Oct 27",
+              "https://www.liquid.ai/blog/lfm3"
+            ]
+          ],
+          "chart": {
+            "label": "Median generation time · eight padded clips",
+            "unit": "ms",
+            "rows": [
+              [
+                "Separate calls",
+                408.6
+              ],
+              [
+                "One batch",
+                379.0
+              ]
+            ]
+          }
+        },
+        {
+          "id": "pr-78783",
+          "status": "Merged · DFlash",
+          "sourceDate": "2026-12-29",
+          "title": "DFlash can read a four-bit KV cache on Blackwell",
+          "body": "FlashInfer could not read the NVFP4 block scales when a DFlash draft token needed to attend in both directions. The server failed at startup. On SM100, vLLM now routes that work to the TRTLLM-gen context kernel, which supports full attention and two-sided windows.",
+          "implication": "On a GB300 with FlashInfer 0.7.7, the developer paired Qwen3-8B with Qwen3-8B-DFlash-b16, drafting seven tokens per step. Both settings scored 78% on 200 zero-shot GSM8K questions. Forcing a 64-token window on a drafter trained without one cut mean acceptance length from 4.64 to 3.34 tokens. The test gives no throughput estimate.",
+          "refs": [
+            [
+              "vLLM #78783",
               "https://github.com/vllm-project/vllm/pull/78783"
+            ],
+            [
+              "Qwen3-8B",
+              "https://huggingface.co/Qwen/Qwen3-8B"
+            ],
+            [
+              "Z Lab · DFlash drafter",
+              "https://huggingface.co/z-lab/Qwen3-8B-DFlash-b16"
             ]
           ]
         }
@@ -27,16 +71,74 @@
       "project": "SGLang",
       "articles": [
         {
-          "id": "pr-61541",
-          "status": "已合并 · 正式发版待核",
+          "id": "pr-62699",
+          "status": "Merged · Developer benchmark",
           "sourceDate": "2026-12-29",
-          "title": "跨进程确认 KV 与 Mamba 容量后再淘汰缓存",
-          "body": "外部预取前，各注意力并行进程先核对可用容量。确认无法容纳的请求会在淘汰已有缓存前被拒绝，并区分分配失败与后端拒绝。",
-          "implication": "混合模型多卡服务值得复测缓存接近满载时的无效淘汰、预取拒绝率和首 token 延迟。",
+          "title": "SGLang prepares kernels before the first request",
+          "body": "With an empty kernel cache on one GB300, a 12,098-token Qwen4 prompt took 6.81 seconds on its first run. The last slice was short enough to trigger a new compilation. SGLang now prepares those kernels at startup. The developer measured 0.18 seconds for that first request and 0.17 for a repeat.",
+          "implication": "The new step took 8 to 11 seconds on one GPU with an empty cache. Earlier tests with 24 concurrent requests found a 2.8% throughput gain with a 95% interval of ±4.7 percentage points, consistent with no change. The report names Qwen4-35B-A3B for accuracy tests but gives no checkpoint revision or precision for the cold run.",
           "refs": [
             [
-              "PR #61541",
+              "SGLang #62699",
+              "https://github.com/sgl-project/sglang/pull/62699"
+            ],
+            [
+              "Qwen4-35B-A3B",
+              "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+            ],
+            [
+              "Merged change",
+              "https://github.com/sgl-project/sglang/commit/e0e9c60683fce2f05ad4154b60da2f8a552c710e"
+            ]
+          ],
+          "chart": {
+            "label": "First request · 12,098 tokens, empty kernel cache",
+            "unit": "s",
+            "rows": [
+              [
+                "Before",
+                6.81
+              ],
+              [
+                "After",
+                0.18
+              ]
+            ]
+          }
+        },
+        {
+          "id": "pr-61541",
+          "status": "Merged · Cache management",
+          "sourceDate": "2026-12-29",
+          "title": "Check that a request fits before evicting useful data",
+          "body": "One GPU could evict reusable attention data to make space for a prefetch that another GPU could never fit. SGLang now checks capacity for both the key-value cache and Mamba state across all participating workers before it evicts anything.",
+          "implication": "The server records allocation failures separately from refusals by the storage backend. The author’s CPU tests simulated agreement between workers. Of those tests, 71 passed and 26 were skipped. The report gives no multi-GPU measurement of time to first token.",
+          "refs": [
+            [
+              "SGLang #61541",
               "https://github.com/sgl-project/sglang/pull/61541"
+            ],
+            [
+              "Capacity checks",
+              "https://github.com/sgl-project/sglang/commit/a9d77231fb070930aa5d2f421ac623a5c4a3f802"
+            ]
+          ]
+        },
+        {
+          "id": "pr-58033",
+          "status": "Merged · AMD microbenchmark",
+          "sourceDate": "2026-12-30",
+          "title": "One memory pass saves time on a large gather",
+          "body": "SGLang now copies each worker’s rows and zeroes the rest in one GPU kernel on selected AMD chips. On one MI355X, gathering 4,096 rows into 16,384 during graph replay took 71.8 µs, down from 98.5 µs. The developer reports the median of three runs with BF16, a hidden size of 12,288 and a cold L2 cache.",
+          "implication": "A separate test across eight gfx1250 ranks included the full sequence of gather, all-reduce and scatter. Graph replay ranged from 9.3% faster to 2.5% slower. The slowdown came on a 32-row decode batch. These timings cover data movement only.",
+          "refs": [
+            [
+              "SGLang #58033",
+              "https://github.com/sgl-project/sglang/pull/58033"
+            ],
+            [
+              "Merged change",
+              "https://github.com/sgl-project/sglang/commit/c699e2ca4e8bf393d459b13235d724df952756ac"
             ]
           ]
         }
@@ -47,72 +149,251 @@
       "articles": [
         {
           "id": "strata-0246",
+          "status": "Released · Dec 30",
           "sourceDate": "2026-12-30",
-          "status": "已发布",
-          "title": "v0.2.46 修复 Muse-Glimmer 草稿开关和上下文保存",
-          "body": "引擎与控制端升至 0.1.98。启动 Muse-Glimmer 时忽略旧版残留的 drafting=off 设置，避免用户已开启草稿层却未生效。对话上下文及运行设置也改为直接保存。",
-          "implication": "从 0.2.45 升级且遇到草稿层失效的用户值得更新。重启后核对实际启动参数和上下文设置。",
+          "title": "Strata fixes a switch that left drafting off",
+          "body": "In v0.2.45, a saved setting could silently disable the DFlash-2 drafter for Muse Glimmer 1.5 even when the app showed it as enabled. Version 0.2.46 ignores that stale setting at launch and clears it when the user toggles the draft layer.",
+          "implication": "The app also saves the conversation context and runtime settings directly. The release gives no controlled before-and-after timing for the drafting fix. Its impact depends on whether the old setting was preventing the drafter from loading.",
           "refs": [
             [
-              "v0.2.46",
+              "Strata v0.2.46",
               "https://github.com/Niko1221/Strata/releases/tag/v0.2.46"
             ],
             [
-              "修复提交",
+              "User report #12263",
+              "https://github.com/Niko1221/Strata/issues/12263"
+            ],
+            [
+              "Settings fix",
               "https://github.com/Niko1221/Strata/commit/d0bee5f55108fea0239b38a8bc655b54488614b9"
+            ],
+            [
+              "Meta · Muse Glimmer 1.5",
+              "https://research.meta.ai/blog/muse-glimmer-1-5"
             ]
           ]
+        },
+        {
+          "id": "strata-0245",
+          "status": "Released · Dec 29 benchmark",
+          "sourceDate": "2026-12-29",
+          "title": "On an RTX 5080, longer context reverses the result",
+          "body": "Strata compared v0.2.45 with v0.2.44 on a 16 GB RTX 5080 using Muse Glimmer 1.5 30B, IQ2_XS weights and DFlash-2. At 8K context, prompt processing rose from 6,401 to 7,400 tokens/s, but generation slowed from 77 to 59 tokens/s. At 128K, generation rose from 52 to 80 tokens/s.",
+          "implication": "The same release table shows almost no change in generation on an RTX 5090 at 128K, from 85 to 86 tokens/s. Strata does not identify the exact weight revision or isolate a single change. The figures describe the project’s drafting-enabled runs before v0.2.46.",
+          "refs": [
+            [
+              "Strata v0.2.45",
+              "https://github.com/Niko1221/Strata/releases/tag/v0.2.45"
+            ],
+            [
+              "Meta · Original model",
+              "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"
+            ],
+            [
+              "Meta · Assistant weights",
+              "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-assistant"
+            ]
+          ],
+          "chart": {
+            "label": "Generation at 128K · RTX 5080, IQ2_XS with DFlash-2",
+            "unit": "tok/s",
+            "rows": [
+              [
+                "v0.2.44",
+                52
+              ],
+              [
+                "v0.2.45",
+                80
+              ]
+            ]
+          }
         }
       ]
     },
     {
       "project": "Hugging Face",
+      "trending": {
+        "observedAt": "2026-12-30T09:30:21+08:00",
+        "models": [
+          "TelegramMessenger/TinyASR",
+          "zai-org/GLM-5.4",
+          "FermionResearch/Neutrino-2",
+          "meta-models/Muse-Glimmer-1.5-30B",
+          "Qwen/Qwen4-35B-A3B"
+        ]
+      },
+      "note": "TinyASR moved from second to first since the December 29 snapshot. Neutrino-2 climbed from fifth to third. The same five models hold the top spots. The ranking reflects interest.",
       "articles": [
         {
-          "id": "openevals-4f82975",
-          "sourceDate": "2026-12-30",
-          "status": "Index v0.2 预览 · 数据更新",
-          "title": "Mistral 5 Flash Preview 首次排第三，AutomationBench 单列",
-          "body": "Pi 下 DeepSWE 与 Terminal-Bench 2.1 各占 50%，TB 4.1 子集和 AutomationBench 不计入。max 推理强度下，DeepSeek-V4.1-Flash FP8 API 为 83.70（95% 区间 79.6–87.9），本地 GGUF UD-Q2_K_XL 用 llama.cpp 得 81.65（76.9–86.4），取代 high 的 81.40。Mistral 5 Flash Preview MXFP4 API 得 79.20（73.4–84.5），仅一轮。三行均标记 official。DeepSeek 本地版提交说明写三轮，JSON 记录 DeepSWE 两轮、TB 2.1 三轮，综合计两轮。",
-          "implication": "本地版在两张 H200、每作业四槽的 DeepSWE 单次记录中，111 项已评分任务通过 86 项，平均 52.7 分钟，按每 GPU 小时 5 美元估算每任务 2.725 美元。262K 单请求显存估算 201.3 GB。AutomationBench 另用 high、六槽，完成 195/300（65%，95% 区间 59.4–70.2）。测试条件不同，不宜据此比较单价或认定模型改进。",
+          "id": "minicpm-o-55",
+          "status": "Open weights",
+          "sourceDate": "2026-12-29",
+          "title": "OpenBMB releases MiniCPM-o 5.5 for live video and voice",
+          "body": "You can change a request while the model is still speaking or waiting for a tool to finish. OpenBMB trained a single model to follow live audio and video, reply and use tools. It generates speech first in each time slice, then uses the remaining time to reason or call a tool. Longer reasoning can carry over to the next slice.",
+          "implication": "The API opened on December 23. On December 29, OpenBMB announced the Apache 2.0 release of the 35B model and its quantized versions. Each token uses 3B parameters. The team reports first-try success on 60% of multi-step tool tasks in Full-Duplex-Bench v3. A smooth conversation can still end with an unfinished task.",
           "refs": [
             [
-              "综合榜提交",
+              "Official model card",
+              "https://huggingface.co/openbmb/MiniCPM-o-5_5"
+            ],
+            [
+              "API and weights timeline",
+              "https://github.com/OpenBMB/MiniCPM-o#news"
+            ],
+            [
+              "OpenBMB · task results",
+              "https://openbmb.cn/en/model/minicpm-o-5-5"
+            ],
+            [
+              "GGUF variants",
+              "https://huggingface.co/openbmb/MiniCPM-o-5_5-gguf"
+            ]
+          ]
+        },
+        {
+          "id": "llada-30-live",
+          "status": "Weights updated",
+          "sourceDate": "2026-12-29",
+          "title": "LLaDA3.0-Live learns when to stop talking",
+          "body": "Ant Group’s Inclusion AI published updated Thinker and Talker weights on December 29. Its Chinese and English speech model can hear a correction while speaking and pass it on to a background agent. Supervised training included overlapping voices, pauses and changes of mind. Reinforcement learning then rewarded turn timing and successful handoffs.",
+          "implication": "On Full-Duplex-Bench v1.5, the team reports an average of 600 ms to stop after an interruption begins and 990 ms to reply after it ends. Those clocks start at different moments. The Apache 2.0 checkpoint generates requests for tools. The application must check them and carry them out.",
+          "refs": [
+            [
+              "Model card",
+              "https://huggingface.co/inclusionAI/LLaDA3.0-Live"
+            ],
+            [
+              "December 29 weights",
+              "https://huggingface.co/inclusionAI/LLaDA3.0-Live/commit/5462661b8fc09e890a8bea1895861a461c3b7778"
+            ],
+            [
+              "Training and timing definitions",
+              "https://arxiv.org/html/2612.44721v1"
+            ],
+            [
+              "Inference code",
+              "https://github.com/inclusionAI/LLaDA3.0-Live"
+            ]
+          ]
+        },
+        {
+          "id": "tinyasr-apache",
+          "status": "License change",
+          "sourceDate": "2026-12-29",
+          "title": "Telegram switches TinyASR to Apache 2.0",
+          "body": "On December 29, Telegram replaced the GPL license and removed the app-store exception described in yesterday’s issue. The current Apache 2.0 license covers the speech-recognition code, the quantized models and the full-precision checkpoints.",
+          "implication": "App developers can distribute the current release under Apache 2.0 without relying on the old exception. The update changed the terms and documentation. It brought no new weights or accuracy results.",
+          "refs": [
+            [
+              "Current terms",
+              "https://huggingface.co/TelegramMessenger/TinyASR#license"
+            ],
+            [
+              "License change",
+              "https://huggingface.co/TelegramMessenger/TinyASR/commit/044d057f3a5b9145c0ffd9a4db7f9353ddf376b7"
+            ],
+            [
+              "Exception removed",
+              "https://huggingface.co/TelegramMessenger/TinyASR/commit/06594b0e72393855c00df6f8e8329d85ec27b63c"
+            ],
+            [
+              "File history",
+              "https://huggingface.co/TelegramMessenger/TinyASR/commits/main"
+            ]
+          ]
+        },
+        {
+          "id": "stem-fission",
+          "status": "New to the top 100",
+          "sourceDate": "2026-12-30",
+          "title": "Meta’s Stem Fission learns from songs without separate tracks",
+          "body": "The team trained an encoder on millions of mixed songs, then used its features to help separate vocals, drums, bass and other instruments. The MIT-licensed weights date to December 26. The December 30 update changed the model card. The repository entered the top 100 at No. 38 in today’s snapshot.",
+          "implication": "On the same MUSDB18-HQ recordings, the authors report an average signal-to-distortion ratio of 14.97 dB when scoring tracks separately and 14.48 dB when scoring all four jointly. The joint rule drops a time window whenever any track is silent. That choice changes which passages count.",
+          "refs": [
+            [
+              "Model sizes and license",
+              "https://huggingface.co/facebook/stem-fission"
+            ],
+            [
+              "Initial weights",
+              "https://huggingface.co/facebook/stem-fission/commit/ae009a93ae9a4eeecc05568b55ce9f13056ca335"
+            ],
+            [
+              "Evaluation protocol",
+              "https://arxiv.org/html/2612.27694v1"
+            ],
+            [
+              "Revision history",
+              "https://huggingface.co/facebook/stem-fission/commits/main"
+            ]
+          ]
+        },
+        {
+          "id": "openevals-4f82975",
+          "status": "Benchmark revision",
+          "sourceDate": "2026-12-30",
+          "title": "A grading fix narrows the gap on OpenEvals",
+          "body": "At 09:10 Beijing time, OpenEvals counted a previously excluded DeepSWE attempt. DeepSeek-V4.1-Flash UD-Q2_K_XL on llama.cpp rose from 81.65 to 82.10, behind the FP8 API at 83.70. Both used Pi at maximum reasoning effort. The 95% intervals overlap (77.5–86.7 for local inference, 79.6–87.9 for the API).",
+          "implication": "Two more Terminal-Bench 2.1 runs brought Mistral 5 Flash Preview MXFP4 to 79.80. Its DeepSWE score still rests on one attempt. The index weights those two tests equally and excludes the new AutomationBench preview. The public index omits the exact DeepSeek snapshot, so the current API version cannot identify the tested build.",
+          "refs": [
+            [
+              "Earlier scores",
               "https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard/commit/4f829752e16833b97e9d4a65995f8d3556711c13"
             ],
             [
-              "计分方法",
+              "Grading correction",
+              "https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard/commit/c29974426ca1090d846032ee4c08a3769c3da599"
+            ],
+            [
+              "Revised scores",
+              "https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard/raw/c29974426ca1090d846032ee4c08a3769c3da599/index.json"
+            ],
+            [
+              "Method",
               "https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard/blob/main/methodology.html"
             ],
             [
-              "指数",
-              "https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard/raw/main/index.json"
+              "AutomationBench preview",
+              "https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard/raw/4ae322f332ba979b7ecc9b9b5cdb52cfee2c4113/automationbench.json"
             ],
             [
-              "DeepSWE",
-              "https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard/raw/main/results.json"
+              "DeepSeek API versions",
+              "https://api-docs.deepseek.com/quick_start/pricing"
             ],
             [
-              "AutomationBench",
-              "https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard/blob/main/automationbench.json"
-            ],
-            [
-              "分榜提交",
-              "https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard/commit/e1493a6eebd79f947f88eeef9698031e95afa840"
+              "Mistral preview",
+              "https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview.md"
             ]
           ]
         },
         {
           "id": "pr-52470",
-          "status": "已合并 · 正式发版待核",
+          "status": "Merged in Transformers",
           "sourceDate": "2026-12-29",
-          "title": "Transformers 修复混合尺寸图像批处理",
-          "body": "Ministral 3、Devstral Small 2 和 LightOnOCR-2 的部分配置将 do_pad 写为 null。Pixtral 图像处理器恢复默认填充，显式 False 仍有效。",
-          "implication": "混合尺寸 OCR 或多模态服务可复测批处理与单张输出的一致性。",
+          "title": "Mixed image sizes no longer break Pixtral batches",
+          "body": "Some Ministral 3, Devstral Small 2 and LightOnOCR-2 checkpoints stored a blank value for image padding. Transformers treated it as a request to turn padding off. A batch of differently sized images could then fail even when each image worked on its own.",
+          "implication": "Both Pixtral image processors now restore the default when the setting is null. An explicit false still disables padding. The fix reached the main branch on December 29. A packaged release containing it remains unconfirmed.",
           "refs": [
             [
-              "PR #52470",
+              "Transformers #52470",
               "https://github.com/huggingface/transformers/pull/52470"
+            ],
+            [
+              "Release history",
+              "https://github.com/huggingface/transformers/releases"
+            ],
+            [
+              "Ministral 3 example",
+              "https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512"
+            ],
+            [
+              "Devstral Small 2",
+              "https://huggingface.co/mistralai/Devstral-Small-2-24B-Instruct-2512"
+            ],
+            [
+              "LightOnOCR-2",
+              "https://huggingface.co/lightonai/LightOnOCR-2-1B"
             ]
           ]
         }
@@ -122,28 +403,118 @@
       "project": "InferenceX",
       "articles": [
         {
-          "id": "pr-6068",
-          "status": "已合并 · 入库流程成功",
-          "sourceDate": "2026-12-30",
-          "title": "Wan2.2 修正条纹输出后完成结果补录",
-          "body": "VR200 上 FlashInfer 将非连续张量按连续布局读取，导致单卡和双卡视频出现斜纹。两次发布遗漏运行标识，最终复用运行 52453145136。Wan2.2 BF16、vLLM-Omni、并发 1，每组预热一次再生成 20 段，单卡和双卡场景检查均从 0/20 恢复到 20/20。",
-          "implication": "旧单卡和双卡结果无效。复现应固定修正版镜像 6793dedc，先检查画面，再测延迟。补录沿用原测试，不重复计为新跑分。",
+          "id": "glm-54-mi355x-tokenspeed",
+          "sourceDate": "2026-12-29",
+          "status": "Official results",
+          "title": "How much of GLM-5.4’s throughput was generated text?",
+          "body": "InferenceX reported 17,124 tokens/s per GPU for GLM-5.4 on December 29. In the AgentX test with 48 concurrent requests, each of eight AMD MI355X GPUs processed 17,005 input tokens and generated 119 output tokens per second. TokenSpeed used MXFP8 weights and three draft tokens per step. The run excluded 16 unfinished requests at the time limit.",
+          "implication": "The headline 226 tokens/s per user comes from a single request. It is the reciprocal of a 4.41 ms gap between tokens at the 90th percentile. At 48 requests the gap reached 40.25 ms and the 90th-percentile wait for the first token rose from 0.74 to 10.31 seconds. The busier setup also split the cache across GPUs and used host memory.",
           "refs": [
             [
-              "PR #6068",
+              "December 29 results",
+              "https://inferencex.semianalysis.com/news/2026-12-29-glm-54-mi355x-tokenspeed"
+            ],
+            [
+              "AgentX chart",
+              "https://inferencex.semianalysis.com/infx/inference?g_model=GLM-5.4&g_rundate=2026-12-29&i_seq=agentic-traces&i_prec=fp8&i_xmode=interactivity&i_metric=y_tpPerGpu&i_focus=mi355x_tokenspeed"
+            ],
+            [
+              "Six measurements",
+              "https://inferencex.semianalysis.com/api/v1/benchmarks?model=GLM-5.4&runId=52450143530&exactRun=true"
+            ],
+            [
+              "Original run",
+              "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/52450143530"
+            ],
+            [
+              "Cache settings",
+              "https://github.com/SemiAnalysisAI/InferenceX/pull/6058"
+            ],
+            [
+              "GLM-5.4 weights",
+              "https://huggingface.co/zai-org/GLM-5.4"
+            ]
+          ]
+        },
+        {
+          "id": "pr-6078",
+          "sourceDate": "2026-12-30",
+          "status": "Draft proposal",
+          "title": "vLLM tests a faster way to process prompts on eight B300 GPUs",
+          "body": "In a December 30 AgentX test of GLM-5.4, vLLM replayed CUDA graphs while processing prompts as well as generating tokens. With 16 requests in flight, the 90th-percentile wait for the first token fell from 1.06 to 0.80 seconds. Combined input and output per GPU rose 15.2%, from 11,302 to 13,023 tokens/s. Generated output rose 7.5%, from about 78 to 84 tokens/s.",
+          "chart": {
+            "label": "90th-percentile gap between tokens · 16 requests",
+            "unit": "ms",
+            "rows": [
+              [
+                "Decode only",
+                15.28
+              ],
+              [
+                "Prefill and decode",
+                9.75
+              ]
+            ]
+          },
+          "implication": "Both one-hour runs split the model across eight GPUs, with the same MXFP8 settings, multi-token prediction, host offload and serving image. Two ten-minute repeats measured smaller total gains of 6.8% and 8.6%. At 24 requests, the first-token wait with graphs varied from 3.0 to 4.8 seconds across those repeats. The proposal still needs a full sweep and a long-context accuracy check.",
+          "refs": [
+            [
+              "Proposal and repeats",
+              "https://github.com/SemiAnalysisAI/InferenceX/pull/6078"
+            ],
+            [
+              "Baseline",
+              "https://inferencex.semianalysis.com/api/unofficial-run?runId=52619348164"
+            ],
+            [
+              "Prefill graphs",
+              "https://inferencex.semianalysis.com/api/unofficial-run?runId=52619353202"
+            ],
+            [
+              "Baseline job",
+              "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/52619348164"
+            ],
+            [
+              "Prefill job",
+              "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/52619353202"
+            ],
+            [
+              "GLM-5.4 weights",
+              "https://huggingface.co/zai-org/GLM-5.4"
+            ]
+          ]
+        },
+        {
+          "id": "pr-6068",
+          "sourceDate": "2026-12-30",
+          "status": "Merged · Results recovered",
+          "title": "Striped video invalidated two Wan2.2 measurements",
+          "body": "On December 30 Beijing time, InferenceX recovered the December 29 test of Wan2.2-T2V-A14B on NVIDIA VR200 GPUs. FlashInfer had read a strided tensor as if its values were contiguous. With the corrected vLLM-Omni image, the maintainers reported that all 20 clips in each of the one- and two-GPU runs passed the scene check. None had passed before.",
+          "implication": "Only the four-GPU control produced usable video in both runs. Its median time from submission to download fell from 62.47 to 52.98 seconds, a 15.2% drop. Each setup used BF16 at 1280 × 720, one request at a time, with one warmup before 20 measured clips. The image change prevents attributing the gain to the tensor fix alone. The recovery reused those measurements.",
+          "refs": [
+            [
+              "Recovery",
               "https://github.com/SemiAnalysisAI/InferenceX/pull/6068"
             ],
             [
-              "原修复",
+              "Original correction",
               "https://github.com/SemiAnalysisAI/InferenceX/pull/6059"
             ],
             [
-              "运行",
+              "Earlier run",
+              "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/52395222846"
+            ],
+            [
+              "Corrected run",
               "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/52453145136"
             ],
             [
-              "入库",
+              "Ingest job",
               "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/52580070087"
+            ],
+            [
+              "Wan2.2 model card",
+              "https://huggingface.co/Wan-AI/Wan2.2-T2V-A14B"
             ]
           ]
         }
