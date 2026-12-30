@@ -1,0 +1,153 @@
+{
+  "date": "2026-12-30",
+  "start": "2026-12-29 09:07",
+  "cutoff": "2026-12-30 09:07",
+  "lead": "OpenEvals 新增 AutomationBench 预览榜。DeepSeek-V4.1-Flash 本地 2 位量化版在综合榜位列第二，但与第一名 API 版的 95% 区间重叠，部署前更值得核算显存与单任务成本。",
+  "communities": [
+    {
+      "project": "vLLM",
+      "articles": [
+        {
+          "id": "pr-78783",
+          "status": "已合并 · 正式发版待核",
+          "sourceDate": "2026-12-29",
+          "title": "DFlash 草稿模型可在 SM100 使用非因果 NVFP4 KV",
+          "body": "FlashInfer 改用 TRTLLM-gen 上下文内核读取 NVFP4 块缩放因子，支持全注意力和双侧滑窗。此前该路径直接报不支持。作者在 GB300 上报告回归测试通过。",
+          "implication": "使用 DFlash 与 NVFP4 KV 的部署可复测滑窗边界和 CUDA Graph 回放。此次验证兼容性，没有可比较的吞吐增幅。",
+          "refs": [
+            [
+              "PR #78783",
+              "https://github.com/vllm-project/vllm/pull/78783"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "SGLang",
+      "articles": [
+        {
+          "id": "pr-61541",
+          "status": "已合并 · 正式发版待核",
+          "sourceDate": "2026-12-29",
+          "title": "跨进程确认 KV 与 Mamba 容量后再淘汰缓存",
+          "body": "外部预取前，各注意力并行进程先核对可用容量。确认无法容纳的请求会在淘汰已有缓存前被拒绝，并区分分配失败与后端拒绝。",
+          "implication": "混合模型多卡服务值得复测缓存接近满载时的无效淘汰、预取拒绝率和首 token 延迟。",
+          "refs": [
+            [
+              "PR #61541",
+              "https://github.com/sgl-project/sglang/pull/61541"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "Strata",
+      "articles": [
+        {
+          "id": "strata-0246",
+          "sourceDate": "2026-12-30",
+          "status": "已发布",
+          "title": "v0.2.46 修复 Muse-Glimmer 草稿开关和上下文保存",
+          "body": "引擎与控制端升至 0.1.98。启动 Muse-Glimmer 时忽略旧版残留的 drafting=off 设置，避免用户已开启草稿层却未生效。对话上下文及运行设置也改为直接保存。",
+          "implication": "从 0.2.45 升级且遇到草稿层失效的用户值得更新。重启后核对实际启动参数和上下文设置。",
+          "refs": [
+            [
+              "v0.2.46",
+              "https://github.com/Niko1221/Strata/releases/tag/v0.2.46"
+            ],
+            [
+              "修复提交",
+              "https://github.com/Niko1221/Strata/commit/d0bee5f55108fea0239b38a8bc655b54488614b9"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "Hugging Face",
+      "articles": [
+        {
+          "id": "openevals-4f82975",
+          "sourceDate": "2026-12-30",
+          "status": "Index v0.2 预览 · 数据更新",
+          "title": "Mistral 5 Flash Preview 首次排第三，AutomationBench 单列",
+          "body": "Pi 下 DeepSWE 与 Terminal-Bench 2.1 各占 50%，TB 4.1 子集和 AutomationBench 不计入。max 推理强度下，DeepSeek-V4.1-Flash FP8 API 为 83.70（95% 区间 79.6–87.9），本地 GGUF UD-Q2_K_XL 用 llama.cpp 得 81.65（76.9–86.4），取代 high 的 81.40。Mistral 5 Flash Preview MXFP4 API 得 79.20（73.4–84.5），仅一轮。三行均标记 official。DeepSeek 本地版提交说明写三轮，JSON 记录 DeepSWE 两轮、TB 2.1 三轮，综合计两轮。",
+          "implication": "本地版在两张 H200、每作业四槽的 DeepSWE 单次记录中，111 项已评分任务通过 86 项，平均 52.7 分钟，按每 GPU 小时 5 美元估算每任务 2.725 美元。262K 单请求显存估算 201.3 GB。AutomationBench 另用 high、六槽，完成 195/300（65%，95% 区间 59.4–70.2）。测试条件不同，不宜据此比较单价或认定模型改进。",
+          "refs": [
+            [
+              "综合榜提交",
+              "https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard/commit/4f829752e16833b97e9d4a65995f8d3556711c13"
+            ],
+            [
+              "计分方法",
+              "https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard/blob/main/methodology.html"
+            ],
+            [
+              "指数",
+              "https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard/raw/main/index.json"
+            ],
+            [
+              "DeepSWE",
+              "https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard/raw/main/results.json"
+            ],
+            [
+              "AutomationBench",
+              "https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard/blob/main/automationbench.json"
+            ],
+            [
+              "分榜提交",
+              "https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard/commit/e1493a6eebd79f947f88eeef9698031e95afa840"
+            ]
+          ]
+        },
+        {
+          "id": "pr-52470",
+          "status": "已合并 · 正式发版待核",
+          "sourceDate": "2026-12-29",
+          "title": "Transformers 修复混合尺寸图像批处理",
+          "body": "Ministral 3、Devstral Small 2 和 LightOnOCR-2 的部分配置将 do_pad 写为 null。Pixtral 图像处理器恢复默认填充，显式 False 仍有效。",
+          "implication": "混合尺寸 OCR 或多模态服务可复测批处理与单张输出的一致性。",
+          "refs": [
+            [
+              "PR #52470",
+              "https://github.com/huggingface/transformers/pull/52470"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "InferenceX",
+      "articles": [
+        {
+          "id": "pr-6068",
+          "status": "已合并 · 入库流程成功",
+          "sourceDate": "2026-12-30",
+          "title": "Wan2.2 修正条纹输出后完成结果补录",
+          "body": "VR200 上 FlashInfer 将非连续张量按连续布局读取，导致单卡和双卡视频出现斜纹。两次发布遗漏运行标识，最终复用运行 52453145136。Wan2.2 BF16、vLLM-Omni、并发 1，每组预热一次再生成 20 段，单卡和双卡场景检查均从 0/20 恢复到 20/20。",
+          "implication": "旧单卡和双卡结果无效。复现应固定修正版镜像 6793dedc，先检查画面，再测延迟。补录沿用原测试，不重复计为新跑分。",
+          "refs": [
+            [
+              "PR #6068",
+              "https://github.com/SemiAnalysisAI/InferenceX/pull/6068"
+            ],
+            [
+              "原修复",
+              "https://github.com/SemiAnalysisAI/InferenceX/pull/6059"
+            ],
+            [
+              "运行",
+              "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/52453145136"
+            ],
+            [
+              "入库",
+              "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/52580070087"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
