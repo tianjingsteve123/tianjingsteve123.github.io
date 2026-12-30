@@ -18,10 +18,7 @@ def public_page(page, category, day=None):
     title = unescape(re.search(r'<title>([^<]+)</title>', html)[1])
     title = re.split(r' [·|—] (?:Daily deals|Tianjing Zhang)', title)[0]
     description = unescape(re.search(r'<meta name="description" content="([^"]+)"', html)[1])
-    if category == 'Technology':
-        # The permanent URL identifies a week. The report can be updated midweek.
-        day = date.fromisoformat(re.search(r'data-through="(\d{4}-\d\d-\d\d)"', html)[1])
-    elif not day:
+    if day is None:
         day = date.fromisoformat(re.search(r'<time datetime="(\d{4}-\d\d-\d\d)"', html)[1])
     return day, category, title, description
 
@@ -29,7 +26,7 @@ def public_page(page, category, day=None):
 def entries(site):
     for path in ESSAYS:
         yield (*public_page(site / path / 'index.html', 'Notebook'), HOME + path, ())
-    for path, category in [('deals', 'Deals'), ('weeks', 'Technology')]:
+    for path, category in [('deals', 'Deals'), ('daily', 'Technology')]:
         pages = (site / 'digital-biology' / path).glob('????-??-??/index.html')
         for page in sorted(pages, reverse=True)[:14]:
             day = date.fromisoformat(page.parent.name)

@@ -6,24 +6,24 @@
 <link rel="canonical" href="https://tianjingsteve123.github.io/digital-biology/weeks/2026-12-21/"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website"><meta property="og:locale" content="en_US">
 <meta property="og:title" content="Digital Biology · Technology · December 17–27, 2026"><meta property="og:description" content="An H200 patch cut one RFD4-Proteina sampling time by 21% in a contributor’s test. The switches listed for turning it off don’t match the code. We also checked how often OFold-High picked a passing structure and why a shaker kept moving after its driver logged a stop."><meta property="og:url" content="https://tianjingsteve123.github.io/digital-biology/weeks/2026-12-21/">
-<meta property="og:image" content="https://tianjingsteve123.github.io/assets/demos/digital-biology-course-desktop.png?v=db6145b8d7de"><meta property="og:image:alt" content="Desktop edition of Digital Biology Weekly">
+<meta property="og:image" content="https://tianjingsteve123.github.io/assets/demos/digital-biology-course-desktop.png?v=db6145b8d7de"><meta property="og:image:alt" content="Digital Biology on desktop">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/digital-biology/weekly.css?v=f23e3815dabd">
 <link rel="stylesheet" href="/digital-biology/technology-watch.css?v=11befc7344fa">
-<link rel="stylesheet" href="/digital-biology/briefing.css?v=496c0369d09e">
-<script defer src="/digital-biology/weekly.js?v=acb34b5ab3da"></script>
+<link rel="stylesheet" href="/digital-biology/briefing.css?v=348ea463d9f2">
+<script defer src="/digital-biology/weekly.js?v=1a6863f8cfe1"></script>
 <script defer src="/digital-biology/technology-watch.js?v=3d53e9c3fcb6"></script></head><body id="home" class="page-weekly"><a class="skip" href="#main">Skip to content</a>
 <header class="mast"><div class="shell bar">
 <a class="brand" href="/digital-biology/"><svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true">
 <path d="M4 3c10 1 6 17 16 18M20 3C10 4 14 20 4 21M7 5h10M9 8h6M9 16h6M7 19h10"/></svg>Digital Biology</a><a class="author" href="/" aria-label="TZ — Tianjing Zhang home"><span>Tianjing Zhang</span><b aria-hidden="true">TZ</b></a>
-<nav class="nav" aria-label="Digital Biology"><a href="/digital-biology/#weekly" aria-current="page">Technology</a><a href="/digital-biology/deals/">Deals</a><a href="/digital-biology/workspace/">Workspace</a><a href="/digital-biology/courses/">Courses</a></nav><button type="button" id="find" hidden aria-label="Search this issue" aria-haspopup="dialog">
+<nav class="nav" aria-label="Digital Biology"><a href="/digital-biology/#daily" aria-current="page">Technology</a><a href="/digital-biology/deals/">Deals</a><a href="/digital-biology/workspace/">Workspace</a><a href="/digital-biology/courses/">Courses</a></nav><button type="button" id="find" hidden aria-label="Search this issue" aria-haspopup="dialog">
 <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg></button></div></header>
 <div class="shell">
 <main id="main" tabindex="-1"><div id="weekly">
 <header class="edition">
 <div><span class="date" data-through="2026-12-27">December 17–27, 2026</span><h1>Technology</h1></div>
 <p class="dek">An H200 patch cut one RFD4-Proteina sampling time by 21% in a contributor’s test. The switches listed for turning it off don’t match the code. We also checked how often OFold-High picked a passing structure and why a shaker kept moving after its driver logged a stop.</p></header>
-<nav class="weekly-sections" aria-label="Technology briefing"><a href="#aidd">Reports</a><a href="#technology-evidence">Measurements</a><a href="/digital-biology/#technology-watch">Research watch</a><a href="/digital-biology/deals/context/2026-12-21/">Market context →</a></nav>
+<nav class="weekly-sections" aria-label="Technology briefing"><a href="/digital-biology/#daily">Daily editions</a><a href="#aidd">Reports</a><a href="#technology-evidence">Measurements</a><a href="/digital-biology/#technology-watch">Research watch</a><a href="/digital-biology/deals/context/2026-12-21/">Market context →</a></nav>
 <div class="tracks" id="sources"><section class="track" id="aidd" aria-labelledby="aidd-title">
 <article class="story highlight">
 <header class="cover"><svg class="network" viewBox="0 0 228 200" aria-hidden="true">
@@ -36,6 +36,7 @@
 <circle cx="207" cy="116" r="8"/><circle cx="101" cy="172" r="10"/></g></svg>
 <h2 id="aidd-title">AI drug discovery</h2>
 <h3>A higher mean DockQ, but four fewer structures over the line</h3></header>
+
 <p>On CoFold Arena’s December 25 panel, OFold-High averaged 0.396 and OpenDDE-v2 averaged 0.387. At DockQ ≥ 0.23, the order reversed: 141 of 277 structures for OFold-High and 145 for OpenDDE-v2. The four-case difference hides 76 disagreements. Only OFold-High cleared the threshold on 36 structures; only OpenDDE-v2 cleared it on 40.</p>
 <p class="takeaway">A score of 0.79 and a score of 0.24 both count as one acceptable prediction. Raise the threshold to 0.49 and the counts switch to 124 versus 120. These are top-ranked structure predictions on the same targets, not binding measurements. The training cutoffs differ, and the data do not establish a general winner.</p>
 <div class="refs" role="group" aria-label="References"><a href="https://cofoldarena.ai/" rel="noreferrer">Arena · panel snapshot · Dec 25</a> <a href="https://cofoldarena.ai/methodology.html" rel="noreferrer">Scoring protocol used for the panel · Dec 25</a></div>
@@ -328,7 +329,6 @@
 <p>The final structure track used 20 cryo-EM protein–ligand complexes, versus ten on the live leaderboard. Only five of the live top-ten entries remained in the final top ten. Final eligibility also required valid model reports and Hugging Face usernames and excluded disallowed multiple-account entries. Because the evaluation set and eligible entries changed together, the ranking shift cannot be attributed to test-set expansion alone. The organizer links the unblinded dataset for post-hoc analysis. This is a November 5 result backfilled on December 21, before this issue’s coverage window.</p><div class="refs" role="group" aria-label="References"><a href="https://openadmet.ghost.io/take-me-heme-binding-modes-wrapping-up-the-cyp-inhibition-challenge/" rel="noreferrer">Organizer report · published November 5</a></div></article><article class="story"><h3>Opentrons ties software completion to physical pressure state</h3>
 <div class="byline"><time datetime="2026-12-14">December 14</time> <span>· Opentrons maintainers</span></div>
 <p>Robot-stack v10.2.0 was published December 14 at 18:57 UTC, or December 15 at 02:57 in Shanghai. It reports vacuum pressure from sensor B rather than averaging sensors, gates setup completion on target pressure, publishes engine state from a background task and improves recovery from tip-pickup and residual-vacuum states. The documented Vacuum Module workflow links pressure feedback, background tasks and synchronized gripper movement; spacer placement and removal remain manual. These changes make instrument state and software orchestration more inspectable. The release does not disclose a measured gain in valid biological results per hour or total assay cost. Protocol/API review is possible from the pinned source and documentation; no robot or wet-lab protocol was run for this report. This is an earlier release reviewed on December 22, before this issue’s coverage window.</p><div class="refs" role="group" aria-label="References"><a href="https://github.com/Opentrons/opentrons/releases/tag/v10.2.0" rel="noreferrer">Opentrons · robot stack v10.2.0 release · December 14 UTC</a> <a href="https://docs.opentrons.com/python-api/modules/vacuum/" rel="noreferrer">Opentrons · Vacuum Module API and hardware constraints</a></div></article></section>
-
 <a class="older" href="/digital-biology/weeks/2026-12-14/">Previous week · December 14, 2026</a></div>
 <dialog id="search" aria-labelledby="search-title">
 <form method="dialog"><label id="search-title" for="query">Search this issue</label><button aria-label="Close search">×</button></form>

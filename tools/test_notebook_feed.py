@@ -1,5 +1,6 @@
 """Verify the subscription against the same public pages its readers receive."""
 from email.utils import parsedate_to_datetime
+from html import unescape
 import json
 from pathlib import Path
 import unittest
@@ -31,11 +32,6 @@ class FeedTests(unittest.TestCase):
             dates.append(parsedate_to_datetime(item.findtext('pubDate')))
             path, _, fragment = link[len(HOME):].partition('#')
             self.assertTrue((SITE / path / 'index.html').is_file())
-            if item.findtext('category') == 'Technology':
-                issue = SITE.parent / 'editorial/digital-biology/issues' / (Path(path).name + '.json')
-                through = json.loads(issue.read_text(encoding='utf-8'))['through']
-                self.assertEqual(str(dates[-1].date()), through)
-                self.assertIn('–', item.findtext('title'))
             if fragment:
                 route = DAILIES[item.findtext('category')]
                 self.assertEqual(fragment, route + '/' + str(dates[-1].date()))
@@ -47,6 +43,22 @@ class FeedTests(unittest.TestCase):
                     for group in issue['communities'] for article in group['articles']
                 ])
         self.assertEqual(dates, sorted(dates, reverse=True))
+
+    def test_one_technology_item_per_recent_day(self):
+        daily = SITE / 'digital-biology/daily'
+        pages = sorted(daily.glob('????-??-??/index.html'), reverse=True)[:14]
+        self.assertTrue(pages)
+        items = ET.fromstring(render_feed(SITE)).findall("channel/item[category='Technology']")
+        self.assertEqual([item.findtext('link') for item in items],
+                         [HOME + 'digital-biology/daily/' + page.parent.name + '/' for page in pages])
+        for page, item in zip(pages, items):
+            published = parsedate_to_datetime(item.findtext('pubDate'))
+            self.assertEqual(published.date().isoformat(), page.parent.name)
+            html = page.read_text(encoding='utf-8')
+            title = html.split('<title>', 1)[1].split('</title>', 1)[0]
+            description = html.split('<meta name="description" content="', 1)[1].split('"', 1)[0]
+            self.assertEqual(item.findtext('title'), unescape(title).removesuffix(' · Tianjing Zhang'))
+            self.assertEqual(item.findtext('description'), unescape(description))
 
     def test_one_robotics_item_per_recent_issue(self):
         cs = SITE / 'computer-science'

@@ -276,38 +276,108 @@ class TechnologyWatchTests(unittest.TestCase):
         self.assertEqual(root.find_all("script"), [])
         self.assertEqual(root.find_all("img"), [])
 
-    def test_current_and_archived_issues_render_technical_news_only(self):
-        excluded_story_count = 0
+    def assert_technical_only(self, root):
+        text = root.by_id("main").text
+        for beat in ("pipeline", "investment"):
+            self.assertEqual(root.find_all(id=beat), [])
+            self.assertEqual(root.find_all("a", href="#" + beat), [])
+            for issue in self.issues:
+                rows = list(issue["items"][beat])
+                lead = issue.get("highlights", {}).get(beat)
+                if lead:
+                    rows.append(lead)
+                for row in rows:
+                    self.assertNotIn(row["title"], text)
+                    self.assertNotIn(row["summary"], text)
+
+    def test_archives_keep_complete_technical_issues_and_their_permalinks(self):
+        self.assertTrue(any(issue["items"]["pipeline"] for issue in self.issues))
         for issue in self.issues:
-            for current in (False, True):
-                with self.subTest(week=issue["week"], current=current):
-                    root = Document(weekly.render_issue(issue, current=current)).root
-                    self.assertTrue(root.find_all(id="aidd"))
-                    for row in issue["items"]["aidd"]:
-                        self.assertIn(row["title"], root.text)
-                        self.assertIn(row["summary"], root.text)
-                    for beat in ("pipeline", "investment"):
-                        self.assertEqual(root.find_all(id=beat), [])
-                        self.assertEqual(root.find_all("a", href="#" + beat), [])
-                        for row in issue["items"][beat]:
-                            excluded_story_count += 1
-                            self.assertNotIn(row["title"], root.text)
-                            self.assertNotIn(row["summary"], root.text)
-                        lead = issue.get("highlights", {}).get(beat)
-                        if lead:
-                            self.assertNotIn(lead["title"], root.text)
-                            self.assertNotIn(lead["summary"], root.text)
-                    for metric in issue.get("technical_metrics", []):
-                        figure = root.by_id("tw-metric-" + metric["id"])
-                        self.assertIn(metric["conditions"], figure.text)
-        self.assertGreater(excluded_story_count, 0, "Exercise historical records that still store market news")
+            with self.subTest(week=issue["week"]):
+                root = Document(weekly.render_archive(issue)).root
+                self.assert_technical_only(root)
+                url = f'{weekly.ORIGIN}/digital-biology/weeks/{issue["week"]}/'
+                self.assertTrue(root.find_all("link", rel="canonical", href=url))
+                self.assertTrue(root.find_all("a", href="/digital-biology/#daily"))
+                reports = root.by_id("aidd").text
+                for row in [issue["highlights"]["aidd"], *issue["items"]["aidd"]]:
+                    self.assertIn(row["title"], reports)
+                    self.assertIn(row["summary"], reports)
+                for row in issue.get("prior_background", []):
+                    self.assertIn(row["title"], root.text)
+                for metric in issue.get("technical_metrics", []):
+                    figure = root.by_id("tw-metric-" + metric["id"])
+                    self.assertIn(metric["conditions"], figure.text)
+
+    def test_daily_tabs_merge_overlapping_issues_and_scope_reports_and_charts_to_publication(self):
+        reports = [row for issue in self.issues for row in issue["items"]["aidd"]]
+        metrics = [row for issue in self.issues for row in issue.get("technical_metrics", [])]
+        dates = sorted({row["date"] for row in reports}, reverse=True)
+        # Two early issues repeat the lead summary in their weekly introduction.
+        # Use a distinct introduction so the test permits that lead on its own day.
+        for issue in self.issues:
+            issue["technology_dek"] = "Weekly introduction for " + issue["week"]
+        days = weekly.technology_days(self.issues)
+        self.assertEqual(list(days), dates)
+        pages = [(dates[0], True)] + [(day, False) for day in dates]
+        for selected, current in pages:
+            with self.subTest(selected=selected, current=current):
+                root = Document(weekly.render_daily(days, selected, current=current)).root
+                self.assert_technical_only(root)
+                root.by_id("weekly")
+                daily = root.by_id("daily")
+                tabs = daily.find_all("nav", **{"aria-label": "Daily editions"})[0].find_all("a")
+                self.assertEqual([a.attrs["href"] for a in tabs],
+                                 [f"/digital-biology/daily/{day}/" for day in dates])
+                self.assertEqual([a.find_all("time")[0].attrs["datetime"] for a in tabs], dates)
+                self.assertEqual([a.attrs["href"] for a in tabs if a.attrs.get("aria-current") == "page"],
+                                 [f"/digital-biology/daily/{selected}/"])
+                self.assertTrue(daily.find_all("a", rel="bookmark", href=f"/digital-biology/daily/{selected}/"))
+                self.assertNotIn("Weekly introduction for", root.text)
+
+                expected = [row for row in reports if row["date"] == selected]
+                stories = daily.by_id("aidd")
+                # A dated editorial highlight can appear before the bylined reports.
+                self.assertCountEqual([t.attrs["datetime"] for t in stories.find_all("time")],
+                                      [selected] * len(expected))
+                leads = [issue["highlights"]["aidd"] for issue in self.issues]
+                eligible = [lead for lead in leads if max(ref["date"] for ref in lead["references"]) == selected]
+                expected_stories = eligible[:1] + expected
+                self.assertCountEqual([node.text for node in stories.find_all("h3")],
+                                      [row["title"] for row in expected_stories])
+                for row in expected_stories:
+                    self.assertIn(row["summary"], stories.text)
+                charts = ["tw-metric-" + m["id"] for m in metrics if m.get("source_date") == selected]
+                self.assertCountEqual([f.attrs["id"] for f in daily.find_all("figure")], charts)
+                self.assertEqual(bool(daily.find_all("a", href="#technology-evidence")), bool(charts))
+
+    def test_technology_picker_and_adjacent_links_follow_the_published_dates(self):
+        days = weekly.technology_days(self.issues)
+        dates = list(days)
+        paths = [f"/digital-biology/daily/{day}/" for day in dates]
+        for i, selected in enumerate(dates):
+            with self.subTest(day=selected):
+                root = Document(weekly.render_daily(days, selected)).root
+                picker = root.by_id("technology-edition-date")
+                options = picker.find_all("option")
+                self.assertEqual([o.attrs["value"] for o in options], paths)
+                self.assertEqual([o.attrs["value"] for o in options if "selected" in o.attrs], [paths[i]])
+                self.assertEqual(root.by_id("edition-tabs").find_all("a", href=paths[i])[0].attrs["aria-current"], "page")
+                adjacent = root.find_all("div", **{"class": "edition-adjacent"})[0]
+                self.assertTrue(adjacent.find_all("a", href=weekly.BASE))
+                for relation, index in (("prev", i + 1), ("next", i - 1)):
+                    links = [node.attrs["href"] for node in adjacent.find_all("a", rel=relation)]
+                    self.assertEqual(links, [paths[index]] if 0 <= index < len(paths) else [])
 
     def test_current_watch_keeps_pending_flags_out_of_historical_snapshots(self):
-        current = Document(weekly.render_issue(self.issue, current=True)).root
-        archived = Document(weekly.render_issue(self.issue, current=False)).root
+        days = weekly.technology_days(self.issues)
+        current = Document(weekly.render_daily(days, max(days), current=True)).root
         current.by_id("technology-watch")
-        self.assertEqual(archived.find_all(id="technology-watch"), [])
-        self.assertTrue(archived.find_all("a", href="/digital-biology/#technology-watch"))
+        for page in (weekly.render_archive(self.issue), weekly.render_daily(days, max(days))):
+            archived = Document(page).root
+            self.assertEqual(archived.find_all(id="technology-watch"), [])
+            self.assertTrue(archived.find_all("a", href="/digital-biology/#technology-watch"))
+            self.assertFalse(any("data-tw-object" in node.attrs for node in archived.walk()))
         for track in self.catalog["tracks"]:
             for item in track["items"]:
                 node = current.by_id("tw-object-" + item["id"])
@@ -316,7 +386,6 @@ class TechnologyWatchTests(unittest.TestCase):
                 if item.get("checked_on") is None:
                     self.assertIn("Not yet verified", node.text)
                     self.assertEqual(node.find_all("time"), [])
-                self.assertEqual(archived.find_all(id="tw-object-" + item["id"]), [])
 
     def test_existing_issues_keep_legacy_and_late_check_dates(self):
         weekly.validate(self.source_catalog, self.issues)
@@ -391,7 +460,7 @@ class TechnologyWatchTests(unittest.TestCase):
         metric["checked_on"] = None
         metric["discovered_on"] = None
         weekly.validate(self.source_catalog, [issue])
-        root = Document(weekly.render_issue(issue, current=False)).root
+        root = Document(weekly.render_archive(issue)).root
         figure = root.by_id("tw-metric-" + metric["id"])
         self.assertIn("Published Not recorded", figure.text)
         self.assertIn("Checked Not yet verified", figure.text)

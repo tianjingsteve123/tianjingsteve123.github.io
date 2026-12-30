@@ -54,3 +54,129 @@
   .lead-comparison a span:first-child {grid-column:1/-1}
 }
 @media(max-height:60rem){.highlight {position:static}}
+
+/* Dated editions use ordinary links so every tab works without scripting. */
+#weekly:has(#daily), #daily {scroll-margin-top:8rem}
+.daily-heading, .daily-heading nav, .daily-footer {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap:0 1.4rem;
+}
+.daily-heading {
+  align-items:baseline;
+  border-bottom:1px solid var(--ink);
+  padding-bottom:.8rem;
+  gap:.25rem 1.4rem;
+}
+.daily-heading nav, .daily-footer {font-size:.9rem;font-weight:540}
+.daily-heading nav a, .daily-footer a {
+  display:inline-flex;
+  align-items:center;
+  text-decoration-color:#a6bdb6;
+}
+.daily-heading nav a:hover, .daily-footer a:hover {text-decoration-color:currentColor}
+.daily-footer a {min-height:2.75rem}
+.edition-tools {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:.5rem 1.6rem;
+  padding:.95rem 0;
+}
+.edition-tools .edition-adjacent {margin:0}
+.edition-tools [aria-disabled], .edition-tools:not(:has([rel="next"])) .edition-adjacent a:first-child {display:none}
+.all-dates {color:var(--leaf);font-size:.9rem;display:inline-flex;align-items:center;gap:.45rem;padding:.25rem 0}
+.all-dates::before {content:"";border:.31rem solid transparent;border-left:.5rem solid currentColor;border-right:0}
+.all-dates[aria-expanded="true"]::before {transform:rotate(90deg)}
+.day-nav {
+  display:flex;
+  align-items:center;
+  border-block:1px solid var(--rule);
+  padding-block:.45rem;
+  gap:.25rem;
+}
+.day-tabs {
+  --visible:10;
+  position:relative;
+  display:flex;
+  flex:auto;
+  overflow-x:auto;
+  overscroll-behavior-x:contain;
+  scroll-snap-type:x mandatory;
+  scrollbar-width:thin;
+}
+.day-nav.compact .day-tabs {scrollbar-width:none}
+.day-nav.compact small {display:none}
+.day-nav:not(.compact) .day-tabs {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(min(8.25rem,100%),1fr));
+  gap:.4rem;
+}
+.day-nav:not(.compact) a {border:1px solid var(--rule)}
+.day-tabs small {font:inherit}
+.day-tabs a {
+  flex:0 0 calc(100% / var(--visible));
+  scroll-snap-align:start;
+  text-align:center;
+  text-decoration:none;
+  padding:.55rem 0;
+  border-radius:.4rem;
+  color:var(--ink);
+  font:600 .95rem/1.4 var(--sans);
+  font-variant-numeric:tabular-nums;
+}
+.day-tabs span {
+  display:block;
+  color:var(--sub);
+  font:500 .72rem/1.5 var(--mono);
+  text-transform:uppercase;
+  letter-spacing:.08em;
+}
+.day-nav button {
+  display:grid;
+  place-items:center;
+  flex:0 0 2.75rem;
+  min-height:3.25rem;
+  color:var(--leaf);
+  border-radius:.4rem;
+}
+.day-nav svg {width:1.15rem;stroke:currentColor;stroke-width:1.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.day-nav button:disabled {cursor:default;color:#adbfba}
+.day-nav button:hover:not(:disabled), .day-tabs a:hover {background:#e7f2ec}
+.day-tabs a[aria-current] {background:var(--leaf);color:white}
+.day-tabs a[aria-current] span {color:#d4f9e9}
+.day-tabs a:focus-visible {outline-offset:-3px}
+.day-tabs a[aria-current]:focus-visible {outline-color:white;outline-offset:-5px}
+#daily .network {width:37%;right:0}
+#daily .highlight .byline {margin:1rem 0 .45rem}
+#daily .highlight .byline+p {margin:0}
+#daily .track:not(:has(.more)) {display:block;max-width:44rem;margin-inline:auto}
+#daily .track:not(:has(.more)) .highlight {position:static}
+.daily-footer, .watch-index {border-top:1px solid var(--rule);padding:.4rem 0}
+.watch-index>summary {font-weight:600;color:var(--leaf);padding:.7rem 0}
+.watch-index .technology-watch {margin:0}
+@media(max-width:64rem){.day-tabs {--visible:8}}
+@media(max-width:58rem){.day-tabs {--visible:6}}
+@media(max-width:43rem){
+  .daily-heading nav {width:100%;justify-content:flex-start;gap:0 1rem;font-size:.83rem}
+  .daily-heading nav a {min-height:2rem}
+  .edition-tools {gap:.4rem 1.2rem;padding:.8rem 0 .65rem}
+  .edition-tools .edition-adjacent a {display:inline-flex;align-items:center;min-height:2rem}
+  .day-tabs {--visible:5}
+}
+@media(max-width:34rem){
+  .day-nav {gap:0}
+  .day-nav button {flex-basis:2.15rem}
+  .day-tabs {--visible:4}
+  .day-tabs a {font-size:.86rem}
+}
+@media(max-width:23rem){
+  .day-tabs {--visible:3}
+  .daily-heading nav {gap:0 .65rem;font-size:.79rem}
+  .edition-tools {gap:.35rem .75rem}
+  .edition-tools .edition-adjacent, .all-dates {font-size:.83rem}
+}
+@media(forced-colors:active){.day-tabs a[aria-current] {border:2px solid Highlight}}
+@media print{.day-nav,.daily-heading nav,.daily-footer,.watch-index:not([open]) {display:none}}

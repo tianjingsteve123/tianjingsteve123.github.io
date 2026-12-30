@@ -21,15 +21,19 @@ class AtlasHomepageTests(unittest.TestCase):
             self.assertIn("Tianjing Zhang", name)
 
     def test_technology_opens_the_briefing_and_only_courses_shows_the_gallery(self):
-        issue = weekly.read(max((weekly.DATA / "issues").glob("*.json")))
-        for current in (True, False):
-            page = weekly.render_issue(issue, current)
-            self.assertIn('<h1>Technology</h1>', page)
+        issues = [weekly.read(path) for path in sorted((weekly.DATA / "issues").glob("*.json"))]
+        days = weekly.technology_days(issues)
+        for page, title in (
+            (weekly.render_daily(days, max(days), current=True), "Technology Daily"),
+            (weekly.render_daily(days, min(days)), "Technology Daily"),
+            (weekly.render_archive(issues[-1]), "Technology"),
+        ):
+            self.assertIn(f'<h1>{title}</h1>', page)
             self.assertNotIn('class="course-gallery"', page)
             self.assertNotIn(weekly.gallery_styles(), page)
             self.assertIn('href="/digital-biology/courses/"', page)
             self.assertIn('id="weekly"', page)
-            if issue.get("technical_metrics"):
+            if 'id="technology-evidence"' in page:
                 self.assertLess(page.index('id="aidd"'), page.index('id="technology-evidence"'))
         listing = weekly.courses()
         self.assertIn('href="/digital-biology/course/">Browse all lessons', listing)

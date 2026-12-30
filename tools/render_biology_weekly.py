@@ -1,4 +1,4 @@
-"""Build the public weekly briefing from curated, dated editorial records (stdlib only)."""
+"""Build the daily briefing and retain legacy archives from curated, dated editorial records (stdlib only)."""
 from datetime import date
 from hashlib import sha256
 from html import escape
@@ -11,6 +11,7 @@ import deal_framework
 import deal_essays
 import deal_i18n
 import technology_watch
+from brief_editions import edition_controls
 from illustrated_course import chapter_image, gallery_styles
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -156,7 +157,7 @@ def validate(catalog, issues):
 
 
 def header(section):
-    links = [("weekly", BASE+"#weekly", "Technology"), ("deals", BASE+"deals/", "Deals"),
+    links = [("weekly", BASE+"#daily", "Technology"), ("deals", BASE+"deals/", "Deals"),
              ("workspace", BASE+"workspace/", "Workspace"), ("courses", BASE+"courses/", "Courses")]
     active = ' aria-current="page"'
     nav = "".join(f'<a href="{path}"{active if section == key else ""}>{name}</a>'
@@ -191,6 +192,9 @@ def doc(title, desc, canonical, body, section="weekly"):
     elif section == "weekly":
         css = [*css, "technology-watch.css", "briefing.css"]
         js = [*js, "technology-watch.js"]
+        if canonical == BASE or canonical.startswith(BASE + "daily/"):
+            css.insert(1, "deals.css")
+            js.append("deals-archive.js")
     if section == "deals":
         css = [*css, "deals-language.css"]
         js = [*js, "deals-language.js"]
@@ -201,7 +205,7 @@ def doc(title, desc, canonical, body, section="weekly"):
     footer = '' if section == "weekly" else '<footer class="foot"><a href="/">← Tianjing Zhang</a><a href="#home">Back to top ↑</a></footer>'
     image = ROOT/("site/assets/demos/digital-biology-illustrated-course.png" if section == "courses"
                   else "site/assets/demos/digital-biology-course-desktop.png")
-    image_alt = "The illustrated Digital Biology course: molecular recognition, signaling and research decisions" if section == "courses" else "Desktop edition of Digital Biology Weekly"
+    image_alt = "The illustrated Digital Biology course: molecular recognition, signaling and research decisions" if section == "courses" else "Digital Biology on desktop"
     page = f'''<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#153d36">
@@ -219,10 +223,14 @@ def doc(title, desc, canonical, body, section="weekly"):
     return deal_i18n.decorate(page) if section == "deals" else page
 
 
+def byline(row):
+    return f'<div class="byline">{timetag(row["date"])} <span>· {e(row["publisher"])}</span></div>'
+
+
 def story(row):
     refs = " ".join(link(ref["url"], ref["label"]) for ref in row["references"])
     return f'''<article class="story"><h3>{e(row["title"])}</h3>
-<div class="byline">{timetag(row["date"])} <span>· {e(row["publisher"])}</span></div>
+{byline(row)}
 <p>{e(row["summary"])}</p><div class="refs" role="group" aria-label="References">{refs}</div></article>'''
 
 
@@ -265,23 +273,30 @@ def comparison(lead, metrics):
             + "".join(rows) + '</div>')
 
 
-def column(key, lead, rows, metrics):
+def column(lead, rows, metrics):
+    # A regular report can lead the day when there is no dated editorial highlight.
     refs = []
     for ref in lead["references"]:
-        day = date.fromisoformat(ref["date"])
-        refs.append(link(ref["url"], f'{ref["label"]} · {day.strftime("%b")} {day.day}'))
+        text = ref["label"]
+        if ref.get("date"):
+            day = date.fromisoformat(ref["date"])
+            text += f' · {day.strftime("%b")} {day.day}'
+        refs.append(link(ref["url"], text))
     stories = "\n".join(story(row) for row in rows)
+    more = f'<div class="more">{stories}</div>' if stories else ""
     ratios = comparison(lead, metrics)
-    return f'''<section class="track" id="{key}" aria-labelledby="{key}-title">
+    takeaway = f'<p class="takeaway">{e(lead["takeaway"])}</p>' if lead.get("takeaway") else ""
+    return f'''<section class="track" id="aidd" aria-labelledby="aidd-title">
 <article class="story highlight">
-<header class="cover">{network() if key == "aidd" and not ratios else ""}
-<h2 id="{key}-title">{TRACKS[key]}</h2>
+<header class="cover">{network() if not ratios else ""}
+<h2 id="aidd-title">{TRACKS["aidd"]}</h2>
 <h3>{e(lead["title"])}</h3>{ratios}</header>
+{byline(lead) if lead.get("publisher") else ""}
 <p>{e(lead["summary"])}</p>
-<p class="takeaway">{e(lead["takeaway"])}</p>
+{takeaway}
 <div class="refs" role="group" aria-label="References">{" ".join(refs)}</div>
 </article>
-<div class="more">{stories}</div></section>'''
+{more}</section>'''
 
 
 def course_gallery():
@@ -322,45 +337,118 @@ def course_gallery():
             '<div class="course-trio">' + "\n".join(articles) + '</div></section>')
 
 
-def render_issue(issue, current, previous=None):
+SEARCH_DIALOG = """<dialog id="search" aria-labelledby="search-title">
+<form method="dialog"><label id="search-title" for="query">Search this issue</label><button aria-label="Close search">×</button></form>
+<input type="search" id="query" autocomplete="off" autofocus>
+<p role="status"></p><div class="matches"></div></dialog>"""
+
+
+def technology_days(issues):
+    """Merge overlapping source windows by publication date, never by check date."""
+    days = {}
+    for issue in issues:
+        for row in issue["items"]["aidd"]:
+            day = days.setdefault(row["date"], {"reports": [], "metrics": []})
+            day["reports"].append(row)
+    for issue in sorted(issues, key=lambda item: item["week"], reverse=True):
+        lead = issue["highlights"].get("aidd")
+        if lead:
+            published = max(ref["date"] for ref in lead["references"])
+            if published in days:
+                days[published].setdefault("lead", (issue["week"], lead))
+        # Background, undated observations and standalone historical figures
+        # remain available at their original archive URLs.
+        for metric in issue.get("technical_metrics", []):
+            published = metric.get("source_date")
+            if published in days:
+                days[published]["metrics"].append(metric)
+    if not days:
+        raise ValueError("Technology needs at least one dated report")
+    return dict(sorted(days.items(), reverse=True))
+
+
+def date_tabs(days, selected):
+    controls = edition_controls(selected, list(days), base=BASE + "daily/", latest=BASE, section="technology")
+    links = []
+    for key in days:
+        day = date.fromisoformat(key)
+        active = ' aria-current="page"' if key == selected else ''
+        links.append(f'<a href="{BASE}daily/{key}/"{active} aria-label="{day:%A}, {label(key)}">'
+                     f'<time datetime="{key}"><span>{day:%a}</span>{day:%b} {day.day}<small>, {day.year}</small></time></a>')
+    return f'''<div class="edition-tools">
+{controls}
+<button type="button" hidden class="all-dates" aria-expanded="false" aria-controls="edition-tabs">All published dates ({len(days)})</button>
+</div>
+<nav class="day-nav" id="edition-tabs" aria-label="Daily editions">
+<button type="button" hidden aria-label="Show newer dates"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 4-6 6 6 6"/></svg></button>
+<div class="day-tabs">{"".join(links)}</div>
+<button type="button" hidden aria-label="Show older dates"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 4 6 6-6 6"/></svg></button>
+</nav>'''
+
+
+def render_daily(days, selected, *, current=False):
+    day = days[selected]
+    reports, metrics = day["reports"], day["metrics"]
+    if "lead" in day:
+        week, lead = day["lead"]
+        origin = f' data-lead-issue="{week}"'
+        other = reports
+    else:
+        lead, *other = reports
+        origin = ""
+    permalink = f"{BASE}daily/{selected}/"
+    count = 1 + len(other)
+    evidence = f'<a href="#technology-evidence">{len(metrics)} measurement{"s" if len(metrics) != 1 else ""}</a>' if metrics else ""
+    watch = ""
+    if current:
+        catalog = read(DATA / "technology-watchlist.json")
+        watch = f'''<details class="watch-index"><summary>Research watch</summary>
+{technology_watch.render(catalog)}</details>'''
+    body = f'''<div id="weekly"><div id="daily"{origin}>
+<header class="daily-heading">
+<h1>Technology Daily</h1>
+<nav aria-label="In this edition"><a class="date" href="{permalink}" rel="bookmark">{biology_deals.time_label(selected)}</a><a href="#aidd">{count} report{"s" if count != 1 else ""}</a>{evidence}<a href="{"" if current else BASE}#technology-watch">Research watch</a></nav>
+</header>
+{date_tabs(days, selected)}
+<div class="tracks" id="sources">{column(lead, other, metrics)}</div>
+{technology_watch.render_metrics(metrics)}
+<footer class="daily-footer"><a href="#daily">Back to dates ↑</a></footer>
+</div>{watch}</div>
+{SEARCH_DIALOG}'''
+    return doc(f"Digital Biology · Technology Daily · {label(selected)}", lead["title"],
+               BASE if current else permalink, body)
+
+
+def render_archive(issue, previous=None):
+    """Keep the original multi-day editions accessible at existing permalinks."""
     week = issue["week"]
     first, last = (date.fromisoformat(issue[key]) for key in ("coverage_from", "through"))
     if (first.year, first.month) == (last.year, last.month):
         interval = f"{first.strftime('%B')} {first.day}–{last.day}, {last.year}"
     else:
         interval = f"{label(issue['coverage_from'], first.year != last.year)} – {label(issue['through'])}"
-    title = "Digital Biology · Technology"
-    beats = [key for key in ("aidd",) if issue["items"][key]]
-    columns = "\n".join(column(key, issue["highlights"][key], issue["items"][key], issue.get("technical_metrics", [])) for key in beats)
+    columns = column(issue["highlights"]["aidd"], issue["items"]["aidd"], issue.get("technical_metrics", [])) if issue["items"]["aidd"] else ""
     permalink = BASE+"weeks/"+week+"/"
     older = (f'<a class="older" href="{BASE}weeks/{previous["week"]}/">Previous week · {label(previous["week"])}</a>'
              if previous else "")
-    date_text = (f'<a class="date" href="{permalink}" rel="bookmark" aria-label="Permanent link for {interval}">{interval}</a>'
-                 if current else f'<span class="date" data-through="{issue["through"]}">{interval}</span>')
-    tracker = technology_watch.render(read(DATA / "technology-watchlist.json")) if current else ""
-    metrics = technology_watch.render_metrics(issue.get("technical_metrics", [])) if issue.get("technical_metrics") else ""
+    metrics = technology_watch.render_metrics(issue.get("technical_metrics", []))
     evidence_link = '<a href="#technology-evidence">Measurements</a>' if metrics else ''
     background = ('<section class="technology-background" aria-labelledby="background-title"><h2 id="background-title">Earlier evidence revisited</h2><p class="weekly-market-link">These earlier findings provide context for this week’s reports.</p>' + ''.join(story(row) for row in issue.get("prior_background", [])) + '</section>') if issue.get("prior_background") else ''
     technical_dek = issue.get("technology_dek", issue["highlights"].get("aidd", {}).get("summary", "Technical research and reproducibility updates."))
     archive_context = BASE + "deals/context/" + week + "/"
     context_link = (f'<a href="{archive_context}">Market context →</a>'
-                    if not current and (DATA / "market-context" / (week + ".json")).exists() else "")
+                    if (DATA / "market-context" / (week + ".json")).exists() else "")
     body = f'''<div id="weekly">
 <header class="edition">
-<div>{date_text}<h1>Technology</h1></div>
+<div><span class="date" data-through="{issue["through"]}">{interval}</span><h1>Technology</h1></div>
 <p class="dek">{e(technical_dek)}</p></header>
-<nav class="weekly-sections" aria-label="Technology briefing"><a href="#aidd">Reports</a>{evidence_link}<a href="{'' if current else BASE}#technology-watch">Research watch</a>{context_link}</nav>
+<nav class="weekly-sections" aria-label="Technology briefing"><a href="{BASE}#daily">Daily editions</a><a href="#aidd">Reports</a>{evidence_link}<a href="{BASE}#technology-watch">Research watch</a>{context_link}</nav>
 <div class="tracks" id="sources">{columns}</div>
 {metrics}
 {background}
-{tracker}
 {older}</div>
-<dialog id="search" aria-labelledby="search-title">
-<form method="dialog"><label id="search-title" for="query">Search this issue</label><button aria-label="Close search">×</button></form>
-<input type="search" id="query" autocomplete="off" autofocus>
-<p role="status"></p><div class="matches"></div></dialog>'''
-    return doc(title if current else f'{title} · {interval}',
-               technical_dek, BASE if current else permalink, body)
+{SEARCH_DIALOG}'''
+    return doc(f"Digital Biology · Technology · {interval}", technical_dek, permalink, body)
 
 
 def courses():
@@ -405,12 +493,14 @@ def main():
     deal_essays.publish(essays, SITE, doc, save)
     deal_framework.publish(DATA, SITE, doc, save)
     save(SITE/"courses/index.html", courses())
+    days = technology_days(issues)
+    save(SITE/"index.html", render_daily(days, next(iter(days)), current=True))
+    for day in days:
+        save(SITE/"daily"/day/"index.html", render_daily(days, day))
     for i, issue in enumerate(issues):
         previous = issues[i+1] if i+1 < len(issues) else None
-        if i == 0:
-            save(SITE/"index.html", render_issue(issue, True, previous))
-        save(SITE/"weeks"/issue["week"]/"index.html", render_issue(issue, False, previous))
-    print(f"Built {len(issues)} weekly and {len(daily)} daily edition(s) plus courses.")
+        save(SITE/"weeks"/issue["week"]/"index.html", render_archive(issue, previous))
+    print(f"Built {len(days)} Technology and {len(daily)} Deals daily editions, {len(issues)} archives and courses.")
 
 
 if __name__=="__main__":

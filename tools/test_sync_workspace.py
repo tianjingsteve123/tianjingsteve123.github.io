@@ -86,15 +86,16 @@ class DailyLinks(unittest.TestCase):
                     homepage_ratios=dict(series=["Base", "New"], caption="New & improved",
                                          rows={"fixed": "Fixed", "moving": "Moving"}))
         metrics = [
-            dict(id=key, title=ratio + " throughput", unit="samples/s", max_value=40,
+            dict(id=key, title=ratio + " throughput", unit="samples/s", max_value=40, source_date="2026-12-23",
                  series=[dict(label="Base", value=base), dict(label="New", value=new)],
                  conditions=key, evidence="Reported", url="https://example.org/report")
             for key, ratio, base, new in [("fixed", "2.00×", 10, 20), ("moving", "1.50×", 20, 30)]
         ]
         path = "editorial/digital-biology/issues/2026-12-21.json"
-        issue = dict(highlights={"aidd": lead}, technical_metrics=metrics)
+        older = dict(metrics[0], id="earlier", source_date="2026-12-22")
+        issue = dict(highlights={"aidd": lead}, technical_metrics=[older, *metrics])
         self.write(path, issue)
-        published = ('<a href="/digital-biology/weeks/2026-12-21/" rel="bookmark">Week</a>'
+        published = ('<div data-lead-issue="2026-12-21"></div><a href="/digital-biology/daily/2026-12-23/" rel="bookmark">Day</a>'
                      '<h2 id="aidd-title">AI drug discovery</h2><h3>A 2.00× gain</h3>'
                      '<p>A different workload gave 1.50×.</p>' + render_metrics(metrics))
         self.write("site/digital-biology/index.html", published)

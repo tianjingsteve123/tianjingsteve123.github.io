@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 from urllib.parse import urlsplit
 
+from brief_editions import edition_controls
 from deal_map_data import build_map_data
 from deal_map_view import render_map
 import deal_context
@@ -179,23 +180,13 @@ def edition_navigation(day, editions):
     """Share archive dates across editions without importing another day's cases."""
     dates = sorted({date.fromisoformat(edition["date"]).isoformat()
                     for edition in editions} | {date.fromisoformat(day).isoformat()}, reverse=True)
-    position = dates.index(day)
-    options = "".join(
-        f'<option value="{BASE}{value}/"{" selected" if value == day else ""}>{date.fromisoformat(value):%b %d, %Y}</option>'
-        for value in dates)
+    controls = edition_controls(day, dates, base=BASE, latest=BASE, section="deal")
     links = "".join(
         f'<li><a href="{BASE}{value}/"' + (' aria-current="page"' if value == day else '')
         + f'>{time_label(value)}</a></li>'
         for value in dates)
-    older = (f'<a href="{BASE}{dates[position + 1]}/" rel="prev">← Previous brief</a>'
-             if position + 1 < len(dates) else '<span aria-disabled="true">← Previous brief</span>')
-    newer = (f'<a href="{BASE}{dates[position - 1]}/" rel="next">Next brief →</a>'
-             if position else '<span aria-disabled="true">Next brief →</span>')
     return f'''<nav class="deal-archive" aria-label="Deal editions">
-<div class="edition-picker" data-deal-edition-picker hidden>
-<label for="deal-edition-date">Select a date to open a brief</label>
-<select id="deal-edition-date" name="edition" autocomplete="off">{options}</select></div>
-<div class="edition-adjacent"><a href="{BASE}">Latest brief</a>{older}{newer}</div>
+{controls}
 <details class="edition-dates"><summary>All published dates ({len(dates)})</summary><ul>{links}</ul></details>
 </nav>'''
 

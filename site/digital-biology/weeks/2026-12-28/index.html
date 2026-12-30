@@ -6,24 +6,24 @@
 <link rel="canonical" href="https://tianjingsteve123.github.io/digital-biology/weeks/2026-12-28/"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website"><meta property="og:locale" content="en_US">
 <meta property="og:title" content="Digital Biology · Technology · December 27–30, 2026"><meta property="og:description" content="OpenDDE’s pass rate rose on the A800. On the interfaces both versions finished, the mean score barely moved. A separate H200 timing study shows how much the choice of inputs matters."><meta property="og:url" content="https://tianjingsteve123.github.io/digital-biology/weeks/2026-12-28/">
-<meta property="og:image" content="https://tianjingsteve123.github.io/assets/demos/digital-biology-course-desktop.png?v=db6145b8d7de"><meta property="og:image:alt" content="Desktop edition of Digital Biology Weekly">
+<meta property="og:image" content="https://tianjingsteve123.github.io/assets/demos/digital-biology-course-desktop.png?v=db6145b8d7de"><meta property="og:image:alt" content="Digital Biology on desktop">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/digital-biology/weekly.css?v=f23e3815dabd">
 <link rel="stylesheet" href="/digital-biology/technology-watch.css?v=11befc7344fa">
-<link rel="stylesheet" href="/digital-biology/briefing.css?v=496c0369d09e">
-<script defer src="/digital-biology/weekly.js?v=acb34b5ab3da"></script>
+<link rel="stylesheet" href="/digital-biology/briefing.css?v=348ea463d9f2">
+<script defer src="/digital-biology/weekly.js?v=1a6863f8cfe1"></script>
 <script defer src="/digital-biology/technology-watch.js?v=3d53e9c3fcb6"></script></head><body id="home" class="page-weekly"><a class="skip" href="#main">Skip to content</a>
 <header class="mast"><div class="shell bar">
 <a class="brand" href="/digital-biology/"><svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true">
 <path d="M4 3c10 1 6 17 16 18M20 3C10 4 14 20 4 21M7 5h10M9 8h6M9 16h6M7 19h10"/></svg>Digital Biology</a><a class="author" href="/" aria-label="TZ — Tianjing Zhang home"><span>Tianjing Zhang</span><b aria-hidden="true">TZ</b></a>
-<nav class="nav" aria-label="Digital Biology"><a href="/digital-biology/#weekly" aria-current="page">Technology</a><a href="/digital-biology/deals/">Deals</a><a href="/digital-biology/workspace/">Workspace</a><a href="/digital-biology/courses/">Courses</a></nav><button type="button" id="find" hidden aria-label="Search this issue" aria-haspopup="dialog">
+<nav class="nav" aria-label="Digital Biology"><a href="/digital-biology/#daily" aria-current="page">Technology</a><a href="/digital-biology/deals/">Deals</a><a href="/digital-biology/workspace/">Workspace</a><a href="/digital-biology/courses/">Courses</a></nav><button type="button" id="find" hidden aria-label="Search this issue" aria-haspopup="dialog">
 <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg></button></div></header>
 <div class="shell">
 <main id="main" tabindex="-1"><div id="weekly">
 <header class="edition">
 <div><span class="date" data-through="2026-12-30">December 27–30, 2026</span><h1>Technology</h1></div>
 <p class="dek">OpenDDE’s pass rate rose on the A800. On the interfaces both versions finished, the mean score barely moved. A separate H200 timing study shows how much the choice of inputs matters.</p></header>
-<nav class="weekly-sections" aria-label="Technology briefing"><a href="#aidd">Reports</a><a href="#technology-evidence">Measurements</a><a href="/digital-biology/#technology-watch">Research watch</a><a href="/digital-biology/deals/context/2026-12-28/">Market context →</a></nav>
+<nav class="weekly-sections" aria-label="Technology briefing"><a href="/digital-biology/#daily">Daily editions</a><a href="#aidd">Reports</a><a href="#technology-evidence">Measurements</a><a href="/digital-biology/#technology-watch">Research watch</a><a href="/digital-biology/deals/context/2026-12-28/">Market context →</a></nav>
 <div class="tracks" id="sources"><section class="track" id="aidd" aria-labelledby="aidd-title">
 <article class="story highlight">
 <header class="cover"><svg class="network" viewBox="0 0 228 200" aria-hidden="true">
@@ -36,6 +36,7 @@
 <circle cx="207" cy="116" r="8"/><circle cx="101" cy="172" r="10"/></g></svg>
 <h2 id="aidd-title">AI drug discovery</h2>
 <h3>OpenDDE cut memory failures from 24 to zero. What happened to accuracy?</h3></header>
+
 <p>On an 80 GB A800, Aureka tested two versions of OpenDDE-Kernel on the same 117 antibody–antigen complexes. OpenBench scores an out-of-memory failure as zero. Across 223 interfaces, the share of top-ranked predictions reaching DockQ 0.23 rose from 57.85% to 62.33% with the 1.1.0 release candidates.</p>
 <p class="takeaway">How well did the two versions predict the interfaces they both finished? For the 173 with all 25 outputs on each side, mean top-ranked DockQ slipped from 0.4871 to 0.4752. The 95% bootstrap interval for the change spans zero. The memory gain is clear. To isolate its contribution to the pass rate, we still need the same threshold comparison on those 173 interfaces.</p>
 <div class="refs" role="group" aria-label="References"><a href="https://github.com/aurekaresearch/OpenDDE-Kernel/blob/v1.1.0/docs/PERFORMANCE.md" rel="noreferrer">OpenBench · all interfaces and matched pairs · Dec 29</a> <a href="https://github.com/aurekaresearch/OpenDDE-Kernel/blob/v1.1.0/README.md" rel="noreferrer">Six tasks · memory and time · Dec 29</a></div>
@@ -310,7 +311,6 @@
 <section class="technology-background" aria-labelledby="background-title"><h2 id="background-title">Earlier evidence revisited</h2><p class="weekly-market-link">These earlier findings provide context for this week’s reports.</p><article class="story"><h3>The weight release predates the revised benchmark notes</h3>
 <div class="byline"><time datetime="2026-12-26">December 26</time> <span>· Tencent Hunyuan</span></div>
 <p>Tencent published HyDeNovo-1.0 weights on December 26. The December 28 edit updates the technical report and descriptions of the benchmark inputs. We verified the release metadata, not the downloaded tensors. The two dates do not identify two trained models.</p><div class="refs" role="group" aria-label="References"><a href="https://github.com/Tencent-Hunyuan/Hyra-results/releases/tag/hydenovo-weights" rel="noreferrer">Release inventory and published checksums</a> <a href="https://github.com/Tencent-Hunyuan/Hyra-results/blob/e7d695a19a2a6551d44749d06df7af3f60964caa/AI4Science/hydenovo/MODEL_CARD.md" rel="noreferrer">Versioned model card</a></div></article></section>
-
 <a class="older" href="/digital-biology/weeks/2026-12-21/">Previous week · December 21, 2026</a></div>
 <dialog id="search" aria-labelledby="search-title">
 <form method="dialog"><label id="search-title" for="query">Search this issue</label><button aria-label="Close search">×</button></form>

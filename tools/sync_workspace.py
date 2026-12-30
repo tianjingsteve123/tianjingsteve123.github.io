@@ -102,8 +102,9 @@ def sync_profile(home, bio, cs):
 
 def discovery_chart(root, published, title):
     """Opt in per lead. Compute each ratio against its own published baseline."""
-    edition = re.search(r'href="/digital-biology/weeks/(\d{4}-\d{2}-\d{2})/" rel="bookmark"', published)
-    if not edition:
+    edition = re.search(r'data-lead-issue="(\d{4}-\d{2}-\d{2})"', published)
+    day = re.search(r'href="/digital-biology/daily/(\d{4}-\d{2}-\d{2})/" rel="bookmark"', published)
+    if not edition or not day:
         return ""
     path = root / "editorial/digital-biology/issues" / (edition[1] + ".json")
     if not path.is_file():
@@ -115,7 +116,7 @@ def discovery_chart(root, published, title):
         return ""
 
     # Do not pick up a newer editorial draft before the article is rebuilt.
-    figures = issue.get("technical_metrics", [])
+    figures = [m for m in issue.get("technical_metrics", []) if m.get("source_date") == day[1]]
     if not figures or render_metrics(figures) not in published or escape(lead["summary"]) not in published:
         return ""
     metrics = {item["id"]: item for item in figures}
