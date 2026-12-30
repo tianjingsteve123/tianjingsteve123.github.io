@@ -194,7 +194,7 @@
       index.push({ topic, title, text, key: searchable(title), id:'', href, edition:true });
       // A date still opens the whole issue. Match specific queries to a
       // published report, even when its title isn't the issue headline.
-      if (!/^\/computer-science\/#(?:daily|training)\/\d{4}-\d{2}-\d{2}$/.test(href)) continue;
+      if (!/^\/computer-science\/#(?:daily|training|robotics)\/\d{4}-\d{2}-\d{2}$/.test(href)) continue;
       for (const link of item.getElementsByTagNameNS('http://www.w3.org/2005/Atom', 'link')) {
         const target = link.getAttribute('href') || '';
         const name = link.getAttribute('title') || '';

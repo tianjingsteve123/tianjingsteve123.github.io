@@ -595,6 +595,12 @@
   .feature-links { column-gap: 12px; }
   #digital-biology-workspace .feature-links { column-gap: 8px; font-size: 13px; }
 }
+@media (min-width: 991px) and (max-width: 1199px) {
+  #computer-science-workspace .nav-full { display: none; }
+}
+@media (max-width: 389px), (min-width: 761px) and (max-width: 990px) {
+  #computer-science-workspace .feature-links { justify-content: space-between; column-gap: 4px; font-size: 13px; }
+}
 
 @media screen and (min-width: 530px) and (max-height: 420px) {
   main:has(.workspace-home) .intro {

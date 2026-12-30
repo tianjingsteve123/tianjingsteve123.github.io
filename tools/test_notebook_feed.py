@@ -8,6 +8,7 @@ import xml.etree.ElementTree as ET
 from notebook_feed import ATOM, HOME, render_feed
 
 SITE = Path(__file__).resolve().parents[1] / "site"
+DAILIES = {'Inference Daily': 'daily', 'Training Daily': 'training', 'Robotics Daily': 'robotics'}
 
 
 class FeedTests(unittest.TestCase):
@@ -16,7 +17,7 @@ class FeedTests(unittest.TestCase):
         self.assertEqual((SITE / 'feed.xml').read_text(encoding='utf-8'), body)
         items = ET.fromstring(body).findall("channel/item")
         self.assertEqual({item.findtext('category') for item in items},
-                         {'Notebook', 'Deals', 'Technology', 'Inference Daily', 'Training Daily'})
+                         {'Notebook', 'Deals', 'Technology', *DAILIES})
         seen = set()
         dates = []
         for item in items:
@@ -36,7 +37,7 @@ class FeedTests(unittest.TestCase):
                 self.assertEqual(str(dates[-1].date()), through)
                 self.assertIn('–', item.findtext('title'))
             if fragment:
-                route = {'Inference Daily': 'daily', 'Training Daily': 'training'}[item.findtext('category')]
+                route = DAILIES[item.findtext('category')]
                 self.assertEqual(fragment, route + '/' + str(dates[-1].date()))
                 self.assertTrue((SITE / path / (fragment + '.json')).is_file())
                 issue = json.loads((SITE / path / (fragment + '.json')).read_text())
@@ -46,3 +47,14 @@ class FeedTests(unittest.TestCase):
                     for group in issue['communities'] for article in group['articles']
                 ])
         self.assertEqual(dates, sorted(dates, reverse=True))
+
+    def test_one_robotics_item_per_recent_issue(self):
+        cs = SITE / 'computer-science'
+        stamps = json.loads((cs / 'robotics-issues.json').read_text())[:14]
+        items = ET.fromstring(render_feed(SITE)).findall("channel/item[category='Robotics Daily']")
+        self.assertEqual([item.findtext('link') for item in items],
+                         [HOME + 'computer-science/#robotics/' + stamp for stamp in stamps])
+        for stamp, item in zip(stamps, items):
+            issue = json.loads((cs / 'robotics' / (stamp + '.json')).read_text())
+            self.assertEqual(item.findtext('title'), issue['communities'][0]['articles'][0]['title'])
+            self.assertEqual(item.findtext('description'), issue['lead'])

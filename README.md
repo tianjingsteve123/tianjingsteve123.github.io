@@ -62,6 +62,16 @@ These offline checks include the cardiac download and its four bundled tests, th
 
 ## Computer Science workspace
 
+### Robot RL and Robotics Daily
+
+[Robot RL](https://tianjingsteve123.github.io/computer-science/#robot-rl) and its [Chinese edition](https://tianjingsteve123.github.io/computer-science/#robot-rl/zh) share six experiments in `site/computer-science/robot-lessons.js`. Keep the identifiers stable. The course moves from ACT and SmolVLA to π0.5 adapters, MuJoCo PPO, supervised hardware trials with HIL-SERL, and direct VLA post-training. The two-grasp calculator illustrates a finite teaching problem. GPU memory examples specify their implementation and hardware. Lab automation is an optional set of observation exercises and external demo links. Check asset licenses before reusing media. Keep the three Robot RL asset fingerprints and the app script fingerprint current in the workspace HTML.
+
+[Robotics Daily](https://tianjingsteve123.github.io/computer-science/#robotics) is a separate English publication. At 11:30 in Shanghai, compare the latest published cutoff to the current review time. Allow a 48-hour overlap for late changes. Check primary sources for dates, versions, code, benchmarks and release status. Publish once on days with substantive developments, retaining old permalinks. Omit quiet days, minor churn and repeat coverage.
+
+- Cover robot fine-tuning and reinforcement learning first. Follow LeRobot, OpenPI, GR00T, MuJoCo Playground, SO-101 and RLinf. Distinguish rollout evidence from open-loop scores, and upstream memory reports from new measurements. Include at most one short lab automation item when useful.
+- Put the English issue at `site/computer-science/robotics/YYYY-MM-DD.json` and prepend the day once to `robotics-issues.json`. Use `date`, `cutoff` (Shanghai, YYYY-MM-DD HH:MM), `lead` and `communities`. From the second edition, record the previous cutoff in `start`. The supported project names are `Fine-tuning`, `Robot RL` and `Lab automation`. Omit empty sections. Give each article a stable unique slug in `id`, plus `title`, `status`, `body`, `implication`, and labeled HTTPS links in `refs`. Include the original `sourceDate` for dated developments.
+- Follow the Pages checks above in a build copy. Verify dated and story links, desktop and mobile layouts, site search, and one Robotics Daily RSS item per issue with related story links. Keep the homepage computing lead on Inference Daily.
+
 ### Training Daily
 
 [Training Daily](https://tianjingsteve123.github.io/computer-science/#training) has its own schedule, issue index, dated links and RSS category. The homepage computing headline continues to use Inference Daily.

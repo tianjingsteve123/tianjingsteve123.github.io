@@ -328,6 +328,8 @@ const firstDeveloperIssue = '2026-12-17';
 const briefs = {
   daily: {title:'Inference Daily', label:'Model serving', index:'issues.json',
     projects:['vLLM','SGLang','Strata','Hugging Face','InferenceX']},
+  robotics: {title:'Robotics Daily', label:'Robot learning', index:'robotics-issues.json',
+    projects:['Fine-tuning','Robot RL','Lab automation']},
   training: {title:'Training Daily', label:'Distributed training & RL', index:'training-issues.json',
     projects:['Ray','PyTorch','Megatron Core','verl']}
 };
@@ -364,7 +366,7 @@ function developerBrief(issue,feed) {
     const group=issue.communities.find(g=>projectKey(g.project)===project);
     return Array.isArray(group?.articles) ? [{project,note:group.note,trending:group.trending,articles:group.articles}] : [];
   });
-  if(!groups.length || (feed==='training' && groups.length!==issue.communities.length)) throw new Error('Unsupported brief');
+  if(!groups.length || (feed!=='daily' && groups.length!==issue.communities.length)) throw new Error('Unsupported brief');
   const mixed=feed==='daily' && (issue.communities.length!==groups.length || issue.events || issue.lessonArticles);
   const meta=mixed ? issue.communityBrief : issue;
   return {date:issue.date,lead:meta?.lead || '',cutoff:meta?.cutoff,communities:groups};
@@ -512,7 +514,8 @@ async function renderIssue(feed,day,story,ticket) {
   const spec=briefs[feed], report=$('report'), select=$('issueDate');
   const changed=$('daily').dataset.feed!==feed;
   $('daily').dataset.feed=feed;
-  $('daily').querySelector('.course-link').hidden=feed==='training';
+  $('daily').querySelector('.course-link').hidden=feed!=='daily';
+  $('rr-daily-links').hidden=feed!=='robotics';
   $('dailyLabel').textContent=spec.label;
   $('issueTitle').textContent=spec.title;
   if(changed){
@@ -526,7 +529,7 @@ async function renderIssue(feed,day,story,ticket) {
     if(ticket!==routeNumber) return;
     if(select.disabled || select.dataset.legacy || (day && day<firstDeveloperIssue)){
       select.dataset.legacy=day && day<firstDeveloperIssue ? day : '';
-      select.innerHTML=dates.filter(d=>feed==='training'||d>=firstDeveloperIssue||d===day)
+      select.innerHTML=dates.filter(d=>feed!=='daily'||d>=firstDeveloperIssue||d===day)
         .map(d=>`<option value="${d}">${dateLabel(d)}</option>`).join('');
       select.disabled=false;
     }
@@ -880,14 +883,14 @@ function startPage(){
   $('content').focus({preventScroll:true});
   window.scrollTo(0,0);
 }
-const pages={daily:briefs.daily.title,training:briefs.training.title,course:'SGLang',vllm:'vLLM & Ray',notes:'Computer Systems',lab:'Labs'};
+const pages={daily:briefs.daily.title,training:briefs.training.title,robotics:briefs.robotics.title,'robot-rl':'Robot RL',course:'SGLang',vllm:'vLLM & Ray',notes:'Computer Systems',lab:'Labs'};
 function route(){
   stopWorkflow();
   stopWorkflow=()=>{};
   const ticket=++routeNumber;
   let [page,id='',story]=location.hash.slice(1).split('/');
   if(!Object.hasOwn(pages,page)) page='daily';
-  const panel=page==='training'?'daily':page;
+  const panel=Object.hasOwn(briefs,page)?'daily':page;
   for(const section of document.querySelectorAll('#content > section')) section.hidden=section.id!==panel;
   document.querySelectorAll('.top nav a').forEach(a=>{
     if(a.hash==='#'+page) a.setAttribute('aria-current','page');
@@ -904,6 +907,7 @@ function route(){
       if(ticket===routeNumber) $('report').setAttribute('aria-busy','false');
     });
   }
+  if(page==='robot-rl') title=robotRL.render($(page),id,story);
   if(page==='vllm'||page==='course'){
     if(unit&&paths[unit.group].page===page){
       renderUnit($(page),unit);
@@ -960,11 +964,13 @@ function route(){
 const dialog=$('search'),query=$('query');
 const catalog=[];
 const reportIndex=new Map();
+entry('Daily briefs','Robotics Daily','#robotics','robotics SO-101 robot RL SFT fine-tuning lab automation 机器人日报 微调 强化学习 实验室自动化');
 entry('Daily briefs','Training Daily','#training','distributed training reinforcement learning Ray PyTorch Megatron Core verl 分布式训练 强化学习');
 entry('Daily briefs','Inference Daily','#daily','vLLM SGLang Strata Hugging Face InferenceX 推理');
 function entry(label,title,url,terms=''){
   catalog.push({label,title,url,text:[title,label,terms].join(' ').toLowerCase()});
 }
+robotRL.index(entry);
 entry('Course · 中文','Computer Systems · 计算机体系课程','systems/','computer architecture 计算机体系结构 操作系统 分布式系统 CSAPP CPU GPU CUDA inference 推理');
 entry('Systems tutorial','Why one token takes 128 KiB of KV cache','kv-cache/','128 KiB 4096 32768 32K 24 GiB 48 requests KV heads head dimension GQA BF16 FP8 query key value attention QKV bandwidth');
 entry('Labs','KV cache calculator','#lab/kv','prefill memory transfer');

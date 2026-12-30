@@ -21,6 +21,7 @@ TRAINING_PROJECTS = {
     "Megatron Core": ("nvidia/megatron-lm", None),
     "verl": ("verl-project/verl", "verl.readthedocs.io"),
 }
+ROBOTICS_PROJECTS = {"Fine-tuning", "Robot RL", "Lab automation"}
 # The latest model may be available by API before its weights reach the Hub.
 MODEL_PUBLISHERS = {
     "MiniMax": ("minimax.io",),
@@ -93,8 +94,8 @@ def trending_snapshot(snapshot):
             and len(set(models)) == len(models), "Keep at least five distinct owner/model IDs in public rank order")
 
 
-def community_issue(data, *, training=False):
-    projects = TRAINING_PROJECTS if training else PROJECTS
+def community_issue(data, *, training=False, robotics=False):
+    projects = ROBOTICS_PROJECTS if robotics else TRAINING_PROJECTS if training else PROJECTS
     unexpected = set(data) - {"date", "start", "cutoff", "lead", "communities"}
     require(not unexpected, f"Unexpected fields in developer brief: {sorted(unexpected)}")
     groups = data.get("communities")
@@ -114,19 +115,24 @@ def community_issue(data, *, training=False):
             fields(group, "note", project)
         articles = group.get("articles")
         require(isinstance(articles, list), f"{project}.articles must be an array")
-        if training:
-            require(articles, f"Omit {project} until there is a verified training story")
+        if training or robotics:
+            require(articles, f"Omit {project} until there is a verified story")
         families = set()
         for i, item in enumerate(articles):
             where = f"{project}.articles[{i}]"
             fields(item, "id status title body implication", where)
-            if "sourceDate" in item or data["date"] >= "2026-12-19":
+            if "sourceDate" in item or (not robotics and data["date"] >= "2026-12-19"):
                 fields(item, "sourceDate", where)
                 require(day(item["sourceDate"]) <= data["date"], f"{where} has a future source date")
             slug = item["id"]
             require(SLUG.fullmatch(slug) and slug not in ids, f"{where} has invalid or repeated ID {slug!r}")
             ids.add(slug)
-            references(item, where, project, projects)
+            if robotics:
+                # Robotics categories cover multiple projects and publishers.
+                references(item, where)
+                require(item["refs"], f"{where} needs a source")
+            else:
+                references(item, where, project, projects)
             if "rankValues" in item:
                 values = item["rankValues"]
                 require(project == "PyTorch" and isinstance(values, list) and len(values) == 4
@@ -169,9 +175,10 @@ def legacy_issue(data):
         references(lesson, "lesson")
 
 
-def check(root=ROOT, *, training=False):
-    path = root / ("training-issues.json" if training else "issues.json")
-    folder = root / ("training" if training else "daily")
+def check(root=ROOT, *, training=False, robotics=False):
+    route = "robotics" if robotics else "training" if training else "daily"
+    path = root / ("issues.json" if route == "daily" else f"{route}-issues.json")
+    folder = root / route
     try:
         dates = json.loads(path.read_text(encoding="utf-8"))
         require(isinstance(dates, list) and dates, "Expected a nonempty date array")
@@ -188,10 +195,10 @@ def check(root=ROOT, *, training=False):
             if data.get("start"):
                 require(datetime.strptime(data["start"], "%Y-%m-%d %H:%M") < cutoff,
                         "Start must precede cutoff")
-            if not training and stamp < "2026-12-17":
+            if route == "daily" and stamp < "2026-12-17":
                 legacy_issue(data)
             else:
-                community_issue(data, training=training)
+                community_issue(data, training=training, robotics=robotics)
         return len(dates)
     except (OSError, ValueError, OverflowError) as error:
         raise ValueError(f"{path}: {error}") from error
@@ -199,6 +206,7 @@ def check(root=ROOT, *, training=False):
 
 if __name__ == "__main__":
     try:
-        print(f"Checked {check()} inference/archive issues and {check(training=True)} Training Daily issues.")
+        print(f"Checked {check()} inference/archive issues, {check(training=True)} Training Daily issues "
+              f"and {check(robotics=True)} Robotics Daily issues.")
     except ValueError as error:
         sys.exit(str(error))

@@ -6,14 +6,14 @@
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#fcfcfa">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
-  <title>Computer Science · Inference Daily &amp; Training Daily | Tianjing Zhang</title>
+  <title>Computer Science · Inference, Training, Robotics Daily &amp; Robot RL | Tianjing Zhang</title>
   <meta name="author" content="Tianjing Zhang">
   <link rel="alternate" type="application/rss+xml" title="Tianjing Zhang · Notes and briefings" href="/feed.xml">
   <meta name="referrer" content="no-referrer">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Computer Science · Inference Daily &amp; Training Daily | Tianjing Zhang">
+  <meta property="og:title" content="Computer Science · Inference, Training, Robotics Daily &amp; Robot RL | Tianjing Zhang">
   <meta property="og:url" content="https://tianjingsteve123.github.io/computer-science/">
-  <meta property="og:description" content="Read Inference Daily and Training Daily. Follow distributed training and reinforcement learning in Ray, PyTorch, Megatron Core and verl.">
+  <meta property="og:description" content="Read Inference Daily, Training Daily and Robotics Daily. Study reinforcement learning and robot fine-tuning with the SO-101 in Robot RL.">
   <meta property="og:image" content="https://tianjingsteve123.github.io/computer-science/share.png?v=8f318ff4207b">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://tianjingsteve123.github.io/computer-science/share.png?v=8f318ff4207b">
   <meta name="twitter:image:alt" content="Tianjing Zhang’s KV cache lab compares memory per request for MHA, GQA and MQA at 8,192 tokens.">
-  <meta name="description" content="Inference Daily tracks vLLM, SGLang, Strata, Hugging Face and InferenceX. Training Daily covers distributed training and reinforcement learning in Ray, PyTorch, Megatron Core and verl.">
+  <meta name="description" content="Inference Daily tracks vLLM, SGLang, Strata, Hugging Face and InferenceX. Training Daily covers distributed training and reinforcement learning in Ray, PyTorch, Megatron Core and verl. Follow Robotics Daily and explore Robot RL with an SO-101.">
   <link rel="canonical" href="https://tianjingsteve123.github.io/computer-science/">
   <link rel="icon" href="../favicon.svg?v=0617cb65e856">
   <link rel="stylesheet" href="style.css?v=42abb25b1b21">
@@ -43,7 +43,10 @@
   <script defer src="b300-matrix.js?v=265972dc87e6"></script>
   <script defer src="b300-pipeline.js?v=b68c94edbcee"></script>
   <script defer src="b300.js?v=3d532113a78b"></script>
-  <script defer src="app.js?v=76435ec587ce"></script>
+  <link rel="stylesheet" href="robot-rl.css?v=b75c20516b56">
+  <script defer src="robot-lessons.js?v=18f93259f2ad"></script>
+  <script defer src="robot-rl.js?v=3f9e9875261a"></script>
+  <script defer src="app.js?v=41c9bd3a6273"></script>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -54,6 +57,8 @@
       <nav aria-label="Computer Science">
         <a href="#daily" aria-label="Inference Daily">Inference<span>&nbsp;Daily</span></a>
         <a href="#training" aria-label="Training Daily">Training<span>&nbsp;Daily</span></a>
+        <a href="#robotics" aria-label="Robotics Daily">Robotics<span>&nbsp;Daily</span></a>
+        <a href="#robot-rl">Robot RL</a>
         <a href="#vllm">vLLM</a><a href="#course">SGLang</a><a href="#notes" aria-label="Computer Systems"><span>Computer&nbsp;</span>Systems</a><a href="#lab">Labs</a>
       </nav>
       <button type="button" id="find" hidden aria-label="Search Computer Science" aria-haspopup="dialog">
@@ -85,8 +90,13 @@
         <div><div class="kicker" id="dailyLabel">Model serving</div><h1 id="issueTitle">Inference Daily</h1></div>
         <label class="archive"><span class="visually-hidden">Issue date</span><select id="issueDate" disabled><option>Loading…</option></select></label>
       </div>
+      <nav id="rr-daily-links" hidden aria-label="Related reading">
+        <a href="#robot-rl">Robot RL course →</a><a href="#robot-rl/zh" lang="zh-CN">中文课程 →</a>
+        <a href="#robot-rl/lab-automation">Lab automation →</a><a href="/feed.xml">RSS ↗</a>
+      </nav>
       <div id="report" aria-busy="true"></div>
     </section>
+    <section id="robot-rl" hidden></section>
     <section id="vllm" hidden></section>
     <section id="course" hidden></section>
     <section id="notes" hidden>

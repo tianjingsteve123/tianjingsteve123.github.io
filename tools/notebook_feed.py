@@ -36,7 +36,8 @@ def entries(site):
             yield (*public_page(page, category, day), HOME + page.parent.relative_to(site).as_posix() + '/', ())
     cs = site / 'computer-science'
     for category, index, route in [('Inference Daily', 'issues.json', 'daily'),
-                                   ('Training Daily', 'training-issues.json', 'training')]:
+                                   ('Training Daily', 'training-issues.json', 'training'),
+                                   ('Robotics Daily', 'robotics-issues.json', 'robotics')]:
         for stamp in json.loads((cs / index).read_text())[:14]:
             day = date.fromisoformat(stamp)
             issue = json.loads((cs / f'{route}/{day}.json').read_text())

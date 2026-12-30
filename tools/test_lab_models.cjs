@@ -148,3 +148,44 @@ test('context note matches the KV lab and the exact marginal size of a dense pai
   }
   assert.equal(context(4096).extra, 2*MiB + 256);
 });
+
+const robot = vm.runInNewContext(
+  read('computer-science/robot-lessons.js') + '\n' + read('computer-science/robot-rl.js') +
+  '\n({graspModel, lessons:robotLessons, index:robotRL.index})', Object.create(null),
+  {contextCodeGeneration:{strings:false,wasm:false}}
+);
+
+test('Robot RL compares returns and moves probability toward the better grasp', () => {
+  const base=robot.graspModel(.9,true,0);
+  assert.equal(base.a,.4);
+  assert.ok(Math.abs(base.b-.9801)<1e-12);
+  assert.equal(base.p,.5);
+  assert.equal(robot.graspModel(.5,true,0).b,.1625);
+  for(let i=0;i<=100;i++) for(const lift of [0,.4]) {
+    const gamma=i/100;
+    const sum=rewards=>rewards.reduceRight((g,r)=>r+gamma*g,0);
+    const a=sum([lift,0,0,0,0]), b=sum([0,0,lift,0,1]);
+    const r=robot.graspModel(gamma,lift>0,10);
+    assert.ok(Math.abs(a-r.a)<1e-12 && Math.abs(b-r.b)<1e-12);
+    assert.equal(Math.sign(r.p-.5),Math.sign(b-a));
+    assert.ok(r.p>=0 && r.p<=1);
+  }
+});
+
+test('Robot RL lesson links are discoverable in both languages', () => {
+  const urls=new Set();
+  robot.index((label,title,url)=>urls.add(url));
+  for(const prefix of ['#robot-rl','#robot-rl/zh']){
+    assert.ok(urls.has(prefix));
+    for(const lesson of robot.lessons) {
+      assert.ok(urls.has(prefix+'/'+lesson.id));
+      assert.ok(lesson.refs.length && lesson.refs.every(([,url])=>url.startsWith('https://')));
+      const t=lesson[prefix.endsWith('zh')?'zh':'en'];
+      assert.ok(t.title && t.intro && t.sections.length && t.lab);
+    }
+  }
+  assert.ok(urls.has('#robot-rl/lab-automation') && urls.has('#robot-rl/zh/lab-automation'));
+  assert.equal(urls.size,2*(2+robot.lessons.length));
+  assert.match(read('computer-science/index.html'),/href="#robot-rl"/);
+  assert.match(read('index.html'),/href="\/computer-science\/#robot-rl"/);
+});
