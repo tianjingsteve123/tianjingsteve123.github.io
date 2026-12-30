@@ -702,7 +702,20 @@
         "royalties": "Not applicable to the equity financing; the earlier license is separate.",
         "financing": "$285M Series A announced, co-led by RA Capital Management and Forbion. Receipt timing, valuation and ownership percentages not disclosed.",
         "rights": "No new product-rights grant in this financing. The separate September 2026 license covers AB-6725 outside Greater China."
-      }
+      },
+      "inline_sources": {
+        "terms": [
+          0
+        ]
+      },
+      "notes": [
+        {
+          "text": "AB-6725 is described as a long-acting bispecific antibody. Detailed architecture is not disclosed.",
+          "references": [
+            0
+          ]
+        }
+      ]
     },
     {
       "id": "lifearc-jcr",
@@ -1078,6 +1091,19 @@
           "entity": "Perceptive Advisors",
           "role": "Participated in the US$157 million Series C led by Apandion",
           "reference_index": 0
+        }
+      ],
+      "inline_sources": {
+        "terms": [
+          0
+        ]
+      },
+      "notes": [
+        {
+          "text": "EMMI combines proprietary experimental hardware, chemical data and AI with internal, partnered and platform-licensing uses.",
+          "references": [
+            0
+          ]
         }
       ]
     }

@@ -76,6 +76,28 @@
           "Keratinocyte study · IL-17 signaling, full text (XML)",
           "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11988555/fullTextXML"
         ]
+      ],
+      "inline_sources": {
+        "terms": [
+          0,
+          2
+        ],
+        "rationale": [
+          0,
+          1
+        ],
+        "competition": [
+          1,
+          4
+        ]
+      },
+      "notes": [
+        {
+          "text": "SCT650C is a humanized monoclonal antibody. The filing identifies a granted Chinese patent and related know-how but gives no patent expiry date.",
+          "references": [
+            0
+          ]
+        }
       ]
     },
     {

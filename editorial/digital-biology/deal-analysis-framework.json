@@ -14,7 +14,7 @@
       "gate": "A target combination is not a transferable product. An acquisition can include a team, several programs and a platform; a regional license can leave much of the commercial opportunity outside the deal.",
       "fields": [
         "terms",
-        "anatomy",
+        "notes",
         "references"
       ]
     },
@@ -49,7 +49,7 @@
       "analysis": "Trace target engagement, cellular function, tissue exposure, dose and safety, then clinical outcomes. Keep a prediction, a binding assay, a patient-derived sample, an animal result and a patient outcome separate. Name the tested product: two monoclonal antibodies given together do not automatically validate a proposed bispecific. Cross-trial comparisons must account for differences in indication, treatment line, population, comparator, endpoint and follow-up; they cannot establish comparative superiority on their own.",
       "gate": "For a multispecific, ask what putting the functions in one molecule adds over a single agent or a combination. Consider spatial co-localization, receptor geometry, valency, conditional activation and exposure. Engineering differences matter only when linked to an observable advantage. PFS and overall survival answer different questions; refresh both when dated results change.",
       "fields": [
-        "anatomy",
+        "notes",
         "risk",
         "course_lens.evidence_gate"
       ]
@@ -62,7 +62,7 @@
       "gate": "Neither few patent families nor a new target pair establishes freedom to operate, enforceable exclusivity, clinical success or commercial demand. Expression atlases and pathway annotations generate hypotheses; they do not prove that two targets can be safely modulated together.",
       "fields": [
         "competition",
-        "anatomy",
+        "notes",
         "risk",
         "references"
       ]
@@ -75,7 +75,7 @@
       "gate": "Separate tool relevance from documented adoption. Protein design may help an early antibody problem; it may contribute little to the immediate question in a late clinical trial or a small-molecule transaction. No simulation, experiment or company tool use is implied by this analysis.",
       "fields": [
         "risk",
-        "tools",
+        "evidence_review",
         "course_lens"
       ]
     },

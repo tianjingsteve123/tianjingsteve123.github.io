@@ -101,6 +101,46 @@
           "European Patent Office · Innovent application EP4349861A1",
           "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20240410/patents/EP4349861NWA1/document.html"
         ]
+      ],
+      "inline_sources": {
+        "terms": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "competition": [
+          4,
+          5,
+          9
+        ],
+        "risk": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "watch": [
+          6,
+          7,
+          8
+        ]
+      },
+      "notes": [
+        {
+          "text": "Ollin describes a compact fusion protein called a minibody.",
+          "references": [
+            4
+          ]
+        },
+        {
+          "text": "MsAb-PatKG lists 434 publications in 20 families for ANGPT2 and VEGFA through June 1, 2026. Innovent’s European application EP4349861A1 names neither OLN324 nor IBI324. Current ownership, coverage and freedom to operate remain unverified.",
+          "references": [
+            10,
+            11
+          ]
+        }
       ]
     },
     {
@@ -228,7 +268,33 @@
         "royalties": "Net sales royalty rate undisclosed. GI Innovation gets 50% of sublicense proceeds within 30 days of receipt. A joint sublicense of all rights including GI-301 applies that split to the combined proceeds.",
         "financing": "No separate financing announced with this license.",
         "rights": "Worldwide except Japan. Each product and country runs to the latest of patent expiry, 12 years after first sale or expiry of regulatory exclusivity. July 14, 2041 is indicative."
-      }
+      },
+      "inline_sources": {
+        "terms": [
+          0
+        ],
+        "competition": [
+          1
+        ],
+        "risk": [
+          1,
+          2
+        ]
+      },
+      "notes": [
+        {
+          "text": "The GI-305 patent example uses an Fc-linked protein dimer.",
+          "references": [
+            1
+          ]
+        },
+        {
+          "text": "The example pairs an IgE receptor fragment with a single-chain antibody fragment against IL-4Rα.",
+          "references": [
+            1
+          ]
+        }
+      ]
     },
     {
       "id": "gl-pharmtech-lotus-recoflavone-thailand",

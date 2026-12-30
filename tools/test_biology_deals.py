@@ -64,7 +64,7 @@ class DealEvidenceTests(unittest.TestCase):
             rendered = deals.evidence_note(row)
             links = Elements(rendered).attributes('a')
             self.assertEqual([a['href'] for a in links], [row['references'][i][1] for i in review['references']])
-            self.assertNotIn('Rosalind-style review', deals.case_fields(row)[1])
+            self.assertNotIn('Rosalind-style review', deals.article(row, 1, issue['date']))
         self.assertEqual(deals.evidence_note(self.latest['cases'][0]), '')
 
     def test_review_rejects_invalid_references_dates_and_partial_editions(self):
@@ -81,38 +81,70 @@ class DealEvidenceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'predate'):
             self.load_one(issue)
 
-    def test_inapplicable_fields_do_not_hide_evidence_or_qualified_updates(self):
-        rows = {row["id"]: row for issue in deals.load_deals(ROOT / 'editorial/digital-biology/deals')
-                for row in issue['cases']}
-        case = deepcopy(rows['formation-medivir'])
-        anatomy, tools = deals.case_fields(case)
-        self.assertEqual(case, rows['formation-medivir'])
-        self.assertNotIn('Epitope', anatomy)
-        self.assertNotIn('RFD4', tools)
-        self.assertIn('The next regimen is undisclosed.', anatomy)
-        self.assertIn('Molecular dynamics', tools)
-        self.assertIn('prespecified testing order', tools)
-        case['tools']['rfd4'] += ' This update adds a new constraint.'
-        self.assertIn(case['tools']['rfd4'], deals.case_fields(case)[1])
-        self.assertIn('The recognized sites are unknown.', deals.case_fields(rows['astrazeneca-nona'])[0])
-        self.assertIn('<dt>Epitope</dt>', deals.case_fields(rows['radiopharm-direct'])[0])
-        self.assertIn('inferred from NVIDIA', deals.case_fields(rows['terray-series-c'])[1])
-        self.assertIn('No particular pocket was disclosed.', deals.case_fields(rows['iambic-takeda'])[0])
+    def test_case_relevance_and_preserved_historical_evidence(self):
+        editions = deals.load_deals(ROOT / 'editorial/digital-biology/deals')
+        markup = {row['id']: deals.article(row, i, issue['date'])
+                  for issue in editions for i, row in enumerate(issue['cases'], 1)}
+        for name in ('samsung-biologics-october-order', 'samsung-biologics-june-order',
+                     'samsung-biologics-europe-manufacturing', 'junshi-topalliance-amendment',
+                     'lupin-biolab', 'valkai-series-c'):
+            for irrelevant in ('RFD4', 'Epitope', 'Molecular dynamics', 'Course lens', 'Mechanism.'):
+                self.assertNotIn(irrelevant, markup[name])
+        self.assertIn('MIV-711', markup['formation-medivir'])
+        self.assertIn('prespecified testing order', markup['formation-medivir'])
+        self.assertIn('The next regimen is undisclosed.', markup['formation-medivir'])
+        self.assertIn('EP4349861A1', markup['jnj-ollin-close'])
+        self.assertIn('TSLP and IL-33', markup['gsk-clement'])
+        self.assertIn('molecular dynamics', markup['atomatrix-jeju-canddie'])
+        self.assertNotIn('Financing terms', markup['atomatrix-jeju-canddie'])
 
-    def test_shorter_binding_notes_have_reviewed_bilingual_text(self):
+    def test_claim_links_and_sensitivity_tables_follow_case_sources(self):
+        issue = json.loads((ROOT / 'editorial/digital-biology/deals/2026-12-30.json').read_text())
         translations, _ = deal_i18n.catalog()
-        self.assertEqual(translations['Binding site'], '结合位点')
-        for original, (short, translated) in deal_i18n.BINDING_NOTES.items():
-            with self.subTest(original=original):
-                self.assertIn(short, original)
-                self.assertEqual(translations[short], translated)
+        for i, row in enumerate(issue['cases'], 1):
+            rendered = deals.article(row, i, issue['date'])
+            for field, indices in row['inline_sources'].items():
+                from html import escape
+                paragraph = rendered.split(escape(row[field]), 1)[1].split('</p>', 1)[0]
+                self.assertEqual([link['href'] for link in Elements(paragraph).attributes('a')],
+                                 [row['references'][n][1] for n in indices])
+                self.assertIn(row[field], translations)
+            if 'spotlight' in row:
+                study = row['spotlight']
+                self.assertIn(study['caption'], translations)
+                self.assertIn(study['headline'], translations)
+                self.assertIn(study['note'], translations)
+        study = next(r['spotlight'] for r in issue['cases'] if r['id']=='tarsus-pharmakon-loan')
+        from decimal import Decimal, ROUND_HALF_UP
+        for cells, rate in zip(study['rows'], ('0', '4', '5')):
+            def coupon(principal, floor, spread):
+                amount = Decimal(principal) * (max(Decimal(rate), Decimal(floor)) + Decimal(spread)) / 100
+                return '$' + str(amount.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)) + 'm'
+            self.assertEqual(cells[1:], [coupon(75, '3.75', '6.75'), coupon(175, '3.25', '5.40')])
+
+    def test_inline_citations_and_tables_reject_missing_or_unsafe_data(self):
+        issue = json.loads((ROOT / 'editorial/digital-biology/deals/2026-12-30.json').read_text())
+        case = issue['cases'][0]
+        for invalid in ([], [True], [-1], [0, 0], [len(case['references'])]):
+            case['inline_sources']['terms'] = invalid
+            with self.assertRaisesRegex(ValueError, 'inline citation'):
+                self.load_one(issue)
+        case['inline_sources']['terms'] = [0]
+        case['spotlight']['rows'][0][0] = '<script>alert(1)</script>'
+        self.assertIn('&lt;script&gt;', deals.article(case, 1, issue['date']))
+        case['spotlight']['rows'][0].pop()
+        with self.assertRaisesRegex(ValueError, 'table row'):
+            self.load_one(issue)
 
     def test_course_links_are_fixed_and_analysis_is_escaped(self):
         issue = deepcopy(self.latest)
         issue['cases'][0]['course_lens']['evidence_gate'] = '<script>alert(1)</script>'
         self.load_one(issue)
         rendered = deals.brief(issue, '')
-        self.assertIn('&lt;script&gt;', rendered)
+        # The evidence question is now in the JSON map, not repeated under each article.
+        self.assertIn(r'\u003cscript\u003ealert(1)\u003c/script\u003e', rendered)
+        self.assertEqual(rendered.count('href="/digital-biology/course/techbio-economics/"'), 1)
+        self.assertNotIn('class="course-lens"', rendered)
         self.assertNotIn('<script>', rendered)
         self.assertIn('/digital-biology/course/receptor-ligand/', rendered)
         self.assertIn('/digital-biology/course/techbio-economics/', rendered)

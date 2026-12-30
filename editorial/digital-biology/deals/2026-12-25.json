@@ -429,7 +429,20 @@
         "royalties": "No royalty arrangement disclosed for the order.",
         "financing": "No financing announced with this amendment.",
         "rights": "Manufacturing services for an unnamed European customer. Supply territory and exclusivity undisclosed."
-      }
+      },
+      "inline_sources": {
+        "terms": [
+          0
+        ]
+      },
+      "notes": [
+        {
+          "text": "Check each amendment against the previous total in US dollars. Samsung kept the original exchange rate for its won figures.",
+          "references": [
+            0
+          ]
+        }
+      ]
     },
     {
       "id": "ssmc-abbvie-research",

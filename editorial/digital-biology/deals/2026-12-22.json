@@ -377,7 +377,22 @@
         "royalties": "Royalties on worldwide net sales of resulting products, rates undisclosed",
         "financing": "No separate equity financing announced",
         "rights": "Multiple research programs. License territory and exclusivity undisclosed. VERAXA retains its existing pipeline."
-      }
+      },
+      "inline_sources": {
+        "terms": [
+          0,
+          1,
+          2
+        ]
+      },
+      "notes": [
+        {
+          "text": "The BiTAC platform uses two separate molecules.",
+          "references": [
+            2
+          ]
+        }
+      ]
     },
     {
       "id": "biocytogen-pharmaessentia",

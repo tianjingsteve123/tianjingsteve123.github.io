@@ -34,6 +34,7 @@
   const selectCase = (id, userAction = false) => {
     const row = cases.get(id);
     if (!row) return;
+    if (selectedId !== id) detail.querySelector('[data-detail-economics]').open = false;
     selectedId = id;
     nodes.forEach(node => node.setAttribute('aria-pressed', String(node.dataset.mapId === id)));
     detail.dataset.mapType = row.type;
@@ -48,8 +49,27 @@
     setText('amount', row.amount);
     setText('modality', row.modality);
     setText('stage', row.stage);
-    setText('targets', row.targets.length ? row.targets.join(' · ') : 'Not specified in this disclosure');
+    setText('targets', row.targets.join(' · '));
+    detail.querySelector('[data-detail-targets]').parentElement.hidden = !row.targets.length;
     setText('evidence', row.evidence_gate || row.watch);
+    const finding = document.getElementById(id)?.querySelector('.evidence-note');
+    detail.querySelector('.dm-finding')?.remove();
+    if (finding) {
+      // Keep the original text nodes available to both language versions.
+      const note = document.createElement('p');
+      note.className = 'dm-finding';
+      note.append(row.review_finding, ' ');
+      finding.querySelectorAll('a').forEach(link => {
+        const copy = link.cloneNode(true);
+        const ref = row.references.find(item => item.url === link.getAttribute('href'));
+        if (ref) {
+          copy.title = ref.label;
+          copy.setAttribute('aria-label', ref.label);
+        }
+        note.append(copy);
+      });
+      detail.querySelector('.dm-detail-amount').after(note);
+    }
     const economicsSection = detail.querySelector('[data-detail-economics]');
     const economicsList = detail.querySelector('[data-detail-economics-list]');
     economicsList.replaceChildren();
@@ -103,6 +123,7 @@
   const searchable = new Map(payload.cases.map(row => {
     const fields = [row.parties, row.title, row.asset, row.modality, ...row.targets,
       row.target_context, row.stage, row.status, row.evidence_gate, row.watch, row.review_finding,
+      row.amount, row.terms, row.rationale, row.risk, row.competition,
       ...(row.fund_links || []).flatMap(link => [link.entity, link.role, fundIndex.get(link.fund_id)?.name])].filter(Boolean);
     return [row.id, fields.flatMap(value => [value, labels[value] || '']).join(' ').toLocaleLowerCase()];
   }));
@@ -233,6 +254,26 @@
     applyFilters();
     query.focus({preventScroll: true});
   }));
+  // Collapse only the long mobile table of contents. The original links work
+  // without scripts and on wider screens. Each option shares its case anchor.
+  const index = document.getElementById('deal-index');
+  if (index) {
+    const label = document.createElement('label');
+    label.className = 'deal-jump';
+    label.append('In this brief');
+    const picker = document.createElement('select');
+    picker.add(new Option('Jump to a deal', ''));
+    payload.cases.forEach(row => picker.add(new Option(row.title, row.anchor)));
+    picker.addEventListener('change', () => {
+      const anchor = picker.value;
+      picker.value = '';
+      if (!anchor) return;
+      location.hash = anchor;
+      document.getElementById(anchor.slice(1))?.focus({preventScroll:true});
+    });
+    index.prepend(label);
+    label.append(picker);
+  }
   root.classList.add('dm-enhanced');
   root.querySelector('[data-map-instruction]').textContent = 'Select a node to preview its evidence. Open the analysis for the complete case.';
   root.querySelector('[data-map-controls]').hidden = false;

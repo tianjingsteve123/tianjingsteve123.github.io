@@ -23,18 +23,6 @@
 .deal-types a{text-decoration:none;color:var(--leaf);padding:.25rem 0}
 .deal-types a:hover{text-decoration:underline}
 .deal-types strong{font:600 1.05rem var(--mono);margin-right:.25rem}
-.course-reading{padding:1.5rem 0 1.6rem;border-bottom:1px solid var(--ink)}
-.course-reading h2{font:500 clamp(1.4rem,2.1vw,1.8rem)/1.2 var(--serif);margin:0 0 .5rem;letter-spacing:-.025em}
-.course-reading>p{max-width:76ch;color:var(--sub);font-size:.97rem;margin:0 0 1.2rem}
-.deal-lenses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}
-.deal-lenses a{display:block;text-decoration:none;padding-left:1rem;border-left:2px solid #459381;min-width:0}
-.deal-lenses strong{display:block;color:var(--leaf);font-size:1rem;line-height:1.4}
-.deal-lenses span{display:block;font-size:.9rem;line-height:1.5;color:var(--sub);margin-top:.4rem}
-.deal-lenses a:hover strong{text-decoration:underline;text-underline-offset:3px}
-.deal .course-lens{padding:0 0 1.1rem;margin:1.1rem 0;border-bottom:1px solid var(--rule)}
-.deal .course-lens h3{color:var(--leaf)}
-.course-lens p{font-size:.98rem}
-.course-lens>a{display:inline-block;padding:.4rem 0;font-size:.9rem;color:var(--leaf);text-underline-offset:3px}
 .funding{margin:1rem 0}
 .deal .funding h3{color:var(--leaf)}
 .deal-mast {border-bottom:1px solid var(--ink);padding-bottom:1.7rem}
@@ -62,19 +50,11 @@
 .deal + .deal,.methods {border-top:1px solid var(--ink);padding-top:2rem}
 .deal h3:not(.deal-refs h3) {font:630 1.07rem/1.35 var(--sans);letter-spacing:-.018em;margin:1.3rem 0 .25rem}
 .deal h3 + p {margin-top:.25rem}
-.anatomy {margin-top:1.35rem;border:1px solid #c9dbd4;border-radius:.65rem;background:white;padding:0 1.1rem}
-.deal .anatomy h3 {margin:.95rem 0 .7rem;color:var(--leaf)}
 .deal dl {margin:.42rem 0 0;font-size:.975rem}
 .deal dl>div {display:grid;grid-template-columns:minmax(7.5rem,23%) minmax(0,1fr);gap:.85rem;border-top:1px solid var(--rule);padding:.84rem 0}
 .deal dt {color:#20594e;font-weight:610;line-height:1.42}
 .deal dd {margin:0;color:#354f49}
 .deal dt,.deal dd,#deal-index,.deal-meta {overflow-wrap:anywhere}
-.anatomy dl {margin:0}
-.decision {padding:.9rem 1.15rem;background:#eaf3ee;border-left:3px solid #277560;margin:.6rem 0 1.3rem}
-.decision p {font-size:.98rem}
-.decision p:first-child {margin-top:0}
-.decision strong {margin-right:.3rem}
-.evidence-note a {display:inline-block;min-width:1.65rem;text-align:center;color:var(--leaf);font:600 .86rem/1.65rem var(--sans);text-underline-offset:.17em}
 .deal-refs .refs {padding:.25rem 0 .9rem;font-size:.89rem}
 .case-actions {display:flex;gap:1rem;flex-wrap:wrap;justify-content:space-between}
 .case-actions a {display:inline-block;font-size:.9rem;padding:.65rem 0}
@@ -96,8 +76,6 @@
   .edition-picker{display:block;width:100%}
   .edition-picker select{display:block;width:100%;margin-top:.5rem;box-sizing:border-box;font-size:1rem}
   .edition-adjacent{gap:.4rem .8rem}
-  .deal-lenses{grid-template-columns:minmax(0,1fr);gap:.9rem}
-  .course-reading{padding:1.2rem 0}
   .deal-types{gap:.3rem 1rem}
   .deal dl>div {grid-template-columns:minmax(0,1fr);gap:.25rem}
   .deal-mast {padding-bottom:1rem}
@@ -113,3 +91,55 @@
 /* One research destination for transactions, clinical evidence and capital. */
 .deal-sections{display:flex;flex-wrap:wrap;gap:.55rem 1.1rem;margin:1rem 0;padding:.8rem 0;border-block:1px solid var(--line);font-size:.78rem}
 .deal-sections a{font-weight:600;text-underline-offset:4px}
+
+.deal-features{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1rem 2.25rem;margin-top:1.1rem}
+.deal-features a{display:block;color:var(--ink);text-decoration:none;padding:.2rem 0 .3rem .95rem;border-left:2px solid var(--leaf);overflow-wrap:anywhere}
+.deal-features strong{display:block;font:600 .8rem/1.5 var(--sans);color:var(--leaf);margin-bottom:.2rem;letter-spacing:.01em}
+.deal-features span{font:500 1.15rem/1.45 var(--serif)}
+.deal-features span::after{content:" ↘";color:var(--leaf)}
+.deal-features a:is(:hover,:focus-visible) span{text-decoration:underline;text-underline-offset:.2em}
+.deal-copy .evidence-note{margin:1rem 0;padding:.85rem 1rem;color:#193e34;background:#edf5ef;border-inline-start:3px solid #307363;font-size:.99rem}
+.deal-copy .deal-cite,.dm-detail .deal-cite{display:inline-block;min-width:1.7rem;line-height:1.7rem;text-align:center;color:#005949;font-family:var(--sans);font-size:.88rem;font-weight:600;text-decoration:none;font-variant-numeric:tabular-nums;border-radius:.25rem}
+.deal-cite:hover,.deal-cite:focus-visible{background:#d6ebe1;text-decoration:underline}
+.deal-copy .origin-link{white-space:nowrap;font-size:.92rem}
+.deal-copy .deal-study{margin:1.4rem 0 1.25rem}
+.deal-study table{font:.96rem/1.52 var(--sans);font-variant-numeric:tabular-nums;width:100%;text-align:left;border-collapse:collapse;color:var(--ink)}
+.deal-study caption{font:600 1.05rem/1.45 var(--sans);text-align:left;padding-bottom:.55rem}
+.deal-study :is(th,td){padding:.63rem .65rem;border-bottom:1px solid var(--rule);vertical-align:top;overflow-wrap:anywhere}
+.deal-study thead th{background:#eff4ef;color:#335851;font-size:.87rem;font-weight:600;border-top:1px solid #86ad9f}
+.deal-study tbody th{font-weight:550;color:#23564b;width:27%}
+.deal-study tr:has(>:nth-child(3))>*:not(:first-child){text-align:right;width:36%}
+.deal-study figcaption{margin:.55rem 0 0;color:#425e53;font-size:.91rem;line-height:1.58}
+.deal .deal-refs{margin-top:1rem;border-block:1px solid var(--rule)}
+.deal summary{width:fit-content;font-size:.93rem;line-height:1.55;min-height:44px;padding:.65rem .25rem .6rem 0;color:var(--leaf);font-weight:560}
+.deal .refs{display:grid;gap:.2rem}
+.deal .refs a{display:block;padding:.35rem 0;overflow-wrap:anywhere}
+.related-lessons{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;margin:1.25rem 0;font-size:.95rem}
+.deal-jump{display:none}
+html:lang(zh) .deal-copy p{line-height:1.75}
+html:lang(zh) .deal h2{line-height:1.35;letter-spacing:0}
+html:lang(zh) .deal-features span{font-family:var(--sans);font-size:1.04rem}
+@media(max-width:60rem){
+  #deal-index:has(.deal-jump) nav{display:none}
+  .deal-jump{display:block;width:100%;min-width:0;font-size:.94rem}
+  .deal-jump select{display:block;width:100%;max-width:100%;min-width:0;color:var(--ink);background:white;border:1px solid #8ba99e;border-radius:.3rem;font:1rem var(--sans);padding:.6rem .7rem;min-height:44px;margin-top:.35rem;text-overflow:ellipsis}
+}
+@media(max-width:39rem){
+  .deal-features{gap:.7rem;margin-top:.8rem}
+  .deal-features a{padding:.1rem 0 .1rem .75rem}
+  .deal-features span{font-size:1.05rem}
+  .deal-copy .evidence-note{padding:.7rem .8rem}
+  .deal-study table{font-size:.9rem}
+  .deal-study :is(th,td){padding:.56rem .3rem}
+  .deal-study thead th{font-size:.8rem}
+  .deal-study figcaption{font-size:.88rem}
+  .deal-copy .deal-label{letter-spacing:.02em}
+  .deal .case-actions a{min-height:44px}
+  .deal{padding-bottom:1.25rem}
+  .deal + .deal{padding-top:1.5rem}
+}
+@media print{.deal-refs>div{display:block!important}.deal-study{break-inside:avoid}}
+/* Keep the focus marker visible at the start of a long destination. */
+.deal:focus-visible{outline:0}
+.deal:focus-visible>header{box-shadow:inset 3px 0 var(--leaf);padding-inline-start:.8rem}
+@media(forced-colors:active){.deal:focus-visible>header{outline:2px solid Highlight}}

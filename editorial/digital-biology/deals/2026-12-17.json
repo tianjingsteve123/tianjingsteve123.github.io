@@ -74,7 +74,35 @@
         "royalties": "Additional sales-related payments possible; payment mechanism and rate not separately recorded.",
         "financing": "Not separately recorded; see analysis",
         "rights": "Acquisition of Clement Therapeutics and worldwide rights to CMT-133."
-      }
+      },
+      "inline_sources": {
+        "terms": [
+          0
+        ],
+        "rationale": [
+          0,
+          1
+        ],
+        "competition": [
+          4,
+          5,
+          6
+        ]
+      },
+      "notes": [
+        {
+          "text": "The 2026 European Respiratory Society abstract describes an IgG-like bispecific. It carries two binding functions on one antibody framework designed to stay in circulation longer.",
+          "references": [
+            2
+          ]
+        },
+        {
+          "text": "Each binding unit recognizes one of the signals. The abstract reports high affinity and stronger inhibition of TSLP signaling in a laboratory assay. That assay does not establish selectivity in patients. The origins of the individual binders were not disclosed.",
+          "references": [
+            2
+          ]
+        }
+      ]
     },
     {
       "id": "argenx-unp",

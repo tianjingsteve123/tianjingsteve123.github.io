@@ -155,7 +155,7 @@
 .dm-comparison-foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem 1rem;padding:.8rem 1.7rem;font:.62rem/1.7 var(--mono);color:var(--dm-muted);overflow-wrap:anywhere}
 .dm-comparison-foot a{font-family:var(--sans);font-size:.7rem}
 .dm-detail-economics{margin:.8rem 0 1rem;padding:.8rem 0;border-top:1px solid #dce7dd}
-.dm-detail-economics h4{font:600 .63rem/1.4 var(--mono);text-transform:uppercase;color:#5d7868;letter-spacing:.03em;margin:0 0 .5rem}
+.dm-detail-economics summary{color:var(--leaf);font:600 .85rem/1.5 var(--sans);padding:.35rem 0}
 .dm-detail-economics dl{margin:0;font-variant-numeric:tabular-nums}
 .dm-detail-economics dl>div{margin:.6rem 0 0}
 .dm-detail-economics dt{font-size:.6rem;color:var(--dm-muted)}
@@ -163,3 +163,12 @@
 @media(max-width:68rem){.dm-comparison-heading{align-items:start;flex-direction:column}.dm-comparison-controls{width:100%;max-width:28rem}.dm-comparison-controls label{grid-column:1/-1}}
 @media(max-width:58rem){.dm-comparison-heading{padding-inline:1.2rem}.dm-comparison-note{padding-inline:1.2rem}.dm-comparison-foot{padding-inline:1.2rem}}
 @media(max-width:38rem){.dm-view-switch{display:flex}.dm-view-switch button{flex:1;padding-inline:.6rem;font-size:.73rem}.dm-comparison-heading{padding:1rem 1rem .7rem}.dm-comparison-heading h3{font-size:1.6rem}.dm-comparison-heading p:last-child{font-size:.76rem}.dm-comparison-controls{grid-template-columns:minmax(0,1fr)}.dm-comparison-controls select,.dm-comparison-controls button{width:100%;min-height:42px}.dm-comparison-note{padding:0 1rem .85rem;font-size:.64rem}.dm-comparison-scroll{max-height:34rem}.dm-comparison-foot{padding-inline:1rem;font-size:.58rem}.dm-detail-economics dd{font-size:.8rem}}
+
+.dm-detail .dm-finding{font-size:.87rem;line-height:1.6;margin:.9rem 0;color:var(--ink);overflow-wrap:anywhere}
+.dm-detail .dm-identity{grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr))}
+@media(max-width:38rem){
+ .dm-search-input input,.dm-investor-filter select,.dm-comparison-controls select{font-size:1rem;min-height:44px}
+ .dm-filter-row button{min-height:40px;font-size:.76rem}
+ .dm-detail .dm-finding,.dm-detail .dm-evidence p{font-size:.94rem}
+ .dm-detail .dm-identity{gap:.3rem .7rem}
+}

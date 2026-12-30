@@ -11,7 +11,6 @@ from deal_map_data import build_map_data
 from deal_map_view import render_map
 import deal_context
 import deal_essays
-from deal_i18n import BINDING_NOTES
 
 BASE = "/digital-biology/deals/"
 ANATOMY = {"target": "Target & pathway", "epitope": "Epitope", "scaffold": "Scaffold",
@@ -49,8 +48,11 @@ def load_deals(folder):
         require_strings(issue, ["headline", "summary"])
         ids = set()
         for row in issue["cases"]:
+            concise = issue.get("editorial_version", 1) >= 3
             require_strings(row, ["id", "parties", "status", "amount", "title", "terms",
-                                  "rationale", "competition", "risk", "watch"])
+                                  "rationale", "risk", "watch"])
+            if not concise or "competition" in row:
+                require_strings(row, ["competition"])
             if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", row["id"]) or row["id"] in ids:
                 raise ValueError("Invalid or duplicate deal anchor")
             ids.add(row["id"])
@@ -67,8 +69,9 @@ def load_deals(folder):
                 raise ValueError("Unknown transaction type")
             if date.fromisoformat(row["event_date"]) > day:
                 raise ValueError("Future announcement")
-            require_strings(row["anatomy"], ANATOMY)
-            require_strings(row["tools"], TOOLS)
+            if not concise:
+                require_strings(row["anatomy"], ANATOMY)
+                require_strings(row["tools"], TOOLS)
             refs = row.get("references")
             if not refs:
                 raise ValueError("Link to the primary transaction disclosure first")
@@ -77,6 +80,8 @@ def load_deals(folder):
                 if (not title.strip() or parsed.scheme != "https" or not parsed.hostname
                         or parsed.username or parsed.password or (not parsed.path.strip("/") and not parsed.fragment)):
                     raise ValueError("Expected a labeled, direct HTTPS reference")
+            if concise and "reviewed_on" not in issue:
+                raise ValueError("Missing evidence review date")
             if "reviewed_on" in issue and "evidence_review" not in row:
                 raise ValueError("Missing case evidence review")
             if "evidence_review" in row:
@@ -91,6 +96,8 @@ def load_deals(folder):
                         or any(type(i) is not int or not 0 <= i < len(refs) for i in citations)
                         or len(citations) != len(set(citations))):
                     raise ValueError("Each evidence review must cite distinct references from this case")
+            if concise or "inline_sources" in row or "spotlight" in row or "notes" in row:
+                validate_analysis(row)
             event = (row["id"], row["event_date"])
             primary = refs[0][1].split("#")[0].rstrip("/")
             if event in events or primary in events:
@@ -107,99 +114,112 @@ def definitions(labels, data):
                             for key, label in labels.items()) + "</dl>"
 
 
-# Exact, reviewed non-applicability notes only. Unknown binding sites, claims
-# about tool use, mixed portfolios and new qualifications must stay visible.
-NOT_APPLICABLE = {
-    "epitope": {
-        "An enzyme inhibitor has no antibody epitope to report.",
-        "No antibody binding site is involved.",
-        "Antibody epitopes do not apply to this hormone analogue.",
-    },
-    "rfd4": {
-        "Protein design has little relevance to a drug whose distribution depends on bone mineral.",
-        "A protein generator offers little insight into regional rights for an existing enzyme inhibitor.",
-        "RFD4 offers little insight into the comparative value of two marketed small molecules.",
-        "Protein generation is peripheral to a deal centered on a marketed formulation and distribution.",
-        "Protein design has little bearing on how long an eye injection lasts.",
-        "Protein design has little bearing on whether an injectable formulation releases a known drug consistently.",
-        "Protein design has little bearing on the access decision for an existing drug.",
-        "Protein design has little bearing on patch adhesion.",
-        "This small-molecule program falls outside RFD4 protein design.",
-        "RFD4 designs proteins. PH033 belongs to a small-molecule portfolio.",
-        "Protein design does not address recruitment or capsule performance.",
-        "Protein design has little bearing on the clinical interpretation of this existing small molecule.",
-        "Protein design does not address the immediate challenge of access to an approved oral medicine.",
-        "Protein design has little bearing on an approved small molecule’s royalty stream.",
-        "Protein design has little bearing on a clinical endpoint for this small molecule.",
-        "Protein generation is peripheral to an oligonucleotide license.",
-        "RFD4 designs proteins. These two leads are small molecules.",
-    },
-}
+def validate_analysis(row):
+    """Check that each inline citation belongs to this case."""
+    def validate_indices(values):
+        if (not isinstance(values, list) or not values
+                or any(type(i) is not int or not 0 <= i < len(row["references"]) for i in values)
+                or len(set(values)) != len(values)):
+            raise ValueError("Invalid inline citation in " + row["id"])
+
+    sources = row.get("inline_sources")
+    if not isinstance(sources, dict) or "terms" not in sources:
+        raise ValueError("Cite the disclosed terms in " + row["id"])
+    for field, indices in sources.items():
+        if field not in {"terms", "rationale", "competition", "risk", "watch"} or not row.get(field):
+            raise ValueError("Unknown cited paragraph")
+        validate_indices(indices)
+    for note in row.get("notes", []):
+        require_strings(note, ["text"])
+        validate_indices(note.get("references"))
+    if "spotlight" in row:
+        feature = row["spotlight"]
+        require_strings(feature, ["label", "headline", "caption", "note"])
+        validate_indices(feature.get("references"))
+        heads = feature.get("columns")
+        lines = feature.get("rows")
+        if not (isinstance(heads, list) and 2 <= len(heads) <= 3 and isinstance(lines, list) and lines):
+            raise ValueError("Expected a compact evidence table")
+        for cells in [heads, *lines]:
+            if (not isinstance(cells, list) or len(cells) != len(heads)
+                    or not all(isinstance(x, str) and x.strip() for x in cells)):
+                raise ValueError("Invalid evidence table row")
 
 
-def case_fields(row):
-    """Keep the complete editorial record and adapt only its displayed fields."""
-    labels, anatomy, tools = ANATOMY.copy(), row["anatomy"].copy(), TOOLS.copy()
-    site = anatomy["epitope"]
-    if site in NOT_APPLICABLE["epitope"]:
-        del labels["epitope"]
-    elif site in BINDING_NOTES:
-        labels["epitope"] = "Binding site"
-        anatomy["epitope"] = BINDING_NOTES[site][0]
-    elif re.search(r"\bsmall[ -]molecules?\b", row.get("map", {}).get("modality", ""), re.I):
-        labels["epitope"] = "Binding site"
-    if row["tools"]["rfd4"] in NOT_APPLICABLE["rfd4"]:
-        del tools["rfd4"]
-    if "evidence_review" in row:
-        del tools["rosalind"]
-    return definitions(labels, anatomy), definitions(tools, row["tools"])
+def citations(row, indices):
+    links = []
+    for index in indices:
+        title, url = row["references"][index]
+        links.append(f'<a class="deal-cite" href="{esc(url)}" rel="noreferrer" '
+                     f'aria-label="{esc(title)}" title="{esc(title)}">[{index + 1}]</a>')
+    return " " + " ".join(links) if links else ""
 
 
 def evidence_note(row):
     review = row.get("evidence_review")
     if not review:
         return ""
-    sources = []
-    for index in review["references"]:
-        title, url = row["references"][index]
-        sources.append(f'<a href="{esc(url)}" rel="noreferrer" aria-label="{esc(title)}">[{index + 1}]</a>')
     return (f'<p class="evidence-note"><strong>{REVIEW_LABELS[review["status"]]}</strong> '
-            f'{esc(review["finding"])} {" ".join(sources)}</p>')
+            f'{esc(review["finding"])}{citations(row, review["references"])}</p>')
+
+
+def spotlight(row):
+    focus = row.get("spotlight")
+    if not focus:
+        return ""
+    heads = "".join(f'<th scope="col">{esc(text)}</th>' for text in focus["columns"])
+    lines = "".join(f'<tr><th scope="row">{esc(line[0])}</th>'
+                    + "".join(f'<td>{esc(value)}</td>' for value in line[1:]) + '</tr>'
+                    for line in focus["rows"])
+    return (f'<figure class="deal-study"><table><caption>{esc(focus["caption"])}</caption>'
+            f'<thead><tr>{heads}</tr></thead><tbody>{lines}</tbody></table>'
+            f'<figcaption>{esc(focus["note"])}{citations(row, focus["references"])}</figcaption></figure>')
 
 
 def article(row, index, day):
-    anatomy, computation = case_fields(row)
-    refs = ""
-    for n, (label, url) in enumerate(row["references"], 1):
-        number = f'<span>[{n}]</span> ' if "evidence_review" in row else ""
-        refs += f'<a href="{esc(url)}" rel="noreferrer">{number}{esc(label)}</a>'
     key = row["id"]
+    mapping = row.get("inline_sources", {})
+
+    def paragraph(name, label=""):
+        if not row.get(name):
+            return ""
+        prefix = f'<strong>{label}</strong> ' if label else ""
+        cite = citations(row, mapping.get(name, []))
+        if name == "terms" and name not in mapping:
+            # Older paragraphs may draw on several sources. Identify the
+            # primary filing separately without attributing every claim to it.
+            cite = f' <a class="origin-link" rel="noreferrer" href="{esc(row["references"][0][1])}">Original disclosure ↗</a>'
+        return f'<p>{prefix}{esc(row[name])}{cite}</p>'
+
+    refs = "".join(f'<a href="{esc(url)}" rel="noreferrer"><span>[{n}]</span> {esc(label)}</a>'
+                   for n, (label, url) in enumerate(row["references"], 1))
     transaction = TRANSACTIONS.get(row.get("transaction_type"))
     transaction_label = esc(transaction) + " / " if transaction else ""
-    funding = ('<section class="funding"><h3>Financing terms</h3>' + definitions(FUNDING, row["funding"]) + '</section>') if row.get("funding") else ""
-    lens = row.get("course_lens")
-    course = ""
-    if lens:
-        title, url, _ = COURSE_LENSES[lens["focus"]]
-        course = (f'<section class="course-lens" aria-labelledby="{key}-lens"><h3 id="{key}-lens">Course lens: {esc(title)}</h3>'
-                  f'<p><strong>Evidence needed.</strong> {esc(lens["evidence_gate"])}</p>'
-                  f'<p><strong>Funding decision.</strong> {esc(lens["capital_question"])}</p>'
-                  f'<a href="{url}">See the illustrated lesson →</a></section>')
+    funding = ""
+    if row.get("funding") and "evidence_review" not in row:
+        fields = {k: v for k, v in FUNDING.items() if row["funding"][k] != "Undisclosed"}
+        if fields:
+            funding = ('<details class="funding"><summary>Financing terms</summary>'
+                       + definitions(fields, row["funding"]) + '</details>')
+    science = ""
+    if row.get("anatomy") and row.get("map", {}).get("targets"):
+        science = f'<p><strong>Mechanism.</strong> {esc(row["anatomy"]["target"])}</p>'
+    science += "".join(f'<p>{esc(note["text"])}{citations(row, note["references"])}</p>'
+                       for note in row.get("notes", []))
     return f'''<article class="deal" id="{key}" aria-labelledby="{key}-title" tabindex="-1">
 <header><div class="deal-label">{index:02d} / {transaction_label}{esc(row["parties"])}</div>
 <h2 id="{key}-title">{esc(row["title"])}</h2>
 <div class="deal-meta">{esc(row["status"])} · {time_label(row["event_date"])} · {esc(row["amount"])}</div></header>
-<p>{esc(row["terms"])}</p>
+{paragraph("terms")}
+{evidence_note(row)}
+{spotlight(row)}
 {funding}
-<h3>Why this deal</h3><p>{esc(row["rationale"])}</p>
-<h3>Competition</h3><p>{esc(row["competition"])}</p>
-<section class="anatomy" aria-labelledby="{key}-anatomy"><h3 id="{key}-anatomy">Molecular anatomy</h3>{anatomy}</section>
-<section class="tools" aria-labelledby="{key}-tools">
-<h3 id="{key}-tools">Where computation helps</h3>{computation}</section>
-<div class="decision">{evidence_note(row)}<p><strong>What could go wrong?</strong> {esc(row["risk"])}</p>
-<p><strong>What to watch</strong> {esc(row["watch"])}</p></div>
-{course}
-<div class="deal-refs"><h3>References</h3><div class="refs">{refs}</div></div>
+{paragraph("rationale")}
+{science}
+{paragraph("competition")}
+{paragraph("risk")}
+{paragraph("watch", "What to watch")}
+<details class="deal-refs"><summary>References</summary><div class="refs">{refs}</div></details>
 <div class="case-actions"><a class="return-deals" href="#deal-list">Back to deals ↑</a>
 <a rel="bookmark" href="{BASE}{day}/#{key}">Permanent link</a></div>
 </article>'''
@@ -211,13 +231,21 @@ def brief(issue, previous, editions=None, funds=None, contexts=None, context_cut
 <div><strong>{esc(row["parties"])}</strong><small>{(esc(TRANSACTIONS[row['transaction_type']]) + ' · ') if row.get('transaction_type') else ''}{esc(row["status"])}</small></div></a></li>'''
                     for i, row in enumerate(rows, 1))
     articles = "".join(article(row, i, issue["date"]) for i, row in enumerate(rows, 1))
+    features = "".join(
+        f'<a href="#{r["id"]}"><strong>{esc(r["spotlight"]["label"])}</strong>'
+        f'<span>{esc(r["spotlight"]["headline"])}</span></a>'
+        for r in rows if "spotlight" in r)
+    intro = (f'<nav class="deal-features" aria-label="Featured analyses">{features}</nav>'
+             if features else f'<p>{esc(issue["summary"])}</p>')
     cutoff = datetime.fromisoformat(issue["cutoff"])
     modern = issue.get("editorial_version", 1) >= 2
     cadence = "Daily BD & VC deals" if modern else "Daily deals"
     checked = "checked " if modern else ""
     scope = ("We use each issuer’s announcement date. We report the size of a round, valuation, upfront cash and possible milestones separately. We name a tool a company used only if it disclosed that use."
-             if modern else "I consider where RFD4, molecular dynamics and a Rosalind-style review could help. The companies’ use of these tools is unconfirmed.")
+             if modern else "")
     collection_note = ('<p>We check partnerships, licenses, acquisitions and venture funding each day. If we can’t verify a new event, the last brief keeps its date. A company’s figures on the size of its platform can’t establish clinical success. Unless disclosed, valuation, the efficiency of spending and the cause of any advantage remain unknown.</p>' if modern else '')
+    if not modern:
+        collection_note = '<p>Dates follow the original announcements. Amounts retain their disclosed payment conditions.</p>'
     if issue.get("coverage_note"):
         collection_note += '<p><strong>Coverage for this edition.</strong> ' + esc(issue["coverage_note"]) + '</p>'
     review_link = ""
@@ -228,10 +256,9 @@ def brief(issue, previous, editions=None, funds=None, contexts=None, context_cut
                             f'{reviewed:%B} {reviewed.day}, {reviewed.year}</time></p>')
     coverage = ""
     if modern:
-        lenses = "".join(f'<a href="{url}"><strong>{esc(title)}</strong><span>{esc(question)}</span></a>' for title, url, question in COURSE_LENSES.values())
-        coverage = ('<section class="course-reading" aria-labelledby="course-reading-title"><h2 id="course-reading-title">The science behind the deal</h2>'
-                    '<p>The courses explain what a binding result tells us, how a team learns from experiments and what a new round of funding can help it find out.</p>'
-                    f'<div class="deal-lenses">{lenses}</div></section>')
+        coverage = ('<div class="related-lessons">'
+                    f'<a href="{COURSE_LENSES["function"][1]}">Receptors and clinical evidence ↗</a>'
+                    f'<a href="{COURSE_LENSES["capital"][1]}">The cost of drug discovery ↗</a></div>')
     context = deal_context.render(contexts, context_cutoff or issue["date"], editions or [issue], frozen_context) if contexts else ""
     section_links = ('<nav class="deal-sections" aria-label="Deals research"><a href="#deal-map">Transactions &amp; comparison</a><a href="#pipeline">Pipeline evidence</a><a href="#investment">Investment context</a></nav>' if contexts else '')
     archive = edition_navigation(issue["date"], [entry["date"] for entry in editions or [issue]],
@@ -240,35 +267,31 @@ def brief(issue, previous, editions=None, funds=None, contexts=None, context_cut
         mast = f'''<header class="deal-mast deals-front">
 <div class="deals-title"><h1>Biopharma deals</h1><div class="deal-dateline">
 <span>{cadence}</span> {time_label(issue["date"])} · {checked}{cutoff:%H:%M} Shanghai</div></div>
-<h2>{esc(issue["headline"])}</h2><p>{esc(issue["summary"])}</p>
+<h2>{esc(issue["headline"])}</h2>{intro}
 {deal_essays.listing(essays, len(rows))}
 {archive}</header>'''
         collection_note += f'<p class="scope">{scope}</p>'
     else:
         mast = f'''<header class="deal-mast">
 <div class="deal-dateline"><span>{cadence}</span> {time_label(issue["date"])} · {checked}{cutoff:%H:%M} Shanghai</div>
-<h1>{esc(issue["headline"])}</h1><p>{esc(issue["summary"])}</p>
+<h1>{esc(issue["headline"])}</h1>{intro}
 {archive}
 {section_links}
 <a class="deal-framework-link" href="{BASE}framework/">How we analyze deals →</a>
-<p class="scope">{scope}</p>
 </header>'''
+    if not essays and scope:
+        collection_note += f'<p class="scope">{scope}</p>'
     return f'''{mast}
 {render_map(build_map_data(issue, funds))}
-{coverage}
 <div class="deal-layout" id="deal-list" tabindex="-1">
 <aside id="deal-index" tabindex="-1"><nav aria-label="Deals in this edition">
 <h2>In this brief</h2><ol>{items}</ol></nav>
-<a href="#methods">Tools &amp; evidence ↓</a>{review_link}
+<a href="#methods">Sources and coverage ↓</a>{review_link}
 {previous}</aside>
 <div class="deal-copy">{articles}
 <section class="methods" id="methods" aria-labelledby="methods-title">
-<h2 id="methods-title">Tools &amp; evidence</h2>
-<p><a href="https://huggingface.co/nvidia/RFD4-Proteina">RFD4-Proteina</a> generates candidate protein sequences and structures.
-<a href="https://docs.openmm.org/latest/userguide/theory/01_introduction.html">Molecular dynamics (MD)</a> models motion under physical assumptions.
-A research environment such as <a href="https://developers.openai.com/blog/rosalind-workbench">OpenAI’s Rosalind Workbench</a> can connect documents, analyses and their provenance.</p>
-<p>Announcement dates follow each issuer. No molecule was designed or simulated for this brief. The independent <a href="/digital-biology/workspace/#rfd4">RFD4 runs</a> and <a href="/digital-biology/rbfe/">OpenMM study</a> illustrate the methods and their limits.</p>
-{collection_note}
+<h2 id="methods-title">Sources and coverage</h2>
+{collection_note}{coverage}
 </section></div></div>
 {context}'''
 
