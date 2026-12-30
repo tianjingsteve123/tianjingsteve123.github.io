@@ -343,6 +343,14 @@ SEARCH_DIALOG = """<dialog id="search" aria-labelledby="search-title">
 <p role="status"></p><div class="matches"></div></dialog>"""
 
 
+RESEARCH_READING = '''<section class="research-reading" id="research-reading" aria-labelledby="research-reading-title">
+<header><h2 id="research-reading-title">From a technical result to a research decision</h2><p>Use the courses to interpret what a result measures, then follow its implications for a product or a funded program.</p></header>
+<ol><li><h3>Trace the biological claim</h3><p>Separate binding, function, exposure and patient outcomes. Identify which link in the evidence chain a new method actually tests.</p><a href="/digital-biology/course/receptor-ligand/#match-the-measurement-to-the-arrow-you-want-to-test">Read the receptor evidence chain →</a></li>
+<li><h3>Check what the system learns</h3><p>Distinguish candidate selection, model updates and policy learning. Compare the expected decision value of new evidence with compute, laboratory, review and delay costs.</p><a href="/digital-biology/course/techbio-economics/#experimental-information-has-value-through-the-decisions-it-changes">Read the research decision economics →</a></li>
+<li><h3>Follow the product decision</h3><p>Define the AI task across project selection, collaboration, clinical work and production. Clinical, commercial and valuation implications continue in Deals.</p><a href="/digital-biology/deals/framework/#ai-lifecycle">Apply the drug-lifecycle framework →</a><a href="/digital-biology/deals/framework/#valuation-evidence">Connect evidence to a valuation →</a></li></ol></section>
+'''
+
+
 def technology_days(issues):
     """Merge overlapping source windows by publication date, never by check date."""
     days = {}
@@ -381,6 +389,8 @@ def render_daily(days, selected, *, current=False):
     count = 1 + len(other)
     navigation = edition_navigation(selected, days, base=BASE + "daily/", latest=BASE, section="technology")
     evidence = f'<a href="#technology-evidence">{len(metrics)} measurement{"s" if len(metrics) != 1 else ""}</a>' if metrics else ""
+    reading = RESEARCH_READING if current else ""
+    reading_link = '<a href="#research-reading">Apply the evidence</a>' if current else ""
     watch = ""
     if current:
         catalog = read(DATA / "technology-watchlist.json")
@@ -389,12 +399,12 @@ def render_daily(days, selected, *, current=False):
     body = f'''<div id="weekly"><div id="daily"{origin}>
 <header class="daily-heading">
 <h1>Technology Daily</h1>
-<nav aria-label="In this edition"><a class="date" href="{permalink}" rel="bookmark">{time_label(selected)}</a><a href="#aidd">{count} report{"s" if count != 1 else ""}</a>{evidence}<a href="{"" if current else BASE}#technology-watch">Research watch</a></nav>
+<nav aria-label="In this edition"><a class="date" href="{permalink}" rel="bookmark">{time_label(selected)}</a><a href="#aidd">{count} report{"s" if count != 1 else ""}</a>{evidence}<a href="{"" if current else BASE}#technology-watch">Research watch</a>{reading_link}</nav>
 </header>
 {navigation}
 <div class="tracks" id="sources">{column(lead, other, metrics)}</div>
 {technology_watch.render_metrics(metrics)}
-<footer class="daily-footer"><a href="#daily">Back to dates ↑</a></footer>
+{reading}<footer class="daily-footer"><a href="#daily">Back to dates ↑</a></footer>
 </div>{watch}</div>
 {SEARCH_DIALOG}'''
     return doc(f"Digital Biology · Technology Daily · {label(selected)}", lead["title"],

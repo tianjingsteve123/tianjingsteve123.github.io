@@ -111,6 +111,7 @@ The course directory uses `course_gallery()` in `tools/render_biology_weekly.py`
 
 ```sh
 python3 tools/illustrated_course.py --course-root /path/to/course-workspace --export /path/to/approved-course-export
+python3 tools/illustrated_course.py --course-root /path/to/course-workspace --chapters-only
 python3 tools/render_biology_weekly.py
 python3 -m unittest discover -s tools -p 'test_*.py'
 ```

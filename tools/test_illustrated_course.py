@@ -81,6 +81,21 @@ class AtlasHomepageTests(unittest.TestCase):
         next(item for item in metrics if item['id'] == 'cupotential-moving')['unit'] = 'ms'
         self.assertEqual(weekly.comparison(lead, metrics), '')
 
+    def test_current_research_routes_do_not_enter_dated_archives(self):
+        issues = [weekly.read(path) for path in sorted((weekly.DATA / 'issues').glob('*.json'))]
+        days = weekly.technology_days(issues)
+        current = weekly.render_daily(days, max(days), current=True)
+        self.assertIn('id="weekly"', current)
+        self.assertIn('id="daily"', current)
+        self.assertIn('href="#research-reading"', current)
+        self.assertIn('id="research-reading"', current)
+        self.assertIn('/digital-biology/deals/framework/#ai-lifecycle', current)
+        self.assertIn('/digital-biology/course/receptor-ligand/#match-the-measurement', current)
+        for archived in ([weekly.render_daily(days, day) for day in days]
+                         + [weekly.render_archive(issue) for issue in issues]):
+            self.assertNotIn('id="research-reading"', archived)
+            self.assertNotIn('href="#research-reading"', archived)
+
     def test_chapter_covers_keep_the_existing_lesson_body_and_figure_counts(self):
         manifest = weekly.read(weekly.DATA / 'illustrated-course.json')
         for chapter in manifest['chapters']:
@@ -164,6 +179,18 @@ class IllustratedCoursePublicationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "replace published course history"):
             course.sync(self.source, self.export)
         self.assertEqual(self.snapshot(), before)
+
+    def test_chapters_only_preserves_catalog_and_every_approved_lesson(self):
+        history_paths = [self.destination / 'current.json', self.destination / 'index.html',
+                         *list((self.destination / 'lessons').glob('*'))]
+        before = {path: path.read_bytes() for path in history_paths}
+        report = course.sync(self.source, chapters_only=True)
+        self.assertEqual(report['chapters'], 2)
+        self.assertEqual({path: path.read_bytes() for path in history_paths}, before)
+        for slug, *_ in course.CHAPTERS:
+            html = (self.destination / slug / 'index.html').read_text()
+            self.assertIn('class="public-research-bridge"', html)
+            self.assertIn('/digital-biology/deals/framework/#valuation-evidence', html)
 
     def test_same_count_stale_figure_rejection_does_not_stage_first_chapter(self):
         filename = course.CHAPTERS[1][1]

@@ -132,7 +132,32 @@ def stage_atlas(course_root):
             "bytes": len(content), "views": views}
 
 
-def sync(course_root, export):
+def research_bridge(slug):
+    """Connect the preserved chapter to current research without changing its lessons."""
+    if slug == 'receptor-ligand':
+        title = 'Use the evidence chain to evaluate a product'
+        intro = 'Read a biological claim from the measured step forward. Then ask which next observation would change a development decision or a valuation assumption.'
+        steps = [
+            ('Locate the measurement', 'Binding, a cellular response, tissue exposure and patient benefit answer different questions. Name the measured endpoint and the arrow that remains untested.', '#match-the-measurement-to-the-arrow-you-want-to-test', 'Match the claim to its evidence'),
+            ('Connect biology to the decision', 'Follow the mechanism into disease context, relevant patients, alternatives and the next experiment. A stronger binding result changes value only through a defensible consequence for development or use.', '#the-biological-chain-determines-the-economic-argmax', 'Follow the biological decision chain'),
+            ('Revisit a dated investment case', 'Choose one disclosed deal. Identify the clinical probability, development time, cost or adoption assumption the next result could change; leave unsupported inputs unknown.', '/digital-biology/deals/framework/#valuation-evidence', 'Apply the valuation evidence table'),
+        ]
+    else:
+        title = 'Connect model work to a funded research decision'
+        intro = 'Distinguish a better candidate, a better predictor and a better decision process. Follow the learning across organizations and into clinical work, production and commercial delivery.'
+        steps = [
+            ('Name what is learning', 'Experimental feedback can change candidate selection, a predictive model or a policy. Identify the actual update and its baseline before describing a system as reinforcement learning.', '#experimental-feedback-can-update-selection-prediction-or-a-policy', 'Separate the three learning objects'),
+            ('Price the information', 'Expected value of sample information (EVSI) concerns the decision improvement a study could enable. Compare it with study cost and delay; more data alone does not establish more value.', '#experimental-information-has-value-through-the-decisions-it-changes', 'Connect evidence to the next decision'),
+            ('Fund the complete workflow', 'Separate capacity investment from campaign spending. Include integration, people, failed runs and handoffs; then identify which lifecycle task and accountable decision the funding supports.', '#fixed-capex-creates-capacity-the-next-campaign-consumes-opex', 'Trace CAPEX, OPEX and capacity'),
+        ]
+    items = ''.join(f'<li><h3>{escape(title)}</h3><p>{escape(body)}</p><a href="{url}">{escape(label)} →</a></li>' for title, body, url, label in steps)
+    return (f'<section class="public-research-bridge" aria-labelledby="research-route-title"><h2 id="research-route-title">{title}</h2><p>{intro}</p><ol>{items}</ol>'
+            '<nav aria-label="Apply this course"><a href="/digital-biology/deals/framework/#valuation-evidence">Evidence and valuation →</a>'
+            '<a href="/digital-biology/deals/framework/#ai-lifecycle">AI across the drug lifecycle →</a>'
+            '<a href="/digital-biology/#weekly">Latest technical reports →</a></nav></section>')
+
+
+def sync(course_root, export=None, *, chapters_only=False):
     destination = SITE / "course"
     manifest = json.loads((course_root / "course/assets/research/section-figures/manifest.json").read_text())
     chapters = []
@@ -161,9 +186,10 @@ def sync(course_root, export):
                       f'<a href="{BASE}receptor-ligand/"'+(' aria-current="page"' if slug == 'receptor-ligand' else '')+'>Receptor biology</a>'
                       f'<a href="{BASE}techbio-economics/"'+(' aria-current="page"' if slug == 'techbio-economics' else '')+'>ML &amp; economics</a>'
                       '<a href="/digital-biology/deals/">Daily BD &amp; VC deals</a></nav>')
-        styles = '<style>.public-course-nav{position:static;display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:22px;font-size:14px;line-height:1.6}.public-course-nav a{display:inline-flex;align-items:center;min-height:36px;color:var(--viz-series-1);text-decoration:underline;text-underline-offset:4px}.public-course-nav a[aria-current]{font-weight:650}</style>'
+        styles = '<style>.public-course-nav{position:static;display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:22px;font-size:14px;line-height:1.6}.public-course-nav a{display:inline-flex;align-items:center;min-height:36px;color:var(--viz-series-1);text-decoration:underline;text-underline-offset:4px}.public-course-nav a[aria-current]{font-weight:650}.public-research-bridge{border-block:1px solid var(--viz-grid,#b9cbc3);padding:24px 0;margin-top:24px}.public-research-bridge h2{font-size:clamp(1.25rem,2vw,1.6rem);line-height:1.3;margin:0 0 12px}.public-research-bridge p{letter-spacing:normal;text-transform:none;font-size:.96rem;line-height:1.65}.public-research-bridge>p{max-width:76ch}.public-research-bridge ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding:0;list-style:none;margin:20px 0}.public-research-bridge h3{font-size:1rem;line-height:1.4;margin:0 0 8px}.public-research-bridge li p{font-size:.92rem;line-height:1.6;margin:0 0 8px}.public-research-bridge a{display:inline-flex;align-items:center;min-height:44px;color:var(--viz-series-1);text-underline-offset:4px;font-size:.9rem}.public-research-bridge nav{position:static;display:flex;flex-wrap:wrap;gap:4px 24px;padding:0;margin:0}.public-research-bridge a:focus-visible{outline:2px solid currentColor;outline-offset:3px}@media(max-width:700px){.public-research-bridge ol{grid-template-columns:1fr;gap:20px}}@media(max-width:360px){.public-research-bridge{overflow-wrap:anywhere}}</style><noscript><style>span.equation{display:inline-block;box-sizing:border-box;max-width:100%;overflow-x:auto;vertical-align:middle}</style></noscript>'
         text = text.replace('</head>', metadata + styles + '</head>', 1).replace('<header>', '<header>' + navigation, 1)
         text = with_chapter_art(text, slug)
+        text = text.replace('</header>', research_bridge(slug) + '</header>', 1)
         path = destination / slug / "index.html"
         writes[path] = text.encode("utf-8")
         chapters.append({"slug": slug, "title": title, "description": description, "url": BASE+slug+"/",
@@ -176,6 +202,13 @@ def sync(course_root, export):
     preview = preview.replace('>', '>'+colors, 1)
     writes[destination / "recognition-preview.svg"] = preview.encode("utf-8")
     writes[ROOT / "editorial/digital-biology/illustrated-course.json"] = (json.dumps({"title":"The illustrated Digital Biology course", "section_count":sum(row["section_count"] for row in chapters), "chapters":chapters}, ensure_ascii=False, indent=2)+"\n").encode("utf-8")
+    if chapters_only:
+        for path, data in writes.items():
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(data)
+        return {"chapters": len(chapters), "illustrated_sections": sum(c['section_count'] for c in chapters)}
+    if export is None:
+        raise ValueError("An approved export is required when staging lesson history")
     # Preserve all published editions and refuse conflicting or older history.
     old = json.loads((destination / "current.json").read_text())
     current_bytes = (export / "current.json").read_bytes()
@@ -223,12 +256,15 @@ def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("--course-root", type=Path, required=True)
     parser.add_argument("--export", type=Path)
-    parser.add_argument("--atlas-only", action="store_true",
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--atlas-only", action="store_true",
                         help="Stage only the independent central-dogma reference")
+    scope.add_argument("--chapters-only", action="store_true",
+                       help="Stage only the two research chapters; preserve all lesson history")
     args = parser.parse_args(argv)
-    if not args.atlas_only and args.export is None:
-        parser.error("--export is required unless --atlas-only is used")
-    report = stage_atlas(args.course_root) if args.atlas_only else sync(args.course_root, args.export)
+    if not args.atlas_only and not args.chapters_only and args.export is None:
+        parser.error("--export is required unless --atlas-only or --chapters-only is used")
+    report = stage_atlas(args.course_root) if args.atlas_only else sync(args.course_root, args.export, chapters_only=args.chapters_only)
     print(json.dumps(report))
 
 

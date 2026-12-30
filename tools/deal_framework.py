@@ -33,6 +33,20 @@ def validate(framework, catalog):
     for row in [framework["patent_lens"], *framework["patent_lens"]["cases"], *framework["comparables"]["rows"]]:
         if not row.get("references") or any(key not in refs for key in row["references"]):
             raise ValueError("Every worked example needs a known reference")
+    for lens in framework.get("research_lenses", []):
+        if not re.fullmatch(r"[a-z0-9-]+", lens["id"]) or lens["id"] in ids:
+            raise ValueError("Invalid or duplicate research lens")
+        ids.add(lens["id"])
+        if any(not lens.get(key) for key in ["title", "summary", "intro", "rows", "links"]):
+            raise ValueError("A research lens needs evidence and a reading route")
+        for row in lens["rows"]:
+            if any(not row.get(key) for key in ["question", "evidence", "decision", "references"]):
+                raise ValueError("A research question needs evidence and a decision")
+            if any(key not in refs for key in row["references"]):
+                raise ValueError("Research lenses need known references")
+        for link in lens["links"]:
+            if not link.get("label") or not link.get("url", "").startswith("/digital-biology/"):
+                raise ValueError("Research routes must link to the public Digital Biology site")
 
 
 def render(framework, catalog, fund_catalog=None):
@@ -59,6 +73,19 @@ def render(framework, catalog, fund_catalog=None):
     source_rows = "".join(f'<li><a href="{escape(s["url"], quote=True)}" rel="noreferrer">{escape(s["name"])}</a><span>{escape(s["role"])}</span></li>'
                           for s in [catalog["anchor"], *catalog["peers"]])
     contents = "".join(f'<li><a href="#{s["id"]}">{escape(s["title"])}</a></li>' for s in framework["steps"])
+    routes, research = [], []
+    for lens in framework.get("research_lenses", []):
+        routes.append(f'<a href="#{lens["id"]}"><strong>{escape(lens["title"])}</strong><span>{escape(lens["summary"])}</span><span aria-hidden="true">↓</span></a>')
+        rows = ''.join(f'''<tr><th scope="row">{escape(row['question'])}</th>
+<td><span class="framework-cell-label" aria-hidden="true">Evidence to check</span>{escape(row['evidence'])}{citations(row['references'])}</td>
+<td><span class="framework-cell-label" aria-hidden="true">Decision affected</span>{escape(row['decision'])}</td></tr>''' for row in lens['rows'])
+        links = ''.join(f'<a href="{escape(link["url"], quote=True)}">{escape(link["label"])}</a>' for link in lens['links'])
+        research.append(f'''<section class="framework-section framework-lens" id="{lens['id']}" aria-labelledby="{lens['id']}-title">
+<h2 id="{lens['id']}-title">{escape(lens['title'])}</h2><p>{escape(lens['intro'])}</p>
+<table class="framework-evidence"><caption>{escape(lens['summary'])}</caption><thead><tr><th scope="col">Research question</th><th scope="col">Evidence to check</th><th scope="col">Decision affected</th></tr></thead><tbody>{rows}</tbody></table>
+<nav class="framework-reading" aria-label="Continue this research">{links}</nav></section>''')
+    research_navigation = ''.join(f'<a href="#{lens["id"]}">{escape(lens["title"])}</a>' for lens in framework.get('research_lenses', []))
+    routes = ('<nav class="framework-routes" aria-label="Two research paths">' + ''.join(routes) + '</nav>') if routes else ''
     fund_section = ''
     fund_navigation = ''
     if fund_catalog is not None:
@@ -95,11 +122,12 @@ def render(framework, catalog, fund_catalog=None):
     return f'''<header class="deal-mast framework-mast">
 <div class="deal-dateline"><span>{escape(framework['subtitle'])}</span> Updated <time datetime="{reviewed}">{reviewed:%b} {reviewed.day}, {reviewed.year}</time></div>
 <h1>{escape(framework['title'])}</h1><p>{escape(framework['summary'])}</p>
-<a class="framework-back" href="/digital-biology/deals/">← Read the daily deals and choose an earlier day</a></header>
+<a class="framework-back" href="/digital-biology/deals/">← Read the daily deals and choose an earlier day</a>{routes}</header>
 <div class="framework-layout"><aside class="framework-index"><nav aria-label="Analysis framework">
 <h2>Seven questions</h2><ol>{contents}</ol><a href="#patent-lens">The patent-map test</a>
-<a href="#comparables">Historical deal examples</a><a href="#daily-review">Daily review &amp; sources</a>{fund_navigation}</nav></aside>
+{research_navigation}<a href="#comparables">Historical deal examples</a><a href="#daily-review">Daily review &amp; sources</a>{fund_navigation}</nav></aside>
 <div class="framework-copy"><p class="framework-thesis">{escape(framework['thesis'])}</p>{steps}
+{''.join(research)}
 <section class="framework-section" id="patent-lens"><h2>{escape(patent['title'])}</h2>
 {''.join('<p>'+escape(p)+'</p>' for p in patent['paragraphs'])}{citations(patent['references'])}
 {examples}<p class="framework-note">{escape(patent['limit'])}</p></section>

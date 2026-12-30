@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22",
+  "updated": "2026-12-30",
   "title": "What is the buyer paying to learn?",
   "subtitle": "A framework for reading daily BD and VC deals",
   "summary": "A useful deal analysis connects the rights being transferred, the evidence behind a product and the next decision the capital can fund. A target pair, a headline price or a famous investor is only the start.",
@@ -240,6 +240,159 @@
       "label": "Sanofi / Dren-0201 · original agreement announcement · March 20, 2025",
       "url": "https://www.drenbio.com/assets/pdf/Sanofi_Dren%20Bio_Press%20Release_20Mar2025.pdf",
       "access": "Three-page original announcement PDF read."
+    },
+    {
+      "id": "dcf-method",
+      "label": "Aswath Damodaran · NYU Stern · DCF valuation questions",
+      "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/valquestions/valquestions.htm",
+      "access": "Public teaching material read December 30, 2026; used for cash-flow boundaries and assumptions, not a drug-specific price estimate."
+    },
+    {
+      "id": "risk-method",
+      "label": "Aswath Damodaran · NYU Stern · scenarios, decision trees and drug development",
+      "url": "https://pages.stern.nyu.edu/~adamodar/pdfiles/valrisk/ch6.pdf",
+      "access": "Public original methods chapter read December 30, 2026; pharmaceutical decision trees, conditional spending and consistent risk treatment."
+    },
+    {
+      "id": "ai-context",
+      "label": "FDA · AI context of use · January 2025 draft guidance",
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/considerations-use-artificial-intelligence-support-regulatory-decision-making-drug-and-biological",
+      "access": "Public FDA guidance page and draft read December 30, 2026; draft, not for implementation, non-binding recommendations."
+    },
+    {
+      "id": "q8-development",
+      "label": "ICH Q8(R2) · Pharmaceutical Development · FDA",
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q8r2-pharmaceutical-development",
+      "access": "Public FDA guidance and ICH text read December 30, 2026; pharmaceutical development, quality attributes and process understanding."
+    }
+  ],
+  "research_lenses": [
+    {
+      "id": "valuation-evidence",
+      "title": "From evidence to a valuation",
+      "summary": "Connect the disease, competing products and licensed cash flows before comparing a headline price.",
+      "intro": "Apply the seven questions to a dated investment case. Discounted cash flow (DCF) values the cash flows within a defined boundary; risk-adjusted net present value (rNPV) also makes the development paths and their probabilities explicit. Start with assumptions that can be checked, and retain a range when the inputs remain uncertain.",
+      "rows": [
+        {
+          "question": "Which patients and alternatives?",
+          "evidence": "Define the indication, treatment line, geography, eligible and reachable patients, current care and competing pipelines. Check population, comparator and follow-up before transferring a clinical result into a market assumption.",
+          "decision": "Change the addressable population, differentiation or adoption assumption; disease burden alone is not obtainable revenue.",
+          "references": [
+            "dcf-method"
+          ]
+        },
+        {
+          "question": "Which cash flows belong to this deal?",
+          "evidence": "Separate territory and product rights, upfront and deferred cash, contingent milestones, royalties, cost sharing and remaining obligations. Keep asset value, enterprise value, equity value and financing-round valuation distinct.",
+          "decision": "Value only the rights acquired. A milestone ceiling is a possible contractual payment, not the present value of the program.",
+          "references": [
+            "bnt",
+            "dcf-method"
+          ]
+        },
+        {
+          "question": "What drives DCF and rNPV?",
+          "evidence": "Show net price, uptake, launch timing, exclusivity, manufacturing and commercial costs, tax and reinvestment. In rNPV, weight future cash flows by the relevant development paths and when costs are incurred. Explain the discount rate and avoid counting the same risk twice.",
+          "decision": "Report sensitivity to success probability, delay, price and competition. Missing inputs support an explicit unknown, not an invented point estimate.",
+          "references": [
+            "dcf-method",
+            "risk-method"
+          ]
+        },
+        {
+          "question": "What extra value can this buyer create?",
+          "evidence": "Compare the standalone program with buyer-specific development capacity, trial access, manufacturing, distribution and combinations. Deduct integration costs, added investment and overlap with the existing portfolio; compare build, license, acquire and wait.",
+          "decision": "Keep synergy separate from standalone value and from the price paid. A strategic explanation needs evidence before it becomes a cash-flow assumption.",
+          "references": [
+            "dcf-method"
+          ]
+        },
+        {
+          "question": "Which result changes the range?",
+          "evidence": "Name the next clinical, regulatory, manufacturing or commercial observation and its date. State which probability, cost, timing or demand assumption it would change, alongside the strongest competing explanation.",
+          "decision": "Revisit the dated case when evidence changes. Keep a model revision separate from a new transaction announcement.",
+          "references": [
+            "risk-method"
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "Study biological evidence →",
+          "url": "/digital-biology/course/receptor-ligand/"
+        },
+        {
+          "label": "Study research costs and decisions →",
+          "url": "/digital-biology/course/techbio-economics/"
+        },
+        {
+          "label": "Apply this to disclosed deals →",
+          "url": "/digital-biology/deals/#deal-map"
+        }
+      ]
+    },
+    {
+      "id": "ai-lifecycle",
+      "title": "Follow AI through the drug lifecycle",
+      "summary": "Identify the task, decision owner, evidence and full cost at each stage.",
+      "intro": "AI can support different tasks across a drug program. Evaluate the specific use, its comparison and the consequence of error; adoption of one tool does not validate the entire program. The FDA source below is a January 2025 draft about a defined context of use, not an approval of a model or a substitute for clinical evidence.",
+      "rows": [
+        {
+          "question": "Project selection and disease strategy",
+          "evidence": "Connect unmet need, target evidence, patient segments and competing pipelines. Specify whether AI retrieves evidence, ranks hypotheses or recommends a portfolio choice; retain provenance, review disagreements and test against a stated baseline.",
+          "decision": "Judge expected outcomes, costly errors and full cost against a stated baseline. Confirming the original project choice can be useful; a changed choice alone does not establish improvement.",
+          "references": [
+            "ai-context"
+          ]
+        },
+        {
+          "question": "Discovery, design and experiments",
+          "evidence": "Connect folding, molecular design, simulation and lab automation to independent assays, prospective selection, failures and reproducibility. Include compute, assay, setup, repeat and human-review costs.",
+          "decision": "Ask whether the workflow improves valid results per time and full cost at comparable quality. A simulated score is not a patient outcome.",
+          "references": [
+            "ai-context"
+          ]
+        },
+        {
+          "question": "Cross-organization collaboration",
+          "evidence": "Map who supplies data, trains or deploys the model, runs experiments and signs off the decision. Check data and model rights, permitted reuse, external validation, handoff, version changes and integration responsibilities.",
+          "decision": "A partnership creates an operating hypothesis. Verify access and accountable delivery before crediting faster learning or shared-platform value.",
+          "references": [
+            "ai-context"
+          ]
+        },
+        {
+          "question": "Clinical development and regulatory use",
+          "evidence": "Name the task: trial design, eligibility review, site selection, monitoring or an analysis used in a submission. Check representative data, errors, human oversight and prospective performance in that setting; distinguish operational gains from treatment effects.",
+          "decision": "Judge the evidence needed for the defined use and the risk of a wrong decision. Faster enrollment does not prove efficacy.",
+          "references": [
+            "ai-context"
+          ]
+        },
+        {
+          "question": "Production and commercialization",
+          "evidence": "For process development, quality review or supply planning, connect model output to product quality, process controls, validation and change control. For commercial planning, check access, demand and fulfillment separately from promotional claims.",
+          "decision": "Track verified quality, yield, reliability, lead time and full operating cost. A local productivity gain still needs a path to product delivery and economic value.",
+          "references": [
+            "q8-development",
+            "ai-context"
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "Read technical changes and measurements →",
+          "url": "/digital-biology/#weekly"
+        },
+        {
+          "label": "Study the research decision system →",
+          "url": "/digital-biology/course/techbio-economics/"
+        },
+        {
+          "label": "Read the biological evidence chain →",
+          "url": "/digital-biology/course/receptor-ligand/"
+        }
+      ]
     }
   ]
 }
