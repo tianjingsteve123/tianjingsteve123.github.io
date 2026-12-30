@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#153d36">
-<title>Digital Biology · Technology Daily · December 21, 2026 · Tianjing Zhang</title><meta name="description" content="A weight conversion can first appear during graph capture">
+<title>Digital Biology · Technology Daily · December 21, 2026 · Tianjing Zhang</title><meta name="description" content="Why a weight conversion can wait until graph capture">
 <link rel="alternate" type="application/rss+xml" title="Tianjing Zhang · Notes and briefings" href="/feed.xml">
 <link rel="canonical" href="https://tianjingsteve123.github.io/digital-biology/daily/2026-12-21/"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website"><meta property="og:locale" content="en_US">
-<meta property="og:title" content="Digital Biology · Technology Daily · December 21, 2026"><meta property="og:description" content="A weight conversion can first appear during graph capture"><meta property="og:url" content="https://tianjingsteve123.github.io/digital-biology/daily/2026-12-21/">
+<meta property="og:title" content="Digital Biology · Technology Daily · December 21, 2026"><meta property="og:description" content="Why a weight conversion can wait until graph capture"><meta property="og:url" content="https://tianjingsteve123.github.io/digital-biology/daily/2026-12-21/">
 <meta property="og:image" content="https://tianjingsteve123.github.io/assets/demos/digital-biology-course-desktop.png?v=db6145b8d7de"><meta property="og:image:alt" content="Digital Biology on desktop">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/digital-biology/weekly.css?v=f23e3815dabd">
@@ -44,9 +44,9 @@
 <g fill="url(#atom)"><circle cx="28" cy="93" r="8"/><circle cx="131" cy="26" r="10"/>
 <circle cx="207" cy="116" r="8"/><circle cx="101" cy="172" r="10"/></g></svg>
 <h2 id="aidd-title">AI drug discovery</h2>
-<h3>A weight conversion can first appear during graph capture</h3></header>
+<h3>Why a weight conversion can wait until graph capture</h3></header>
 <div class="byline"><time datetime="2026-12-21">December 21</time> <span>· ColabFold-CUDA maintainers</span></div>
-<p>Commit c820358 changes the K-major weight-conversion path used by the sm_100 pair-track implementation. Under memory pressure, block sizes can change between passes, so graph capture may encounter a weight that has not yet been converted. The previous path then performed a blocking host copy and allocation inside capture. The patch detects capture, uses a separate nonblocking stream for the copies, waits for completion and temporarily relaxes the thread&#x27;s capture mode. The commit cites a related Hopper-branch failure for Boltz-2 on 9g2g with --memory=14; it does not establish a speedup or a regression pass across GPU architectures. The UTC commit time is December 20, 22:13, or December 21, 06:13 in Shanghai. Independent GPU testing remains open.</p>
+<p>Under memory pressure, block sizes can change between passes. When that happens, the sm_100 pair-track implementation may first encounter an unconverted weight during graph capture. The old K-major weight-conversion path would allocate memory and perform a blocking host copy inside capture. Commit c820358 detects capture, uses a separate nonblocking stream for the copies, waits for them to finish and temporarily relaxes the thread’s capture mode. The commit cites a related failure on the Hopper branch when running Boltz-2 on 9g2g with --memory=14. The timestamp is December 20 at 22:13 UTC, or December 21 at 06:13 in Shanghai. The commit establishes neither a speedup nor a regression pass across GPU architectures. Independent GPU testing remains open.</p>
 
 <div class="refs" role="group" aria-label="References"><a href="https://github.com/sokrypton/colabfold-cuda/commit/c820358ccbe137e3abc75a4e3f3710c140a668a7" rel="noreferrer">Exact commit · change and failure context</a></div>
 </article>

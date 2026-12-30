@@ -10,8 +10,8 @@
         "publisher": "Google DeepMind",
         "date": "2026-12-15",
         "evidence_type": "Developer benchmark",
-        "title": "Five more predictions cleared 0.90",
-        "summary": "For 15 CASP17 targets with experimental structures public by November 29, the number scoring at least 0.90 on TM-score rose from five to ten. On target T1331, Pengfei Tian and colleagues added more than 500 distant relatives to the sequence alignment. The score rose from 0.40 to 0.98 without adding their structures as templates.",
+        "title": "Five more predictions reached the 0.90 TM-score threshold",
+        "summary": "The comparison covered 15 CASP17 targets whose experimental structures were public by November 29. The number of predictions with a TM-score of at least 0.90 rose from five to ten. For target T1331, Pengfei Tian and colleagues added more than 500 distant relatives to the sequence alignment without using their structures as templates. The score rose from 0.40 to 0.98.",
         "references": [
           {
             "label": "Tian, Singh & Colwell · Fig. 1",
@@ -28,8 +28,8 @@
         "publisher": "Nature",
         "date": "2026-12-16",
         "evidence_type": "Peer-reviewed research",
-        "title": "A good fit can hide a wrong interface",
-        "summary": "Junjie Zhu and colleagues tested IDPFold2 against X-ray scattering data for 439 proteins and NMR chemical shifts for 659. In a separate test of complexes, one example (SASDTZ8) reproduced the scattering curve even though few sampled structures recovered the contacts between the two proteins.",
+        "title": "A scattering curve can fit even when the interface is wrong",
+        "summary": "Junjie Zhu and colleagues compared IDPFold2 predictions with X-ray scattering data for 439 proteins and NMR chemical shifts for 659. In a separate test of protein complexes, the model reproduced the scattering curve for SASDTZ8 even though few of the structures it sampled captured the contacts between the two proteins.",
         "references": [
           {
             "label": "Zhu et al. · Figs. 3 and 4",
@@ -43,7 +43,7 @@
         "date": "2026-12-17",
         "evidence_type": "Research announcement",
         "title": "Which leads deserve lab time?",
-        "summary": "Anthropic scientists selected several hundred ideas from tens of thousands of candidates that Claude agents proposed while examining public biological data. They published the evidence for each claim and reported preliminary lab support for four. Without a representative test set, those four tell us little about the catalog’s overall success rate.",
+        "summary": "Claude agents proposed tens of thousands of ideas while examining public biological data. Anthropic scientists selected several hundred, published the evidence behind each claim and reported preliminary lab support for four. Without a representative test set, those four results tell us little about the overall success rate of the catalog.",
         "references": [
           {
             "label": "Claude Conjectures",
@@ -131,9 +131,9 @@
   },
   "highlights": {
     "aidd": {
-      "title": "One fold or many?",
-      "summary": "Google DeepMind reports that changing the sequence alignments supplied to AlphaFold 3 raised the mean TM-score from 0.66 to 0.84 on 15 CASP17 targets. That score measures how closely a prediction matches one reference structure. A new Nature paper asks which other shapes the same protein can adopt.",
-      "takeaway": "In comparisons with molecular simulations, IDPFold2 often found the right shapes but missed how frequently they occurred. That matters when a drug can bind only one of them.",
+      "title": "How many shapes can one protein take?",
+      "summary": "Google DeepMind reports that changing the sequence alignments supplied to AlphaFold 3 raised the mean TM-score from 0.66 to 0.84 across 15 CASP17 targets. The score measures how closely a prediction matches a single reference structure. A new paper in Nature asks what other shapes the same protein can adopt.",
+      "takeaway": "Compared with molecular simulations, IDPFold2 often found the right shapes but misjudged how often each occurred. For a drug that can bind to just one shape, it matters how often the protein takes that shape.",
       "references": [
         {
           "date": "2026-12-15",
@@ -182,5 +182,5 @@
       ]
     }
   },
-  "technology_dek": "Google DeepMind reports that changing the sequence alignments supplied to AlphaFold 3 raised the mean TM-score from 0.66 to 0.84 on 15 CASP17 targets. That score measures how closely a prediction matches one reference structure. A new Nature paper asks which other shapes the same protein can adopt."
+  "technology_dek": "Google DeepMind reports that changing the sequence alignments supplied to AlphaFold 3 raised the mean TM-score from 0.66 to 0.84 across 15 CASP17 targets. The score measures how closely a prediction matches a single reference structure. A new paper in Nature asks what other shapes the same protein can adopt."
 }
