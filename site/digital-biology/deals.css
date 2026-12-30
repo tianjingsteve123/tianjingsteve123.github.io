@@ -74,6 +74,7 @@
 .decision p {font-size:.98rem}
 .decision p:first-child {margin-top:0}
 .decision strong {margin-right:.3rem}
+.evidence-note a {display:inline-block;min-width:1.65rem;text-align:center;color:var(--leaf);font:600 .86rem/1.65rem var(--sans);text-underline-offset:.17em}
 .deal-refs .refs {padding:.25rem 0 .9rem;font-size:.89rem}
 .case-actions {display:flex;gap:1rem;flex-wrap:wrap;justify-content:space-between}
 .case-actions a {display:inline-block;font-size:.9rem;padding:.65rem 0}

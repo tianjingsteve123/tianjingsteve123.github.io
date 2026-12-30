@@ -102,7 +102,8 @@
   const labels = JSON.parse(document.querySelector('[data-deals-translations]')?.textContent || '{}');
   const searchable = new Map(payload.cases.map(row => {
     const fields = [row.parties, row.title, row.asset, row.modality, ...row.targets,
-      row.target_context, row.stage, row.status, row.evidence_gate, row.watch].filter(Boolean);
+      row.target_context, row.stage, row.status, row.evidence_gate, row.watch, row.review_finding,
+      ...(row.fund_links || []).flatMap(link => [link.entity, link.role, fundIndex.get(link.fund_id)?.name])].filter(Boolean);
     return [row.id, fields.flatMap(value => [value, labels[value] || '']).join(' ').toLocaleLowerCase()];
   }));
   const updateComparison = () => {

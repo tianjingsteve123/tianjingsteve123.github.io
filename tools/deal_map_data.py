@@ -137,6 +137,8 @@ def build_map_data(issue, funds=None):
             "biotech_scope": row.get("biotech_scope", ""),
             "economics": economics,
         })
+        if "evidence_review" in row:
+            case["review_finding"] = _text(row["evidence_review"]["finding"], "review finding")
         cases.append(case)
     return {"version": 1, "edition_date": edition_date.isoformat(),
             "cutoff": issue["cutoff"], "cases": cases, "funds": public_funds}

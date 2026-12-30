@@ -161,7 +161,16 @@
         "royalties": "Not applicable",
         "financing": "More than RMB 100M seed completed; Qiming led. Valuation undisclosed.",
         "rights": "Equity financing; returning investor and incubator Matwings retains control."
-      }
+      },
+      "biotech_scope": "Biowings applies AI protein engineering to therapeutic discovery.",
+      "fund_links": [
+        {
+          "fund_id": "qiming",
+          "entity": "Qiming Venture Partners",
+          "role": "Led the seed round of more than RMB 100 million",
+          "reference_index": 0
+        }
+      ]
     },
     {
       "id": "noetik-intermountain",

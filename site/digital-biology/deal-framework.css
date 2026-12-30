@@ -24,6 +24,8 @@
 .framework-sources{list-style:none;padding:0}
 .framework-sources li{display:grid;grid-template-columns:10rem minmax(0,1fr);gap:1rem;padding:.75rem 0;border-top:1px solid var(--rule);font-size:.95rem}
 .framework-sources a{font-weight:600;color:var(--leaf)}
+.framework-sources .refs{display:flex;flex-wrap:wrap;gap:.1rem 1rem;margin:.35rem 0 0;font-size:.84rem}
+.framework-sources .refs a{display:inline-block;padding:.24rem 0;line-height:1.45;text-underline-offset:3px}
 .framework-copy,.framework-index{overflow-wrap:anywhere}
 .framework-routes{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin:1.4rem 0 0;border-block:1px solid var(--rule);padding:1.2rem 0}
 .framework-routes>a{display:grid;grid-template-columns:1fr auto;gap:.4rem 1rem;color:var(--leaf);text-decoration:none;align-content:start}

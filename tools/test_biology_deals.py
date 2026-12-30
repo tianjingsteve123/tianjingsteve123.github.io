@@ -54,6 +54,33 @@ class DealEvidenceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Duplicate event'):
             self.load_one(duplicate)
 
+    def test_review_is_local_to_the_case_and_bilingual(self):
+        issue = json.loads((ROOT / 'editorial/digital-biology/deals/2026-12-30.json').read_text())
+        translations, _ = deal_i18n.catalog()
+        for row in self.load_one(issue)[0]['cases']:
+            review = row['evidence_review']
+            self.assertIn(review['finding'], translations)
+            self.assertIn(deals.REVIEW_LABELS[review['status']], translations)
+            rendered = deals.evidence_note(row)
+            links = Elements(rendered).attributes('a')
+            self.assertEqual([a['href'] for a in links], [row['references'][i][1] for i in review['references']])
+            self.assertNotIn('Rosalind-style review', deals.case_fields(row)[1])
+        self.assertEqual(deals.evidence_note(self.latest['cases'][0]), '')
+
+    def test_review_rejects_invalid_references_dates_and_partial_editions(self):
+        issue = json.loads((ROOT / 'editorial/digital-biology/deals/2026-12-30.json').read_text())
+        first = issue['cases'][0]
+        for indices in ([], [-1], [True], [0, 0], [len(first['references'])]):
+            first['evidence_review']['references'] = indices
+            with self.assertRaisesRegex(ValueError, 'distinct references'):
+                self.load_one(issue)
+        first.pop('evidence_review')
+        with self.assertRaisesRegex(ValueError, 'Missing case evidence'):
+            self.load_one(issue)
+        issue['reviewed_on'] = '2026-12-29'
+        with self.assertRaisesRegex(ValueError, 'predate'):
+            self.load_one(issue)
+
     def test_inapplicable_fields_do_not_hide_evidence_or_qualified_updates(self):
         rows = {row["id"]: row for issue in deals.load_deals(ROOT / 'editorial/digital-biology/deals')
                 for row in issue['cases']}

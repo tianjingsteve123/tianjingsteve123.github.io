@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "title": "What is the buyer paying to learn?",
   "subtitle": "How I read licensing deals, acquisitions and venture rounds",
   "summary": "A target pair, a headline price or a familiar investor’s name might catch my eye. To judge the deal, I want to know which rights changed hands, what the evidence says about the product and which decision the money could help settle.",
@@ -264,6 +264,90 @@
       "label": "ICH Q8(R2) · Pharmaceutical Development · FDA",
       "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q8r2-pharmaceutical-development",
       "access": "Public FDA guidance and ICH text read December 30, 2026; pharmaceutical development, quality attributes and process understanding."
+    },
+    {
+      "id": "biomni",
+      "label": "Stanford Biomni · code",
+      "url": "https://github.com/snap-stanford/Biomni",
+      "access": "Reviewed public source on December 31, 2026 for research methods only."
+    },
+    {
+      "id": "biomni-lab",
+      "label": "Biomni Lab",
+      "url": "https://biomni.phylo.bio/",
+      "access": "Reviewed public source on December 31, 2026 for research methods only."
+    },
+    {
+      "id": "target-atlas",
+      "label": "Phylo · Target Atlas",
+      "url": "https://phylo.bio/blog/target-atlas-mjff#target-profile-pages",
+      "access": "Reviewed public source on December 31, 2026 for research methods only."
+    },
+    {
+      "id": "grounding",
+      "label": "Phylo · checking conclusions",
+      "url": "https://phylo.bio/research/faithful-scientific-collaborators#grounding-rubric",
+      "access": "Reviewed public source on December 31, 2026 for research methods only."
+    },
+    {
+      "id": "paperqa",
+      "label": "FutureHouse · PaperQA2",
+      "url": "https://github.com/Future-House/paper-qa#paperqa2-algorithm",
+      "access": "Reviewed public source on December 31, 2026 for research methods only."
+    },
+    {
+      "id": "robin",
+      "label": "FutureHouse · Robin",
+      "url": "https://github.com/Future-House/robin",
+      "access": "Reviewed public source on December 31, 2026 for research methods only."
+    },
+    {
+      "id": "robin-paper",
+      "label": "Robin in Nature · May 2026",
+      "url": "https://www.nature.com/articles/s41586-026-10652-y",
+      "access": "Reviewed public source on December 31, 2026 for research methods only."
+    },
+    {
+      "id": "swarm",
+      "label": "Phylo · Biomni Swarm",
+      "url": "https://phylo.bio/blog/biomni-agent-swarm",
+      "access": "Reviewed public source on December 31, 2026 for research methods only."
+    },
+    {
+      "id": "kosmos",
+      "label": "Edison · How We Built Kosmos",
+      "url": "https://advances.edisonscientific.com/research/how-we-built-kosmos/",
+      "access": "May 18, 2026. Read December 31, 2026 for its discussion of persistent research and revising expectations."
+    },
+    {
+      "id": "case-chemiphar-gsh-nc2600",
+      "label": "NC-2600 · deal review",
+      "url": "https://tianjingsteve123.github.io/digital-biology/deals/2026-12-30/#chemiphar-gsh-nc2600",
+      "access": "Editorial example with links to the original sources."
+    },
+    {
+      "id": "case-yaojing-kardia-shuttle",
+      "label": "Yaojing · deal review",
+      "url": "https://tianjingsteve123.github.io/digital-biology/deals/2026-12-30/#yaojing-kardia-shuttle",
+      "access": "Editorial example with links to the original sources."
+    },
+    {
+      "id": "case-atomatrix-jeju-canddie",
+      "label": "Atomatrix · deal review",
+      "url": "https://tianjingsteve123.github.io/digital-biology/deals/2026-12-30/#atomatrix-jeju-canddie",
+      "access": "Editorial example with links to the original sources."
+    },
+    {
+      "id": "case-santhera-highbridge-amendment",
+      "label": "Santhera · deal review",
+      "url": "https://tianjingsteve123.github.io/digital-biology/deals/2026-12-30/#santhera-highbridge-amendment",
+      "access": "Editorial example with links to the original sources."
+    },
+    {
+      "id": "case-radiopharm",
+      "label": "Radiopharm · closing",
+      "url": "https://tianjingsteve123.github.io/digital-biology/deals/2026-12-29/#radiopharm-direct-close",
+      "access": "Earlier published closing entry linked to the original offering."
     }
   ],
   "research_lenses": [
@@ -394,5 +478,50 @@
         }
       ]
     }
-  ]
+  ],
+  "evidence_review": {
+    "title": "How I check the evidence",
+    "intro": "A company can sign a license before a drug has shown any benefit in patients. I keep two records for the same deal. One follows rights and cash. The other follows the evidence for the drug.",
+    "checks": [
+      {
+        "title": "Match the evidence to the drug",
+        "body": "In the Chemiphar deal, the license names NC-2600. The organoid paper tested BAY-1797. Both act on P2X4. I record the drug, indication, comparison and endpoint alongside each source so evidence for a target stays separate from evidence for a specific treatment.",
+        "references": [
+          "case-chemiphar-gsh-nc2600",
+          "biomni",
+          "biomni-lab",
+          "target-atlas"
+        ]
+      },
+      {
+        "title": "Reconcile the numbers with the contract",
+        "body": "PaperQA2 gathers relevant passages before answering. Phylo’s December review checks whether the evidence supports each conclusion. I also recalculate the amounts. Hotgen’s filing puts upfront cash and near-term milestones in one US$28.5 million figure. The upfront portion alone is unknown. The same filing gives conflicting accounts of the royalty cap. Those are different kinds of uncertainty.",
+        "references": [
+          "case-yaojing-kardia-shuttle",
+          "paperqa",
+          "grounding"
+        ]
+      },
+      {
+        "title": "State what would change the judgment",
+        "body": "Biomni Swarm compares rival explanations. Robin revisits hypotheses after new results arrive. For Atomatrix, better rankings might save lab work, or synthesis might still determine the schedule. I would change my assessment if a prospective comparison showed that teams spent less time and money per useful result, including unsuccessful attempts.",
+        "references": [
+          "case-atomatrix-jeju-canddie",
+          "swarm",
+          "robin",
+          "robin-paper"
+        ]
+      },
+      {
+        "title": "Revisit a decision after new evidence",
+        "body": "Edison describes how Kosmos revises expectations as results arrive. I keep the earlier source and record what changed. Santhera corrected the date on an English notice. It left the loan terms intact. For Radiopharm, confirmation of closing changed the status of an existing financing. It added no second round.",
+        "references": [
+          "case-santhera-highbridge-amendment",
+          "case-radiopharm",
+          "kosmos"
+        ]
+      }
+    ],
+    "limit": "These examples adapt published research methods to deal analysis. The source checks and calculations are editorial work. None of the linked systems issued an investment judgment."
+  }
 }

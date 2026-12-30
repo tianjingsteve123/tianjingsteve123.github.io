@@ -21,10 +21,7 @@
   "Daily deal map": "每日交易地图",
   "Explore the assets, the parties and the evidence the capital can buy.": "了解资产、交易双方，以及资金所支持的下一项关键证据。",
   "cases in this brief": "本期交易",
-  "10 biotech investors followed": "关注 10 家生物科技投资机构",
-  "Selected for biotech coverage; not an AUM or performance ranking.": "按生物科技领域覆盖需求选取，不代表资产管理规模或投资业绩排名。",
   "Therapeutics, discovery and biotech platforms; excludes healthcare IT, services and device-only companies.": "覆盖药物、药物发现与生物科技平台，不涵盖医疗信息技术、服务及纯器械企业。",
-  "Tracking began December 22, 2026. On earlier briefs this is a later-added reading layer, not a claim that all ten investors were monitored when those editions appeared.": "自 2026 年 12 月 22 日起追踪。往期简报中的机构筛选功能是后来补充的阅读辅助，并不表示当时已追踪全部十家机构。",
   "Why these investors and what we track →": "为什么关注这些机构，以及追踪哪些信息 →",
   "Map": "地图",
   "Compare deals": "比较交易",
@@ -125,10 +122,8 @@
   "Seven questions": "七个问题",
   "The patent-map test": "专利图谱检查",
   "Biotech investor coverage": "生物科技投资机构覆盖",
-  "Ten biotech investors we follow": "我们关注的十家生物科技投资机构",
   "Included in coverage.": "纳入范围。",
   "Outside this coverage.": "不在此范围内。",
-  "These are coverage choices, not an AUM or performance ranking. A fund appears in a case filter only when the cited disclosure establishes its participation in that specific biotechnology-related transaction. A concurrent financing does not make its investors the acquirers. An empty daily result does not establish that a fund is inactive.": "这些机构按研究覆盖需求选取，不代表资产管理规模或业绩排名。只有来源能够证明机构参与了具体的生物科技交易，才会将其列入该交易筛选结果。同期开启的融资并不意味着投资者就是收购方。某日没有结果，也不能说明机构没有活动。",
   "Explore verified investor participation in the daily map →": "在每日地图中查看已核实的机构参与情况 →",
   "Latest brief": "最新简报",
   "Next brief →": "下一期简报 →",
@@ -251,5 +246,10 @@
   "Dec 9, 2026": "2026 年 12 月 9 日",
   "Dec 09, 2026": "2026 年 12 月 9 日",
   "· checked 11:07 Shanghai": " · 北京时间 11:07 核查",
-  "Disclosed terms for the selected cases in the 2026-12-22 edition": "2026-12-22 所选交易的已披露条款"
+  "Disclosed terms for the selected cases in the 2026-12-22 edition": "2026-12-22 所选交易的已披露条款",
+  "Earlier briefs show only the investor roles verified in the original disclosures.": "往期简报只标注原始公告能确认的投资角色。",
+  "What the sources confirm.": "原文可核实",
+  "Evidence gap.": "证据缺口",
+  "How I checked these claims →": "这些判断是怎样核对的 →",
+  "Conflicting disclosures.": "披露有出入"
 }

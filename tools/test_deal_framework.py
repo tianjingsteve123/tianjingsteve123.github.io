@@ -65,6 +65,27 @@ class DealFrameworkTests(unittest.TestCase):
             self.assertIn(source["url"], html)
         self.assertIn('href="/digital-biology/deals/"', html)
 
+    def test_investor_list_is_sourced_and_count_follows_catalog(self):
+        catalog = json.loads((DATA / 'deal-funds.json').read_text())
+        values, _ = deal_i18n.catalog()
+        for row in catalog['funds']:
+            self.assertIn(row['role'], values)
+            for ref in row.get('examples', []):
+                self.assertIn(ref['label'], values)
+        for length in (len(catalog['funds']), 3):
+            catalog['funds'] = catalog['funds'][:length]
+            html = deal_framework.render(self.framework, self.catalog, catalog)
+            self.assertIn(f'{length} biotech investors we follow', html)
+            self.assertIn(f'我们关注的 {length} 家生物科技投资机构', deal_i18n.decorate(html + '</body>'))
+        catalog['funds'].append(catalog['funds'][0])
+        with self.assertRaisesRegex(ValueError, 'distinct funds'):
+            deal_framework.render(self.framework, self.catalog, catalog)
+
+    def test_evidence_method_requires_traceable_references(self):
+        self.framework['evidence_review']['checks'][0]['references'] = ['missing']
+        with self.assertRaisesRegex(ValueError, 'known references'):
+            deal_framework.render(self.framework, self.catalog)
+
 
 if __name__ == "__main__":
     unittest.main()

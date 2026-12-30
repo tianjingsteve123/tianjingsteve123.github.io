@@ -17,6 +17,8 @@ BASE = "/digital-biology/deals/"
 ANATOMY = {"target": "Target & pathway", "epitope": "Epitope", "scaffold": "Scaffold",
            "binder": "Binder", "format": "Format choices"}
 TOOLS = {"rfd4": "RFD4 design", "md": "Molecular dynamics", "rosalind": "Rosalind-style review"}
+REVIEW_LABELS = {"checked": "What the sources confirm.", "limit": "Evidence gap.",
+                 "conflict": "Conflicting disclosures.", "updated": "Source updated."}
 TRANSACTIONS = {"bd": "BD & licensing", "acquisition": "M&A", "venture": "VC financing", "financing": "Other financing"}
 COURSE_LENSES = {
     "function": ("Binding → biological function", "/digital-biology/course/receptor-ligand/", "What has been measured, and what still needs functional or clinical evidence?"),
@@ -38,6 +40,8 @@ def load_deals(folder):
     for path in sorted(folder.glob("*.json"), reverse=True):
         issue = json.loads(path.read_text(encoding="utf-8"))
         day = date.fromisoformat(issue["date"])
+        if "reviewed_on" in issue and date.fromisoformat(issue["reviewed_on"]) < day:
+            raise ValueError("Evidence review cannot predate the edition")
         cutoff = datetime.fromisoformat(issue["cutoff"])
         if (path.stem != day.isoformat() or day != cutoff.date()
                 or cutoff.utcoffset() != timedelta(hours=8) or not issue["cases"]):
@@ -73,6 +77,20 @@ def load_deals(folder):
                 if (not title.strip() or parsed.scheme != "https" or not parsed.hostname
                         or parsed.username or parsed.password or (not parsed.path.strip("/") and not parsed.fragment)):
                     raise ValueError("Expected a labeled, direct HTTPS reference")
+            if "reviewed_on" in issue and "evidence_review" not in row:
+                raise ValueError("Missing case evidence review")
+            if "evidence_review" in row:
+                review = row["evidence_review"]
+                if not isinstance(review, dict):
+                    raise ValueError("Invalid evidence review")
+                require_strings(review, ["status", "finding"])
+                citations = review.get("references")
+                if review["status"] not in REVIEW_LABELS:
+                    raise ValueError("Unknown evidence review status")
+                if (not isinstance(citations, list) or not citations
+                        or any(type(i) is not int or not 0 <= i < len(refs) for i in citations)
+                        or len(citations) != len(set(citations))):
+                    raise ValueError("Each evidence review must cite distinct references from this case")
             event = (row["id"], row["event_date"])
             primary = refs[0][1].split("#")[0].rstrip("/")
             if event in events or primary in events:
@@ -132,13 +150,29 @@ def case_fields(row):
         labels["epitope"] = "Binding site"
     if row["tools"]["rfd4"] in NOT_APPLICABLE["rfd4"]:
         del tools["rfd4"]
+    if "evidence_review" in row:
+        del tools["rosalind"]
     return definitions(labels, anatomy), definitions(tools, row["tools"])
+
+
+def evidence_note(row):
+    review = row.get("evidence_review")
+    if not review:
+        return ""
+    sources = []
+    for index in review["references"]:
+        title, url = row["references"][index]
+        sources.append(f'<a href="{esc(url)}" rel="noreferrer" aria-label="{esc(title)}">[{index + 1}]</a>')
+    return (f'<p class="evidence-note"><strong>{REVIEW_LABELS[review["status"]]}</strong> '
+            f'{esc(review["finding"])} {" ".join(sources)}</p>')
 
 
 def article(row, index, day):
     anatomy, computation = case_fields(row)
-    refs = "".join(f'<a href="{esc(url)}" rel="noreferrer">{esc(label)}</a>'
-                   for label, url in row["references"])
+    refs = ""
+    for n, (label, url) in enumerate(row["references"], 1):
+        number = f'<span>[{n}]</span> ' if "evidence_review" in row else ""
+        refs += f'<a href="{esc(url)}" rel="noreferrer">{number}{esc(label)}</a>'
     key = row["id"]
     transaction = TRANSACTIONS.get(row.get("transaction_type"))
     transaction_label = esc(transaction) + " / " if transaction else ""
@@ -162,7 +196,7 @@ def article(row, index, day):
 <section class="anatomy" aria-labelledby="{key}-anatomy"><h3 id="{key}-anatomy">Molecular anatomy</h3>{anatomy}</section>
 <section class="tools" aria-labelledby="{key}-tools">
 <h3 id="{key}-tools">Where computation helps</h3>{computation}</section>
-<div class="decision"><p><strong>What could go wrong?</strong> {esc(row["risk"])}</p>
+<div class="decision">{evidence_note(row)}<p><strong>What could go wrong?</strong> {esc(row["risk"])}</p>
 <p><strong>What to watch</strong> {esc(row["watch"])}</p></div>
 {course}
 <div class="deal-refs"><h3>References</h3><div class="refs">{refs}</div></div>
@@ -186,6 +220,12 @@ def brief(issue, previous, editions=None, funds=None, contexts=None, context_cut
     collection_note = ('<p>We check partnerships, licenses, acquisitions and venture funding each day. If we can’t verify a new event, the last brief keeps its date. A company’s figures on the size of its platform can’t establish clinical success. Unless disclosed, valuation, the efficiency of spending and the cause of any advantage remain unknown.</p>' if modern else '')
     if issue.get("coverage_note"):
         collection_note += '<p><strong>Coverage for this edition.</strong> ' + esc(issue["coverage_note"]) + '</p>'
+    review_link = ""
+    if "reviewed_on" in issue:
+        reviewed = date.fromisoformat(issue["reviewed_on"])
+        review_link = (f'<a href="{BASE}framework/#evidence-review">How I checked these claims →</a>')
+        collection_note += (f'<p><time datetime="{reviewed}">Evidence review · '
+                            f'{reviewed:%B} {reviewed.day}, {reviewed.year}</time></p>')
     coverage = ""
     if modern:
         lenses = "".join(f'<a href="{url}"><strong>{esc(title)}</strong><span>{esc(question)}</span></a>' for title, url, question in COURSE_LENSES.values())
@@ -219,7 +259,7 @@ def brief(issue, previous, editions=None, funds=None, contexts=None, context_cut
 <div class="deal-layout" id="deal-list" tabindex="-1">
 <aside id="deal-index" tabindex="-1"><nav aria-label="Deals in this edition">
 <h2>In this brief</h2><ol>{items}</ol></nav>
-<a href="#methods">Tools &amp; evidence ↓</a>
+<a href="#methods">Tools &amp; evidence ↓</a>{review_link}
 {previous}</aside>
 <div class="deal-copy">{articles}
 <section class="methods" id="methods" aria-labelledby="methods-title">

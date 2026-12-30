@@ -2,8 +2,8 @@
   "date": "2026-12-30",
   "cutoff": "2026-12-30T10:55:07+08:00",
   "editorial_version": 2,
-  "headline": "What would it take for Yaojing to earn US$2.52 billion?",
-  "summary": "Yaojing licensed one heart drug. Its partner holds options on two more. Even the first US$28.5 million includes both an upfront fee and near-term milestones. In Korea, a fund invested in Atomatrix. Its software ranks drug candidates. Does that save researchers time in the lab?",
+  "headline": "Cardiac drug delivery and AI drug discovery",
+  "summary": "Yaojing licensed one cardiac drug program, with options on two more. The US$28.5 million payment package includes milestones. In South Korea, a fund backed Atomatrix, whose software ranks compounds. Its published benchmarks leave open how much time customers could save in the lab.",
   "coverage_note": "We reviewed public disclosures from December 29 at 12:53 to December 30 at 10:55 Shanghai time and checked the preceding 48 hours for omissions. We added a December 23 oncology license under its original date. We checked six publications and ten investors. Endpoints, Fierce Biotech, STAT, ARCH and some direct regulatory pages were inaccessible. We used public copies of issuer filings where available. The search may have missed deals.",
   "cases": [
     {
@@ -18,7 +18,7 @@
       "rationale": "The partner can assess whether the delivery system works in one program before expanding. Hotgen mentions heart failure and inherited cardiomyopathy as potential uses but does not identify the licensed indication.",
       "competition": "A rival that delivers less material to the heart overall could still deliver more active drug to the relevant cells. Patent coverage and rights to use the platform outside these programs remain unclear.",
       "risk": "An oligonucleotide can reach the heart without affecting its intended RNA. The filing supplies no cell-specific exposure, functional data or patient outcomes.",
-      "watch": "Look for a named candidate and the first confirmed receipt. Section III lists royalties separately, while the risk summary groups them under the cap. The parties need to reconcile the two descriptions.",
+      "watch": "A first receipt would establish cash paid. A clarification on royalties would change how I model sales. I would value the two optional programs separately until the partner exercises them.",
       "anatomy": {
         "target": "The heart is the destination. The molecular target remains undisclosed.",
         "epitope": "The filing identifies no binding site on cardiac cells.",
@@ -54,7 +54,14 @@
           "Hotgen · filing 2026-064, section III (Chinese PDF via Eastmoney)",
           "https://pdf.dfcfw.com/pdf/H2_AN202612291833322461_1.pdf"
         ]
-      ]
+      ],
+      "evidence_review": {
+        "status": "conflict",
+        "finding": "The risk notice on page 1 includes royalties in the US$2.52 billion cap. Section III on pages 2–3 lists them separately. Adding royalties to the cap could count the same income twice.",
+        "references": [
+          0
+        ]
+      }
     },
     {
       "id": "atomatrix-jeju-canddie",
@@ -63,10 +70,10 @@
       "transaction_type": "venture",
       "status": "Fund reports investment in Atomatrix",
       "amount": "Investment amount undisclosed",
-      "title": "Can Atomatrix help a drug team rule out unpromising compounds sooner?",
+      "title": "Atomatrix’s compound ranking platform",
       "terms": "On December 30, the Jeju Center for Creative Economy & Innovation announced an investment in Atomatrix through a fund it manages with 큐네스티. Hana Securities is a limited partner in the fund. The notice discloses neither a direct investment by Hana in Atomatrix nor financial terms for the startup.",
       "rationale": "Atomatrix combines AI with molecular dynamics to predict how tightly a compound binds a protein. Its CANDDIE service could help customers decide which molecules to test first. Jeju plans to connect the team with industry partners for evaluation. Atomatrix targets the first half of 2027 for a cloud release.",
-      "competition": "A medicinal chemist can already rank compounds with docking software and expert judgment. In a 2025 paper cited by Atomatrix, predicted binding affinities tracked measurements on selected receptors, but accuracy depended in part on the starting pose. The study does not establish that customers find useful compounds sooner.",
+      "competition": "The alternative is a chemist using docking software and experience. Atomatrix might improve the initial ranking yet save little time if synthesis is the bottleneck. The paper also shows that the starting pose can affect accuracy.",
       "risk": "Tight binding alone cannot tell a team whether the compound activates or blocks a receptor, changes the intended cell response or reaches the relevant tissue at a tolerable dose. The announcement names no disease, clinical candidate or patent rights.",
       "watch": "Compare both rankings on unseen compounds with the same lab budget. Track how many meet a prespecified functional threshold, including the cost and time of failures. The release describes no use of new assay results for active learning, supervised updates or reinforcement learning.",
       "anatomy": {
@@ -124,6 +131,14 @@
         "amount_raised": "Undisclosed",
         "valuation": "Undisclosed",
         "use_of_proceeds": "Undisclosed"
+      },
+      "evidence_review": {
+        "status": "limit",
+        "finding": "Kim and colleagues compared predicted binding affinities with measurements for selected receptors. CANDDIE’s launch plan gives no comparable customer data on the cost of finding a useful compound.",
+        "references": [
+          3,
+          1
+        ]
       }
     },
     {
@@ -188,7 +203,15 @@
           "Clover · how Trimer-Tag works",
           "https://www.cloverbiopharma.com/science&technology/ourtechnology.html"
         ]
-      ]
+      ],
+      "evidence_review": {
+        "status": "checked",
+        "finding": "The registry counts 612 people across phases 1 and 2. Clover reported on 420 in phase 2. Adding those groups would count participants twice.",
+        "references": [
+          2,
+          1
+        ]
+      }
     },
     {
       "id": "journey-maruho-china",
@@ -252,7 +275,15 @@
           "NCT02530294 · second pivotal trial",
           "https://clinicaltrials.gov/api/v2/studies/NCT02530294"
         ]
-      ]
+      ],
+      "evidence_review": {
+        "status": "limit",
+        "finding": "The US label reports changes in sweating. The China agreement ties royalties to annual net sales. The US trial cannot establish how many patients in China will refill a prescription.",
+        "references": [
+          1,
+          0
+        ]
+      }
     },
     {
       "id": "egc-therapeutics-snu-bridge",
@@ -265,7 +296,7 @@
       "terms": "Seoul National University Technology Holdings confirmed its December investment in EGC on December 29. MoneyToday, in a report linked by EGC, cited the company’s announcement of a bridge investment of about KRW 200 million. Neither source allocates the money between the diabetes and dental programs.",
       "rationale": "In type 1 diabetes the immune system destroys insulin-producing beta cells. EGC aims to protect transplanted islet cells with a thin coating while letting them respond to glucose and release insulin. The potential benefit is sustained glucose control without long-term systemic immunosuppression.",
       "competition": "The FDA reports that 21 of 30 Lantidra recipients went at least a year without insulin in two single-arm studies. Most had at least one serious adverse reaction linked to infusion or immunosuppression. That experience shows why immune protection matters. It supplies no direct comparison with EGC.",
-      "risk": "The coating could protect cells yet leave them unable to secrete enough insulin over time. EGC’s December 21 authorization to study OssDentix covers a dental bone graft. It provides no clinical evidence for the diabetes therapy. The investment notice lists no patent terms.",
+      "risk": "EGC received authorization on December 21 to study OssDentix, a dental bone graft. For its diabetes program, a separate concern is whether the coating can protect cells while letting them secrete enough insulin over time.",
       "watch": "Look for human data on severe hypoglycemia, daily insulin use and graft function at one year. Count everyone treated, including people whose grafts fail or who need immunosuppression.",
       "anatomy": {
         "target": "The aim is to replace lost insulin secretion.",
@@ -330,6 +361,15 @@
         "amount_raised": "About KRW 200 million, reported by MoneyToday",
         "valuation": "Undisclosed",
         "use_of_proceeds": "Undisclosed"
+      },
+      "evidence_review": {
+        "status": "limit",
+        "finding": "The investment report describes a bridge round for EGC. Its dental device trial authorization gives no evidence about the performance of transplanted cells in diabetes.",
+        "references": [
+          2,
+          4,
+          3
+        ]
       }
     },
     {
@@ -380,7 +420,14 @@
           "Junshi · December 29 HKEX disclosure and amendment terms (PDF)",
           "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1229/2026122901064.pdf"
         ]
-      ]
+      ],
+      "evidence_review": {
+        "status": "checked",
+        "finding": "Of the US$20 million in agreed consideration, US$15 million goes to the seller for existing shares. Only the US$5 million subscription could fund TopAlliance directly. Closing remains a separate question.",
+        "references": [
+          0
+        ]
+      }
     },
     {
       "id": "gland-pharma-jtw-subscription",
@@ -430,6 +477,13 @@
         "royalties": "No product royalties specified.",
         "financing": "US$2 million cash for 19.90% at the first closing, with the stake potentially rising to 49.91%.",
         "rights": "Preferential access to potential manufacturing and commercialization in India. No exclusive product license disclosed."
+      },
+      "evidence_review": {
+        "status": "limit",
+        "finding": "The board approved an initial 19.90% investment. Reaching 49.91% depends on two later tranches. Neither percentage tells us which products Gland will be able to sell.",
+        "references": [
+          0
+        ]
       }
     },
     {
@@ -498,7 +552,14 @@
           "Studies 014/015 and 008A · post hoc analysis, full text (XML)",
           "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12835518/fullTextXML"
         ]
-      ]
+      ],
+      "evidence_review": {
+        "status": "checked",
+        "finding": "597,776 shares at €9.20 come to €5,499,539.20, consistent with the rounded €5.5 million. That tranche is already in the €26 million cumulative figure.",
+        "references": [
+          0
+        ]
+      }
     },
     {
       "id": "tarsus-pharmakon-loan",
@@ -508,7 +569,7 @@
       "status": "Loan amended and first tranche funded",
       "amount": "US$100M new borrowing before fees",
       "title": "Tarsus borrows another US$100 million at a lower rate",
-      "terms": "On December 29, Tarsus reported borrowing US$100 million on December 24 from two funds managed by Pharmakon Advisors. The US$175 million balance includes US$75 million carried over. A US$2.25 million prepayment premium and about US$2.3 million in fees leave roughly US$95.45 million of new cash before lender expenses.",
+      "terms": "On December 29, Tarsus reported that two Pharmakon-managed funds had provided additional financing on December 24. The lender deducted a US$2.25 million prepayment premium, about US$2.3 million in funding fees and other expenses at closing.",
       "rationale": "Tarsus can tap two more loans without hitting sales milestones. It may use the cash to expand sales, acquire companies or license products, subject to the loan restrictions. US net sales of Xdemvy eye drops reached US$194.6 million in the third quarter.",
       "competition": "In Saturn-1, 68% of patients taking Xdemvy had no detectable mites in the study eye at day 43, versus 17% with the vehicle alone. The comparison tells us little about repeat prescriptions, competition from other treatments or the duration of patent protection.",
       "risk": "Loss of US marketing authorization for Xdemvy could trigger default. The lenders hold security over substantially all assets of the company and its guarantors, with exceptions.",
@@ -556,7 +617,14 @@
           "DailyMed · Xdemvy, Tables 1 and 2",
           "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ccd9e37c-654e-4e84-8c85-6523457df979"
         ]
-      ]
+      ],
+      "evidence_review": {
+        "status": "checked",
+        "finding": "US$175 million outstanding less US$75 million carried over leaves US$100 million in new borrowing. Subtracting the premium and funding fee leaves about US$95.45 million before other lender expenses.",
+        "references": [
+          0
+        ]
+      }
     },
     {
       "id": "santhera-highbridge-amendment",
@@ -566,7 +634,7 @@
       "status": "Debt repayment terms amended",
       "amount": "About 187,000 shares for the amendment",
       "title": "Santhera can now repay principal in shares",
-      "terms": "Santhera can settle future principal instalments in shares. It could already do so for part of the interest. Highbridge will receive about 187,000 shares for agreeing to the change. Santhera’s index and German release date the announcement December 29. The English PDF says November 29. The signing date remains uncertain.",
+      "terms": "Santhera can settle future principal instalments in shares. It could already do so for part of the interest. Highbridge will receive about 187,000 shares for agreeing to the change.",
       "rationale": "Highbridge funds lent Santhera CHF35 million in 2024. Quarterly principal payments were scheduled to start in the third quarter of 2026. The option preserves cash as the company expands sales of Agamree for Duchenne muscular dystrophy. The amendment provides no new loan proceeds.",
       "competition": "In a trial of 121 boys, the higher dose of Agamree improved the speed of standing up from the floor at week 24 versus placebo. The difference was 0.060 rises per second (95% CI 0.023 to 0.098). The primary comparison leaves open the advantage over prednisone. The amendment says nothing about patent life.",
       "risk": "Highbridge receives shares for the amendment itself. Settling principal in shares could dilute shareholders further. Santhera did not disclose the pricing formula in the announcement.",
@@ -607,7 +675,7 @@
           "https://www.santhera.com/investors-and-media/news-and-media-center/ad-hoc-news-releases"
         ],
         [
-          "Santhera · English amendment notice, conflicting dateline",
+          "Santhera · earlier English notice",
           "https://www.santhera.com/assets/files/press-releases/261229-Highbridge-Amendment-Final.pdf"
         ],
         [
@@ -625,8 +693,21 @@
         [
           "EMA · Agamree assessment",
           "https://www.ema.europa.eu/en/medicines/human/EPAR/agamree"
+        ],
+        [
+          "Santhera · updated English notice, page 1",
+          "https://www.santhera.com/assets/files/press-releases/261230-Highbridge-Amendment-Final.pdf"
         ]
-      ]
+      ],
+      "evidence_review": {
+        "status": "updated",
+        "finding": "The first English PDF said November 29. When I checked again on December 31, the PDF linked from Santhera’s index showed December 29. The loan terms were unchanged. The signing date remains undisclosed.",
+        "references": [
+          1,
+          6,
+          0
+        ]
+      }
     },
     {
       "id": "transcode-defj-notes",
@@ -694,7 +775,15 @@
           "ClinicalTrials.gov · NCT05868226, PRE4 arm",
           "https://clinicaltrials.gov/api/v2/studies/NCT05868226"
         ]
-      ]
+      ],
+      "evidence_review": {
+        "status": "limit",
+        "finding": "The filing records one US$1 million note sold. The second US$1 million remains conditional. Including both now would double the principal issued as of December 29.",
+        "references": [
+          0,
+          1
+        ]
+      }
     },
     {
       "id": "samsung-biologics-october-order",
@@ -744,7 +833,14 @@
           "Samsung Biologics · December 29 KOSCOM filing via Naver (Korean)",
           "https://m.stock.naver.com/api/stock/207940/disclosure/249757174"
         ]
-      ]
+      ],
+      "evidence_review": {
+        "status": "checked",
+        "finding": "US$68,754,502 plus the US$132,608,088 increase equals the new total of US$201,362,590. Only the increase is additional business.",
+        "references": [
+          0
+        ]
+      }
     },
     {
       "id": "samsung-biologics-june-order",
@@ -757,7 +853,7 @@
       "terms": "This amendment surfaced in the lookback. It revises a June 10, 2025 contract, distinct from the October 2026 order despite their shared December 2031 end date. Neither filing identifies the customer.",
       "rationale": "The existing customer has asked for a larger commitment. Without the delivery schedule, the increase cannot show whether Samsung needs more plant capacity this year.",
       "competition": "Other manufacturers can compete for future supply. The filing establishes no exclusive capacity reservation or product rights.",
-      "risk": "The old terms show US$75,392,300. One revised line says US$75,392,000. Only the first figure reconciles with the stated increase and total. The US$300 discrepancy remains unresolved.",
+      "risk": "The discrepancy is small relative to the order. The larger risk for a revenue forecast is booking the full contract value before Samsung delivers the work.",
       "watch": "Watch for a correction to the base and any change to the amount or delivery deadline.",
       "anatomy": {
         "target": "No drug target or disease is named in this amendment.",
@@ -794,7 +890,14 @@
           "Samsung Biologics · December 28 KOSCOM amendment via Naver (Korean)",
           "https://m.stock.naver.com/api/stock/207940/disclosure/248597976"
         ]
-      ]
+      ],
+      "evidence_review": {
+        "status": "conflict",
+        "finding": "US$103,013,300 less the US$27,621,000 increase gives US$75,392,300. That agrees with the original terms. The amended text gives a starting figure US$300 lower.",
+        "references": [
+          0
+        ]
+      }
     },
     {
       "id": "chemiphar-gsh-nc2600",
@@ -807,7 +910,7 @@
       "terms": "This December 23 license surfaced in a later news search. Chemiphar granted Georg-Speyer-Haus worldwide oncology rights to NC-2600, including production of the active ingredient. Chemiphar had completed a phase 1 trial in its pain program.",
       "rationale": "In colorectal tumor models, dying cells released ATP. Nearby cells sensed it through P2X4 and activated an mTOR survival response. Blocking this signal might make chemotherapy more effective.",
       "competition": "Direct mTOR blockade is an alternative in the models. A clinical comparison would have to weigh tolerability as well as tumor control. The license notice gives no patent expiry.",
-      "risk": "A 2026 organoid study found that adding BAY-1797 to fluorouracil increased cell death only in lines expressing the canonical receptor at the membrane. That finding concerns a different drug. It cannot establish whether NC-2600 helps patients.",
+      "risk": "In the 2026 study, adding BAY-1797 to fluorouracil increased cell death only in organoids expressing the canonical receptor at the membrane. A trial that pools patients with different receptor profiles could miss such a difference.",
       "watch": "Look for NC-2600 combination safety and response data stratified by membrane P2X4 expression.",
       "anatomy": {
         "target": "P2X4 is an ATP-sensitive ion channel on the cell surface.",
@@ -854,8 +957,17 @@
           "The Journal of Pathology · receptor variants and organoid response, Figure 5",
           "https://pmc.ncbi.nlm.nih.gov/articles/PMC13431944/"
         ]
-      ]
+      ],
+      "evidence_review": {
+        "status": "limit",
+        "finding": "The license covers NC-2600. The organoid study tested BAY-1797. A shared P2X4 target makes the paper relevant to the mechanism, but the result cannot establish a clinical benefit for NC-2600.",
+        "references": [
+          0,
+          2
+        ]
+      }
     }
   ],
-  "context_snapshot": "2026-12-28-through-2026-12-30"
+  "context_snapshot": "2026-12-28-through-2026-12-30",
+  "reviewed_on": "2026-12-31"
 }

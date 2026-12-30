@@ -1070,7 +1070,16 @@
         "royalties": "Not applicable to the equity financing.",
         "financing": "$157M Series C closed, led by Apandion with NVIDIA, Jane Street, Perceptive Advisors and other named investors. Valuation and ownership not disclosed; platform/pipeline spending split undisclosed.",
         "rights": "No new product-rights grant recorded. Proceeds support EMMI and internal and partnered small-molecule programs."
-      }
+      },
+      "biotech_scope": "Terray develops small molecules with its EMMI discovery platform.",
+      "fund_links": [
+        {
+          "fund_id": "perceptive",
+          "entity": "Perceptive Advisors",
+          "role": "Participated in the US$157 million Series C led by Apandion",
+          "reference_index": 0
+        }
+      ]
     }
   ],
   "editorial_version": 2,

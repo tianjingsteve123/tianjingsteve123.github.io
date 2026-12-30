@@ -19,6 +19,14 @@ def validate(framework, catalog):
     refs = {r["id"]: r for r in framework["references"]}
     if len(refs) != len(framework["references"]):
         raise ValueError("Duplicate framework reference")
+    if "evidence_review" in framework:
+        review = framework["evidence_review"]
+        if not all(review.get(k) for k in ("title", "intro", "checks", "limit")):
+            raise ValueError("Missing evidence review method")
+        for check in review["checks"]:
+            if (not all(check.get(k) for k in ("title", "body", "references"))
+                    or any(key not in refs for key in check["references"])):
+                raise ValueError("Evidence review methods need known references")
     for row in [*sources, *framework["references"]]:
         parsed = urlsplit(row["url"])
         if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
@@ -86,12 +94,20 @@ def render(framework, catalog, fund_catalog=None):
 <nav class="framework-reading" aria-label="Continue this research">{links}</nav></section>''')
     research_navigation = ''.join(f'<a href="#{lens["id"]}">{escape(lens["title"])}</a>' for lens in framework.get('research_lenses', []))
     routes = ('<nav class="framework-routes" aria-label="Two research paths">' + ''.join(routes) + '</nav>') if routes else ''
+    review_section = review_navigation = ""
+    if "evidence_review" in framework:
+        review = framework["evidence_review"]
+        review_navigation = f'<a href="#evidence-review">{escape(review["title"])}</a>'
+        checks = "".join(f'<article><h3>{escape(check["title"])}</h3><p>{escape(check["body"])}</p>'
+                         f'{citations(check["references"])}</article>' for check in review["checks"])
+        review_section = (f'<section class="framework-section" id="evidence-review"><h2>{escape(review["title"])}</h2>'
+                          f'<p>{escape(review["intro"])}</p>{checks}<p class="framework-note">{escape(review["limit"])}</p></section>')
     fund_section = ''
     fund_navigation = ''
     if fund_catalog is not None:
         funds = fund_catalog.get("funds", [])
-        if len(funds) != 10 or len({fund.get("id") for fund in funds}) != 10:
-            raise ValueError("Investor coverage requires ten distinct funds")
+        if not funds or len({fund.get("id") for fund in funds}) != len(funds):
+            raise ValueError("Investor coverage requires distinct funds")
         selection = fund_catalog.get("selection")
         scope = fund_catalog.get("scope", {})
         if not isinstance(selection, str) or not selection.strip():
@@ -107,16 +123,25 @@ def render(framework, catalog, fund_catalog=None):
             parsed = urlsplit(fund["url"])
             if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
                 raise ValueError("Investor coverage needs public HTTPS sources")
-            fund_rows.append(f'<li><a href="{escape(fund["url"], quote=True)}" rel="noreferrer">{escape(fund["name"])}</a><span>{escape(fund["role"])}</span></li>')
+            examples = []
+            for example in fund.get("examples", []):
+                source = urlsplit(example.get("url", ""))
+                if (not example.get("label", "").strip() or source.scheme != "https" or not source.hostname
+                        or not source.path.strip("/") or source.username or source.password):
+                    raise ValueError("Each investor example needs a labeled, direct HTTPS disclosure")
+                examples.append(f'<a href="{escape(example["url"], quote=True)}" rel="noreferrer">{escape(example["label"])}</a>')
+            evidence = '<span class="refs">' + " ".join(examples) + '</span>' if examples else ""
+            fund_rows.append(f'<li><a href="{escape(fund["url"], quote=True)}" rel="noreferrer">{escape(fund["name"])}</a>'
+                             f'<span>{escape(fund["role"])}{evidence}</span></li>')
         access_summary = fund_catalog.get("access_summary", "")
         access_note = ('<p class="framework-note">' + escape(access_summary) + '</p>') if access_summary else ""
         fund_navigation = '<a href="#biotech-investors">Biotech investor coverage</a>'
-        fund_section = f'''<section class="framework-section" id="biotech-investors"><h2>Ten biotech investors we follow</h2>
-<p>{escape(selection)}</p><p>Therapeutics, discovery and biotech platforms; excludes healthcare IT, services and device-only companies.</p>
+        fund_section = f'''<section class="framework-section" id="biotech-investors"><h2>{len(funds)} biotech investors we follow</h2>
+<p>{escape(selection)}</p>
 <p><strong>Included in coverage.</strong> {escape('; '.join(scope['include']))}</p>
 <p><strong>Outside this coverage.</strong> {escape('; '.join(scope['exclude']))}</p>
 <ul class="framework-sources">{''.join(fund_rows)}</ul>
-{access_note}<p class="framework-note">These are coverage choices, not an AUM or performance ranking. A fund appears in a case filter only when the cited disclosure establishes its participation in that specific biotechnology-related transaction. A concurrent financing does not make its investors the acquirers. An empty daily result does not establish that a fund is inactive.</p>
+{access_note}<p class="framework-note">I count each transaction once, even when several investors participate. The list reflects the kinds of deals I follow. It does not rank investment performance.</p>
 <a class="framework-back" href="/digital-biology/deals/#deal-map">Explore verified investor participation in the daily map →</a></section>'''
     reviewed = date.fromisoformat(framework["updated"])
     return f'''<header class="deal-mast framework-mast">
@@ -125,9 +150,9 @@ def render(framework, catalog, fund_catalog=None):
 <a class="framework-back" href="/digital-biology/deals/">← Read the daily deals and choose an earlier day</a>{routes}</header>
 <div class="framework-layout"><aside class="framework-index"><nav aria-label="Analysis framework">
 <h2>Seven questions</h2><ol>{contents}</ol><a href="#patent-lens">The patent-map test</a>
-{research_navigation}<a href="#comparables">Historical deal examples</a><a href="#daily-review">Daily review &amp; sources</a>{fund_navigation}</nav></aside>
+{review_navigation}{research_navigation}<a href="#comparables">Historical deal examples</a><a href="#daily-review">Daily review &amp; sources</a>{fund_navigation}</nav></aside>
 <div class="framework-copy"><p class="framework-thesis">{escape(framework['thesis'])}</p>{steps}
-{''.join(research)}
+{review_section}{''.join(research)}
 <section class="framework-section" id="patent-lens"><h2>{escape(patent['title'])}</h2>
 {''.join('<p>'+escape(p)+'</p>' for p in patent['paragraphs'])}{citations(patent['references'])}
 {examples}<p class="framework-note">{escape(patent['limit'])}</p></section>

@@ -100,6 +100,11 @@ def decorate(page):
     inventory = TextInventory()
     inventory.feed(page)
     selected = {**common, **{key: value for key, value in values.items() if key in inventory.values}}
+    for text in inventory.values:
+        matched = re.fullmatch(r"(\d+) biotech investors (we follow|followed)", text)
+        if matched:
+            verb = "我们关注的" if matched[2] == "we follow" else "关注"
+            selected[text] = f"{verb} {matched[1]} 家生物科技投资机构"
     payload = json.dumps(selected, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c').replace('>', '\\u003e').replace('&', '\\u0026')
     control = '''<div class="deals-language" data-deals-language-control hidden translate="no">
 <div class="deals-language-buttons" role="group" aria-label="Reading language / 阅读语言"><button type="button" data-deals-lang="zh" aria-pressed="false">中文</button><button type="button" data-deals-lang="en" aria-pressed="true">English</button></div>
