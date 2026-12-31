@@ -927,6 +927,36 @@
               "https://creativecommons.org/licenses/by/4.0/"
             ]
           ]
+        },
+        {
+          "id": "nemotron-4-tracker",
+          "sourceDate": "2026-12-31",
+          "status": "Nemotron 4 · 已预告",
+          "title": "Nemotron 4 发布追踪与横向对比",
+          "body": "12 月 31 日中午（北京时间）核查，Lightning、Super、Ultra 均已预告，尚未查到正式发布、成品权重开放或在 AA、Arena 具名上榜的记录。NVIDIA 预计 2027 年初先推出 Super，Ultra 和 Lightning 随后推出。三款分别记录正式发布、权重可下载及首次进入两榜的日期，排名在前 20 之外也记录。",
+          "implication": "对照分数按 AA Intelligence Index v5.1.1 / Arena Text（12 月 28 日，风格控制）排列。Lightning 组对照 Nemotron 3.5 Lightning（暂无 AA 综合分 / 1351.5）与 Mistral 5 Nano（34 / 1418.8）。Super 组对照 Nemotron 3.5 Super VL（13 / 1415.2）与 Mistral 5 Flash（37 / 1441.4）。Ultra 暂用 Super VL 和 Flash 作跨尺寸参考。Arena 取 NVIDIA 的 NVFP4 版本和 Mistral 的 Max 档，各组参数规模不同。",
+          "refs": [
+            [
+              "NVIDIA 发布计划",
+              "https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries"
+            ],
+            [
+              "Nemotron 3.5",
+              "https://research.nvidia.com/labs/nemotron/Nemotron-3.5-Super-and-Lightning/"
+            ],
+            [
+              "Mistral 5",
+              "https://mistral.ai/news/mistral-5/"
+            ],
+            [
+              "AA 模型榜",
+              "https://artificialanalysis.ai/leaderboards/models"
+            ],
+            [
+              "Arena Text 原始数据",
+              "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest"
+            ]
+          ]
         }
       ],
       "note": "MiniCPM-o 5.5 rose from 16th to third since December 30. TinyASR stayed first and GLM-5.4 moved from second to sixth. Trending measures interest. Each chart below keeps the highest score per model version. AA uses whole points and its own tie order. Arena ranks by unrounded ratings. The two scales differ.",
