@@ -403,6 +403,30 @@ function comparison(chart) {
     <small>Change from the previous row${legend}</small>
     </figure>`;
 }
+// Independent leaderboards: AA has a zero baseline, Arena uses its published interval bounds.
+function leaderboard(chart) {
+  const {rows, intervals} = chart;
+  const arena = Array.isArray(intervals);
+  if(!rows?.length || rows.some(([,n])=>!Number.isFinite(n) || n<0)) return '';
+  if(arena && (intervals.length!==rows.length || intervals.some((pair,i)=>
+    !Array.isArray(pair) || pair.length!==2 || !pair.every(Number.isFinite) ||
+    pair[0]>rows[i][1] || pair[1]<rows[i][1]))) return comparison(chart);
+  const low = arena ? Math.floor(Math.min(...intervals.map(r=>r[0]))/10)*10 : 0;
+  const high = Math.ceil(Math.max(...(arena ? intervals.map(r=>r[1]) : rows.map(r=>r[1])))/10)*10;
+  if(high<=low) return '';
+  const x = n=> 120*(n-low)/(high-low);
+  const mark = (n,i)=>arena
+    ? `<line x1="${x(intervals[i][0])}" x2="${x(intervals[i][1])}" y1="3.5" y2="3.5" stroke="currentColor" stroke-width="3"/>
+       <rect x="${x(n)-.85}" y="0" width="1.7" height="7" fill="white"/>`
+    : `<rect width="${x(n)}" height="7" fill="currentColor"/>`;
+  return `<figure class="comparison"><figcaption>${esc(chart.label)} · ${low}–${high}${arena?' · 95% 置信区间':''}</figcaption>
+    ${rows.map(([name,n],i)=>`<div><span>${pad(i+1)} · ${esc(name)}</span>
+       <svg viewBox="0 0 120 7" preserveAspectRatio="none" aria-hidden="true">
+         <rect width="120" height="7" fill="#3b5276"/>${mark(n,i)}
+       </svg><b>${arena?n.toFixed(1):num(n,2)}</b>
+       ${arena?`<span class="delta">${intervals[i].map(v=>v.toFixed(1)).join('–')}</span>`:''}</div>`).join('')}
+    <small>${arena?'白色标记为评分，横线为 95% 置信区间。':'分数越高越好。整数分相同的模型按原榜顺序列出。'}</small></figure>`;
+}
 // Style only explicit flags and trace field names. Never insert author HTML.
 function reportText(value) {
   return esc(value).replace(/--[a-z]+(?:-[a-z]+)+|\b[a-z]+(?:_[a-z]+)+\b/g,'<code>$&</code>');
@@ -465,7 +489,8 @@ function news(feed, day, item) {
       <a href="#${feed}/${day}/${id}" rel="bookmark" aria-label="Permanent link to ${esc(item.title)}"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2m3 6a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"/></svg></a></div>
     <h3>${esc(item.title)}</h3>
     <p>${reportText(item.body)}</p>
-    ${comparison(item.chart)}
+    ${feed==='daily' && item.chart && ['model-leaderboard','closed-model-leaderboard','open-arena','closed-arena'].includes(id)
+      ? leaderboard(item.chart) : comparison(item.chart)}
     ${feed==='training'?rankExample(item.rankValues):''}
     <p class="interpretation">${reportText(item.implication)}</p>
     <div class="sources">${src(item.refs)}</div>
