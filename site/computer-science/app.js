@@ -481,18 +481,27 @@ $('report').addEventListener('click',e=>{
 });
 // English navigation surrounds both English and Chinese editions.
 const reportLanguage = text => /[一-鿿]/.test(text) ? ' lang="zh"' : '';
+const benchmarkId='aa-lmarena-tracker';
+const benchmarkCharts={
+  'closed-model-leaderboard':'闭源 · AA',
+  'closed-arena':'闭源 · LMArena',
+  'model-leaderboard':'开放权重 · AA',
+  'open-arena':'开放权重 · LMArena'
+};
 function news(feed, day, item) {
   const id=slug(item.id);
+  const [takeaway,...detail]=id===benchmarkId ? item.implication.split('\n') : [item.implication];
   const stamp=item.sourceDate ? `<time datetime="${esc(item.sourceDate)}">${dateLabel(item.sourceDate).split(',')[0]}</time>` : '';
   return `<article id="story-${id}" class="event"${reportLanguage(item.body)}>
     <div class="byline"><span>${esc(item.status)}</span>${stamp}
       <a href="#${feed}/${day}/${id}" rel="bookmark" aria-label="Permanent link to ${esc(item.title)}"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2m3 6a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"/></svg></a></div>
     <h3>${esc(item.title)}</h3>
     <p>${reportText(item.body)}</p>
-    ${feed==='daily' && item.chart && ['model-leaderboard','closed-model-leaderboard','open-arena','closed-arena'].includes(id)
+    ${feed==='daily' && item.chart && Object.hasOwn(benchmarkCharts,id)
       ? leaderboard(item.chart) : comparison(item.chart)}
     ${feed==='training'?rankExample(item.rankValues):''}
-    <p class="interpretation">${reportText(item.implication)}</p>
+    <p class="interpretation">${reportText(takeaway)}</p>
+    ${detail.length?`<details><summary>查看模型对比</summary>${detail.map(line=>`<p>${reportText(line)}</p>`).join('')}</details>`:''}
     <div class="sources">${src(item.refs)}</div>
   </article>`;
 }
@@ -519,17 +528,23 @@ function dailyHTML(feed,data) {
       const id=projectSlug(project);
       const alias=project==='InferenceX' ? '<small>formerly InferenceMAX</small>' : '';
       const families=articles.filter(a=>a.family);
-      const paired=articles.length>3;
-      const stories=articles.map(a=>news(feed,day,a));
+      const overview=feed==='daily' && project==='Hugging Face' && articles.find(a=>a.id===benchmarkId);
+      const links=overview && Object.keys(benchmarkCharts).filter(key=>articles.some(a=>a.id===key));
+      const stories=articles.filter(a=>a!==overview).map(a=>news(feed,day,a));
+      const paired=stories.length>3;
       return `<section class="project" aria-labelledby="heading-${id}" id="story-${id}">
         <h2 id="heading-${id}">${esc(project)}${alias}</h2>
         ${note?`<p class="project-note"${reportLanguage(note)}>${trendingLine(trending)}${esc(note)}</p>`:''}
         ${trendingModels(trending)}
+        ${overview?news(feed,day,overview):''}
+        ${links?.length?`<nav class="model-index" aria-label="榜单直达" lang="zh">
+          ${links.map(key=>`<a href="#daily/${day}/${key}">${benchmarkCharts[key]}</a>`).join('')}
+        </nav>`:''}
         ${families.length>1 && (!trending || families.length===articles.length)?`<nav class="model-index" aria-label="Model families">
           ${families.map(a=>`<a href="#${feed}/${day}/${slug(a.id)}">${esc(a.family)}</a>`).join('')}
         </nav>`:''}
         <div class="stories${paired?' paired':''}">
-          ${paired||stories.length===1 ? stories.join('') :
+          ${paired||stories.length<=1 ? stories.join('') :
             `${stories[0]}<div class="related">${stories.slice(1).join('')}</div>`}
         </div></section>`;
     }).join('')}</div></div>`;
@@ -581,6 +596,8 @@ async function renderIssue(feed,day,story,ticket) {
       $('issueTitle').textContent='AI Infrastructure Daily';
     }
     document.title=$('issueTitle').textContent+' · '+dateLabel(day)+' | Tianjing Zhang';
+    // Keep older story bookmarks working after the topic was broadened.
+    if(feed==='daily' && story==='nemotron-4-tracker' && !$('story-'+story)) story=benchmarkId;
     const target=story ? $('story-'+(story==='inferencemax'?'inferencex':story)) : null;
     const section=target?.closest('.project');
     for(const a of $('report').querySelectorAll('.projects a')){
@@ -915,6 +932,7 @@ function route(){
   const ticket=++routeNumber;
   let [page,id='',story]=location.hash.slice(1).split('/');
   if(!Object.hasOwn(pages,page)) page='daily';
+  if(page==='daily' && id==='benchmarks'){ id=''; story=benchmarkId; }
   const panel=Object.hasOwn(briefs,page)?'daily':page;
   for(const section of document.querySelectorAll('#content > section')) section.hidden=section.id!==panel;
   document.querySelectorAll('.top nav a').forEach(a=>{

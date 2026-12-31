@@ -201,110 +201,40 @@
       "project": "Hugging Face",
       "articles": [
         {
-          "id": "yimu-v1",
-          "sourceDate": "2026-12-30",
-          "status": "New to the top 100 · Video",
-          "title": "YiMu v1 takes new directions every 17 frames",
-          "body": "Ask an avatar to slide a book closer, answer a question and put the book back. YiMu v1 uses the preceding footage to track where the hand left the book as each new instruction arrives. Huawei Research and its collaborators adapted MiniMax-H3 on general video, then on clips with speech and gestures marked in time. Distillation brought generation down to four steps per chunk.",
-          "implication": "The team posted its 4.15 GB adapter on December 30, before yesterday’s cutoff. It ranks 86th today. Running it also requires MiniMax-H3 Ref2VA and the Pika H3 Flex adapter, about 140 GiB in all. The H3 community license covers the weights. The team used eight-way parallelism for its 24 fps demonstration.",
+          "id": "aa-lmarena-tracker",
+          "sourceDate": "2026-12-31",
+          "status": "双榜观察 · 闭源与开放权重",
+          "title": "AA 与 LMArena Benchmark 追踪",
+          "body": "12 月 31 日的 AA Intelligence Index v5.1.1 中，闭源和开放权重组分别由 Claude Opus 5.6（65 分）和 Kimi K3.1 Pro（43 分）领跑。12 月 28 日的 LMArena Text 风格控制榜上，两组第一分别是 GPT-6.3 Astra（1550.8 分）和 Kimi K3（1487.6 分）。AA 衡量多项任务表现，Arena 记录用户盲选偏好。两榜可以对照名次，分数不能直接换算。",
+          "implication": "重点关注 NVIDIA Nemotron。3.5 Super VL 位列本期 AA 开放权重组第 20。Nemotron 4 Lightning、Super 和 Ultra 均已预告，尚未查到正式发布、成品权重或双榜具名成绩。NVIDIA 预计 2027 年初先推出 Super。\n对照分数按 AA Intelligence Index v5.1.1 / Arena Text（12 月 28 日，风格控制）排列。Lightning 组对照 Nemotron 3.5 Lightning（暂无 AA 综合分 / 1351.5）与 Mistral 5 Nano（34 / 1418.8）。Super 组对照 Nemotron 3.5 Super VL（13 / 1415.2）与 Mistral 5 Flash（37 / 1441.4）。Ultra 暂用 Super VL 和 Flash 作跨尺寸参考。Arena 取 NVIDIA 的 NVFP4 版本和 Mistral 的 Max 档，各组参数规模不同。",
           "refs": [
             [
-              "YiMu v1 weights",
-              "https://huggingface.co/YiMu-VidGen/YiMu-v1"
+              "AA 模型榜",
+              "https://artificialanalysis.ai/leaderboards/models"
             ],
             [
-              "December 30 upload",
-              "https://huggingface.co/YiMu-VidGen/YiMu-v1/commit/a6e0ee9a199b30ef882b147f08fcef2696c7c632"
+              "AA 评测方法",
+              "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index"
             ],
             [
-              "Training paper",
-              "https://arxiv.org/abs/2612.45409"
+              "LMArena Text",
+              "https://arena.ai/leaderboard/chat/text"
             ],
             [
-              "Streaming setup",
-              "https://yimu-vidgen.github.io/v1/"
+              "Arena 原始数据",
+              "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest"
             ],
             [
-              "Dependencies and license",
-              "https://github.com/YiMu-VidGen/YiMu#checkpoints"
-            ]
-          ]
-        },
-        {
-          "id": "llada3-air-preview",
-          "sourceDate": "2026-12-30",
-          "status": "Preview · Open weights",
-          "title": "LLaDA3.0-Air-Preview drafts and checks its own answers",
-          "body": "Ant Group’s inclusionAI team trained Ling-3.2-air to do two jobs at once. It predicts the next token and fills in blanks within a block of text. The new vision-language model can draft several tokens in parallel, then check them in one pass without loading a second model.",
-          "implication": "The team released the weights under the MIT license on December 30. It reports a 3.27× speedup across six general benchmarks against ordinary decoding on the same BF16 model. The 2.44× figure for agents covers model steps only. Time spent waiting for tools can shrink that gain. The team’s SGLang fork handles one vision request at a time.",
-          "refs": [
-            [
-              "Model card and tests",
-              "https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview"
+              "NVIDIA 发布计划",
+              "https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries"
             ],
             [
-              "December 30 weights",
-              "https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview/commit/04c7c7c0e05ca6d352e6e69b7ec72f3a5acca951"
+              "Nemotron 3.5",
+              "https://research.nvidia.com/labs/nemotron/Nemotron-3.5-Super-and-Lightning/"
             ],
             [
-              "Training notes",
-              "https://www.inclusion-ai.org/LLaDA3.0/"
-            ],
-            [
-              "SGLang fork",
-              "https://github.com/AsaHIXx/sglang/blob/d3506c46fcf6362205f06a840058de0072a613b7/examples/llada3/README.md"
-            ]
-          ]
-        },
-        {
-          "id": "xing41-flash",
-          "sourceDate": "2026-12-30",
-          "status": "Open weights · Coding agents",
-          "title": "Xing4.1-Flash shares one search across four layers",
-          "body": "China Telecom trained Xing4.1-Flash on 8,192 Ascend 910C chips with MindSpore, then used its TeleGym platform for reinforcement learning on agent tasks. The coding model supports a million tokens of context and activates 17 billion of its 285 billion parameters per token. Groups of four layers reuse a list of relevant positions in the prompt. Each layer still computes its own attention.",
-          "implication": "Sharing the list saves three of four searches per group. The effect on total response time remains unclear. China Telecom posted PyTorch weights on December 30 under Apache 2.0. It recommends eight 80 GB GPUs for BF16 weights alone. Longer prompts need more memory. vLLM uses a separate plugin, and the SGLang patch is under review.",
-          "refs": [
-            [
-              "China Telecom model card",
-              "https://huggingface.co/XingChen-AGI/Xing4.1-Flash"
-            ],
-            [
-              "Layer configuration",
-              "https://huggingface.co/XingChen-AGI/Xing4.1-Flash/blob/main/config.json"
-            ],
-            [
-              "vLLM plugin",
-              "https://github.com/XingChen-AGI/xing4-vllm-plugin"
-            ],
-            [
-              "SGLang #63234",
-              "https://github.com/sgl-project/sglang/pull/63234"
-            ]
-          ]
-        },
-        {
-          "id": "dreamlite2",
-          "sourceDate": "2026-12-30",
-          "status": "Open weights · Noncommercial",
-          "title": "DreamLite2 edits a photo in four steps on a phone",
-          "body": "ByteDance released DreamLite2 Base and Mobile on December 30. Both can make an image from text, edit a photo or combine up to four references. The team distilled the 20-step Base model into a four-step Mobile version. The code uses Apache 2.0. The weights carry a noncommercial CC BY-NC 4.0 license.",
-          "implication": "On an iPhone 17 Pro, the team measured 1.93 seconds to generate a 1024 × 1024 image, 2.78 seconds to edit one photo and 5.33 seconds to combine four. The averages cover four seeds, from prompt processing through PNG encoding. Loading, compilation, warmup and writing the file fall outside the timer.",
-          "refs": [
-            [
-              "Base and Mobile",
-              "https://huggingface.co/ByteDance/DreamLite2"
-            ],
-            [
-              "Weight files",
-              "https://huggingface.co/ByteDance/DreamLite2/commit/fbe01c45cebcceeae80ceaa59d6ef0a9251ffe83"
-            ],
-            [
-              "Device measurements",
-              "https://github.com/bytedance/DreamLite2#on-device-performance"
-            ],
-            [
-              "Paper · Dec 8",
-              "https://arxiv.org/abs/2612.12225"
+              "Mistral 5",
+              "https://mistral.ai/news/mistral-5/"
             ]
           ]
         },
@@ -929,32 +859,110 @@
           ]
         },
         {
-          "id": "nemotron-4-tracker",
-          "sourceDate": "2026-12-31",
-          "status": "Nemotron 4 · 已预告",
-          "title": "Nemotron 4 发布追踪与横向对比",
-          "body": "12 月 31 日中午（北京时间）核查，Lightning、Super、Ultra 均已预告，尚未查到正式发布、成品权重开放或在 AA、Arena 具名上榜的记录。NVIDIA 预计 2027 年初先推出 Super，Ultra 和 Lightning 随后推出。三款分别记录正式发布、权重可下载及首次进入两榜的日期，排名在前 20 之外也记录。",
-          "implication": "对照分数按 AA Intelligence Index v5.1.1 / Arena Text（12 月 28 日，风格控制）排列。Lightning 组对照 Nemotron 3.5 Lightning（暂无 AA 综合分 / 1351.5）与 Mistral 5 Nano（34 / 1418.8）。Super 组对照 Nemotron 3.5 Super VL（13 / 1415.2）与 Mistral 5 Flash（37 / 1441.4）。Ultra 暂用 Super VL 和 Flash 作跨尺寸参考。Arena 取 NVIDIA 的 NVFP4 版本和 Mistral 的 Max 档，各组参数规模不同。",
+          "id": "yimu-v1",
+          "sourceDate": "2026-12-30",
+          "status": "New to the top 100 · Video",
+          "title": "YiMu v1 takes new directions every 17 frames",
+          "body": "Ask an avatar to slide a book closer, answer a question and put the book back. YiMu v1 uses the preceding footage to track where the hand left the book as each new instruction arrives. Huawei Research and its collaborators adapted MiniMax-H3 on general video, then on clips with speech and gestures marked in time. Distillation brought generation down to four steps per chunk.",
+          "implication": "The team posted its 4.15 GB adapter on December 30, before yesterday’s cutoff. It ranks 86th today. Running it also requires MiniMax-H3 Ref2VA and the Pika H3 Flex adapter, about 140 GiB in all. The H3 community license covers the weights. The team used eight-way parallelism for its 24 fps demonstration.",
           "refs": [
             [
-              "NVIDIA 发布计划",
-              "https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries"
+              "YiMu v1 weights",
+              "https://huggingface.co/YiMu-VidGen/YiMu-v1"
             ],
             [
-              "Nemotron 3.5",
-              "https://research.nvidia.com/labs/nemotron/Nemotron-3.5-Super-and-Lightning/"
+              "December 30 upload",
+              "https://huggingface.co/YiMu-VidGen/YiMu-v1/commit/a6e0ee9a199b30ef882b147f08fcef2696c7c632"
             ],
             [
-              "Mistral 5",
-              "https://mistral.ai/news/mistral-5/"
+              "Training paper",
+              "https://arxiv.org/abs/2612.45409"
             ],
             [
-              "AA 模型榜",
-              "https://artificialanalysis.ai/leaderboards/models"
+              "Streaming setup",
+              "https://yimu-vidgen.github.io/v1/"
             ],
             [
-              "Arena Text 原始数据",
-              "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest"
+              "Dependencies and license",
+              "https://github.com/YiMu-VidGen/YiMu#checkpoints"
+            ]
+          ]
+        },
+        {
+          "id": "llada3-air-preview",
+          "sourceDate": "2026-12-30",
+          "status": "Preview · Open weights",
+          "title": "LLaDA3.0-Air-Preview drafts and checks its own answers",
+          "body": "Ant Group’s inclusionAI team trained Ling-3.2-air to do two jobs at once. It predicts the next token and fills in blanks within a block of text. The new vision-language model can draft several tokens in parallel, then check them in one pass without loading a second model.",
+          "implication": "The team released the weights under the MIT license on December 30. It reports a 3.27× speedup across six general benchmarks against ordinary decoding on the same BF16 model. The 2.44× figure for agents covers model steps only. Time spent waiting for tools can shrink that gain. The team’s SGLang fork handles one vision request at a time.",
+          "refs": [
+            [
+              "Model card and tests",
+              "https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview"
+            ],
+            [
+              "December 30 weights",
+              "https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview/commit/04c7c7c0e05ca6d352e6e69b7ec72f3a5acca951"
+            ],
+            [
+              "Training notes",
+              "https://www.inclusion-ai.org/LLaDA3.0/"
+            ],
+            [
+              "SGLang fork",
+              "https://github.com/AsaHIXx/sglang/blob/d3506c46fcf6362205f06a840058de0072a613b7/examples/llada3/README.md"
+            ]
+          ]
+        },
+        {
+          "id": "xing41-flash",
+          "sourceDate": "2026-12-30",
+          "status": "Open weights · Coding agents",
+          "title": "Xing4.1-Flash shares one search across four layers",
+          "body": "China Telecom trained Xing4.1-Flash on 8,192 Ascend 910C chips with MindSpore, then used its TeleGym platform for reinforcement learning on agent tasks. The coding model supports a million tokens of context and activates 17 billion of its 285 billion parameters per token. Groups of four layers reuse a list of relevant positions in the prompt. Each layer still computes its own attention.",
+          "implication": "Sharing the list saves three of four searches per group. The effect on total response time remains unclear. China Telecom posted PyTorch weights on December 30 under Apache 2.0. It recommends eight 80 GB GPUs for BF16 weights alone. Longer prompts need more memory. vLLM uses a separate plugin, and the SGLang patch is under review.",
+          "refs": [
+            [
+              "China Telecom model card",
+              "https://huggingface.co/XingChen-AGI/Xing4.1-Flash"
+            ],
+            [
+              "Layer configuration",
+              "https://huggingface.co/XingChen-AGI/Xing4.1-Flash/blob/main/config.json"
+            ],
+            [
+              "vLLM plugin",
+              "https://github.com/XingChen-AGI/xing4-vllm-plugin"
+            ],
+            [
+              "SGLang #63234",
+              "https://github.com/sgl-project/sglang/pull/63234"
+            ]
+          ]
+        },
+        {
+          "id": "dreamlite2",
+          "sourceDate": "2026-12-30",
+          "status": "Open weights · Noncommercial",
+          "title": "DreamLite2 edits a photo in four steps on a phone",
+          "body": "ByteDance released DreamLite2 Base and Mobile on December 30. Both can make an image from text, edit a photo or combine up to four references. The team distilled the 20-step Base model into a four-step Mobile version. The code uses Apache 2.0. The weights carry a noncommercial CC BY-NC 4.0 license.",
+          "implication": "On an iPhone 17 Pro, the team measured 1.93 seconds to generate a 1024 × 1024 image, 2.78 seconds to edit one photo and 5.33 seconds to combine four. The averages cover four seeds, from prompt processing through PNG encoding. Loading, compilation, warmup and writing the file fall outside the timer.",
+          "refs": [
+            [
+              "Base and Mobile",
+              "https://huggingface.co/ByteDance/DreamLite2"
+            ],
+            [
+              "Weight files",
+              "https://huggingface.co/ByteDance/DreamLite2/commit/fbe01c45cebcceeae80ceaa59d6ef0a9251ffe83"
+            ],
+            [
+              "Device measurements",
+              "https://github.com/bytedance/DreamLite2#on-device-performance"
+            ],
+            [
+              "Paper · Dec 8",
+              "https://arxiv.org/abs/2612.12225"
             ]
           ]
         }
