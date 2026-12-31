@@ -1,0 +1,151 @@
+{
+  "date": "2026-12-31",
+  "start": "2026-12-30 18:55",
+  "cutoff": "2026-12-31 11:40",
+  "lead": "On ten layouts, one SO-101 policy beat another by 35 percentage points in simulation. On 40 more, the gap shrank to five. In a separate test on a real arm, the score depended on whether a second try counted.",
+  "communities": [
+    {
+      "project": "Fine-tuning",
+      "articles": [
+        {
+          "id": "act-ball-placements",
+          "status": "SO-101 · Preprint",
+          "sourceDate": "2026-12-29",
+          "title": "Moving the balls cuts the gap between two ACT policies from 35 points to 5",
+          "body": "A researcher trained two ACT policies for 100,000 steps each on the same 25 SO-101 demonstrations. The task was to put a green ball in a basket and leave two red balls behind. Under standard conditions in a digital twin, each policy tried ten layouts twice. The first succeeded in 14 of 20 trials, the second in seven.",
+          "implication": "The researcher chose this pair after seeing the gap. On 40 more layouts, the same checkpoints scored 26/80 and 22/80. The 95% bootstrap interval for the difference spanned −8.8 to +18.8 percentage points. Set aside fresh layouts for the final comparison and report how many distinct ones you tested.",
+          "refs": [
+            [
+              "Study",
+              "https://arxiv.org/abs/2612.45470v1"
+            ],
+            [
+              "Table 21",
+              "https://arxiv.org/pdf/2612.45470v1#page=22"
+            ],
+            [
+              "Retest plan",
+              "https://huggingface.co/datasets/fysical/so101-training-length/blob/main/prespecification/addendum4_new_placements_2026-12-25.md"
+            ]
+          ]
+        },
+        {
+          "id": "gripper-cut-audit",
+          "status": "π0.5 · Preprint and data check",
+          "sourceDate": "2026-12-29",
+          "title": "Trimming pauses erased the start of 19 gripper releases",
+          "body": "Operators often pause the arm just before opening the gripper. A CPU rerun of the authors’ audit on 70 public UR12e stacking records flagged 41 of 70 releases in the trimmed export. In 22 cases the release began within three rows of a cut. In 19 the start was missing. Keeping pauses left four releases near cuts and none missing.",
+          "implication": "In the authors’ open-loop replay on training data, the π0.5 model trained on trimmed data predicted a release on 49 of 93 queries. The other model did so on 88. The local check covered only the exports. For an SO-101, match exports by recording time and adapt the script’s Robotiq thresholds to the gripper’s range and direction.",
+          "refs": [
+            [
+              "Paper and replay results",
+              "https://arxiv.org/abs/2612.46019v1"
+            ],
+            [
+              "Audit script",
+              "https://github.com/Xinleilijonathan/gripper-cut-audit/blob/f760814a7987339e5f7c9a28b86015de3ff090dc/gripper_cut_audit.py"
+            ],
+            [
+              "Export records",
+              "https://github.com/Xinleilijonathan/gripper-cut-audit/tree/f760814a7987339e5f7c9a28b86015de3ff090dc/paper/data"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "Robot RL",
+      "articles": [
+        {
+          "id": "so101-cube-recovery",
+          "status": "SO-101 · Community weights",
+          "sourceDate": "2026-12-30",
+          "title": "An SO-101 stacks three cubes in 16 of 20 runs on the first try",
+          "body": "The project reports three more successes after the arm picked up fallen cubes, bringing the total to 19 of 20 physical trials. The gripper had to release all three 25 mm cubes. In MuJoCo, a teacher with access to cube positions first copied a script, then trained with PPO. A student using overhead and wrist cameras learned through DAgger. The teacher labeled the states the student reached, including its mistakes.",
+          "implication": "The team calibrated the cameras and servos and adjusted simulated lighting after observing the real arm. A different camera setup requires recalibration and retraining, according to the model card. On a 16 GB GPU, try evaluating the released weights in simulation first. The training script requests an L40S. Peak memory remains unreported.",
+          "refs": [
+            [
+              "Weights and model card",
+              "https://huggingface.co/0xMattia/so101-stacking"
+            ],
+            [
+              "Robot trials",
+              "https://github.com/mattialoszach/so101-stacking/blob/a2d31cc9f77b5937baeb607ddd923033e85c27a0/README.md#results"
+            ],
+            [
+              "DAgger",
+              "https://github.com/mattialoszach/so101-stacking/blob/a2d31cc9f77b5937baeb607ddd923033e85c27a0/src/so101_stacking/student.py"
+            ],
+            [
+              "Training hardware",
+              "https://github.com/mattialoszach/so101-stacking/blob/a2d31cc9f77b5937baeb607ddd923033e85c27a0/scripts/modal_student.py"
+            ]
+          ]
+        },
+        {
+          "id": "contact-pair-friction",
+          "status": "MuJoCo Playground · On main",
+          "sourceDate": "2026-12-31",
+          "title": "MuJoCo Playground can vary friction equally in both sliding directions",
+          "body": "MuJoCo Playground’s Reaf simulator can now randomize friction for an explicit pair of surfaces. The new test replaces both sliding coefficients with one sample per simulated world. It checks that the two values match, that worlds differ and that spin and rolling friction stay fixed.",
+          "implication": "For a PPO grasp experiment, you can now vary how slippery a cube is without making it easier to slide one way than the other. The change awaits release. The test covers the coefficients. Its effect on grasp success still needs a rollout comparison.",
+          "refs": [
+            [
+              "Code and tests",
+              "https://github.com/google-deepmind/mujoco_playground/commit/482d256837925797438de03152dfd01ff01b37b6"
+            ],
+            [
+              "Reaf changelog",
+              "https://github.com/google-deepmind/mujoco_playground/blob/482d256837925797438de03152dfd01ff01b37b6/third_party/reaf_sim/docs/changelog.rst"
+            ]
+          ]
+        },
+        {
+          "id": "smolvla-solver",
+          "status": "SmolVLA · Preprint",
+          "sourceDate": "2026-12-29",
+          "title": "After two rounds of post-training, SmolVLA gains 10 wins and loses 23",
+          "body": "The SOLVER study used binary outcomes to update a rank-16 LoRA adapter in SmolVLA’s action expert. Across six simulated RoboCasa365 tasks and three seeds, the 450M model averaged 19.72% success after two rounds, down from 23.33% at the start.",
+          "implication": "Of 360 paired trials, the updated model solved 10 cases the original missed and failed 23 it had solved. Rerun the starting policy on the same scenes to catch losses like these. The authors used two cloud GPUs with 48 GB each. They did not test training on 16 GB.",
+          "refs": [
+            [
+              "Preprint",
+              "https://arxiv.org/abs/2612.46774v1"
+            ],
+            [
+              "Paired outcomes",
+              "https://arxiv.org/pdf/2612.46774v1#page=6"
+            ],
+            [
+              "Hardware and adapter",
+              "https://arxiv.org/pdf/2612.46774v1#page=17"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "Lab automation",
+      "articles": [
+        {
+          "id": "fingertip-queue",
+          "status": "REACTOR · Preprint",
+          "sourceDate": "2026-12-29",
+          "title": "Two printers feed one fingertip test station",
+          "body": "In the REACTOR workstation, one robot moves printed fingertips into a magazine. A second robot mounts each candidate and tests it. Production can overlap, but the station tests one design at a time.",
+          "implication": "In a simulation of this cell, log when each part reaches the magazine and when testing starts. The difference tells you how long it waited.",
+          "refs": [
+            [
+              "Workstation diagram",
+              "https://arxiv.org/pdf/2612.45486v1#page=12"
+            ],
+            [
+              "Testing sequence",
+              "https://arxiv.org/pdf/2612.45486v1#page=35"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
