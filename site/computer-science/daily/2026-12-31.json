@@ -1,24 +1,313 @@
 {
   "date": "2026-12-31",
   "start": "2026-12-30 09:37",
-  "cutoff": "2026-12-31 09:06",
-  "lead": "闭源模型中，Claude Opus 5.6 领跑 AA，GPT-6.3 Astra 领跑 Arena。开放权重模型中，两榜首位分别是 Kimi K3.1 Pro 和 Kimi K3。",
+  "cutoff": "2026-12-31 10:19",
+  "lead": "In two developer tests, a faster decoder helped DeepSeek most at low traffic, while a larger cache helped GLM-5.4 most at high concurrency. Among this week’s releases, LLaDA3.0-Air-Preview can draft and verify its own answers, and Xing4.1-Flash shares attention searches across layers.",
   "communities": [
     {
       "project": "vLLM",
-      "articles": []
+      "articles": [
+        {
+          "id": "pr-76573",
+          "sourceDate": "2026-12-30",
+          "status": "Merged · Developer benchmark",
+          "title": "DeepSeek’s decoding gain falls from 35% to 6% as traffic grows",
+          "body": "vLLM now lets B200 users choose a low-latency decoder for DeepSeek-V4.1-Flash-1214. On four B200s, a developer measured 435 output tokens/s with the default decoder and 586 with the new setting, one request at a time. The mean wait for the first token barely changed, from 111 to 113 ms.",
+          "implication": "At 64 concurrent requests, total output rose from 6,055 to 6,400 tokens/s. The developer ran each setting once on nightly build 4e761c0c with four-way tensor parallelism, an FP8 KV cache and five DSpark draft tokens per step. Each request used 8,000 random input tokens and 1,000 output tokens.",
+          "chart": {
+            "label": "Output at one request · four B200s",
+            "unit": "tok/s",
+            "rows": [
+              [
+                "Default",
+                435.22
+              ],
+              [
+                "Specialized",
+                585.96
+              ]
+            ]
+          },
+          "refs": [
+            [
+              "vLLM #76573 · raw results",
+              "https://github.com/vllm-project/vllm/pull/76573"
+            ],
+            [
+              "Merged code",
+              "https://github.com/vllm-project/vllm/commit/997b5020f7d29aa1ab9046aaf1c0a5b5823cf6d5"
+            ],
+            [
+              "DeepSeek · Dec 14",
+              "https://api-docs.deepseek.com/updates/#date-2026-12-14"
+            ],
+            [
+              "Flash-1214 weights",
+              "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+            ]
+          ]
+        },
+        {
+          "id": "pr-70062",
+          "sourceDate": "2026-12-30",
+          "status": "Merged · Developer benchmark",
+          "title": "Gemma 4 spends less time processing long prompts on H20s",
+          "body": "vLLM now overlaps transfers between GPUs with matrix multiplication for large batches. A developer ran Gemma 4 31B IT in BF16 on four H20s per node. With eight requests in flight, each with 8,192 input and 512 output tokens, the mean wait for the first token fell 5.5%, from 4.59 to 4.34 seconds. Time per output token fell 1.3%.",
+          "implication": "The developer ran each test twice on each of two nodes with prefix caching off. At four-way tensor parallelism the new path needs at least 4,093 tokens in a batch and runs outside CUDA graphs. Both versions gave the same numerical answers on 48 long math prompts. On a separate random prompt, the fourth generated token differed.",
+          "refs": [
+            [
+              "vLLM #70062 · benchmarks",
+              "https://github.com/vllm-project/vllm/pull/70062"
+            ],
+            [
+              "Merged code",
+              "https://github.com/vllm-project/vllm/commit/1debe67d729129f6a77185b66d1d796042434bfd"
+            ],
+            [
+              "Gemma 4 31B IT",
+              "https://huggingface.co/google/gemma-4-31B-it"
+            ]
+          ]
+        }
+      ]
     },
     {
       "project": "SGLang",
-      "articles": []
+      "articles": [
+        {
+          "id": "pr-59785",
+          "sourceDate": "2026-12-30",
+          "status": "Merged · Developer benchmark",
+          "title": "GLM-5.3-Flash starts answering 28% sooner on four MI300Xs",
+          "body": "On December 29, an SGLang developer replayed AgentX requests one at a time with GLM-5.3-Flash in FP8. The 90th-percentile wait for the first token fell from 1.877 to 1.349 seconds. At the same percentile, the wait for a complete answer fell just 3.8%, from 21.86 to 21.03 seconds.",
+          "implication": "The patch uses FlyDSL to select parts of the prompt for attention and saves 130 kernel launches per decode step. The developer tested both changes together on the December 26 nightly build. Each run lasted one hour and simulated draft acceptance. The two runs covered 244 and 249 requests, respectively.",
+          "chart": {
+            "label": "90th-percentile time to first token · one request",
+            "unit": "s",
+            "rows": [
+              [
+                "Dec 26 build",
+                1.877
+              ],
+              [
+                "With both changes",
+                1.349
+              ]
+            ]
+          },
+          "refs": [
+            [
+              "SGLang #59785 · Dec 29 test",
+              "https://github.com/sgl-project/sglang/pull/59785"
+            ],
+            [
+              "Merged code",
+              "https://github.com/sgl-project/sglang/commit/93967c1763deabf7cdf7979dcc296292431b7fff"
+            ],
+            [
+              "GLM-5.3-Flash",
+              "https://huggingface.co/zai-org/GLM-5.3-Flash"
+            ]
+          ]
+        },
+        {
+          "id": "pr-63150",
+          "sourceDate": "2026-12-30",
+          "status": "Merged · Kernel benchmark",
+          "title": "DeepSeek reuses a shorter list of attention candidates on Hopper",
+          "body": "In DeepSeek-V4.1-Flash-1214, layer 20 picks the tokens that four later layers should consider. Those layers used to score the full row anyway. On Hopper GPUs, SGLang now scores at most 16,384 candidate positions per row when decoding without speculative verification.",
+          "implication": "On one H200, median indexing time across the five layers fell from 1.64 to 0.61 ms over 100 graph replays with 64 rows of 65,536 visible positions. That measures only the FP4 indexer. In a separate test with 640 rows and room for 16,640 positions per row, storing lists in place of masks raised retained memory from 15.2 to 45.0 MiB.",
+          "refs": [
+            [
+              "SGLang #63150 · measurements",
+              "https://github.com/sgl-project/sglang/pull/63150"
+            ],
+            [
+              "Merged code",
+              "https://github.com/sgl-project/sglang/commit/576445ce042534992051691e10e42d5f41e78838"
+            ],
+            [
+              "Flash-1214 weights",
+              "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+            ]
+          ]
+        }
+      ]
     },
     {
       "project": "Strata",
-      "articles": []
+      "articles": [
+        {
+          "id": "strata-0247",
+          "sourceDate": "2026-12-30",
+          "status": "Released · Engine 0.1.99",
+          "title": "Strata 0.2.47 makes room for images on smaller GPUs",
+          "body": "Strata removed the 24 GB memory cutoff for GPU image encoding on supported models. When memory runs short, the engine temporarily moves some expert weights to system RAM, encodes the image on the GPU, then restores those weights. Cards with room to spare can keep the vision encoder ready for the next image.",
+          "implication": "On a 12 GB Radeon RX 6700 XT running Linux, Strata reports five exact table reads in five attempts with Qwen4-35B-A3B and no memory left reserved for vision. The release groups two quantizations together. Five examples tell us little about harder documents.",
+          "refs": [
+            [
+              "Strata 0.2.47 · release and tests",
+              "https://github.com/Niko1221/Strata/releases/tag/v0.2.47"
+            ],
+            [
+              "Qwen4-35B-A3B",
+              "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+            ]
+          ]
+        },
+        {
+          "id": "issue-12676",
+          "sourceDate": "2026-12-31",
+          "status": "User report · Windows 11",
+          "title": "One Radeon user gets faster decoding with a PCIe option off",
+          "body": "A Strata 0.2.47 user tested the HauhauCS Aggressive Q5_K_P version of Qwen4-35B-A3B on a 16 GB RX 6800 XT. Turning off the separate stream for PCIe work raised mean decoding speed from 92.9 to 117.3 tokens/s. Prompt processing changed little at 4K, 16K and 32K tokens.",
+          "implication": "The user ran six prompts twice per setting, reversing the order on the second pass. With automatic expert caching, the average verification round fell from 27.5 to 20.7 ms. Both tests used the same engine build on Windows 11. The cause remains unconfirmed.",
+          "chart": {
+            "label": "Mean decoding speed · 12 runs per setting",
+            "unit": "tok/s",
+            "rows": [
+              [
+                "Default",
+                92.9
+              ],
+              [
+                "Side stream off",
+                117.3
+              ]
+            ]
+          },
+          "refs": [
+            [
+              "Strata #12676 · test results",
+              "https://github.com/Niko1221/Strata/issues/12676"
+            ],
+            [
+              "0.2.47 · default setting",
+              "https://github.com/Niko1221/Strata/blob/v0.2.47/engine/include/strata/core/gfx103_extra.hpp#L77-L83"
+            ],
+            [
+              "HauhauCS · Q5_K_P",
+              "https://huggingface.co/HauhauCS/Qwen4-35B-A3B-Uncensored-HauhauCS-Aggressive"
+            ],
+            [
+              "Qwen4-35B-A3B",
+              "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+            ]
+          ]
+        }
+      ]
     },
     {
       "project": "Hugging Face",
       "articles": [
+        {
+          "id": "yimu-v1",
+          "sourceDate": "2026-12-30",
+          "status": "New to the top 100 · Video",
+          "title": "YiMu v1 takes new directions every 17 frames",
+          "body": "Ask an avatar to slide a book closer, answer a question and put the book back. YiMu v1 uses the preceding footage to track where the hand left the book as each new instruction arrives. Huawei Research and its collaborators adapted MiniMax-H3 on general video, then on clips with speech and gestures marked in time. Distillation brought generation down to four steps per chunk.",
+          "implication": "The team posted its 4.15 GB adapter on December 30, before yesterday’s cutoff. It ranks 86th today. Running it also requires MiniMax-H3 Ref2VA and the Pika H3 Flex adapter, about 140 GiB in all. The H3 community license covers the weights. The team used eight-way parallelism for its 24 fps demonstration.",
+          "refs": [
+            [
+              "YiMu v1 weights",
+              "https://huggingface.co/YiMu-VidGen/YiMu-v1"
+            ],
+            [
+              "December 30 upload",
+              "https://huggingface.co/YiMu-VidGen/YiMu-v1/commit/a6e0ee9a199b30ef882b147f08fcef2696c7c632"
+            ],
+            [
+              "Training paper",
+              "https://arxiv.org/abs/2612.45409"
+            ],
+            [
+              "Streaming setup",
+              "https://yimu-vidgen.github.io/v1/"
+            ],
+            [
+              "Dependencies and license",
+              "https://github.com/YiMu-VidGen/YiMu#checkpoints"
+            ]
+          ]
+        },
+        {
+          "id": "llada3-air-preview",
+          "sourceDate": "2026-12-30",
+          "status": "Preview · Open weights",
+          "title": "LLaDA3.0-Air-Preview drafts and checks its own answers",
+          "body": "Ant Group’s inclusionAI team trained Ling-3.2-air to do two jobs at once. It predicts the next token and fills in blanks within a block of text. The new vision-language model can draft several tokens in parallel, then check them in one pass without loading a second model.",
+          "implication": "The team released the weights under the MIT license on December 30. It reports a 3.27× speedup across six general benchmarks against ordinary decoding on the same BF16 model. The 2.44× figure for agents covers model steps only. Time spent waiting for tools can shrink that gain. The team’s SGLang fork handles one vision request at a time.",
+          "refs": [
+            [
+              "Model card and tests",
+              "https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview"
+            ],
+            [
+              "December 30 weights",
+              "https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview/commit/04c7c7c0e05ca6d352e6e69b7ec72f3a5acca951"
+            ],
+            [
+              "Training notes",
+              "https://www.inclusion-ai.org/LLaDA3.0/"
+            ],
+            [
+              "SGLang fork",
+              "https://github.com/AsaHIXx/sglang/blob/d3506c46fcf6362205f06a840058de0072a613b7/examples/llada3/README.md"
+            ]
+          ]
+        },
+        {
+          "id": "xing41-flash",
+          "sourceDate": "2026-12-30",
+          "status": "Open weights · Coding agents",
+          "title": "Xing4.1-Flash shares one search across four layers",
+          "body": "China Telecom trained Xing4.1-Flash on 8,192 Ascend 910C chips with MindSpore, then used its TeleGym platform for reinforcement learning on agent tasks. The coding model supports a million tokens of context and activates 17 billion of its 285 billion parameters per token. Groups of four layers reuse a list of relevant positions in the prompt. Each layer still computes its own attention.",
+          "implication": "Sharing the list saves three of four searches per group. The effect on total response time remains unclear. China Telecom posted PyTorch weights on December 30 under Apache 2.0. It recommends eight 80 GB GPUs for BF16 weights alone. Longer prompts need more memory. vLLM uses a separate plugin, and the SGLang patch is under review.",
+          "refs": [
+            [
+              "China Telecom model card",
+              "https://huggingface.co/XingChen-AGI/Xing4.1-Flash"
+            ],
+            [
+              "Layer configuration",
+              "https://huggingface.co/XingChen-AGI/Xing4.1-Flash/blob/main/config.json"
+            ],
+            [
+              "vLLM plugin",
+              "https://github.com/XingChen-AGI/xing4-vllm-plugin"
+            ],
+            [
+              "SGLang #63234",
+              "https://github.com/sgl-project/sglang/pull/63234"
+            ]
+          ]
+        },
+        {
+          "id": "dreamlite2",
+          "sourceDate": "2026-12-30",
+          "status": "Open weights · Noncommercial",
+          "title": "DreamLite2 edits a photo in four steps on a phone",
+          "body": "ByteDance released DreamLite2 Base and Mobile on December 30. Both can make an image from text, edit a photo or combine up to four references. The team distilled the 20-step Base model into a four-step Mobile version. The code uses Apache 2.0. The weights carry a noncommercial CC BY-NC 4.0 license.",
+          "implication": "On an iPhone 17 Pro, the team measured 1.93 seconds to generate a 1024 × 1024 image, 2.78 seconds to edit one photo and 5.33 seconds to combine four. The averages cover four seeds, from prompt processing through PNG encoding. Loading, compilation, warmup and writing the file fall outside the timer.",
+          "refs": [
+            [
+              "Base and Mobile",
+              "https://huggingface.co/ByteDance/DreamLite2"
+            ],
+            [
+              "Weight files",
+              "https://huggingface.co/ByteDance/DreamLite2/commit/fbe01c45cebcceeae80ceaa59d6ef0a9251ffe83"
+            ],
+            [
+              "Device measurements",
+              "https://github.com/bytedance/DreamLite2#on-device-performance"
+            ],
+            [
+              "Paper · Dec 8",
+              "https://arxiv.org/abs/2612.12225"
+            ]
+          ]
+        },
         {
           "id": "closed-model-leaderboard",
           "sourceDate": "2026-12-31",
@@ -316,16 +605,12 @@
           "implication": "同一模型版本仅保留最高分档位。Claude Opus 5.6 在此榜使用 Medium，在 AA 使用 Max，比较名次时需同时考虑推理档位与评测任务。",
           "refs": [
             [
-              "Arena Text",
-              "https://arena.ai/leaderboard/chat/text"
-            ],
-            [
               "官方数据",
               "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest"
             ],
             [
-              "评分方法",
-              "https://arena.ai/leaderboard/methodology"
+              "评分口径与字段",
+              "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset#notes"
             ],
             [
               "CC BY 4.0",
@@ -626,33 +911,88 @@
           "implication": "按官方许可字段筛选，再按未取整评分排序。GLM-4.7 以约 0.04 分的差距排在第 20 位。如此小的分差不足以确定优劣。",
           "refs": [
             [
-              "Arena Text",
-              "https://arena.ai/leaderboard/chat/text"
-            ],
-            [
               "官方数据",
               "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest"
             ],
             [
-              "评分方法",
-              "https://arena.ai/leaderboard/methodology"
+              "后续排名",
+              "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest?p=1"
+            ],
+            [
+              "评分口径与字段",
+              "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset#notes"
             ],
             [
               "CC BY 4.0",
               "https://creativecommons.org/licenses/by/4.0/"
-            ],
-            [
-              "后续排名",
-              "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest?p=1"
             ]
           ]
         }
       ],
-      "note": "各榜按模型版本去重，保留最高分档位。AA 采用官网整数分与原榜顺序。Arena 按原始评分排序，显示一位小数及 95% 置信区间。两榜分值不能直接比较。"
+      "note": "MiniCPM-o 5.5 rose from 16th to third since December 30. TinyASR stayed first and GLM-5.4 moved from second to sixth. Trending measures interest. Each chart below keeps the highest score per model version. AA uses whole points and its own tie order. Arena ranks by unrounded ratings. The two scales differ.",
+      "trending": {
+        "observedAt": "2026-12-31T10:12:45+08:00",
+        "models": [
+          "TelegramMessenger/TinyASR",
+          "FermionResearch/Neutrino-2",
+          "openbmb/MiniCPM-o-5_5",
+          "Qwen/Qwen4-35B-A3B",
+          "meta-models/Muse-Glimmer-1.5-30B"
+        ]
+      }
     },
     {
       "project": "InferenceX",
-      "articles": []
+      "articles": [
+        {
+          "id": "pr-6078-host-cache",
+          "sourceDate": "2026-12-31",
+          "status": "Draft · Follow-up tests",
+          "title": "Extra cache space cuts the first-token wait for GLM-5.4 at high load",
+          "body": "On December 31, the developer who tested CUDA graphs for prompt processing shared another comparison. This time vLLM kept the graphs on and the host KV cache grew from 2.4 to 3 TB. With 32 AgentX requests in flight, the 90th-percentile wait for the first token fell from 40.7 to 19.4 seconds, averaging two runs per setting.",
+          "chart": {
+            "label": "Generated tokens per GPU · 32 requests",
+            "unit": "tok/s",
+            "rows": [
+              [
+                "2.4 TB",
+                85.1
+              ],
+              [
+                "3 TB",
+                111.1
+              ]
+            ]
+          },
+          "implication": "At 32 requests, each GPU generated 30.6% more tokens per second. Combined input and output rose 36.8%, compared with changes of less than 0.5% at 8, 12 and 16 requests. The December 30 tests ran for an hour each with GLM-5.4 in MXFP8 across eight B300s. Completed requests averaged 137,352 input tokens with the smaller cache and 146,469 with the larger one. Long-context accuracy remains untested.",
+          "refs": [
+            [
+              "InferenceX #6078 · updated results",
+              "https://github.com/SemiAnalysisAI/InferenceX/pull/6078"
+            ],
+            [
+              "2.4 TB · run 1",
+              "https://inferencex.semianalysis.com/api/unofficial-run?runId=52665465499"
+            ],
+            [
+              "2.4 TB · run 2",
+              "https://inferencex.semianalysis.com/api/unofficial-run?runId=52682180180"
+            ],
+            [
+              "3 TB · run 1",
+              "https://inferencex.semianalysis.com/api/unofficial-run?runId=52665469368"
+            ],
+            [
+              "3 TB · run 2",
+              "https://inferencex.semianalysis.com/api/unofficial-run?runId=52682170062"
+            ],
+            [
+              "GLM-5.4 weights",
+              "https://huggingface.co/zai-org/GLM-5.4"
+            ]
+          ]
+        }
+      ]
     }
   ]
 }
