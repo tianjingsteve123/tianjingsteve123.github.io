@@ -1,0 +1,93 @@
+{
+  "date": "2026-12-31",
+  "start": "2026-12-30 09:37",
+  "cutoff": "2026-12-31 08:58",
+  "lead": "AA 开放权重模型榜首期记录了七款模型的综合得分。前三名 Kimi、Ling 和 DeepSeek 之间相差 3 分。",
+  "communities": [
+    {
+      "project": "vLLM",
+      "articles": []
+    },
+    {
+      "project": "SGLang",
+      "articles": []
+    },
+    {
+      "project": "Strata",
+      "articles": []
+    },
+    {
+      "project": "Hugging Face",
+      "articles": [
+        {
+          "id": "model-leaderboard",
+          "status": "AA · 开放权重模型榜",
+          "sourceDate": "2026-12-31",
+          "title": "Kimi K3.1 Pro 以 43 分居首，领先 Ling 3.3 Flash 2 分",
+          "body": "12 月 31 日查阅 Artificial Analysis 开放权重榜，按默认表的 Intelligence 列取前七款，每款只列一次。DeepSeek V4.1 Flash 1214 以 40 分排第三。GLM-5.4 和 Mistral 5 Flash 的公开分数均为 37。",
+          "chart": {
+            "label": "AA Intelligence Index v5.1.1 · 2026-12-31 · 分数越高越好",
+            "unit": "pts",
+            "rows": [
+              [
+                "Kimi K3.1 Pro (Max)",
+                43
+              ],
+              [
+                "Ling 3.3 Flash",
+                41
+              ],
+              [
+                "DeepSeek V4.1 Flash 1214 (Max)",
+                40
+              ],
+              [
+                "GLM-5.4 (Max)",
+                37
+              ],
+              [
+                "Mistral 5 Flash (Max)",
+                37
+              ],
+              [
+                "Amazon Ergo",
+                35
+              ],
+              [
+                "Muse Glimmer 1.5 (Xhigh)",
+                31
+              ]
+            ]
+          },
+          "implication": "指数汇总 9 项评测，知识工作、编程、科学与通用能力各占 25%。Max 和 Xhigh 表示推理档位。做推理选型时，可以先用相同的请求和延迟目标复测两款同分模型，比较每个成功任务的成本。",
+          "refs": [
+            [
+              "AA 开放权重榜",
+              "https://artificialanalysis.ai/models/open-source"
+            ],
+            [
+              "指数计算方法",
+              "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
+            ],
+            [
+              "Kimi K3.1 Pro 权重",
+              "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
+            ],
+            [
+              "Ling 3.3 Flash 权重",
+              "https://huggingface.co/inclusionAI/Ling-3.3-flash"
+            ],
+            [
+              "DeepSeek 1214 权重",
+              "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "InferenceX",
+      "articles": []
+    }
+  ]
+}
