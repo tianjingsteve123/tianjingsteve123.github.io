@@ -376,6 +376,9 @@ html:has(#evidence[open]) body{overflow:hidden}
 #evidence .e-insight{color:#f7dcac;margin-top:12px}
 #evidence .e-case{border-left:3px solid var(--mint);padding:2px 0 2px 14px;margin:19px 0}
 #evidence .e-case h3{color:var(--mint)}
+#evidence .e-study{margin-top:16px;padding-top:16px;border-top:1px solid #304356}
+#evidence #e-paper{font-size:13px;overflow-wrap:anywhere}
+#evidence span#e-paper{display:block;color:var(--quiet);margin-top:6px}
 #evidence .e-links{margin-top:14px;border-top:1px solid #304356;gap:0 24px}
 #evidence a{color:#9edaff;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:42px}
 @media(max-width:650px){
@@ -614,6 +617,12 @@ html:has(#evidence[open]) body{overflow:hidden}
   </div>
   <div class="e-text">
     <h2 id="e-title"></h2>
+    <p id="e-method"></p>
+    <div class="e-case"><h3 id="e-observation"></h3><p id="e-case-text"></p></div>
+    <h3 id="e-question"></h3>
+    <p id="e-answer"></p>
+    <a id="e-paper" href="https://arxiv.org/abs/2612.33788v1" target="_blank" rel="noopener noreferrer" title="Online Search-Augmented Reinforcement Post-Training for All-Atom Protein Design"></a>
+    <h3 class="e-study" id="e-study"></h3>
     <p id="e-intro" class="e-meta"></p>
     <div class="e-keys"><span id="e-before"></span><span id="e-after"></span>
       <button type="button" id="e-switch" aria-controls="e-table"></button>
@@ -624,8 +633,6 @@ html:has(#evidence[open]) body{overflow:hidden}
       </tr></thead><tbody></tbody></table>
     </div>
     <p class="e-insight" id="e-example"></p>
-    <div class="e-case"><h3 id="e-observation"></h3><p id="e-case-text"></p></div>
-    <h3 id="e-question"></h3><p id="e-answer"></p>
     <div class="e-links"><a id="e-note" href="https://github.com/tianjingsteve123/digital-bio/blob/main/rfd4-proteina/docs/cyclic-peptide-evidence.md" target="_blank" rel="noopener noreferrer"></a>
       <a id="e-source" href="https://github.com/huggingface/diffusers/blob/b41f85a31da535637d19cdaf9b6edc22bfd1785f/examples/rfd4_proteina/README.md#cyclic-peptide-check" target="_blank" rel="noopener noreferrer"></a></div>
   </div>
@@ -692,18 +699,21 @@ const evidenceReader = document.getElementById("evidence");
     say("lang","English","中文");
     at("lang").lang = english ? "zh-CN" : "en";
     say("close","关闭","Close");
-    say("title","接触更多，环却未必闭合","More contacts, fewer closed rings");
-    say("intro","这次测试只用到一个留出的靶点 PD-1。每组在 LoRA 微调前后都用了相同的 16 个随机种子。两个重原子相距不超过 5 Å，就算一次接触。","The Diffusers team tested one LoRA run on a single held-out target, PD-1. Each group used the same 16 seeds before and after fine-tuning. Each pair of heavy atoms within 5 Å counts as one contact.");
+    say("title","我们送测的 6 条环肽","The six cyclic peptides we tested");
+    say("method","这轮设计以计算机辅助药物设计（CADD）为主，AI 模型只起了辅助作用。筛选时，我们参考了界面评分和分子动力学（MD）估算的结合自由能。","We relied mainly on computer-aided drug design (CADD). AI models played a limited role. We considered interface scores and binding free energy estimates from molecular dynamics (MD).");
+    say("observation","送测结果 · " + ratio + " 活性高于参照环肽",ratio + " showed higher activity than the reference");
+    say("case-text","这份汇总没有列出每条环肽的活性读数。三维回放里的 6 条轨迹来自另一组设计。","The summary covers only the six peptides we tested and gives no individual activity values. The 3D replay shows a different set of designs.");
+    say("question","下一轮的设想","Our plan for the next round");
+    say("answer","我们计划试用 Li 等人提出的 SARP 框架，把本轮摸索出的 CADD 评分作为强化学习（RL）的奖励信号。这样做能否提高环肽的生物活性，还有待实验验证。","We plan to try Li and colleagues’ SARP framework, using the CADD scores we developed this round as rewards for reinforcement learning (RL). We have yet to test whether this improves activity in the assay.");
+    say("paper","Li 等 · SARP 预印本 · arXiv:2612.33788v1 ↗","Li et al. · SARP preprint · arXiv:2612.33788v1 ↗");
+    say("study","独立研究 · Diffusers 的 RFD4 结构评估","Separate study · Diffusers’ RFD4 structure checks");
+    say("intro","Diffusers 的 LoRA 微调示例只比较结构。测试靶点是未参与微调的 PD-1，每组前后使用相同的 16 个随机种子。接触数统计 5 Å 以内的重原子对。","The public LoRA example measured structure. Diffusers tested on one held-out target, PD-1, using the same 16 seeds per group before and after fine-tuning. Contacts count heavy-atom pairs within 5 Å.");
     say("before","微调前","Before");
     say("after","微调后","After");
     say("kind","环化方式","Linkage");
     say("contact","接触数中位数","Median contacts");
     chart();
-    say("observation","独立实验记录 · " + ratio + " 活性高于参照","Separate assay report · " + ratio + " above reference");
-    say("case-text","这组环肽含非天然氨基酸替换。研究者参考了 CADD 界面评分和分子动力学估算的结合自由能。据报告，送测的环肽中有一半比参照肽活性高。高出多少，记录里没说。这份记录未经独立核验，与回放中的 6 条轨迹无关。","The case involved noncanonical amino acid substitutions, CADD interface scores and MD-based binding estimates. The researchers reported higher activity than the reference for three of the six peptides they tested. They did not say by how much. This report has no independent verification and is unrelated to the six trajectories in the replay.");
-    say("question","这能证明强化学习有效吗？","Does this show an RL benefit?");
-    say("answer","还不能。计算评分可以充当代理奖励，但公开示例只报告了结构指标。实验记录里也没有对照数据，无法判断引入奖励训练后活性有没有改善。","The scores could serve as proxy rewards. The public study measured structure, and the assay report lacks a controlled comparison of activity with and without reward training.");
-    say("note","文献与统计复算","Studies and calculations");
+    say("note","研究笔记与统计复算","Study notes and calculations");
     if (at("source")) say("source","Diffusers 原始记录 ↗","Diffusers report ↗");
   }
   at("lang").onclick = () => { english = !english; translate(); panel.scrollTop = 0; };
