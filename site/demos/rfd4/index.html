@@ -634,7 +634,8 @@ html:has(#evidence[open]) body{overflow:hidden}
     </div>
     <p class="e-insight" id="e-example"></p>
     <div class="e-links"><a id="e-note" href="https://github.com/tianjingsteve123/digital-bio/blob/main/rfd4-proteina/docs/cyclic-peptide-evidence.md" target="_blank" rel="noopener noreferrer"></a>
-      <a id="e-source" href="https://github.com/huggingface/diffusers/blob/b41f85a31da535637d19cdaf9b6edc22bfd1785f/examples/rfd4_proteina/README.md#cyclic-peptide-check" target="_blank" rel="noopener noreferrer"></a></div>
+      <a id="e-source" href="https://github.com/huggingface/diffusers/blob/b41f85a31da535637d19cdaf9b6edc22bfd1785f/examples/rfd4_proteina/README.md#cyclic-peptide-check" target="_blank" rel="noopener noreferrer"></a>
+      <a id="e-toolkit" href="https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/skills/bionemo-agent-toolkit/skills" target="_blank" rel="noopener noreferrer" title="NVIDIA BioNeMo Agent Toolkit"></a></div>
   </div>
 </dialog>
 <script type="application/json" id="cyclic-summary">{
@@ -690,8 +691,8 @@ const evidenceReader = document.getElementById("evidence");
       pair(row.insertCell(), g.closed, n, value);
     }
     say("example",
-      rates ? "二硫键组的闭环率从 75% 降至 37.5%，下降了 37.5 个百分点。" : "二硫键组的接触数中位数增加了 111.5，闭环数却净少了 6 个。",
-      rates ? "Disulfide closure fell from 75% to 37.5%, a drop of 37.5 percentage points." : "Median contacts rose by 111.5 in the disulfide group, yet six fewer rings closed.");
+      rates ? "二硫键组的闭环率由 75% 降至 37.5%，降幅为 37.5 个百分点。" : "二硫键组的接触数中位数增加 111.5，闭环数净减少 6 个。",
+      rates ? "Disulfide closure fell from 75% to 37.5%, a drop of 37.5 percentage points." : "In the disulfide group, the median contact count rose by 111.5 and the number of closed rings fell by six.");
   }
   function translate() {
     panel.lang = english ? "en" : "zh-CN";
@@ -699,15 +700,15 @@ const evidenceReader = document.getElementById("evidence");
     say("lang","English","中文");
     at("lang").lang = english ? "zh-CN" : "en";
     say("close","关闭","Close");
-    say("title","我们送测的 6 条环肽","The six cyclic peptides we tested");
-    say("method","这轮设计以计算机辅助药物设计（CADD）为主，AI 模型只起了辅助作用。筛选时，我们参考了界面评分和分子动力学（MD）估算的结合自由能。","We relied mainly on computer-aided drug design (CADD). AI models played a limited role. We considered interface scores and binding free energy estimates from molecular dynamics (MD).");
-    say("observation","送测结果 · " + ratio + " 活性高于参照环肽",ratio + " showed higher activity than the reference");
-    say("case-text","这份汇总没有列出每条环肽的活性读数。三维回放里的 6 条轨迹来自另一组设计。","The summary covers only the six peptides we tested and gives no individual activity values. The 3D replay shows a different set of designs.");
-    say("question","下一轮的设想","Our plan for the next round");
-    say("answer","我们计划试用 Li 等人提出的 SARP 框架，把本轮摸索出的 CADD 评分作为强化学习（RL）的奖励信号。这样做能否提高环肽的生物活性，还有待实验验证。","We plan to try Li and colleagues’ SARP framework, using the CADD scores we developed this round as rewards for reinforcement learning (RL). We have yet to test whether this improves activity in the assay.");
+    say("title","环肽筛选与生物活性评估","Cyclic peptide screening and biological activity");
+    say("method","本轮环肽设计以计算机辅助药物设计（CADD）为主，AI 模型仅起辅助作用。筛选依据包括界面评分和分子动力学（MD）模拟估算的结合自由能。","The study relied primarily on computer-aided drug design (CADD). AI models played a limited role. Screening criteria included interface scores and binding free energies estimated from molecular dynamics (MD) simulations.");
+    say("observation",ratio + " 的受测环肽活性高于参照肽",ratio + " peptides showed higher activity than the reference");
+    say("case-text","汇总数据未列出各条环肽的活性测量值，无法据此判断活性提高的幅度。三维回放中的 6 条轨迹来自另一项研究。","The summary omits individual measurements, so the magnitude of the increase is unknown. The six trajectories in the 3D replay come from a separate study.");
+    say("question","下一轮研究计划","Proposed study");
+    say("answer","拟采用 Li 等人提出的 SARP 框架，以本轮建立的 CADD 评分作为强化学习（RL）的奖励信号。该方法对环肽生物活性的影响尚待实验验证。","The proposed study would apply the SARP framework of Li et al. The current CADD scores would serve as rewards for reinforcement learning (RL). The effect on biological activity remains untested.");
     say("paper","Li 等 · SARP 预印本 · arXiv:2612.33788v1 ↗","Li et al. · SARP preprint · arXiv:2612.33788v1 ↗");
-    say("study","独立研究 · Diffusers 的 RFD4 结构评估","Separate study · Diffusers’ RFD4 structure checks");
-    say("intro","Diffusers 的 LoRA 微调示例只比较结构。测试靶点是未参与微调的 PD-1，每组前后使用相同的 16 个随机种子。接触数统计 5 Å 以内的重原子对。","The public LoRA example measured structure. Diffusers tested on one held-out target, PD-1, using the same 16 seeds per group before and after fine-tuning. Contacts count heavy-atom pairs within 5 Å.");
+    say("study","独立研究 · Diffusers 的 RFD4 结构评估","Independent study · Diffusers evaluation of RFD4 structures");
+    say("intro","Diffusers 的 LoRA 微调研究仅评估结构指标。评估对象为未参与微调的 PD-1。每组在微调前后使用相同的 16 个随机种子。接触数指相距 5 Å 以内的重原子对数。","The Diffusers LoRA study assessed structure alone. It used one held-out target, PD-1, and the same 16 seeds per group before and after fine-tuning. Each pair of heavy atoms within 5 Å counts as one contact.");
     say("before","微调前","Before");
     say("after","微调后","After");
     say("kind","环化方式","Linkage");
@@ -715,6 +716,7 @@ const evidenceReader = document.getElementById("evidence");
     chart();
     say("note","研究笔记与统计复算","Study notes and calculations");
     if (at("source")) say("source","Diffusers 原始记录 ↗","Diffusers report ↗");
+    say("toolkit","工具参考 · BioNeMo 技能目录 ↗","Tools · BioNeMo skill catalog ↗");
   }
   at("lang").onclick = () => { english = !english; translate(); panel.scrollTop = 0; };
   at("switch").onclick = () => { rates = !rates; chart(); };

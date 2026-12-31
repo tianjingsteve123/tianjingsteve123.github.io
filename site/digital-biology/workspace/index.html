@@ -445,10 +445,10 @@ details[open]>summary::after {content:"−"}
           <p data-daily-briefs><time datetime="2026-12-30">Dec&nbsp;30</time> · <a href="/digital-biology/deals/2026-12-30/#yaojing-kardia-shuttle" aria-label="Digital Biology · Yaojing licenses one cardiac drug program with options for two more">Yaojing licenses one cardiac drug program with options for two more</a> · <a href="/computer-science/#daily/2026-12-30/hugging-face" aria-label="Computer Science · Hugging Face Trending · OpenBMB releases MiniCPM-o 5.5 for live video and voice">Hugging Face Trending · OpenBMB releases MiniCPM-o 5.5 for live video and voice</a></p>
         </div>
       </header>
-      <aside class="project-item" lang="zh-CN" aria-labelledby="cyclic-title" data-keywords="RFD4 Proteina cyclic peptides reinforcement learning RL 环肽 强化学习 CADD MD 非天然氨基酸 LoRA Diffusers SARP Yanjing Li David Baker 2612.33788v1 奖励 结合自由能">
+      <aside class="project-item" lang="zh-CN" aria-labelledby="cyclic-title" data-keywords="RFD4 Proteina cyclic peptides reinforcement learning RL 环肽 强化学习 CADD MD 非天然氨基酸 LoRA Diffusers SARP Yanjing Li David Baker 2612.33788v1 奖励 结合自由能 NVIDIA BioNeMo Agent Toolkit skills NIM 技能目录 RFD4-Proteina">
         <div><div class="sub">环肽研究 · 2026-12-31</div>
-          <h2 id="cyclic-title"><a class="project-title" href="/demos/rfd4/?embed=1&amp;autoplay=0#cyclic-evidence">本轮环肽设计以 CADD 为主</a></h2>
-          <p>这次 AI 模型只起了辅助作用。送测的 6 条环肽中，3 条的生物活性高于参照肽。下一轮，我们计划试用 SARP，把本轮的 CADD 评分作为强化学习的奖励信号。</p>
+          <h2 id="cyclic-title"><a class="project-title" href="/demos/rfd4/?embed=1&amp;autoplay=0#cyclic-evidence">环肽筛选与生物活性评估</a></h2>
+          <p>本轮环肽设计以计算机辅助药物设计（CADD）为主，AI 模型仅起辅助作用。6 条受测环肽中，3 条的生物活性高于参照肽。下一轮研究拟采用 SARP 框架，以本轮建立的 CADD 评分作为强化学习的奖励信号。</p>
         </div>
         <a class="btn primary" href="/demos/rfd4/?embed=1&amp;autoplay=0#cyclic-evidence">查看环肽研究 →</a>
       </aside>
@@ -1171,7 +1171,7 @@ function tierChart(metric) {
 
 function rfd4() {
   return studyHeader('rfd4') + `<article class="study-report">
-    <p class="lead">The official 435M model fit on one 16 GB RTX 5000 Ada laptop GPU in all ten runs. Nine used the same 250 residues, so we can compare how long they took as the number of trunk passes changed.</p>
+    <p class="lead">The official 435M model completed all ten runs on a single 16 GB RTX 5000 Ada laptop GPU. Nine runs used the same 250-residue input to compare wall time across different numbers of trunk passes.</p>
     <figure class="reading">
       <figcaption class="rowflex">Same 250 residues, nine cold runs
         <select aria-label="Compare GPU runs by" data-tier-metric>
@@ -1182,19 +1182,20 @@ function rfd4() {
       <div class="rowflex">${ext(RUN_DATA+'outputs/official_435m/single_gpu_feasibility.json','Original run record ↗')}
         <button class="linkbtn" type="button" data-run-csv>Download nine runs (CSV)</button></div>
     </figure>
-    <p>All nine runs used 60 steps, mixed BF16 precision, a batch of one and seed 42. The tenth run used a shorter input (100 residues) and a slower memory sampler (1 s). It finished in 43 s and sits outside the comparison.</p>
-    <p>In a separate, earlier comparison, sampling once a second put both the low and high tiers at 3,031 MiB. Faster sampling revealed a spread. The ${ext(RUN_DATA+'outputs/official_435m/single_gpu_feasibility.json#L113','original report')} withdrew its conclusion that more trunk passes leave memory use unchanged.</p>
+    <p>All nine runs used 60 steps, mixed BF16 precision, a batch of one and seed 42. The tenth run used a shorter input (100 residues) and a slower memory sampler (1 s). It finished in 43 s and was excluded from the comparison.</p>
+    <p>An earlier comparison recorded a peak of 3,031 MiB for both the low and high tiers at one-second intervals. More frequent sampling revealed differences in peak memory use. The ${ext(RUN_DATA+'outputs/official_435m/single_gpu_feasibility.json#L113','original report')} withdrew its conclusion that more trunk passes leave memory use unchanged.</p>
     <details><summary>Environment and checkpoint</summary>
       ${fields([['GPU','RTX 5000 Ada Generation Laptop · 16,376 MiB'],['Runtime','WSL2 Ubuntu · CUDA 12.6 · PyTorch 2.14.1+cu126'],['Weights','nvidia/RFD4-Proteina · 435,622,465 parameters'],['Revision','a06e2509c7033b010fc43614e9fd840303588502']])}
     </details>
 
-    <h2>CADD and our cyclic peptide study</h2>
-    <p>We relied mainly on computer-aided drug design (CADD), with limited help from AI models. Three of the six peptides we tested showed higher activity than the reference peptide. The six trajectories in this replay come from a separate study.</p>
-    <p>Next round, we plan to try <a href="https://arxiv.org/abs/2612.33788v1" target="_blank" rel="noopener noreferrer" title="Online Search-Augmented Reinforcement Post-Training for All-Atom Protein Design">Li and colleagues’ SARP framework ↗</a> with our CADD scores as reinforcement learning rewards. We have yet to test its effect on activity.</p>
+    <h2>Cyclic peptide screening and biological activity</h2>
+    <p>The study relied primarily on computer-aided drug design (CADD). AI models played a limited role. Three of the six cyclic peptides tested showed higher biological activity than the reference peptide. The six trajectories in the replay come from a separate study.</p>
+    <p>The proposed study would apply <a href="https://arxiv.org/abs/2612.33788v1" target="_blank" rel="noopener noreferrer" title="Online Search-Augmented Reinforcement Post-Training for All-Atom Protein Design">the SARP framework of Li et al. ↗</a>. The current CADD scores would serve as rewards for reinforcement learning. The effect on biological activity remains untested.</p>
     <div class="actions"><a class="linkbtn" href="/demos/rfd4/?embed=1&amp;autoplay=0#cyclic-evidence">Cyclic peptide study →</a>
-      <a class="linkbtn" href="https://github.com/tianjingsteve123/digital-bio/blob/main/rfd4-proteina/docs/cyclic-peptide-evidence.md" target="_blank" rel="noopener noreferrer">Sources and calculations ↗</a></div>
+      <a class="linkbtn" href="https://github.com/tianjingsteve123/digital-bio/blob/main/rfd4-proteina/docs/cyclic-peptide-evidence.md" target="_blank" rel="noopener noreferrer">Sources and calculations ↗</a>
+      <a class="linkbtn" href="https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/tree/main/skills/bionemo-agent-toolkit/skills" target="_blank" rel="noopener noreferrer" title="NVIDIA BioNeMo Agent Toolkit">BioNeMo skill catalog ↗</a></div>
 
-    <h2>Which model produced the replay?</h2>
+    <h2>Reference model for the 3D replay</h2>
     <p>The replay uses a smaller model trained from scratch in FP32 on 2,048 synthetic backbones of 96 residues each. Training took 285.7 seconds. After 1,500 flow-matching steps, the last recorded loss was 0.5537.</p>
     <div class="actions">${ext(RUN_DATA+'docs/results.md','Training notes')}${ext(RUN_DATA+'outputs/checkpoint/history.json','Training log')}${ext('https://tianjingsteve123.github.io/demos/rfd4/','Recorded trajectory')}</div>
     <p>Interface references · <a href="https://web.rfd4-proteina.org/" rel="noopener noreferrer" target="_blank">AtomWorks Studio ↗</a> · <a href="https://www.youtube.com/watch?v=pVfDxmH0awY&amp;t=3930s" rel="noopener noreferrer" target="_blank">YouTube · 1:05:30 ↗</a></p>
