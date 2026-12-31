@@ -1,0 +1,1060 @@
+{
+  "date": "2026-12-31",
+  "cutoff": "2026-12-31T10:50:52+08:00",
+  "editorial_version": 3,
+  "headline": "Baimai’s profit thresholds and the cost of Inovio’s share sale",
+  "summary": "Baimai’s founder can owe compensation even when minority holders have the right to sell. Inovio’s filing shows how much of a share sale would reach the company.",
+  "coverage_note": "I checked disclosures from December 30 at 10:55 through December 31 at 10:50 Shanghai time, plus the preceding 48 hours. The review added three earlier Korean filings dated December 28–29. I checked six publications and 15 investment firms. Endpoints, Fierce Biotech, ARCH and some SEC pages were inaccessible. I used public copies of filings where available. Some news searches and WeChat articles were restricted. The two venture amounts come from reporting, with the participants’ statements cited separately. The search may have missed other announcements.",
+  "cases": [
+    {
+      "id": "gempharmatech-nanjing-baimai",
+      "event_date": "2026-12-31",
+      "transaction_type": "acquisition",
+      "parties": "GemPharmatech × Nanjing Baimai",
+      "status": "Change of ownership registered",
+      "amount": "RMB 312M for 80%",
+      "title": "Two profit thresholds in the Baimai acquisition",
+      "terms": "GemPharmatech now holds 80% of Baimai. The founder retains 11% and a partnership holds 9%. The November agreement splits the RMB 312 million due to the sellers into two RMB 156 million installments. The December 31 notice confirms registration and leaves payment status open.",
+      "rationale": "GemPharmatech wants to bring outsourced drug discovery and process development in-house. Baimai earned RMB 39.01 million in 2025 after excluding nonrecurring items. The price implies an equity value of RMB 390 million for Baimai, about ten times those earnings.",
+      "risk": "At RMB 50 million in cumulative adjusted earnings for 2026–28, minority holders can require a buyout by the end of 2029, subject to regulatory conditions. Below RMB 90 million on the compensation test, the founder owes cash. Both payments can arise in the same year.",
+      "watch": "The audit will show which costs count. The parties can agree in writing to add back expenses for new seed projects. Those projects still use cash, and the board may defer dividends if operating cash falls short.",
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "Do repeat orders and collections hold up after the research teams combine?",
+        "capital_question": "Do savings on outsourced work cover the cost of retaining the team, servicing bank debt and potentially buying the final 20%?"
+      },
+      "map": {
+        "modality": "Drug discovery and process development",
+        "stage": "80% stake registered",
+        "asset": "Nanjing Baimai",
+        "targets": []
+      },
+      "economics": {
+        "initial": "RMB 312M to existing shareholders in two RMB 156M installments. Full settlement unconfirmed.",
+        "contingent": "If the holders exercise their right, the remaining 20% costs one fifth of the higher of 10 times average 2026–28 adjusted earnings or audited 2028 year-end net assets.",
+        "royalties": "No product royalty in the share purchase.",
+        "financing": "GemPharmatech uses its own cash and bank loans. The borrowing amount and rate were not disclosed.",
+        "rights": "Control of Baimai through an 80% stake. The remaining 20% is a separate transaction."
+      },
+      "references": [
+        [
+          "GemPharmatech · December 31, filing 2026-064, p. 2 (Chinese PDF via Eastmoney)",
+          "https://pdf.dfcfw.com/pdf/H2_AN202612301833381395_1.pdf#page=2"
+        ],
+        [
+          "November agreement · installment schedule, clauses 3–4, pp. 11–12",
+          "https://pdf.dfcfw.com/pdf/H2_AN202611161831755018_1.pdf#page=11"
+        ],
+        [
+          "GemPharmatech · audited earnings, pp. 6–7",
+          "https://pdf.dfcfw.com/pdf/H2_AN202611161831755018_1.pdf#page=7"
+        ],
+        [
+          "GemPharmatech · acquisition rationale, p. 16",
+          "https://pdf.dfcfw.com/pdf/H2_AN202611161831755018_1.pdf#page=16"
+        ],
+        [
+          "November agreement · minority rights, clause 2.2, pp. 9–10",
+          "https://pdf.dfcfw.com/pdf/H2_AN202611161831755018_1.pdf#page=9"
+        ],
+        [
+          "November agreement · founder compensation, clauses 8.1–8.8, pp. 14–15",
+          "https://pdf.dfcfw.com/pdf/H2_AN202611161831755018_1.pdf#page=14"
+        ],
+        [
+          "November agreement · dividends, clause 9, p. 15",
+          "https://pdf.dfcfw.com/pdf/H2_AN202611161831755018_1.pdf#page=15"
+        ]
+      ],
+      "inline_sources": {
+        "terms": [
+          0,
+          1
+        ],
+        "rationale": [
+          2,
+          3
+        ],
+        "risk": [
+          4,
+          5
+        ],
+        "watch": [
+          5,
+          6
+        ]
+      },
+      "evidence_review": {
+        "status": "updated",
+        "finding": "The transfer of control is complete. A second purchase would depend on what Baimai earns and whether the minority shareholders choose to sell.",
+        "references": [
+          0,
+          4
+        ]
+      },
+      "spotlight": {
+        "label": "Baimai · Founder compensation",
+        "headline": "How can RMB 1 million in profit change a payment by RMB 11 million?",
+        "caption": "Payments based on 2026–28 profit, in RMB millions",
+        "columns": [
+          "Profit",
+          "Founder pays",
+          "Price of 20%"
+        ],
+        "rows": [
+          [
+            "89",
+            "11",
+            "59.33"
+          ],
+          [
+            "90",
+            "0",
+            "60.00"
+          ],
+          [
+            "100",
+            "0",
+            "66.67"
+          ]
+        ],
+        "note": "Below 90, the founder pays the difference from 100 within 60 days of the audit report. At 90, compensation falls to zero. I priced the last 20% at ten times average annual earnings multiplied by 20%, assuming the same profit in both tests, a sale and no higher net asset floor.",
+        "references": [
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "id": "inovio-jefferies-atm",
+      "event_date": "2026-12-30",
+      "transaction_type": "financing",
+      "parties": "Inovio × Jefferies",
+      "status": "At-the-market share sale agreement signed",
+      "amount": "Up to US$100M in gross share sales",
+      "title": "Inovio plans share sales to fund the launch of VOCERYQ",
+      "terms": "Inovio can sell up to US$100 million of common stock through Jefferies. The agent can charge up to 3% of gross proceeds and has no obligation to sell a minimum number of shares.",
+      "rationale": "Inovio expects to start shipping VOCERYQ in January 2027. The drug has accelerated FDA approval to reduce the frequency of surgery in adults with recurrent respiratory papillomatosis. Inovio plans to use proceeds for the launch, clinical development and general expenses.",
+      "risk": "The company can pause sales if the price falls. That protects shareholders from issuing more stock at a low price but leaves less cash to cover launch costs.",
+      "watch": "The next sales disclosure should give the share count and net proceeds. Compare those receipts with launch spending and the first payments from customers.",
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "What did Inovio collect after fees, and how many shares did it issue?",
+        "capital_question": "How much launch spending falls due before customers pay for VOCERYQ?"
+      },
+      "map": {
+        "asset": "Inovio common stock",
+        "modality": "At-the-market equity offering",
+        "targets": [],
+        "stage": "Sales optional, proceeds unconfirmed"
+      },
+      "economics": {
+        "initial": "No minimum sale or committed cash payment.",
+        "contingent": "Cash depends on shares sold and market prices. No drug milestones apply.",
+        "royalties": "No royalties apply to the share sale.",
+        "financing": "Up to US$100M gross to Inovio, less up to 3% commission, an estimated US$375,000 in other costs and separate reimbursements to Jefferies.",
+        "rights": "Buyers receive common shares. Jefferies acts as agent. No drug rights change hands."
+      },
+      "references": [
+        [
+          "Inovio · December 30 Form 8-K, items 1.01–1.02 via BamSEC",
+          "https://www.bamsec.com/filing/119312526515287/1?cik=1055726"
+        ],
+        [
+          "Inovio · Prospectus supplement, pp. S-1, S-4 and S-11 via BamSEC",
+          "https://www.bamsec.com/filing/119312526515242/1?cik=1055726"
+        ],
+        [
+          "Inovio · Sales agreement, exhibit 1.1, sections 3–4 via BamSEC",
+          "https://www.bamsec.com/filing/119312526515287/2?cik=1055726"
+        ]
+      ],
+      "evidence_review": {
+        "status": "checked",
+        "finding": "The old US$60 million Oppenheimer program ended on December 29 after sales of just 1,319,644 shares for about US$3.2 million gross. The new US$100 million ceiling starts from zero.",
+        "references": [
+          0,
+          1
+        ]
+      },
+      "inline_sources": {
+        "terms": [
+          0,
+          1,
+          2
+        ],
+        "rationale": [
+          1
+        ],
+        "risk": [
+          2
+        ]
+      },
+      "spotlight": {
+        "label": "Inovio · Share sales",
+        "headline": "How much dilution would a US$50 million sale mean?",
+        "caption": "Estimated proceeds in US$ millions at the December 29 close of US$1.37",
+        "columns": [
+          "Gross",
+          "Cash left",
+          "New shares / total"
+        ],
+        "rows": [
+          [
+            "25",
+            "23.875",
+            "8.9%"
+          ],
+          [
+            "50",
+            "48.125",
+            "16.3%"
+          ],
+          [
+            "100",
+            "96.625",
+            "28.0%"
+          ]
+        ],
+        "note": "I deduct a 3% commission and US$375,000 in costs, before reimbursements to Jefferies. A US$50 million sale at this price adds 36.50 million shares to the 187.31 million outstanding on November 30. Existing holders would own 83.7% if they bought no new shares.",
+        "references": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "id": "zydus-formycon-fyb206-europe",
+      "event_date": "2026-12-30",
+      "transaction_type": "bd",
+      "parties": "Zydus × Formycon",
+      "status": "Exclusive license and supply agreement signed",
+      "amount": "Financial terms undisclosed",
+      "title": "Zydus adds 21 European markets to its pembrolizumab license",
+      "terms": "Formycon will develop and supply FYB206, a proposed biosimilar to Keytruda. Zydus gets exclusive commercial rights in 21 markets, including Germany, France and the UK. The two companies signed a separate deal for the US and Canada in 2025.",
+      "rationale": "Formycon reports equivalent drug exposure in a study that enrolled 96 people with resected melanoma. A separate lung cancer trial was designed to compare tumor response. It stopped after enrolling 25 people because the sponsor judged the analytical and exposure data sufficient.",
+      "risk": "The partners plan to start European submissions in the first quarter of 2027. Launch also depends on resolving patents and exclusivity. A delay could cost Zydus the first hospital tenders even if regulators accept the evidence.",
+      "watch": "I would compare the first winning tender price with what Zydus pays Formycon for supply. That spread matters more to the distributor than the size of the original market.",
+      "evidence_review": {
+        "status": "checked",
+        "finding": "The US$10.6 billion figure is Keytruda sales in those markets over the 12 months through June 2026. Neither company disclosed the license price or projected FYB206 revenue.",
+        "references": [
+          0
+        ]
+      },
+      "references": [
+        [
+          "Zydus and Formycon · December 30 joint release via PR Newswire",
+          "https://www.prnewswire.com/news-releases/zydus-and-formycon-sign-exclusive-licensing-agreement-for-pembrolizumab-biosimilar-fyb206-for-european-market-302976473.html"
+        ],
+        [
+          "Formycon · February 25 Dahlia study results",
+          "https://www.formycon.com/en/blog/press-release/formycon-announces-positive-clinical-data-for-keytruda-biosimilar-candidate-fyb206-pembrolizumab/"
+        ],
+        [
+          "NCT06551064 · melanoma enrollment and drug exposure endpoints",
+          "https://clinicaltrials.gov/api/v2/studies/NCT06551064"
+        ],
+        [
+          "NCT06643117 · lung cancer study, termination reason and response endpoint",
+          "https://clinicaltrials.gov/api/v2/studies/NCT06643117"
+        ]
+      ],
+      "inline_sources": {
+        "terms": [
+          0
+        ],
+        "rationale": [
+          1,
+          2,
+          3
+        ],
+        "risk": [
+          0
+        ]
+      },
+      "course_lens": {
+        "focus": "function",
+        "evidence_gate": "Will the European review accept the analytical and exposure comparisons for the proposed indications?",
+        "capital_question": "How many hospital orders would cover the cost of supplying each market after discounts?"
+      },
+      "map": {
+        "asset": "FYB206",
+        "modality": "Pembrolizumab biosimilar candidate",
+        "stage": "European filing planned for Q1 2027",
+        "targets": [
+          "PD-1"
+        ]
+      },
+      "economics": {
+        "initial": "Upfront amount and supply price undisclosed.",
+        "contingent": "No milestone amounts or triggers disclosed.",
+        "royalties": "No royalty rate disclosed.",
+        "financing": "No separate financing announced.",
+        "rights": "Exclusive commercial rights in 21 European markets. Formycon develops and supplies the drug."
+      }
+    },
+    {
+      "id": "foundry-bio-yunqi",
+      "event_date": "2026-12-30",
+      "transaction_type": "venture",
+      "parties": "Foundry Bio × Yunqi Partners",
+      "status": "Lead investor confirmed",
+      "amount": "Tens of millions of US dollars, per ChinaVenture",
+      "title": "Yunqi backs Foundry Bio’s work on proteins and aging",
+      "terms": "Yunqi confirmed that it led the round. ChinaVenture reported on December 30 that the financing was complete and named Baidu Ventures as a participant. Neither source gives a valuation or the date cash arrived.",
+      "rationale": "Foundry Bio says it uses experimental results to guide the next round of protein design. ChinaVenture reports that the money will support the platform, testing and product development. The company also works on consumer products. How much goes to medicines remains unclear.",
+      "risk": "Foundry Bio reports activity 10 to 100 times that of natural proteins. The company gives no denominator for tested variants or cost per confirmed result. A gain in one assay leaves open how often another project would succeed.",
+      "watch": "On a new project, would the team spend less time and money per independently confirmed result than it did with its previous approach? Count failed tests and staff time.",
+      "course_lens": {
+        "focus": "learning",
+        "evidence_gate": "Can the team repeat the gain on a new project and report every candidate tested?",
+        "capital_question": "How much of the round pays for drug research once consumer programs, computing, lab work and staff time are accounted for?"
+      },
+      "references": [
+        [
+          "Yunqi Partners · lead investment in Foundry Bio, portfolio news",
+          "https://yunqi.vc/news#:~:text=Foundry%20Bio"
+        ],
+        [
+          "ChinaVenture · December 30 report on the financing",
+          "https://www.chinaventure.com.cn/news/111-20261230-394708.html"
+        ],
+        [
+          "Foundry BioSciences · technology and activity claims",
+          "https://www.foundrybio.ai/Technology"
+        ]
+      ],
+      "map": {
+        "asset": "Protein design for age-related conditions",
+        "modality": "AI protein design",
+        "targets": [],
+        "stage": "Platform development"
+      },
+      "economics": {
+        "initial": "No license upfront applies to this round.",
+        "contingent": "No payment schedule or conditions disclosed.",
+        "royalties": "No royalty arrangement disclosed.",
+        "financing": "ChinaVenture reports a round in the tens of millions of US dollars. The exact size and net proceeds are unknown.",
+        "rights": "No ownership percentage or product rights disclosed."
+      },
+      "funding": {
+        "round": "Undisclosed",
+        "lead_investors": "Yunqi Partners",
+        "financing_status": "Completion reported December 30. Cash receipt date undisclosed.",
+        "amount_raised": "Tens of millions of US dollars, according to ChinaVenture.",
+        "valuation": "Undisclosed",
+        "use_of_proceeds": "Platform development, experimental validation and product programs, according to ChinaVenture."
+      },
+      "evidence_review": {
+        "status": "limit",
+        "finding": "ChinaVenture gives the approximate amount. December 30 is the report date. Yunqi’s public index names the lead investor but gives no amount or date, and the full article required verification.",
+        "references": [
+          0,
+          1
+        ]
+      },
+      "inline_sources": {
+        "terms": [
+          0,
+          1
+        ],
+        "rationale": [
+          2,
+          1
+        ],
+        "risk": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "innordc-hefei-series-b-plus",
+      "event_date": "2026-12-31",
+      "transaction_type": "venture",
+      "parties": "范恩柯尔 × Hefei Industry Investment",
+      "status": "Series B+ announced",
+      "amount": "Nearly CNY 300M, per VCBeat",
+      "title": "InnoRDC funding supports the move from imaging to treatment",
+      "terms": "The company confirmed the round in a statement published by VCBeat on December 31. VCBeat reported nearly RMB 300 million for the Series B+ and named Hefei Industry Investment’s first life sciences direct investment fund as lead.",
+      "rationale": "The company plans to fund its InnoRDC radiopharmaceutical platform, clinical development and supply. VCBeat reports that the FAP imaging agent has reached the clinical trial application stage. The company is still preparing applications for the FAP therapy and the ACP3 program.",
+      "risk": "A scan can show where the tracer accumulates. The treatment study still has to measure how much radiation reaches the tumor and how much healthy organs absorb.",
+      "watch": "The next step is authorization to test the therapeutic product. I would look for tumor response alongside organ toxicity at each dose.",
+      "course_lens": {
+        "focus": "function",
+        "evidence_gate": "What do patient data show about tumor dose and organ toxicity for the therapeutic product?",
+        "capital_question": "After labeling, quality control and delivery costs, how much funding remains for the first treatment study?"
+      },
+      "references": [
+        [
+          "范恩柯尔 and investors · December 31 statements published by VCBeat",
+          "https://www.vbdata.cn/1519112100"
+        ]
+      ],
+      "map": {
+        "asset": "InnoRDC radiopharmaceuticals",
+        "modality": "Radiopharmaceuticals",
+        "targets": [
+          "FAP",
+          "ACP3"
+        ],
+        "stage": "FAP imaging application filed. Therapy filing in preparation."
+      },
+      "economics": {
+        "initial": "No license upfront applies to this round.",
+        "contingent": "No payment schedule or conditions disclosed.",
+        "royalties": "No royalty arrangement disclosed.",
+        "financing": "VCBeat reports nearly CNY 300 million for this round. Net proceeds are undisclosed.",
+        "rights": "No ownership percentage or product rights disclosed."
+      },
+      "funding": {
+        "round": "Series B+",
+        "lead_investors": "Hefei’s first life sciences direct investment fund, per VCBeat",
+        "financing_status": "Completion reported December 31. Cash receipt date undisclosed.",
+        "amount_raised": "Nearly CNY 300 million, according to VCBeat.",
+        "valuation": "Undisclosed",
+        "use_of_proceeds": "InnoRDC development, clinical programs, supply and recruitment."
+      },
+      "evidence_review": {
+        "status": "limit",
+        "finding": "Two investors described their roles directly. 晟弘基金 joined this round and 洪泰基金 invested again. Their statements give no individual amounts or date of cash receipt.",
+        "references": [
+          0
+        ]
+      },
+      "inline_sources": {
+        "terms": [
+          0
+        ],
+        "rationale": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "scitop-cr-jiangzhong",
+      "event_date": "2026-12-31",
+      "transaction_type": "bd",
+      "parties": "Scitop Bio × China Resources Jiangzhong",
+      "status": "Joint development ended",
+      "amount": "RMB 6.72M refund due",
+      "title": "Scitop Bio regains sole rights to its probiotic strains",
+      "terms": "The parties ended their joint drug development program for irritable bowel syndrome and inflammatory bowel disease on December 30. Scitop Bio regained sole rights to the strains it contributed and the related patents and patent applications. It owes Jiangzhong a refund of RMB 6.72 million, subject to the final transfer amount.",
+      "rationale": "Under the 2021 agreement, Scitop Bio and Jiangzhong shared pharmaceutical proceeds 52% to 48%. Jiangzhong had exclusive worldwide sales rights to products from the project. It can no longer use or sublicense the relevant strains and patents.",
+      "risk": "The notice cites research progress and changes to business plans. It gives no clinical result that would explain which indication, if either, fell short.",
+      "watch": "I would look for confirmation of the refund and a decision on whether either indication will receive further funding.",
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "Will Scitop Bio identify a funded successor to either program?",
+        "capital_question": "How much cash would Scitop Bio need to continue without Jiangzhong’s staged payments?"
+      },
+      "map": {
+        "targets": [],
+        "asset": "IBS and IBD programs",
+        "modality": "Probiotic medicines",
+        "stage": "Joint work terminated"
+      },
+      "economics": {
+        "initial": "Scitop Bio owes Jiangzhong RMB 6.72M, subject to actual remittance. Receipt unconfirmed.",
+        "contingent": "The parties report no other unpaid amounts or damages under the original contract.",
+        "royalties": "Jiangzhong relinquished its income rights in the contributed strains and patents.",
+        "financing": "In 2021 Jiangzhong pledged RMB 28.8M in stages. The notice does not specify how much it paid in total.",
+        "rights": "Scitop Bio alone holds rights to its contributed strains, related patents and patent applications."
+      },
+      "references": [
+        [
+          "Scitop Bio · December 31 termination, section II (Chinese PDF via Eastmoney)",
+          "https://pdf.dfcfw.com/pdf/H2_AN202612301833402151_1.pdf#page=2"
+        ],
+        [
+          "Scitop Bio · October 28, 2021 agreement, pp. 3–4 (Chinese PDF via Eastmoney)",
+          "https://pdf.dfcfw.com/pdf/H2_AN202110271525360755_1.pdf#page=3"
+        ]
+      ],
+      "inline_sources": {
+        "terms": [
+          0
+        ],
+        "rationale": [
+          1,
+          0
+        ],
+        "risk": [
+          0
+        ]
+      },
+      "evidence_review": {
+        "status": "updated",
+        "finding": "The 2021 budget of RMB 60 million included RMB 28.6692 million of earlier research and patents. Only RMB 31.3308 million was budgeted as cash. The refund cannot tell us what the parties spent.",
+        "references": [
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "id": "genexine-gx-i7-invoice",
+      "event_date": "2026-12-30",
+      "transaction_type": "bd",
+      "parties": "Genexine × NeoImmuneTech × Tolerance Bio",
+      "status": "License fee invoiced",
+      "amount": "US$381,629.50 due to Genexine",
+      "title": "Genexine invoices its share of the GX-I7 sublicense",
+      "terms": "Genexine invoiced NeoImmuneTech on December 30. NeoImmuneTech received a 4% stake in Tolerance Bio as the August upfront payment. The shares were valued at US$1,090,370. Genexine expects its share in cash by the end of May 2027.",
+      "rationale": "Tolerance Bio acquired exclusive development and commercial rights for indications related to thymic dysfunction in the Americas and Europe. NeoImmuneTech retained its immuno-oncology rights.",
+      "risk": "The August deal also provides for up to US$260 million in development and sales milestones. This invoice covers only the value of the shares received upfront.",
+      "watch": "The next check is whether NeoImmuneTech pays in cash by May, even if it still holds the private shares.",
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "Will Genexine report the cash receipt by May 2027?",
+        "capital_question": "Can NeoImmuneTech meet the cash obligation before selling its shares?"
+      },
+      "map": {
+        "targets": [],
+        "asset": "GX-I7 / NT-I7",
+        "modality": "Thymic dysfunction license",
+        "stage": "Sublicense fee invoiced"
+      },
+      "economics": {
+        "initial": "NeoImmuneTech received 4% of Tolerance Bio on a fully diluted basis. Genexine invoiced US$381,629.50 against that equity payment.",
+        "contingent": "Up to US$260M for development and sales, separate from the equity upfront.",
+        "royalties": "Tiered royalties on annual net sales. Rates undisclosed.",
+        "financing": "The shares were license consideration. No separate financing was announced.",
+        "rights": "Exclusive rights for specified thymus-related indications in the Americas and Europe. Immuno-oncology excluded."
+      },
+      "references": [
+        [
+          "Genexine · December 30 invoice, items 2 and 5 (DART)",
+          "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261230900198"
+        ],
+        [
+          "NeoImmuneTech · August 19 sublicense terms (DART)",
+          "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260819900464"
+        ]
+      ],
+      "inline_sources": {
+        "terms": [
+          0
+        ],
+        "rationale": [
+          1
+        ],
+        "risk": [
+          0,
+          1
+        ]
+      },
+      "evidence_review": {
+        "status": "checked",
+        "finding": "US$1,090,370 × 35% = US$381,629.50. December 30 was the invoice date. The filing gives no cash receipt date.",
+        "references": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "hunter-resother-rtp026",
+      "event_date": "2026-12-30",
+      "transaction_type": "acquisition",
+      "parties": "Hunter Capital RTO 1 × ResoTher Pharma",
+      "status": "Reverse acquisition completed",
+      "amount": "17,228,388 consideration shares",
+      "title": "ResoTher joins a listed company with a funding gap for its heart attack trial",
+      "terms": "Hunter Capital RTO 1 now owns all of ResoTher. The sellers exchanged their shares for 17,228,388 new shares in the listed parent, about 82% of the enlarged total. On December 30, Hunter confirmed allotment and expected issuance in early January.",
+      "rationale": "The team plans to study whether RTP-026 limits damage to heart muscle after a blocked coronary artery reopens. The earlier study enrolled 66 patients. The treated groups had numerically smaller median infarcts at day 90, but the study lacked the statistical power to establish benefit.",
+      "risk": "The SEK 32 million credit line can be drawn in up to three tranches, starting no earlier than March 31, 2027. Interest compounds at 1% for every 30-day period started. The loan falls due on January 3, 2028, with a conversion option subject to approval.",
+      "watch": "Compare the first draw and the pace of enrollment with the company’s plan to raise more capital before the end of September 2027.",
+      "evidence_review": {
+        "status": "limit",
+        "finding": "Even counting the pre-listing equity and loan facility, management estimates that finishing the phase 2b study will take another SEK 15–20 million. The shares paid to sellers provide no cash for the trial.",
+        "references": [
+          0,
+          1
+        ]
+      },
+      "references": [
+        [
+          "Hunter Capital RTO 1 · December 30 closing notice via Cision",
+          "https://news.cision.com/se/hunter-capital-rto-1-ab--publ-/r/hunter-capital-rto-1-completes-the-reverse-acquisition-of-resother-pharma,c4442135"
+        ],
+        [
+          "Listing memorandum · working capital, p. 64 (PDF)",
+          "https://www.hunterrto.se/s/Listing-memorandum-Hunter-Capital-RTO-1-ResoTher-Pharma.pdf#page=64"
+        ],
+        [
+          "Listing memorandum · phase 2a findings, pp. 6–7 (PDF)",
+          "https://www.hunterrto.se/s/Listing-memorandum-Hunter-Capital-RTO-1-ResoTher-Pharma.pdf#page=7"
+        ],
+        [
+          "NCT06465303 · enrollment and cardiac injury measures",
+          "https://clinicaltrials.gov/api/v2/studies/NCT06465303"
+        ],
+        [
+          "Listing memorandum · loan terms, p. 53 (PDF)",
+          "https://www.hunterrto.se/s/Listing-memorandum-Hunter-Capital-RTO-1-ResoTher-Pharma.pdf#page=53"
+        ],
+        [
+          "Listing memorandum · share exchange and equity rounds, pp. 8–9 (PDF)",
+          "https://www.hunterrto.se/s/Listing-memorandum-Hunter-Capital-RTO-1-ResoTher-Pharma.pdf#page=8"
+        ]
+      ],
+      "inline_sources": {
+        "terms": [
+          0,
+          5
+        ],
+        "rationale": [
+          2,
+          3
+        ],
+        "risk": [
+          4
+        ],
+        "watch": [
+          1
+        ]
+      },
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "How many patients can the company follow to the planned endpoint with funds actually drawn?",
+        "capital_question": "Does the next round cover the rest of the study as well as debt coming due?"
+      },
+      "map": {
+        "asset": "ResoTher Pharma / RTP-026",
+        "modality": "Peptide for cardiac injury after reperfusion",
+        "stage": "Phase 2a complete, phase 2b planned",
+        "targets": []
+      },
+      "economics": {
+        "initial": "17,228,388 shares allotted in exchange for all ResoTher shares. No cash consideration reported.",
+        "contingent": "No drug milestones in the share exchange.",
+        "royalties": "No product royalties in the exchange.",
+        "financing": "DKK 32.42M across two equity rounds including the May bridge. A separate SEK 32M loan facility is available in 2027. Draws unconfirmed.",
+        "rights": "Hunter owns 100% of ResoTher. Former ResoTher shareholders are due about 82% of Hunter after issuance."
+      }
+    },
+    {
+      "id": "veea-novagen-exchange",
+      "event_date": "2026-12-30",
+      "transaction_type": "acquisition",
+      "parties": "Veea × NovaGen Longevity",
+      "status": "Share exchange completed December 23",
+      "amount": "70% on an as-converted, fully diluted basis",
+      "title": "What would raise NovaGen sellers’ stake from 70% to 95%?",
+      "terms": "Veea announced on December 30 that it had acquired all of NovaGen for nonvoting Series B preferred shares. Conversion still needs shareholder and Nasdaq approvals. The extra shares hinge on control of a Serbian hospital operator. Later financing could dilute both percentages.",
+      "rationale": "A separate company owned by founders agreed to buy 60% of the hospital for about €1.68 million before adjustments. Veea expects to acquire that buyer first. The hospital purchase still requires regulatory clearance.",
+      "risk": "NovaGen holds contractual rights to the ARC Prometheus cell therapy platform outside mainland China, Hong Kong, Macao, Taiwan and Singapore. The filing flags unfinished IP transfer formalities. The related ARC001 program in ALS sits outside the acquired rights.",
+      "watch": "Check the hospital closing and the preferred share count separately from trial authorization. Buying a hospital would trigger dilution without showing whether the cell therapy helps patients.",
+      "evidence_review": {
+        "status": "updated",
+        "finding": "The December 23 amendment removed a US$10 million financing condition. The first US$8.5 million of any qualifying net proceeds goes to Veea or its legacy business. Only the next US$1.5 million goes toward the hospital acquisition.",
+        "references": [
+          1
+        ]
+      },
+      "references": [
+        [
+          "Veea · December 30 closing announcement",
+          "https://www.veea.com/news/press-releases/item/231784713643"
+        ],
+        [
+          "Veea · Form 8-K, pp. 1–3 and 17, IP and risk factors via BamSEC",
+          "https://www.bamsec.com/filing/121390026134145/1?cik=1840317"
+        ]
+      ],
+      "inline_sources": {
+        "terms": [
+          0,
+          1
+        ],
+        "rationale": [
+          1
+        ],
+        "risk": [
+          1
+        ],
+        "watch": [
+          1
+        ]
+      },
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "Which rights have been registered in the buyer’s name, and has an authorized study begun?",
+        "capital_question": "After existing obligations and the hospital purchase, what remains for manufacturing and trials?"
+      },
+      "map": {
+        "asset": "NovaGen Longevity / ARC Prometheus",
+        "modality": "Investigational autologous cell therapy",
+        "stage": "Exchange closed, therapy in development",
+        "targets": []
+      },
+      "economics": {
+        "initial": "51,185.41 Series B preferred shares issued. No cash price for NovaGen.",
+        "contingent": "Control of the hospital operator would trigger 426,919.58 more preferred shares. Agreed stake rises to 95% on the same basis.",
+        "royalties": "No therapy royalty in the share exchange.",
+        "financing": "The US$10M closing condition was removed. Authority to raise up to US$15M does not establish receipts.",
+        "rights": "Veea owns NovaGen. The underlying platform rights exclude mainland China, Hong Kong, Macao, Taiwan and Singapore."
+      }
+    },
+    {
+      "id": "biofrontera-series-e",
+      "event_date": "2026-12-30",
+      "transaction_type": "financing",
+      "parties": "Biofrontera × Rosalind Advisors × AIGH Capital Management",
+      "status": "Private placement signed, closing unconfirmed",
+      "amount": "US$7M gross if closed",
+      "title": "Biofrontera would keep less than US$3 million for operations",
+      "terms": "Two existing investors agreed to buy 7,000 Series E preferred shares at US$1,000 each. At closing, Biofrontera would return US$4 million to those same investors for principal and accrued interest on their 10% notes. Fees and expenses come out of the remaining US$3 million.",
+      "rationale": "The company used US$3.16 million of operating cash in the first nine months of 2026. Even before fees, the balance would fall US$160,000 short of that historical outflow. Launch costs for Ameluz in superficial basal cell carcinoma could change the pace of spending.",
+      "risk": "About US$900,000 of notes would remain due June 30, 2028. At the stated conversion price of US$0.6807, I calculate that full conversion of the preferred shares would add about 10.28 million common shares.",
+      "watch": "Check the closing statement for net cash retained and the next quarterly filing for the actual share count.",
+      "evidence_review": {
+        "status": "limit",
+        "finding": "The December 30 release expected closing around that date. Item 7.01 of the same day’s filing reports the announcement and gives no settlement confirmation.",
+        "references": [
+          0,
+          1
+        ]
+      },
+      "references": [
+        [
+          "Biofrontera · December 30 Form 8-K, exhibit 99.1 via BamSEC",
+          "https://www.bamsec.com/filing/149315226058715/2?cik=1858685"
+        ],
+        [
+          "Biofrontera · Form 8-K, item 7.01 via BamSEC",
+          "https://www.bamsec.com/filing/149315226058715/1?cik=1858685"
+        ],
+        [
+          "Biofrontera · Q3 Form 10-Q, cash flows via BamSEC",
+          "https://www.bamsec.com/filing/149315226051781?cik=1858685"
+        ]
+      ],
+      "inline_sources": {
+        "terms": [
+          0
+        ],
+        "rationale": [
+          0,
+          2
+        ],
+        "risk": [
+          0
+        ]
+      },
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "How much reached the operating account after debt payments and fees?",
+        "capital_question": "Can the company cover launch costs before cash comes in from product sales?"
+      },
+      "map": {
+        "asset": "Series E convertible preferred stock",
+        "modality": "Listed company private placement",
+        "stage": "Definitive agreement, customary conditions pending",
+        "targets": []
+      },
+      "economics": {
+        "initial": "No product purchase. US$4M earmarked for existing notes at closing.",
+        "contingent": "Closing remains subject to customary conditions. No warrants for investors.",
+        "royalties": "No product royalties apply.",
+        "financing": "US$7M gross, about US$3M before fees after debt service. Net proceeds unknown.",
+        "rights": "7,000 preferred shares convertible at US$0.6807 per common share. No liquidation preference."
+      }
+    },
+    {
+      "id": "hlb-biostep-biocode",
+      "event_date": "2026-12-30",
+      "transaction_type": "acquisition",
+      "parties": "HLB BioStep × HLB BioCode",
+      "status": "Merger approved by the board",
+      "amount": "0.43857 BioStep shares per eligible BioCode share",
+      "title": "HLB BioStep moves to combine two preclinical testing businesses",
+      "terms": "On December 30 the BioStep board approved absorbing BioCode, with February 2, 2027 as the planned effective date. BioStep already held 66.36% of BioCode when it filed the plan. It will issue 0.43857 shares for each eligible BioCode share, excluding its own holding and treasury shares.",
+      "rationale": "BioStep wants to offer efficacy and toxicity studies through one provider. Both businesses already sit inside the group. I would judge the merger by whether clients place more work with the combined team.",
+      "risk": "The November plan envisaged issuing 614,360 new shares. That would raise the count from 17,432,396 to 18,046,756 and leave existing BioStep shareholders with about 96.6% of the enlarged total.",
+      "watch": "First check the effective date and final share count. Then compare the time to complete both studies for the same client before and after integration.",
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "Do clients order both services and receive results sooner?",
+        "capital_question": "Can savings on duplicate administration and quality systems offset integration costs?"
+      },
+      "map": {
+        "targets": [],
+        "asset": "HLB BioCode",
+        "modality": "Preclinical research services",
+        "stage": "Board approval, closing pending"
+      },
+      "economics": {
+        "initial": "0.43857 BioStep shares per eligible BioCode share. No new cash purchase price disclosed.",
+        "contingent": "No performance payment disclosed. The effective date is still prospective.",
+        "royalties": "No product royalties in the merger terms.",
+        "financing": "The November plan projects 614,360 merger shares. No separate capital raise disclosed.",
+        "rights": "BioStep would survive and assume BioCode’s rights and obligations."
+      },
+      "references": [
+        [
+          "HLB BioStep · December 30 board resolution, items 4–8 (DART)",
+          "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261230901239"
+        ],
+        [
+          "HLB BioStep · November 30 merger plan, items 2–3 and 7 (DART)",
+          "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130001271"
+        ]
+      ],
+      "inline_sources": {
+        "terms": [
+          0,
+          1
+        ],
+        "rationale": [
+          1
+        ],
+        "risk": [
+          1
+        ]
+      },
+      "evidence_review": {
+        "status": "checked",
+        "finding": "Holders of 588,010 out of 17,432,396 shares objected. At 3.37%, objections fell below the 20% threshold that would have prevented approval by the board alone.",
+        "references": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "prestige-biologics-manufacturing",
+      "event_date": "2026-12-31",
+      "transaction_type": "bd",
+      "parties": "Prestige Biologics × undisclosed Korean biotech",
+      "status": "Contract performance reported complete",
+      "amount": "KRW 2.0974B existing order",
+      "title": "Prestige Biologics completes a drug manufacturing order",
+      "terms": "On December 31, Prestige Biologics reported submitting evidence that it had fulfilled its November 2025 manufacturing contract. The fixed price remains KRW 2.0974 billion. The customer is a Korean biotech that requested continued confidentiality.",
+      "rationale": "The contract carried no advance payment. The entire price becomes payable after production and quality confirmation, so the manufacturer had to fund the work until acceptance.",
+      "risk": "The filing gives no collection date, production cost or margin. The customer’s identity and the delivery region remain confidential.",
+      "watch": "I would look for collection of the balance and a separately priced repeat order before treating this as recurring work.",
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "Has the customer settled the invoice?",
+        "capital_question": "How much cash was tied up between the first production expense and customer payment?"
+      },
+      "map": {
+        "targets": [],
+        "asset": "November 2025 order",
+        "modality": "Drug contract manufacturing",
+        "stage": "Performance evidence submitted"
+      },
+      "economics": {
+        "initial": "No upfront payment. KRW 2.0974B fixed contract value.",
+        "contingent": "100% payable after production and quality confirmation. No additional order disclosed.",
+        "royalties": "No royalty terms disclosed for this order.",
+        "financing": "No separate financing in the amendment.",
+        "rights": "Manufacturing services for a Korean biotech. Product and customer names withheld."
+      },
+      "references": [
+        [
+          "Prestige Biologics · December 31 amendment, reason and items 2, 6 and 9 (DART)",
+          "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261231900066"
+        ]
+      ],
+      "inline_sources": {
+        "terms": [
+          0
+        ],
+        "rationale": [
+          0
+        ],
+        "risk": [
+          0
+        ]
+      },
+      "evidence_review": {
+        "status": "updated",
+        "finding": "The amendment records fulfillment of an order dated November 21, 2025. It adds no contract value and provides no proof of payment.",
+        "references": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "yungjin-third-convertible",
+      "event_date": "2026-12-28",
+      "transaction_type": "financing",
+      "parties": "Yungjin Pharm × KT&G and other investors",
+      "status": "Convertible bond placement funded",
+      "amount": "KRW 15B face value",
+      "title": "Yungjin plans to use two thirds of its bond proceeds to repay debt",
+      "terms": "A review of KT&G’s participation led back to Yungjin’s December 28 payment notice. Yungjin confirmed funding of KRW 15 billion in convertible bonds. The allocation to its largest shareholder, KT&G, was KRW 9.5 billion within that total.",
+      "rationale": "Yungjin earmarked KRW 10 billion for repayment of a Shinhan Bank loan. It budgeted the other KRW 5 billion for research and operations over 2027–28. It did not say how much would reach clinical programs.",
+      "risk": "The bonds pay no coupon. On May 28, 2028, investors can first demand repayment at 102.865% of face value. If they all do so and none have converted, my calculation puts the cash bill at KRW 15.43 billion.",
+      "watch": "Watch the bank loan balance and available cash before the first redemption window. Conversion would reduce the cash bill and dilute existing holders.",
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "Does the next balance sheet show a smaller bank loan and sufficient operating cash?",
+        "capital_question": "What cash remains for clinical work if holders seek early redemption?"
+      },
+      "map": {
+        "targets": [],
+        "asset": "Series 3 convertible bonds",
+        "modality": "Unsecured convertible debt",
+        "stage": "Payment confirmed December 28"
+      },
+      "economics": {
+        "initial": "KRW 15B paid in. Issuance fees and net proceeds undisclosed.",
+        "contingent": "First put at 102.865% in May 2028. Unconverted bonds held to November 28, 2030 redeem at 108.1294%.",
+        "royalties": "No drug royalties in this debt financing.",
+        "financing": "KRW 15B includes KT&G’s KRW 9.5B allocation. Zero coupon and 2% yield to maturity.",
+        "rights": "Conversion from December 28, 2027 at an initial KRW 639 per share, subject to adjustment."
+      },
+      "references": [
+        [
+          "Yungjin · December 28 funding confirmation (DART)",
+          "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228800285"
+        ],
+        [
+          "Yungjin · December 18 terms, items 3–9 and 23, use of proceeds (DART)",
+          "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000380"
+        ]
+      ],
+      "inline_sources": {
+        "terms": [
+          0,
+          1
+        ],
+        "rationale": [
+          1
+        ],
+        "risk": [
+          1
+        ]
+      },
+      "evidence_review": {
+        "status": "checked",
+        "finding": "At the initial conversion price, the 23,474,178 potential shares equal 12.83% of the 182,892,731 existing shares, or 11.37% of the enlarged total. The filing uses both denominators.",
+        "references": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "samchundang-breckenridge-schedule",
+      "event_date": "2026-12-29",
+      "transaction_type": "bd",
+      "parties": "Samchundang Pharm × Breckenridge Pharmaceutical",
+      "status": "Schedule under renegotiation",
+      "amount": "US$450,000 received of US$6.725M",
+      "title": "Samchundang revises the timetable for seven US generics",
+      "terms": "A review of earlier filings turned up a December 29 amendment to a 2016 US supply deal. Samchundang has received US$450,000. Another US$6.275 million depends on successful clinical or laboratory studies. The company now expects to finish negotiating the schedule by June 30, 2027.",
+      "rationale": "Samchundang is moving production from an overseas contractor to its own facilities while Breckenridge reorganizes its business. The seven formulations include eye drops, eye ointments and ear drops.",
+      "risk": "June 30 is a target for the talks. It gives no firm date for completing studies or making the first shipment. The ten-year supply term starts with the first export after the milestones are met.",
+      "watch": "I would look for a revised milestone schedule and a first purchase order before using the old sales projections.",
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "When does the first product secure approval and ship?",
+        "capital_question": "How long must Samchundang carry manufacturing costs before it can collect the next milestone?"
+      },
+      "map": {
+        "targets": [],
+        "asset": "Seven US generics",
+        "modality": "Ophthalmic and otic medicines",
+        "stage": "Supply timeline under review"
+      },
+      "economics": {
+        "initial": "US$450,000 collected under the existing agreement.",
+        "contingent": "US$6.275M remaining within US$6.725M of milestones.",
+        "royalties": "Supply revenue and profit sharing would follow orders after milestones. No guaranteed sales.",
+        "financing": "No financing announced in the timetable revision.",
+        "rights": "US supply to Breckenridge for ten years from first export after milestone completion."
+      },
+      "references": [
+        [
+          "Samchundang · December 29 correction, items 5, 6 and 9 (DART)",
+          "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261229900592"
+        ]
+      ],
+      "inline_sources": {
+        "terms": [
+          0
+        ],
+        "rationale": [
+          0
+        ],
+        "risk": [
+          0
+        ]
+      },
+      "evidence_review": {
+        "status": "updated",
+        "finding": "US$450,000 divided by US$6,725,000 is 6.69%, consistent with the company’s rounded 6.7%. The revised date creates no new payment.",
+        "references": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "stpharm-europe-oligonucleotide",
+      "event_date": "2026-12-29",
+      "transaction_type": "bd",
+      "parties": "ST Pharm × undisclosed European pharmaceutical company",
+      "status": "Delivery complete, contract date amended",
+      "amount": "US$63.2633M existing order",
+      "title": "ST Pharm confirms delivery of an oligonucleotide order",
+      "terms": "A review of Korean supply amendments uncovered a December 29 filing on a 2024 order. ST Pharm says it had delivered all the material by December 18, 2026. It moved the contract end date to March 6, 2027 without disclosing additional volume or price.",
+      "rationale": "The European customer ordered the active ingredient for a marketed oligonucleotide medicine for high blood lipids. With deliveries complete, another production run would need separate evidence of demand.",
+      "risk": "The order provides no advance payment. It gives no payment schedule or cash collection figure. Dong-A’s filing repeats the same customer description, order date and price.",
+      "watch": "Look for cash receipts and a new purchase order with its own delivery dates.",
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "Does the customer place another order after delivery?",
+        "capital_question": "How much working capital remains tied up after delivery?"
+      },
+      "map": {
+        "targets": [],
+        "asset": "August 2024 commercial supply order",
+        "modality": "Oligonucleotide active ingredient",
+        "stage": "Delivered by December 18"
+      },
+      "economics": {
+        "initial": "Existing order reported as US$63,263,300 with no advance.",
+        "contingent": "No price increment or contingent payments reported.",
+        "royalties": "No sales royalty disclosed in the supply filing.",
+        "financing": "No new financing reported. Collection timing unknown.",
+        "rights": "Commercial supply to Europe and other markets. Customer and product names undisclosed."
+      },
+      "references": [
+        [
+          "ST Pharm · December 29 amendment, items 2, 5 and 10 (DART)",
+          "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261229900327"
+        ],
+        [
+          "Dong-A Pharmaceutical · same order, subsidiary disclosure (DART)",
+          "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261229800352"
+        ]
+      ],
+      "inline_sources": {
+        "terms": [
+          0
+        ],
+        "rationale": [
+          0
+        ],
+        "risk": [
+          0,
+          1
+        ]
+      },
+      "evidence_review": {
+        "status": "conflict",
+        "finding": "Both filings list KRW 86,354,268,000. At the stated KRW 1,365 per dollar, US$63,263,300 converts to KRW 86,354,404,500. The difference is KRW 136,500, or US$100. The filings do not explain it.",
+        "references": [
+          0,
+          1
+        ]
+      }
+    }
+  ],
+  "context_snapshot": "2026-12-28-through-2026-12-31",
+  "reviewed_on": "2026-12-31"
+}

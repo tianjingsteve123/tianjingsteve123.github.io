@@ -139,7 +139,7 @@ html:lang(zh) .deal-features span{font-family:var(--sans);font-size:1.04rem}
   .deal + .deal{padding-top:1.5rem}
 }
 @media print{.deal-refs>div{display:block!important}.deal-study{break-inside:avoid}}
-/* Keep the focus marker visible at the start of a long destination. */
+/* Keep focus visible without reflowing the heading when a reader taps a link below it. */
 .deal:focus-visible{outline:0}
-.deal:focus-visible>header{box-shadow:inset 3px 0 var(--leaf);padding-inline-start:.8rem}
+.deal:focus-visible>header{outline:2px solid var(--leaf);outline-offset:.25rem}
 @media(forced-colors:active){.deal:focus-visible>header{outline:2px solid Highlight}}
