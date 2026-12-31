@@ -1,11 +1,205 @@
 {
   "week": "2026-12-28",
   "coverage_from": "2026-12-27",
-  "through": "2026-12-30",
+  "through": "2026-12-31",
   "dek": "OpenDDE’s pass rate rose on the A800. On the interfaces both versions finished, the mean score barely moved. A separate H200 timing study shows how much the choice of inputs matters.",
-  "technology_dek": "OpenDDE’s pass rate rose on the A800. On the interfaces both versions finished, the mean score barely moved. A separate H200 timing study shows how much the choice of inputs matters.",
+  "technology_dek": "BioNeMo changes folding samplers and RFProteina pair storage. OpenMM contributors report precision-dependent AMOEBA speedups and a separate tilted-box correctness issue. Other reports examine OFold geometry, scoring contracts and laboratory-state recovery.",
   "items": {
     "aidd": [
+      {
+        "source_id": "opendde-openbench-accuracy",
+        "publisher": "Aureka Research",
+        "date": "2026-12-29",
+        "checked_on": "2026-12-31",
+        "evidence_type": "Developer benchmark · matched subset and memory failures",
+        "title": "Memory use and prediction accuracy in OpenDDE",
+        "summary": "Aureka tested two versions of OpenDDE-Kernel on the same 117 antibody–antigen complexes using an 80 GB A800. OpenBench assigns a score of zero to any run that exhausts device memory. Across 223 interfaces, the share of top-ranked predictions reaching a DockQ score of 0.23 rose from 57.85% to 62.33% with the 1.1.0 release candidates. Both versions produced all 25 outputs for 173 interfaces. On that subset, mean DockQ for the top-ranked prediction slipped from 0.4871 to 0.4752. The 95% bootstrap interval for the change includes zero. The reduction in memory failures is clear. To tell how much it contributed to the higher pass rate, we still need to compare the two versions at the same threshold on those 173 interfaces.",
+        "references": [
+          {
+            "label": "OpenBench · all interfaces and matched pairs",
+            "url": "https://github.com/aurekaresearch/OpenDDE-Kernel/blob/v1.1.0/docs/PERFORMANCE.md"
+          },
+          {
+            "label": "Six tasks · memory and time",
+            "url": "https://github.com/aurekaresearch/OpenDDE-Kernel/blob/v1.1.0/README.md"
+          }
+        ]
+      },
+      {
+        "source_id": "bioir-static-pair",
+        "publisher": "NVIDIA BioNeMo",
+        "date": "2026-12-31",
+        "checked_on": "2026-12-31",
+        "evidence_type": "Development f18f4e8 · inspected code and regression tests",
+        "title": "Static pair inputs in BioNeMo RFProteina",
+        "summary": "Same-target RFProteina batches can repeat identical pair classes and scalar features for every design. Revision f18f4e8 stores one copy when all relevant static inputs match; heterogeneous batches retain separate copies. The Triton kernel accepts a zero batch stride without a separate compilation. Dynamic coordinates, noisy geometry and learned pair states remain sample-specific. NVIDIA estimates 0.6–2.0 GB of duplicated storage at batch/length combinations 100/384 and 200/512. This is not a measured reduction in whole-model peak memory. The stride-zero check avoids synchronization; testing equality in a dense tensor need not. Compare peak allocation and full prediction time with identical seeds before calling this an inference speedup.",
+        "references": [
+          {
+            "label": "Implementation and tests · f18f4e8",
+            "url": "https://github.com/NVIDIA-BioNeMo/bionemo-inference-runtime/commit/f18f4e8638d435330574662222aaf2e67c66b0ba"
+          }
+        ]
+      },
+      {
+        "source_id": "bioir-blitz-samplers",
+        "publisher": "NVIDIA BioNeMo",
+        "date": "2026-12-30",
+        "checked_on": "2026-12-31",
+        "evidence_type": "Four development commits · author-reported H100 benchmarks",
+        "title": "BioNeMo diffusion sampling for folding models",
+        "summary": "BioNeMo now defaults to 25 Blitz steps instead of 200 in Boltz-1, Boltz-2, OpenFold3 and Protenix. Uniform log-noise spacing and an exponential update replace the Karras schedule and Euler update without retraining the denoiser. NVIDIA reports geometric-mean forward speedups of 1.38×, 1.63×, 1.56× and 1.40× respectively across 17 H100 benchmarks. Eight times fewer steps did not make the complete forward pass eight times faster. The commits say accuracy stayed within seed variation, but we found no per-case scores or variance table there. OpenDDE inherits the Protenix sampler; that does not make 1.40× a measured OpenDDE result. Restore both the old schedule and step count for a controlled comparison, including Boltz-2 affinity outputs.",
+        "references": [
+          {
+            "label": "Boltz-2 · e1a3fa8",
+            "url": "https://github.com/NVIDIA-BioNeMo/bionemo-inference-runtime/commit/e1a3fa842e26fc9dfd18a2aa2248e7e2d388db10"
+          },
+          {
+            "label": "OpenFold3 · 23e546d",
+            "url": "https://github.com/NVIDIA-BioNeMo/bionemo-inference-runtime/commit/23e546de571c2860c1bdaf5094cfbad371f8cede"
+          },
+          {
+            "label": "Protenix · f9764f0",
+            "url": "https://github.com/NVIDIA-BioNeMo/bionemo-inference-runtime/commit/f9764f0902dc9f15c209ea6a1f51ae67946bdd3c"
+          },
+          {
+            "label": "Boltz-1 · 5a5d794",
+            "url": "https://github.com/NVIDIA-BioNeMo/bionemo-inference-runtime/commit/5a5d794fc538489acbb81339ba2b05071ea0f5e2"
+          }
+        ]
+      },
+      {
+        "source_id": "bioir-coordinate-groups",
+        "publisher": "NVIDIA BioNeMo",
+        "date": "2026-12-30",
+        "checked_on": "2026-12-31",
+        "evidence_type": "Development 5bd699a · source review and test-expectation correction",
+        "title": "RFProteina coordinate groups and FP8 checks",
+        "summary": "Coordinate-group labels previously depended on other samples in the batch and consumed random numbers during evaluation. BioNeMo now labels groups independently per sample, excludes padding and keeps random permutations in training only. It also prepares fixed chirality gathers once while recomputing noisy geometry at each step. The same commit corrects the two clipping-test expectations reported earlier: one equalized E4M3 fallback maps 512 to 400, rounds the tie to 384, then rescales to 491.52, represented as 492 in BF16. Other paths return 512. This explains that fixture; it does not establish exact full-model equivalence. A useful follow-up is to predict one input alone and beside unrelated inputs with the same seed.",
+        "references": [
+          {
+            "label": "Coordinate semantics and corrected tests",
+            "url": "https://github.com/NVIDIA-BioNeMo/bionemo-inference-runtime/commit/5bd699a5e99f13e0d807cc46e49d6d6c83e36f45"
+          }
+        ]
+      },
+      {
+        "source_id": "openmm-triclinic-neighbors",
+        "publisher": "OpenMM contributors",
+        "date": "2026-12-30",
+        "checked_on": "2026-12-31",
+        "evidence_type": "Issue 5701 and open PR 5702 · Apple M3 OpenCL/Metal tests",
+        "title": "OpenMM neighbor checks in tilted periodic boxes",
+        "summary": "Four OpenMM GPU force kernels can reject a block whose center looks distant even though some particles lie within the cutoff across a tilted periodic boundary. In a 1,000-particle OpenCL test on Apple M3, the author found 105, 26, 129 and 63 force vectors outside the stated tolerance for LCPO, CustomHbond, CustomManyParticle and Gay-Berne respectively. All four rectangular-box controls had zero. A direct sum agreed with the reference energies in these particular cases. Proposed revision 2c6d36a adds a conservative particle check and passes the new tests on OpenCL and Metal. CUDA/HIP and the extra checking cost remain unmeasured. This is an open correctness fix, not a released GPU acceleration.",
+        "references": [
+          {
+            "label": "Reproducer, threshold and outputs",
+            "url": "https://github.com/openmm/openmm/issues/5701"
+          },
+          {
+            "label": "Proposed fix · 2c6d36a",
+            "url": "https://github.com/openmm/openmm/pull/5702"
+          }
+        ]
+      },
+      {
+        "source_id": "ofold-blackwell-geometry",
+        "publisher": "ColabFold-CUDA contributors",
+        "date": "2026-12-30",
+        "checked_on": "2026-12-31",
+        "evidence_type": "Merged PR 1514 · external port · author GPU tests",
+        "title": "OFold geometry on Blackwell in ColabFold-CUDA",
+        "summary": "The external OFold CUDA port could overwrite mixture-of-experts weights with temporary values on Blackwell. The fix reads the selected weights before running the experts. With CUDA 12.8, one sequence truncated to 100, 200 and 400 tokens, in default and FP32 modes, the reported fraction of C–N bonds more than 0.15 Å from 1.329 Å fell from 88–96% to zero on B200 and from 89–97% to zero on RTX PRO 6000 Blackwell. H100 remained at zero, with all six outputs byte-identical. These are ranges across six conditions, not six independent targets. Merged revision 638d119 changes the port, not native OFold weights or a verified Arena submission. Affected predictions warrant regeneration.",
+        "references": [
+          {
+            "label": "Test conditions and merged status",
+            "url": "https://github.com/sokrypton/colabfold-cuda/pull/1514"
+          },
+          {
+            "label": "Weight lifetime fix · 31ca6ed",
+            "url": "https://github.com/sokrypton/colabfold-cuda/blob/31ca6ed7e77fa79c135f4a856b64b4f471c67bf3/af3/src/ofold_moe.cuh"
+          }
+        ]
+      },
+      {
+        "source_id": "bionemo-codonfm-skill",
+        "publisher": "NVIDIA BioNeMo",
+        "date": "2026-12-30",
+        "checked_on": "2026-12-31",
+        "evidence_type": "Merged PR 75 · standalone skill; evaluation dated Dec 29",
+        "title": "CodonFM scoring in the BioNeMo Agent Toolkit",
+        "summary": "The toolkit synced its standalone codonfm-score skill and installed copy with BioNeMo 0.2.9. The instructions check the supplied source revision, distinguish supported masked-codon scoring from unavailable aliases, and align four output arrays through their saved IDs. The score is log p(reference codon) minus log p(alternate codon), not a prediction of expression direction or a clinical diagnosis. Its published evaluation contains three agent tasks with one attempt each; that is not a biological validation dataset. The signed plugin snapshot is maintained separately. Revision 1798daf therefore establishes a skill update, not new CodonFM weights or proven improvement across biomedical tasks.",
+        "references": [
+          {
+            "label": "Merge and packaging scope",
+            "url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/pull/75"
+          },
+          {
+            "label": "Scoring contract at 1798daf",
+            "url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/blob/1798daf62dab6a8187c033bcd9564f9c7759e366/open-models-skills/codonfm/codonfm-score/SKILL.md"
+          },
+          {
+            "label": "Evaluation cases and limitations",
+            "url": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/blob/1798daf62dab6a8187c033bcd9564f9c7759e366/open-models-skills/codonfm/codonfm-score/BENCHMARK.md"
+          }
+        ]
+      },
+      {
+        "source_id": "pylabrobot-state-json",
+        "publisher": "PyLabRobot contributors",
+        "date": "2026-12-30",
+        "checked_on": "2026-12-31",
+        "evidence_type": "Open PR 1830 · file round-trip test; no physical run",
+        "title": "PyLabRobot state recovery through JSON",
+        "summary": "JSON turns integer object keys into strings. A saved liquid-handler state can therefore contain channel \"0\" while a connected head is indexed by integer 0, causing restoration to fail. Proposed revision 3d2cb50 converts both head and 96-head keys back to integers. The added test picks up a tip in the test backend, saves and reloads the file, then checks channel 0. It does not demonstrate recovery after a real power loss or establish the physical contents of a tip. Separate code-review issues describe partial socket responses and partial result files. Before resuming an experiment, software state still needs to agree with instrument state and assay records.",
+        "references": [
+          {
+            "label": "State conversion and test",
+            "url": "https://github.com/PyLabRobot/pylabrobot/pull/1830"
+          },
+          {
+            "label": "Partial socket responses",
+            "url": "https://github.com/PyLabRobot/pylabrobot/issues/1829"
+          },
+          {
+            "label": "Partial result-file read",
+            "url": "https://github.com/PyLabRobot/pylabrobot/issues/1826"
+          }
+        ]
+      },
+      {
+        "source_id": "text-design-baselines",
+        "publisher": "Stronger Baselines for Text-Guided Protein Design authors",
+        "date": "2026-12-29",
+        "checked_on": "2026-12-31",
+        "evidence_type": "arXiv v1 · computational evaluation",
+        "title": "Retrieval baselines for text-guided protein design",
+        "summary": "A new preprint finds that retrieving an existing training protein can outperform two text-guided generators on the MolInstructions ProTrek alignment score. After excluding test proteins with at least 50% identity to any training sequence, 1,141 examples remain: mean scores are 23.51 for retrieval, 17.33 for Pinal and 15.70 for ProDVa. These are learned text–sequence alignment scores, not functional success rates. MCMC scores 24.78 but directly optimizes that evaluator, making reward exploitation a separate concern. Pinal beats retrieval on the different CAMEO distribution, so the result is not a universal ranking. Design benchmarks need retrieval controls, explicit train/test similarity and an evaluator not used to select the candidates.",
+        "references": [
+          {
+            "label": "Full preprint · Tables 1 and 3; CAMEO comparison",
+            "url": "https://arxiv.org/html/2612.46659v1"
+          }
+        ]
+      },
+      {
+        "source_id": "kimi-life-science-suite",
+        "publisher": "Moonshot AI",
+        "date": "2026-12-30",
+        "checked_on": "2026-12-31",
+        "evidence_type": "Official application announcement and permission documentation",
+        "title": "Kimi life-science tools and execution permissions",
+        "summary": "Moonshot made its early life-science suite available through Hosted Agents as well as Kimi Work and Kimi.com. The announcement describes about 20 skills and more than ten databases, with a protein-design demonstration using BoltzGen and independent structure predictions. It reports no wet-lab validation of that demonstration. This application release is separate from the Kimi models and partner post-training results discussed on the same page. Hosted-agent permissions default to always_allow; always_ask instead emits a tool-use event and waits for confirmation. A deployment should verify the selected toolset version, confirmation behavior and recovery from failed calls. We read those contracts but did not execute the hosted suite.",
+        "references": [
+          {
+            "label": "December 30 application update",
+            "url": "https://www.kimi.com/news/open-model-for-science"
+          },
+          {
+            "label": "Toolset versions and permissions",
+            "url": "https://platform.kimi.com/docs/hosted-agents/permissions"
+          }
+        ]
+      },
       {
         "source_id": "openmm-insertion-codes",
         "publisher": "OpenMM contributors and RCSB PDB",
@@ -52,10 +246,10 @@
         "source_id": "ofoldx-in-memory",
         "publisher": "OFoldX contributors",
         "date": "2026-12-30",
-        "checked_on": "2026-12-30",
+        "checked_on": "2026-12-31",
         "evidence_type": "4c43c56 compared with 04358ba · source and test",
         "title": "In-memory scoring for FoldBench in OFoldX",
-        "summary": "The FoldBench update touched three of the 15 files in the comparison. With the new score_case entry point, OFoldX can read predictions directly from memory, check for missing candidates and pass the scores to the summary without writing prediction files. The CPU test gives the top-ranked prediction an lDDT of 1 because it uses the reference itself as the prediction. The next check is to score the same outputs from memory and from disk, then compare which sample each run selects, what it counts in the denominator and how much time it spends on file I/O.",
+        "summary": "The FoldBench update touched three of the 15 files in the comparison. With the new score_case entry point, OFoldX can read predictions directly from memory, check for missing candidates and pass the scores to the summary without writing prediction files. The CPU test gives the top-ranked prediction an lDDT of 1 because it uses the reference itself as the prediction. The next check is to score the same outputs from memory and from disk, then compare which sample each run selects, what it counts in the denominator and how much time it spends on file I/O. The later 0d3bfa1 snapshot explicitly selects the scoring CUDA device, rejects unknown case IDs and updates the structure-reader argument. Only suite.py differs among the 15 compared files; its tests and benchmark README are unchanged. No GPU timing was verified.",
         "references": [
           {
             "label": "Scoring entry point",
@@ -64,6 +258,10 @@
           {
             "label": "CPU fixture and assertions",
             "url": "https://github.com/OTeam-AI4S/OFoldX/blob/4c43c567b24287ac8a01379f69e71afdf902478b/tests/benchmarks/foldbench/test_suite.py#L219"
+          },
+          {
+            "label": "Later scoring revision · 0d3bfa1",
+            "url": "https://github.com/OTeam-AI4S/OFoldX/blob/0d3bfa17b67c1314b794196e3234b31089d6004c/ofoldx/benchmarks/foldbench/suite.py"
           }
         ]
       },
@@ -746,23 +944,34 @@
   },
   "highlights": {
     "aidd": {
-      "title": "Memory use and prediction accuracy in OpenDDE",
-      "summary": "Aureka tested two versions of OpenDDE-Kernel on the same 117 antibody–antigen complexes using an 80 GB A800. OpenBench assigns a score of zero to any run that exhausts device memory. Across 223 interfaces, the share of top-ranked predictions reaching a DockQ score of 0.23 rose from 57.85% to 62.33% with the 1.1.0 release candidates.",
-      "takeaway": "Both versions produced all 25 outputs for 173 interfaces. On that subset, mean DockQ for the top-ranked prediction slipped from 0.4871 to 0.4752. The 95% bootstrap interval for the change includes zero. The reduction in memory failures is clear. To tell how much it contributed to the higher pass rate, we still need to compare the two versions at the same threshold on those 173 interfaces.",
+      "title": "OpenMM AMOEBA GPU kernel performance",
+      "summary": "An open OpenMM patch removes redundant divisions and rotates atom data through CUDA warp registers in the AMOEBA induced-dipole kernel. On an A100-SXM4-40GB, the contributor reports PME throughput rising from 7.464 to 11.396 ns/day in double precision, a 1.53× gain. Mixed precision moves from 23.730 to 24.108 ns/day, or 1.02×. The same kernel edit has very different effects on these two workloads.",
+      "takeaway": "Revision 153eaba was compared with 08dbd565f070 in three interleaved A/B repeats of 20 seconds, using CUDA 12.4.1. The contributor reports passing CUDA tests and small step-zero energy and force differences. OpenCL and HIP were inspected, not run. No raw profiler trace or run-to-run variance is supplied in the report; the exact benchmark command and system size also need recording. These short throughput tests do not establish long-trajectory stability or sampling convergence.",
       "references": [
         {
-          "label": "OpenBench · all interfaces and matched pairs",
-          "url": "https://github.com/aurekaresearch/OpenDDE-Kernel/blob/v1.1.0/docs/PERFORMANCE.md",
-          "date": "2026-12-29",
-          "checked_on": "2026-12-30"
+          "label": "Open PR 5703 · conditions, timings and parity",
+          "url": "https://github.com/openmm/openmm/pull/5703",
+          "date": "2026-12-31",
+          "checked_on": "2026-12-31"
         },
         {
-          "label": "Six tasks · memory and time",
-          "url": "https://github.com/aurekaresearch/OpenDDE-Kernel/blob/v1.1.0/README.md",
-          "date": "2026-12-29",
-          "checked_on": "2026-12-30"
+          "label": "Kernel diff · 153eaba",
+          "url": "https://github.com/openmm/openmm/blob/153eaba072680187ed2ec8adb77793f6933ad0db/plugins/amoeba/platforms/common/src/kernels/multipoleInducedField.cc",
+          "date": "2026-12-31",
+          "checked_on": "2026-12-31"
         }
-      ]
+      ],
+      "homepage_ratios": {
+        "rows": {
+          "openmm-amoeba-pme-double": "PME double",
+          "openmm-amoeba-pme-mixed": "PME mixed"
+        },
+        "series": [
+          "Baseline",
+          "Proposed patch"
+        ],
+        "caption": "A100 40 GB · author report · open PR"
+      }
     }
   },
   "prior_background": [
@@ -787,7 +996,7 @@
       ]
     }
   ],
-  "checked_on": "2026-12-30",
+  "checked_on": "2026-12-31",
   "technical_metrics": [
     {
       "id": "opendde-memory-failures",
@@ -1206,7 +1415,107 @@
       "url": "https://rfd4-proteina.org/benchmarks/data.json",
       "source_date": "2026-10-21",
       "checked_on": "2026-12-28"
+    },
+    {
+      "id": "openmm-amoeba-pme-double",
+      "title": "OpenMM AMOEBA PME, double precision: 1.53×",
+      "unit": "ns/day",
+      "kind": "bars",
+      "series": [
+        {
+          "label": "Baseline",
+          "value": 7.464
+        },
+        {
+          "label": "Proposed patch",
+          "value": 11.396
+        }
+      ],
+      "max_value": 12,
+      "conditions": "A100-SXM4-40GB; CUDA 12.4.1; Release build; examples/benchmarks/benchmark.py, amoebapme, double precision. Three interleaved A/B repeats, 20 seconds per run. Baseline 08dbd565f070; proposed head 153eaba.",
+      "evidence": "Contributor-reported throughput, not our GPU rerun. The ratio is 11.396 / 7.464 = 1.5268 from rounded values. Exact invocation, system size, run variance and raw traces were not supplied in the PR report. Step-zero parity is not a convergence test.",
+      "url": "https://github.com/openmm/openmm/pull/5703",
+      "source_date": "2026-12-31",
+      "checked_on": "2026-12-31"
+    },
+    {
+      "id": "openmm-amoeba-pme-mixed",
+      "title": "OpenMM AMOEBA PME, mixed precision: 1.02×",
+      "unit": "ns/day",
+      "kind": "bars",
+      "series": [
+        {
+          "label": "Baseline",
+          "value": 23.73
+        },
+        {
+          "label": "Proposed patch",
+          "value": 24.108
+        }
+      ],
+      "max_value": 26,
+      "conditions": "A100-SXM4-40GB; CUDA 12.4.1; Release build; examples/benchmarks/benchmark.py, amoebapme, mixed precision. Three interleaved A/B repeats, 20 seconds per run. Baseline 08dbd565f070; proposed head 153eaba.",
+      "evidence": "Contributor-reported throughput. The ratio is 24.108 / 23.730 = 1.0159 from rounded values. Compare each patch with its own precision-matched baseline. This panel has its own axis; it is not an H200/B300 measurement or an isolated kernel speedup.",
+      "url": "https://github.com/openmm/openmm/pull/5703",
+      "source_date": "2026-12-31",
+      "checked_on": "2026-12-31"
+    },
+    {
+      "id": "openmm-triclinic-forces",
+      "title": "OpenMM triclinic force discrepancies",
+      "unit": "particles",
+      "kind": "bars",
+      "series": [
+        {
+          "label": "LCPO",
+          "value": 105
+        },
+        {
+          "label": "CustomHbond",
+          "value": 26
+        },
+        {
+          "label": "CustomManyParticle",
+          "value": 129
+        },
+        {
+          "label": "Gay-Berne",
+          "value": 63
+        }
+      ],
+      "max_value": 150,
+      "conditions": "Each force uses the same 1,000-particle fixture. OpenMM 8.6.1; Apple M3; macOS 27.2.1; Python 3.12; OpenCL single precision. Count if the force-error norm exceeds 0.001 times the maximum reference force norm.",
+      "evidence": "All rectangular controls have zero discrepancies by this rule. The author checked these triclinic reference energies against direct sums. Open PR 5702 reports repaired OpenCL/Metal tests; CUDA/HIP and speed remain untested. The axis maximum is not the population size.",
+      "url": "https://github.com/openmm/openmm/issues/5701",
+      "source_date": "2026-12-30",
+      "checked_on": "2026-12-31"
+    },
+    {
+      "id": "text-design-low-identity",
+      "title": "Text-guided design after a sequence-identity filter",
+      "unit": "mean ProTrek score",
+      "kind": "bars",
+      "series": [
+        {
+          "label": "Top-1 retrieval",
+          "value": 23.51
+        },
+        {
+          "label": "Pinal",
+          "value": 17.33
+        },
+        {
+          "label": "ProDVa",
+          "value": 15.7
+        }
+      ],
+      "max_value": 30,
+      "conditions": "Table 3, arXiv:2612.46659v1. The same 1,141 MolInstructions test sequences have maximum identity below 50% to the training set. All three rows use the reported text–sequence alignment evaluator.",
+      "evidence": "These are model-based alignment scores, not percentages or wet-lab success. Retrieval is a necessary control here, not a universal winner: Pinal performs better on the separate CAMEO distribution. Candidate-selection and compute budgets need a separate audit.",
+      "url": "https://arxiv.org/html/2612.46659v1",
+      "source_date": "2026-12-29",
+      "checked_on": "2026-12-31"
     }
   ],
-  "checked_at": "2026-12-30T10:17:45Z"
+  "checked_at": "2026-12-31T10:11:54Z"
 }

@@ -408,6 +408,9 @@ class TechnologyWatchTests(unittest.TestCase):
     def test_metric_publication_cannot_follow_the_issue_cutoff(self):
         issue = deepcopy(self.issue)
         issue["technical_metrics"][0]["source_date"] = issue["through"]
+        # Move the fixture's check with its publication, independently of an
+        # older first metric in a daily-growing weekly edition.
+        issue["technical_metrics"][0]["checked_on"] = issue["through"]
         weekly.validate(self.source_catalog, [issue])
         issue["technical_metrics"][0]["source_date"] = (
             date.fromisoformat(issue["through"]) + timedelta(days=1)).isoformat()

@@ -7,6 +7,77 @@
     <language>en</language>
     <atom:link href="https://tianjingsteve123.github.io/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Baimai’s profit thresholds and the cost of Inovio’s share sale</title>
+      <link>https://tianjingsteve123.github.io/digital-biology/deals/2026-12-31/</link>
+      <category>Deals</category>
+      <description>Baimai’s founder can owe compensation even when minority holders have the right to sell. Inovio’s filing shows how much of a share sale would reach the company.</description>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0800</pubDate>
+      <guid isPermaLink="true">https://tianjingsteve123.github.io/digital-biology/deals/2026-12-31/</guid>
+    </item>
+    <item>
+      <title>Digital Biology · Technology Daily · December 31, 2026</title>
+      <link>https://tianjingsteve123.github.io/digital-biology/daily/2026-12-31/</link>
+      <category>Technology</category>
+      <description>OpenMM AMOEBA GPU kernel performance</description>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0800</pubDate>
+      <guid isPermaLink="true">https://tianjingsteve123.github.io/digital-biology/daily/2026-12-31/</guid>
+    </item>
+    <item>
+      <title>DeepSeek’s decoding gain falls from 35% to 6% as traffic grows</title>
+      <link>https://tianjingsteve123.github.io/computer-science/#daily/2026-12-31</link>
+      <category>Inference Daily</category>
+      <description>In two developer tests, a faster decoder helped DeepSeek most at low traffic, while a larger cache helped GLM-5.4 most at high concurrency. Among this week’s releases, LLaDA3.0-Air-Preview can draft and verify its own answers, and Xing4.1-Flash shares attention searches across layers.</description>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0800</pubDate>
+      <guid isPermaLink="true">https://tianjingsteve123.github.io/computer-science/#daily/2026-12-31</guid>
+      <atom:link rel="related" href="https://tianjingsteve123.github.io/computer-science/#daily/2026-12-31/pr-76573" title="vLLM · DeepSeek’s decoding gain falls from 35% to 6% as traffic grows" />
+      <atom:link rel="related" href="https://tianjingsteve123.github.io/computer-science/#daily/2026-12-31/pr-70062" title="vLLM · Gemma 4 spends less time processing long prompts on H20s" />
+      <atom:link rel="related" href="https://tianjingsteve123.github.io/computer-science/#daily/2026-12-31/pr-59785" title="SGLang · GLM-5.3-Flash starts answering 28% sooner on four MI300Xs" />
+      <atom:link rel="related" href="https://tianjingsteve123.github.io/computer-science/#daily/2026-12-31/pr-63150" title="SGLang · DeepSeek reuses a shorter list of attention candidates on Hopper" />
+      <atom:link rel="related" href="https://tianjingsteve123.github.io/computer-science/#daily/2026-12-31/strata-0247" title="Strata · Strata 0.2.47 makes room for images on smaller GPUs" />
+      <atom:link rel="related" href="https://tianjingsteve123.github.io/computer-science/#daily/2026-12-31/issue-12676" title="Strata · One Radeon user gets faster decoding with a PCIe option off" />
+      <atom:link rel="related" href="https://tianjingsteve123.github.io/computer-science/#daily/2026-12-31/aa-lmarena-tracker" title="Hugging Face · AA 与 LMArena Benchmark 追踪" />
+      <atom:link rel="related" href="https://tianjingsteve123.github.io/computer-science/#daily/2026-12-31/closed-model-leaderboard" title="Hugging Face · AA 综合能力 · 闭源模型" />
+      <atom:link rel="related" href="https://tianjingsteve123.github.io/computer-science/#daily/2026-12-31/closed-arena" title="Hugging Face · Arena 文本偏好 · 闭源模型" />
+      <atom:link rel="related" href="https://tianjingsteve123.github.io/computer-science/#daily/2026-12-31/model-leaderboard" title="Hugging Face · AA 综合能力 · 开放权重模型" />
+      <atom:link rel="related" href="https://tianjingsteve123.github.io/computer-science/#daily/2026-12-31/open-arena" title="Hugging Face · Arena 文本偏好 · 开放权重模型" />
+      <atom:link rel="related" href="https://tianjingsteve123.github.io/computer-science/#daily/2026-12-31/yimu-v1" title="Hugging Face · YiMu v1 takes new directions every 17 frames" />
+      <atom:link rel="related" href="https://tianjingsteve123.github.io/computer-science/#daily/2026-12-31/llada3-air-preview" title="Hugging Face · LLaDA3.0-Air-Preview drafts and checks its own answers" />
+      <atom:link rel="related" href="https://tianjingsteve123.github.io/computer-science/#daily/2026-12-31/xing41-flash" title="Hugging Face · Xing4.1-Flash shares one search across four layers" />
+      <atom:link rel="related" href="https://tianjingsteve123.github.io/computer-science/#daily/2026-12-31/dreamlite2" title="Hugging Face · DreamLite2 edits a photo in four steps on a phone" />
+      <atom:link rel="related" href="https://tianjingsteve123.github.io/computer-science/#daily/2026-12-31/pr-6078-host-cache" title="InferenceX · Extra cache space cuts the first-token wait for GLM-5.4 at high load" />
+    </item>
+    <item>
+      <title>Why Ray Train read 160 of 200 rows twice</title>
+      <link>https://tianjingsteve123.github.io/computer-science/#training/2026-12-31</link>
+      <category>Training Daily</category>
+      <description>A Ray job read 160 rows twice after a restart. A PyTorch worker got a matrix of the right shape with every value wrong. The clues were in the row IDs and the order of the columns.</description>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0800</pubDate>
+      <guid isPermaLink="true">https://tianjingsteve123.github.io/computer-science/#training/2026-12-31</guid>
+      <atom:link rel="related" href="https://tianjingsteve123.github.io/computer-science/#training/2026-12-31/ray-69543" title="Ray · Why Ray Train read 160 of 200 rows twice" />
+      <atom:link rel="related" href="https://tianjingsteve123.github.io/computer-science/#training/2026-12-31/ray-69601" title="Ray · Where a three-step return should stop" />
+      <atom:link rel="related" href="https://tianjingsteve123.github.io/computer-science/#training/2026-12-31/ray-69475" title="Ray · Eight busy GPU workers still had five queue slots free" />
+      <atom:link rel="related" href="https://tianjingsteve123.github.io/computer-science/#training/2026-12-31/pytorch-211130" title="PyTorch · How rank 0 got the wrong half of a matrix" />
+      <atom:link rel="related" href="https://tianjingsteve123.github.io/computer-science/#training/2026-12-31/pytorch-212057" title="PyTorch · An FP8 checkpoint loaded without a scale factor" />
+      <atom:link rel="related" href="https://tianjingsteve123.github.io/computer-science/#training/2026-12-31/megatron-9913" title="Megatron Core · Why two 64-token documents yield no 128-token compression block" />
+      <atom:link rel="related" href="https://tianjingsteve123.github.io/computer-science/#training/2026-12-31/megatron-11122" title="Megatron Core · Why a router’s z-loss gradient grew fourfold" />
+      <atom:link rel="related" href="https://tianjingsteve123.github.io/computer-science/#training/2026-12-31/verl-9647" title="verl · Why four answers gave GRPO nothing to compare" />
+      <atom:link rel="related" href="https://tianjingsteve123.github.io/computer-science/#training/2026-12-31/verl-9598" title="verl · How four workers share one FP8 scale" />
+    </item>
+    <item>
+      <title>Moving the balls cuts the gap between two ACT policies from 35 points to 5</title>
+      <link>https://tianjingsteve123.github.io/computer-science/#robotics/2026-12-31</link>
+      <category>Robotics Daily</category>
+      <description>On ten layouts, one SO-101 policy beat another by 35 percentage points in simulation. On 40 more, the gap shrank to five. In a separate test on a real arm, the score depended on whether a second try counted.</description>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0800</pubDate>
+      <guid isPermaLink="true">https://tianjingsteve123.github.io/computer-science/#robotics/2026-12-31</guid>
+      <atom:link rel="related" href="https://tianjingsteve123.github.io/computer-science/#robotics/2026-12-31/act-ball-placements" title="Fine-tuning · Moving the balls cuts the gap between two ACT policies from 35 points to 5" />
+      <atom:link rel="related" href="https://tianjingsteve123.github.io/computer-science/#robotics/2026-12-31/gripper-cut-audit" title="Fine-tuning · Trimming pauses erased the start of 19 gripper releases" />
+      <atom:link rel="related" href="https://tianjingsteve123.github.io/computer-science/#robotics/2026-12-31/so101-cube-recovery" title="Robot RL · An SO-101 stacks three cubes in 16 of 20 runs on the first try" />
+      <atom:link rel="related" href="https://tianjingsteve123.github.io/computer-science/#robotics/2026-12-31/contact-pair-friction" title="Robot RL · MuJoCo Playground can vary friction equally in both sliding directions" />
+      <atom:link rel="related" href="https://tianjingsteve123.github.io/computer-science/#robotics/2026-12-31/smolvla-solver" title="Robot RL · After two rounds of post-training, SmolVLA gains 10 wins and loses 23" />
+      <atom:link rel="related" href="https://tianjingsteve123.github.io/computer-science/#robotics/2026-12-31/fingertip-queue" title="Lab automation · Two printers feed one fingertip test station" />
+    </item>
+    <item>
       <title>Cardiac RNA licensing and the cost of borrowing</title>
       <link>https://tianjingsteve123.github.io/digital-biology/deals/2026-12-30/</link>
       <category>Deals</category>
@@ -18,7 +89,7 @@
       <title>Digital Biology · Technology Daily · December 30, 2026</title>
       <link>https://tianjingsteve123.github.io/digital-biology/daily/2026-12-30/</link>
       <category>Technology</category>
-      <description>BioNeMo support for RFProteina on Hopper GPUs</description>
+      <description>BioNeMo diffusion sampling for folding models</description>
       <pubDate>Wed, 30 Dec 2026 00:00:00 +0800</pubDate>
       <guid isPermaLink="true">https://tianjingsteve123.github.io/digital-biology/daily/2026-12-30/</guid>
     </item>
@@ -627,42 +698,12 @@
       <atom:link rel="related" href="https://tianjingsteve123.github.io/computer-science/#daily/2026-12-18/prefill-length" title="Strata · A gain at 4K turns into a loss at 16K" />
     </item>
     <item>
-      <title>One antibody and two ways to invest in peptides</title>
-      <link>https://tianjingsteve123.github.io/digital-biology/deals/2026-12-17/</link>
-      <category>Deals</category>
-      <description>GSK agreed to buy Clement, which has one drug in clinical trials. Two other deals show how differently companies can invest in peptide discovery. While argenx bought the team at Unnatural Products, Lilly extended its license with PeptiDream.</description>
-      <pubDate>Thu, 17 Dec 2026 00:00:00 +0800</pubDate>
-      <guid isPermaLink="true">https://tianjingsteve123.github.io/digital-biology/deals/2026-12-17/</guid>
-    </item>
-    <item>
       <title>Digital Biology · Technology Daily · December 17, 2026</title>
       <link>https://tianjingsteve123.github.io/digital-biology/daily/2026-12-17/</link>
       <category>Technology</category>
       <description>Evaluating AbLab’s antibody property predictions</description>
       <pubDate>Thu, 17 Dec 2026 00:00:00 +0800</pubDate>
       <guid isPermaLink="true">https://tianjingsteve123.github.io/digital-biology/daily/2026-12-17/</guid>
-    </item>
-    <item>
-      <title>A smaller KV cache for dense MLA</title>
-      <link>https://tianjingsteve123.github.io/computer-science/#daily/2026-12-17</link>
-      <category>Inference Daily</category>
-      <description>A smaller cache in vLLM, a prefill memory trade-off in SGLang and a Strata experiment on DGX Spark.</description>
-      <pubDate>Thu, 17 Dec 2026 00:00:00 +0800</pubDate>
-      <guid isPermaLink="true">https://tianjingsteve123.github.io/computer-science/#daily/2026-12-17</guid>
-      <atom:link rel="related" href="https://tianjingsteve123.github.io/computer-science/#daily/2026-12-17/dense-mla" title="vLLM · A smaller KV cache for dense MLA" />
-      <atom:link rel="related" href="https://tianjingsteve123.github.io/computer-science/#daily/2026-12-17/lora" title="vLLM · LoRA gains depend on batch size" />
-      <atom:link rel="related" href="https://tianjingsteve123.github.io/computer-science/#daily/2026-12-17/prefill" title="SGLang · Reusing a buffer cuts peak memory" />
-      <atom:link rel="related" href="https://tianjingsteve123.github.io/computer-science/#daily/2026-12-17/dspine" title="SGLang · Similar scores, different token sequences" />
-      <atom:link rel="related" href="https://tianjingsteve123.github.io/computer-science/#daily/2026-12-17/qwen4" title="Strata · A smaller draft vocabulary on GB10" />
-      <atom:link rel="related" href="https://tianjingsteve123.github.io/computer-science/#daily/2026-12-17/amd" title="Strata · Prefill and decode tell different stories" />
-    </item>
-    <item>
-      <title>Digital Biology · Technology Daily · December 16, 2026</title>
-      <link>https://tianjingsteve123.github.io/digital-biology/daily/2026-12-16/</link>
-      <category>Technology</category>
-      <description>Protein structure prediction and conformational diversity</description>
-      <pubDate>Wed, 16 Dec 2026 00:00:00 +0800</pubDate>
-      <guid isPermaLink="true">https://tianjingsteve123.github.io/digital-biology/daily/2026-12-16/</guid>
     </item>
     <item>
       <title>What medical technology can reveal</title>
