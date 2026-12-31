@@ -1,0 +1,300 @@
+{
+  "date": "2026-12-31",
+  "start": "2026-12-30 11:07",
+  "cutoff": "2026-12-31 11:01",
+  "lead": "A Ray job read 160 rows twice after a restart. A PyTorch worker got a matrix of the right shape with every value wrong. The clues were in the row IDs and the order of the columns.",
+  "communities": [
+    {
+      "project": "Ray",
+      "articles": [
+        {
+          "id": "ray-69543",
+          "sourceDate": "2026-12-30",
+          "status": "Open issue · Ray Train",
+          "title": "Why Ray Train read 160 of 200 rows twice",
+          "body": "In a Ray 2.61.0 reproduction, two workers read ten rows each per step. At step eight, their checkpoint covered 160 rows. At the end of the epoch, Ray deleted the files that listed those rows. The job failed early in the next epoch, before the next save. On restart, Ray read all 200 rows again, including the 160 already in the checkpoint.",
+          "implication": "In a second test, a failed save left row IDs on disk. After the job shrank from four workers to two and restarted again, it skipped 20 of 240 rows. Both examples count row IDs on synthetic data. To check recovery, compare the IDs for each epoch with an uninterrupted run. Count each ID once per epoch, excluding work rolled back after a crash.",
+          "refs": [
+            [
+              "Ray #69543 · Both examples",
+              "https://github.com/ray-project/ray/issues/69543"
+            ],
+            [
+              "Epoch cleanup",
+              "https://github.com/ray-project/ray/blob/81b15752d806b82afeb994e14b750aff350af7e8/python/ray/data/checkpoint/data_iterator_checkpointer.py#L521-L534"
+            ],
+            [
+              "Restore filter",
+              "https://github.com/ray-project/ray/blob/81b15752d806b82afeb994e14b750aff350af7e8/python/ray/data/checkpoint/data_iterator_checkpointer.py#L140-L152"
+            ],
+            [
+              "Existing recovery test",
+              "https://github.com/ray-project/ray/blob/81b15752d806b82afeb994e14b750aff350af7e8/python/ray/train/v2/tests/test_dataset_checkpointing.py#L50-L85"
+            ],
+            [
+              "Proposed checks",
+              "https://github.com/ray-project/ray/issues/69543#issuecomment-8223104147"
+            ]
+          ]
+        },
+        {
+          "id": "ray-69601",
+          "sourceDate": "2026-12-31",
+          "status": "Open draft · RLlib",
+          "title": "Where a three-step return should stop",
+          "body": "Two moves remain in a game. Each earns one point, so the discounted return is 1 + 0.9 = 1.9. Asked for three steps, RLlib’s EpisodeReplayBuffer got that sum right but marked the episode as unfinished. A DQN learner could then add 0.9³ times its estimate of future returns after the game had ended.",
+          "implication": "The draft shortens the sample to two steps and preserves the terminal flag. Its test also covers episodes that stop at a time limit, where the learner may still need an estimate of future rewards. The default prioritized buffer skips these short samples. The contributor’s DQN and SAC runs across four seeds showed no consistent gain in returns.",
+          "refs": [
+            [
+              "Ray #69601 · Training runs",
+              "https://github.com/ray-project/ray/pull/69601"
+            ],
+            [
+              "DQN target",
+              "https://github.com/ray-project/ray/blob/81b15752d806b82afeb994e14b750aff350af7e8/python/ray/rllib/algorithms/dqn/torch/dqn_torch_learner.py#L203-L214"
+            ],
+            [
+              "Sample length",
+              "https://github.com/ray-project/ray/blob/0bf0512f1116aa1b977eed93bb05bf9288408ca1/python/ray/rllib/utils/replay_buffers/episode_replay_buffer.py#L938-L966"
+            ],
+            [
+              "Episode boundary tests",
+              "https://github.com/ray-project/ray/blob/0bf0512f1116aa1b977eed93bb05bf9288408ca1/python/ray/rllib/utils/replay_buffers/tests/test_episode_replay_buffer.py#L144-L198"
+            ]
+          ]
+        },
+        {
+          "id": "ray-69475",
+          "sourceDate": "2026-12-31",
+          "status": "Merged into master · Ray Data",
+          "title": "Eight busy GPU workers still had five queue slots free",
+          "body": "In a Ray Data input pipeline test, eight GPU workers could run one task each and queue one more. A log showed eight running and three waiting. Four seconds later, the scheduler removed four of the ten CPU workers preparing the inputs.",
+          "implication": "In the experimental actor-only backend, Ray now treats a CPU worker as blocked by a busy GPU stage only when the GPU queue is also full. None of the 14 runs the author checked showed the same early cut. Some still lost workers later. Separate timing tests found no clear change in runtime.",
+          "refs": [
+            [
+              "Ray #69475 · Run logs",
+              "https://github.com/ray-project/ray/pull/69475"
+            ],
+            [
+              "Queue capacity",
+              "https://github.com/ray-project/ray/blob/0e93166c7f51b30e99e127020d7b37114397abf7/python/ray/data/_internal/experimental/execution/sizer/bottleneck_observer.py#L735-L760"
+            ],
+            [
+              "Scaling rule",
+              "https://github.com/ray-project/ray/blob/0e93166c7f51b30e99e127020d7b37114397abf7/python/ray/data/_internal/experimental/execution/sizer/policy/sizing_policy.py#L424-L448"
+            ],
+            [
+              "Busy and idle cases",
+              "https://github.com/ray-project/ray/blob/0e93166c7f51b30e99e127020d7b37114397abf7/python/ray/data/tests/actor_only/test_bottleneck_observer.py#L384-L427"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "PyTorch",
+      "articles": [
+        {
+          "id": "pytorch-211130",
+          "sourceDate": "2026-12-30",
+          "status": "On main · Tensor parallelism",
+          "title": "How rank 0 got the wrong half of a matrix",
+          "body": "In a single-GPU test that simulated two ranks, the program put columns 64–127 first. Rank 0 got columns 0–63 instead. The shape was right, but all 8,192 values were wrong. With micro-pipelining enabled, PyTorch’s compiler had fused matrix multiplication and reduce-scatter without checking the column order.",
+          "implication": "Inductor now checks that the chunks cover the full output in equal pieces, one per rank in order. Otherwise it keeps the original operations. The contributor ran the regression tests on a CPU. The fix still needs a multi-GPU check.",
+          "refs": [
+            [
+              "PyTorch #211130",
+              "https://github.com/pytorch/pytorch/pull/211130"
+            ],
+            [
+              "Single-GPU output",
+              "https://github.com/pytorch/pytorch/issues/209402"
+            ],
+            [
+              "Main commit",
+              "https://github.com/pytorch/pytorch/commit/b2060211e6a83ab8967beb7aab5f87717da8aff0"
+            ],
+            [
+              "Chunk order",
+              "https://github.com/pytorch/pytorch/blob/b2060211e6a83ab8967beb7aab5f87717da8aff0/torch/_inductor/fx_passes/micro_pipeline_tp.py#L387-L427"
+            ],
+            [
+              "Regression tests",
+              "https://github.com/pytorch/pytorch/blob/b2060211e6a83ab8967beb7aab5f87717da8aff0/test/distributed/tensor/parallel/test_micro_pipeline_tp.py#L619-L706"
+            ]
+          ],
+          "chart": {
+            "label": "CPU fallback · Failures in 16 regression tests",
+            "unit": "failures",
+            "rows": [
+              [
+                "Before",
+                11
+              ],
+              [
+                "With the fix",
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "id": "pytorch-212057",
+          "sourceDate": "2026-12-31",
+          "status": "Open issue · Distributed checkpoints",
+          "title": "An FP8 checkpoint loaded without a scale factor",
+          "body": "Two attention matrices each stored the value 2 in FP8. In a CPU example, PyTorch’s quantized checkpoint reader multiplied the first by its block scale of 0.25 and loaded 0.5. The second had no scale entry. The reader treated it as a dense weight and copied 2 without warning.",
+          "implication": "TorchTitan’s DeepSeek V3 adapter now checks that the checkpoint index lists each FP8 weight and its scale before conversion or training. Its test removes one scale entry and expects the error to name it. Callers using PyTorch’s reader directly still need to check those pairs.",
+          "refs": [
+            [
+              "PyTorch #212057",
+              "https://github.com/pytorch/pytorch/issues/212057"
+            ],
+            [
+              "Reader logic",
+              "https://github.com/pytorch/pytorch/blob/e3c58d3a95778b93146c1647454fbdc683f62ec8/torch/distributed/checkpoint/quantized_hf_storage.py#L159-L205"
+            ],
+            [
+              "TorchTitan #6990",
+              "https://github.com/pytorch/torchtitan/pull/6990"
+            ],
+            [
+              "DeepSeek V3 checks",
+              "https://github.com/pytorch/torchtitan/blob/437ab4c431eeb89b27e3e58a12a97564a108c002/torchtitan/models/deepseek_v3/state_dict_adapter.py#L158-L186"
+            ],
+            [
+              "Missing-scale test",
+              "https://github.com/pytorch/torchtitan/blob/437ab4c431eeb89b27e3e58a12a97564a108c002/tests/unit_tests/cpu/models/test_state_dict_adapter.py#L163-L187"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "Megatron Core",
+      "articles": [
+        {
+          "id": "megatron-9913",
+          "sourceDate": "2026-12-30",
+          "status": "Merged into dev · Context parallelism",
+          "title": "Why two 64-token documents yield no 128-token compression block",
+          "body": "A batch can hold 128 tokens without a single document long enough to compress. Megatron’s new zigzag layout for DeepSeek V4 splits each document separately. In a test with four simulated ranks, each rank gets an early chunk and a late chunk from each document. Neither 64-token document contributes a compressed key, so attention stays within each document’s local window.",
+          "implication": "A separate test changes one document and checks that every other document’s output stays identical. When the backward pass starts from the changed document alone, the others must receive zero input gradient. This layout supports static packs in eager mode with window-only or 128-token compression layers.",
+          "refs": [
+            [
+              "Megatron-LM #9913",
+              "https://github.com/NVIDIA/Megatron-LM/pull/9913"
+            ],
+            [
+              "Layout requirements",
+              "https://github.com/NVIDIA/Megatron-LM/blob/93e2df2e5da1442ca759fd012782ed48f7cc9cf5/docs/developer/dsv4_cp_balanced_indexer.md#L77-L107"
+            ],
+            [
+              "Block ownership",
+              "https://github.com/NVIDIA/Megatron-LM/blob/93e2df2e5da1442ca759fd012782ed48f7cc9cf5/megatron/core/transformer/experimental_attention_variant/csa_utils/packed_zigzag.py#L134-L158"
+            ],
+            [
+              "Two short documents",
+              "https://github.com/NVIDIA/Megatron-LM/blob/93e2df2e5da1442ca759fd012782ed48f7cc9cf5/tests/unit_tests/transformer/experimental_attention_variant/test_dsv4_zigzag_cp.py#L120-L137"
+            ],
+            [
+              "Isolation test",
+              "https://github.com/NVIDIA/Megatron-LM/blob/93e2df2e5da1442ca759fd012782ed48f7cc9cf5/tests/unit_tests/transformer/experimental_attention_variant/test_dsv4_zigzag_cp.py#L1253-L1279"
+            ]
+          ]
+        },
+        {
+          "id": "megatron-11122",
+          "sourceDate": "2026-12-31",
+          "status": "Open draft · Expert routing",
+          "title": "Why a router’s z-loss gradient grew fourfold",
+          "body": "One router chose experts at four successive depths of a multi-token prediction model. Megatron averaged the penalty on the router scores, called z-loss, for the log. By then it had already saved the unscaled penalty for backpropagation. That made the penalty’s contribution to the gradient four times too large.",
+          "implication": "In the author’s FP32 test on eight RTX 4090 D GPUs, the first expert choices matched a reference that averaged the penalty before backpropagation. By step four, 634 of 8,192 decisions picked a different pair of experts. With the draft fix, the choices matched at every step. The test used synthetic tokens and did not measure convergence.",
+          "refs": [
+            [
+              "Megatron-LM #11122",
+              "https://github.com/NVIDIA/Megatron-LM/pull/11122"
+            ],
+            [
+              "Original scaling order",
+              "https://github.com/NVIDIA/Megatron-LM/blob/76c5e132fe60ed7610b65654c0da23643fc69977/megatron/core/transformer/moe/router.py#L1043-L1059"
+            ],
+            [
+              "Proposed change",
+              "https://github.com/NVIDIA/Megatron-LM/blob/b94a15a553f3292453302bb27d4f0e52ad00f29c/megatron/core/transformer/moe/router.py#L1023-L1036"
+            ],
+            [
+              "Loss and gradient test",
+              "https://github.com/NVIDIA/Megatron-LM/blob/b94a15a553f3292453302bb27d4f0e52ad00f29c/tests/unit_tests/transformer/moe/test_routers.py#L977-L1010"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "verl",
+      "articles": [
+        {
+          "id": "verl-9647",
+          "sourceDate": "2026-12-30",
+          "status": "Merged into main · GRPO sampling",
+          "title": "Why four answers gave GRPO nothing to compare",
+          "body": "In a 15-step GSM8K run with Qwen3-0.6B, the number of correct answers at each step was always a multiple of four. SGLang’s deterministic sampler reused a seed for all four attempts at each problem. The answers earned identical rewards. With no answer better than the group average, every GRPO advantage was zero.",
+          "implication": "When SGLang runs in deterministic mode, verl now derives a default seed from the base seed and each request ID. In a separate H100 test, Qwen2.5-0.5B-Instruct wrote at least two distinct robot stories in four attempts. Replaying the first request reproduced its tokens and log probabilities exactly. Asynchronous V1 requests can still share a seed.",
+          "refs": [
+            [
+              "verl #9647",
+              "https://github.com/verl-project/verl/pull/9647"
+            ],
+            [
+              "GSM8K results",
+              "https://github.com/verl-project/verl/issues/8186#issuecomment-7661545313"
+            ],
+            [
+              "Seed selection",
+              "https://github.com/verl-project/verl/blob/9741c711a944db1793bb4953e3bc4e1a6ae492e6/verl/workers/rollout/sglang/utils/deterministic_sampling.py#L53-L71"
+            ],
+            [
+              "Four requests and a replay",
+              "https://github.com/verl-project/verl/blob/9741c711a944db1793bb4953e3bc4e1a6ae492e6/tests/workers/rollout/rollout_sglang/test_sglang_deterministic_sampling.py#L80-L104"
+            ],
+            [
+              "CPU checks",
+              "https://github.com/verl-project/verl/blob/9741c711a944db1793bb4953e3bc4e1a6ae492e6/tests/workers/rollout/rollout_sglang/test_sglang_deterministic_sampling_on_cpu.py#L64-L115"
+            ]
+          ]
+        },
+        {
+          "id": "verl-9598",
+          "sourceDate": "2026-12-30",
+          "status": "Merged into main · Rollout weight sync",
+          "title": "How four workers share one FP8 scale",
+          "body": "A 128 × 128 block of FP8 weights needs one scale. Split the rows evenly across four training workers and each sees just 32 rows. If each picks its own scale, the model generating responses cannot recover all four slices with a single value.",
+          "implication": "For dense weights split by row in FSDP2 or VeOmni, verl now combines the workers’ local absolute maxima. The worker holding the first row sends the scale. A four-process CPU test checks that each weight and scale is written once and matches whole-tensor quantization bit for bit. Megatron tensor-parallel shards still have to align with block boundaries.",
+          "refs": [
+            [
+              "verl #9598",
+              "https://github.com/verl-project/verl/pull/9598"
+            ],
+            [
+              "Scale ownership",
+              "https://github.com/verl-project/verl/blob/be6529b29c719143df920c3779a75481583677f1/verl/workers/qat/sharded_quant.py#L326-L341"
+            ],
+            [
+              "Shared maximum",
+              "https://github.com/verl-project/verl/blob/be6529b29c719143df920c3779a75481583677f1/verl/workers/qat/sharded_quant.py#L395-L437"
+            ],
+            [
+              "Four-worker cases",
+              "https://github.com/verl-project/verl/blob/be6529b29c719143df920c3779a75481583677f1/tests/checkpoint_engine/test_sharded_p2p_quant_on_cpu.py#L1011-L1038"
+            ],
+            [
+              "Exact comparison",
+              "https://github.com/verl-project/verl/blob/be6529b29c719143df920c3779a75481583677f1/tests/checkpoint_engine/test_sharded_p2p_quant_on_cpu.py#L936-L963"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
