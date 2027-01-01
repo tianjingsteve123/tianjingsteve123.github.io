@@ -1,0 +1,117 @@
+{
+  "date": "2027-01-01",
+  "category": "clinical",
+  "original": true,
+  "source_title": "Wanwu Shengzhang FM E.265: a personal selection of ten life-science discoveries in 2026",
+  "source_url": "https://www.xiaoyuzhoufm.com/episode/6b2e0c2bb49fa4e70d419db9",
+  "publisher": "万物生长FM",
+  "title": "E.265: four clinical and deal threads to follow",
+  "topic": "Podcast evidence review · clinical development and business",
+  "summary": "RAS, individualized cancer vaccines, in vivo CAR-T and hepatitis B: independently verified evidence, historical agreements and next milestones.",
+  "lead": "The episode is a discovery source. Its clinical themes become useful deal intelligence when linked to a named asset, a defined patient population and the actual economic rights.",
+  "intro": "Reviewed on 1 January 2027. The public show notes and chapter times were checked; the audio and transcript were not reviewed. Published at 07:00 Shanghai time on 29 December 2026. Because the notes omit trial identifiers, the asset mappings below are independently researched candidates, not confirmed quotations from the speakers. Historic deals retain their original dates; this review adds no new transactions to the ledger.",
+  "decision": "Prioritize evidence that changes a decision: survival and resistance for RAS; regulatory progress, manufacturing time and mature outcomes for cancer vaccines; durable human responses and targeted delivery for in vivo CAR-T; and eligibility, safety and off-treatment durability for hepatitis B. Compute opportunities remain proposed workloads unless deployment or profiling is documented.",
+  "credit": "Independent analysis prompted by Wanwu Shengzhang FM E.265. The complete topic map and basic-research notes are in the linked Workspace review.",
+  "sections": [
+    {
+      "id": "ras",
+      "nav": "01:46 · Pan-RAS",
+      "title": "Pan-RAS inhibition moves into commercial competition",
+      "status": "Revolution Medicines · RASolute 302 · FDA approval: 26 August 2026",
+      "paragraphs": [
+        "The independently verified comparator is daraxonrasib, marketed as RASONQUE by Revolution Medicines. FDA approved it on 26 August 2026 for specified adults with metastatic pancreatic adenocarcinoma. In the 500-patient RASolute 302 trial, the original analysis reported in the approval announcement showed median overall survival of 13.2 versus 6.7 months against chemotherapy, with a hazard ratio of 0.40.",
+        "These figures describe that analysis, not the latest follow-up or a guaranteed survival gain for each patient. The approved population includes prior systemic treatment or inability to receive multiagent systemic therapy; the latter does not itself establish a randomized result in frail patients. Later cutoffs should remain separate.",
+        "Classify this as a clinical and commercialization milestone, not a newly verified licensing deal. Follow launch demand, resistance after RAS inhibition, first-line trials and combination evidence. Structure-based design and resistance modeling are potential computational opportunities; their commercial value requires experimental validation."
+      ],
+      "references": [
+        [
+          "Workspace · all ten topics and science notes",
+          "https://tianjingsteve123.github.io/digital-biology/workspace/wanwu-e265/"
+        ],
+        [
+          "FDA · Approval and randomized evidence",
+          "https://www.fda.gov/drugs/cancer-approvals/fda-approves-daraxonrasib-metastatic-pancreatic-adenocarcinoma"
+        ],
+        [
+          "E.265 evidence · RASolute 302 primary trial",
+          "https://doi.org/10.1056/NEJMoa2605555"
+        ]
+      ],
+      "related": [
+        "2026-practice-changing-pipelines/#rasolute-302",
+        "Related: RASolute 302 evidence and later cutoffs"
+      ]
+    },
+    {
+      "id": "mrna-vaccine",
+      "nav": "29:05 · Cancer vaccine",
+      "title": "Individualized cancer vaccines test the value of an existing alliance",
+      "status": "Merck / Moderna · INTerpath-001 · Phase 3 disclosure: 22 October 2026",
+      "paragraphs": [
+        "Merck and Moderna reported phase 3 INTerpath-001 results for intismeran autogene, also called V940 or mRNA-4157, on 22 October 2026. Among 1,137 randomized patients with completely resected stage IIB–IV melanoma, adding this individualized neoantigen therapy to pembrolizumab improved recurrence-free survival versus pembrolizumab alone: hazard ratio 0.58. Two-year recurrence-free survival was 82.2% versus 70.0%. The distant-metastasis-free survival hazard ratio was 0.62, after median follow-up of 24.6 months.",
+        "Overall survival was not mature at this disclosure. Recurrence endpoints should not be rewritten as a proven survival advantage, broad cancer prevention or benefit across unrelated tumor types. Patient selection, personalized manufacturing time and reproducible antigen selection remain material constraints.",
+        "The commercial anchor is the existing collaboration: on 12 October 2022, Merck announced exercise of its option for $250 million, with worldwide costs and profits shared equally. Record 2026 as clinical progress within that alliance. Follow regulatory decisions, manufacturing capacity and validated tumor-sequencing-to-antigen workflows rather than count the old payment as a new deal."
+      ],
+      "references": [
+        [
+          "Merck · Phase 3 results, 22 October 2026",
+          "https://www.merck.com/news/merck-and-moderna-will-present-results-from-landmark-phase-3-interpath-001-trial-for-intismeran-autogene-plus-keytruda-pembrolizumab-at-esmo-2026-presidential-symposium/"
+        ],
+        [
+          "Merck · Option and economics, 12 October 2022",
+          "https://www.merck.com/news/merck-and-moderna-announce-exercise-of-option-by-merck-for-joint-development-and-commercialization-of-investigational-personalized-cancer-vaccine/"
+        ]
+      ]
+    },
+    {
+      "id": "in-vivo-car-t",
+      "nav": "52:26 · In vivo CAR-T",
+      "title": "In vivo CAR-T connects targeted delivery with a completed acquisition",
+      "status": "AbbVie / Capstan · Acquisition completed: 19 August 2025 · Phase 1 asset",
+      "paragraphs": [
+        "AbbVie completed its acquisition of Capstan on 19 August 2025, following the announcement on 30 June. Its 2025 annual filing confirms $2.1 billion in cash consideration, or $1.9 billion net of acquired cash. This is a completed historical transaction, not a 2026 deal created by the podcast discussion.",
+        "The independently verified asset is CPTX2309, now ABBV-619. A targeted lipid nanoparticle delivers mRNA encoding an anti-CD19 CAR to T cells in vivo. AbbVie lists phase 1 development in rheumatoid arthritis and systemic lupus erythematosus. An acquisition price does not establish durable clinical remission, comparative efficacy or regulatory approval.",
+        "Track cellular targeting, B-cell depletion and recovery, repeat dosing, safety and treatment-free remission. RNA-driven CAR expression and permanent genome editing are distinct mechanisms. Computational opportunities include delivery optimization and single-cell response analysis, but the platform thesis needs human evidence linking those measurements to outcomes."
+      ],
+      "references": [
+        [
+          "AbbVie · Acquisition completed",
+          "https://news.abbvie.com/2025-08-19-AbbVie-Completes-Acquisition-of-Capstan-Therapeutics"
+        ],
+        [
+          "AbbVie · 2025 annual filing and cash consideration",
+          "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000008/abbv-20251231.htm"
+        ],
+        [
+          "AbbVie · Current clinical pipeline",
+          "https://www.abbvie.com/science/pipeline.html"
+        ]
+      ]
+    },
+    {
+      "id": "hbv",
+      "nav": "1:18:03 · Hepatitis B",
+      "title": "Functional cure in hepatitis B depends on eligibility and follow-up",
+      "status": "GSK / Ionis · Hibsago · FDA approval: 20 October 2026",
+      "paragraphs": [
+        "FDA approved bepirovirsen, marketed as Hibsago, on 20 October 2026 for selected adults without cirrhosis receiving existing antiviral therapy for at least six months, with suppressed HBV DNA and HBsAg at or below 3,000 IU/mL. Across the B-Well trials, 19% (233/1,220) achieved sustained functional cure, compared with 0/614 on placebo, assessed 24 weeks after stopping all therapy. This means sustained viral control, not eradication of every viral reservoir.",
+        "Bepirovirsen injections last up to 24 weeks. Existing antiviral therapy continues for at least 24 weeks after the final injection; only eligible patients stop it, followed by another 24 weeks of assessment. Serious liver reactions and low platelet counts carry a boxed warning. The six-month injection course is not a promise of stopping all treatment after six months.",
+        "GSK licensed the program in 2019. Ionis’s Q3 2026 filing describes a second-quarter amendment that increased potential milestones and revised royalties to 10–12% of net sales, excluding China, Hong Kong and Macau. The agreement’s $25 million license fee is part of historical contractual economics, not a new 2026 upfront payment. Follow approval-linked payments, eligible-patient access and longer off-treatment durability."
+      ],
+      "references": [
+        [
+          "FDA · Eligibility, stopping rules and safety",
+          "https://www.fda.gov/news-events/press-announcements/fda-approves-first-its-kind-chronic-hepatitis-b-treatment"
+        ],
+        [
+          "GSK · B-Well results and approval",
+          "https://www.gsk.com/en-gb/media/press-releases/hibsago-bepirovirsen-approved-in-the-us-for-the-treatment-of-chronic-hepatitis-b-chb"
+        ],
+        [
+          "Ionis · Q3 2026 filing and amended economics",
+          "https://www.sec.gov/Archives/edgar/data/874015/000087401526000271/form10q.htm"
+        ]
+      ]
+    }
+  ]
+}

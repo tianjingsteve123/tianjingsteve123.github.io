@@ -109,6 +109,8 @@ def destinations(site):
                 site / "digital-biology/pairformer-zh/index.html",
                 site / "digital-biology/ai-discovered-zh/index.html",
                 site / "digital-biology/biomni-swarm-zh/index.html",
+                site / "digital-biology/workspace/wanwu-e265/index.html",
+                site / "digital-biology/deals/analysis/wanwu-e265/index.html",
             ):
                 yield page
 
@@ -124,4 +126,3 @@ def install(site):
 
 if __name__ == "__main__":
     install(ROOT)
-

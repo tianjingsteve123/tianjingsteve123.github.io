@@ -133,6 +133,34 @@
           "access": "excerpt-only"
         }
       ]
+    },
+    {
+      "id": "wanwu-e265",
+      "name": "万物生长FM E.265",
+      "channel": "Podcast",
+      "url": "https://www.xiaoyuzhoufm.com/episode/6b2e0c2bb49fa4e70d419db9",
+      "checked": "2027-01-01",
+      "published": "2026-12-29",
+      "access": "public-show-notes-and-timeline; audio/transcript not reviewed",
+      "role": "Episode-specific discovery source; independently verify clinical and contractual evidence; retain original deal dates.",
+      "analysis_url": "https://tianjingsteve123.github.io/digital-biology/deals/analysis/wanwu-e265/",
+      "workspace_url": "https://tianjingsteve123.github.io/digital-biology/workspace/wanwu-e265/",
+      "watch_topics": [
+        "daraxonrasib / RASolute 302",
+        "intismeran / V940 / INTerpath-001",
+        "AbbVie / Capstan / ABBV-619",
+        "GSK / Ionis / bepirovirsen"
+      ],
+      "pending": [
+        {
+          "topic": "Exact clinical asset mapping in episode",
+          "status": "public notes lack trial identifiers"
+        },
+        {
+          "topic": "AD papers and queen-related mechanism",
+          "status": "exact episode references unresolved"
+        }
+      ]
     }
   ]
 }
