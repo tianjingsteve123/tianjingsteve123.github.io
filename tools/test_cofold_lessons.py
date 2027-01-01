@@ -64,4 +64,23 @@ class Lessons(unittest.TestCase):
         for term in ('/Users/tianjingz/','wemol','WeMol'):
             self.assertNotIn(term,html)
 
+    def test_bilingual_chapters_and_language_switches(self):
+        for slug in ('architecture','server-guide','openfold3-guide','model-walkthrough','evaluation','runtime','training-audit','learn'):
+            zh=(ROOT/slug/'index.html').read_text()
+            en=(ROOT/(slug+'-en')/'index.html').read_text()
+            self.assertIn('<html lang="zh-CN">',zh)
+            self.assertIn('<html lang="en">',en)
+            self.assertIn('href="../'+slug+'-en/"',zh)
+            self.assertIn('href="../'+slug+'/"',en)
+            self.assertGreater(len(en),1000)
+        self.assertEqual((ROOT/'architecture-en/index.html').read_text().count('class="module-hotspot"'),13)
+
+    def test_training_audit_preserves_version_boundaries(self):
+        for slug in ('training-audit','training-audit-en'):
+            text=(ROOT/slug/'index.html').read_text()
+            for version in ('Protenix-v1','Protenix-v2','Boltz-1','Boltz-2','OpenDDE-v1','OpenDDE-v2','IntelliFold-v1','IntelliFold-v2','Chai-1'):
+                self.assertIn(version,text)
+            for term in ('proprietary','denoising_criterion','20-step','95 GiB','OpenBind-0'):
+                self.assertIn(term,text)
+
 if __name__=='__main__':unittest.main()

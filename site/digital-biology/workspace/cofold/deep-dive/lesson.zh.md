@@ -93,7 +93,7 @@ AF3 的 Pairformer 主要迭代 single/pair，MSA 在单独模块中贡献更新
 
 OFold-High 已检配置：高噪声 `sigma ≥ 16 Å` 时，训练 token loop 从 1–10 轮采样，推理为 2 轮；低噪声输出采用一轮语义。一个 diffusion step 内，atom encoder/decoder 各运行一次，token core 可以多轮。新 sampler step 才会改变坐标与噪声尺度。混合噪声 batch 或编译路径中，低噪声样本可能经过被屏蔽的额外计算，不能将相同输出语义等同于完全相同的 FLOPs。
 
-OFold 技术报告将早期高噪声计算用于全局组装关系的细化；这是报告的机制解释与实验观察，不是对所有蛋白都成立的收敛定理。[报告 `2.3、Eq.12–13](https://github.com/valhalla-technology/OFold/blob/b0dec8457f9fe354817ac2a6efc5405640cd7bb6/report/OFold-Technical-Report.pdf) · [token refiner 实现](https://github.com/valhalla-technology/OFold/blob/b0dec8457f9fe354817ac2a6efc5405640cd7bb6/ofold/modules/denoiser/coordinate.py#L429-L539)
+OFold 技术报告将早期高噪声计算用于全局组装关系的细化；这是报告的机制解释与实验观察，不是对所有蛋白都成立的收敛定理。[报告 §2.3、Eq.12–13](https://github.com/valhalla-technology/OFold/blob/b0dec8457f9fe354817ac2a6efc5405640cd7bb6/report/OFold-Technical-Report.pdf) · [token refiner 实现](https://github.com/valhalla-technology/OFold/blob/b0dec8457f9fe354817ac2a6efc5405640cd7bb6/ofold/modules/denoiser/coordinate.py#L429-L539)
 
 ## 2.4 MoE、置信度与输出
 
@@ -188,23 +188,34 @@ g_{\mathrm{last}}=\frac{\partial L}{\partial h_R}\frac{\partial F_\theta(x,\oper
 
 ## 3.5 公开训练能力要分四级
 
-| 项目 | 已核到的训练能力 | 不能直接推出什么 |
-| --- | --- | --- |
-| OpenFold3 | 从头训练配置、数据准备、预处理 PDB、13M MGnify 蒸馏集发布说明、训练测试与微调流程 | 当前默认 OpenBind-0 与旧 OF3-preview checkpoint 等价；全部历史数据都能无差别重建 |
-| Protenix | 公开训练与微调入口、数据/MSA流程；多种衍生模型基座 | v1/v2 所有权重与数据都同许可、同开放程度 |
-| OFold Medium/High | `ofold train`、Runner、损失与 checkpoint 加载 | 默认 CLI 自动复现论文全部课程、数据重平衡和 High 最终成绩 |
-| Mol-1 | `docs/finetune.md`、自有 CIF→预处理→MSA→微调 | 公开微调流程等于完整原始预训练/合成数据可复现 |
-| OpenDDE-v2 | `runner/finetune.py` 最小微调 | 默认流程含完整 MSA/模板/confidence 训练；已检默认主要训练 diffusion、无 MSA/模板、confidence 冻结 |
-| Boltz-1 / Boltz-2 | Boltz-1 训练文档；Boltz-2 训练开放状态需按当前版本单列 | 有 Boltz-2 推理权重就等于完整 Boltz-2 训练配方公开 |
-| Chai-1 | 公开推理实现和权重；已检源未找到受支持的训练流程 | 仓库已提供官方从头训练/微调入口 |
+研究预训练工程，先读 **OpenFold3、Protenix-v1 和 Boltz-1**。想用自己的结构微调，可以先比较 Mol-1 和 Protenix-v1。下表分别核对四件事。L3 的随机初始化路径可以只有训练器，也可以附带完整初训配置。L4 还需重建原始数据和分阶段配方，实际复现作者成绩。**本次没有任何一项已完成 L4 验证。**
 
-Mol-1 的官方微调例子使用 384-token crop、48 个训练 diffusion samples，并报告默认配置可在约 95 GiB GPU 上运行；这与推理的 5 samples 是不同含义。OFold 的 CLI 包含 `pred / infer / train / eval`，但已检公共 Runner 默认 diffusion objective、关闭 auxiliary heads，需显式配置才能对应论文完整训练。OpenDDE-v2 支持扩展 trainable 范围，仍不能仅凭一个开关推断所有预训练阶段可复现。
+| 模型与版本 | L1 训练入口 | L2 自有数据微调 | L3 随机初始化训练 | L4 原始预训练与成绩 |
+|---|---|---|---|---|
+| OpenFold3 | 有 | 要求专用格式，通用 non-PDB 流程待完善 | 有初训与分阶段配置 | preview 数据证据强，OpenBind-0 需另核对，成绩未复现 |
+| Protenix-v1 | 有 | 有 CIF、MSA 和模板流程 | 默认可不加载 checkpoint | 蒸馏数据与混合配方尚未完整对应 |
+| Protenix-v2 | 共享代码有相关配置 | 原权重不开放，完整流程未确证 | 完整训练链未确证 | v1 的证据不能沿用 |
+| OFold Medium/High | 有 | 支持自有结构与预训练权重 | 可构建新模型 | 默认 EDM 损失与论文完整配方有差距 |
+| Mol-1 | 有 | 有小规模官方教程 | 可不加载 checkpoint | 完整预训练及合成数据交付未核实 |
+| Boltz-1 | 有，配置路径已过时 | 有数据处理与预训练加载 | 有 | 结构与置信度训练及重要数据已公开，成绩未复现 |
+| Boltz-2 | 公开部分组件 | 未见受支持的端到端流程 | 未见完整启动配方 | 官方仍标注 coming soon |
+| OpenDDE-v1 | 统一微调入口 | 有，配置受限 | 该入口必须加载 checkpoint | 未见完整预训练交付 |
+| OpenDDE-v2 | 统一微调入口 | 有，配置受限 | 同样要求 checkpoint，另有 tiny 随机模型单步测试源码 | 小模型测试无法验证原始预训练 |
+| IntelliFold-v1 | 未见受支持入口 | 未见受支持流程 | 未见完整流程 | 未证实 |
+| IntelliFold-v2 | 未见受支持入口 | 未见受支持流程 | 未见完整流程 | 未证实 |
+| Chai-1 | 未见受支持入口 | 未见受支持流程 | 未见完整流程 | 未证实 |
 
-这四级分别是：能调用 train、能在自有数据 fine-tune、能从随机初始化训练、能完整重现作者预训练数据和成绩。不能用一个勾替代四个判断。
+[训练开放度核验全文](../training-audit/)列出 8 个仓库的提交和 27 条证据链接。“有”和“未见”只描述 2027-01-01 核验的官方版本。这次做了源码审查，未安装依赖、下载完整训练集、运行训练或复算论文成绩。离线包保留原文 `course/TRAINING_OPENNESS_AUDIT.source.zh.md`。
 
-许可也分代码、权重、数据：当前固定 AF3 源码的 LICENSE 已为 Apache-2.0，官方权重仍有单独非商业条件；不能沿用旧代码许可概括当前版本。OpenFold3/Protenix 的 Apache-2.0、Boltz 的 MIT，不能自动覆盖它们用到的所有上游数据；OpenDDE-v2 权重采用单独 Community License；已检 OFold-High 官方权重卡写 MIT；主仓库与当前权重/旧镜像仍须按具体 revision 查，旧 AGPL 镜像与新 MIT 条目不能混为同一文件。本材料不把仓库顶层 LICENSE 当成整个供应链的商业许可证明。
+**数据与版本。** OpenFold3-preview 公开了约 13M 条 MGnify 长单体蒸馏样本，当前默认 OpenBind-0 的训练截止和架构已有变化。Protenix-v1 报告中的约 13M 单体与 14k 无序蒸馏样本，仍需逐项对应下载清单和采样权重。Boltz-1 的三份 YAML 引用旧类路径，Boltz-2 虽有 `training_step` 等组件，仍缺完整覆盖结构与亲和力训练的公开流程。
 
-OFold 报告 Table 5 的配方尤其值得对照：两阶段 trunk 均报告 U{1…10}；第一阶段 crop 512、64 个噪声样本、不启用 EDR、冻结 confidence；第二阶段 crop 768、32 个噪声样本、启用 EDR，confidence 使用 detached 的 20-step mini-rollout。报告还涉及 Muon+AdamW、EMA 与跨领域采样。**ERMA 是 ERM-aware 风险/领域重加权，不是 EMA 权重平均。** 公共 `forward` 默认 trunk 轮数取配置 10，未传 MSA indices 时用全部已准备 MSA 行；EDR 深度采样则在该路径可见。论文配方与默认调用必须逐项比对。
+**看损失如何进入反向传播。** OFold 的 CLI 有 `pred / infer / train / eval`。[公共 Runner](https://github.com/valhalla-technology/OFold/blob/b0dec8457f9fe354817ac2a6efc5405640cd7bb6/ofold/runners/runner.py#L192) 固定使用 [`denoising_criterion`](https://github.com/valhalla-technology/OFold/blob/b0dec8457f9fe354817ac2a6efc5405640cd7bb6/ofold/model/training.py) 计算 EDM 坐标损失，默认 `compute_auxiliary_heads=False`。仅打开辅助头前向不会自动加入 distogram 和 confidence 损失。要对应论文，还要接入监督目标、安排阶段切换，并检验各项损失的梯度。
+
+[OFold 报告 Table 5](https://github.com/valhalla-technology/OFold/blob/b0dec8457f9fe354817ac2a6efc5405640cd7bb6/report/OFold-Technical-Report.pdf) 两阶段的 trunk 深度均为 U{1…10}。第一阶段 crop 512、64 个噪声样本、关闭 EDR、冻结 confidence。第二阶段 crop 768、32 个噪声样本、启用 EDR，并用切断梯度的 20 步 mini-rollout 监督 confidence。报告还涉及 Muon + AdamW、跨领域采样、ERMA 领域风险重加权与 EMA 参数指数平均。[训练 `forward`](https://github.com/valhalla-technology/OFold/blob/b0dec8457f9fe354817ac2a6efc5405640cd7bb6/ofold/model/model.py) 默认按配置跑 10 次 trunk，能看到 EDR 深度采样。未传 `msa_indices` 时使用全部已准备的行，每轮抽 MSA 对应 `predict` 路径。
+
+**看微调器真正更新哪些模块。** Mol-1 的示例用 384-token crop 和 48 个训练噪声实例，作者称这套默认配置可在一张配备 95 GiB 显存的 GPU 上运行。本次未测量峰值显存占用。推理时的 5 个输出样本是另一种计数。OpenDDE-v1/v2 微调默认只训练 diffusion。`all` 增加 trunk 和 distogram，confidence 仍冻结，v2 的 `constraint_embedder` 也冻结。这个入口关闭 MSA、RNA MSA 和模板，不能据此推断推理能力。
+
+**许可按对象核对。** 固定版 AF3 代码为 Apache-2.0，官方权重另有非商业条件。OpenFold3 代码和参数为 Apache-2.0，preview 数据为 CC BY 4.0。Protenix-v1 的 Apache-2.0 不覆盖 [v2 专有、保密权重](https://github.com/bytedance/Protenix/blob/85767b811c40ed46e73a9b39519cf6bfca8701ba/README.md#L26)。OpenDDE 代码和 v1 权重为 Apache-2.0，v2 权重及衍生模型适用独立 Community License。OFold 主仓与当前 Medium、High 官方权重卡均标 MIT，历史 AGPL 镜像需另查。Mol-1 代码的 Apache-2.0、Boltz 代码的 MIT 都不能替代对权重或上游数据的逐项核验。
 
 # 4. Technical points：recycle、seed、trunk、diffusion 与运行时
 
@@ -289,7 +300,7 @@ Huginn 是可查源码的对照：它把 no-grad 前缀和带梯度后缀明确�
 
 已检 Fold-CP 指南的重要细节：triangle attention 可由 CP 层流动 K/V/bias，再用 cuEq/TRIFAST 计算本地块并合并 log-sum-exp；distributed triangle multiplication 则采用分布式 BMM 与矩阵乘法，**不是将原单卡 cuEq triangle-multiplication kernel 完全照搬到每个 shard**。通信包括布局变换、gather/reduce 类操作或 ring 流动，具体由算子与 placement 决定。
 
-2026 年 12 月研究笔记记录 processor 采用 replica 并行、single-forward CP 仍在计划中；当前未找到可归档复核的原始支持表缓存，最新支持表也未成功刷新。因此这条状态仅保留为待复核笔记，不作为当前官方支持矩阵的证据。不能将该状态与 Fold-CP 项目的 CP 能力合并为“BioIR 已默认内置 Fold-CP”。本工作区将实际集成与架构上可组合的部分分别标注。[BioIR](https://github.com/NVIDIA-BioNeMo/BioNeMo-Inference-Runtime/blob/4d2c20e46befac7ac7283dfeedbb68564a3a5335/README.md) · [Fold-CP 论文](https://arxiv.org/abs/2603.14806) · [cuEquivariance](https://github.com/NVIDIA/cuEquivariance)
+[BioIR 固定提交的支持表](https://github.com/NVIDIA-BioNeMo/BioNeMo-Inference-Runtime/blob/4d2c20e46befac7ac7283dfeedbb68564a3a5335/docs/ref/support-matrix.md#L31-L113)列出 `openfold3`、`protenix-v2`、`opendde`（OpenDDE v2.0.0）和 Boltz-1/2 的折叠工作流。`boltz-2-affinity` 走单独的实验性评分工作流。此版 `build_workflow` 多卡执行仅支持独立副本。把一次前向分到多卡的上下文并行仍在规划中。独立的 Fold-CP 项目已在 Boltz-2 上实现上下文并行，不能据此推断 BioIR 已内置 Fold-CP。以上结论对应仓库提交 `4d2c20e`，安装的 0.3.0 发行包可能不同。[BioIR](https://github.com/NVIDIA-BioNeMo/BioNeMo-Inference-Runtime/blob/4d2c20e46befac7ac7283dfeedbb68564a3a5335/README.md) · [Fold-CP 论文](https://arxiv.org/abs/2603.14806) · [cuEquivariance](https://github.com/NVIDIA/cuEquivariance)
 
 ## 4.6 内存、通信与计算预算怎样一起算
 

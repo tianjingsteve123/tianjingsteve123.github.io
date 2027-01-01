@@ -1,0 +1,276 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="theme-color" content="#123f36"><link rel="icon" href="/favicon.svg"><title>OpenFold3 training and prediction call paths · Tianjing</title><meta name="description" content="Trace the batch, recycling, supervised denoising, gradients and output."><link rel="canonical" href="https://tianjingsteve123.github.io/digital-biology/workspace/cofold/model-walkthrough-en/"><link rel="stylesheet" href="../reading.css"><link rel="stylesheet" href="../vendor/katex-0.16.11/katex.min.css"></head><body><a class="skip" href="#main">Skip to content</a>
+<header><a class="brand" href="/digital-biology/workspace/">TIANJING<span>MOLECULAR SYSTEMS</span></a><nav><a href="../">Workbench</a><a href="../learn-en/">Courses</a><a href="../server-guide-en/">Server</a><a href="../openfold3-guide-en/">OF3 lab</a><a href="../evaluation-en/">Evaluation</a><a href="../runtime-en/">Loops & runtime</a><a class="language-switch" lang="zh-CN" href="../model-walkthrough/">中文</a></nav></header>
+<div class="reading-layout"><aside class="toc"><details open><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#openfold3-from-source-tracing-gradients-and-outputs-through-one-training-batch-and-one-prediction">OpenFold3 training and prediction call paths</a><ul>
+<li><a href="#three-separate-counts-in-one-diagram">Three separate counts in one diagram</a></li>
+<li><a href="#how-one-training-batch-produces-gradients">How one training batch produces gradients</a><ul>
+<li><a href="#1-identify-who-runs-the-backward-pass">1. Identify who runs the backward pass</a></li>
+<li><a href="#2-encode-the-initial-input-once">2. Encode the initial input once</a></li>
+<li><a href="#3-trace-all-three-trunk-passes">3. Trace all three trunk passes</a></li>
+<li><a href="#4-why-a-gradient-on-the-last-pass-changes-the-first-pass">4. Why a gradient on the last pass changes the first pass</a></li>
+<li><a href="#5-locate-the-source-of-the-diffusion-gradient">5. Locate the source of the diffusion gradient</a></li>
+<li><a href="#6-determine-when-the-optimizer-updates-the-model">6. Determine when the optimizer updates the model</a></li>
+</ul>
+</li>
+<li><a href="#one-prediction-from-seed-to-output-files">One prediction from seed to output files</a><ul>
+<li><a href="#1-which-random-draws-can-change">1. Which random draws can change?</a></li>
+<li><a href="#2-how-much-does-the-msa-change-between-passes">2. How much does the MSA change between passes?</a></li>
+<li><a href="#3-follow-five-initial-coordinate-sets-to-five-structures">3. Follow five initial coordinate sets to five structures</a></li>
+<li><a href="#4-count-the-work-then-inspect-the-scores">4. Count the work, then inspect the scores</a></li>
+</ul>
+</li>
+<li><a href="#source-verification-checklist">Source verification checklist</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details></aside><main id="main"><p class="eyebrow">OPENFOLD3 · MODEL EXECUTION · Reviewed 2027-01-01</p><h1 id="openfold3-from-source-tracing-gradients-and-outputs-through-one-training-batch-and-one-prediction">OpenFold3 training and prediction call paths</h1><p class="reading-note">This lesson distinguishes source-code behavior, available repository tests and checks actually run. The review did not execute a GPU folding model.</p>
+<p>Line numbers refer to <a href="https://github.com/aqlaboratory/openfold-3/tree/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3" rel="noreferrer" target="_blank">OpenFold3 914f5877</a>. Paths start at <code>openfold3/</code>. The short names <code>model.py</code>, <code>runner.py</code>, and <code>config/model_config.py</code> all refer to files under <code>projects/of3_all_atom/</code>. The denoiser lives in <code>core/model/structure/diffusion_module.py</code>. This walkthrough traces the code at that commit. No GPU training or inference was run.</p>
+<h2 id="three-separate-counts-in-one-diagram">Three separate counts in one diagram</h2>
+<pre><code class="language-text">One query × one model seed
+    │
+    ├─ Encode the input once ───────────────────────────────────┐
+    │                                                          │
+    └─ Trunk pass 1 → trunk pass 2 → … → trunk pass r+1 ←──────┘
+          └─ Only the values of s and z carry over ─┘     Each pass also
+                                                │         reads the initial
+                                                │         embeddings.
+                           ┌────────────────────┴──────────────────┐
+                           │                                       │
+             Sample S coordinate trajectories            Distogram head reads z
+                across T intervals each                            │
+                           │                                       │
+          Confidence head reads predicted coordinates        Distogram loss
+                           │
+        Resolve equivalent chain assignments if labels exist
+                           │
+         In regular training, add noise to K separate copies
+                           │
+           One parallel supervised denoising pass → diffusion loss
+</code></pre>
+<p>Each trunk pass updates representations with the same parameters. At each sampling step, the same denoiser estimates clean coordinates from the current coordinates, then the sampler advances to the next noise level. Supervised denoising processes multiple noise levels in one pass. The arrows show data dependencies. The loss table below traces the backward paths.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Count</th>
+<th>Base configuration at this commit</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Additional recycles r</td>
+<td>Training draws uniformly from 0, 1, 2, 3. Evaluation uses 3. Total trunk passes equal r+1</td>
+<td><code>config/model_config.py</code> L172–188, <code>model.py</code> L652–663</td>
+</tr>
+<tr>
+<td>Short training trajectory</td>
+<td>S=1, T=20</td>
+<td><code>model.py</code> L363–373</td>
+</tr>
+<tr>
+<td>Parallel noisy copies in training</td>
+<td>K=48</td>
+<td><code>model.py</code> L470–495</td>
+</tr>
+<tr>
+<td>Full evaluation or prediction</td>
+<td>S=5, T=200 per seed</td>
+<td><code>config/model_config.py</code> L180–188</td>
+</tr>
+<tr>
+<td>Layer counts</td>
+<td>Each trunk pass has 4 MSA layers and 48 PairFormer layers. Each denoiser call has 24 token Transformer layers</td>
+<td><code>config/model_config.py</code> L277, 301, 366</td>
+</tr>
+</tbody>
+</table></div>
+<p>These values come from the base configuration. Presets, weight versions, and user overrides can change the actual run. Record the merged runtime configuration, taking particular care to distinguish additional recycles from total passes. A default of 10 recycles in another implementation does not automatically apply here.</p>
+<h2 id="how-one-training-batch-produces-gradients">How one training batch produces gradients</h2>
+<p>Assume one structure per GPU. Let N be the token count, A the number of atoms in the flattened representation, and M the number of MSA rows read on this pass. Suppose the batch draws r=2, the outer context allows gradients, and all modules are being trained.</p>
+<h3 id="1-identify-who-runs-the-backward-pass">1. Identify who runs the backward pass</h3>
+<p>In <code>runner.py</code> L89–101 and 561–565, the choice of training path depends on per-example gradient clipping. The base configuration enables it in <code>config/model_config.py</code> L155–163. The manual path at L388–449 checks for a batch size of one per GPU and requires DDP for multiple processes. For each microbatch, it clears parameter gradients, then runs the forward pass, computes the loss, and calls <code>manual_backward(loss)</code> inside <code>no_sync()</code>. This lets local clipping operate on the gradients of one structure. With per-example clipping disabled, L526–565 return the loss, and Lightning handles backpropagation and updates.</p>
+<h3 id="2-encode-the-initial-input-once">2. Encode the initial input once</h3>
+<p><code>model.py</code> L208–224 calls <code>InputEmbedderAllAtom</code>. In <code>core/model/feature_embedders/input_embedders.py</code> L131–176, the model concatenates the atom encoding, residue type, MSA profile, and mean deletion feature along the channel axis to form <code>s_input[B,N,Cin]</code>. A linear projection produces the initial single representation. For the pair representation, the model projects positions i and j separately, then adds relative position and inter-token bond features.</p>
+<pre><code class="language-text">s_init[i] = Ws · s_input[i]
+z_init[i,j] = Wi · s_input[i] + Wj · s_input[j] + relpos[i,j] + bond[i,j]
+pair_mask[i,j] = token_mask[i] × token_mask[j]
+</code></pre>
+<p>The recycled state starts at zero. The initial embeddings retain a direct path to the final pass. Detaching these initial tensors outside the loop would change the training signal.</p>
+<h3 id="3-trace-all-three-trunk-passes">3. Trace all three trunk passes</h3>
+<p>In <code>model.py</code> L224–325, the model recycles z, adds template information, generates the current MSA representation, updates z, recycles s, and runs PairFormer. Here is a compact description of pass j.</p>
+<pre><code class="language-text">z_in = z_init + Wrz · LN(z_prev)
+z_msa = MSAStack(m_j, z_in + Template(z_in))
+s_in = s_init + Wrs · LN(s_prev)
+(s_j, z_j) = PairFormer(s_in, z_msa)
+</code></pre>
+<p>The model regenerates <code>m_j[B,M,N,Cm]</code> on every pass. The MSA stack ultimately returns only <code>z[B,N,N,Cz]</code>. See <code>core/model/latent/msa_module.py</code> L180–191, 258–280, and 399–406. Each PairFormer block updates z first. Attention on s reads the new z as a bias, then the transition layer updates s. See <code>core/model/latent/pairformer.py</code> L177–214.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Pass in this batch</th>
+<th>Incoming recycled state</th>
+<th>Backward graph retained?</th>
+<th>Passed onward</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pass 1</td>
+<td>Zeros</td>
+<td>No</td>
+<td>Values of s₁ and z₁</td>
+</tr>
+<tr>
+<td>Pass 2</td>
+<td>s₁ and z₁</td>
+<td>No</td>
+<td>Values of s₂ and z₂</td>
+</tr>
+<tr>
+<td>Pass 3</td>
+<td>s₂ and z₂</td>
+<td>Yes</td>
+<td>s₃ and z₃ with gradient paths</td>
+</tr>
+</tbody>
+</table></div>
+<p>The exact condition is <code>is_grad_enabled &amp;&amp; is_final_iter &amp;&amp; !train_confidence_only</code>. Calling <code>eval()</code> alone leaves gradient tracking unchanged. Recomputation within the stack is a separate decision. In <code>pairformer.py</code> L459–468, disabling gradients also disables activation checkpointing. Recomputation can save some activation memory on the final pass. It cannot restore the truncated history.</p>
+<h3 id="4-why-a-gradient-on-the-last-pass-changes-the-first-pass">4. Why a gradient on the last pass changes the first pass</h3>
+<p>Write e for the shared input embedding, h=(s,z) for the recycled state, and ξ for the random input on a given pass. The shared update is hⱼ=Fθ(e,hⱼ₋₁,ξⱼ). On pass three, the computation is effectively Fθ(e,stopgrad(h₂),ξ₃). The current loss still has a local derivative with respect to the shared parameters. Once the optimizer updates θ, the first pass of the next batch also uses the new Fθ. When r=0, the first pass starts from zero and receives direct supervision as the final pass. When r&gt;0, the same function learns to process its own intermediate states.</p>
+<p>A small calculation shows what truncation costs. Take h₀=0, hⱼ=θhⱼ₋₁+1, θ=0.5, and loss (h₃−2)²/2. The three outputs are 1, 1.5, and 1.75. With truncation, ∂h₃/∂θ=h₂=1.5, giving a gradient of −0.375. Full unrolling gives h₃=θ²+θ+1, whose derivative is 2θ+1=2, giving a gradient of −0.5. Both push θ upward in this example. Their directions can disagree in general.</p>
+<p>Looped Transformers also reuse the same parameters across repeated calls. To compare training schemes, ask three separate questions. Which steps have losses? How many steps does the backward pass traverse? What external inputs does each step receive? A Looped Transformer with a loss only at the end can still backpropagate through every preceding step. Some implementations backpropagate through only the last k steps or supervise multiple depths. This trunk uses k=1 and retains a direct path to the initial embeddings. Extra inference passes may improve results, reach a plateau, or make results worse. The code provides no convergence guarantee.</p>
+<h3 id="5-locate-the-source-of-the-diffusion-gradient">5. Locate the source of the diffusion gradient</h3>
+<p><code>model.py</code> L670–723 adds a singleton sample axis to trunk and batch tensors. During training, the model first runs a short trajectory inside <code>no_grad()</code> at L384–411, yielding <code>atom_positions_predicted[B,1,A,3]</code>. When ground truth is available, L694–709 use the predicted structure to resolve permutations of equivalent chains and update both ground truth and masks. The loss function therefore needs the updated batch returned by the model.</p>
+<p>Next, L470–513 copy the aligned ground truth K times, center it using the resolved-atom mask, and apply random augmentation. Each copy gets a draw n and independent coordinate noise ε, with t=σdata·exp(−1.2+1.5n) and x̃=x+tε. One differentiable denoising pass produces <code>atom_positions_diffusion[B,K,A,3]</code>. All 48 noisy copies contribute supervision in parallel, with no sequence of 48 dependent updates.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Loss path</th>
+<th>Parameters it can update</th>
+<th>Gradient boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Distogram</td>
+<td>Distogram head, plus the trunk and input embeddings reachable through the final z</td>
+<td><code>core/model/heads/head_modules.py</code> L169–171 compute this before detaching</td>
+</tr>
+<tr>
+<td>Confidence</td>
+<td>Embeddings, PairFormer, and prediction heads in the confidence branch</td>
+<td>L173–177 in the same file detach and clone the input, trunk s/z, and predicted coordinates</td>
+</tr>
+<tr>
+<td>Supervised diffusion</td>
+<td>Single-step denoiser, final trunk pass, and input embeddings connected through active conditioning paths</td>
+<td><code>model.py</code> L491–506 call the differentiable module directly. The short sampling trajectory remains outside the backward graph</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>core/loss/loss_module.py</code> L40–88 sums the individually weighted terms and returns a scalar for backpropagation plus a breakdown for logging. In confidence-only training, <code>runner.py</code> L113–139 also freezes parameters outside the selected set. Even the final trunk pass builds no gradient graph, and the model skips supervised denoising.</p>
+<h3 id="6-determine-when-the-optimizer-updates-the-model">6. Determine when the optimizer updates the model</h3>
+<p><code>runner.py</code> L449–468 writes gradients to a separate accumulator after clipping each example. Structures without valid confidence supervision do not count toward the participation totals of the corresponding parameters. At the accumulation boundary or the last batch of the epoch, the runner synchronizes across processes, averages by the participation count of each parameter, steps Adam and the learning-rate scheduler, and clears the accumulator. See <code>core/utils/grad_manager.py</code> L183–315 and <code>runner.py</code> L861–895. The exponential moving average (EMA) advances at the update boundary in L770–795. During validation, L595–608 temporarily load the EMA weights if available, and L836–850 restore the original weights.</p>
+<h2 id="one-prediction-from-seed-to-output-files">One prediction from seed to output files</h2>
+<h3 id="1-which-random-draws-can-change">1. Which random draws can change?</h3>
+<p><code>run_openfold.py</code> L157–178 and 291–297 write the number of model seeds and the number of diffusion samples per run to separate settings. In <code>entry_points/validator.py</code> L353–399, the default seed list is <code>[42]</code>. If the caller explicitly specifies a seed count, the CLI initializes the Python random stream with 42 and draws integers from it. Explicitly requesting one seed can therefore produce a value other than 42. If data_seed is omitted, it takes the first model seed, as shown in L653–665.</p>
+<p><code>core/data/framework/single_datasets/inference.py</code> L376–396 constructs local Python and Torch generators using the seed for each entry. In <code>runner.py</code> L933–960, the runner skips invalid or duplicate entries and then uses <code>seed[0]</code> to reset the model's global random streams. This path assumes a batch size of one. Training draws the recycle count from a separate NumPy generator created at model construction in <code>model.py</code> L77. Prediction reads the count directly from the configuration.</p>
+<h3 id="2-how-much-does-the-msa-change-between-passes">2. How much does the MSA change between passes?</h3>
+<p>The base settings in <code>config/model_config.py</code> L257–267 sample from all MSA rows, with both lower and upper target depths set to 1024. The embedder runs on every pass. See the filtering logic in <code>core/model/feature_embedders/input_embedders.py</code> L390–421 and 513–578.</p>
+<ul>
+<li>If valid rows exceed the target, the model shuffles and takes a subset. If the counts match, the set stays the same while the order can change.</li>
+<li>If valid rows fall short, the model keeps them all and fills remaining positions from existing invalid rows as available. Padding rows retain zero masks, so the extra rows can add no evolutionary information.</li>
+<li>An alternative main-only path preserves paired rows and independently shuffles the main MSA for each chain, as shown in L265–353. With both options disabled, the embedder skips both sampling methods.</li>
+</ul>
+<p>Even with a fixed integer seed, changing r can alter the initial coordinate noise because MSA sampling may consume a different number of random draws. To attribute a change to recycling itself, record the valid rows selected on each pass and the random state when sampling starts. Fixing the integer alone cannot isolate these two effects.</p>
+<h3 id="3-follow-five-initial-coordinate-sets-to-five-structures">3. Follow five initial coordinate sets to five structures</h3>
+<p><code>diffusion_module.py</code> L65–102 generates T+1 endpoints. For u=i/T, cᵢ=σdata·[(1−u)s_max^(1/p)+u s_min^(1/p)]^p. L490–536 initialize <code>[B,S,A,3]</code> from c₀·N(0,I) and precompute a fixed pair condition. At each step the model recomputes the single condition that carries the noise level. For the fixed pair information, it needs to store either the conditioned z or the per-layer biases. See L180–200 and 263–285.</p>
+<p>L402–440 apply the following update between successive endpoints. Let d=σdata, D be the current denoiser output, and v the update predicted by the atom decoder.</p>
+<pre><code class="language-text">γ = γ₀  if cᵢ₊₁ &gt; γmin, otherwise 0
+t = (1 + γ)cᵢ
+x̃ = random_rigid_augmentation(x) + noise_scale · √(t² − cᵢ²) · ε
+D = d²x̃/(d²+t²) + dt·v/√(d²+t²)
+x_next = x̃ + step_scale · (cᵢ₊₁−t) · (x̃−D)/t
+</code></pre>
+<p>The network at L287–341 first masks the input atoms, encodes local atoms using x̃/√(d²+t²), and computes v through the token Transformer and atom decoder. Noise conditioning uses Fourier features of 0.25·log(t/d), as shown in <code>core/model/layers/diffusion_conditioning.py</code> L143–154. Here d=16 sets the data scale. A separate parameter γmin controls when the sampler adds extra noise. Its base value is 1.0 in <code>config/model_config.py</code> L39 and 391–402. Neither scalar provides evidence for a token-refiner gate in another model.</p>
+<h3 id="4-count-the-work-then-inspect-the-scores">4. Count the work, then inspect the scores</h3>
+<p>Consider one query with two distinct model seeds, five trajectories per seed, r=3, and T=200. All standard trajectories finish successfully with no extra sampling branch.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Calculation</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Total trunk passes</td>
+<td>2×(3+1)</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Output candidates</td>
+<td>2×5</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Batched denoiser calls inside the sampler</td>
+<td>2×200</td>
+<td>400</td>
+</tr>
+<tr>
+<td>Denoising steps summed over individual trajectories</td>
+<td>2×5×200</td>
+<td>2,000</td>
+</tr>
+</tbody>
+</table></div>
+<p>These counts do not translate directly into seconds. The five trajectories share a trunk output and fixed conditions. Memory, kernels, and chunking affect batched execution. Optional resampling in <code>diffusion_module.py</code> L529–587 adds calls near the end. Chunking partitions a computation without adding recycling depth.</p>
+<p><code>runner.py</code> L901–931 and <code>core/metrics/aggregate_confidence_ranking.py</code> L33–109 extract confidence scores from logits. The output callback in <code>core/runners/writer.py</code> L191–274 and 303–337 writes structures and summary JSON files by query, seed, and sample number starting at 1. Optional full files include pLDDT, PDE, and PAE. On resume, <code>entry_points/experiment_runner.py</code> L762–797 considers a seed complete if structure files exist for all of its samples. Evaluation requires a separate check that the score files are complete.</p>
+<p><strong>Report validation model selection and deployment ranking separately.</strong> For each target, <code>core/metrics/model_selection.py</code> L74–122 selects the candidate with the lowest global predicted distance error as top-1. It also finds the best observed value across candidates for each ground-truth metric, then weights the two results equally. Suppose the three candidates have true lDDT scores of 0.60, 0.80, and 0.70, and confidence selects the first one. Top-1 is 0.60, best-of-3 is 0.80, and the combined metric is 0.70. True lDDT is unavailable at deployment. Model comparisons should specify the candidate budget, ranking rule, failure rate, and runtime cost.</p>
+<h2 id="source-verification-checklist">Source verification checklist</h2>
+<p>These are test entry points in the repository and suggested observations. The tests were not rerun here.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Entry point relative to openfold3/tests</th>
+<th>What it checks</th>
+<th>What to inspect separately</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>test_of3_model.py::TestOF3Model::test_shape_small_fp32</code></td>
+<td>Shapes for a small model during training with a backward pass and evaluation with ground truth</td>
+<td>Gradient flags on each trunk pass. At the PairFormer stack entrance, record False, False, True for the three passes</td>
+</tr>
+<tr>
+<td><code>test_embedders.py::TestMSAModuleEmbedder::test_msa_module_embedder_shape_and_sampling</code></td>
+<td>MSA embedding and sampling branches</td>
+<td>Whether selected row identities and masks change</td>
+</tr>
+<tr>
+<td><code>test_diffusion_module.py::TestDiffusionModule::test_cached_matches_uncached</code></td>
+<td>Agreement of cached and direct paths for the same input</td>
+<td>Rebuild caches after changing model weights or masks</td>
+</tr>
+<tr>
+<td><code>test_diffusion_module.py::TestSampleDiffusion::test_prepare_cache_called_once_per_rollout</code></td>
+<td>How often one sampling call constructs the cache</td>
+<td>Count batched denoiser calls and steps summed over trajectories</td>
+</tr>
+<tr>
+<td><code>test_model_runner.py::test_test_mode_uses_ema_weights</code></td>
+<td>Switching to EMA weights for testing and restoring the originals afterward</td>
+<td>Which checkpoint deployment actually loads</td>
+</tr>
+<tr>
+<td><code>test_model_runner.py::test_oom_exception_handling</code></td>
+<td>Whether another query can proceed after a simulated out-of-memory error</td>
+<td>Peak GPU memory, elapsed time, and file completeness on real hardware</td>
+</tr>
+</tbody>
+</table></div></main></div><footer><span>Tianjing · Molecular Systems</span><a href="/digital-biology/workspace/">Back to Workspace</a></footer></body></html>

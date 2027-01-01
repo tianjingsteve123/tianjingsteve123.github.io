@@ -1,0 +1,109 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="theme-color" content="#123f36"><link rel="icon" href="/favicon.svg"><title>Seeds, loops and GPU execution · Tianjing</title><meta name="description" content="BioIR · cuEquivariance · Fold-CP"><link rel="canonical" href="https://tianjingsteve123.github.io/digital-biology/workspace/cofold/runtime-en/"><link rel="stylesheet" href="../reading.css"><link rel="stylesheet" href="../vendor/katex-0.16.11/katex.min.css"></head><body><a class="skip" href="#main">Skip to content</a>
+<header><a class="brand" href="/digital-biology/workspace/">TIANJING<span>MOLECULAR SYSTEMS</span></a><nav><a href="../">Workbench</a><a href="../learn-en/">Courses</a><a href="../server-guide-en/">Server</a><a href="../openfold3-guide-en/">OF3 lab</a><a href="../evaluation-en/">Evaluation</a><a href="../runtime-en/">Loops & runtime</a><a class="language-switch" lang="zh-CN" href="../runtime/">中文</a></nav></header>
+<div class="reading-layout"><aside class="toc"><details open><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#from-one-seed-to-multi-gpu-cofolding-with-bioir-cueq-and-fold-cp">Seeds, loops and GPU execution</a><ul>
+<li><a href="#1-which-random-processes-does-a-seed-control">1. Which random processes does a seed control?</a></li>
+<li><a href="#2-compare-the-actual-training-and-inference-entry-points">2. Compare the actual training and inference entry points</a></li>
+<li><a href="#3-which-optimizations-can-change-predictions">3. Which optimizations can change predictions?</a></li>
+<li><a href="#4-where-cuequivariance-and-fold-cp-meet">4. Where cuEquivariance and Fold-CP meet</a></li>
+<li><a href="#5-choose-a-deployment-strategy-for-the-workload">5. Choose a deployment strategy for the workload</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details></aside><main id="main"><p class="eyebrow">BioIR · cuEquivariance · Fold-CP · Reviewed 2027-01-01</p><h1 id="from-one-seed-to-multi-gpu-cofolding-with-bioir-cueq-and-fold-cp">Seeds, loops and GPU execution</h1><p class="reading-note">Evidence and source revisions are linked in each section. GPU models and real cluster jobs were not executed.</p>
+<p>Four GPUs can run 4 seeds concurrently or cooperate to fit one very long complex. The first arrangement increases throughput across independent jobs. The second addresses the capacity needed for one job. To decide which helps, count what repeats inside a prediction.</p>
+<p>This lesson uses source code and documentation at the commits linked below. The examples are calculations. No GPU job was run, speedup measured, or end-to-end integration of all three tools verified. Local source code cannot establish the actual configuration of the hosted AlphaFold Server.</p>
+<h2 id="1-which-random-processes-does-a-seed-control">1. Which random processes does a seed control?</h2>
+<p>A query can contain several model seeds. Each seed drives one trunk run comprising the initial pass and r additional recycles. Pass j reads fixed input X, the previous single and pair states s and z, and this pass's MSA features. After the final pass, the same conditioning supports S diffusion trajectories of T steps each.</p>
+<pre><code class="language-text">Query → obtain or load existing MSAs and templates
+  ├─ Seed A → trunk 1 → … → trunk r+1 → condition A → S trajectories → score each
+  └─ Seed B → trunk 1 → … → trunk r+1 → condition B → S trajectories → score each
+</code></pre>
+<p>Official local AF3 splits a random key on each pass, then shuffles and truncates the MSA. With a shallow pool, only the row order may change. Caching database search results still lets the trunk select rows again. The diffusion sampler obtains a separate random key. Changing the seed can affect features, the trunk, and coordinate noise together. Increase S under a given trunk output to examine the spread of coordinates under that conditioning.</p>
+<p><a href="https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/model.py#L289-L339" rel="noreferrer" target="_blank">AF3 trunk</a> · <a href="https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/network/evoformer.py#L209-L222" rel="noreferrer" target="_blank">MSA sampling</a> · <a href="https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/network/diffusion_head.py#L333-L376" rel="noreferrer" target="_blank">Sampler keys</a></p>
+<p>Assume no early stopping, retries, or extra sampling, one trunk run per seed, and a fresh denoiser evaluation at each step. The table counts work across individual trajectories.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Settings</th>
+<th style="text-align: right;">Total trunk passes</th>
+<th style="text-align: right;">Candidates generated</th>
+<th style="text-align: right;">Sum of trajectory steps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 seed × 20 samples, r=3, T=200</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">4,000</td>
+</tr>
+<tr>
+<td>4 seeds × 5 samples, r=3, T=200</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">4,000</td>
+</tr>
+<tr>
+<td>4 seeds × 5 samples, r=10, T=200</td>
+<td style="text-align: right;">44</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">4,000</td>
+</tr>
+</tbody>
+</table></div>
+<p>If the second row batches the S trajectories, each seed takes 200 batched updates, or 800 in total. Splitting one seed into 5 complete jobs repeats the trunk. Reusing identical initial noise may even duplicate candidates. Record request ID, model version, seed, and original sample index for each candidate. Keep rank in a separate column.</p>
+<h2 id="2-compare-the-actual-training-and-inference-entry-points">2. Compare the actual training and inference entry points</h2>
+<p>Native OpenFold3 draws r uniformly from 0 through 3 in its base training configuration. Full evaluation uses r=3, S=5, T=200. In ordinary full-model training only the final trunk pass retains a backward graph. Earlier passes still supply the state for that pass, and updates to shared parameters affect every pass. The short rollout runs 1 trajectory for 20 steps with gradients disabled. Another 48 noisy copies of ground truth provide parallel single-step supervision. A Looped Transformer with only a final loss can still backpropagate through all passes. Inspect the gradient switches to determine the truncation depth.</p>
+<p><a href="https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/projects/of3_all_atom/config/model_config.py#L172-L188" rel="noreferrer" target="_blank">OF3 base configuration</a> · <a href="https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/projects/of3_all_atom/model.py#L224-L240" rel="noreferrer" target="_blank">Final-pass switch</a> · <a href="https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/projects/of3_all_atom/model.py#L652-L723" rel="noreferrer" target="_blank">Training call order</a></p>
+<p>BioNeMo Inference Runtime (BioIR) adapts models, coordinates inputs and outputs, selects kernels, and replays CUDA graphs. The models remain PyTorch modules. To audit the inference budget, trace factory defaults, engine settings, and per-request overrides in that order to the actual forward arguments.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Entry point at BioIR commit 4d2c20e</th>
+<th style="text-align: right;">Extra recycles r</th>
+<th style="text-align: right;">Samples S</th>
+<th style="text-align: right;">Steps T</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/NVIDIA-BioNeMo/BioNeMo-Inference-Runtime/blob/4d2c20e46befac7ac7283dfeedbb68564a3a5335/bionemo_ir/models/openfold3/factory.py#L45-L56" rel="noreferrer" target="_blank">OpenFold3 factory</a></td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">25</td>
+</tr>
+<tr>
+<td><a href="https://github.com/NVIDIA-BioNeMo/BioNeMo-Inference-Runtime/blob/4d2c20e46befac7ac7283dfeedbb68564a3a5335/bionemo_ir/models/protenix/factory.py#L52-L60" rel="noreferrer" target="_blank">Protenix-v2 factory</a></td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">25</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The documentation and code disagree at the same commit.</strong> The <a href="https://github.com/NVIDIA-BioNeMo/BioNeMo-Inference-Runtime/blob/4d2c20e46befac7ac7283dfeedbb68564a3a5335/docs/ref/architecture.md#L482-L492" rel="noreferrer" target="_blank">architecture guide</a> still states 200 steps, and the <a href="https://github.com/NVIDIA-BioNeMo/BioNeMo-Inference-Runtime/blob/4d2c20e46befac7ac7283dfeedbb68564a3a5335/README.md#L205-L229" rel="noreferrer" target="_blank">0.3.0 benchmark</a> used 200 steps. The table reports what the repository's factories return. An installed wheel may differ. Before comparing models, check <code>recycling_steps</code>, <code>diffusion_samples</code>, and <code>num_sampling_steps</code> explicitly. <a href="https://github.com/NVIDIA-BioNeMo/BioNeMo-Inference-Runtime/blob/4d2c20e46befac7ac7283dfeedbb68564a3a5335/bionemo_ir/experimental/workflows/tasks/folding/adapter.py#L258-L280" rel="noreferrer" target="_blank">Argument merging</a> · <a href="https://github.com/NVIDIA-BioNeMo/BioNeMo-Inference-Runtime/blob/4d2c20e46befac7ac7283dfeedbb68564a3a5335/bionemo_ir/experimental/workflows/tasks/folding/engine.py#L282-L316" rel="noreferrer" target="_blank">Request overrides</a></p>
+<p>A request's <code>random_seed</code> enters featurization. An explicit <code>sampling_seed</code> can override the model-side seed. BioIR's OF3 uses that seed to initialize a generator shared across passes for MSA row selection, then passes the same integer to the diffusion sampler. It caches eligible row indices and selects rows anew on each pass. Changing just this seed can still alter both MSA selection and diffusion. Native OF3 has its own random streams. For a recycling ablation, record the valid rows selected on each pass, initial sampling noise or generator state, sample order, and shapes. A fixed integer alone cannot guarantee bitwise agreement across backends.</p>
+<p><a href="https://github.com/NVIDIA-BioNeMo/BioNeMo-Inference-Runtime/blob/4d2c20e46befac7ac7283dfeedbb68564a3a5335/docs/ref/api.md#L637-L650" rel="noreferrer" target="_blank">Seed semantics</a> · <a href="https://github.com/NVIDIA-BioNeMo/BioNeMo-Inference-Runtime/blob/4d2c20e46befac7ac7283dfeedbb68564a3a5335/bionemo_ir/models/openfold3/modeling.py#L369-L394" rel="noreferrer" target="_blank">Per-pass row selection</a> · <a href="https://github.com/NVIDIA-BioNeMo/BioNeMo-Inference-Runtime/blob/4d2c20e46befac7ac7283dfeedbb68564a3a5335/bionemo_ir/models/openfold3/modeling.py#L563-L620" rel="noreferrer" target="_blank">Sampler arguments</a> · <a href="https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/projects/of3_all_atom/runner.py#L933-L958" rel="noreferrer" target="_blank">Native OF3</a></p>
+<p><strong>Track generated and returned counts separately.</strong> With the <a href="https://github.com/NVIDIA-BioNeMo/BioNeMo-Inference-Runtime/blob/4d2c20e46befac7ac7283dfeedbb68564a3a5335/bionemo_ir/experimental/workflows/tasks/folding/adapter.py#L106-L129" rel="noreferrer" target="_blank">engine default</a> of <code>all_samples=False</code>, the engine reads out only the best candidate. To evaluate best-of-S, read out every sample and check for downstream truncation by <code>keep</code>.</p>
+<h2 id="3-which-optimizations-can-change-predictions">3. Which optimizations can change predictions?</h2>
+<ul>
+<li><strong>Chunking and caching.</strong> <code>chunk_size</code> partitions one operation. Smaller chunks can lower temporary memory use and increase launch count without changing recycle depth. The <a href="https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/core/model/structure/diffusion_module.py#L152-L200" rel="noreferrer" target="_blank">OF3 cache</a> can retain time-independent pair conditions or per-layer biases. Noise conditioning changes every step. Rebuild the cache when weights, masks, or trunk states change.</li>
+<li><strong>Execution replay.</strong> <a href="https://github.com/NVIDIA-BioNeMo/BioNeMo-Inference-Runtime/blob/4d2c20e46befac7ac7283dfeedbb68564a3a5335/docs/ref/architecture.md#L343-L382" rel="noreferrer" target="_blank">CUDA graphs</a> can capture repeated regions to reduce kernel dispatch overhead. New shapes may trigger recapture or eager execution. Record warm-up and steady-state timings separately.</li>
+<li><strong>Sampling algorithm.</strong> The <a href="https://github.com/NVIDIA-BioNeMo/BioNeMo-Inference-Runtime/blob/4d2c20e46befac7ac7283dfeedbb68564a3a5335/bionemo_ir/models/openfold3/config.py#L251-L278" rel="noreferrer" target="_blank">OF3</a> and <a href="https://github.com/NVIDIA-BioNeMo/BioNeMo-Inference-Runtime/blob/4d2c20e46befac7ac7283dfeedbb68564a3a5335/bionemo_ir/models/protenix/config.py#L283-L302" rel="noreferrer" target="_blank">Protenix</a> configurations corresponding to these factories default to Blitz, with evenly spaced log noise levels and an exponential update. Karras uses a power schedule and Euler updates. Equal step counts can still conceal algorithmic differences.</li>
+<li><strong>Prediction reuse.</strong> With these configurations, <code>frame_reuse_period="auto"</code> disables reuse at 25 steps. For 100, 150, 200, or 400 steps, an eligible tail segment with no extra noise injection gets a fresh network evaluation every 4 steps. Intervening steps map the previous prediction into the current rigid frame. The final 2 steps run fresh evaluations. The integration steps remain, while the number of actual network calls may fall. Set the period to 0 for a baseline without reuse, then measure quality changes separately. <a href="https://github.com/NVIDIA-BioNeMo/BioNeMo-Inference-Runtime/blob/4d2c20e46befac7ac7283dfeedbb68564a3a5335/bionemo_ir/_torch/sampling/frame_reuse.py#L123-L161" rel="noreferrer" target="_blank">Reuse restrictions</a> · <a href="https://github.com/NVIDIA-BioNeMo/BioNeMo-Inference-Runtime/blob/4d2c20e46befac7ac7283dfeedbb68564a3a5335/bionemo_ir/_torch/sampling/frame_reuse.py#L52-L59" rel="noreferrer" target="_blank">Tail rules</a></li>
+</ul>
+<h2 id="4-where-cuequivariance-and-fold-cp-meet">4. Where cuEquivariance and Fold-CP meet</h2>
+<p>cuEquivariance (cuEq) provides local GPU operations. Native OF3 exposes separate training and evaluation settings for <code>use_cueq_triangle_kernels</code>. Both are off in its base configuration. Triangle attention checks sequence length, head dimension, and precision before taking that path. BioIR also has a backend that calls cuEq directly. Confirm the actual kernels with profiler traces. A switch alone cannot establish that every layer is accelerated or that the full network is SE(3)-equivariant.</p>
+<p><a href="https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/projects/of3_all_atom/config/model_config.py#L92-L120" rel="noreferrer" target="_blank">OF3 switches</a> · <a href="https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/core/model/primitives/attention.py#L64-L82" rel="noreferrer" target="_blank">Fallback logic</a> · <a href="https://github.com/NVIDIA-BioNeMo/BioNeMo-Inference-Runtime/blob/4d2c20e46befac7ac7283dfeedbb68564a3a5335/bionemo_ir/_torch/attention_backend/triangle_attention/cuequiv.py#L40-L106" rel="noreferrer" target="_blank">BioIR call</a> · <a href="https://github.com/NVIDIA/cuEquivariance/blob/4c5b6babab283a63edee0637a4fae9627a591716/cuequivariance_torch/cuequivariance_torch/primitives/triangle.py#L128-L138" rel="noreferrer" target="_blank">cuEq forward and backward limits</a></p>
+<p>With Fold-CP, multiple processes cooperate on one complex. At N=4096, Cz=128, and BF16, one z tensor occupies <code>4096²×128×2=4 GiB</code>. On a 2×2 mesh, each GPU holds <code>[2048,2048,128]</code>, or 1 GiB. The two off-diagonal tiles preserve cross-partition interactions. The mesh shards s across rows and replicates it across columns. It splits the MSA along both the alignment-row and token axes. Atoms follow their tokens, and windows at partition boundaries need data exchange. This calculation covers only one z tensor. Peak memory also includes weights, temporary tensors, communication buffers, and training state. <a href="https://github.com/NVIDIA-BioNeMo/boltz-cp/blob/dedfdba3f33fd650aeb8f2da1005b44ebd03f95e/plugins/fold-cp/reference/cp_tech_guide.md#L250-L367" rel="noreferrer" target="_blank">2D layout</a></p>
+<p>In 2D triangle attention, Q stays local while K, V, masks, and biases rotate. Each tile can call cuEq and return a local output and normalization statistics. If two local results are 2 and 10 and their softmax denominators are 1 and 3, the global result is <code>(1×2+3×10)/4=8</code>. A simple average would give 6. The implementation combines the results stably using log normalization statistics. Backpropagation accumulates dQ locally and routes dK, dV, and bias gradients back to their owners. The 2D triangle multiplication path uses distributed batched matrix multiplication.</p>
+<p><a href="https://github.com/NVIDIA-BioNeMo/boltz-cp/blob/dedfdba3f33fd650aeb8f2da1005b44ebd03f95e/src/boltz/distributed/model/layers/triangular_attention.py#L725-L752" rel="noreferrer" target="_blank">Local cuEq call</a> · <a href="https://github.com/NVIDIA-BioNeMo/boltz-cp/blob/dedfdba3f33fd650aeb8f2da1005b44ebd03f95e/plugins/fold-cp/reference/cp_tech_guide.md#L787-L796" rel="noreferrer" target="_blank">Cross-GPU combination and backward pass</a> · <a href="https://github.com/NVIDIA-BioNeMo/boltz-cp/blob/dedfdba3f33fd650aeb8f2da1005b44ebd03f95e/plugins/fold-cp/reference/cp_tech_guide.md#L1275-L1277" rel="noreferrer" target="_blank">Triangle multiplication</a></p>
+<h2 id="5-choose-a-deployment-strategy-for-the-workload">5. Choose a deployment strategy for the workload</h2>
+<ol>
+<li><strong>One example fits.</strong> Start with model replicas for independent requests or seeds. Training data parallelism computes on separate batches and synchronizes gradients. Sample parallelism can distribute trajectories under one trunk output, but the design must specify how workers receive that shared conditioning.</li>
+<li><strong>One example exceeds memory.</strong> Locate the bottleneck, then test chunking, cache policies, and a supported CP implementation. Fold-CP is a Boltz-2 proof of concept for training and inference. The 2D prediction guide requires preprocessed input and a square CP size. Its distributed template module remains unimplemented. The repository also contains a 1D layout. With 8 GPUs, one possible arrangement is 2 data-parallel replicas of 4 cooperating GPUs each. Each group handles one context. Training broadcasts recycle and sampling step counts within the group to keep communication sequences consistent. Even earlier passes without gradients still communicate. <a href="https://github.com/NVIDIA-BioNeMo/boltz-cp/blob/dedfdba3f33fd650aeb8f2da1005b44ebd03f95e/docs/boltz2_cp_prediction.md#L66-L149" rel="noreferrer" target="_blank">Prediction limitations</a> · <a href="https://github.com/NVIDIA-BioNeMo/boltz-cp/blob/dedfdba3f33fd650aeb8f2da1005b44ebd03f95e/src/boltz/distributed/data/module/placements_1d.py#L22-L38" rel="noreferrer" target="_blank">1D layout</a> · <a href="https://github.com/NVIDIA-BioNeMo/boltz-cp/blob/dedfdba3f33fd650aeb8f2da1005b44ebd03f95e/src/boltz/distributed/model/models/boltz2.py#L680-L708" rel="noreferrer" target="_blank">Group broadcasts</a></li>
+<li><strong>Check integration boundaries.</strong> The <a href="https://github.com/NVIDIA-BioNeMo/BioNeMo-Inference-Runtime/blob/4d2c20e46befac7ac7283dfeedbb68564a3a5335/docs/ref/support-matrix.md#L31-L113" rel="noreferrer" target="_blank">BioIR support matrix</a> lists folding workflows for OF3, Protenix-v2, OpenDDE v2.0.0, and Boltz-1/2. Boltz-2 affinity has a separate experimental scoring workflow. This version of <code>build_workflow</code> supports independent replicas only. CP within one forward pass is still planned. Both projects can call cuEq, which does not establish a BioIR integration with Fold-CP. Nor does this establish support for official AF3, Mol-1, or OFold-High. Training requires a native trainer or a validated distributed implementation.</li>
+<li><strong>Measure the benefit.</strong> Hold weights, features, seeds, candidate budget, sampling algorithm, and ranking rule fixed. Report cold start, synchronized forward time, end-to-end time, peak memory, and GPU-hours including failures. With reference structures, report DockQ, a precisely defined lDDT variant, and clash rate. BioIR forward benchmarks exclude featurization, transfers, file writes, and scoring, so their speedups cannot be applied directly to the full job.</li>
+</ol></main></div><footer><span>Tianjing · Molecular Systems</span><a href="/digital-biology/workspace/">Back to Workspace</a></footer></body></html>

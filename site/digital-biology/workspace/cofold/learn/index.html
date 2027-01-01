@@ -1,0 +1,60 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="theme-color" content="#123f36"><link rel="icon" href="/favicon.svg"><title>AF3 学习与实验路线 · Tianjing</title><meta name="description" content="Server · OpenFold3 code · multi-model evaluation"><link rel="canonical" href="https://tianjingsteve123.github.io/digital-biology/workspace/cofold/learn/"><link rel="stylesheet" href="../reading.css"><link rel="stylesheet" href="../vendor/katex-0.16.11/katex.min.css"></head><body><a class="skip" href="#main">跳至正文</a>
+<header><a class="brand" href="/digital-biology/workspace/">TIANJING<span>MOLECULAR SYSTEMS</span></a><nav><a href="../">评估工作台</a><a href="../learn/">课程首页</a><a href="../server-guide/">Server 精读</a><a href="../openfold3-guide/">OF3 实验课</a><a href="../evaluation/">评估教程</a><a href="../runtime/">循环与加速</a><a class="language-switch" lang="en" href="../learn-en/">English</a></nav></header>
+<div class="reading-layout"><aside class="toc"><details open><summary>本篇目录</summary><div class="toc">
+<ul>
+<li><a href="#af3">AF3 学习与实验路线</a><ul>
+<li><a href="#01-alphafold-server">01 · 读懂 AlphaFold Server</a></li>
+<li><a href="#02-openfold3">02 · 沿 OpenFold3 源码运行训练与推理</a></li>
+<li><a href="#03">03 · 用多模型评估回答实际问题</a></li>
+<li><a href="#_1">课程交付与验证边界</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details></aside><main id="main"><p class="eyebrow">Server · OpenFold3 code · multi-model evaluation · 核验 2027-01-01</p><h1 id="af3">AF3 学习与实验路线</h1><p class="reading-note">证据与源码版本见各节链接；GPU 与真实集群运行尚未执行。</p>
+<p>从一次可解释的预测开始，沿源码追踪训练和推理，再用逐例实验判断增加一个模型是否值得。课程的三条主线是 <strong>AlphaFold Server、OpenFold3 源码、多模型评估</strong>。中文和英文正文分别提供，页面右上角可以切换。</p>
+<h2 id="01-alphafold-server">01 · 读懂 AlphaFold Server</h2>
+<p>先读 <a href="../server-guide/">Server 逐段伴读</a>，再结合 <a href="../architecture/">AF3 架构逐模块</a> 追踪一条输入如何变成坐标与置信度。架构图上的模块可以点击；每节连接官方 AF3 与 OpenFold3 的固定版本源码。</p>
+<p>本阶段应能解释 protein、DNA/RNA、ligand 和 covalent bond 怎样输入；为什么 token 数不等于原子数；MSA 与 template 提供什么证据；pLDDT、PAE、ipTM 和 ranking score 分别能回答什么。旧 Guide 与新版 FAQ 的差异在原段旁列明。</p>
+<p><strong>完成标准：</strong> 从一个下载结果包说明输入、seed、sample、置信度和坐标文件的对应关系；能指出高置信度仍不能证明结合或药效。</p>
+<h2 id="02-openfold3">02 · 沿 OpenFold3 源码运行训练与推理</h2>
+<p><a href="../openfold3-guide/">训练与数据实验课</a> 从安装、固定 checkpoint、准备数据讲到初训、恢复、微调和预测。<a href="../model-walkthrough/">训练推理调用链</a> 逐层解释 <code>forward</code>、loss、<code>detach</code>、<code>backward</code> 与 checkpoint 的关系。</p>
+<div aria-label="表格可横向滚动" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>研究问题</th>
+<th>进入课程</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>seed、trunk、recycle、sample 和 diffusion step 怎样计数？</td>
+<td><a href="../runtime/">循环与 GPU 执行</a></td>
+</tr>
+<tr>
+<td>最后一轮反传为什么能训练共享更新？与 Looped Transformer 有何不同？</td>
+<td><a href="../architecture/">架构第 12、20–22 节</a>与<a href="../model-walkthrough/">执行调用链</a></td>
+</tr>
+<tr>
+<td>BioIR、cuEq 和 Fold-CP 各在什么层工作？</td>
+<td><a href="../runtime/">运行时与并行</a></td>
+</tr>
+<tr>
+<td>选择哪个训练基座？哪些公开材料仍缺失？</td>
+<td><a href="../training-audit/">12 个模型/版本的四级训练核验</a></td>
+</tr>
+<tr>
+<td>某个函数的输入、返回和控制流在哪里？</td>
+<td><a href="../source/">OF3 源码浏览器</a>与<a href="../af3-source/">官方 AF3 源码浏览器</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>源码浏览器索引两库的 5,176 个函数定义，核心路径有 111 条专门解释。自动索引不等于所有函数都经过逐项人工解读。每个函数明确显示是否有机制注释。</p>
+<p><strong>完成标准：</strong> 保存有效配置、代码 SHA、checkpoint、输入和输出；能说明前几轮为何保留数值却截断梯度，区分独立训练噪声样本、推理采样步骤和候选结构数。</p>
+<h2 id="03">03 · 用多模型评估回答实际问题</h2>
+<p>打开<a href="../">评估工作台</a>，选择共享目标集合上的两个模型；再用<a href="../evaluation/">评估教程</a>核对原子对应、指标与成本。先看同分案例，再看只被某一个模型命中的案例。库中包含蛋白–肽、蛋白–小分子、环肽、DNA 和多个抗体界面实验结构。</p>
+<p>一次可信的比较要固定目标分母、checkpoint、MSA/模板设置、sampling budget、选择策略与失败计数。Oracle union coverage 只说明候选集合的潜在互补性，不能当作真实部署中无需真值的选择器成绩。展示的实验坐标也不等于模型预测坐标。</p>
+<p><strong>完成标准：</strong> 输出逐目标配对 CSV，报告两者都成功、仅 A、仅 B、都失败；在保留分母的前提下说明额外覆盖与额外 GPU 成本。</p>
+<h2 id="_1">课程交付与验证边界</h2>
+<p>本轮完成了源码定位、数学与几何控制、配置静态检查、网页交互和链接验证。课程保留可部署步骤与 Slurm 路径；没有在 GPU 集群执行 AF3-like 训练、推理或实测吞吐。完整预训练复现还需要数据、混合配方、软件环境与评测成绩的独立验收。</p>
+<p><a href="../deep-dive/">AF3 models deep dive 总览</a>保留六部分研究框架。新课程将其中的机制、源码和评估逐项展开。工作台首页的“教程与 Workspace”可以返回本路线。</p></main></div><footer><span>Tianjing · Molecular Systems</span><a href="/digital-biology/workspace/">返回 Workspace</a></footer></body></html>
