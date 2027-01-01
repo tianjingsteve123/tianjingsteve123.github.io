@@ -1,0 +1,173 @@
+{
+  "date": "2027-01-01",
+  "start": "2026-12-31 11:40",
+  "cutoff": "2027-01-01 11:38",
+  "lead": "A five-second video kept all 150 frames after a merge, yet it played for 29.3 seconds. In a separate simulator test, a six-step intervention left seven commands in the recording. Both errors are easy to miss when preparing demonstrations.",
+  "communities": [
+    {
+      "project": "Fine-tuning",
+      "articles": [
+        {
+          "id": "video-time-base",
+          "status": "LeRobot · Open issue and CPU check",
+          "sourceDate": "2027-01-01",
+          "title": "How five seconds of training video became 29.3 seconds",
+          "body": "A local CPU test used LeRobot’s trim and merge functions from commit bba596a with PyAV 15.1.0. The synthetic H.264 clip held 90 frames at 30 fps. Removing the middle second at keyframes left 60 frames. Each timestamp tick now represented 1/90,000 of a second, down from 1/15,360.",
+          "implication": "Appending the edited clip to the original kept all 150 frames. The first frame after the join landed at 17.58 seconds instead of 3. Restoring the original time base before joining gave the expected five seconds. Check the timestamps on both sides of a join before pairing camera frames with actions.",
+          "refs": [
+            [
+              "Report #5966",
+              "https://github.com/huggingface/lerobot/issues/5966"
+            ],
+            [
+              "Trim function",
+              "https://github.com/huggingface/lerobot/blob/bba596a450a12705ae1641bd7e42354af137d54f/src/lerobot/datasets/dataset_tools.py#L645-L740"
+            ],
+            [
+              "Merge function",
+              "https://github.com/huggingface/lerobot/blob/bba596a450a12705ae1641bd7e42354af137d54f/src/lerobot/datasets/video_utils.py#L703-L811"
+            ]
+          ]
+        },
+        {
+          "id": "act-red-cube",
+          "status": "SO-101 · Community weights",
+          "sourceDate": "2027-01-01",
+          "title": "Twice as many ACT demonstrations add 54% more frames",
+          "body": "Two ACT training runs used front and wrist camera footage of an SO-101 placing a red cube in a green box. The new run used 100 demonstrations and the earlier one used 50. Both ran for 100,000 steps with a batch size of eight and seed 1000.",
+          "implication": "The frame count rose from 10,293 to 15,841. At 30 fps, the average demonstration got shorter, from 6.86 to 5.28 seconds. Both datasets list only a training split. Neither model card reports task success. Try both checkpoints on the same fresh cube positions.",
+          "refs": [
+            [
+              "100 demos",
+              "https://huggingface.co/samuelajala01/so101-red-cube-act-100-100k"
+            ],
+            [
+              "50 demos",
+              "https://huggingface.co/samuelajala01/so101-red-cube-act-50-100k"
+            ],
+            [
+              "100-demo metadata",
+              "https://huggingface.co/datasets/samuelajala01/so101-red-cube-pick-100/blob/main/meta/info.json"
+            ],
+            [
+              "50-demo metadata",
+              "https://huggingface.co/datasets/samuelajala01/so101-red-cube-pick-50/blob/main/meta/info.json"
+            ]
+          ]
+        },
+        {
+          "id": "home-dagger",
+          "status": "SO-101 · Simulation",
+          "sourceDate": "2027-01-01",
+          "title": "Why round 30 beat round 37 in SO-101 imitation learning",
+          "body": "The Home Copy project published 37 rounds of DAgger scores. Each checkpoint faced the same 40 randomized starts per task. Ranking by the weaker task first, then by the mean, reproduces the author’s choice. Round 30 won 36 Lift trials and 32 Stack trials. Round 37 won 33 and 31.",
+          "implication": "The simulator recorded sustained gripper contact in all 40 Stack trials at round 30. Only 32 ended with a stable stack clear of the arm. These are development scores. The final test remains sealed, and the author reports no hardware trials.",
+          "refs": [
+            [
+              "All 37 rounds",
+              "https://huggingface.co/StanleyYang/so101-home-dagger-061/blob/646259c127477b5210ee9b1c857876a3fe1a4da3/README.md"
+            ],
+            [
+              "Evaluation counts",
+              "https://huggingface.co/StanleyYang/so101-home-dagger-061/blob/646259c127477b5210ee9b1c857876a3fe1a4da3/evaluation.json"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "Robot RL",
+      "articles": [
+        {
+          "id": "pi05-ppo-timing",
+          "status": "RLinf · Merged",
+          "sourceDate": "2026-12-31",
+          "title": "NVIDIA MPS cut an hour from 55 iterations of π0.5 PPO training",
+          "body": "RLinf added single-node support for NVIDIA’s Multi-Process Service. In the author’s comparison, four 80 GB A800s ran 640 ManiSkill environments with two pipeline stages. Setting the active thread limits to 100% for simulation and 89% for policy rollouts cut the first 55 iterations from 7.05 to 6.01 hours. The largest saving came from rollout collection.",
+          "implication": "A separate RLinf change removed repeated scalar reads during denoising. On an H20 with SDPA off, all 48 paired replay checks matched. Median latency fell 0.11% to 0.31% across six cases, each timing one five-step sampling call. Neither study establishes a training speedup on a laptop GPU with 16 GB of memory.",
+          "refs": [
+            [
+              "PPO measurements",
+              "https://github.com/RLinf/RLinf/pull/1835"
+            ],
+            [
+              "MPS guide",
+              "https://github.com/RLinf/RLinf/blob/9f2706c393333efde2e1bd1412f795c53e2902d6/docs/source-en/rst_source/guides/mps_tuning.rst"
+            ],
+            [
+              "Sampling measurements",
+              "https://github.com/RLinf/RLinf/pull/2197"
+            ],
+            [
+              "Code and tests",
+              "https://github.com/RLinf/RLinf/commit/3abfbf7fcebd2f8441de88fec4190277d7462870"
+            ]
+          ]
+        },
+        {
+          "id": "intervention-release",
+          "status": "LeRobot · Open issue",
+          "sourceDate": "2026-12-31",
+          "title": "The first step after a handoff can repeat the last human command",
+          "body": "A LeRobot user scripted a six-step intervention in the gym-hil Panda cube simulator at 10 Hz. The recording contained seven steps of the same command. On the first step after release, the simulator received the previous command and returned a false intervention flag.",
+          "implication": "The action processor reads the prior step’s flag before the simulator returns the new one. When auditing HIL-SERL recordings, compare the policy output, the command sent and the flag on both sides of the handoff. The report covers simulated recording. The contributor did not test a physical arm or the training loop.",
+          "refs": [
+            [
+              "Report and trace",
+              "https://github.com/huggingface/lerobot/issues/5955"
+            ],
+            [
+              "Step order",
+              "https://github.com/huggingface/lerobot/blob/bba596a450a12705ae1641bd7e42354af137d54f/src/lerobot/rl/gym_manipulator.py#L561-L569"
+            ],
+            [
+              "Action override",
+              "https://github.com/huggingface/lerobot/blob/bba596a450a12705ae1641bd7e42354af137d54f/src/lerobot/processor/hil_processor.py#L514-L539"
+            ]
+          ]
+        },
+        {
+          "id": "libero-camera-pool",
+          "status": "RLinf · Merged",
+          "sourceDate": "2026-12-31",
+          "title": "LIBERO can share one camera worker while physics runs in parallel",
+          "body": "RLinf now lets a pool of standard LIBERO environments send camera work to one subprocess. In the author’s test with 32 LIBERO-Goal environments on an affected H20, the old setup returned 93 black images out of 192. With shared rendering, both runs returned zero. The first reset took 15.67 seconds, down from 128.25.",
+          "implication": "The option stays off by default. On a healthy H20 running LIBERO-Spatial, shared rendering made the timed steps 6.6% slower. Check both camera streams before enabling shared_rendering. Training and evaluation use separate pools.",
+          "refs": [
+            [
+              "Benchmark and limits",
+              "https://github.com/RLinf/RLinf/pull/2154"
+            ],
+            [
+              "Implementation",
+              "https://github.com/RLinf/RLinf/commit/6cd9c1fae9b71e9063e107a6a1ceb54efe918d8c"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "Lab automation",
+      "articles": [
+        {
+          "id": "chemlab-action-score",
+          "status": "ChemLab · Simulation",
+          "sourceDate": "2027-01-01",
+          "title": "What the 97.8% on ChemLab’s robot board measures",
+          "body": "ChemLab added three Claude results for a simulated two-handed Unitree G1-D. The model sees two camera images and a written instruction, then selects one skill. The board reports a weighted 97.8% for Claude Opus 5.6 across 404 attempts covering 311 distinct actions.",
+          "implication": "Each trial tests a single action. A workstation that must complete a sequence needs a separate end-to-end test to measure how often errors carry into the next step.",
+          "refs": [
+            [
+              "Robot leaderboard",
+              "https://mbzuai-nlp.github.io/ChemLab/leaderboard/#robots"
+            ],
+            [
+              "January 1 update",
+              "https://github.com/mbzuai-nlp/ChemLab/commit/072b96ad70e13b7d92d16f33e66006d1fb36ccb6"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
