@@ -1,0 +1,24 @@
+#back-compare{margin-left:auto}
+#structure-detail{margin:18px 0 10px;border-top:1px solid var(--line);padding-top:14px}
+#structures .selection-controls{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto auto}
+#structures .selection-controls button{grid-row:auto}
+#structures .selection-controls label{min-width:0;grid-column:auto}
+#structures .case-nav button{flex:1 0 100px}
+#structures .viewer-panel button{white-space:nowrap}
+#structures .viewer-toolbar strong{overflow-wrap:anywhere;line-height:1.4}
+#structures .viewer-controls,#structures .selection-controls label,#structures .pick-panel,#structures .selection-controls select{font-size:12px}
+#structures .viewer-controls label{display:inline-flex;gap:4px;align-items:center}
+#structures .viewer-panel .chain-legend{padding-bottom:12px}
+#viewer-empty{inset:0;display:flex;align-items:center;justify-content:center;padding:25px;color:#d5e4d6;background:#132c22ee}
+#near-list button[aria-pressed=true]{box-shadow:inset 2px 0 var(--ink)}
+#structure-view[data-unavailable] .viewer-controls,#structure-view[data-unavailable] .view-details,#structure-view[data-unavailable] .viewer-hint,#structure-view[data-unavailable] #reset-view{display:none}
+@media(max-width:1150px){
+ #structures .selection-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #structures .evidence-panel{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:720px){
+ #structures .case-nav button{flex-basis:92px}
+ #structures .library-head{flex-wrap:wrap}
+ #structures .viewer-controls{gap:9px}
+ #structure-view{scroll-margin-top:8px}
+}

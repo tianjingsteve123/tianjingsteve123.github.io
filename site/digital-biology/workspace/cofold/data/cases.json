@@ -1,0 +1,4683 @@
+{
+ "verified": "2027-01-01",
+ "scope": "Experimental PDB coordinates. First model, occupied non-water atom keys, highest occupancy altloc. Neighbors are host ATOM residues with a heavy atom <5 Å from the guest in deposited coordinates. Guest ATOM records on designated chains, except 3PTB (BEN A1 alone) and 1CWA (all C chain records). No symmetry expansion. SHA-256 applies to uncompressed bytes.",
+ "attribution": "https://www.rcsb.org/pages/policies",
+ "cases": [
+  {
+   "id": "1CKA",
+   "label": "线性肽",
+   "title": "SH3 · C3G",
+   "task": "protein_peptide",
+   "host": [
+    "A"
+   ],
+   "guest": [
+    "B"
+   ],
+   "ligand": null,
+   "fit": [
+    "A"
+   ],
+   "chains": "A 为 c-Crk SH3，B 为 C3G 十肽。",
+   "question": "肽偏移后，全局 RMSD 变化多大？",
+   "note": "固定 A 链看 B 链的偏移。B10 缺坐标，A190 和 B9 缺 O，覆盖率以已观测原子为分母。",
+   "atoms": 659,
+   "heavy_atoms": 545,
+   "guest_heavy_atoms": 65,
+   "interface_residue_pairs": 28,
+   "neighbors": [
+    {
+     "host": [
+      "A",
+      "149",
+      "",
+      "GLU",
+      "OE2",
+      "O"
+     ],
+     "guest": [
+      "B",
+      "8",
+      "",
+      "LYS",
+      "NZ",
+      "N"
+     ],
+     "distance": 2.73717
+    },
+    {
+     "host": [
+      "A",
+      "150",
+      "",
+      "ASP",
+      "OD1",
+      "O"
+     ],
+     "guest": [
+      "B",
+      "8",
+      "",
+      "LYS",
+      "NZ",
+      "N"
+     ],
+     "distance": 2.74771
+    },
+    {
+     "host": [
+      "A",
+      "147",
+      "",
+      "ASP",
+      "OD2",
+      "O"
+     ],
+     "guest": [
+      "B",
+      "8",
+      "",
+      "LYS",
+      "NZ",
+      "N"
+     ],
+     "distance": 2.81327
+    },
+    {
+     "host": [
+      "A",
+      "166",
+      "",
+      "GLU",
+      "OE1",
+      "O"
+     ],
+     "guest": [
+      "B",
+      "9",
+      "",
+      "LYS",
+      "N",
+      "N"
+     ],
+     "distance": 2.85835
+    },
+    {
+     "host": [
+      "A",
+      "167",
+      "",
+      "GLU",
+      "OE2",
+      "O"
+     ],
+     "guest": [
+      "B",
+      "9",
+      "",
+      "LYS",
+      "NZ",
+      "N"
+     ],
+     "distance": 2.86904
+    },
+    {
+     "host": [
+      "A",
+      "169",
+      "",
+      "TRP",
+      "NE1",
+      "N"
+     ],
+     "guest": [
+      "B",
+      "6",
+      "",
+      "PRO",
+      "O",
+      "O"
+     ],
+     "distance": 2.91352
+    },
+    {
+     "host": [
+      "A",
+      "186",
+      "",
+      "TYR",
+      "CE1",
+      "C"
+     ],
+     "guest": [
+      "B",
+      "3",
+      "",
+      "PRO",
+      "O",
+      "O"
+     ],
+     "distance": 3.3285
+    },
+    {
+     "host": [
+      "A",
+      "141",
+      "",
+      "PHE",
+      "CD1",
+      "C"
+     ],
+     "guest": [
+      "B",
+      "2",
+      "",
+      "PRO",
+      "CA",
+      "C"
+     ],
+     "distance": 3.52283
+    },
+    {
+     "host": [
+      "A",
+      "185",
+      "",
+      "PRO",
+      "O",
+      "O"
+     ],
+     "guest": [
+      "B",
+      "3",
+      "",
+      "PRO",
+      "CG",
+      "C"
+     ],
+     "distance": 3.56075
+    },
+    {
+     "host": [
+      "A",
+      "168",
+      "",
+      "GLN",
+      "CB",
+      "C"
+     ],
+     "guest": [
+      "B",
+      "6",
+      "",
+      "PRO",
+      "CB",
+      "C"
+     ],
+     "distance": 3.56698
+    },
+    {
+     "host": [
+      "A",
+      "183",
+      "",
+      "PRO",
+      "CB",
+      "C"
+     ],
+     "guest": [
+      "B",
+      "5",
+      "",
+      "LEU",
+      "CD1",
+      "C"
+     ],
+     "distance": 3.73053
+    },
+    {
+     "host": [
+      "A",
+      "143",
+      "",
+      "PHE",
+      "CE1",
+      "C"
+     ],
+     "guest": [
+      "B",
+      "5",
+      "",
+      "LEU",
+      "CD1",
+      "C"
+     ],
+     "distance": 3.82242
+    },
+    {
+     "host": [
+      "A",
+      "142",
+      "",
+      "ASP",
+      "O",
+      "O"
+     ],
+     "guest": [
+      "B",
+      "2",
+      "",
+      "PRO",
+      "CG",
+      "C"
+     ],
+     "distance": 4.2898
+    },
+    {
+     "host": [
+      "A",
+      "181",
+      "",
+      "MET",
+      "CB",
+      "C"
+     ],
+     "guest": [
+      "B",
+      "8",
+      "",
+      "LYS",
+      "NZ",
+      "N"
+     ],
+     "distance": 4.77322
+    },
+    {
+     "host": [
+      "A",
+      "184",
+      "",
+      "VAL",
+      "N",
+      "N"
+     ],
+     "guest": [
+      "B",
+      "6",
+      "",
+      "PRO",
+      "CG",
+      "C"
+     ],
+     "distance": 4.84922
+    }
+   ],
+   "entry": "https://www.rcsb.org/structure/1CKA",
+   "source": "https://files.rcsb.org/download/1CKA.pdb",
+   "sha256": "859cbf7083d3f69c36652fbfc33d02995eb69ac7fdf51e665c2b122276cab2fc",
+   "bytes": 108945,
+   "pdb_title": "STRUCTURAL BASIS FOR THE SPECIFIC INTERACTION OF LYSINE-CONTAINING PROLINE-RICH PEPTIDES WITH THE N-TERMINAL SH3 DOMAIN OF C-CRK",
+   "method": "X-RAY DIFFRACTION",
+   "resolution": 1.5,
+   "doi": "10.1016/S0969-2126(01)00151-4"
+  },
+  {
+   "id": "3PTB",
+   "label": "小分子",
+   "title": "胰蛋白酶 · 苯甲脒",
+   "task": "protein_ligand",
+   "host": [
+    "A"
+   ],
+   "guest": [
+    "A"
+   ],
+   "ligand": [
+    "A",
+    "1",
+    "",
+    "BEN"
+   ],
+   "fit": [],
+   "chains": "蛋白和 BEN A1 同属链 A，钙离子为 A480。",
+   "question": "跨链接触为零，口袋仍有接触吗？",
+   "note": "只看 BEN A1 周围的蛋白残基。整条 A 链包含配体，不能用作纯受体拟合。这里的全局 RMSD 不能当作配体 LRMSD。",
+   "atoms": 1553,
+   "heavy_atoms": 1553,
+   "guest_heavy_atoms": 9,
+   "interface_residue_pairs": 17,
+   "neighbors": [
+    {
+     "host": [
+      "A",
+      "219",
+      "",
+      "GLY",
+      "O",
+      "O"
+     ],
+     "guest": [
+      "A",
+      "1",
+      "",
+      "BEN",
+      "N1",
+      "N"
+     ],
+     "distance": 2.81534
+    },
+    {
+     "host": [
+      "A",
+      "189",
+      "",
+      "ASP",
+      "OD2",
+      "O"
+     ],
+     "guest": [
+      "A",
+      "1",
+      "",
+      "BEN",
+      "N2",
+      "N"
+     ],
+     "distance": 2.87249
+    },
+    {
+     "host": [
+      "A",
+      "190",
+      "",
+      "SER",
+      "OG",
+      "O"
+     ],
+     "guest": [
+      "A",
+      "1",
+      "",
+      "BEN",
+      "N2",
+      "N"
+     ],
+     "distance": 3.04172
+    },
+    {
+     "host": [
+      "A",
+      "226",
+      "",
+      "GLY",
+      "CA",
+      "C"
+     ],
+     "guest": [
+      "A",
+      "1",
+      "",
+      "BEN",
+      "N2",
+      "N"
+     ],
+     "distance": 3.37192
+    },
+    {
+     "host": [
+      "A",
+      "195",
+      "",
+      "SER",
+      "OG",
+      "O"
+     ],
+     "guest": [
+      "A",
+      "1",
+      "",
+      "BEN",
+      "C5",
+      "C"
+     ],
+     "distance": 3.64689
+    },
+    {
+     "host": [
+      "A",
+      "216",
+      "",
+      "GLY",
+      "N",
+      "N"
+     ],
+     "guest": [
+      "A",
+      "1",
+      "",
+      "BEN",
+      "C2",
+      "C"
+     ],
+     "distance": 3.69127
+    },
+    {
+     "host": [
+      "A",
+      "213",
+      "",
+      "VAL",
+      "CG1",
+      "C"
+     ],
+     "guest": [
+      "A",
+      "1",
+      "",
+      "BEN",
+      "C5",
+      "C"
+     ],
+     "distance": 3.69577
+    },
+    {
+     "host": [
+      "A",
+      "220",
+      "",
+      "CYS",
+      "CA",
+      "C"
+     ],
+     "guest": [
+      "A",
+      "1",
+      "",
+      "BEN",
+      "N1",
+      "N"
+     ],
+     "distance": 3.7091
+    },
+    {
+     "host": [
+      "A",
+      "191",
+      "",
+      "CYS",
+      "O",
+      "O"
+     ],
+     "guest": [
+      "A",
+      "1",
+      "",
+      "BEN",
+      "C5",
+      "C"
+     ],
+     "distance": 3.77211
+    },
+    {
+     "host": [
+      "A",
+      "215",
+      "",
+      "TRP",
+      "O",
+      "O"
+     ],
+     "guest": [
+      "A",
+      "1",
+      "",
+      "BEN",
+      "N2",
+      "N"
+     ],
+     "distance": 3.84307
+    },
+    {
+     "host": [
+      "A",
+      "214",
+      "",
+      "SER",
+      "O",
+      "O"
+     ],
+     "guest": [
+      "A",
+      "1",
+      "",
+      "BEN",
+      "C5",
+      "C"
+     ],
+     "distance": 4.0511
+    },
+    {
+     "host": [
+      "A",
+      "192",
+      "",
+      "GLN",
+      "N",
+      "N"
+     ],
+     "guest": [
+      "A",
+      "1",
+      "",
+      "BEN",
+      "C4",
+      "C"
+     ],
+     "distance": 4.11948
+    },
+    {
+     "host": [
+      "A",
+      "228",
+      "",
+      "TYR",
+      "OH",
+      "O"
+     ],
+     "guest": [
+      "A",
+      "1",
+      "",
+      "BEN",
+      "N2",
+      "N"
+     ],
+     "distance": 4.38389
+    },
+    {
+     "host": [
+      "A",
+      "217",
+      "",
+      "SER",
+      "N",
+      "N"
+     ],
+     "guest": [
+      "A",
+      "1",
+      "",
+      "BEN",
+      "N1",
+      "N"
+     ],
+     "distance": 4.62807
+    },
+    {
+     "host": [
+      "A",
+      "227",
+      "",
+      "VAL",
+      "N",
+      "N"
+     ],
+     "guest": [
+      "A",
+      "1",
+      "",
+      "BEN",
+      "N2",
+      "N"
+     ],
+     "distance": 4.6285
+    },
+    {
+     "host": [
+      "A",
+      "221",
+      "A",
+      "ALA",
+      "N",
+      "N"
+     ],
+     "guest": [
+      "A",
+      "1",
+      "",
+      "BEN",
+      "N1",
+      "N"
+     ],
+     "distance": 4.69223
+    },
+    {
+     "host": [
+      "A",
+      "225",
+      "",
+      "PRO",
+      "C",
+      "C"
+     ],
+     "guest": [
+      "A",
+      "1",
+      "",
+      "BEN",
+      "N2",
+      "N"
+     ],
+     "distance": 4.9681
+    }
+   ],
+   "entry": "https://www.rcsb.org/structure/3PTB",
+   "source": "https://files.rcsb.org/download/3PTB.pdb",
+   "sha256": "288f7954d4d013fa8eab3808e1037e2958e2dcd12c9eca65a3f1014404a9f9a2",
+   "bytes": 183384,
+   "pdb_title": "THE GEOMETRY OF THE REACTIVE SITE AND OF THE PEPTIDE GROUPS IN TRYPSIN, TRYPSINOGEN AND ITS COMPLEXES WITH INHIBITORS",
+   "method": "X-RAY DIFFRACTION",
+   "resolution": 1.7,
+   "doi": null
+  },
+  {
+   "id": "1CWA",
+   "label": "环肽",
+   "title": "亲环蛋白 A · 环孢素 A",
+   "task": "cyclic_peptide",
+   "host": [
+    "A"
+   ],
+   "guest": [
+    "C"
+   ],
+   "ligand": null,
+   "fit": [
+    "A"
+   ],
+   "chains": "A 为亲环蛋白，C 为 11 残基环孢素。",
+   "question": "环的构象和位置能分开看吗？",
+   "note": "C 链同时含 ATOM 和 HETATM。比较 C 链独立拟合与固定 A 后的偏移，闭环键见 C11–N1 的 LINK 记录。",
+   "atoms": 1351,
+   "heavy_atoms": 1351,
+   "guest_heavy_atoms": 85,
+   "interface_residue_pairs": 39,
+   "neighbors": [
+    {
+     "host": [
+      "A",
+      "55",
+      "",
+      "ARG",
+      "NH1",
+      "N"
+     ],
+     "guest": [
+      "C",
+      "3",
+      "",
+      "MLE",
+      "O",
+      "O"
+     ],
+     "distance": 2.77477
+    },
+    {
+     "host": [
+      "A",
+      "121",
+      "",
+      "TRP",
+      "NE1",
+      "N"
+     ],
+     "guest": [
+      "C",
+      "2",
+      "",
+      "MLE",
+      "O",
+      "O"
+     ],
+     "distance": 2.89703
+    },
+    {
+     "host": [
+      "A",
+      "102",
+      "",
+      "ASN",
+      "O",
+      "O"
+     ],
+     "guest": [
+      "C",
+      "6",
+      "",
+      "ABA",
+      "N",
+      "N"
+     ],
+     "distance": 2.9221
+    },
+    {
+     "host": [
+      "A",
+      "63",
+      "",
+      "GLN",
+      "NE2",
+      "N"
+     ],
+     "guest": [
+      "C",
+      "5",
+      "",
+      "BMT",
+      "O",
+      "O"
+     ],
+     "distance": 3.14608
+    },
+    {
+     "host": [
+      "A",
+      "72",
+      "",
+      "GLY",
+      "O",
+      "O"
+     ],
+     "guest": [
+      "C",
+      "6",
+      "",
+      "ABA",
+      "C",
+      "C"
+     ],
+     "distance": 3.15544
+    },
+    {
+     "host": [
+      "A",
+      "126",
+      "",
+      "HIS",
+      "CE1",
+      "C"
+     ],
+     "guest": [
+      "C",
+      "4",
+      "",
+      "MVA",
+      "O",
+      "O"
+     ],
+     "distance": 3.17294
+    },
+    {
+     "host": [
+      "A",
+      "60",
+      "",
+      "PHE",
+      "CZ",
+      "C"
+     ],
+     "guest": [
+      "C",
+      "2",
+      "",
+      "MLE",
+      "O",
+      "O"
+     ],
+     "distance": 3.18802
+    },
+    {
+     "host": [
+      "A",
+      "113",
+      "",
+      "PHE",
+      "CD1",
+      "C"
+     ],
+     "guest": [
+      "C",
+      "4",
+      "",
+      "MVA",
+      "CG1",
+      "C"
+     ],
+     "distance": 3.48753
+    },
+    {
+     "host": [
+      "A",
+      "122",
+      "",
+      "LEU",
+      "CD2",
+      "C"
+     ],
+     "guest": [
+      "C",
+      "4",
+      "",
+      "MVA",
+      "CN",
+      "C"
+     ],
+     "distance": 3.62798
+    },
+    {
+     "host": [
+      "A",
+      "111",
+      "",
+      "GLN",
+      "NE2",
+      "N"
+     ],
+     "guest": [
+      "C",
+      "6",
+      "",
+      "ABA",
+      "CB",
+      "C"
+     ],
+     "distance": 3.63897
+    },
+    {
+     "host": [
+      "A",
+      "103",
+      "",
+      "ALA",
+      "O",
+      "O"
+     ],
+     "guest": [
+      "C",
+      "5",
+      "",
+      "BMT",
+      "CH",
+      "C"
+     ],
+     "distance": 3.64169
+    },
+    {
+     "host": [
+      "A",
+      "101",
+      "",
+      "ALA",
+      "CB",
+      "C"
+     ],
+     "guest": [
+      "C",
+      "4",
+      "",
+      "MVA",
+      "O",
+      "O"
+     ],
+     "distance": 3.65737
+    },
+    {
+     "host": [
+      "A",
+      "61",
+      "",
+      "MET",
+      "CG",
+      "C"
+     ],
+     "guest": [
+      "C",
+      "4",
+      "",
+      "MVA",
+      "CG2",
+      "C"
+     ],
+     "distance": 3.88994
+    },
+    {
+     "host": [
+      "A",
+      "73",
+      "",
+      "THR",
+      "CG2",
+      "C"
+     ],
+     "guest": [
+      "C",
+      "7",
+      "",
+      "SAR",
+      "CA",
+      "C"
+     ],
+     "distance": 4.02758
+    },
+    {
+     "host": [
+      "A",
+      "57",
+      "",
+      "ILE",
+      "CG2",
+      "C"
+     ],
+     "guest": [
+      "C",
+      "2",
+      "",
+      "MLE",
+      "CD2",
+      "C"
+     ],
+     "distance": 4.50732
+    },
+    {
+     "host": [
+      "A",
+      "125",
+      "",
+      "LYS",
+      "NZ",
+      "N"
+     ],
+     "guest": [
+      "C",
+      "3",
+      "",
+      "MLE",
+      "CD2",
+      "C"
+     ],
+     "distance": 4.86294
+    },
+    {
+     "host": [
+      "A",
+      "104",
+      "",
+      "GLY",
+      "N",
+      "N"
+     ],
+     "guest": [
+      "C",
+      "5",
+      "",
+      "BMT",
+      "CE",
+      "C"
+     ],
+     "distance": 4.97144
+    }
+   ],
+   "entry": "https://www.rcsb.org/structure/1CWA",
+   "source": "https://files.rcsb.org/download/1CWA.pdb.gz",
+   "sha256": "0eb5419f1251f4a0a78e56d0bcfa58b78d3db0fcb1196b22252244d8b847fe66",
+   "bytes": 171234,
+   "pdb_title": "X-RAY STRUCTURE OF A MONOMERIC CYCLOPHILIN A-CYCLOSPORIN A CRYSTAL COMPLEX AT 2.1 ANGSTROMS RESOLUTION",
+   "method": "X-RAY DIFFRACTION",
+   "resolution": 2.1,
+   "doi": "10.1006/JMBI.1993.1664"
+  },
+  {
+   "id": "1LMB",
+   "label": "蛋白 · DNA",
+   "title": "λ 阻遏蛋白 · DNA",
+   "task": "general",
+   "host": [
+    "1",
+    "2"
+   ],
+   "guest": [
+    "3",
+    "4"
+   ],
+   "ligand": null,
+   "fit": [
+    "1",
+    "2"
+   ],
+   "chains": "1、2 是 DNA 链，3、4 是蛋白链。",
+   "question": "两条蛋白链怎样贴合 DNA？",
+   "note": "用重原子拟合 1、2 链。只选 Cα 会丢掉 DNA。跨链总数还包含 DNA 双链内和蛋白间的接触。",
+   "atoms": 2194,
+   "heavy_atoms": 2194,
+   "guest_heavy_atoms": 1380,
+   "interface_residue_pairs": 95,
+   "neighbors": [
+    {
+     "host": [
+      "1",
+      "11",
+      "",
+      "DG",
+      "O6",
+      "O"
+     ],
+     "guest": [
+      "4",
+      "3",
+      "",
+      "LYS",
+      "NZ",
+      "N"
+     ],
+     "distance": 2.57411
+    },
+    {
+     "host": [
+      "2",
+      "36",
+      "",
+      "DG",
+      "O6",
+      "O"
+     ],
+     "guest": [
+      "3",
+      "45",
+      "",
+      "SER",
+      "OG",
+      "O"
+     ],
+     "distance": 2.5959
+    },
+    {
+     "host": [
+      "2",
+      "24",
+      "",
+      "DA",
+      "OP1",
+      "O"
+     ],
+     "guest": [
+      "4",
+      "19",
+      "",
+      "LYS",
+      "NZ",
+      "N"
+     ],
+     "distance": 2.64
+    },
+    {
+     "host": [
+      "2",
+      "23",
+      "",
+      "DT",
+      "OP1",
+      "O"
+     ],
+     "guest": [
+      "4",
+      "22",
+      "",
+      "TYR",
+      "OH",
+      "O"
+     ],
+     "distance": 2.67534
+    },
+    {
+     "host": [
+      "1",
+      "3",
+      "",
+      "DT",
+      "OP1",
+      "O"
+     ],
+     "guest": [
+      "3",
+      "22",
+      "",
+      "TYR",
+      "OH",
+      "O"
+     ],
+     "distance": 2.68778
+    },
+    {
+     "host": [
+      "1",
+      "13",
+      "",
+      "DG",
+      "O6",
+      "O"
+     ],
+     "guest": [
+      "4",
+      "4",
+      "",
+      "LYS",
+      "NZ",
+      "N"
+     ],
+     "distance": 2.79871
+    },
+    {
+     "host": [
+      "2",
+      "33",
+      "",
+      "DA",
+      "OP2",
+      "O"
+     ],
+     "guest": [
+      "3",
+      "56",
+      "",
+      "ALA",
+      "N",
+      "N"
+     ],
+     "distance": 2.80344
+    },
+    {
+     "host": [
+      "1",
+      "4",
+      "",
+      "DA",
+      "OP2",
+      "O"
+     ],
+     "guest": [
+      "3",
+      "52",
+      "",
+      "ASN",
+      "ND2",
+      "N"
+     ],
+     "distance": 2.88232
+    },
+    {
+     "host": [
+      "1",
+      "16",
+      "",
+      "DG",
+      "O6",
+      "O"
+     ],
+     "guest": [
+      "4",
+      "45",
+      "",
+      "SER",
+      "OG",
+      "O"
+     ],
+     "distance": 2.88273
+    },
+    {
+     "host": [
+      "1",
+      "14",
+      "",
+      "DG",
+      "O6",
+      "O"
+     ],
+     "guest": [
+      "4",
+      "4",
+      "",
+      "LYS",
+      "NZ",
+      "N"
+     ],
+     "distance": 2.90052
+    },
+    {
+     "host": [
+      "2",
+      "35",
+      "",
+      "DT",
+      "OP2",
+      "O"
+     ],
+     "guest": [
+      "3",
+      "43",
+      "",
+      "GLY",
+      "N",
+      "N"
+     ],
+     "distance": 2.93574
+    },
+    {
+     "host": [
+      "1",
+      "15",
+      "",
+      "DT",
+      "OP2",
+      "O"
+     ],
+     "guest": [
+      "4",
+      "43",
+      "",
+      "GLY",
+      "N",
+      "N"
+     ],
+     "distance": 2.9773
+    },
+    {
+     "host": [
+      "2",
+      "37",
+      "",
+      "DG",
+      "O6",
+      "O"
+     ],
+     "guest": [
+      "3",
+      "45",
+      "",
+      "SER",
+      "OG",
+      "O"
+     ],
+     "distance": 2.98862
+    },
+    {
+     "host": [
+      "2",
+      "30",
+      "",
+      "DG",
+      "O6",
+      "O"
+     ],
+     "guest": [
+      "4",
+      "3",
+      "",
+      "LYS",
+      "NZ",
+      "N"
+     ],
+     "distance": 2.98894
+    },
+    {
+     "host": [
+      "1",
+      "5",
+      "",
+      "DC",
+      "N4",
+      "N"
+     ],
+     "guest": [
+      "3",
+      "45",
+      "",
+      "SER",
+      "OG",
+      "O"
+     ],
+     "distance": 3.04085
+    },
+    {
+     "host": [
+      "2",
+      "34",
+      "",
+      "DG",
+      "N7",
+      "N"
+     ],
+     "guest": [
+      "3",
+      "55",
+      "",
+      "ASN",
+      "ND2",
+      "N"
+     ],
+     "distance": 3.05831
+    },
+    {
+     "host": [
+      "2",
+      "25",
+      "",
+      "DT",
+      "O4",
+      "O"
+     ],
+     "guest": [
+      "4",
+      "45",
+      "",
+      "SER",
+      "CB",
+      "C"
+     ],
+     "distance": 3.08232
+    },
+    {
+     "host": [
+      "1",
+      "12",
+      "",
+      "DC",
+      "N4",
+      "N"
+     ],
+     "guest": [
+      "4",
+      "3",
+      "",
+      "LYS",
+      "O",
+      "O"
+     ],
+     "distance": 3.14558
+    },
+    {
+     "host": [
+      "2",
+      "29",
+      "",
+      "DC",
+      "C5",
+      "C"
+     ],
+     "guest": [
+      "4",
+      "3",
+      "",
+      "LYS",
+      "CG",
+      "C"
+     ],
+     "distance": 3.34328
+    },
+    {
+     "host": [
+      "2",
+      "28",
+      "",
+      "DC",
+      "N4",
+      "N"
+     ],
+     "guest": [
+      "4",
+      "4",
+      "",
+      "LYS",
+      "CD",
+      "C"
+     ],
+     "distance": 3.65228
+    },
+    {
+     "host": [
+      "1",
+      "17",
+      "",
+      "DA",
+      "N6",
+      "N"
+     ],
+     "guest": [
+      "4",
+      "45",
+      "",
+      "SER",
+      "CB",
+      "C"
+     ],
+     "distance": 3.81686
+    },
+    {
+     "host": [
+      "2",
+      "31",
+      "",
+      "DC",
+      "N4",
+      "N"
+     ],
+     "guest": [
+      "4",
+      "3",
+      "",
+      "LYS",
+      "NZ",
+      "N"
+     ],
+     "distance": 4.11476
+    },
+    {
+     "host": [
+      "1",
+      "10",
+      "",
+      "DG",
+      "C2'",
+      "C"
+     ],
+     "guest": [
+      "4",
+      "2",
+      "",
+      "THR",
+      "O",
+      "O"
+     ],
+     "distance": 4.12744
+    },
+    {
+     "host": [
+      "1",
+      "2",
+      "",
+      "DA",
+      "O3'",
+      "O"
+     ],
+     "guest": [
+      "3",
+      "26",
+      "",
+      "LYS",
+      "NZ",
+      "N"
+     ],
+     "distance": 4.19345
+    },
+    {
+     "host": [
+      "2",
+      "22",
+      "",
+      "DA",
+      "O3'",
+      "O"
+     ],
+     "guest": [
+      "4",
+      "26",
+      "",
+      "LYS",
+      "NZ",
+      "N"
+     ],
+     "distance": 4.29575
+    },
+    {
+     "host": [
+      "2",
+      "26",
+      "",
+      "DC",
+      "N4",
+      "N"
+     ],
+     "guest": [
+      "4",
+      "45",
+      "",
+      "SER",
+      "CB",
+      "C"
+     ],
+     "distance": 4.60064
+    },
+    {
+     "host": [
+      "1",
+      "6",
+      "",
+      "DC",
+      "N4",
+      "N"
+     ],
+     "guest": [
+      "3",
+      "45",
+      "",
+      "SER",
+      "OG",
+      "O"
+     ],
+     "distance": 4.64164
+    },
+    {
+     "host": [
+      "2",
+      "32",
+      "",
+      "DC",
+      "O3'",
+      "O"
+     ],
+     "guest": [
+      "3",
+      "55",
+      "",
+      "ASN",
+      "OD1",
+      "O"
+     ],
+     "distance": 4.86134
+    }
+   ],
+   "entry": "https://www.rcsb.org/structure/1LMB",
+   "source": "https://files.rcsb.org/download/1LMB.pdb",
+   "sha256": "a61e5ae05fe2c588dc4c86943774f90b6610313cea8040e1b0189dc5c0548257",
+   "bytes": 225261,
+   "pdb_title": "REFINED 1.8 ANGSTROM CRYSTAL STRUCTURE OF THE LAMBDA REPRESSOR- OPERATOR COMPLEX",
+   "method": "X-RAY DIFFRACTION",
+   "resolution": 1.8,
+   "doi": "10.1016/0022-2836(92)90690-L"
+  },
+  {
+   "id": "2PTC",
+   "label": "蛋白复合物",
+   "title": "胰蛋白酶 · BPTI",
+   "task": "general",
+   "host": [
+    "E"
+   ],
+   "guest": [
+    "I"
+   ],
+   "ligand": null,
+   "fit": [
+    "E"
+   ],
+   "chains": "E 为酶，I 为抑制蛋白 BPTI。",
+   "question": "单链都准确，界面就准确吗？",
+   "note": "对照 I 链独立拟合与固定 E 后的偏移。保留 E 链插入码，I 链前两位占有率为零。",
+   "atoms": 2017,
+   "heavy_atoms": 2017,
+   "guest_heavy_atoms": 422,
+   "interface_residue_pairs": 68,
+   "neighbors": [
+    {
+     "host": [
+      "E",
+      "195",
+      "",
+      "SER",
+      "OG",
+      "O"
+     ],
+     "guest": [
+      "I",
+      "15",
+      "",
+      "LYS",
+      "C",
+      "C"
+     ],
+     "distance": 2.67541
+    },
+    {
+     "host": [
+      "E",
+      "97",
+      "",
+      "ASN",
+      "O",
+      "O"
+     ],
+     "guest": [
+      "I",
+      "39",
+      "",
+      "ARG",
+      "NH2",
+      "N"
+     ],
+     "distance": 2.74556
+    },
+    {
+     "host": [
+      "E",
+      "193",
+      "",
+      "GLY",
+      "N",
+      "N"
+     ],
+     "guest": [
+      "I",
+      "15",
+      "",
+      "LYS",
+      "O",
+      "O"
+     ],
+     "distance": 2.75565
+    },
+    {
+     "host": [
+      "E",
+      "40",
+      "",
+      "HIS",
+      "O",
+      "O"
+     ],
+     "guest": [
+      "I",
+      "17",
+      "",
+      "ARG",
+      "NH2",
+      "N"
+     ],
+     "distance": 2.80948
+    },
+    {
+     "host": [
+      "E",
+      "41",
+      "",
+      "PHE",
+      "O",
+      "O"
+     ],
+     "guest": [
+      "I",
+      "17",
+      "",
+      "ARG",
+      "N",
+      "N"
+     ],
+     "distance": 2.82668
+    },
+    {
+     "host": [
+      "E",
+      "192",
+      "",
+      "GLN",
+      "NE2",
+      "N"
+     ],
+     "guest": [
+      "I",
+      "14",
+      "",
+      "CYS",
+      "O",
+      "O"
+     ],
+     "distance": 2.88645
+    },
+    {
+     "host": [
+      "E",
+      "39",
+      "",
+      "TYR",
+      "OH",
+      "O"
+     ],
+     "guest": [
+      "I",
+      "19",
+      "",
+      "ILE",
+      "N",
+      "N"
+     ],
+     "distance": 2.97903
+    },
+    {
+     "host": [
+      "E",
+      "190",
+      "",
+      "SER",
+      "O",
+      "O"
+     ],
+     "guest": [
+      "I",
+      "15",
+      "",
+      "LYS",
+      "NZ",
+      "N"
+     ],
+     "distance": 3.01095
+    },
+    {
+     "host": [
+      "E",
+      "194",
+      "",
+      "ASP",
+      "N",
+      "N"
+     ],
+     "guest": [
+      "I",
+      "15",
+      "",
+      "LYS",
+      "O",
+      "O"
+     ],
+     "distance": 3.05892
+    },
+    {
+     "host": [
+      "E",
+      "216",
+      "",
+      "GLY",
+      "N",
+      "N"
+     ],
+     "guest": [
+      "I",
+      "13",
+      "",
+      "PRO",
+      "O",
+      "O"
+     ],
+     "distance": 3.22354
+    },
+    {
+     "host": [
+      "E",
+      "57",
+      "",
+      "HIS",
+      "NE2",
+      "N"
+     ],
+     "guest": [
+      "I",
+      "14",
+      "",
+      "CYS",
+      "CB",
+      "C"
+     ],
+     "distance": 3.40972
+    },
+    {
+     "host": [
+      "E",
+      "215",
+      "",
+      "TRP",
+      "CA",
+      "C"
+     ],
+     "guest": [
+      "I",
+      "13",
+      "",
+      "PRO",
+      "O",
+      "O"
+     ],
+     "distance": 3.48288
+    },
+    {
+     "host": [
+      "E",
+      "214",
+      "",
+      "SER",
+      "O",
+      "O"
+     ],
+     "guest": [
+      "I",
+      "14",
+      "",
+      "CYS",
+      "CA",
+      "C"
+     ],
+     "distance": 3.48655
+    },
+    {
+     "host": [
+      "E",
+      "151",
+      "",
+      "TYR",
+      "OH",
+      "O"
+     ],
+     "guest": [
+      "I",
+      "17",
+      "",
+      "ARG",
+      "CG",
+      "C"
+     ],
+     "distance": 3.54921
+    },
+    {
+     "host": [
+      "E",
+      "189",
+      "",
+      "ASP",
+      "OD2",
+      "O"
+     ],
+     "guest": [
+      "I",
+      "15",
+      "",
+      "LYS",
+      "NZ",
+      "N"
+     ],
+     "distance": 3.63233
+    },
+    {
+     "host": [
+      "E",
+      "42",
+      "",
+      "CYS",
+      "SG",
+      "S"
+     ],
+     "guest": [
+      "I",
+      "16",
+      "",
+      "ALA",
+      "CB",
+      "C"
+     ],
+     "distance": 3.66035
+    },
+    {
+     "host": [
+      "E",
+      "99",
+      "",
+      "LEU",
+      "CD1",
+      "C"
+     ],
+     "guest": [
+      "I",
+      "14",
+      "",
+      "CYS",
+      "SG",
+      "S"
+     ],
+     "distance": 3.71023
+    },
+    {
+     "host": [
+      "E",
+      "191",
+      "",
+      "CYS",
+      "O",
+      "O"
+     ],
+     "guest": [
+      "I",
+      "15",
+      "",
+      "LYS",
+      "O",
+      "O"
+     ],
+     "distance": 3.77651
+    },
+    {
+     "host": [
+      "E",
+      "226",
+      "",
+      "GLY",
+      "CA",
+      "C"
+     ],
+     "guest": [
+      "I",
+      "15",
+      "",
+      "LYS",
+      "NZ",
+      "N"
+     ],
+     "distance": 3.80592
+    },
+    {
+     "host": [
+      "E",
+      "219",
+      "",
+      "GLY",
+      "O",
+      "O"
+     ],
+     "guest": [
+      "I",
+      "15",
+      "",
+      "LYS",
+      "CE",
+      "C"
+     ],
+     "distance": 3.86688
+    },
+    {
+     "host": [
+      "E",
+      "98",
+      "",
+      "THR",
+      "CA",
+      "C"
+     ],
+     "guest": [
+      "I",
+      "39",
+      "",
+      "ARG",
+      "NH2",
+      "N"
+     ],
+     "distance": 3.93412
+    },
+    {
+     "host": [
+      "E",
+      "213",
+      "",
+      "VAL",
+      "CG1",
+      "C"
+     ],
+     "guest": [
+      "I",
+      "15",
+      "",
+      "LYS",
+      "CD",
+      "C"
+     ],
+     "distance": 4.13897
+    },
+    {
+     "host": [
+      "E",
+      "96",
+      "",
+      "SER",
+      "O",
+      "O"
+     ],
+     "guest": [
+      "I",
+      "39",
+      "",
+      "ARG",
+      "CG",
+      "C"
+     ],
+     "distance": 4.23593
+    },
+    {
+     "host": [
+      "E",
+      "94",
+      "",
+      "TYR",
+      "OH",
+      "O"
+     ],
+     "guest": [
+      "I",
+      "38",
+      "",
+      "CYS",
+      "CB",
+      "C"
+     ],
+     "distance": 4.48532
+    },
+    {
+     "host": [
+      "E",
+      "58",
+      "",
+      "CYS",
+      "SG",
+      "S"
+     ],
+     "guest": [
+      "I",
+      "16",
+      "",
+      "ALA",
+      "CB",
+      "C"
+     ],
+     "distance": 4.64867
+    },
+    {
+     "host": [
+      "E",
+      "175",
+      "",
+      "GLN",
+      "NE2",
+      "N"
+     ],
+     "guest": [
+      "I",
+      "39",
+      "",
+      "ARG",
+      "NH1",
+      "N"
+     ],
+     "distance": 4.66046
+    },
+    {
+     "host": [
+      "E",
+      "220",
+      "",
+      "CYS",
+      "SG",
+      "S"
+     ],
+     "guest": [
+      "I",
+      "15",
+      "",
+      "LYS",
+      "CE",
+      "C"
+     ],
+     "distance": 4.68195
+    },
+    {
+     "host": [
+      "E",
+      "60",
+      "",
+      "LYS",
+      "NZ",
+      "N"
+     ],
+     "guest": [
+      "I",
+      "18",
+      "",
+      "ILE",
+      "CG2",
+      "C"
+     ],
+     "distance": 4.71563
+    },
+    {
+     "host": [
+      "E",
+      "227",
+      "",
+      "VAL",
+      "N",
+      "N"
+     ],
+     "guest": [
+      "I",
+      "15",
+      "",
+      "LYS",
+      "NZ",
+      "N"
+     ],
+     "distance": 4.80867
+    },
+    {
+     "host": [
+      "E",
+      "228",
+      "",
+      "TYR",
+      "OH",
+      "O"
+     ],
+     "guest": [
+      "I",
+      "15",
+      "",
+      "LYS",
+      "NZ",
+      "N"
+     ],
+     "distance": 4.88742
+    },
+    {
+     "host": [
+      "E",
+      "102",
+      "",
+      "ASP",
+      "OD2",
+      "O"
+     ],
+     "guest": [
+      "I",
+      "14",
+      "",
+      "CYS",
+      "SG",
+      "S"
+     ],
+     "distance": 4.89083
+    }
+   ],
+   "entry": "https://www.rcsb.org/structure/2PTC",
+   "source": "https://files.rcsb.org/download/2PTC.pdb",
+   "sha256": "0b3880b05cfba506159267e7e2f3c851b89ea736e9ce822e0c0102d720e26ee9",
+   "bytes": 232794,
+   "pdb_title": "THE GEOMETRY OF THE REACTIVE SITE AND OF THE PEPTIDE GROUPS IN TRYPSIN, TRYPSINOGEN AND ITS COMPLEXES WITH INHIBITORS",
+   "method": "X-RAY DIFFRACTION",
+   "resolution": 1.9,
+   "doi": null
+  },
+  {
+   "id": "9LAD",
+   "label": "单域抗体",
+   "title": "N1 VHH · NPTX2",
+   "task": "antibody_antigen",
+   "host": [
+    "C"
+   ],
+   "guest": [
+    "B"
+   ],
+   "ligand": null,
+   "fit": [
+    "C"
+   ],
+   "chains": "B 为 N1 VHH，C 为 neuronal pentraxin-2。",
+   "question": "两个模型对同一界面判断一致吗？",
+   "note": "观察 B 与 C 的接触。公开分数针对裁剪后的参考，当前显示 PDB 实验坐标，不能据此还原模型的预测姿势。",
+   "atoms": 2555,
+   "heavy_atoms": 2555,
+   "guest_heavy_atoms": 924,
+   "interface_residue_pairs": 47,
+   "neighbors": [
+    {
+     "host": [
+      "C",
+      "197",
+      "",
+      "LYS",
+      "O",
+      "O"
+     ],
+     "guest": [
+      "B",
+      "50",
+      "",
+      "SER",
+      "OG",
+      "O"
+     ],
+     "distance": 2.65485
+    },
+    {
+     "host": [
+      "C",
+      "20",
+      "",
+      "LYS",
+      "NZ",
+      "N"
+     ],
+     "guest": [
+      "B",
+      "63",
+      "",
+      "SER",
+      "OG",
+      "O"
+     ],
+     "distance": 2.90767
+    },
+    {
+     "host": [
+      "C",
+      "191",
+      "",
+      "VAL",
+      "N",
+      "N"
+     ],
+     "guest": [
+      "B",
+      "61",
+      "",
+      "ALA",
+      "O",
+      "O"
+     ],
+     "distance": 2.95305
+    },
+    {
+     "host": [
+      "C",
+      "195",
+      "",
+      "ALA",
+      "O",
+      "O"
+     ],
+     "guest": [
+      "B",
+      "47",
+      "",
+      "PHE",
+      "CB",
+      "C"
+     ],
+     "distance": 3.11331
+    },
+    {
+     "host": [
+      "C",
+      "198",
+      "",
+      "TRP",
+      "CZ2",
+      "C"
+     ],
+     "guest": [
+      "B",
+      "100",
+      "",
+      "ARG",
+      "NE",
+      "N"
+     ],
+     "distance": 3.13144
+    },
+    {
+     "host": [
+      "C",
+      "194",
+      "",
+      "GLY",
+      "CA",
+      "C"
+     ],
+     "guest": [
+      "B",
+      "45",
+      "",
+      "ARG",
+      "O",
+      "O"
+     ],
+     "distance": 3.20962
+    },
+    {
+     "host": [
+      "C",
+      "190",
+      "",
+      "ASP",
+      "CA",
+      "C"
+     ],
+     "guest": [
+      "B",
+      "61",
+      "",
+      "ALA",
+      "O",
+      "O"
+     ],
+     "distance": 3.23739
+    },
+    {
+     "host": [
+      "C",
+      "196",
+      "",
+      "SER",
+      "CB",
+      "C"
+     ],
+     "guest": [
+      "B",
+      "47",
+      "",
+      "PHE",
+      "CD1",
+      "C"
+     ],
+     "distance": 3.41757
+    },
+    {
+     "host": [
+      "C",
+      "186",
+      "",
+      "ASP",
+      "OD2",
+      "O"
+     ],
+     "guest": [
+      "B",
+      "60",
+      "",
+      "TYR",
+      "N",
+      "N"
+     ],
+     "distance": 3.44228
+    },
+    {
+     "host": [
+      "C",
+      "4",
+      "",
+      "PHE",
+      "CB",
+      "C"
+     ],
+     "guest": [
+      "B",
+      "59",
+      "",
+      "TYR",
+      "CE1",
+      "C"
+     ],
+     "distance": 3.59276
+    },
+    {
+     "host": [
+      "C",
+      "14",
+      "",
+      "TYR",
+      "OH",
+      "O"
+     ],
+     "guest": [
+      "B",
+      "44",
+      "",
+      "GLU",
+      "OE2",
+      "O"
+     ],
+     "distance": 3.64136
+    },
+    {
+     "host": [
+      "C",
+      "193",
+      "",
+      "GLY",
+      "O",
+      "O"
+     ],
+     "guest": [
+      "B",
+      "45",
+      "",
+      "ARG",
+      "O",
+      "O"
+     ],
+     "distance": 3.74592
+    },
+    {
+     "host": [
+      "C",
+      "199",
+      "",
+      "PRO",
+      "CG",
+      "C"
+     ],
+     "guest": [
+      "B",
+      "52",
+      "",
+      "SER",
+      "CA",
+      "C"
+     ],
+     "distance": 3.84466
+    },
+    {
+     "host": [
+      "C",
+      "7",
+      "",
+      "SER",
+      "OG",
+      "O"
+     ],
+     "guest": [
+      "B",
+      "100",
+      "",
+      "ARG",
+      "NH1",
+      "N"
+     ],
+     "distance": 3.97905
+    },
+    {
+     "host": [
+      "C",
+      "189",
+      "",
+      "VAL",
+      "O",
+      "O"
+     ],
+     "guest": [
+      "B",
+      "61",
+      "",
+      "ALA",
+      "O",
+      "O"
+     ],
+     "distance": 4.35067
+    },
+    {
+     "host": [
+      "C",
+      "192",
+      "",
+      "PHE",
+      "CE2",
+      "C"
+     ],
+     "guest": [
+      "B",
+      "62",
+      "",
+      "ASP",
+      "OD2",
+      "O"
+     ],
+     "distance": 4.85072
+    }
+   ],
+   "entry": "https://www.rcsb.org/structure/9LAD",
+   "source": "https://files.rcsb.org/download/9LAD.pdb.gz",
+   "sha256": "579b02b34fb91fd92cc2ede9a498c7a33db02952b7aa365383ee73b19903d854",
+   "bytes": 473445,
+   "pdb_title": "CRYSTAL STRUCTURE OF THE COMPLEX BETWEEN NEURONAL PENTRAXIN 2 (NP2 PTX) AND ANTIBODY FRAGMENT VHH N1",
+   "method": "X-RAY DIFFRACTION",
+   "resolution": 2.02,
+   "doi": "10.1016/J.JBC.2025.110975"
+  },
+  {
+   "id": "9PUO",
+   "label": "Fab · 瘦素",
+   "title": "Fab · Leptin",
+   "task": "antibody_antigen",
+   "host": [
+    "C"
+   ],
+   "guest": [
+    "A",
+    "B"
+   ],
+   "ligand": null,
+   "fit": [
+    "C"
+   ],
+   "chains": "A、B 为 Fab，C 为瘦素。另有 D、E、F。",
+   "question": "同一对模型会换一个靶标就反转吗？",
+   "note": "邻域只取 A/B 与 C。全局指标还包含第二份复合物 D/E/F。公开分数针对裁剪后的界面。",
+   "atoms": 16168,
+   "heavy_atoms": 8152,
+   "guest_heavy_atoms": 3152,
+   "interface_residue_pairs": 49,
+   "neighbors": [
+    {
+     "host": [
+      "C",
+      "79",
+      "",
+      "ASP",
+      "OD1",
+      "O"
+     ],
+     "guest": [
+      "B",
+      "33",
+      "",
+      "TYR",
+      "OH",
+      "O"
+     ],
+     "distance": 2.52796
+    },
+    {
+     "host": [
+      "C",
+      "9",
+      "",
+      "ASP",
+      "OD2",
+      "O"
+     ],
+     "guest": [
+      "A",
+      "107",
+      "",
+      "TYR",
+      "OH",
+      "O"
+     ],
+     "distance": 2.62894
+    },
+    {
+     "host": [
+      "C",
+      "20",
+      "",
+      "ARG",
+      "NE",
+      "N"
+     ],
+     "guest": [
+      "B",
+      "95",
+      "",
+      "ARG",
+      "NH1",
+      "N"
+     ],
+     "distance": 2.82614
+    },
+    {
+     "host": [
+      "C",
+      "75",
+      "",
+      "GLN",
+      "OE1",
+      "O"
+     ],
+     "guest": [
+      "B",
+      "95",
+      "",
+      "ARG",
+      "NH1",
+      "N"
+     ],
+     "distance": 2.84912
+    },
+    {
+     "host": [
+      "C",
+      "78",
+      "",
+      "ASN",
+      "ND2",
+      "N"
+     ],
+     "guest": [
+      "B",
+      "95",
+      "",
+      "ARG",
+      "O",
+      "O"
+     ],
+     "distance": 2.90512
+    },
+    {
+     "host": [
+      "C",
+      "82",
+      "",
+      "ASN",
+      "ND2",
+      "N"
+     ],
+     "guest": [
+      "B",
+      "33",
+      "",
+      "TYR",
+      "OH",
+      "O"
+     ],
+     "distance": 3.13204
+    },
+    {
+     "host": [
+      "C",
+      "89",
+      "",
+      "VAL",
+      "CG2",
+      "C"
+     ],
+     "guest": [
+      "A",
+      "104",
+      "",
+      "SER",
+      "OG",
+      "O"
+     ],
+     "distance": 3.22542
+    },
+    {
+     "host": [
+      "C",
+      "100",
+      "",
+      "GLU",
+      "CG",
+      "C"
+     ],
+     "guest": [
+      "A",
+      "55",
+      "",
+      "PHE",
+      "CG",
+      "C"
+     ],
+     "distance": 3.2983
+    },
+    {
+     "host": [
+      "C",
+      "1",
+      "",
+      "VAL",
+      "CG2",
+      "C"
+     ],
+     "guest": [
+      "A",
+      "101",
+      "",
+      "VAL",
+      "CG1",
+      "C"
+     ],
+     "distance": 3.35294
+    },
+    {
+     "host": [
+      "C",
+      "88",
+      "",
+      "HIS",
+      "ND1",
+      "N"
+     ],
+     "guest": [
+      "A",
+      "55",
+      "",
+      "PHE",
+      "CZ",
+      "C"
+     ],
+     "distance": 3.37521
+    },
+    {
+     "host": [
+      "C",
+      "85",
+      "",
+      "ASP",
+      "CB",
+      "C"
+     ],
+     "guest": [
+      "A",
+      "103",
+      "",
+      "SER",
+      "O",
+      "O"
+     ],
+     "distance": 3.4071
+    },
+    {
+     "host": [
+      "C",
+      "5",
+      "",
+      "LYS",
+      "O",
+      "O"
+     ],
+     "guest": [
+      "A",
+      "107",
+      "",
+      "TYR",
+      "OH",
+      "O"
+     ],
+     "distance": 3.42613
+    },
+    {
+     "host": [
+      "C",
+      "6",
+      "",
+      "VAL",
+      "CA",
+      "C"
+     ],
+     "guest": [
+      "A",
+      "107",
+      "",
+      "TYR",
+      "OH",
+      "O"
+     ],
+     "distance": 3.4371
+    },
+    {
+     "host": [
+      "C",
+      "92",
+      "",
+      "PHE",
+      "CE2",
+      "C"
+     ],
+     "guest": [
+      "A",
+      "103",
+      "",
+      "SER",
+      "OG",
+      "O"
+     ],
+     "distance": 3.63453
+    },
+    {
+     "host": [
+      "C",
+      "16",
+      "",
+      "THR",
+      "CG2",
+      "C"
+     ],
+     "guest": [
+      "B",
+      "31",
+      "",
+      "ALA",
+      "O",
+      "O"
+     ],
+     "distance": 3.76253
+    },
+    {
+     "host": [
+      "C",
+      "99",
+      "",
+      "PRO",
+      "CA",
+      "C"
+     ],
+     "guest": [
+      "A",
+      "55",
+      "",
+      "PHE",
+      "CE1",
+      "C"
+     ],
+     "distance": 3.81451
+    },
+    {
+     "host": [
+      "C",
+      "86",
+      "",
+      "LEU",
+      "CD2",
+      "C"
+     ],
+     "guest": [
+      "A",
+      "107",
+      "",
+      "TYR",
+      "CE2",
+      "C"
+     ],
+     "distance": 3.82892
+    },
+    {
+     "host": [
+      "C",
+      "13",
+      "",
+      "LEU",
+      "CD1",
+      "C"
+     ],
+     "guest": [
+      "B",
+      "33",
+      "",
+      "TYR",
+      "CE1",
+      "C"
+     ],
+     "distance": 4.07423
+    },
+    {
+     "host": [
+      "C",
+      "2",
+      "",
+      "PRO",
+      "CD",
+      "C"
+     ],
+     "guest": [
+      "B",
+      "51",
+      "",
+      "TYR",
+      "OH",
+      "O"
+     ],
+     "distance": 4.71251
+    },
+    {
+     "host": [
+      "C",
+      "74",
+      "",
+      "ILE",
+      "O",
+      "O"
+     ],
+     "guest": [
+      "B",
+      "95",
+      "",
+      "ARG",
+      "O",
+      "O"
+     ],
+     "distance": 4.8297
+    },
+    {
+     "host": [
+      "C",
+      "98",
+      "",
+      "LEU",
+      "O",
+      "O"
+     ],
+     "guest": [
+      "A",
+      "55",
+      "",
+      "PHE",
+      "CE1",
+      "C"
+     ],
+     "distance": 4.83943
+    }
+   ],
+   "entry": "https://www.rcsb.org/structure/9PUO",
+   "source": "https://files.rcsb.org/view/9PUO.pdb",
+   "sha256": "d7510c6464ef0288cb37b8dbbac2daf4817cf9c1e3c8474fb0cedc020228b537",
+   "bytes": 1367847,
+   "pdb_title": "NEUTRALIZING MONOCLONAL ANTIBODY FAB FRAGMENT BOUND TO LEPTIN",
+   "method": "X-RAY DIFFRACTION",
+   "resolution": 3.1,
+   "doi": "10.1126/SCIADV.ADY7904"
+  },
+  {
+   "id": "9PI9",
+   "label": "Fab · TROP2",
+   "title": "Sacituzumab Fab · TROP2",
+   "task": "antibody_antigen",
+   "host": [
+    "E",
+    "F"
+   ],
+   "guest": [
+    "A",
+    "B"
+   ],
+   "ligand": null,
+   "fit": [
+    "E",
+    "F"
+   ],
+   "chains": "A、B 为第一份 Fab，E、F 为 TROP2 二聚体。",
+   "question": "调高 DockQ 门槛，结论会变吗？",
+   "note": "只看 A/B 与 E/F 的邻域。完整结构还含第二份 Fab C/D 和糖基，不能将全结构分数直接与裁剪界面比较。",
+   "atoms": 10179,
+   "heavy_atoms": 10179,
+   "guest_heavy_atoms": 3273,
+   "interface_residue_pairs": 91,
+   "neighbors": [
+    {
+     "host": [
+      "E",
+      "182",
+      "",
+      "GLU",
+      "OE1",
+      "O"
+     ],
+     "guest": [
+      "B",
+      "50",
+      "",
+      "SER",
+      "OG",
+      "O"
+     ],
+     "distance": 2.52492
+    },
+    {
+     "host": [
+      "E",
+      "175",
+      "",
+      "GLU",
+      "OE2",
+      "O"
+     ],
+     "guest": [
+      "A",
+      "105",
+      "",
+      "TYR",
+      "OH",
+      "O"
+     ],
+     "distance": 2.58582
+    },
+    {
+     "host": [
+      "E",
+      "178",
+      "",
+      "ARG",
+      "NH1",
+      "N"
+     ],
+     "guest": [
+      "B",
+      "50",
+      "",
+      "SER",
+      "OG",
+      "O"
+     ],
+     "distance": 2.73371
+    },
+    {
+     "host": [
+      "E",
+      "243",
+      "",
+      "ASP",
+      "OD2",
+      "O"
+     ],
+     "guest": [
+      "A",
+      "101",
+      "",
+      "PHE",
+      "N",
+      "N"
+     ],
+     "distance": 2.77575
+    },
+    {
+     "host": [
+      "E",
+      "245",
+      "",
+      "ARG",
+      "NH2",
+      "N"
+     ],
+     "guest": [
+      "A",
+      "31",
+      "",
+      "ASN",
+      "O",
+      "O"
+     ],
+     "distance": 2.834
+    },
+    {
+     "host": [
+      "E",
+      "239",
+      "",
+      "ARG",
+      "O",
+      "O"
+     ],
+     "guest": [
+      "A",
+      "103",
+      "",
+      "SER",
+      "N",
+      "N"
+     ],
+     "distance": 2.88401
+    },
+    {
+     "host": [
+      "E",
+      "185",
+      "",
+      "ARG",
+      "NH2",
+      "N"
+     ],
+     "guest": [
+      "B",
+      "28",
+      "",
+      "ASP",
+      "OD1",
+      "O"
+     ],
+     "distance": 2.90102
+    },
+    {
+     "host": [
+      "F",
+      "164",
+      "",
+      "ALA",
+      "N",
+      "N"
+     ],
+     "guest": [
+      "A",
+      "54",
+      "",
+      "TYR",
+      "O",
+      "O"
+     ],
+     "distance": 2.90593
+    },
+    {
+     "host": [
+      "E",
+      "238",
+      "",
+      "GLY",
+      "O",
+      "O"
+     ],
+     "guest": [
+      "B",
+      "94",
+      "",
+      "THR",
+      "N",
+      "N"
+     ],
+     "distance": 2.95076
+    },
+    {
+     "host": [
+      "E",
+      "32",
+      "",
+      "ASP",
+      "OD2",
+      "O"
+     ],
+     "guest": [
+      "A",
+      "62",
+      "",
+      "ASP",
+      "OD1",
+      "O"
+     ],
+     "distance": 3.06143
+    },
+    {
+     "host": [
+      "E",
+      "248",
+      "",
+      "GLY",
+      "O",
+      "O"
+     ],
+     "guest": [
+      "A",
+      "32",
+      "",
+      "TYR",
+      "OH",
+      "O"
+     ],
+     "distance": 3.20436
+    },
+    {
+     "host": [
+      "E",
+      "241",
+      "",
+      "GLY",
+      "O",
+      "O"
+     ],
+     "guest": [
+      "A",
+      "102",
+      "",
+      "GLY",
+      "CA",
+      "C"
+     ],
+     "distance": 3.23933
+    },
+    {
+     "host": [
+      "F",
+      "162",
+      "",
+      "PRO",
+      "O",
+      "O"
+     ],
+     "guest": [
+      "A",
+      "55",
+      "",
+      "THR",
+      "CG2",
+      "C"
+     ],
+     "distance": 3.31946
+    },
+    {
+     "host": [
+      "F",
+      "252",
+      "",
+      "GLN",
+      "NE2",
+      "N"
+     ],
+     "guest": [
+      "A",
+      "54",
+      "",
+      "TYR",
+      "OH",
+      "O"
+     ],
+     "distance": 3.35675
+    },
+    {
+     "host": [
+      "E",
+      "179",
+      "",
+      "LEU",
+      "CD2",
+      "C"
+     ],
+     "guest": [
+      "A",
+      "104",
+      "",
+      "SER",
+      "CB",
+      "C"
+     ],
+     "distance": 3.37205
+    },
+    {
+     "host": [
+      "E",
+      "240",
+      "",
+      "GLY",
+      "N",
+      "N"
+     ],
+     "guest": [
+      "A",
+      "106",
+      "",
+      "TRP",
+      "CH2",
+      "C"
+     ],
+     "distance": 3.4406
+    },
+    {
+     "host": [
+      "E",
+      "242",
+      "",
+      "LEU",
+      "O",
+      "O"
+     ],
+     "guest": [
+      "A",
+      "105",
+      "",
+      "TYR",
+      "CE2",
+      "C"
+     ],
+     "distance": 3.481
+    },
+    {
+     "host": [
+      "E",
+      "181",
+      "",
+      "ARG",
+      "NH1",
+      "N"
+     ],
+     "guest": [
+      "B",
+      "30",
+      "",
+      "SER",
+      "OG",
+      "O"
+     ],
+     "distance": 3.49515
+    },
+    {
+     "host": [
+      "F",
+      "161",
+      "",
+      "ARG",
+      "NH2",
+      "N"
+     ],
+     "guest": [
+      "A",
+      "101",
+      "",
+      "PHE",
+      "CD2",
+      "C"
+     ],
+     "distance": 3.57296
+    },
+    {
+     "host": [
+      "E",
+      "37",
+      "",
+      "PRO",
+      "CB",
+      "C"
+     ],
+     "guest": [
+      "B",
+      "92",
+      "",
+      "TYR",
+      "OH",
+      "O"
+     ],
+     "distance": 3.65794
+    },
+    {
+     "host": [
+      "F",
+      "163",
+      "",
+      "THR",
+      "OG1",
+      "O"
+     ],
+     "guest": [
+      "A",
+      "54",
+      "",
+      "TYR",
+      "CE1",
+      "C"
+     ],
+     "distance": 3.70857
+    },
+    {
+     "host": [
+      "E",
+      "250",
+      "",
+      "PRO",
+      "CG",
+      "C"
+     ],
+     "guest": [
+      "A",
+      "31",
+      "",
+      "ASN",
+      "CG",
+      "C"
+     ],
+     "distance": 3.73603
+    },
+    {
+     "host": [
+      "E",
+      "38",
+      "",
+      "THR",
+      "CG2",
+      "C"
+     ],
+     "guest": [
+      "B",
+      "92",
+      "",
+      "TYR",
+      "OH",
+      "O"
+     ],
+     "distance": 3.73864
+    },
+    {
+     "host": [
+      "E",
+      "244",
+      "",
+      "LEU",
+      "CA",
+      "C"
+     ],
+     "guest": [
+      "A",
+      "105",
+      "",
+      "TYR",
+      "OH",
+      "O"
+     ],
+     "distance": 3.79392
+    },
+    {
+     "host": [
+      "E",
+      "237",
+      "",
+      "GLN",
+      "O",
+      "O"
+     ],
+     "guest": [
+      "B",
+      "93",
+      "",
+      "ILE",
+      "CG2",
+      "C"
+     ],
+     "distance": 3.84307
+    },
+    {
+     "host": [
+      "E",
+      "183",
+      "",
+      "ARG",
+      "NH1",
+      "N"
+     ],
+     "guest": [
+      "A",
+      "103",
+      "",
+      "SER",
+      "OG",
+      "O"
+     ],
+     "distance": 3.88971
+    },
+    {
+     "host": [
+      "F",
+      "250",
+      "",
+      "PRO",
+      "O",
+      "O"
+     ],
+     "guest": [
+      "A",
+      "54",
+      "",
+      "TYR",
+      "OH",
+      "O"
+     ],
+     "distance": 4.23632
+    },
+    {
+     "host": [
+      "E",
+      "249",
+      "",
+      "GLU",
+      "N",
+      "N"
+     ],
+     "guest": [
+      "A",
+      "32",
+      "",
+      "TYR",
+      "OH",
+      "O"
+     ],
+     "distance": 4.24087
+    },
+    {
+     "host": [
+      "E",
+      "66",
+      "",
+      "CYS",
+      "O",
+      "O"
+     ],
+     "guest": [
+      "B",
+      "92",
+      "",
+      "TYR",
+      "OH",
+      "O"
+     ],
+     "distance": 4.40165
+    },
+    {
+     "host": [
+      "E",
+      "174",
+      "",
+      "ALA",
+      "O",
+      "O"
+     ],
+     "guest": [
+      "B",
+      "53",
+      "",
+      "TYR",
+      "OH",
+      "O"
+     ],
+     "distance": 4.4092
+    },
+    {
+     "host": [
+      "E",
+      "67",
+      "",
+      "SER",
+      "CB",
+      "C"
+     ],
+     "guest": [
+      "B",
+      "28",
+      "",
+      "ASP",
+      "CB",
+      "C"
+     ],
+     "distance": 4.57821
+    },
+    {
+     "host": [
+      "E",
+      "35",
+      "",
+      "THR",
+      "OG1",
+      "O"
+     ],
+     "guest": [
+      "B",
+      "93",
+      "",
+      "ILE",
+      "CD1",
+      "C"
+     ],
+     "distance": 4.62536
+    },
+    {
+     "host": [
+      "E",
+      "177",
+      "",
+      "ARG",
+      "C",
+      "C"
+     ],
+     "guest": [
+      "B",
+      "53",
+      "",
+      "TYR",
+      "OH",
+      "O"
+     ],
+     "distance": 4.71239
+    },
+    {
+     "host": [
+      "F",
+      "249",
+      "",
+      "GLU",
+      "OE2",
+      "O"
+     ],
+     "guest": [
+      "A",
+      "54",
+      "",
+      "TYR",
+      "O",
+      "O"
+     ],
+     "distance": 4.94888
+    },
+    {
+     "host": [
+      "E",
+      "247",
+      "",
+      "ARG",
+      "O",
+      "O"
+     ],
+     "guest": [
+      "A",
+      "32",
+      "",
+      "TYR",
+      "OH",
+      "O"
+     ],
+     "distance": 4.95096
+    }
+   ],
+   "entry": "https://www.rcsb.org/structure/9PI9",
+   "source": "https://files.rcsb.org/download/9PI9.pdb",
+   "sha256": "3c4183794b40843e98632a093849d702b44cac1c496bd47302e25a342479e806",
+   "bytes": 1864215,
+   "pdb_title": "SACITUZUMAB FAB BOUND TO TROP2 DIMER",
+   "method": "X-RAY DIFFRACTION",
+   "resolution": 1.56,
+   "doi": "10.1016/J.STR.2025.11.002"
+  },
+  {
+   "id": "9GVN",
+   "label": "Fab · IL-5",
+   "title": "Depemokimab Fab · IL-5",
+   "task": "antibody_antigen",
+   "host": [
+    "A",
+    "B"
+   ],
+   "guest": [
+    "C",
+    "D"
+   ],
+   "ligand": null,
+   "fit": [
+    "A",
+    "B"
+   ],
+   "chains": "A、B 为 IL-5 二聚体，C、D 分别为 Fab 重链和轻链。",
+   "question": "只看第一份 Fab，哪种模型达到了中等质量？",
+   "note": "CoFold Arena 的 MSA 结果中，Mol-1 为 0.7744，ESMFold2 为 0.0194。按 DockQ ≥ 0.49 判断，两者中仅 Mol-1 达标。邻域排除了第二份 Fab E/F 和糖链 J。",
+   "atoms": 8460,
+   "heavy_atoms": 8460,
+   "guest_heavy_atoms": 3296,
+   "interface_residue_pairs": 76,
+   "neighbors": [
+    {
+     "host": [
+      "B",
+      "13",
+      "",
+      "GLU",
+      "OE1",
+      "O"
+     ],
+     "guest": [
+      "C",
+      "54",
+      "",
+      "SER",
+      "OG",
+      "O"
+     ],
+     "distance": 2.55244
+    },
+    {
+     "host": [
+      "B",
+      "8",
+      "",
+      "SER",
+      "OG",
+      "O"
+     ],
+     "guest": [
+      "C",
+      "100",
+      "",
+      "PRO",
+      "O",
+      "O"
+     ],
+     "distance": 2.59036
+    },
+    {
+     "host": [
+      "B",
+      "12",
+      "",
+      "LYS",
+      "NZ",
+      "N"
+     ],
+     "guest": [
+      "C",
+      "98",
+      "",
+      "ASP",
+      "OD1",
+      "O"
+     ],
+     "distance": 2.609
+    },
+    {
+     "host": [
+      "A",
+      "108",
+      "",
+      "ASN",
+      "OD1",
+      "O"
+     ],
+     "guest": [
+      "D",
+      "38",
+      "",
+      "TYR",
+      "OH",
+      "O"
+     ],
+     "distance": 2.63585
+    },
+    {
+     "host": [
+      "A",
+      "102",
+      "",
+      "GLU",
+      "OE2",
+      "O"
+     ],
+     "guest": [
+      "D",
+      "32",
+      "",
+      "SER",
+      "OG",
+      "O"
+     ],
+     "distance": 2.67723
+    },
+    {
+     "host": [
+      "B",
+      "67",
+      "",
+      "ARG",
+      "NH2",
+      "N"
+     ],
+     "guest": [
+      "C",
+      "58",
+      "",
+      "ASP",
+      "OD2",
+      "O"
+     ],
+     "distance": 2.75517
+    },
+    {
+     "host": [
+      "A",
+      "101",
+      "",
+      "GLN",
+      "O",
+      "O"
+     ],
+     "guest": [
+      "D",
+      "31",
+      "",
+      "ASN",
+      "ND2",
+      "N"
+     ],
+     "distance": 2.87444
+    },
+    {
+     "host": [
+      "B",
+      "20",
+      "",
+      "THR",
+      "OG1",
+      "O"
+     ],
+     "guest": [
+      "D",
+      "100",
+      "",
+      "PHE",
+      "N",
+      "N"
+     ],
+     "distance": 2.95555
+    },
+    {
+     "host": [
+      "A",
+      "105",
+      "",
+      "GLY",
+      "O",
+      "O"
+     ],
+     "guest": [
+      "D",
+      "34",
+      "",
+      "ASN",
+      "ND2",
+      "N"
+     ],
+     "distance": 2.99064
+    },
+    {
+     "host": [
+      "A",
+      "109",
+      "",
+      "THR",
+      "OG1",
+      "O"
+     ],
+     "guest": [
+      "D",
+      "34",
+      "",
+      "ASN",
+      "ND2",
+      "N"
+     ],
+     "distance": 3.11565
+    },
+    {
+     "host": [
+      "B",
+      "9",
+      "",
+      "ALA",
+      "N",
+      "N"
+     ],
+     "guest": [
+      "C",
+      "100",
+      "",
+      "PRO",
+      "O",
+      "O"
+     ],
+     "distance": 3.14026
+    },
+    {
+     "host": [
+      "B",
+      "6",
+      "",
+      "PRO",
+      "CD",
+      "C"
+     ],
+     "guest": [
+      "C",
+      "30",
+      "",
+      "THR",
+      "O",
+      "O"
+     ],
+     "distance": 3.2935
+    },
+    {
+     "host": [
+      "B",
+      "15",
+      "",
+      "LEU",
+      "CD2",
+      "C"
+     ],
+     "guest": [
+      "D",
+      "38",
+      "",
+      "TYR",
+      "OH",
+      "O"
+     ],
+     "distance": 3.40606
+    },
+    {
+     "host": [
+      "B",
+      "5",
+      "",
+      "ILE",
+      "CD1",
+      "C"
+     ],
+     "guest": [
+      "C",
+      "53",
+      "",
+      "ALA",
+      "O",
+      "O"
+     ],
+     "distance": 3.42403
+    },
+    {
+     "host": [
+      "A",
+      "106",
+      "",
+      "VAL",
+      "CG2",
+      "C"
+     ],
+     "guest": [
+      "D",
+      "33",
+      "",
+      "GLY",
+      "O",
+      "O"
+     ],
+     "distance": 3.49526
+    },
+    {
+     "host": [
+      "B",
+      "19",
+      "",
+      "SER",
+      "CB",
+      "C"
+     ],
+     "guest": [
+      "D",
+      "98",
+      "",
+      "HIS",
+      "O",
+      "O"
+     ],
+     "distance": 3.49819
+    },
+    {
+     "host": [
+      "A",
+      "110",
+      "",
+      "GLU",
+      "OE2",
+      "O"
+     ],
+     "guest": [
+      "D",
+      "34",
+      "",
+      "ASN",
+      "CB",
+      "C"
+     ],
+     "distance": 3.62753
+    },
+    {
+     "host": [
+      "B",
+      "17",
+      "",
+      "LEU",
+      "CD2",
+      "C"
+     ],
+     "guest": [
+      "C",
+      "58",
+      "",
+      "ASP",
+      "OD1",
+      "O"
+     ],
+     "distance": 3.69257
+    },
+    {
+     "host": [
+      "B",
+      "16",
+      "",
+      "ALA",
+      "CB",
+      "C"
+     ],
+     "guest": [
+      "C",
+      "52",
+      "",
+      "TRP",
+      "CZ2",
+      "C"
+     ],
+     "distance": 3.74466
+    },
+    {
+     "host": [
+      "B",
+      "3",
+      "",
+      "THR",
+      "O",
+      "O"
+     ],
+     "guest": [
+      "C",
+      "30",
+      "",
+      "THR",
+      "CG2",
+      "C"
+     ],
+     "distance": 3.77728
+    },
+    {
+     "host": [
+      "B",
+      "10",
+      "",
+      "LEU",
+      "CD2",
+      "C"
+     ],
+     "guest": [
+      "C",
+      "54",
+      "",
+      "SER",
+      "CB",
+      "C"
+     ],
+     "distance": 3.97262
+    },
+    {
+     "host": [
+      "B",
+      "21",
+      "",
+      "HIS",
+      "NE2",
+      "N"
+     ],
+     "guest": [
+      "D",
+      "100",
+      "",
+      "PHE",
+      "CD2",
+      "C"
+     ],
+     "distance": 4.07821
+    },
+    {
+     "host": [
+      "B",
+      "41",
+      "",
+      "HIS",
+      "CE1",
+      "C"
+     ],
+     "guest": [
+      "D",
+      "33",
+      "",
+      "GLY",
+      "CA",
+      "C"
+     ],
+     "distance": 4.33597
+    },
+    {
+     "host": [
+      "B",
+      "4",
+      "",
+      "GLU",
+      "O",
+      "O"
+     ],
+     "guest": [
+      "C",
+      "30",
+      "",
+      "THR",
+      "O",
+      "O"
+     ],
+     "distance": 4.38647
+    }
+   ],
+   "entry": "https://www.rcsb.org/structure/9GVN",
+   "source": "https://files.rcsb.org/download/9GVN.pdb.gz",
+   "sha256": "c288f1d23d9e8cf9d9fb5cafe23fb0c6542824db70194cede585eaa466dc664e",
+   "bytes": 1492749,
+   "pdb_title": "DEPEMOKIMAB FAB IN COMPLEX WITH INTERLEUKIN 5",
+   "method": "X-RAY DIFFRACTION",
+   "resolution": 1.93,
+   "doi": "10.1016/J.HELIYON.2025.E44247"
+  },
+  {
+   "id": "8VTD",
+   "label": "Fab · TIGIT",
+   "title": "Vibostolimab Fab · TIGIT",
+   "task": "antibody_antigen",
+   "host": [
+    "C"
+   ],
+   "guest": [
+    "B",
+    "A"
+   ],
+   "ligand": null,
+   "fit": [
+    "C"
+   ],
+   "chains": "C 为 TIGIT，B、A 分别为 Fab 重链和轻链。",
+   "question": "从 IL-5 换到 TIGIT，达标的模型会变吗？",
+   "note": "CoFold Arena 的 MSA 结果中，Mol-1 为 0.0591，ESMFold2 为 0.7310。按 DockQ ≥ 0.49 判断，两者中仅 ESMFold2 达标。图中显示的是实验结构，无法据此还原两个模型各自的预测姿势。",
+   "atoms": 4118,
+   "heavy_atoms": 4118,
+   "guest_heavy_atoms": 3308,
+   "interface_residue_pairs": 66,
+   "neighbors": [
+    {
+     "host": [
+      "C",
+      "113",
+      "",
+      "TYR",
+      "OH",
+      "O"
+     ],
+     "guest": [
+      "A",
+      "27",
+      "",
+      "GLU",
+      "OE1",
+      "O"
+     ],
+     "distance": 2.62729
+    },
+    {
+     "host": [
+      "C",
+      "73",
+      "",
+      "LEU",
+      "O",
+      "O"
+     ],
+     "guest": [
+      "B",
+      "50",
+      "",
+      "TYR",
+      "OH",
+      "O"
+     ],
+     "distance": 2.65496
+    },
+    {
+     "host": [
+      "C",
+      "76",
+      "",
+      "HIS",
+      "NE2",
+      "N"
+     ],
+     "guest": [
+      "B",
+      "101",
+      "",
+      "PRO",
+      "O",
+      "O"
+     ],
+     "distance": 2.73219
+    },
+    {
+     "host": [
+      "C",
+      "116",
+      "",
+      "GLY",
+      "O",
+      "O"
+     ],
+     "guest": [
+      "A",
+      "30",
+      "",
+      "TYR",
+      "OH",
+      "O"
+     ],
+     "distance": 2.7462
+    },
+    {
+     "host": [
+      "C",
+      "58",
+      "",
+      "ASN",
+      "ND2",
+      "N"
+     ],
+     "guest": [
+      "A",
+      "32",
+      "",
+      "TYR",
+      "OH",
+      "O"
+     ],
+     "distance": 2.76096
+    },
+    {
+     "host": [
+      "C",
+      "72",
+      "",
+      "ASP",
+      "OD2",
+      "O"
+     ],
+     "guest": [
+      "A",
+      "94",
+      "",
+      "SER",
+      "N",
+      "N"
+     ],
+     "distance": 2.94247
+    },
+    {
+     "host": [
+      "C",
+      "70",
+      "",
+      "ASN",
+      "ND2",
+      "N"
+     ],
+     "guest": [
+      "A",
+      "92",
+      "",
+      "PHE",
+      "O",
+      "O"
+     ],
+     "distance": 3.03745
+    },
+    {
+     "host": [
+      "C",
+      "56",
+      "",
+      "GLN",
+      "NE2",
+      "N"
+     ],
+     "guest": [
+      "A",
+      "32",
+      "",
+      "TYR",
+      "CZ",
+      "C"
+     ],
+     "distance": 3.21705
+    },
+    {
+     "host": [
+      "C",
+      "112",
+      "",
+      "THR",
+      "O",
+      "O"
+     ],
+     "guest": [
+      "A",
+      "30",
+      "",
+      "TYR",
+      "OH",
+      "O"
+     ],
+     "distance": 3.26466
+    },
+    {
+     "host": [
+      "C",
+      "55",
+      "",
+      "THR",
+      "OG1",
+      "O"
+     ],
+     "guest": [
+      "A",
+      "92",
+      "",
+      "PHE",
+      "CZ",
+      "C"
+     ],
+     "distance": 3.32474
+    },
+    {
+     "host": [
+      "C",
+      "115",
+      "",
+      "ASP",
+      "C",
+      "C"
+     ],
+     "guest": [
+      "A",
+      "30",
+      "",
+      "TYR",
+      "OH",
+      "O"
+     ],
+     "distance": 3.35255
+    },
+    {
+     "host": [
+      "C",
+      "114",
+      "",
+      "PRO",
+      "O",
+      "O"
+     ],
+     "guest": [
+      "A",
+      "28",
+      "",
+      "HIS",
+      "CB",
+      "C"
+     ],
+     "distance": 3.36063
+    },
+    {
+     "host": [
+      "C",
+      "82",
+      "",
+      "LYS",
+      "CE",
+      "C"
+     ],
+     "guest": [
+      "B",
+      "31",
+      "",
+      "SER",
+      "O",
+      "O"
+     ],
+     "distance": 3.38674
+    },
+    {
+     "host": [
+      "C",
+      "74",
+      "",
+      "GLY",
+      "O",
+      "O"
+     ],
+     "guest": [
+      "B",
+      "104",
+      "",
+      "TRP",
+      "CH2",
+      "C"
+     ],
+     "distance": 3.3906
+    },
+    {
+     "host": [
+      "C",
+      "65",
+      "",
+      "LEU",
+      "CD2",
+      "C"
+     ],
+     "guest": [
+      "B",
+      "102",
+      "",
+      "TYR",
+      "O",
+      "O"
+     ],
+     "distance": 3.41985
+    },
+    {
+     "host": [
+      "C",
+      "78",
+      "",
+      "SER",
+      "OG",
+      "O"
+     ],
+     "guest": [
+      "B",
+      "101",
+      "",
+      "PRO",
+      "O",
+      "O"
+     ],
+     "distance": 3.43711
+    },
+    {
+     "host": [
+      "C",
+      "79",
+      "",
+      "PRO",
+      "CD",
+      "C"
+     ],
+     "guest": [
+      "B",
+      "101",
+      "",
+      "PRO",
+      "O",
+      "O"
+     ],
+     "distance": 3.48008
+    },
+    {
+     "host": [
+      "C",
+      "111",
+      "",
+      "HIS",
+      "NE2",
+      "N"
+     ],
+     "guest": [
+      "A",
+      "32",
+      "",
+      "TYR",
+      "OH",
+      "O"
+     ],
+     "distance": 3.49013
+    },
+    {
+     "host": [
+      "C",
+      "117",
+      "",
+      "THR",
+      "OG1",
+      "O"
+     ],
+     "guest": [
+      "A",
+      "30",
+      "",
+      "TYR",
+      "CE1",
+      "C"
+     ],
+     "distance": 3.5011
+    },
+    {
+     "host": [
+      "C",
+      "83",
+      "",
+      "ASP",
+      "CA",
+      "C"
+     ],
+     "guest": [
+      "B",
+      "54",
+      "",
+      "TYR",
+      "OH",
+      "O"
+     ],
+     "distance": 3.52525
+    },
+    {
+     "host": [
+      "C",
+      "68",
+      "",
+      "ILE",
+      "CG2",
+      "C"
+     ],
+     "guest": [
+      "B",
+      "104",
+      "",
+      "TRP",
+      "CZ3",
+      "C"
+     ],
+     "distance": 3.57954
+    },
+    {
+     "host": [
+      "C",
+      "75",
+      "",
+      "TRP",
+      "C",
+      "C"
+     ],
+     "guest": [
+      "B",
+      "104",
+      "",
+      "TRP",
+      "CZ2",
+      "C"
+     ],
+     "distance": 4.18696
+    },
+    {
+     "host": [
+      "C",
+      "77",
+      "",
+      "ILE",
+      "O",
+      "O"
+     ],
+     "guest": [
+      "B",
+      "31",
+      "",
+      "SER",
+      "O",
+      "O"
+     ],
+     "distance": 4.6332
+    },
+    {
+     "host": [
+      "C",
+      "69",
+      "",
+      "CYS",
+      "C",
+      "C"
+     ],
+     "guest": [
+      "B",
+      "104",
+      "",
+      "TRP",
+      "CH2",
+      "C"
+     ],
+     "distance": 4.89751
+    }
+   ],
+   "entry": "https://www.rcsb.org/structure/8VTD",
+   "source": "https://files.rcsb.org/download/8VTD.pdb",
+   "sha256": "932687fec8b0f10cf808d1e1a6843b66fd237de199fd6a166490991df643117b",
+   "bytes": 765288,
+   "pdb_title": "CO-STRUCTURE OF THE FAB OF THE ANTI-TIGIT VIBOSTOLIMAB ANTIBODY WITH ITS ANTIGEN",
+   "method": "X-RAY DIFFRACTION",
+   "resolution": 1.23,
+   "doi": "10.1136/JITC-2024-008972"
+  }
+ ]
+}

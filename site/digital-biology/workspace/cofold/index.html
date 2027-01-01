@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>多模型共折叠评估工作台 · Tianjing Molecular Systems</title>
+<meta name="description" content="对比 CoFold Arena 和 FoldBench 的逐例评测，检查模型独有命中、三维实验结构和采样预算。">
+<meta name="theme-color" content="#123f36">
+<link rel="canonical" href="https://tianjingsteve123.github.io/digital-biology/workspace/cofold/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'self'"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="compare.css"><link rel="icon" href="data:,"><link rel="stylesheet" href="structure.css"><link rel="stylesheet" href="public.css"></head>
+<body>
+<header><a class="brand" href="/digital-biology/workspace/"><span class="brand-mark">T</span>TIANJING<span class="brand-light">MOLECULAR SYSTEMS</span></a>
+<nav class="tabs" aria-label="工作台">
+<button class="active" data-tab="compare">模型对比</button>
+<button data-tab="structures">结构库</button>
+<button data-tab="budget">采样预算</button>
+<button data-tab="benchmarks">基准数据</button>
+</nav>
+<a class="back-home" href="/digital-biology/workspace/">← Workspace</a>
+</header>
+<noscript>互动图表和三维结构需要启用 JavaScript。</noscript>
+<main>
+<section id="compare" class="tab-panel active">
+<div class="pair-heading"><div><p class="eyebrow">01 &nbsp; / &nbsp; PAIRED BENCHMARKS</p><h1>多测一个模型，能多覆盖多少目标？</h1></div><button class="story" id="rna-story">看一组同分案例 &nbsp; ↗</button></div>
+<div id="pair-error" role="alert" hidden></div>
+<div id="pair-shell" hidden>
+<section id="leaderboard" aria-label="CoFold Arena 官方默认前五">
+<div class="ranking-info"><strong>CoFold Arena · Top 5</strong><span id="ranking-meta"></span><button id="ranking-export" class="text-button">下载榜单 ↓</button></div>
+<div id="ranking" role="group" aria-label="选择前五中的模型与基线比较"></div>
+<p id="rank-changes" hidden></p>
+</section>
+<nav class="shortcuts" aria-label="常驻模型对比"><span>常驻对比</span><button data-pair="mol-esm">Mol-1 × ESMFold2</button><button data-pair="protenix">Protenix v1 × v2 <small>历史</small></button><button data-pair="af3">AlphaFold 3 × Protenix <small>FoldBench</small></button></nav>
+<div class="pair-form">
+<label>基准与任务<select id="suite"></select></label>
+<label><i class="a-dot"></i>基线模型 A<select id="left-model"></select></label>
+<button class="switch-pair" id="swap" title="交换基线与对照" aria-label="交换基线与对照">⇄</button>
+<label><i class="b-dot"></i>第二个模型 B<select id="right-model"></select></label>
+<label id="mode-wrap">输入<select id="paired-mode"><option value="msa">共享 MSA</option><option value="nomsa">无 MSA</option></select></label>
+<label id="threshold-wrap">达标门槛<select id="threshold"><option value="0.23">DockQ ≥ 0.23</option><option value="0.49" selected>DockQ ≥ 0.49</option><option value="0.80">DockQ ≥ 0.80</option></select></label>
+</div>
+<p id="version-note" hidden></p>
+<div class="pair-layout">
+<article class="pair-report"><p id="pair-scope"></p>
+<h2 id="pair-headline" aria-live="polite"></h2>
+<div id="bars"></div>
+<p id="pair-summary"></p>
+</article>
+<article class="pair-inspector">
+<div class="panel-head"><h2>逐例看分歧</h2><button class="text-button" id="export-pairs">导出逐例 CSV ↓</button></div>
+<div id="split-actions" role="group" aria-label="按达标情况筛选"></div>
+<div class="pair-tools"><label><input id="target-search" type="search" placeholder="搜索 PDB 或靶标" aria-label="搜索 PDB 或靶标"></label><button class="text-button" id="show-pairs">全部目标</button></div>
+<div id="paired-list"></div>
+<div class="pager"><span id="target-count"></span><button id="prev-target" aria-label="上一页">‹</button><button id="next-target" aria-label="下一页">›</button></div>
+</article></div>
+<div class="method-line"><span id="interpret"></span><a id="method-link" target="_blank" rel="noreferrer"></a></div>
+<details class="sources" id="third-panel"><summary>再加一个模型，还能多覆盖多少？</summary>
+<div class="third-body"><label>第三个模型 C<select id="third-model"></select></label><p id="third-summary" aria-live="polite"></p><button id="export-three" class="text-button">导出三模型 CSV ↓</button></div>
+</details>
+<details class="sources"><summary>数据来源、缺测与比较方法</summary><div id="method-content"></div></details>
+</div></section>
+<section id="structures" class="tab-panel" hidden>
+<div class="library-head">
+<h1>实验结构库</h1>
+<p id="library-count">
+</p>
+<button class="text-button" id="back-compare">← 返回模型对比</button>
+</div>
+<div class="case-nav" id="case-nav" aria-label="选择结构案例">
+</div>
+<div class="structure-grid">
+<aside class="sample-panel">
+<p class="eyebrow">REFERENCE</p>
+<strong id="case-name">
+</strong>
+<p id="reference-name">正在载入实验结构…</p>
+<a id="case-source" target="_blank" rel="noreferrer">
+</a>
+<p id="case-chains">
+</p>
+<p id="paired-badge" hidden>
+</p>
+<p id="structure-detail" class="muted small">
+</p>
+<p class="muted small">这里展示 RCSB PDB 的实验坐标。原子数按第一模型统计，排除水和占有率为零的原子。图中化学键仅供观察。</p>
+</aside>
+<div class="viewer-panel" id="structure-view">
+<div class="viewer-toolbar">
+<div>
+<span class="eyebrow">STRUCTURE VIEW</span>
+<strong id="structure-title">正在载入…</strong>
+</div>
+<button id="reset-view" class="icon-button" title="重置视角">↺ 重置</button>
+</div>
+<div class="canvas-wrap">
+<div id="molecular-viewer" tabindex="0" aria-label="WebGL全原子结构查看器。方向键旋转，加减键缩放，点击原子选择或测距。">
+</div>
+<div class="viewer-hint">WebGL · 拖动旋转 · Shift 拖动平移 · 滚轮缩放</div>
+<div id="viewer-empty" role="status">正在载入实验结构…</div>
+</div>
+<div class="viewer-controls">
+<label>
+<input id="rep-ribbon" type="checkbox" checked> Ribbon</label>
+<label>
+<input id="rep-stick" type="checkbox"> Sticks</label>
+<label>
+<input id="rep-sphere" type="checkbox"> Spheres</label>
+<label>
+<input id="rep-surface" type="checkbox"> Surface</label>
+<select id="surface-type" aria-label="表面类型">
+<option value="SAS">SAS</option>
+<option value="VDW">van der Waals</option>
+<option value="MS">Molecular surface</option>
+</select>
+<select id="color-mode" aria-label="配色">
+<option value="chain">按链</option>
+<option value="element">按元素</option>
+</select>
+<label>
+<input id="show-hydrogens" type="checkbox"> 已有氢原子</label>
+</div>
+<details class="view-details">
+<summary>链与组分 · 测距 · 导出 PNG</summary>
+<div class="selection-controls">
+<label>链<select id="chain-filter" aria-label="链选择">
+<option value="all">全部链</option>
+</select>
+</label>
+<label>组分<select id="component-filter" aria-label="配体或组分选择">
+<option value="all">全部原子</option>
+<option value="polymer">ATOM 记录</option>
+<option value="hetero">HETATM 组分</option>
+</select>
+</label>
+<button id="focus-selection" class="icon-button">聚焦选择</button>
+<button id="export-view" class="icon-button">导出 PNG</button>
+</div>
+<div class="pick-panel">
+<div>
+<label>
+<input id="measure-mode" type="checkbox"> 点击两原子测距</label>
+<button id="clear-picks" class="text-button">清除选择</button>
+<span id="engine-status">正在初始化 WebGL…</span>
+</div>
+<p id="atom-readout">点击原子查看链、残基和坐标。</p>
+</div>
+<p id="surface-status" class="surface-status">表面仅针对当前结构与所选范围生成。</p>
+<div id="chain-legend" class="chain-legend">
+</div>
+</details>
+</div>
+<aside class="evidence-panel">
+<div>
+<p class="eyebrow">INTERFACE</p>
+<h2 id="case-question">
+</h2>
+<p id="case-note">
+</p>
+<button id="focus-guest" class="secondary">定位界面</button>
+</div>
+<div id="nearby">
+<strong id="near-title">
+</strong>
+<p class="muted tiny">参考结构中，每个残基与焦点组分的最近重原子对。点击可测距。</p>
+<div id="near-list">
+</div>
+<p id="near-current" aria-live="polite">
+</p>
+</div>
+</aside>
+</div>
+</section>
+<section id="budget" class="tab-panel" hidden><div class="section-heading"><div><p class="eyebrow">SEEDS ≠ SAMPLES ≠ RECYCLES</p><h2>生成一批候选，主干要算几次？</h2><p class="muted">本面板计算调用次数，不估算未经实测的秒数或准确率。</p></div><button id="quick-budget" class="secondary">载入探索预算</button></div><div class="budget-grid"><div class="sliders"><label>随机种子 <strong id="seeds-value"></strong><input id="seeds" type="range" min="1" max="20" value="5"></label><label>每 seed 构象数 <strong id="samples-value"></strong><input id="samples" type="range" min="1" max="20" value="5"></label><label>总 trunk passes <strong id="recycles-value"></strong><input id="recycles" type="range" min="1" max="30" value="10"></label><label>Diffusion steps / sample <strong id="steps-value"></strong><input id="steps" type="range" min="10" max="500" step="10" value="200"></label><label>高噪声 token passes <strong id="loops-value"></strong><input id="loops" type="range" min="1" max="10" value="2"></label><label>启用额外 loop 的 diffusion steps <strong id="highsteps-value"></strong><input id="highsteps" type="range" min="0" max="200" value="40"></label></div><div><div class="budget-result"><span>候选结构</span><strong id="budget-candidates">25</strong><p id="budget-formula"></p></div><div class="budget-counts" id="budget-counts"></div><div class="explanation"><h3>这里按主干前向总次数计数。</h3><p>OFold 的 num_recycles=10 对应 10 次前向。官方 AF3 的 10 次回收是初次前向后再做 10 次，共 11 次。</p><p>更少步数是预算选择，并不自动得到经过蒸馏或重新训练的 quick checkpoint。高噪声步数应由实际 sampler 的 σ schedule 统计，当前滑块仅用于情景分析。</p></div></div></div></section>
+<section id="benchmarks" class="tab-panel" hidden>
+<div class="pair-heading"><div><p class="eyebrow">COFOLD ARENA &nbsp; / &nbsp; FOLDBENCH</p><h1>基准数据与版本</h1></div></div>
+<p class="scope-text">按平均 DockQ 展开所有参评版本。同一家族在表中可以占多行，首页的官方前五每个家族只取一名。筛选后，点击模型名即可与同条件下的另一模型逐例比较。</p>
+<div class="source-tools"><label>输入条件<select id="source-mode"><option value="msa">共享 MSA</option><option value="nomsa">无 MSA</option></select></label><span id="source-n"></span></div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="各模型的 DockQ 与达标比例">
+<table><thead><tr><th>模型</th><th>平均 DockQ</th><th>目标数</th><th>训练截止</th><th>≥ 0.23</th><th>≥ 0.49</th><th>≥ 0.80</th></tr></thead><tbody id="source-list"></tbody></table>
+</div>
+<p class="scope-text">ESMFold2-Fast 仅有无 MSA 结果。<a href="?pair=protenix">Protenix v2 的历史分数</a>只在共同有记录的目标上对比。实验坐标来自 <a href="https://www.rcsb.org/" target="_blank" rel="noreferrer">RCSB PDB</a>。本页复算公开结果，未重新运行模型。</p>
+<h2>FoldBench v1 · 六类任务</h2>
+<p class="scope-text"><a href="https://doi.org/10.1038/s41467-025-67127-3" target="_blank" rel="noreferrer">论文及补充表 2、3 ↗</a>　每项任务取五个模型都能评分的界面。点击任务查看官方 AlphaFold 3 和论文版 Protenix（ca0170c2）的结果。各任务采用各自的评价指标与阈值。</p>
+<div id="source-fold"></div>
+</section>
+<footer><span>Tianjing · Molecular Systems</span><span><a href="https://cofoldarena.ai/" target="_blank" rel="noreferrer">CoFold Arena ↗</a>　<a href="https://github.com/BEAM-Labs/FoldBench" target="_blank" rel="noreferrer">FoldBench ↗</a>　<a href="vendor/3dmol-2.5.3/LICENSE">3Dmol.js</a></span></footer>
+</main>
+<script src="workbench.js"></script>
+<script src="structure.js"></script>
+<script src="compare.js"></script>
+<script src="start.js"></script>
+</body></html>
