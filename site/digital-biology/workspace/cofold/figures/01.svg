@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="250" viewBox="0 0 780 250" role="img" aria-labelledby="title desc">
+<title id="title">从分子输入到实验验证</title>
+<desc id="desc">蛋白质 / RNA / DNA / 配体与化学连接。MSA、模板、参考原子特征。共享 trunk 多轮更新 single / pair。条件 diffusion 生成多个原子坐标候选。置信度、排序、结构文件。对实验结构评测 / 下游实验验证</desc>
+<defs>
+<marker id="m0" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 L2.2 5 Z" fill="#4f7168"/></marker>
+<marker id="m1" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 L2.2 5 Z" fill="#166856"/></marker>
+<marker id="m2" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 L2.2 5 Z" fill="#994c22"/></marker>
+</defs>
+<rect width="780" height="250" rx="10" fill="#fffefa"/>
+<g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">
+<path d="M236 62 H280" fill="none" stroke="#4f7168" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m0)"/>
+<path d="M498 62 H542" fill="none" stroke="#4f7168" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m0)"/>
+<path d="M652 101 V146" fill="none" stroke="#4f7168" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m0)"/>
+<path d="M544 187 H500" fill="none" stroke="#4f7168" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m0)"/>
+<path d="M282 187 H238" fill="none" stroke="#4f7168" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m0)"/>
+<g><rect x="20" y="23" width="216" height="78" rx="8" fill="#fffefa" stroke="#b4cbc0" stroke-width="1.3"/>
+<text x="128.0" y="56.1" font-size="16" font-weight="610" fill="#123f36" >01　分子输入</text>
+<text x="128.0" y="78.75" font-size="15" font-weight="460" fill="#3d665c" >蛋白质、核酸、配体与连接</text>
+</g>
+<g><rect x="282" y="23" width="216" height="78" rx="8" fill="#fffefa" stroke="#b4cbc0" stroke-width="1.3"/>
+<text x="390.0" y="56.1" font-size="16" font-weight="610" fill="#123f36" >02　构建特征</text>
+<text x="390.0" y="78.75" font-size="15" font-weight="460" fill="#3d665c" >MSA、模板、参考原子</text>
+</g>
+<g><rect x="544" y="23" width="216" height="78" rx="8" fill="#e7f3ea" stroke="#7ab29e" stroke-width="1.3"/>
+<text x="652.0" y="56.1" font-size="16" font-weight="610" fill="#123f36" >03　共享主干多轮计算</text>
+<text x="652.0" y="78.75" font-size="15" font-weight="460" fill="#3d665c" >更新 single 和 pair</text>
+</g>
+<g><rect x="544" y="148" width="216" height="78" rx="8" fill="#e7f3ea" stroke="#7ab29e" stroke-width="1.3"/>
+<text x="652.0" y="181.1" font-size="16" font-weight="610" fill="#123f36" >04　条件扩散</text>
+<text x="652.0" y="203.75" font-size="15" font-weight="460" fill="#3d665c" >生成多个原子坐标候选</text>
+</g>
+<g><rect x="282" y="148" width="216" height="78" rx="8" fill="#fffefa" stroke="#b4cbc0" stroke-width="1.3"/>
+<text x="390.0" y="181.1" font-size="16" font-weight="610" fill="#123f36" >05　模型输出</text>
+<text x="390.0" y="203.75" font-size="15" font-weight="460" fill="#3d665c" >置信度、排名和结构文件</text>
+</g>
+<g><rect x="20" y="148" width="216" height="78" rx="8" fill="#123f36" stroke="#123f36" stroke-width="1.3"/>
+<text x="128.0" y="181.1" font-size="16" font-weight="610" fill="#fffefa" >06　独立验证</text>
+<text x="128.0" y="203.75" font-size="15" font-weight="460" fill="#d5ece2" >对照实验结构或下游实验</text>
+</g>
+</g></svg>

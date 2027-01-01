@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="388" viewBox="0 0 780 388" role="img" aria-labelledby="title desc">
+<title id="title">模块适配、单卡算子与多卡并行</title>
+<desc id="desc">模型层：MSA / triangle / token attention / diffusion。BioIR：模块适配、processor、执行与采样。cuEq 等本地算子：支持的 fused triangle kernels。Fold-CP：把一个大复合物分布到多 GPU。分片布局 + 通信 + 全局归约。本地 triangle attention 可调用 cuEq / TRIFAST。分布式 triangle multiplication：distributed BMM</desc>
+<defs>
+<marker id="m0" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 L2.2 5 Z" fill="#4f7168"/></marker>
+<marker id="m1" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 L2.2 5 Z" fill="#166856"/></marker>
+<marker id="m2" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 L2.2 5 Z" fill="#994c22"/></marker>
+</defs>
+<rect width="780" height="388" rx="10" fill="#fffefa"/>
+<g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">
+<path d="M140 71 V105" fill="none" stroke="#4f7168" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m0)"/>
+<path d="M530 71 V105" fill="none" stroke="#4f7168" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m0)"/>
+<path d="M530 173 V206" fill="none" stroke="#4f7168" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m0)"/>
+<path d="M140 173 V206" fill="none" stroke="#4f7168" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m0)"/>
+<path d="M407 259 V298" fill="none" stroke="#994c22" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m2)"/>
+<path d="M651 259 V298" fill="none" stroke="#994c22" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m2)"/>
+<g><rect x="18" y="18" width="744" height="53" rx="8" fill="#123f36" stroke="#123f36" stroke-width="1.3"/>
+<text x="390.0" y="50.1" font-size="16" font-weight="610" fill="#fffefa" >模型  ·  MSA、三角运算、token 注意力与扩散模块</text>
+</g>
+<g><rect x="18" y="107" width="244" height="66" rx="8" fill="#e7f3ea" stroke="#7ab29e" stroke-width="1.3"/>
+<text x="140.0" y="134.1" font-size="16" font-weight="610" fill="#123f36" >BioIR</text>
+<text x="140.0" y="156.75" font-size="15" font-weight="460" fill="#3d665c" >模块适配、处理器与采样</text>
+</g>
+<g><rect x="297" y="107" width="465" height="66" rx="8" fill="#e7f3ea" stroke="#7ab29e" stroke-width="1.3"/>
+<text x="529.5" y="134.1" font-size="16" font-weight="610" fill="#123f36" >Fold-CP</text>
+<text x="529.5" y="156.75" font-size="15" font-weight="460" fill="#3d665c" >单个大复合物的计算分布到多张 GPU</text>
+</g>
+<g><rect x="297" y="208" width="465" height="51" rx="8" fill="#fffefa" stroke="#b4cbc0" stroke-width="1.3"/>
+<text x="529.5" y="239.1" font-size="16" font-weight="610" fill="#123f36" >分片布局、通信与全局归约</text>
+</g>
+<g><rect x="18" y="208" width="244" height="84" rx="8" fill="#fffefa" stroke="#b4cbc0" stroke-width="1.3"/>
+<text x="140.0" y="244.1" font-size="16" font-weight="610" fill="#123f36" >cuEq 等本地算子</text>
+<text x="140.0" y="266.75" font-size="15" font-weight="460" fill="#3d665c" >融合受支持的三角运算</text>
+</g>
+<g><rect x="297" y="300" width="221" height="70" rx="8" fill="#fff1e2" stroke="#d69b6e" stroke-width="1.3"/>
+<text x="407.5" y="328.75" font-size="15" font-weight="610" fill="#7d3c19" >本地三角注意力</text>
+<text x="407.5" y="351.4" font-size="14" font-weight="460" fill="#8d4f2c" >可调用 cuEq 或 TRIFAST</text>
+</g>
+<g><rect x="541" y="300" width="221" height="70" rx="8" fill="#fff1e2" stroke="#d69b6e" stroke-width="1.3"/>
+<text x="651.5" y="328.75" font-size="15" font-weight="610" fill="#7d3c19" >分布式三角乘法</text>
+<text x="651.5" y="351.4" font-size="14" font-weight="460" fill="#8d4f2c" >分布式批量矩阵乘法</text>
+</g>
+</g></svg>

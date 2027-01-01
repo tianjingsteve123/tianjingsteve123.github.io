@@ -1,0 +1,473 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="theme-color" content="#123f36"><link rel="icon" href="/favicon.svg"><title>中文评估教程 · Tianjing</title><meta name="description" content="从输入结构、原子对应和指标计算，走到同口径的多模型比较。"><link rel="canonical" href="https://tianjingsteve123.github.io/digital-biology/workspace/cofold/evaluation/"><link rel="stylesheet" href="../reading.css"><link rel="stylesheet" href="../vendor/katex-0.16.11/katex.min.css"></head><body><a class="skip" href="#main">跳至正文</a>
+<header><a class="brand" href="/digital-biology/workspace/">TIANJING<span>MOLECULAR SYSTEMS</span></a><nav><a href="../">评估工作台</a><a href="../deep-dive/">机制课程</a><a href="../architecture/">架构逐模块</a><a href="../server-guide/">Server 精读</a><a href="../openfold3-guide/">训练与数据</a><a href="../source/">源码浏览器</a></nav></header>
+<div class="reading-layout"><aside class="toc"><details open><summary>本篇目录</summary><div class="toc">
+<ul>
+<li><a href="#cif">跨模型结构评估：从一个 CIF 到可比较的实验记录</a><ul>
+<li><a href="#1">1. 第一次启动与验收</a><ul>
+<li><a href="#_1">结构库的十个实验案例</a></li>
+</ul>
+</li>
+<li><a href="#2">2. 先用可证伪的几何对照测试后端</a></li>
+<li><a href="#3">3. 导入一次真实预测</a></li>
+<li><a href="#4-cli-manifest">4. CLI：一个可检查的 manifest</a></li>
+<li><a href="#5-missing-atoms">5. 原子对应与 missing atoms</a></li>
+<li><a href="#6">6. 各指标的计算合同</a></li>
+<li><a href="#7">7. 抗体、肽与大环分别检查什么</a></li>
+<li><a href="#8">8. 怎样判断“哪个模型最好”</a><ul>
+<li><a href="#_2">官网前五如何产生</a></li>
+<li><a href="#_3">如何用第二个模型检查第一个模型的盲点</a></li>
+<li><a href="#protenix-v1-v2">Protenix v1 和 v2 能直接比较吗</a></li>
+<li><a href="#alphafold-3-protenix">经典 AlphaFold 3 与论文版 Protenix</a></li>
+<li><a href="#_4">复核与产品参考</a></li>
+</ul>
+</li>
+<li><a href="#9">9. 实验资产与周更</a></li>
+<li><a href="#10">10. 当前可验证的边界</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details></aside><main id="main"><p class="eyebrow">EVALUATION · 核验 2027-01-01</p><h1 id="cif">中文评估教程</h1><p class="reading-note">本文保留本机完整版的操作方法。浏览器公开版提供模型对比、实验坐标与采样计数。上传结构、Python 指标计算、实验归档和集群作业需要本机或集群环境。</p>
+<p>这个工作台分析导入的模型结果。它不把模型置信度改名为准确率，也不根据滑块生成预测。可在浏览器或随附的 macOS WebView 中使用；界面和计算后端共用同一份数据。</p>
+<h2 id="1">1. 第一次启动与验收</h2>
+<p>在 workspace 根目录双击 <code>launch.command</code>，或执行：</p>
+<pre><code class="language-bash">bash launch.command
+</code></pre>
+<p>macOS 启动 <code>desktop/Tianjing Molecular Systems.app</code>；其他环境可直接运行 <code>app/server.py</code> 并用浏览器打开 <code>http://127.0.0.1:8765</code>。独立配置环境的方法是：</p>
+<pre><code class="language-bash">python3 -m venv .venv
+.venv/bin/python -m pip install -r evaluation/requirements-validated.txt
+.venv/bin/python app/server.py --port 8765
+</code></pre>
+<p><strong>先看同分的两套模型。</strong> 双击 <code>app/paired.html</code> 就能离线比较公开结果。在完整工作台里点“看一组同分案例”，进入 <a href="/digital-biology/workspace/cofold/?benchmark=protein_rna">FoldBench 蛋白–RNA</a>。AlphaFold 3 和 Boltz-1 各有 30/46 个界面达到 DockQ ≥ 0.23。共同命中的是 29 个。8EY8 只有前者达标，8EY7 只有后者达标。若只看百分比，这两处差异都会消失。</p>
+<p>想比较经典模型和新版模型，可以直接看<a href="#8">第 8 节</a>。选择 <strong>AlphaFold 3 × Protenix</strong> 时看 FoldBench 论文里的两个版本。选择 <strong>Protenix v1 × v2</strong> 时看 CoFold Arena 的历史交集。先核对页面上的分母，再解读第二个模型多找到了多少个达标界面。</p>
+<h3 id="_1">结构库的十个实验案例</h3>
+<p>点击案例后选“定位界面”，再点右侧残基。查看器会标出最近的两个重原子和距离。每行取该受体残基到焦点组分的最短距离，阈值严格小于 5 Å。按第一模型的有占有率非水原子计算，受体只取指定链的 ATOM 记录，未扩展晶体对称。三维坐标取自 RCSB PDB。每次选择新参考都会单独保留预测和评估结果，刷新页面前请先导出。</p>
+<div aria-label="表格可横向滚动" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>打开实验参考</th>
+<th>观察范围</th>
+<th>值得检查的细节</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.rcsb.org/structure/1CKA" rel="noreferrer" target="_blank">1CKA</a></td>
+<td>c-Crk SH3 A 与 C3G 肽 B</td>
+<td>B10 无坐标，序列长度不能充当匹配分母。</td>
+</tr>
+<tr>
+<td><a href="https://www.rcsb.org/structure/3PTB" rel="noreferrer" target="_blank">3PTB</a></td>
+<td>胰蛋白酶 A 与同链 BEN A1</td>
+<td>跨链接触为零，口袋里却有 17 个邻近残基。钙 A480 单独处理。</td>
+</tr>
+<tr>
+<td><a href="https://www.rcsb.org/structure/1CWA" rel="noreferrer" target="_blank">1CWA</a></td>
+<td>亲环蛋白 A 与环孢素 C</td>
+<td>C 链有 11 个残基，包括 ATOM 和 HETATM。闭环看原始 LINK。</td>
+</tr>
+<tr>
+<td><a href="https://www.rcsb.org/structure/1LMB" rel="noreferrer" target="_blank">1LMB</a></td>
+<td>DNA 1/2 与阻遏蛋白 3/4</td>
+<td>选择重原子，Cα 模式会丢掉 DNA。</td>
+</tr>
+<tr>
+<td><a href="https://www.rcsb.org/structure/2PTC" rel="noreferrer" target="_blank">2PTC</a></td>
+<td>胰蛋白酶 E 与 BPTI I</td>
+<td>核对 E 链 184A、188A、221A 的插入码。</td>
+</tr>
+<tr>
+<td><a href="https://www.rcsb.org/structure/9LAD" rel="noreferrer" target="_blank">9LAD</a></td>
+<td>VHH B 与 NPTX2 C</td>
+<td>默认 Arena 设置下只有 OpenDDE-v2 达标。</td>
+</tr>
+<tr>
+<td><a href="https://www.rcsb.org/structure/9PUO" rel="noreferrer" target="_blank">9PUO</a></td>
+<td>Fab A/B 与瘦素 C</td>
+<td>同一设置下只有 OFold-High 达标。全结构另含 D/E/F。</td>
+</tr>
+<tr>
+<td><a href="https://www.rcsb.org/structure/9PI9" rel="noreferrer" target="_blank">9PI9</a></td>
+<td>Fab A/B 与 TROP2 E/F</td>
+<td>还有第二份 Fab C/D 和糖基。将门槛从 0.23 调到 0.49 看结论变化。</td>
+</tr>
+<tr>
+<td><a href="https://www.rcsb.org/structure/9GVN" rel="noreferrer" target="_blank">9GVN</a></td>
+<td>Fab C/D 与 IL-5 二聚体 A/B</td>
+<td>MSA 模式下 Mol-1 的 DockQ 为 0.7744，ESMFold2 为 0.0194。第二份 Fab E/F 不参与这次界面分析。</td>
+</tr>
+<tr>
+<td><a href="https://www.rcsb.org/structure/8VTD" rel="noreferrer" target="_blank">8VTD</a></td>
+<td>Fab B/A 与 TIGIT C</td>
+<td>同一模式下 Mol-1 为 0.0591，ESMFold2 为 0.7310。固定 0.49 门槛，与 9GVN 相比，达标的模型换了。</td>
+</tr>
+</tbody>
+</table></div>
+<p>“3D”打开实验结构，旁边的公开分数来自按协议裁剪的界面。没有公开预测坐标时，无法从分数推断模型具体在哪个残基出错。要检验原子级别的分歧，请导入相应模型的原始结构。</p>
+<p>在本机完整版打开 <a href="/digital-biology/workspace/cofold/?case=1CKA">1CKA</a> 展开“用已知位移检查指标”，生成三组对照并进入“本地评估”。全体平移 3 Å 后全局拟合会消去平移。仅平移 B 链时，实测全局重原子 RMSD 约 0.965 Å，固定 A 链后 B 链 RMSD 为 3.000 Å。对照与真实样本分开选择。含对照的结果只能归档为方法校验。3PTB 的受体和小分子同链，界面不预设受体链拟合。</p>
+<p>先在结构页确认：能旋转和缩放；能切换 cartoon、sticks、spheres 和 SAS surface；能选择链与非蛋白组分；点选原子时显示链、残基、原子名；测距模式选择两个原子后显示 Å。SAS 可视化来自固定版本 3Dmol 的表面实现，不代表溶剂可及面积已经按残基量化，也不是静电势。</p>
+<h2 id="2">2. 先用可证伪的几何对照测试后端</h2>
+<pre><code class="language-bash">.venv/bin/python evaluation/run_controls.py \
+  --output-dir runs/evaluation-controls --dockq
+</code></pre>
+<p>这条命令不运行折叠模型。它从附带的 9PI9 提取 A/E 两链，写出三个明确标注的对照，调用真实评估器及官方 DockQ。通过条件不是“程序退出了”，而是几何结果符合已知变换：</p>
+<div aria-label="表格可横向滚动" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>对照</th>
+<th style="text-align: right;">全局 heavy-atom RMSD</th>
+<th style="text-align: right;"><code>lddt_pair_mean</code></th>
+<th style="text-align: right;">固定 E 链后 A 链 RMSD</th>
+<th style="text-align: right;">DockQ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>mmCIF 与自身比较</td>
+<td style="text-align: right;">约 0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">约 0</td>
+<td style="text-align: right;">约 1</td>
+</tr>
+<tr>
+<td>整体旋转平移，预测链改名 P/Q</td>
+<td style="text-align: right;">0.000408 Å</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.000409 Å</td>
+<td style="text-align: right;">0.99999998</td>
+</tr>
+<tr>
+<td>A 链相对 E 平移 3 Å，再整体旋转平移</td>
+<td style="text-align: right;">0.926945 Å</td>
+<td style="text-align: right;">0.978660</td>
+<td style="text-align: right;">3.000007 Å</td>
+<td style="text-align: right;">0.689924</td>
+</tr>
+</tbody>
+</table></div>
+<p>小的非零误差来自 PDB 三位小数坐标舍入。<strong>第三行很重要：链放错了 3 Å，全复合物 RMSD 仍不到 1 Å，局部距离总分仍接近 0.98。</strong> 大量链内距离没有改变，因此不能用一个全局数字判断抗体界面是否正确。DockQ 与固定受体后的偏差回答的是另一层问题。</p>
+<p>本机实测环境为 NumPy 1.26.4、Gemmi 0.7.5、DockQ 2.1.3；结果见 <code>evaluation/validation.json</code>。它验证评估软件，不是任何模型的成绩。</p>
+<h2 id="3">3. 导入一次真实预测</h2>
+<p>从 AlphaFold Server 下载完整结果 ZIP，或取 OpenFold3 输出目录。保留原始下载包，并将结构和 confidence 文件解压到按 <code>target/model/checkpoint/seed/sample</code> 分层的实验目录。</p>
+<p>在结构库和本地评估页依次完成以下操作。</p>
+<ol>
+<li>先选实验案例或导入自定义参考。选择模型，在“模型名、版本与采样信息”内记录 checkpoint、seed、sample_index 和输入说明。不要只填“AF3”，却混用不同版本或采样配置。</li>
+<li>导入一个或多个 PDB/mmCIF。后端读取第一个 model，排除水和 occupancy≤0 的原子；alternate location 按原子占有率选择，尚不重建化学一致的整套 alt conformer。</li>
+<li>为同一目标切换模型标签，再导入第二批预测。若参考也是模型输出，请勾选“参考也是预测”，此时 RMSD/lDDT 只表示预测一致性。在“本地评估”里取消“使用当前参考”可做无参考检查。</li>
+<li>选择 <code>heavy</code>、<code>ca</code> 或 <code>all</code>。全原子评估通常从 heavy atoms 开始；H/D/T 缺失或质子化不一致时，全氢比较未必合适。Cα 仅适用于蛋白主链，不能评估小分子、金属、DNA/RNA 原子或侧链。</li>
+<li>设置链映射，例如预测 P/Q 对应参考 A/E：<code>{"P":"A","Q":"E"}</code>。原子对应还要求残基编号、插入码、残基名、原子名和元素一致。</li>
+<li>抗体–抗原场景可把 E 设为固定拟合链；若抗原是多链组装，输入相应链列表。固定链必须有足够非共线对应原子。</li>
+<li>点击评估。先检查状态和覆盖率，再读分数；映射失败和无参考应保留错误/null，不应填 0。</li>
+<li>查看全局叠合、受体固定后的叠合、逐链误差和逐残基误差。点击局部误差或接触图定位 3D 区域；避免只看自动聚焦的一个漂亮视角。</li>
+<li>导出 JSON 保存本地评估结果和来源。首页的 CSV 导出包含所选基准和模型对的全部配对行。将结果登记到“模型与实验”，可跨会话保留。</li>
+</ol>
+<h2 id="4-cli-manifest">4. CLI：一个可检查的 manifest</h2>
+<p>在 workspace 创建 <code>inputs/eval-manifest.json</code>。以下路径相对这个 JSON 的目录：</p>
+<pre><code class="language-json">{
+  "samples": [
+    {
+      "sample_id": "target01_modelA_seed101_sample0",
+      "model": "modelA",
+      "checkpoint": "exact_checkpoint_or_hash",
+      "seed": 101,
+      "sample_index": 0,
+      "prediction": "../runs/target01/model.cif",
+      "reference": "../references/target01.cif",
+      "selection": "heavy",
+      "chain_map": {"P": "A", "Q": "E"},
+      "fit_reference_chains": ["E"],
+      "dockq_mapping": "PQ:AE",
+      "confidence": {"iptm": 0.81},
+      "timing": {
+        "wall_seconds": 900,
+        "gpu_count": 1,
+        "includes_preprocessing": false,
+        "includes_failed_candidates": true
+      }
+    }
+  ]
+}
+</code></pre>
+<p>这里 <code>iptm: 0.81</code> 是格式示例，必须替换为实际输出；它不会参与几何计算。<code>dockq_mapping</code> 是官方 DockQ 的独立映射参数，不会自动继承本评估器的 <code>chain_map</code>。</p>
+<pre><code class="language-bash">.venv/bin/python evaluation/eval.py \
+  --manifest inputs/eval-manifest.json \
+  --output-dir runs/target01/evaluation \
+  --dockq-executable .venv/bin/DockQ
+</code></pre>
+<p>预期文件为 <code>results.json</code>、<code>summary.csv</code>，启用 DockQ 时还保留它的 JSON、stdout、stderr。部分样本失败仍会写出其余结果，但 CLI 返回非零。对集群流程应在汇总阶段读取失败记录，不能把非零退出改成“全部成功”。</p>
+<h2 id="5-missing-atoms">5. 原子对应与 missing atoms</h2>
+<p>默认是严格匹配。对不上时，先解决 chain、残基编号、插入码、化学组分和 atom name，不要第一步就打开 partial。</p>
+<p>需要显式重编号时在 manifest 增加：</p>
+<pre><code class="language-json">"residue_map": [
+  {"prediction": ["P", "1", ""], "reference": ["A", "101", ""]}
+]
+</code></pre>
+<p><code>--allow-partial</code> 只在原子集合交集上计算，并显示覆盖率。缺失原子不受惩罚，所以删除困难侧链、无序残基或配体片段可能人为提高得分。这种结果应单独分层，不能与严格全原子结果混排。工作台不自动搜索同源链的排列，也不自动枚举配体对称原子；这种歧义须用有化学约束的映射或专门工具解决。</p>
+<h2 id="6">6. 各指标的计算合同</h2>
+<div aria-label="表格可横向滚动" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>输出</th>
+<th>实际含义</th>
+<th>不能据此推出什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rmsd_angstrom</code></td>
+<td>全部对应原子经过一次 proper Kabsch 旋转平移后的均方根偏差</td>
+<td>不是 iRMSD，也不能证明某条链放置正确</td>
+</tr>
+<tr>
+<td><code>chain_metrics</code></td>
+<td>同一链在复合物全局拟合后的 RMSD，以及单独重拟合后的 RMSD</td>
+<td>单链独立拟合会消去对接位移</td>
+</tr>
+<tr>
+<td><code>anchor_fit</code></td>
+<td>仅拟合明确的受体链，把同一变换应用于其他链</td>
+<td>不是自动识别 receptor/ligand 的 DockQ</td>
+</tr>
+<tr>
+<td><code>residue_metrics</code></td>
+<td>全局拟合后的局部 RMSD；关联该残基的距离对分数</td>
+<td>局部实测误差不是预测 pLDDT</td>
+</tr>
+<tr>
+<td><code>lddt_pair_mean</code></td>
+<td>参考跨残基距离&lt;15 Å的无序原子对，误差&lt;0.5/1/2/4 Å比例的平均</td>
+<td>不是声明等同 OpenStructure lDDT；不检验手性</td>
+</tr>
+<tr>
+<td><code>contacts</code></td>
+<td>任意跨链重原子对&lt;5 Å形成的残基接触</td>
+<td>距离近不自动等于氢键、盐桥、π堆积或结合能</td>
+</tr>
+<tr>
+<td><code>interchain_close_contacts</code></td>
+<td>跨链重原子对&lt;2 Å的计数</td>
+<td>不含链内碰撞；无键图豁免，不是 MolProbity clashscore</td>
+</tr>
+<tr>
+<td><code>dockq</code></td>
+<td>官方 DockQ 输出，保留其版本、映射与明细</td>
+<td>默认蛋白界面流程不能直接当作所有配体/核酸的通用评分</td>
+</tr>
+<tr>
+<td><code>cost.gpu_hours</code></td>
+<td>实际/分配 GPU 秒除以3600，按记录的计算范围</td>
+<td>主机 MaxRSS 不是 GPU 峰值显存；wall time不是利用率</td>
+</tr>
+</tbody>
+</table></div>
+<p>一个镜像可保留所有原子间距离，因此距离型 lDDT 可以为 1，而手性已经错误。当前测试专门包含这个反例。小分子、大环和非天然肽必须额外检查分子图、手性、键长/键角、价态、质子化及闭环；网页上的漂亮棒状表示不能代替这些检查。</p>
+<p>部分匹配还有一个更直接的盲点：删去整条B链，只对剩下的A链评分，可以同时得到RMSD接近0、lDDT为1。在独立六原子对照中，prediction coverage为100%，reference coverage只有66.7%。所以必须并列检查双向覆盖率、参考链集合与真正被评分的链；不能只看预测端覆盖率。按原子名匹配也不自动解决配体对称性：交换两个等元素标签，即使坐标点集完全相同，RMSD仍可能变化。见本机研究包内的独立复核记录 `research/GPT63_REVIEW.zh.md`。</p>
+<p>用于选择的参考必须记录<code>reference_kind</code>：实验坐标、另一模型预测、设计生成结构或方法对照有不同含义。<code>require_reference</code>只表示存在比较文件；设计后再预测得到的低RMSD是自洽度，不是对实验真值的准确率。正式界面选择策略要指定参考类别、双向覆盖率、所需参考链，以及使用的DockQ是否实际成功。</p>
+<h2 id="7">7. 抗体、肽与大环分别检查什么</h2>
+<p><strong>抗体–抗原。</strong> 重链、轻链、抗原及糖基保留各自身份。使用稳定的 domain/CDR 编号；报告目标界面的 DockQ、固定抗原后的抗体偏差、CDR 接触和覆盖率。Fab 常数域较大，可能稀释局部 paratope 错误；必要时预先定义 Fv/CDR 子集，不能看完真值后挑最有利的子集。</p>
+<p><strong>线性多肽。</strong> 记录端基、修饰、实际肽长及对接覆盖。自由肽构象和结合构象可以不同；独立拟合肽得到低 RMSD，并不能确认它位于正确位点。</p>
+<p><strong>环肽。</strong> 区分头尾酰胺闭环、侧链桥、二硫键及多环拓扑。头尾闭环加 Cys–Cys 二硫键是双环。确认输入文件和模型输出都保留指定的原子端点；只有末端距离近还不能宣布形成正确共价键。</p>
+<p><strong>大环分子。</strong> 保留完整异构 SMILES/SDF/CCD 身份和参考原子映射；不要用“31 元环”等标题代替键图。整体 RMSD 容易受对称原子编号影响；报告 receptor-fixed pose、环构象与化学有效性时分别说明方法。没有运行真实能量计算时不输出 ΔG。</p>
+<h2 id="8">8. 怎样判断“哪个模型最好”</h2>
+<p>先冻结 BenchmarkSpec，再跑模型。至少记录：target 集、实验结构版本、train cutoff、同源性去重、MSA/模板政策、是否用了参考 pocket、seed×samples、recycle/steps、checkpoint、精度、失败处理、选择规则和计算预算。</p>
+<p>以 target 为统计单位，不能把一个 target 的 25 个 samples 当作 25 个独立生物样本。分别报告部署可用的 top-1 与看过真值才知道的 best-of-N；两者不能混用。跨模型的 ipTM/pLDDT 没有自动校准；避免把所有模型 confidence 放在同一阈值上排名。</p>
+<p>对于 CoFold Arena，读取具体版本和时间窗，确认所评估的 checkpoint。OpenFold3 preview2 的榜单结果不能直接移到本工作区的 OpenBind-0。平均 DockQ、达到某个界面质量阈值的比例、尾部失败率和成本可能给出不同排序。评测窗口跨过某模型训练截止日期时，应检查更严格的 post-cutoff 子集。</p>
+<p>平台目前保留外部基准来源与本地结果，<strong>不会把方法校验、教学结构或不完整协议自动汇总成总榜</strong>。排名还需要 target-level 配对、预先声明的选择规则、失败分母及不确定区间。</p>
+<h3 id="_2">官网前五如何产生</h3>
+<p>2027-01-01 核对了 <a href="https://cofoldarena.ai/" rel="noreferrer" target="_blank">CoFold Arena</a> 的默认榜。浏览器直连失败后，重新下载官网资源，用同一域名下的离线回放读取筛选项和名次，再逐条复算。官网更新日为 2026-12-25，最近一批目标发布于 2026-12-16。下表保留这次核验结果，方便以后对照周更。</p>
+<p>默认选择抗体–蛋白抗原，包含 Fab 和 VHH，Unseen 窗口为 2025-07-01 至 2026-12-25。打开 MSA、Group lineages 和 Rank lineages，按 Mean DockQ 从高到低排序。每个模型家族只占一个名次。右侧三列是 277 个目标里分别达到三个门槛的数量，同一个目标可以同时计入三列。</p>
+<div aria-label="表格可横向滚动" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">官网名次</th>
+<th>模型</th>
+<th style="text-align: right;">平均 DockQ</th>
+<th style="text-align: right;">≥ 0.23</th>
+<th style="text-align: right;">≥ 0.49</th>
+<th style="text-align: right;">≥ 0.80</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>OFold-High</td>
+<td style="text-align: right;">0.39642</td>
+<td style="text-align: right;">141</td>
+<td style="text-align: right;">124</td>
+<td style="text-align: right;">66</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>OpenDDE-v2</td>
+<td style="text-align: right;">0.38692</td>
+<td style="text-align: right;">145</td>
+<td style="text-align: right;">120</td>
+<td style="text-align: right;">61</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td><a href="https://github.com/molence/Mol-1" rel="noreferrer" target="_blank">Mol-1</a></td>
+<td style="text-align: right;">0.34883</td>
+<td style="text-align: right;">133</td>
+<td style="text-align: right;">104</td>
+<td style="text-align: right;">41</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td><a href="https://github.com/DivergenceLabs/promera2" rel="noreferrer" target="_blank">Promera-2</a></td>
+<td style="text-align: right;">0.32151</td>
+<td style="text-align: right;">120</td>
+<td style="text-align: right;">94</td>
+<td style="text-align: right;">45</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td><a href="https://huggingface.co/biohub/ESMFold2" rel="noreferrer" target="_blank">ESMFold2</a></td>
+<td style="text-align: right;">0.25822</td>
+<td style="text-align: right;">94</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">26</td>
+</tr>
+</tbody>
+</table></div>
+<p>点击首页前五中的模型进入配对比较。若在原始分数表展开同一家族，OpenDDE 和 OpenDDE-AbAg 也会出现，Promera-2 和 ESMFold2 在逐模型排序中就排到第六和第七。440 个目标的完整窗口还与部分模型的训练日期重叠。解释官方名次时，要保留分组规则和时间窗。</p>
+<h3 id="_3">如何用第二个模型检查第一个模型的盲点</h3>
+<p><a href="https://cofoldarena.ai/methodology" rel="noreferrer" target="_blank">Arena 协议</a>为 AF3 类模型设置 10 次主干前向、1 个 seed 和 5 个 diffusion samples，每个模型根据自身置信度选 Top-1。共享 MSA 模式提供相同的未配对 MSA，各模型自行处理链间配对。277 个目标来自 276 个 PDB。9YXV 有两个抗体条目，配对键必须含抗体 ID。工作台按输入模式配对。在 22 个现役模型中，有 21 个提供 MSA 模式的成绩，全部 22 个都提供无 MSA 模式的成绩。<a href="https://huggingface.co/biohub/ESMFold2-Fast" rel="noreferrer" target="_blank">ESMFold2-Fast</a> 只有无 MSA 分数。<a href="https://huggingface.co/biohub/ESMFold2.1" rel="noreferrer" target="_blank">ESMFold2.1</a> 作为独立版本跟踪，不沿用 2.0 的成绩。</p>
+<div aria-label="表格可横向滚动" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>DockQ 门槛</th>
+<th style="text-align: right;">两者达标</th>
+<th style="text-align: right;">仅 OFold-High</th>
+<th style="text-align: right;">仅 OpenDDE-v2</th>
+<th style="text-align: right;">均未达标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>≥ 0.23</td>
+<td style="text-align: right;">105</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">96</td>
+</tr>
+<tr>
+<td>≥ 0.49</td>
+<td style="text-align: right;">84</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">117</td>
+</tr>
+<tr>
+<td>≥ 0.80</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">182</td>
+</tr>
+</tbody>
+</table></div>
+<p>每行是同一批目标和共享 MSA。以中间一行为例，A 命中 124 个，B 命中 120 个。加入 B 后，有 36 个原本失败的目标多了一份达标的候选。至少一份达标的比例是 160/277，即 57.8%。<strong>这只给出了知道答案时的覆盖上限。</strong> 若最终只能交付一份结构，选择器也会犯错。需要与等 GPU 小时的单模型多采样组比较。把选样规则冻结在独立验证集上，在留出集报告 Top-1、失败率与成本。不同模型的原始置信度不可直接跨模型取最大值。</p>
+<p>再选 <strong>Mol-1 × ESMFold2</strong>，保持 MSA 和 DockQ ≥ 0.49。两者各自命中 104 和 80 个目标，其中 58 个重合。仅 Mol-1 命中 46 个，仅 ESMFold2 命中 22 个，两者都没命中 151 个。合起来至少一个达标的有 104 + 22 = 126 个。即使只看平均分排在第五，ESMFold2 也在 Mol-1 漏掉的 173 个目标中补上了 22 个。打开 9GVN 和 8VTD，可以分别查看这两种分歧对应的实验界面。</p>
+<h3 id="protenix-v1-v2">Protenix v1 和 v2 能直接比较吗</h3>
+<p>先选 <strong>Protenix v1 × v2</strong>，再核对两个版本的训练截止日期。<a href="https://github.com/bytedance/Protenix" rel="noreferrer" target="_blank">Protenix</a> 在 Arena 有两份 v1 记录。<a href="https://github.com/bytedance/Protenix/blob/85767b811c40ed46e73a9b39519cf6bfca8701ba/docs/PX2.pdf" rel="noreferrer" target="_blank">v2</a> 在这次快照中已标为 <code>retired</code>，官网未说明原因。v2 有分数的最后一个目标发布日为 2026-11-04，此后 13 个目标缺测。三者只能在 <strong>264/277 个共同目标</strong>上做历史比较。其余 13 个保留空值，不计为 0。下表使用 MSA，门槛固定为 DockQ ≥ 0.49。</p>
+<div aria-label="表格可横向滚动" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Arena 版本</th>
+<th>训练截止</th>
+<th style="text-align: right;">277 个目标中有分数的数量</th>
+<th style="text-align: right;">共同 264 个目标的平均 DockQ</th>
+<th style="text-align: right;">共同 264 个目标中的达标数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Protenix-v1</td>
+<td>2021-09-30</td>
+<td style="text-align: right;">277</td>
+<td style="text-align: right;">0.22110</td>
+<td style="text-align: right;">56</td>
+</tr>
+<tr>
+<td>Protenix-v1-20250630</td>
+<td>2025-06-30</td>
+<td style="text-align: right;">277</td>
+<td style="text-align: right;">0.23052</td>
+<td style="text-align: right;">60</td>
+</tr>
+<tr>
+<td>Protenix-v2 · 历史</td>
+<td>2021-09-30</td>
+<td style="text-align: right;">264</td>
+<td style="text-align: right;">0.32199</td>
+<td style="text-align: right;">93</td>
+</tr>
+</tbody>
+</table></div>
+<p>比较训练截止相同的 v1 和 v2，两者都达标 45 个，仅 v1 达标 11 个，仅 v2 达标 48 个，均未达标 160 个。换成 2025 年截止的 v1，四项依次为 48、12、45、159。即使 v2 总命中更多，改用 v2 仍会丢掉一部分 v1 做对的目标。训练截止相同也无法排除架构、训练数据处理和选样方式的差异。</p>
+<p><strong>第三个模型还能补多少？</strong> 把 Mol-1 和 ESMFold2 也限制在这 264 个目标上，两者各命中 100、77 个，合并后覆盖 121 个。再加入 v2，覆盖增至 134 个，独有贡献为 13 个。若直接用 134 减去前面 277 个目标算出的 126，就会把目标集变化误算成模型贡献。</p>
+<h3 id="alphafold-3-protenix">经典 AlphaFold 3 与论文版 Protenix</h3>
+<p>选择 <strong>AlphaFold 3 × Protenix</strong>。本工作台把 <code>AF3-TF</code> 作为 <a href="https://github.com/google-deepmind/alphafold3" rel="noreferrer" target="_blank">Google DeepMind AlphaFold 3</a> 的别名，<a href="https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/run_alphafold.py#L381-L403" rel="noreferrer" target="_blank">官方推理代码</a>使用 JAX 和 Haiku。当前 Arena 缺少官方 AF3 的同口径记录，因此在 FoldBench v1 比较。论文<a href="https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-025-67127-3/MediaObjects/41467_2025_67127_MOESM1_ESM.pdf" rel="noreferrer" target="_blank">补充表 2</a>列出 <a href="https://github.com/google-deepmind/alphafold3/tree/948827f41128675d170dcddb0606bc9b62f2d62f" rel="noreferrer" target="_blank">AF3 提交 948827f</a> 和 <a href="https://github.com/bytedance/Protenix/tree/ca0170c256cc1e39ac2b4f330401a6419f0e97f3" rel="noreferrer" target="_blank">Protenix 提交 ca0170c</a>。保留原表的 Protenix 名称，不将这组分数归入 Arena 的 v1 或 v2。</p>
+<p>FoldBench 采用 5 seeds × 5 samples，论文记为 10 recycles，按各模型自身分数选 Top-1。以下两行的门槛都是 DockQ ≥ 0.23。</p>
+<div aria-label="表格可横向滚动" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>任务</th>
+<th style="text-align: right;">共同界面</th>
+<th style="text-align: right;">两者达标</th>
+<th style="text-align: right;">仅 AF3</th>
+<th style="text-align: right;">仅 Protenix</th>
+<th style="text-align: right;">均未达标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>抗体–抗原</td>
+<td style="text-align: right;">160</td>
+<td style="text-align: right;">44</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">69</td>
+</tr>
+<tr>
+<td>蛋白–肽</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table></div>
+<p>抗体–抗原中，AF3 命中 78 个，Protenix 命中 57 个，后者仍能补上 13 个。换到蛋白–肽，两者为 29 和 30 个，差距只有一个界面。用一个任务的名次为另一个任务选模型，容易错过这种变化。35 个界面也不足以证明稳定优势。</p>
+<p><a href="https://doi.org/10.1038/s41467-025-67127-3" rel="noreferrer" target="_blank">FoldBench 论文</a>的<a href="https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-025-67127-3/MediaObjects/41467_2025_67127_MOESM4_ESM.xlsx" rel="noreferrer" target="_blank">源数据</a>使用 Supplementary Table 3。先对齐组装体和两条原生链，再取五个模型均可评分的交集。蛋白–蛋白、抗体–抗原、蛋白–配体、蛋白–肽、蛋白–DNA 和蛋白–RNA 的共同界面分别有 237、160、441、35、274 和 46 个。六类共 1,193 个界面，部分属于同一组装体。排除缺测可能高估表现。论文按各模型可评分行给出的百分数保留在“数据来源、缺测与比较方法”中。</p>
+<p>FoldBench 的配体任务同时要求 LRMSD &lt; 2 Å 和 lDDT-PLI &gt; 0.8，其他界面用 DockQ ≥ 0.23。页面沿用论文 v1 结果，未把<a href="https://github.com/BEAM-Labs/FoldBench" rel="noreferrer" target="_blank">官方仓库</a>后来的 v1.1 评分规则混进原表。两套基准的样本预算、目标和评分流程都不同，请在各自面板内比较。</p>
+<h3 id="_4">复核与产品参考</h3>
+<p>在 workspace 根目录执行以下命令。第一条可离线检查文件哈希、全部内置结构的界面距离、分组计数与模型汇总。若已从论文下载工作簿，第二条会从原表重新计算配对数据并校验原始百分数。第三条在更新本地 JSON 后重新生成离线比较页。</p>
+<pre><code class="language-bash">.venv/bin/python evaluation/check_library.py
+.venv/bin/python evaluation/verify_foldbench.py data.xlsx --output foldbench-check.json
+python3 scripts/build_comparison.py
+</code></pre>
+<p>2027-01-01 核对了 <a href="https://www.schrodinger.com/life-science/download/release-notes/" rel="noreferrer" target="_blank">Schrödinger Life Science Suite 2026-4</a> 与 <a href="https://www.chemcomp.com/en/index.htm#latestrelease" rel="noreferrer" target="_blank">CCG MOE 2026.10</a> 的产品信息。借鉴 <a href="https://www.schrodinger.com/platform/products/maestro/" rel="noreferrer" target="_blank">Maestro</a> 的选择联动和 <a href="https://www.chemcomp.com/en/Products.htm#Structure-Based_Design" rel="noreferrer" target="_blank">MOE</a> 的接触分析，工作台把残基列表、原子高亮与测距放在同一视图。这里的距离属于几何观察，化学键级、氢键类型、亲和力和结合能需要另行验证。</p>
+<h2 id="9">9. 实验资产与周更</h2>
+<p>本地评估页可直接将结果登记到“模型与实验”。完整协议的实验会获得比较组 ID；内容相同的重复导入是幂等操作，新内容保留为新记录。SQLite 保存在 <code>runs/registry.sqlite3</code>；JSON 导出用于备份与迁移。</p>
+<pre><code class="language-bash">.venv/bin/python workflow/registry.py import \
+  --input runs/evaluation-controls/registry-import.json
+.venv/bin/python workflow/registry.py export \
+  --output runs/registry-backup.json
+</code></pre>
+<p>每周一上海时间 10:00，工作台核对官网默认榜前五，同时持续跟踪 AlphaFold 3、Protenix-v1 的两份记录、Protenix-v2、Mol-1 和 ESMFold2。换榜时保留旧快照，记录新进、离榜、名次和版本变化。若窗口或目标数量变化，复算新旧两期共同目标后再解释涨跌。若官网无法核验，保留上一次成功快照及日期。</p>
+<p>在 workspace 根目录可离线复核本次快照。</p>
+<pre><code class="language-bash">python3 scripts/track_arena.py
+</code></pre>
+<p>脚本只读取本地文件。更新时先保存官网默认筛选和名次到 <code>research/arena-default.json</code>，再从同一版官网数据更新 <code>catalog/external-benchmarks.json</code> 与 <code>app/data/arena.json</code>。确认来源哈希一致后执行以下步骤。</p>
+<pre><code class="language-bash">python3 scripts/track_arena.py --save
+python3 scripts/track_arena.py
+.venv/bin/python evaluation/check_library.py
+python3 scripts/build_comparison.py
+</code></pre>
+<p><code>--save</code> 检查筛选条件、家族名次、样本量、均值和三档成功率，按官网日期把记录写入 <code>catalog/arena-history/</code>，并同步首页数据。已有日期的快照若发生实质变化，脚本会停止，需核对官网修订记录。更新模型时另存仓库、许可、论文、checkpoint 和配置。实际运行基线要经过独立测试才更换。</p>
+<h2 id="10">10. 当前可验证的边界</h2>
+<p>这是一个本机研究工作台：真实 WebGL、PDB/mmCIF、几何计算、DockQ、候选比较、Slurm 计划和本地记录已经有运行证据。没有实际 GPU 模型预测，也没有真实集群吞吐测量。尚未实现商业套件的整套量子化学、自由能、分子准备、企业权限/审计、远程多租户作业服务或经过验证的 <code>.mae</code>/<code>.ph4</code> 互操作。</p>
+<p>提供的 React 教学实验室只演示合成几何、seed/sample 编号和循环机制。它的 PAE 风格矩阵、表面着色、预设接触标签和动画不进入本评估后端或模型排名。</p></main></div><footer><span>Tianjing · Molecular Systems</span><a href="/digital-biology/workspace/">返回 Workspace</a></footer></body></html>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="333" viewBox="0 0 780 333" role="img" aria-labelledby="title desc">
+<title id="title">截断计算图怎样改变共享参数</title>
+<desc id="desc">初始状态 h0。Fθ pass 1。Fθ pass 2。stop-gradient：保留状态值。Fθ 最后 pass。Loss</desc>
+<defs>
+<marker id="m0" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 L2.2 5 Z" fill="#4f7168"/></marker>
+<marker id="m1" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 L2.2 5 Z" fill="#166856"/></marker>
+<marker id="m2" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 L2.2 5 Z" fill="#994c22"/></marker>
+</defs>
+<rect width="780" height="333" rx="10" fill="#fffefa"/>
+<g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">
+<path d="M124 100 H146" fill="none" stroke="#4f7168" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m0)"/>
+<path d="M248 100 H270" fill="none" stroke="#4f7168" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m0)"/>
+<path d="M372 100 H398" fill="none" stroke="#4f7168" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m0)"/>
+<path d="M533 100 H561" fill="none" stroke="#4f7168" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m0)"/>
+<path d="M667 100 H693" fill="none" stroke="#4f7168" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m0)"/>
+<path d="M729 134 V176 H638 V136" fill="none" stroke="#994c22" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m2)" stroke-dasharray="6 5"/>
+<path d="M586 134 V236 H533 V254" fill="none" stroke="#166856" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m1)"/>
+<path d="M314 283 H198 V136" fill="none" stroke="#166856" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m1)"/>
+<g><rect x="20" y="66" width="104" height="68" rx="8" fill="#fffefa" stroke="#b4cbc0" stroke-width="1.3"/>
+<text x="72.0" y="94.1" font-size="16" font-weight="610" fill="#123f36" >初始状态</text>
+<text x="72.0" y="116.75" font-size="15" font-weight="460" fill="#3d665c" >h₀</text>
+</g>
+<g><rect x="148" y="66" width="100" height="68" rx="8" fill="#fffefa" stroke="#b4cbc0" stroke-width="1.3"/>
+<text x="198.0" y="94.1" font-size="16" font-weight="610" fill="#123f36" >Fθ</text>
+<text x="198.0" y="116.75" font-size="15" font-weight="460" fill="#3d665c" >第 1 轮</text>
+</g>
+<g><rect x="272" y="66" width="100" height="68" rx="8" fill="#fffefa" stroke="#b4cbc0" stroke-width="1.3"/>
+<text x="322.0" y="94.1" font-size="16" font-weight="610" fill="#123f36" >Fθ</text>
+<text x="322.0" y="116.75" font-size="15" font-weight="460" fill="#3d665c" >第 2 轮</text>
+</g>
+<g><rect x="400" y="66" width="133" height="68" rx="8" fill="#fff1e2" stroke="#d69b6e" stroke-width="1.3"/>
+<text x="466.5" y="93.75" font-size="15" font-weight="610" fill="#7d3c19" >stop-gradient</text>
+<text x="466.5" y="116.4" font-size="14" font-weight="460" fill="#8d4f2c" >保留状态值</text>
+</g>
+<g><rect x="563" y="66" width="104" height="68" rx="8" fill="#123f36" stroke="#123f36" stroke-width="1.3"/>
+<text x="615.0" y="94.1" font-size="16" font-weight="610" fill="#fffefa" >Fθ</text>
+<text x="615.0" y="116.75" font-size="15" font-weight="460" fill="#d5ece2" >最后一轮</text>
+</g>
+<g><rect x="695" y="66" width="68" height="68" rx="8" fill="#e7f3ea" stroke="#7ab29e" stroke-width="1.3"/>
+<text x="729.0" y="105.6" font-size="16" font-weight="610" fill="#123f36" >损失</text>
+</g>
+<g><rect x="314" y="256" width="385" height="55" rx="8" fill="#e7f3ea" stroke="#7ab29e" stroke-width="1.3"/>
+<text x="506.5" y="289.1" font-size="16" font-weight="610" fill="#123f36" >优化器更新共享参数 θ，供下一批次使用</text>
+</g>
+<text x="121" y="34" font-size="14" font-weight="620" fill="#166856" >本批次  ·  正向传递状态</text>
+<text x="669" y="198" font-size="14" font-weight="620" fill="#994c22" >反向梯度只到最后一轮</text>
+<path d="M467 144 V194" stroke="#994c22" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="467" y="214" font-size="14" font-weight="620" fill="#994c22" >跨轮导数为零</text>
+<text x="294" y="165" font-size="14" font-weight="620" fill="#166856" >下一批次</text>
+<text x="294" y="185" font-size="14" font-weight="620" fill="#166856" >所有轮次使用新参数</text>
+</g></svg>

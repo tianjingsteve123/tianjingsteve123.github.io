@@ -1,0 +1,1180 @@
+{
+  "repository": "https://github.com/aqlaboratory/openfold-3",
+  "commit": "914f5877c2bbd93f4edfb35d9dfab51319f2611d",
+  "committed_at_utc": "2026-12-23T14:20:12Z",
+  "chapter_sha256": "89a8da7871fdbdd1a5fe9c92b126bfeae9264bd82d1951c3ea8bd5f0a856b18e",
+  "scope": "公开文档与固定提交逐字节比对，PDF 正文与图表复核，示例做语法和引用检查。没有运行 GPU 训练或推理，没有核验 S3 数据全集。",
+  "documents": [
+    {
+      "name": "Installation",
+      "html": {
+        "url": "https://openfold-3.readthedocs.io/en/latest/Installation.html",
+        "fetched_utc": "2027-01-01T14:20:15.339451+00:00",
+        "http_code": "200",
+        "bytes": 47187,
+        "curl_exit": 0,
+        "sha256": "c258691b01772d0cd5d3292135b1a5f1af9ed128ef8cfb2139bf24c9f6e7541b"
+      },
+      "source": {
+        "url": "https://openfold-3.readthedocs.io/en/latest/_sources/Installation.md.txt",
+        "fetched_utc": "2027-01-01T14:43:43.094913+00:00",
+        "http_code": "200",
+        "bytes": 12975,
+        "curl_exit": 0,
+        "sha256": "d9fb5363e2e6d5396bdc48b8c83598c796917ff9b292d8516870981a6e53c26e"
+      },
+      "pinned_source": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/docs/source/Installation.md",
+      "byte_identical": true,
+      "headings": [
+        "OpenFold3 Setup",
+        "Installation",
+        "Pre-requisites",
+        "Modern conda environments with pixi (recommended)",
+        "Installation via pip",
+        "Installation with kernels",
+        "Environment variables",
+        "OpenFold3 Docker Image",
+        "Dockerhub",
+        "GitHub Container Registry (GHCR)",
+        "Building the OpenFold3 Docker Image",
+        "Downloading OpenFold3 model parameters",
+        "Using `setup_openfold`",
+        "Setting OpenFold3 Cache environment variable",
+        "Running OpenFold Tests"
+      ]
+    },
+    {
+      "name": "configuration_reference",
+      "html": {
+        "url": "https://openfold-3.readthedocs.io/en/latest/configuration_reference.html",
+        "fetched_utc": "2027-01-01T14:20:14.492932+00:00",
+        "http_code": "200",
+        "bytes": 87459,
+        "curl_exit": 0,
+        "sha256": "d5df763a436f27228cd945080126e6691a01ff7f78b75e2c13534572b76727e8"
+      },
+      "source": {
+        "url": "https://openfold-3.readthedocs.io/en/latest/_sources/configuration_reference.md.txt",
+        "fetched_utc": "2027-01-01T14:43:51.076993+00:00",
+        "http_code": "200",
+        "bytes": 25700,
+        "curl_exit": 0,
+        "sha256": "6be4ea9eeb7d58d5452c4f1df39395507d1972532fe2a30620e90dcc89f6d1b3"
+      },
+      "pinned_source": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/docs/source/configuration_reference.md",
+      "byte_identical": true,
+      "headings": [
+        "OpenFold3 Configuration Reference",
+        "1. Overview",
+        "2. Important Notes",
+        "3. Configuration Sections",
+        "3.1. Experiment Settings (`experiment_settings`)",
+        "3.2. PyTorch Lightning Trainer Args (`pl_trainer_args`)",
+        "3.3. Model Update (`model_update`)",
+        "3.4. Checkpoint and Cache Paths",
+        "3.5. Data Module Args (`data_module_args`)",
+        "3.6 Checkpoint Configuration (`checkpoint_config`)",
+        "3.7. Dataset Config Kwargs (`dataset_config_kwargs`)",
+        "3.7.1. MSA Settings (`msa`)",
+        "3.7.2. Template Settings (`template`)",
+        "3.7.3 Pocket Sampling Settings (`pocket_sampling`)",
+        "3.8. Output Writer Settings (`output_writer_settings`)",
+        "3.9. MSA Computation Settings (`msa_computation_settings`)",
+        "3.10. Template Preprocessor Settings (`template_preprocessor_settings`)",
+        "4. Default Values Reference"
+      ]
+    },
+    {
+      "name": "contribution",
+      "html": {
+        "url": "https://openfold-3.readthedocs.io/en/latest/contribution.html",
+        "fetched_utc": "2027-01-01T14:20:14.187156+00:00",
+        "http_code": "200",
+        "bytes": 28142,
+        "curl_exit": 0,
+        "sha256": "22878af739d3b7cf01d8eb69add02545de34c56ec3a572bdab5d25b50149fb87"
+      },
+      "source": {
+        "url": "https://openfold-3.readthedocs.io/en/latest/_sources/contribution.md.txt",
+        "fetched_utc": "2027-01-01T14:44:00.355817+00:00",
+        "http_code": "200",
+        "bytes": 6445,
+        "curl_exit": 0,
+        "sha256": "730df776c70a65d528819cef20e8c9a0fc11d00bee5199589ee543154f688a33"
+      },
+      "pinned_source": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/docs/source/contribution.md",
+      "byte_identical": true,
+      "headings": [
+        "OpenFold Contributor’s Guide",
+        "How to make a contribution",
+        "AI contribution guidelines"
+      ]
+    },
+    {
+      "name": "data_pipeline_reference",
+      "html": {
+        "url": "https://openfold-3.readthedocs.io/en/latest/data_pipeline_reference.html",
+        "fetched_utc": "2027-01-01T14:20:14.298815+00:00",
+        "http_code": "200",
+        "bytes": 41682,
+        "curl_exit": 0,
+        "sha256": "7757f268ccdb9852c515c912fba0ae94f137eec1e4fea6dba489ad06b25bd027"
+      },
+      "source": {
+        "url": "https://openfold-3.readthedocs.io/en/latest/_sources/data_pipeline_reference.md.txt",
+        "fetched_utc": "2027-01-01T14:44:08.056514+00:00",
+        "http_code": "200",
+        "bytes": 12719,
+        "curl_exit": 0,
+        "sha256": "89b1dfdabea43e46990b82f82c069166785cafa4f6f0d4b1c9aa394dc430ae83"
+      },
+      "pinned_source": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/docs/source/data_pipeline_reference.md",
+      "byte_identical": true,
+      "headings": [
+        "OpenFold3 Training Data Pipeline",
+        "Overview",
+        "1. PDB Preprocessing",
+        "1.1 Structure Download",
+        "1.2 CCD Preprocessing (recommended but optional)",
+        "1.3 Structure Preprocessing",
+        "2. Alignments",
+        "2.1 MSA Generation",
+        "2.2 MSA Representatives File",
+        "2.3 MSA Preprocessing",
+        "3. Dataset Cache Creation",
+        "3.1 Training Cache",
+        "3.2 Validation Cache",
+        "4. Templates",
+        "4.1 Template Structure Preprocessing",
+        "4.2 Template Cache"
+      ]
+    },
+    {
+      "name": "debugging_how_to",
+      "html": {
+        "url": "https://openfold-3.readthedocs.io/en/latest/debugging_how_to.html",
+        "fetched_utc": "2027-01-01T14:20:15.780151+00:00",
+        "http_code": "200",
+        "bytes": 25493,
+        "curl_exit": 0,
+        "sha256": "d51fd9c0d358824875b5dd7c8ed0827d79465aee1123a2362a5dae1fbcb6717d"
+      },
+      "source": {
+        "url": "https://openfold-3.readthedocs.io/en/latest/_sources/debugging_how_to.md.txt",
+        "fetched_utc": "2027-01-01T14:44:15.607314+00:00",
+        "http_code": "200",
+        "bytes": 2089,
+        "curl_exit": 0,
+        "sha256": "d811c059ddc765445970513a9a188b090f4edcb54e418934b855dc4ef2636df6"
+      },
+      "pinned_source": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/docs/source/debugging_how_to.md",
+      "byte_identical": true,
+      "headings": [
+        "Debugging OpenFold",
+        "Docker",
+        "Prerequisites",
+        "Step 1: Instrument your code",
+        "Step 2: Create a launch configuration",
+        "Step 3: Launch your container",
+        "Step 4: Attach the debugger"
+      ]
+    },
+    {
+      "name": "index",
+      "html": {
+        "url": "https://openfold-3.readthedocs.io/en/latest/",
+        "fetched_utc": "2027-01-01T14:20:17.170563+00:00",
+        "http_code": "200",
+        "bytes": 21239,
+        "curl_exit": 0,
+        "sha256": "c159193a4ec3c0a63750d7d3fb8cea97c2cb74dbf1072ada9f192ffb11a2ef6e"
+      },
+      "source": {
+        "url": "https://openfold-3.readthedocs.io/en/latest/_sources/index.md.txt",
+        "fetched_utc": "2027-01-01T14:44:23.650927+00:00",
+        "http_code": "200",
+        "bytes": 2991,
+        "curl_exit": 0,
+        "sha256": "b63012b983676c0d5e03ea19cd6087ee1a59f09e053e5e7857b3449653d6de50"
+      },
+      "pinned_source": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/docs/source/index.md",
+      "byte_identical": true,
+      "headings": [
+        "OpenFold3-preview",
+        "Quick-Start Guide",
+        "Features"
+      ]
+    },
+    {
+      "name": "inference",
+      "html": {
+        "url": "https://openfold-3.readthedocs.io/en/latest/inference.html",
+        "fetched_utc": "2027-01-01T14:20:18.141898+00:00",
+        "http_code": "200",
+        "bytes": 96061,
+        "curl_exit": 0,
+        "sha256": "e5ae3fb4e17d849627c2bc36b981c89e89dbe55502b0ab27d3bee38a52432788"
+      },
+      "source": {
+        "url": "https://openfold-3.readthedocs.io/en/latest/_sources/inference.md.txt",
+        "fetched_utc": "2027-01-01T14:44:30.583654+00:00",
+        "http_code": "200",
+        "bytes": 34910,
+        "curl_exit": 0,
+        "sha256": "c78bc05cc1304aacd4f5d2e099630ca0640a3fc66361a8c47de273e3d15f8a9a"
+      },
+      "pinned_source": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/docs/source/inference.md",
+      "byte_identical": true,
+      "headings": [
+        "OpenFold3 Inference",
+        "1. Inference features",
+        "1.1 Protein",
+        "1.2 DNA",
+        "1.3 RNA",
+        "1.4 Ligand",
+        "2. Pre-requisites",
+        "3. Running OpenFold3 Inference",
+        "3.1 Input Data: Query JSON",
+        "3.2 Inference Modes by MSA Input",
+        "3.2.1 🚀 Inference with ColabFold MSA Server (Default)",
+        "3.2.2 📂 Inference with Precomputed MSAs",
+        "3.2.3 🚫 Inference Without MSAs",
+        "3.3 Customized Inference Settings Using `runner.yml`",
+        "🏠 Persistent User-Default Configuration",
+        "🖥️ Run on Multiple GPUs or Nodes",
+        "🌱 Change the random seeds for the model",
+        "📦 Output in PDB Format",
+        "📦 Output single and pair model embeddings",
+        "⏩ Skip full confidence model outputs",
+        "⏯️ Resume an interrupted run",
+        "🧠 Low Memory Mode",
+        "🔴 AMD ROCm Inference with Triton Kernels",
+        "🍎 Apple Silicon (MPS) Inference",
+        "🧬 CIF Direct Template Mode",
+        "3.4 Customized ColabFold MSA Server Settings Using `runner.yml`",
+        "Saving MSA outputs",
+        "Running the MSA server separately",
+        "Use a Privately Hosted ColabFold MSA Server",
+        "Save MSAs in A3M Format",
+        "3.5 Using Pocket Constraints",
+        "4. Model Outputs",
+        "4.1 Prediction Outputs (`query/seed/`)",
+        "4.2 Processed MSAs (`main/` and `paired/`)",
+        "4.3 Mapping outputs (`mappings/`)",
+        "4.4 Query Metadata",
+        "4.4.1 Inference Query Set (`inference_query_set.json`)",
+        "4.4.2 Model Config (`model_config.json`)",
+        "4.4.3 Experiment Config (`experiment_config.json`)",
+        "4.5 Embeddings"
+      ]
+    },
+    {
+      "name": "input_format_reference",
+      "html": {
+        "url": "https://openfold-3.readthedocs.io/en/latest/input_format_reference.html",
+        "fetched_utc": "2027-01-01T14:20:20.067542+00:00",
+        "http_code": "200",
+        "bytes": 57458,
+        "curl_exit": 0,
+        "sha256": "a2edd1df5023e3de196955ca8f4011c1f2df996d6764473bc4c6404802bd07a1"
+      },
+      "source": {
+        "url": "https://openfold-3.readthedocs.io/en/latest/_sources/input_format_reference.md.txt",
+        "fetched_utc": "2027-01-01T14:44:34.964876+00:00",
+        "http_code": "200",
+        "bytes": 16695,
+        "curl_exit": 0,
+        "sha256": "1e057b0e8621ab84ecb068de729cccf067e14ae0b8ca2cd4faf5ffce45217310"
+      },
+      "pinned_source": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/docs/source/input_format_reference.md",
+      "byte_identical": true,
+      "headings": [
+        "OpenFold3 Input Format",
+        "1. High-level Structure",
+        "2. Queries",
+        "3. Chains",
+        "3.1. Protein chains",
+        "3.2. RNA Chains",
+        "3.3. DNA Chains",
+        "3.4. Small Molecule / Ligand Chains",
+        "4. Pocket Constraints",
+        "5. Example Input Json for a Single Query Complex"
+      ]
+    },
+    {
+      "name": "kernels",
+      "html": {
+        "url": "https://openfold-3.readthedocs.io/en/latest/kernels.html",
+        "fetched_utc": "2027-01-01T14:20:20.238452+00:00",
+        "http_code": "200",
+        "bytes": 20485,
+        "curl_exit": 0,
+        "sha256": "89a9656d7907b460f7966a69a00ada4c253666cce170223297f76b3e04f02b11"
+      },
+      "source": {
+        "url": "https://openfold-3.readthedocs.io/en/latest/_sources/kernels.md.txt",
+        "fetched_utc": "2027-01-01T14:44:36.175265+00:00",
+        "http_code": "200",
+        "bytes": 1749,
+        "curl_exit": 0,
+        "sha256": "146e6cf172e937ea3c2dbc4e3d8536a92c55b1782f08853b163587ba2e38ff4c"
+      },
+      "pinned_source": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/docs/source/kernels.md",
+      "byte_identical": true,
+      "headings": [
+        "cuEquivariance Kernels"
+      ]
+    },
+    {
+      "name": "modern-conda-environments-with-pixi",
+      "html": {
+        "url": "https://openfold-3.readthedocs.io/en/latest/modern-conda-environments-with-pixi.html",
+        "fetched_utc": "2027-01-01T14:43:36.029160+00:00",
+        "http_code": "200",
+        "bytes": 17832,
+        "curl_exit": 0,
+        "sha256": "b2872bb0fc87eb1c98582a28e08626558b96da0ae89e00e299aa11d937a604cc"
+      },
+      "source": {
+        "url": "https://openfold-3.readthedocs.io/en/latest/_sources/modern-conda-environments-with-pixi.md.txt",
+        "fetched_utc": "2027-01-01T14:44:39.155532+00:00",
+        "http_code": "200",
+        "bytes": 701,
+        "curl_exit": 0,
+        "sha256": "ede94a8460928ef8ba4110ba3eb7fc5f218c4879a5b7f01f4a20deeea1d5b319"
+      },
+      "pinned_source": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/docs/source/modern-conda-environments-with-pixi.md",
+      "byte_identical": true,
+      "headings": [
+        "Modern OpenFold conda environments with pixi"
+      ]
+    },
+    {
+      "name": "parameters_reference",
+      "html": {
+        "url": "https://openfold-3.readthedocs.io/en/latest/parameters_reference.html",
+        "fetched_utc": "2027-01-01T14:37:43.552634+00:00",
+        "http_code": "200",
+        "bytes": 40779,
+        "curl_exit": 0,
+        "sha256": "4bfa34a05dc5c35e906e275991bbf35611b7bca6a761007ee9794ab0243c25a6"
+      },
+      "source": {
+        "url": "https://openfold-3.readthedocs.io/en/latest/_sources/parameters_reference.md.txt",
+        "fetched_utc": "2027-01-01T14:44:39.884249+00:00",
+        "http_code": "200",
+        "bytes": 2508,
+        "curl_exit": 0,
+        "sha256": "c707f1e12aa4297c12adc65c94c5fe9482edbe5cd163f80e4d970a79d7986e99"
+      },
+      "pinned_source": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/docs/source/parameters_reference.md",
+      "byte_identical": true,
+      "headings": [
+        "OpenFold3 Parameters",
+        "How do I use an older set of parameters?",
+        "Which parameters is OpenFold3 using?"
+      ]
+    },
+    {
+      "name": "precomputed_msa_explanation",
+      "html": {
+        "url": "https://openfold-3.readthedocs.io/en/latest/precomputed_msa_explanation.html",
+        "fetched_utc": "2027-01-01T14:37:43.878356+00:00",
+        "http_code": "200",
+        "bytes": 58479,
+        "curl_exit": 0,
+        "sha256": "d1b4d21ce98989964a143db36c2428fc42347b0986ebfb2e7775823cc89ad1b3"
+      },
+      "source": {
+        "url": "https://openfold-3.readthedocs.io/en/latest/_sources/precomputed_msa_explanation.md.txt",
+        "fetched_utc": "2027-01-01T14:44:40.606750+00:00",
+        "http_code": "200",
+        "bytes": 17035,
+        "curl_exit": 0,
+        "sha256": "ce25e437351930c13c350e9ab3fd675e424d8e3b597a19f40629733fd7e987fb"
+      },
+      "pinned_source": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/docs/source/precomputed_msa_explanation.md",
+      "byte_identical": true,
+      "headings": [
+        "Understanding Precomputed MSA Handling",
+        "1. MSA Input Feature Components",
+        "2. MSASettings Reference",
+        "3. Online MSA Pairing",
+        "4. MSA Reusing Utility",
+        "5. Preparsing Raw MSAs into NPZ Format"
+      ]
+    },
+    {
+      "name": "precomputed_msa_generation_how_to",
+      "html": {
+        "url": "https://openfold-3.readthedocs.io/en/latest/precomputed_msa_generation_how_to.html",
+        "fetched_utc": "2027-01-01T14:20:24.798612+00:00",
+        "http_code": "200",
+        "bytes": 30910,
+        "curl_exit": 0,
+        "sha256": "0ff1f00b9959d12e9bff28f8f99f57f2d33bd30cdebe97b1b3009801eef8fe1e"
+      },
+      "source": {
+        "url": "https://openfold-3.readthedocs.io/en/latest/_sources/precomputed_msa_generation_how_to.md.txt",
+        "fetched_utc": "2027-01-01T14:44:43.961022+00:00",
+        "http_code": "200",
+        "bytes": 8289,
+        "curl_exit": 0,
+        "sha256": "f4264371d2f896898e04c589f76730e11dffd73ded0bf00a06e1e70365b30d8f"
+      },
+      "pinned_source": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/docs/source/precomputed_msa_generation_how_to.md",
+      "byte_identical": true,
+      "headings": [
+        "OpenFold3-Style Precomputed MSA Generation",
+        "1. Usage",
+        "2. Output",
+        "3. Preparsing MSAs into NPZ format",
+        "4. Adding MSA Paths to the Inference Query Json",
+        "5. Best Practices and Additional Notes"
+      ]
+    },
+    {
+      "name": "precomputed_msa_how_to",
+      "html": {
+        "url": "https://openfold-3.readthedocs.io/en/latest/precomputed_msa_how_to.html",
+        "fetched_utc": "2027-01-01T14:37:46.081671+00:00",
+        "http_code": "200",
+        "bytes": 65769,
+        "curl_exit": 0,
+        "sha256": "e8517de0cbd2b23ab07876d4a1ecb598d5e7da5d9591d1ed2acecc4df737f751"
+      },
+      "source": {
+        "url": "https://openfold-3.readthedocs.io/en/latest/_sources/precomputed_msa_how_to.md.txt",
+        "fetched_utc": "2027-01-01T14:44:43.513005+00:00",
+        "http_code": "200",
+        "bytes": 29050,
+        "curl_exit": 0,
+        "sha256": "ac550f16ed402cb859a78671fcb2c803f7e60d9d2e6a0db33a1816292ca47dfe"
+      },
+      "pinned_source": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/docs/source/precomputed_msa_how_to.md",
+      "byte_identical": true,
+      "headings": [
+        "Precomputed MSA Use in the OpenFold3 Inference Pipeline",
+        "1. Precomputed MSA Files",
+        "1.1. General MSA File Format",
+        "STOCKHOLM 1.0",
+        "STOCKHOLM 1.0",
+        "1.2. Providing Species Information for Online Pairing",
+        "2. Precomputed MSA Directory Structure and File Name Conventions",
+        "2.1. Chains with Identical Sequences",
+        "3. Preparsing Raw MSAs into NPZ Format",
+        "4. Specifying Paths in the Inference Query File",
+        "4.1. Direct File Paths",
+        "4.2. Folder Containing Alignments per Chain",
+        "4.3. Preparsed NPZ File Containing Contents of All Alignment Files",
+        "4.4. Pre-Paired MSAs in the Inference Query",
+        "5. Modifying MSA Settings for Custom Precomputed MSAs",
+        "6. Troubleshooting"
+      ]
+    },
+    {
+      "name": "template_explanation",
+      "html": {
+        "url": "https://openfold-3.readthedocs.io/en/latest/template_explanation.html",
+        "fetched_utc": "2027-01-01T14:20:26.793814+00:00",
+        "http_code": "200",
+        "bytes": 17084,
+        "curl_exit": 0,
+        "sha256": "78cd4a2f2aa87df8d4d8386f5b2e38bc190bfdf38c763dab9e01f88d31a65130"
+      },
+      "source": {
+        "url": "https://openfold-3.readthedocs.io/en/latest/_sources/template_explanation.md.txt",
+        "fetched_utc": "2027-01-01T14:44:44.644214+00:00",
+        "http_code": "200",
+        "bytes": 82,
+        "curl_exit": 0,
+        "sha256": "f6226b7e90810635c82624f90585aa2c8cb1fe8179326430443ef184ddb81359"
+      },
+      "pinned_source": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/docs/source/template_explanation.md",
+      "byte_identical": true,
+      "headings": [
+        "Understanding Template Handling (Upcoming)"
+      ]
+    },
+    {
+      "name": "template_how_to",
+      "html": {
+        "url": "https://openfold-3.readthedocs.io/en/latest/template_how_to.html",
+        "fetched_utc": "2027-01-01T14:20:26.244331+00:00",
+        "http_code": "200",
+        "bytes": 65002,
+        "curl_exit": 0,
+        "sha256": "df76eaa05b221f9c7f6751699c3afcbe25e8e33fb37fc7cc753b9c4f652e9aa5"
+      },
+      "source": {
+        "url": "https://openfold-3.readthedocs.io/en/latest/_sources/template_how_to.md.txt",
+        "fetched_utc": "2027-01-01T14:44:47.034377+00:00",
+        "http_code": "200",
+        "bytes": 21289,
+        "curl_exit": 0,
+        "sha256": "991b8b2bddb801755245aadedfe67d4e435d70fdceac034282120f4901973f46"
+      },
+      "pinned_source": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/docs/source/template_how_to.md",
+      "byte_identical": true,
+      "headings": [
+        "Running OpenFold3 Inference with Templates",
+        "1. Template Files",
+        "Alignment-Based Mode (Traditional)",
+        "CIF Direct Mode (Simplified)",
+        "1.1. Template Alignment File Format (Alignment-Based Mode)",
+        "1.1.1. STO",
+        "1.1.2. A3M",
+        "1.1.3. M8",
+        "1.2. Template Structure File Format (Alignment-Based Mode)",
+        "2. Specifying Template Information in the Inference Query File",
+        "2.1. Specifying Alignments (Alignment-Based Mode)",
+        "2.2. Using Specific Templates (Alignment-Based Mode)",
+        "2.3. CIF Direct Templates (No Alignments Required)",
+        "How It Works",
+        "Usage Example",
+        "Configuration",
+        "Important Notes",
+        "3. Optimizations for High-Throughput Workflows",
+        "3.1. Template Alignment Preprocessing",
+        "3.1.1. Precomputed Template Alignments",
+        "3.1.2. Template Precache",
+        "3.1.2. Template Cache",
+        "3.2. Template Structure Preprocessing"
+      ]
+    },
+    {
+      "name": "training",
+      "html": {
+        "url": "https://openfold-3.readthedocs.io/en/latest/training.html",
+        "fetched_utc": "2027-01-01T14:20:27.551412+00:00",
+        "http_code": "200",
+        "bytes": 47408,
+        "curl_exit": 0,
+        "sha256": "7c0f4996e83c23f9968afc6e607e82dde06d6d11b01e23868101819a468b0ac7"
+      },
+      "source": {
+        "url": "https://openfold-3.readthedocs.io/en/latest/_sources/training.md.txt",
+        "fetched_utc": "2027-01-01T14:44:47.647741+00:00",
+        "http_code": "200",
+        "bytes": 8173,
+        "curl_exit": 0,
+        "sha256": "99f4ab3056d7d61906e6d58184d7332855d3876a5a73a7ee32aeb0c1f50f9832"
+      },
+      "pinned_source": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/docs/source/training.md",
+      "byte_identical": true,
+      "headings": [
+        "OpenFold3 Training",
+        "1. Prerequisites",
+        "2. Download the Dataset",
+        "3. Prepare the Training Config",
+        "3.1 Basic Training Config",
+        "4. Launch Training",
+        "4.1 Single-GPU Training",
+        "4.2 Multi-GPU Training",
+        "5. Monitoring Training",
+        "6. Checkpointing and Resuming",
+        "6.1 Checkpoint Configuration",
+        "6.2 Resuming Training",
+        "7. Fine-tuning",
+        "7.1 Starting from a pre-trained checkpoint",
+        "7.2 Inferencing on fine-tuning checkpoints"
+      ]
+    },
+    {
+      "name": "understanding_dataset_caches",
+      "html": {
+        "url": "https://openfold-3.readthedocs.io/en/latest/understanding_dataset_caches.html",
+        "fetched_utc": "2027-01-01T14:20:29.532424+00:00",
+        "http_code": "200",
+        "bytes": 56817,
+        "curl_exit": 0,
+        "sha256": "c7dc7dd7973616a95dc14f1b255eb0ffac69199cb73ae07ceac3aa93119cd773"
+      },
+      "source": {
+        "url": "https://openfold-3.readthedocs.io/en/latest/_sources/understanding_dataset_caches.md.txt",
+        "fetched_utc": "2027-01-01T14:44:48.068994+00:00",
+        "http_code": "200",
+        "bytes": 16267,
+        "curl_exit": 0,
+        "sha256": "85463492a97e6cdf3259ea8040e42d6b59839296edcd867c5941168b25002ae5"
+      },
+      "pinned_source": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/docs/source/understanding_dataset_caches.md",
+      "byte_identical": true,
+      "headings": [
+        "Understanding Dataset Caches",
+        "Metadata Cache",
+        "Structure Data",
+        "Reference Molecule Data",
+        "SDF File Format",
+        "Training Cache",
+        "Training Cache Reference Molecule Data",
+        "Validation Cache"
+      ]
+    }
+  ],
+  "reports": [
+    {
+      "id": "p1",
+      "pages": 8,
+      "pinned_report": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/assets/of3p1_technical_report.pdf",
+      "copies": [
+        {
+          "url": "https://raw.githubusercontent.com/aqlaboratory/openfold-3/914f5877c2bbd93f4edfb35d9dfab51319f2611d/assets/of3p1_technical_report.pdf",
+          "fetched_utc": "2027-01-01T14:38:40.831900+00:00",
+          "http_code": "200",
+          "bytes": 2256804,
+          "curl_exit": 0,
+          "sha256": "6b1e807bc11773b1dd09a85da4bd80ab776c81d5ea247807ad75561dd0deebe8"
+        }
+      ],
+      "byte_identical": true
+    },
+    {
+      "id": "p2",
+      "pages": 12,
+      "pinned_report": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/assets/of3p2_technical_report.pdf",
+      "copies": [
+        {
+          "url": "https://portal.openfold.io/reports/of3p2_technical_report.pdf",
+          "fetched_utc": "2027-01-01T14:44:29.893932+00:00",
+          "http_code": "200",
+          "bytes": 2824029,
+          "curl_exit": 0,
+          "sha256": "24266be0351e8b1fbb877fe99c21253c471fd3b201ce31f789144e38c1953d4f"
+        },
+        {
+          "url": "https://portal.openfold.omsf.io/reports/of3p2_technical_report.pdf",
+          "fetched_utc": "2027-01-01T14:44:37.246913+00:00",
+          "http_code": "200",
+          "bytes": 2824029,
+          "curl_exit": 0,
+          "sha256": "24266be0351e8b1fbb877fe99c21253c471fd3b201ce31f789144e38c1953d4f"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/aqlaboratory/openfold-3/914f5877c2bbd93f4edfb35d9dfab51319f2611d/assets/of3p2_technical_report.pdf",
+          "fetched_utc": "2027-01-01T14:38:55.463663+00:00",
+          "http_code": "200",
+          "bytes": 2824029,
+          "curl_exit": 0,
+          "sha256": "24266be0351e8b1fbb877fe99c21253c471fd3b201ce31f789144e38c1953d4f"
+        }
+      ],
+      "byte_identical": true
+    }
+  ],
+  "other_sources": [
+    {
+      "url": "https://openbind.uk/news/blog-openbind-0-advancing-open-molecular-structure-prediction/",
+      "fetched_utc": "2027-01-01T14:37:56.592533+00:00",
+      "http_code": "200",
+      "bytes": 242192,
+      "curl_exit": 0,
+      "sha256": "570063ecc2a6b993cd21829ee7c2c2690e46801a84623724b2eb8c176a7df63f",
+      "scope": "OpenBind-0 的数据截止日及 RnP 联合成功率"
+    },
+    {
+      "url": "https://api.github.com/repos/aqlaboratory/openfold-3/commits/main",
+      "fetched_utc": "2027-01-01T14:20:33.463574+00:00",
+      "http_code": "200",
+      "bytes": 8605,
+      "curl_exit": 0,
+      "sha256": "b5740670f04a597230feec50210c1f888a0b6731e8e01503826b3dbc30ac5d2c",
+      "scope": "仓库主分支提交查询"
+    },
+    {
+      "url": "https://portal.openfold.omsf.io/datasets",
+      "fetched_utc": "2027-01-01T14:20:44.367397+00:00",
+      "http_code": "200",
+      "bytes": 1650,
+      "curl_exit": 0,
+      "sha256": "aceca008f88d33cbf478e209fc35c26e628a8211c1fcd93aba2582375677c8a6",
+      "scope": "仅站点外壳，无法据此断言数据完整性"
+    }
+  ],
+  "retrieval_failures": [
+    {
+      "url": "https://openfold-3.readthedocs.io/en/latest/modern-conda-environments-with-pixi.html",
+      "fetched_utc": "2027-01-01T14:20:20.955355+00:00",
+      "http_code": "000",
+      "bytes": 0,
+      "curl_exit": 35,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "error": "curl: (35) LibreSSL SSL_connect: SSL_ERROR_SYSCALL in connection to openfold-3.readthedocs.io:443",
+      "body": "",
+      "accepted": false
+    },
+    {
+      "url": "https://openfold-3.readthedocs.io/en/latest/parameters_reference.html",
+      "fetched_utc": "2027-01-01T14:20:22.244274+00:00",
+      "http_code": "000",
+      "bytes": 0,
+      "curl_exit": 35,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "error": "curl: (35) LibreSSL SSL_connect: SSL_ERROR_SYSCALL in connection to openfold-3.readthedocs.io:443",
+      "body": "",
+      "accepted": false
+    },
+    {
+      "url": "https://openfold-3.readthedocs.io/en/latest/precomputed_msa_explanation.html",
+      "fetched_utc": "2027-01-01T14:20:23.177269+00:00",
+      "http_code": "000",
+      "bytes": 0,
+      "curl_exit": 35,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "error": "curl: (35) LibreSSL SSL_connect: SSL_ERROR_SYSCALL in connection to openfold-3.readthedocs.io:443",
+      "body": "",
+      "accepted": false
+    },
+    {
+      "url": "https://openfold-3.readthedocs.io/en/latest/precomputed_msa_how_to.html",
+      "fetched_utc": "2027-01-01T14:20:25.282823+00:00",
+      "http_code": "000",
+      "bytes": 0,
+      "curl_exit": 35,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "error": "curl: (35) LibreSSL SSL_connect: SSL_ERROR_SYSCALL in connection to openfold-3.readthedocs.io:443",
+      "body": "",
+      "accepted": false
+    },
+    {
+      "url": "https://portal.openfold.io/reports/of3p2_technical_report.pdf",
+      "fetched_utc": "2027-01-01T14:21:00.304722+00:00",
+      "http_code": "200",
+      "bytes": 1871965,
+      "curl_exit": 28,
+      "sha256": "85acf9d98fc41dac8711bb0146848f6a8505e703d334e858e55f44d6785adca5",
+      "error": "curl: (28) Operation timed out after 35004 milliseconds with 1649718 bytes received",
+      "body": "未通过完整性验证的 PDF 二进制片段，已省略。",
+      "accepted": false
+    },
+    {
+      "url": "https://portal.openfold.omsf.io/reports/of3p2_technical_report.pdf",
+      "fetched_utc": "2027-01-01T14:20:31.375245+00:00",
+      "http_code": "000",
+      "bytes": 0,
+      "curl_exit": 35,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "error": "curl: (35) LibreSSL SSL_connect: SSL_ERROR_SYSCALL in connection to portal.openfold.omsf.io:443",
+      "body": "",
+      "accepted": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/aqlaboratory/openfold-3/914f5877c2bbd93f4edfb35d9dfab51319f2611d/assets/of3p1_technical_report.pdf",
+      "fetched_utc": "2027-01-01T14:20:31.922525+00:00",
+      "http_code": "000",
+      "bytes": 0,
+      "curl_exit": 35,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "error": "curl: (35) LibreSSL SSL_connect: SSL_ERROR_SYSCALL in connection to raw.githubusercontent.com:443",
+      "body": "",
+      "accepted": false
+    },
+    {
+      "url": "https://openbind.uk/news/blog-openbind-0-advancing-open-molecular-structure-prediction/",
+      "fetched_utc": "2027-01-01T14:20:33.140933+00:00",
+      "http_code": "000",
+      "bytes": 0,
+      "curl_exit": 35,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "error": "curl: (35) LibreSSL SSL_connect: SSL_ERROR_SYSCALL in connection to openbind.uk:443",
+      "body": "",
+      "accepted": false
+    },
+    {
+      "url": "https://openfold-3.readthedocs.io/en/latest/modern-conda-environments-with-pixi.html",
+      "fetched_utc": "2027-01-01T14:37:46.012212+00:00",
+      "http_code": "000",
+      "bytes": 0,
+      "curl_exit": 35,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "error": "curl: (35) LibreSSL SSL_connect: SSL_ERROR_SYSCALL in connection to openfold-3.readthedocs.io:443",
+      "body": "",
+      "accepted": false
+    },
+    {
+      "url": "https://portal.openfold.io/reports/of3p2_technical_report.pdf",
+      "fetched_utc": "2027-01-01T14:37:48.925190+00:00",
+      "http_code": "000",
+      "bytes": 0,
+      "curl_exit": 35,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "error": "curl: (35) LibreSSL SSL_connect: SSL_ERROR_SYSCALL in connection to portal.openfold.io:443",
+      "body": "",
+      "accepted": false
+    },
+    {
+      "url": "https://portal.openfold.omsf.io/reports/of3p2_technical_report.pdf",
+      "fetched_utc": "2027-01-01T14:37:51.161085+00:00",
+      "http_code": "000",
+      "bytes": 0,
+      "curl_exit": 35,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "error": "curl: (35) LibreSSL SSL_connect: SSL_ERROR_SYSCALL in connection to portal.openfold.omsf.io:443",
+      "body": "",
+      "accepted": false
+    }
+  ],
+  "links": [
+    {
+      "label": "安装脚本 L114–128",
+      "link": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/setup_openfold.py#L114-L128",
+      "source": "openfold3/setup_openfold.py",
+      "file_sha256": "75960e3e651ca77ce4b6b0379bb52f928b0feba0ee0294452bfaf952b7e160d1"
+    },
+    {
+      "label": "读取配置",
+      "link": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/setup_openfold.py#L331-L371",
+      "source": "openfold3/setup_openfold.py",
+      "file_sha256": "75960e3e651ca77ce4b6b0379bb52f928b0feba0ee0294452bfaf952b7e160d1"
+    },
+    {
+      "label": "注册表 L39–58",
+      "link": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/entry_points/parameters.py#L39-L58",
+      "source": "openfold3/entry_points/parameters.py",
+      "file_sha256": "eaa2a237eef04ec6032424b96e7f5dbc69da56ce9541dfa2fb38ecf662601da8"
+    },
+    {
+      "label": "检查点校验 L524–649",
+      "link": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/entry_points/validator.py#L524-L649",
+      "source": "openfold3/entry_points/validator.py",
+      "file_sha256": "1bc5099d15b03efca8c3f5bfb407f5f7ed65a77ea711b53496a47ea46a702d50"
+    },
+    {
+      "label": "集成测试",
+      "link": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/tests/test_training_full.py#L15-L106",
+      "source": "openfold3/tests/test_training_full.py",
+      "file_sha256": "b02c30b4628c0b752dc7c0588195f70775c90468e275ad334f4779830ea20789"
+    },
+    {
+      "label": "完整子集配置",
+      "link": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/scripts/datasets/pdb_subset_helpers.py#L493-L618",
+      "source": "scripts/datasets/pdb_subset_helpers.py",
+      "file_sha256": "24e17db76242935b687d36f9290c8751a9cccbe5c4861e013ce916ff7425ede9"
+    },
+    {
+      "label": "initial_training.yml",
+      "link": "../source/?file=examples/training_yamls/initial_training.yml",
+      "source": "examples/training_yamls/initial_training.yml",
+      "file_sha256": "f9e7365d1c81f8cf94325fde51e8fa9cff1cc86512a925cf0ed4fb7013f4aed3"
+    },
+    {
+      "label": "train 入口",
+      "link": "../source/?symbol=openfold3/run_openfold.py:train",
+      "source": "openfold3/run_openfold.py",
+      "file_sha256": "53abf67e15a621b16a8f572e7f3a4ceaf232637326874de4b0ca435a3df2d477"
+    },
+    {
+      "label": "入口 L76–126",
+      "link": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/run_openfold.py#L76-L126",
+      "source": "openfold3/run_openfold.py",
+      "file_sha256": "53abf67e15a621b16a8f572e7f3a4ceaf232637326874de4b0ca435a3df2d477"
+    },
+    {
+      "label": "实验 runner L566–627",
+      "link": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/entry_points/experiment_runner.py#L566-L627",
+      "source": "openfold3/entry_points/experiment_runner.py",
+      "file_sha256": "7780de0a3b08a8eb23de8679ac0833793ec6f3c8c4055253b6f13b32ca94a9fd"
+    },
+    {
+      "label": "加载函数 L42–78",
+      "link": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/core/utils/checkpoint_loading_utils.py#L42-L78",
+      "source": "openfold3/core/utils/checkpoint_loading_utils.py",
+      "file_sha256": "204f0c06243111f5114f5844dda2faf524139f4a91c5a4164edc614d689fbad8"
+    },
+    {
+      "label": "保存规则 L58–89",
+      "link": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/entry_points/validator.py#L58-L89",
+      "source": "openfold3/entry_points/validator.py",
+      "file_sha256": "1bc5099d15b03efca8c3f5bfb407f5f7ed65a77ea711b53496a47ea46a702d50"
+    },
+    {
+      "label": "校验 L469–521",
+      "link": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/entry_points/validator.py#L469-L521",
+      "source": "openfold3/entry_points/validator.py",
+      "file_sha256": "1bc5099d15b03efca8c3f5bfb407f5f7ed65a77ea711b53496a47ea46a702d50"
+    },
+    {
+      "label": "导出脚本",
+      "link": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/scripts/dev/convert_ckpt_to_ema_only.py",
+      "source": "scripts/dev/convert_ckpt_to_ema_only.py",
+      "file_sha256": "868f3bd39f0c32458b5a26678664019efd150d92b55dd6a907ef06916436e7a5"
+    },
+    {
+      "label": "CCD 转换器",
+      "link": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/scripts/data_preprocessing/preprocess_ccd_biotite.py",
+      "source": "scripts/data_preprocessing/preprocess_ccd_biotite.py",
+      "file_sha256": "2f303924fbf688a695a72362b0a40d1c4d8c8649905ba3da2fa8d0b5784a96ce"
+    },
+    {
+      "label": "结构预处理",
+      "link": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/scripts/data_preprocessing/preprocess_pdb_of3.py",
+      "source": "scripts/data_preprocessing/preprocess_pdb_of3.py",
+      "file_sha256": "8fb9ce965fc017727aaac3860d5a9b0f4b8a3ecdf7ec07b35906f4699f04272e"
+    },
+    {
+      "label": "收集 FASTA",
+      "link": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/scripts/data_preprocessing/collect_preprocessed_fastas.py",
+      "source": "scripts/data_preprocessing/collect_preprocessed_fastas.py",
+      "file_sha256": "f36bf9bd4a1b6285846b227259708d4a1c549f438803acb556b429efcd8a5db5"
+    },
+    {
+      "label": "建代表序列映射",
+      "link": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/scripts/utils/generate_representatives_from_msa_directory.py",
+      "source": "scripts/utils/generate_representatives_from_msa_directory.py",
+      "file_sha256": "3186ce41a890521ad8b520d9aec54ee0b88f4f178b88348665cb6d2ad23bac9f"
+    },
+    {
+      "label": "预解析比对",
+      "link": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/scripts/data_preprocessing/preparse_alignments_of3.py",
+      "source": "scripts/data_preprocessing/preparse_alignments_of3.py",
+      "file_sha256": "338cdd14c6bece78879daf1e6e1aa024df1be2b5ad6a48ce575e07c57f15d2f2"
+    },
+    {
+      "label": "训练缓存",
+      "link": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/scripts/data_preprocessing/create_pdb-weighted_training_dataset_cache.py",
+      "source": "scripts/data_preprocessing/create_pdb-weighted_training_dataset_cache.py",
+      "file_sha256": "8cd4f920297894f9a51e20a0700efc15416eecc5c1a82e7c9c742d9602075e90"
+    },
+    {
+      "label": "验证缓存",
+      "link": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/scripts/data_preprocessing/create_pdb_validation_dataset_cache.py",
+      "source": "scripts/data_preprocessing/create_pdb_validation_dataset_cache.py",
+      "file_sha256": "779567ce89baedadc26767f0234f148c249b40868bfb533ace7412ee226f4168"
+    },
+    {
+      "label": "模板数组",
+      "link": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/scripts/data_preprocessing/preprocess_template_structures_of3.py",
+      "source": "scripts/data_preprocessing/preprocess_template_structures_of3.py",
+      "file_sha256": "49946715cbf946ac89f7ee386da5ea946114a6cff8b9a7edf3943d11341ac5af"
+    },
+    {
+      "label": "模板匹配缓存",
+      "link": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/scripts/data_preprocessing/preprocess_template_alignments_new_of3.py",
+      "source": "scripts/data_preprocessing/preprocess_template_alignments_new_of3.py",
+      "file_sha256": "39998425862292a56447a6ba01784197ff157f16cd6f25f9c6c4b12d58aeb02e"
+    },
+    {
+      "label": "路径构造代码 L493–518",
+      "link": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/scripts/datasets/pdb_subset_helpers.py#L493-L518",
+      "source": "scripts/datasets/pdb_subset_helpers.py",
+      "file_sha256": "24e17db76242935b687d36f9290c8751a9cccbe5c4861e013ce916ff7425ede9"
+    },
+    {
+      "label": "初训示例 L177–260",
+      "link": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/examples/training_yamls/initial_training.yml#L177-L260",
+      "source": "examples/training_yamls/initial_training.yml",
+      "file_sha256": "f9e7365d1c81f8cf94325fde51e8fa9cff1cc86512a925cf0ed4fb7013f4aed3"
+    },
+    {
+      "label": "初训",
+      "link": "../source/?file=examples/training_yamls/initial_training.yml",
+      "source": "examples/training_yamls/initial_training.yml",
+      "file_sha256": "f9e7365d1c81f8cf94325fde51e8fa9cff1cc86512a925cf0ed4fb7013f4aed3"
+    },
+    {
+      "label": "FT1",
+      "link": "../source/?file=examples/training_yamls/finetune_1.yml",
+      "source": "examples/training_yamls/finetune_1.yml",
+      "file_sha256": "6bba538fa52e3f4e9b24b3608fa1ba82d939e41b41a97983d4cc211b00b52b77"
+    },
+    {
+      "label": "FT2",
+      "link": "../source/?file=examples/training_yamls/finetune_2.yml",
+      "source": "examples/training_yamls/finetune_2.yml",
+      "file_sha256": "ca2ab9720c5d45f3f1edaddc53106605b0181171bdd18c4a9bd50bc9879e4f40"
+    },
+    {
+      "label": "FT3",
+      "link": "../source/?file=examples/training_yamls/finetune_3.yml",
+      "source": "examples/training_yamls/finetune_3.yml",
+      "file_sha256": "c59d3631b96439567301b654a33728510c96b6b02e8a3c57add648ba3a3537c1"
+    },
+    {
+      "label": "FT3 模板 L1–25",
+      "link": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/examples/training_yamls/finetune_3.yml#L1-L25",
+      "source": "examples/training_yamls/finetune_3.yml",
+      "file_sha256": "c59d3631b96439567301b654a33728510c96b6b02e8a3c57add648ba3a3537c1"
+    },
+    {
+      "label": "数据模块 L359–383",
+      "link": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/core/data/framework/data_module.py#L359-L383",
+      "source": "openfold3/core/data/framework/data_module.py",
+      "file_sha256": "09bb8da362b50a787b4604151c9df95284335ae6a121f65477fe4c7f477c9191"
+    },
+    {
+      "label": "模型维度与模块层数",
+      "link": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/projects/of3_all_atom/config/model_config.py#L172-L425",
+      "source": "openfold3/projects/of3_all_atom/config/model_config.py",
+      "file_sha256": "02d41fa51bae85b156a4e016f3e309abc9330aa6b1e4322fefe30f22d5aa4f74"
+    },
+    {
+      "label": "run_trunk L208–325",
+      "link": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/projects/of3_all_atom/model.py#L208-L325",
+      "source": "openfold3/projects/of3_all_atom/model.py",
+      "file_sha256": "83bc031a323691f7f93c865ffa927b743b916768ae6dcfd945278528ad93642b"
+    },
+    {
+      "label": "forward L650–726",
+      "link": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/projects/of3_all_atom/model.py#L650-L726",
+      "source": "openfold3/projects/of3_all_atom/model.py",
+      "file_sha256": "83bc031a323691f7f93c865ffa927b743b916768ae6dcfd945278528ad93642b"
+    },
+    {
+      "label": "分布式配置 L546–548",
+      "link": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/entry_points/experiment_runner.py#L546-L548",
+      "source": "openfold3/entry_points/experiment_runner.py",
+      "file_sha256": "7780de0a3b08a8eb23de8679ac0833793ec6f3c8c4055253b6f13b32ca94a9fd"
+    },
+    {
+      "label": "采样 L363–435",
+      "link": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/projects/of3_all_atom/model.py#L363-L435",
+      "source": "openfold3/projects/of3_all_atom/model.py",
+      "file_sha256": "83bc031a323691f7f93c865ffa927b743b916768ae6dcfd945278528ad93642b"
+    },
+    {
+      "label": "训练去噪 L470–513",
+      "link": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/projects/of3_all_atom/model.py#L470-L513",
+      "source": "openfold3/projects/of3_all_atom/model.py",
+      "file_sha256": "83bc031a323691f7f93c865ffa927b743b916768ae6dcfd945278528ad93642b"
+    },
+    {
+      "label": "头部计算 L166–205",
+      "link": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/core/model/heads/head_modules.py#L166-L205",
+      "source": "openfold3/core/model/heads/head_modules.py",
+      "file_sha256": "20919016da81e95675b00fcd9973ba5c0ad21b9ada0fc220513531599b52527a"
+    },
+    {
+      "label": "优化配置 L142–188",
+      "link": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/projects/of3_all_atom/config/model_config.py#L142-L188",
+      "source": "openfold3/projects/of3_all_atom/config/model_config.py",
+      "file_sha256": "02d41fa51bae85b156a4e016f3e309abc9330aa6b1e4322fefe30f22d5aa4f74"
+    },
+    {
+      "label": "runner 的手动优化 L388–478",
+      "link": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/projects/of3_all_atom/runner.py#L388-L478",
+      "source": "openfold3/projects/of3_all_atom/runner.py",
+      "file_sha256": "4e3edced424d3b8319642983a0b1856a2e1fd8eb8ca01b12b02ce19141fcfefd"
+    },
+    {
+      "label": "Adam 与调度器 L861–899",
+      "link": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/projects/of3_all_atom/runner.py#L861-L899",
+      "source": "openfold3/projects/of3_all_atom/runner.py",
+      "file_sha256": "4e3edced424d3b8319642983a0b1856a2e1fd8eb8ca01b12b02ce19141fcfefd"
+    },
+    {
+      "label": "EMA 更新 L770–779",
+      "link": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/projects/of3_all_atom/runner.py#L770-L779",
+      "source": "openfold3/projects/of3_all_atom/runner.py",
+      "file_sha256": "4e3edced424d3b8319642983a0b1856a2e1fd8eb8ca01b12b02ce19141fcfefd"
+    },
+    {
+      "label": "验证开始 L595–608",
+      "link": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/projects/of3_all_atom/runner.py#L595-L608",
+      "source": "openfold3/projects/of3_all_atom/runner.py",
+      "file_sha256": "4e3edced424d3b8319642983a0b1856a2e1fd8eb8ca01b12b02ce19141fcfefd"
+    },
+    {
+      "label": "配置合并 L260–314",
+      "link": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/run_openfold.py#L260-L314",
+      "source": "openfold3/run_openfold.py",
+      "file_sha256": "53abf67e15a621b16a8f572e7f3a4ceaf232637326874de4b0ca435a3df2d477"
+    },
+    {
+      "label": "模型 seed 校验",
+      "link": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/entry_points/validator.py#L353-L398",
+      "source": "openfold3/entry_points/validator.py",
+      "file_sha256": "1bc5099d15b03efca8c3f5bfb407f5f7ed65a77ea711b53496a47ea46a702d50"
+    },
+    {
+      "label": "query 模型",
+      "link": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/projects/of3_all_atom/config/inference_query_format.py#L240-L249",
+      "source": "openfold3/projects/of3_all_atom/config/inference_query_format.py",
+      "file_sha256": "39f1298a066c40d181d9a7a1b8ab9207dfda41b4c90d5ced95f050a35a65e7b1"
+    },
+    {
+      "label": "query 日志",
+      "link": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/core/utils/callbacks.py#L317-L329",
+      "source": "openfold3/core/utils/callbacks.py",
+      "file_sha256": "948597ba5bf6198bfcc6de4ea1ac032ee9fe5be7cc16baf1d1cfba5595595641"
+    },
+    {
+      "label": "推理数据集配置",
+      "link": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/entry_points/experiment_runner.py#L905-L911",
+      "source": "openfold3/entry_points/experiment_runner.py",
+      "file_sha256": "7780de0a3b08a8eb23de8679ac0833793ec6f3c8c4055253b6f13b32ca94a9fd"
+    },
+    {
+      "label": "预测步骤 L933–981",
+      "link": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/projects/of3_all_atom/runner.py#L933-L981",
+      "source": "openfold3/projects/of3_all_atom/runner.py",
+      "file_sha256": "4e3edced424d3b8319642983a0b1856a2e1fd8eb8ca01b12b02ce19141fcfefd"
+    },
+    {
+      "label": "数据模块 L703–723",
+      "link": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/core/data/framework/data_module.py#L703-L723",
+      "source": "openfold3/core/data/framework/data_module.py",
+      "file_sha256": "09bb8da362b50a787b4604151c9df95284335ae6a121f65477fe4c7f477c9191"
+    },
+    {
+      "label": "服务端输入整理 L599–628",
+      "link": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/core/data/tools/colabfold_msa_server.py#L599-L628",
+      "source": "openfold3/core/data/tools/colabfold_msa_server.py",
+      "file_sha256": "7709f8c44a8b2b296f47eaf8a2af8660ae64528229a16e78da6c54b5759233ee"
+    },
+    {
+      "label": "MSASettings",
+      "link": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/projects/of3_all_atom/config/dataset_config_components.py#L53-L116",
+      "source": "openfold3/projects/of3_all_atom/config/dataset_config_components.py",
+      "file_sha256": "164eba7220c1d5f10f86da1596066aac2ad280d9ba57c9aace729ca056f4ab09"
+    },
+    {
+      "label": "训练默认开启，验证和推理默认关闭",
+      "link": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/projects/of3_all_atom/config/dataset_config_components.py#L117-L147",
+      "source": "openfold3/projects/of3_all_atom/config/dataset_config_components.py",
+      "file_sha256": "164eba7220c1d5f10f86da1596066aac2ad280d9ba57c9aace729ca056f4ab09"
+    },
+    {
+      "label": "配置 L262–265",
+      "link": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/projects/of3_all_atom/config/model_config.py#L262-L265",
+      "source": "openfold3/projects/of3_all_atom/config/model_config.py",
+      "file_sha256": "02d41fa51bae85b156a4e016f3e309abc9330aa6b1e4322fefe30f22d5aa4f74"
+    },
+    {
+      "label": "有效行选择 L389–422",
+      "link": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/core/model/feature_embedders/input_embedders.py#L389-L422",
+      "source": "openfold3/core/model/feature_embedders/input_embedders.py",
+      "file_sha256": "bfc601bc2399559efeeefda6ddf71b17611c187426ac69cc4f65ea48473cd157"
+    },
+    {
+      "label": "Snakemake 工作流",
+      "link": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/scripts/snakemake_msa/MSA_Snakefile",
+      "source": "scripts/snakemake_msa/MSA_Snakefile",
+      "file_sha256": "11b896e937163805abde262e758cf8848a1e1da312a46fd53c1afd3e5731bd32"
+    },
+    {
+      "label": "预测异常处理",
+      "link": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/projects/of3_all_atom/runner.py#L955-L990",
+      "source": "openfold3/projects/of3_all_atom/runner.py",
+      "file_sha256": "4e3edced424d3b8319642983a0b1856a2e1fd8eb8ca01b12b02ce19141fcfefd"
+    },
+    {
+      "label": "预设",
+      "link": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/projects/of3_all_atom/config/model_setting_presets.yml",
+      "source": "openfold3/projects/of3_all_atom/config/model_setting_presets.yml",
+      "file_sha256": "275111c1898b6573cbcc1fec5f7ee7ed4019e2a9b2658811200918e0d55ef7fc"
+    },
+    {
+      "label": "第一版报告，第 1–2 页",
+      "link": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/assets/of3p1_technical_report.pdf",
+      "source": "assets/of3p1_technical_report.pdf",
+      "file_sha256": "6b1e807bc11773b1dd09a85da4bd80ab776c81d5ea247807ad75561dd0deebe8"
+    }
+  ],
+  "validation": {
+    "shell_blocks_syntax": 8,
+    "python_blocks_syntax": 3,
+    "yaml_parse": 2,
+    "pinned_file_links": 59,
+    "matched_rtd_sources": 18
+  }
+}

@@ -1,0 +1,1 @@
+{"id":"0021","path":"examples/example_runner_yamls/multiple_gpu.yml","lines":4,"source":"# change number of devices to 1 node, 4 gpus (default: 1 gpu)\npl_trainer_args:\n  devices: 4\n  num_nodes: 1","sha256":"19cd25655d43387a83b744efe611315b2f44665177afc12ebb0408238b07dc1a","functions":[],"classes":[],"imports":[],"doc":"","kind":"script","module_steps":[],"group":"examples"}

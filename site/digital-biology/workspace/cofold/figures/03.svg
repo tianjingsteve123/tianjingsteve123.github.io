@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="338" viewBox="0 0 780 338" role="img" aria-labelledby="title desc">
+<title id="title">MSA 中的序列信息如何进入成对表征</title>
+<desc id="desc">搜索数据库并生成完整 MSA。链内对齐 / 跨链配对 / 去重与裁剪。此次 pass 选定的 MSA 行。MSA 模块与外积类更新。pair z 的更新。Triangle operations 与 pair-biased attention。s 与 z 进入下一 pass / diffusion</desc>
+<defs>
+<marker id="m0" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 L2.2 5 Z" fill="#4f7168"/></marker>
+<marker id="m1" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 L2.2 5 Z" fill="#166856"/></marker>
+<marker id="m2" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 L2.2 5 Z" fill="#994c22"/></marker>
+</defs>
+<rect width="780" height="338" rx="10" fill="#fffefa"/>
+<g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">
+<path d="M236 62 H280" fill="none" stroke="#4f7168" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m0)"/>
+<path d="M498 62 H542" fill="none" stroke="#4f7168" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m0)"/>
+<path d="M652 101 V146" fill="none" stroke="#4f7168" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m0)"/>
+<path d="M544 187 H500" fill="none" stroke="#4f7168" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m0)"/>
+<path d="M282 187 H238" fill="none" stroke="#4f7168" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m0)"/>
+<path d="M128 226 V259" fill="none" stroke="#4f7168" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m0)"/>
+<g><rect x="20" y="23" width="216" height="78" rx="8" fill="#fffefa" stroke="#b4cbc0" stroke-width="1.3"/>
+<text x="128.0" y="56.1" font-size="16" font-weight="610" fill="#123f36" >01　检索序列数据库</text>
+<text x="128.0" y="78.75" font-size="15" font-weight="460" fill="#3d665c" >生成完整 MSA</text>
+</g>
+<g><rect x="282" y="23" width="216" height="78" rx="8" fill="#fffefa" stroke="#b4cbc0" stroke-width="1.3"/>
+<text x="390.0" y="56.1" font-size="16" font-weight="610" fill="#123f36" >02　整理比对结果</text>
+<text x="390.0" y="78.75" font-size="15" font-weight="460" fill="#3d665c" >链内对齐、跨链配对、去重</text>
+</g>
+<g><rect x="544" y="23" width="216" height="78" rx="8" fill="#fff1e2" stroke="#d69b6e" stroke-width="1.3"/>
+<text x="652.0" y="56.1" font-size="16" font-weight="610" fill="#7d3c19" >03　裁剪与选行</text>
+<text x="652.0" y="78.75" font-size="15" font-weight="460" fill="#8d4f2c" >本轮使用的 MSA 行</text>
+</g>
+<g><rect x="544" y="148" width="216" height="78" rx="8" fill="#e7f3ea" stroke="#7ab29e" stroke-width="1.3"/>
+<text x="652.0" y="181.1" font-size="16" font-weight="610" fill="#123f36" >04　MSA 模块</text>
+<text x="652.0" y="203.75" font-size="15" font-weight="460" fill="#3d665c" >外积类更新</text>
+</g>
+<g><rect x="282" y="148" width="216" height="78" rx="8" fill="#e7f3ea" stroke="#7ab29e" stroke-width="1.3"/>
+<text x="390.0" y="181.1" font-size="16" font-weight="610" fill="#123f36" >05　更新成对表征</text>
+<text x="390.0" y="203.75" font-size="15" font-weight="460" fill="#3d665c" >pair z</text>
+</g>
+<g><rect x="20" y="148" width="216" height="78" rx="8" fill="#e7f3ea" stroke="#7ab29e" stroke-width="1.3"/>
+<text x="128.0" y="181.1" font-size="16" font-weight="610" fill="#123f36" >06　三角运算</text>
+<text x="128.0" y="203.75" font-size="15" font-weight="460" fill="#3d665c" >带 pair 偏置的注意力</text>
+</g>
+<g><rect x="20" y="261" width="740" height="54" rx="8" fill="#123f36" stroke="#123f36" stroke-width="1.3"/>
+<text x="390.0" y="293.6" font-size="16" font-weight="610" fill="#fffefa" >07　更新后的 s 和 z 进入下一轮主干计算或扩散去噪器</text>
+</g>
+</g></svg>

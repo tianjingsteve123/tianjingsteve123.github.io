@@ -1,0 +1,1 @@
+{"id":"0020","path":"examples/example_runner_yamls/low_mem.yml","lines":5,"source":"# Model changes for low memory \nmodel_update:\n  presets: \n    - predict\n    - low_mem","sha256":"c3f07cf7be0c7b04c258f7213768d4c1380d6925c50f5e953c6c59d4076f9397","functions":[],"classes":[],"imports":[],"doc":"","kind":"script","module_steps":[],"group":"examples"}

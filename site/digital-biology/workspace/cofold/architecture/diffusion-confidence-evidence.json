@@ -1,0 +1,1363 @@
+{
+  "sources": {
+    "AF3": {
+      "repo": "https://github.com/google-deepmind/alphafold3",
+      "commit": "d620e0a7b89320a23c5a80937e549748982efde3"
+    },
+    "OF3": {
+      "repo": "https://github.com/aqlaboratory/openfold-3",
+      "commit": "914f5877c2bbd93f4edfb35d9dfab51319f2611d"
+    }
+  },
+  "scope": "AF3 and OF3 from diffusion to confidence and ranking, with OF3 supervised training. Static code review and worked examples. No model execution.",
+  "hash_convention": "SHA-256 on raw file bytes, ranges one-based inclusive, preserving line endings.",
+  "lesson_sha256": "2689c67ce3767774a09e8f7980f36302f0a0472ea390efd02eebd4867251ec64",
+  "files": [
+    {
+      "model": "OF3",
+      "path": "openfold3/projects/of3_all_atom/config/model_config.py",
+      "sha256": "02d41fa51bae85b156a4e016f3e309abc9330aa6b1e4322fefe30f22d5aa4f74",
+      "lines": 571
+    },
+    {
+      "model": "AF3",
+      "path": "run_alphafold.py",
+      "sha256": "e429c22a1d1f36306c644238c5dd0058b4d9b4d847da158a0a3d583917baa26a",
+      "lines": 1102
+    },
+    {
+      "model": "OF3",
+      "path": "openfold3/projects/of3_all_atom/model.py",
+      "sha256": "83bc031a323691f7f93c865ffa927b743b916768ae6dcfd945278528ad93642b",
+      "lines": 731
+    },
+    {
+      "model": "AF3",
+      "path": "src/alphafold3/model/model.py",
+      "sha256": "b2bf313419ca195a1f5223812df4a05fe50a64759be5606471e4790f9554c5db",
+      "lines": 528
+    },
+    {
+      "model": "AF3",
+      "path": "src/alphafold3/model/network/diffusion_head.py",
+      "sha256": "fb12466e4dbbac69f6f55a5aba86e2f770fa9e5c790833ebae532628df3428b1",
+      "lines": 381
+    },
+    {
+      "model": "AF3",
+      "path": "src/alphafold3/model/network/featurization.py",
+      "sha256": "761937ffccba007b7d4dd0e85e0b393e8029ff197d65fadc47745873a13fb2ca",
+      "lines": 277
+    },
+    {
+      "model": "AF3",
+      "path": "src/alphafold3/model/network/noise_level_embeddings.py",
+      "sha256": "24b8d361d5e38dff9da1660cfa9b93140ab587fe6eb58b8ceb10d69ae375a2aa",
+      "lines": 150
+    },
+    {
+      "model": "OF3",
+      "path": "openfold3/core/model/layers/diffusion_conditioning.py",
+      "sha256": "877eee54b669329b490e55bfa738b9b7592ebd1bc1f43883b4c230eeb8a446f1",
+      "lines": 277
+    },
+    {
+      "model": "OF3",
+      "path": "openfold3/core/model/structure/diffusion_module.py",
+      "sha256": "1dd31a56b82a7a584af5d3d0db152ecdd99472c01bdee1660b08545cf3736b06",
+      "lines": 587
+    },
+    {
+      "model": "AF3",
+      "path": "src/alphafold3/model/pipeline/pipeline.py",
+      "sha256": "73f156fc3eea364b5e97c7346b25349a2507441e6abac0dc6af04098760ee692",
+      "lines": 478
+    },
+    {
+      "model": "AF3",
+      "path": "src/alphafold3/model/features.py",
+      "sha256": "5155da479d60a5325602690d0dc6149bd8ff68cdaf0d28784ff014526dc84419",
+      "lines": 2182
+    },
+    {
+      "model": "OF3",
+      "path": "openfold3/core/model/heads/head_modules.py",
+      "sha256": "20919016da81e95675b00fcd9973ba5c0ad21b9ada0fc220513531599b52527a",
+      "lines": 263
+    },
+    {
+      "model": "AF3",
+      "path": "src/alphafold3/model/network/atom_cross_attention.py",
+      "sha256": "f1d7823843f4b6f27510ef6992f99f3effec0696c65432f3682637bcc68b5029",
+      "lines": 429
+    },
+    {
+      "model": "AF3",
+      "path": "src/alphafold3/model/network/diffusion_transformer.py",
+      "sha256": "20d1a106f3bcd243e60928b4e7ca92291912083b8ed6c3a1186b14e9376d5289",
+      "lines": 411
+    },
+    {
+      "model": "OF3",
+      "path": "openfold3/core/model/layers/sequence_local_atom_attention.py",
+      "sha256": "198bb37be40bbd8cb2ddf3ab20843b7605f4443464c65a563d3a5746bae15d05",
+      "lines": 780
+    },
+    {
+      "model": "AF3",
+      "path": "src/alphafold3/model/network/confidence_head.py",
+      "sha256": "923dc7d5a07b264fd6d2341425048b08174b1826198a1680a4c1a84bbb07c4d0",
+      "lines": 329
+    },
+    {
+      "model": "AF3",
+      "path": "src/alphafold3/model/network/template_modules.py",
+      "sha256": "f35ac7ca9abad6e3960cf505d585e2f80ec73a44044e90b3c1c0248a0f8f7faa",
+      "lines": 360
+    },
+    {
+      "model": "AF3",
+      "path": "src/alphafold3/model/network/distogram_head.py",
+      "sha256": "538ff1f6096f1f3d2bc58b628d80f2f900f1bd8a84c8dedca0b8824c242d3669",
+      "lines": 92
+    },
+    {
+      "model": "AF3",
+      "path": "docs/output.md",
+      "sha256": "bb792ca2564e5a1f48512388efc4ffda00535f8847211e095f11ce15111362fe",
+      "lines": 248
+    },
+    {
+      "model": "OF3",
+      "path": "openfold3/core/loss/confidence.py",
+      "sha256": "a464150d348c5c1c9a10398db541e2fd8ffd1dfb78f56a7b2584dd0bfa3ec1a9",
+      "lines": 668
+    },
+    {
+      "model": "AF3",
+      "path": "src/alphafold3/model/confidences.py",
+      "sha256": "071c1b5333a20cf931c0459274b716864f418fd265b292e669c18cc3b57bc3be",
+      "lines": 672
+    },
+    {
+      "model": "OF3",
+      "path": "openfold3/core/metrics/confidence.py",
+      "sha256": "a46f51977206265d82724882e73fa75bf6e47aa6de7d66f302280b56553be621",
+      "lines": 155
+    },
+    {
+      "model": "OF3",
+      "path": "openfold3/core/metrics/sample_ranking.py",
+      "sha256": "9a39e97a9421debd2905a8858f41f957bf951b137bf0eab152f64e3e940aadcc",
+      "lines": 330
+    },
+    {
+      "model": "AF3",
+      "path": "src/alphafold3/model/confidence_types.py",
+      "sha256": "7010c7f3015bfbeaa1afd5a8292bc35d850e44793e103b10bbafbb8e839a1462",
+      "lines": 296
+    },
+    {
+      "model": "OF3",
+      "path": "openfold3/core/runners/writer.py",
+      "sha256": "1f7331810744aa86f1f4f204df00fae3e6ac8261c4c18e5f633c1f8ab848bdc6",
+      "lines": 449
+    },
+    {
+      "model": "OF3",
+      "path": "openfold3/core/metrics/model_selection.py",
+      "sha256": "32a66edd4ee1c5a11ffc1ccc563d00b212623a10707ce99617ea56e117ae8556",
+      "lines": 153
+    },
+    {
+      "model": "OF3",
+      "path": "openfold3/projects/of3_all_atom/runner.py",
+      "sha256": "4e3edced424d3b8319642983a0b1856a2e1fd8eb8ca01b12b02ce19141fcfefd",
+      "lines": 1009
+    },
+    {
+      "model": "OF3",
+      "path": "openfold3/core/loss/loss_module.py",
+      "sha256": "d02897bfefee61482c14fe46edaf2db495f03c709c3d5d56246471254f6debde",
+      "lines": 159
+    },
+    {
+      "model": "OF3",
+      "path": "openfold3/core/loss/diffusion.py",
+      "sha256": "892c4f53e3dff5e7824d390c696f33baa2a30221357fe5ee05696d7f40731f04",
+      "lines": 613
+    }
+  ],
+  "stages": [
+    {
+      "id": "D01",
+      "heading": "13　扩散如何把一份主干表征变成五套坐标",
+      "diagram": "Trunk to diffusion",
+      "inputs": "seed, X, s, z, r, S, D",
+      "outputs": "S candidates per seed, r+1 trunk passes and SD sample-steps",
+      "references": [
+        {
+          "model": "OF3",
+          "path": "openfold3/projects/of3_all_atom/config/model_config.py",
+          "symbol": "shared.diffusion",
+          "line_start": 172,
+          "line_end": 188,
+          "url": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/projects/of3_all_atom/config/model_config.py#L172-L188",
+          "range_sha256": "1ee6ca3d66af4b903fba0ebc6541ac6dd0f72def4d7cce8138eafa13fc42d638"
+        },
+        {
+          "model": "AF3",
+          "path": "run_alphafold.py",
+          "symbol": "num_recycles / num_diffusion_samples",
+          "line_start": 381,
+          "line_end": 390,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/run_alphafold.py#L381-L390",
+          "range_sha256": "99c6ae3d7525d53a589e4f450e78e4e38d2d63d945ea26c2c7225b05a558b12f"
+        },
+        {
+          "model": "AF3",
+          "path": "run_alphafold.py",
+          "symbol": "make_model_config",
+          "line_start": 441,
+          "line_end": 458,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/run_alphafold.py#L441-L458",
+          "range_sha256": "5ce2396487a6f3ab1cf33d80416fae2786e9223b1181409c37a55df1f5ef9051"
+        },
+        {
+          "model": "OF3",
+          "path": "openfold3/projects/of3_all_atom/model.py",
+          "symbol": "OpenFold3.forward",
+          "line_start": 652,
+          "line_end": 689,
+          "url": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/projects/of3_all_atom/model.py#L652-L689",
+          "range_sha256": "ffe59e945e369217c6e7f93c6a5b1cf81af382562142ff9186da59659bd5d28a"
+        },
+        {
+          "model": "AF3",
+          "path": "run_alphafold.py",
+          "symbol": "predict_structure",
+          "line_start": 608,
+          "line_end": 642,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/run_alphafold.py#L608-L642",
+          "range_sha256": "0078e0a7dba005ab797a283bf578d71b06a913416bf74a2b9c9ce124a9ca9247"
+        },
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/model.py",
+          "symbol": "Model.__call__",
+          "line_start": 289,
+          "line_end": 349,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/model.py#L289-L349",
+          "range_sha256": "d8d184fdd48e5a3c47ee879f92a2f6a357fed117cb9c58887affd686fdd87755"
+        },
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/network/diffusion_head.py",
+          "symbol": "DiffusionHead.Config",
+          "line_start": 113,
+          "line_end": 130,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/network/diffusion_head.py#L113-L130",
+          "range_sha256": "8db9380cf47fe68632d222716343796c54c2ab35c8756b91a23e15deecb2f05b"
+        },
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/network/diffusion_head.py",
+          "symbol": "sample",
+          "line_start": 359,
+          "line_end": 381,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/network/diffusion_head.py#L359-L381",
+          "range_sha256": "09d613b9e9fb4b5f3d178ca3ffe8e3897acb7d01876241322fd36e8373f163cc"
+        },
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/model.py",
+          "symbol": "Model._sample_diffusion",
+          "line_start": 250,
+          "line_end": 270,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/model.py#L250-L270",
+          "range_sha256": "7f6d15bd015fab9a932d478f0d3855ac75d74f331a7d1d580273ea984f5f2c79"
+        },
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/model.py",
+          "symbol": "Model.__call__",
+          "line_start": 289,
+          "line_end": 300,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/model.py#L289-L300",
+          "range_sha256": "cb833700bf243d84416ad0b690b8b0b2f74813e7baea541a6420b70dcbec8598"
+        },
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/network/diffusion_head.py",
+          "symbol": "sample",
+          "line_start": 333,
+          "line_end": 376,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/network/diffusion_head.py#L333-L376",
+          "range_sha256": "91ed3498bcbf30d5faba1e1d0027b472ddcda96eac57af64ee4874937d5e8f84"
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "heading": "14　一步去噪如何读取主干条件和噪声水平",
+      "diagram": "Diffusion conditioning",
+      "inputs": "t, X, s[T,384], z[T,T,128]",
+      "outputs": "C[T,384] and P[T,T,128]",
+      "references": [
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/network/diffusion_head.py",
+          "symbol": "SIGMA_DATA",
+          "line_start": 39,
+          "line_end": 39,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/network/diffusion_head.py#L39-L39",
+          "range_sha256": "e8c0268a7963685f3625ee29b87f9a051d9f63fd0e442746a2a4f72e354c6992"
+        },
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/network/diffusion_head.py",
+          "symbol": "DiffusionHead._conditioning",
+          "line_start": 143,
+          "line_end": 209,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/network/diffusion_head.py#L143-L209",
+          "range_sha256": "9d0f41d8a2d6bb66ba7242168b8ebf88a9275d81b805d5e94120922edff94361"
+        },
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/network/featurization.py",
+          "symbol": "create_relative_encoding",
+          "line_start": 177,
+          "line_end": 257,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/network/featurization.py#L177-L257",
+          "range_sha256": "c68702d9f7f5b058577e0d91d6e5cc24b93c9dc8e7a3b278ca1db1a52ab4c10b"
+        },
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/network/noise_level_embeddings.py",
+          "symbol": "noise_embeddings",
+          "line_start": 144,
+          "line_end": 150,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/network/noise_level_embeddings.py#L144-L150",
+          "range_sha256": "b7f4e8148f43ddf1413f6662eac8b081254f6ada9d0eb82a33492bc55bea4493"
+        },
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/network/diffusion_head.py",
+          "symbol": "DiffusionHead.__call__",
+          "line_start": 221,
+          "line_end": 246,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/network/diffusion_head.py#L221-L246",
+          "range_sha256": "b14d0718f85311cfa9d01952bc2d3f9c16a2dd2760cb1e7d2b077b6a8e4e24ed"
+        },
+        {
+          "model": "OF3",
+          "path": "openfold3/core/model/layers/diffusion_conditioning.py",
+          "symbol": "DiffusionConditioning",
+          "line_start": 197,
+          "line_end": 229,
+          "url": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/core/model/layers/diffusion_conditioning.py#L197-L229",
+          "range_sha256": "6fe41c0a2427720240c25475e6ad90e90c24ca0a173a7897cc2961030b7ea087"
+        },
+        {
+          "model": "OF3",
+          "path": "openfold3/core/model/structure/diffusion_module.py",
+          "symbol": "DiffusionModule.forward",
+          "line_start": 276,
+          "line_end": 302,
+          "url": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/core/model/structure/diffusion_module.py#L276-L302",
+          "range_sha256": "ff260dd2a70141a995a24e9165f665e5b7257b31f662f5045eec7eb0b79e3d99"
+        },
+        {
+          "model": "OF3",
+          "path": "openfold3/core/model/structure/diffusion_module.py",
+          "symbol": "DiffusionModule.prepare_cache",
+          "line_start": 152,
+          "line_end": 200,
+          "url": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/core/model/structure/diffusion_module.py#L152-L200",
+          "range_sha256": "47f009f23102eccfb895aef57601370daba575bc5005a03cd51bdbaad1c72f8f"
+        },
+        {
+          "model": "OF3",
+          "path": "openfold3/core/model/structure/diffusion_module.py",
+          "symbol": "DiffusionModule.forward",
+          "line_start": 263,
+          "line_end": 285,
+          "url": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/core/model/structure/diffusion_module.py#L263-L285",
+          "range_sha256": "54f3ab2eef3f77b2f5331d8a3205046fdfa56f95f94966ffc65ffe175b296915"
+        },
+        {
+          "model": "OF3",
+          "path": "openfold3/core/model/structure/diffusion_module.py",
+          "symbol": "SampleDiffusion.forward",
+          "line_start": 490,
+          "line_end": 536,
+          "url": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/core/model/structure/diffusion_module.py#L490-L536",
+          "range_sha256": "60c5d7f3decb32f125aa87f0a1513da1977807c57bacb54fac3f150be6ceddde"
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "heading": "15　原子编码器的 3 层如何把带噪坐标汇总为 token",
+      "diagram": "Atom attention encoder ×3",
+      "inputs": "noisy coordinates [T,24,3], reference atoms, s, P",
+      "outputs": "[T,768], skip[G,32,128], pair[G,32,128,16]",
+      "references": [
+        {
+          "model": "AF3",
+          "path": "run_alphafold.py",
+          "symbol": "buckets",
+          "line_start": 359,
+          "line_end": 364,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/run_alphafold.py#L359-L364",
+          "range_sha256": "87939bcc2f7b7ea21568e11d8eccc5a87c27635243ea85301e1d599974c7c23b"
+        },
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/pipeline/pipeline.py",
+          "symbol": "WholePdbPipeline.Config",
+          "line_start": 139,
+          "line_end": 151,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/pipeline/pipeline.py#L139-L151",
+          "range_sha256": "83e91be93856361362ab8e28459dbf8685905ef1627950acc281c71efad59f03"
+        },
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/pipeline/pipeline.py",
+          "symbol": "WholePdbPipeline.process_structure",
+          "line_start": 277,
+          "line_end": 294,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/pipeline/pipeline.py#L277-L294",
+          "range_sha256": "066bd7eaa1c84e9c309395c9b142e2e67971567edae28fbadcc6234bfe267e2d"
+        },
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/features.py",
+          "symbol": "AtomCrossAtt.compute_features",
+          "line_start": 1919,
+          "line_end": 2016,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/features.py#L1919-L2016",
+          "range_sha256": "dcd89aa7e14214656280672a2b0de9abe9ec57bd32ee96d6f15a498acbf3d775"
+        },
+        {
+          "model": "OF3",
+          "path": "openfold3/projects/of3_all_atom/config/model_config.py",
+          "symbol": "sigma_data / max_atoms_per_token",
+          "line_start": 39,
+          "line_end": 54,
+          "url": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/projects/of3_all_atom/config/model_config.py#L39-L54",
+          "range_sha256": "7df65f32ff726ca061c9611124b9ea5bc14c0f8c4e45c0c96c10c55252b5e668"
+        },
+        {
+          "model": "OF3",
+          "path": "openfold3/core/model/heads/head_modules.py",
+          "symbol": "AuxiliaryHeadsAllAtom.forward",
+          "line_start": 220,
+          "line_end": 235,
+          "url": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/core/model/heads/head_modules.py#L220-L235",
+          "range_sha256": "3e3cf1c430e7d4340c3b32da19ff43cec6bd04376564c67d314865164dfe7a66"
+        },
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/network/atom_cross_attention.py",
+          "symbol": "AtomCrossAttEncoderConfig",
+          "line_start": 34,
+          "line_end": 40,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/network/atom_cross_attention.py#L34-L40",
+          "range_sha256": "1c207499a8bbcb1e718ae8529347db60f76b50e751f7fbdcce924470e6ca9479"
+        },
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/network/atom_cross_attention.py",
+          "symbol": "_per_atom_conditioning",
+          "line_start": 43,
+          "line_end": 72,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/network/atom_cross_attention.py#L43-L72",
+          "range_sha256": "fc33f758f5d549abc64fe022fec862f506ff9dd15fa552cc1899a05ae6ae0254"
+        },
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/network/atom_cross_attention.py",
+          "symbol": "atom_cross_att_encoder",
+          "line_start": 126,
+          "line_end": 203,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/network/atom_cross_attention.py#L126-L203",
+          "range_sha256": "1da377bedd7773dda70f27f738d4d49187771937c196aa76f62530592cade583"
+        },
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/network/atom_cross_attention.py",
+          "symbol": "atom_cross_att_encoder",
+          "line_start": 204,
+          "line_end": 322,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/network/atom_cross_attention.py#L204-L322",
+          "range_sha256": "982e08d5eea16746ce36bdfe624b87be4588d263b83912f3f042cce59b57117b"
+        },
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/network/atom_cross_attention.py",
+          "symbol": "atom_cross_att_encoder",
+          "line_start": 324,
+          "line_end": 360,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/network/atom_cross_attention.py#L324-L360",
+          "range_sha256": "2220d8b9de19b693ef26cc676ddf807cc44508c9c576fd291808972d3b345636"
+        },
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/network/diffusion_transformer.py",
+          "symbol": "CrossAttentionConfig",
+          "line_start": 266,
+          "line_end": 269,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/network/diffusion_transformer.py#L266-L269",
+          "range_sha256": "006b477534f881dcf66873e92cd09d0cabef8345662595c0928267dd50673501"
+        },
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/network/diffusion_transformer.py",
+          "symbol": "cross_attention",
+          "line_start": 272,
+          "line_end": 337,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/network/diffusion_transformer.py#L272-L337",
+          "range_sha256": "2263d2baf5d0934ff8bc4fbc5f695608074ebdaccb2ae41ffb0ea6c8894c20cb"
+        },
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/network/diffusion_transformer.py",
+          "symbol": "CrossAttTransformer.__call__",
+          "line_start": 358,
+          "line_end": 411,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/network/diffusion_transformer.py#L358-L411",
+          "range_sha256": "4db1123055355e60af06996d442c6e0711be579a4b7d8cfde62e9a3f287103b3"
+        },
+        {
+          "model": "OF3",
+          "path": "openfold3/core/model/layers/sequence_local_atom_attention.py",
+          "symbol": "AtomAttentionEncoder.forward",
+          "line_start": 607,
+          "line_end": 639,
+          "url": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/core/model/layers/sequence_local_atom_attention.py#L607-L639",
+          "range_sha256": "dc621e57cdf94b59ad7d73ca8680ab476283a191348307a0600e70830577a7a8"
+        }
+      ]
+    },
+    {
+      "id": "D04",
+      "heading": "16　Token Transformer 的 24 层如何协调远距离原子",
+      "diagram": "Token transformer ×24",
+      "inputs": "token features, C, P, mask",
+      "outputs": "token state [T,768]",
+      "references": [
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/network/diffusion_head.py",
+          "symbol": "DiffusionHead.__call__",
+          "line_start": 249,
+          "line_end": 281,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/network/diffusion_head.py#L249-L281",
+          "range_sha256": "7c41ccb7d758e90216b392180e7bee4fa0ea3bd6115b8b25341935c68cb6de82"
+        },
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/network/diffusion_transformer.py",
+          "symbol": "adaptive_layernorm",
+          "line_start": 32,
+          "line_end": 60,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/network/diffusion_transformer.py#L32-L60",
+          "range_sha256": "1d3be704249f49b73c8611b25dc902702a9e68a08928359feb5e4a7ca9dfb0c4"
+        },
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/network/diffusion_transformer.py",
+          "symbol": "adaptive_zero_init",
+          "line_start": 63,
+          "line_end": 84,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/network/diffusion_transformer.py#L63-L84",
+          "range_sha256": "a082b8aba9fb35d8dc596f67bbdfaeec4e228d9d77f09e2a846a45f6dd4b648f"
+        },
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/network/diffusion_transformer.py",
+          "symbol": "transition_block",
+          "line_start": 87,
+          "line_end": 120,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/network/diffusion_transformer.py#L87-L120",
+          "range_sha256": "704b5d4f9f35d5c8d903eda4c4f35e94fdcd63010e867ab0941d36c41af972d0"
+        },
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/network/diffusion_transformer.py",
+          "symbol": "self_attention",
+          "line_start": 129,
+          "line_end": 186,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/network/diffusion_transformer.py#L129-L186",
+          "range_sha256": "c05a171a78c3a4220a6ac78c4a16c02783515d132ee74383768c9e01d9c6fe6d"
+        },
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/network/diffusion_transformer.py",
+          "symbol": "Transformer.Config",
+          "line_start": 192,
+          "line_end": 197,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/network/diffusion_transformer.py#L192-L197",
+          "range_sha256": "ad56d23e176a9ac878c7a3003e239c327a90831ce3c555870060a2001c4609d2"
+        },
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/network/diffusion_transformer.py",
+          "symbol": "Transformer.__call__",
+          "line_start": 209,
+          "line_end": 263,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/network/diffusion_transformer.py#L209-L263",
+          "range_sha256": "b3e3efe8e2992049dcc1b36eb39b3921af9b3ef4f494a0c7ac8ed4a212088b3e"
+        },
+        {
+          "model": "OF3",
+          "path": "openfold3/projects/of3_all_atom/config/model_config.py",
+          "symbol": "diffusion_transformer",
+          "line_start": 350,
+          "line_end": 389,
+          "url": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/projects/of3_all_atom/config/model_config.py#L350-L389",
+          "range_sha256": "29bb036eed55b8f8fe40c3e243d1502027adc07f319cb8386adf4011a687fdbc"
+        },
+        {
+          "model": "OF3",
+          "path": "openfold3/core/model/structure/diffusion_module.py",
+          "symbol": "DiffusionModule.forward",
+          "line_start": 302,
+          "line_end": 318,
+          "url": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/core/model/structure/diffusion_module.py#L302-L318",
+          "range_sha256": "c7e75e7f4a0a7281bb746fa23ced9f209a467d028fe10f6afb5ddfafa7442376"
+        }
+      ]
+    },
+    {
+      "id": "D05",
+      "heading": "17　原子解码器的 3 层如何还原到 xyz",
+      "diagram": "Atom attention decoder ×3",
+      "inputs": "token state, atom skip, atom conditions",
+      "outputs": "clean coordinate estimate [T,24,3]",
+      "references": [
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/network/atom_cross_attention.py",
+          "symbol": "AtomCrossAttDecoderConfig",
+          "line_start": 363,
+          "line_end": 367,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/network/atom_cross_attention.py#L363-L367",
+          "range_sha256": "cfac12df02513cf74e43b06c959d55c5aef97b4b18f229a5361482163d4b4b5a"
+        },
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/network/atom_cross_attention.py",
+          "symbol": "atom_cross_att_decoder",
+          "line_start": 370,
+          "line_end": 429,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/network/atom_cross_attention.py#L370-L429",
+          "range_sha256": "7f06c2e68375b89b694144e01b0f07cc042ccbc4c2356ea1f336aa9e7053a4e5"
+        },
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/network/diffusion_head.py",
+          "symbol": "DiffusionHead.__call__",
+          "line_start": 284,
+          "line_end": 303,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/network/diffusion_head.py#L284-L303",
+          "range_sha256": "206f6fd0d8e52bc515f53d0732991cfd5722b4d35a4aabd60e78ef6ecc2f311d"
+        },
+        {
+          "model": "OF3",
+          "path": "openfold3/core/model/layers/sequence_local_atom_attention.py",
+          "symbol": "AtomAttentionDecoder.forward",
+          "line_start": 750,
+          "line_end": 780,
+          "url": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/core/model/layers/sequence_local_atom_attention.py#L750-L780",
+          "range_sha256": "fbb3ceccb322f72dcdf0102ddcd7dc1cdc03bcdebc1d7eb4d53441c941e9765d"
+        },
+        {
+          "model": "OF3",
+          "path": "openfold3/core/model/structure/diffusion_module.py",
+          "symbol": "DiffusionModule.forward",
+          "line_start": 287,
+          "line_end": 341,
+          "url": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/core/model/structure/diffusion_module.py#L287-L341",
+          "range_sha256": "c9cb6bbcccd809678a2d94d3d13d9780edd14febe8491af09e213f990fb6a6cd"
+        }
+      ]
+    },
+    {
+      "id": "D06",
+      "heading": "18　采样器怎样把一步估计接成 200 步轨迹",
+      "diagram": "Diffusion sampling",
+      "inputs": "S trajectories, D+1 noise levels",
+      "outputs": "AF3 [S,T,24,3], OF3 [B,S,A,3]",
+      "references": [
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/network/diffusion_head.py",
+          "symbol": "random_rotation",
+          "line_start": 42,
+          "line_end": 50,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/network/diffusion_head.py#L42-L50",
+          "range_sha256": "17fea09bb7da3a5c45a1e142f690862ebe800364f55c1383e9e6b1a3e4e12ec6"
+        },
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/network/diffusion_head.py",
+          "symbol": "random_augmentation",
+          "line_start": 53,
+          "line_end": 85,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/network/diffusion_head.py#L53-L85",
+          "range_sha256": "b41cfa9d3b15c9880f0492248e809d1b29f3d650f2af1b137f36959c66429c95"
+        },
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/network/diffusion_head.py",
+          "symbol": "noise_schedule",
+          "line_start": 88,
+          "line_end": 92,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/network/diffusion_head.py#L88-L92",
+          "range_sha256": "3b3b825bee90ff9646ce186736a46fb4e018af6e0475939e3e50682bf624aadc"
+        },
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/network/diffusion_head.py",
+          "symbol": "SampleConfig",
+          "line_start": 101,
+          "line_end": 107,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/network/diffusion_head.py#L101-L107",
+          "range_sha256": "f8dd69ccfe626bf262074764e2847bb74d31c69809cd45c44e675bba228f4f55"
+        },
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/network/diffusion_head.py",
+          "symbol": "sample.apply_denoising_step",
+          "line_start": 333,
+          "line_end": 357,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/network/diffusion_head.py#L333-L357",
+          "range_sha256": "784c4f20cf4700b88d728654d3ec4b9d3df89dcfef77f04671072c04921cecec"
+        },
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/network/diffusion_head.py",
+          "symbol": "sample",
+          "line_start": 359,
+          "line_end": 381,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/network/diffusion_head.py#L359-L381",
+          "range_sha256": "09d613b9e9fb4b5f3d178ca3ffe8e3897acb7d01876241322fd36e8373f163cc"
+        },
+        {
+          "model": "OF3",
+          "path": "openfold3/core/model/structure/diffusion_module.py",
+          "symbol": "create_noise_schedule",
+          "line_start": 65,
+          "line_end": 102,
+          "url": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/core/model/structure/diffusion_module.py#L65-L102",
+          "range_sha256": "953333cbf9657afcdd36c4eab73eb7ff9bbd996963fe5c4b3b8a12a09ffb00a5"
+        },
+        {
+          "model": "OF3",
+          "path": "openfold3/core/model/structure/diffusion_module.py",
+          "symbol": "SampleDiffusion._sample_rollout",
+          "line_start": 402,
+          "line_end": 440,
+          "url": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/core/model/structure/diffusion_module.py#L402-L440",
+          "range_sha256": "414739950791fe435362b8cfa30816ff8da4e6cf828be8e6b47de2eb9cf59b93"
+        },
+        {
+          "model": "OF3",
+          "path": "openfold3/core/model/structure/diffusion_module.py",
+          "symbol": "SampleDiffusion.forward",
+          "line_start": 529,
+          "line_end": 587,
+          "url": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/core/model/structure/diffusion_module.py#L529-L587",
+          "range_sha256": "b8e6609fc79ff89773551122db91b2d0a18c79fa5438175c2889697ca9c75f07"
+        }
+      ]
+    },
+    {
+      "id": "D07",
+      "heading": "19　置信度头的 4 层怎样判断一套具体坐标是否可信",
+      "diagram": "Confidence module ×4",
+      "inputs": "final coordinates, X, s, z",
+      "outputs": "per-atom pLDDT and resolved probabilities, pairwise PAE and PDE",
+      "references": [
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/features.py",
+          "symbol": "PseudoBetaInfo.compute_features",
+          "line_start": 1354,
+          "line_end": 1444,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/features.py#L1354-L1444",
+          "range_sha256": "03357a96f79abd81bb1ddfad0c4234a310d8ad6355edfefa4902b46c8af7771c"
+        },
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/network/confidence_head.py",
+          "symbol": "ConfidenceHead",
+          "line_start": 38,
+          "line_end": 60,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/network/confidence_head.py#L38-L60",
+          "range_sha256": "8fc28644d11d42778da0aa7ed5d184d3338bd0e314bd11790d5ec95aaabe13b3"
+        },
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/network/confidence_head.py",
+          "symbol": "ConfidenceHead._embed_features",
+          "line_start": 72,
+          "line_end": 99,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/network/confidence_head.py#L72-L99",
+          "range_sha256": "e3c0d8a4aa40a751af034fd85817c7d64500c416dc262fa841763c798b0551f4"
+        },
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/network/template_modules.py",
+          "symbol": "DistogramFeaturesConfig",
+          "line_start": 36,
+          "line_end": 43,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/network/template_modules.py#L36-L43",
+          "range_sha256": "4e63000c1d9ad9ddd1d519cd74a5b6fd0fc71c090ccffa1efcc602e3bcf2b17a"
+        },
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/network/template_modules.py",
+          "symbol": "dgram_from_positions",
+          "line_start": 46,
+          "line_end": 73,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/network/template_modules.py#L46-L73",
+          "range_sha256": "4cddeb1e13608cd44f2be2c21eb0c9aef24bf5153adb551de00d13ea2801c18a"
+        },
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/network/confidence_head.py",
+          "symbol": "ConfidenceHead.__call__",
+          "line_start": 125,
+          "line_end": 164,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/network/confidence_head.py#L125-L164",
+          "range_sha256": "d95ac59a116382d2a28154cb61147491f02eb7f822c7e513ff48a7b3b4c7658c"
+        },
+        {
+          "model": "OF3",
+          "path": "openfold3/projects/of3_all_atom/config/model_config.py",
+          "symbol": "heads",
+          "line_start": 403,
+          "line_end": 464,
+          "url": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/projects/of3_all_atom/config/model_config.py#L403-L464",
+          "range_sha256": "971cb2654c1fb86fa3f5de2694f769a6c83c7e14e57f1aef719c41b0ec57b58d"
+        },
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/network/distogram_head.py",
+          "symbol": "_CONTACT_THRESHOLD",
+          "line_start": 33,
+          "line_end": 34,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/network/distogram_head.py#L33-L34",
+          "range_sha256": "15033adfdf7b7e794883ce93a2e1dac31fac86c894dd3f1cc31726b7a7789a63"
+        },
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/network/distogram_head.py",
+          "symbol": "DistogramHead",
+          "line_start": 37,
+          "line_end": 92,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/network/distogram_head.py#L37-L92",
+          "range_sha256": "529bd14acd5015b8356ef678d7e4b486d1c87e164dd8bf2217bba450b14caa7e"
+        },
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/network/confidence_head.py",
+          "symbol": "ConfidenceHead.__call__",
+          "line_start": 166,
+          "line_end": 200,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/network/confidence_head.py#L166-L200",
+          "range_sha256": "84f9dc6b00bcdd08a9c2527fc0a1c0c56b8799bf380d9408656c013275e55016"
+        },
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/network/confidence_head.py",
+          "symbol": "ConfidenceHead.__call__",
+          "line_start": 202,
+          "line_end": 243,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/network/confidence_head.py#L202-L243",
+          "range_sha256": "6f5a540ba9df5de6375f2521de77ffa30bb9bcb43a7d5cc133d07899dca6ff68"
+        },
+        {
+          "model": "AF3",
+          "path": "docs/output.md",
+          "symbol": "full array outputs",
+          "line_start": 198,
+          "line_end": 211,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/docs/output.md#L198-L211",
+          "range_sha256": "1092c4e9f32e689be754b97711720c7d446163b8740f5199ef3128035121a7c1"
+        },
+        {
+          "model": "OF3",
+          "path": "openfold3/core/loss/confidence.py",
+          "symbol": "pae_loss",
+          "line_start": 310,
+          "line_end": 364,
+          "url": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/core/loss/confidence.py#L310-L364",
+          "range_sha256": "a43b1474d40fd810d7715c7fa686294d64d77b89252c894fbdee52a8aa6e701c"
+        },
+        {
+          "model": "OF3",
+          "path": "openfold3/core/loss/confidence.py",
+          "symbol": "pde_loss",
+          "line_start": 398,
+          "line_end": 431,
+          "url": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/core/loss/confidence.py#L398-L431",
+          "range_sha256": "b96acbc831b55dabeba4facef491406bd40b13516c1aa3f8c6fdc90309814648"
+        },
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/network/confidence_head.py",
+          "symbol": "ConfidenceHead.__call__",
+          "line_start": 246,
+          "line_end": 279,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/network/confidence_head.py#L246-L279",
+          "range_sha256": "df78adbcbeb41fa33d0e5f1f554c02809b8ff8257479454ec016782990cd47b3"
+        },
+        {
+          "model": "OF3",
+          "path": "openfold3/core/loss/confidence.py",
+          "symbol": "all_atom_plddt_loss",
+          "line_start": 181,
+          "line_end": 270,
+          "url": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/core/loss/confidence.py#L181-L270",
+          "range_sha256": "18472f3771a272a0726ab6d51f5f21818efd6315ff9fba8c03f7de4ee0b6d58b"
+        },
+        {
+          "model": "OF3",
+          "path": "openfold3/core/loss/confidence.py",
+          "symbol": "all_atom_experimentally_resolved_loss",
+          "line_start": 434,
+          "line_end": 468,
+          "url": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/core/loss/confidence.py#L434-L468",
+          "range_sha256": "eef3a923df36c7d1f089d5aad443ebc79c8706f1ca8e42ee561a752ae89dbe03"
+        }
+      ]
+    },
+    {
+      "id": "D08",
+      "heading": "20　pTM、ipTM 和模型排序怎样从预测分布得到",
+      "diagram": "Ranking",
+      "inputs": "PAE distributions, atoms, chain IDs, frame masks",
+      "outputs": "pTM, ipTM, chain pair ipTM, ranking score",
+      "references": [
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/network/confidence_head.py",
+          "symbol": "ConfidenceHead._get_tmscore_adjusted_pae",
+          "line_start": 281,
+          "line_end": 329,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/network/confidence_head.py#L281-L329",
+          "range_sha256": "30ed47ae2a3aeb4ce1def66729a7ac64b29302e8e991156bec693963ab2f222b"
+        },
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/model.py",
+          "symbol": "_compute_ptm",
+          "line_start": 183,
+          "line_end": 202,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/model.py#L183-L202",
+          "range_sha256": "856e1aba19410a66e2e13e343e0f125e127432a697786da4f56bc87303f500f0"
+        },
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/model.py",
+          "symbol": "Model.get_inference_result",
+          "line_start": 384,
+          "line_end": 403,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/model.py#L384-L403",
+          "range_sha256": "9540758284b9a6dc3a4c3d2abf9476d88e8040941e9a029213d16ace436acc7c"
+        },
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/model.py",
+          "symbol": "Model.get_inference_result",
+          "line_start": 453,
+          "line_end": 465,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/model.py#L453-L465",
+          "range_sha256": "5dd68b2bae6c9eca9e5f8a672e50b463dc3363b452724365f43453352e340b82"
+        },
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/confidences.py",
+          "symbol": "predicted_tm_score",
+          "line_start": 579,
+          "line_end": 631,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/confidences.py#L579-L631",
+          "range_sha256": "9084e2d0a9ee6da675d16e2a5862665cddf1eb94c2e2ae4f8c12d661f9c9c012"
+        },
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/confidences.py",
+          "symbol": "chain_pairwise_predicted_tm_scores",
+          "line_start": 634,
+          "line_end": 672,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/confidences.py#L634-L672",
+          "range_sha256": "e086d57c405b49217d3cc02b308ae5d5e78e00e20dccf0ee001418cfbd4c2868"
+        },
+        {
+          "model": "OF3",
+          "path": "openfold3/core/metrics/confidence.py",
+          "symbol": "compute_ptm",
+          "line_start": 130,
+          "line_end": 155,
+          "url": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/core/metrics/confidence.py#L130-L155",
+          "range_sha256": "c73ba25f4410d4916110c5f3f376f644f8f291268e36361dd2ef29fac4ba3e01"
+        },
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/confidences.py",
+          "symbol": "ranking weights",
+          "line_start": 56,
+          "line_end": 59,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/confidences.py#L56-L59",
+          "range_sha256": "0e7c58799cf0fabc6ff520e338d2a3557a4e5a3eb717fba73879974a360c8824"
+        },
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/confidences.py",
+          "symbol": "windowed_solvent_accessible_area",
+          "line_start": 62,
+          "line_end": 96,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/confidences.py#L62-L96",
+          "range_sha256": "e75484e0683ad8c375df14490afca59697e10a8c1d543e1f426500543b591c58"
+        },
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/confidences.py",
+          "symbol": "fraction_disordered",
+          "line_start": 99,
+          "line_end": 137,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/confidences.py#L99-L137",
+          "range_sha256": "9513a7062d701dadf6713f6ca83eb906436615be6c1833b737a39a9b1d4de510"
+        },
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/confidences.py",
+          "symbol": "has_clash",
+          "line_start": 140,
+          "line_end": 191,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/confidences.py#L140-L191",
+          "range_sha256": "49f1977f850483be04cce2a8c615f49c40f65094ff59efe09231e726e989339f"
+        },
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/confidences.py",
+          "symbol": "get_ranking_score",
+          "line_start": 194,
+          "line_end": 206,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/confidences.py#L194-L206",
+          "range_sha256": "9afcc507160b87280e03aa340e8bdc3cbf0e020072b51da660e25b37edadc438"
+        },
+        {
+          "model": "OF3",
+          "path": "openfold3/core/metrics/sample_ranking.py",
+          "symbol": "full_complex_sample_ranking_metric",
+          "line_start": 102,
+          "line_end": 124,
+          "url": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/core/metrics/sample_ranking.py#L102-L124",
+          "range_sha256": "76e9cc8f71266ddc3be9a5fbc37cdd00ec71093ffb87cd487033fb3a60a9b432"
+        },
+        {
+          "model": "OF3",
+          "path": "openfold3/core/metrics/sample_ranking.py",
+          "symbol": "compute_has_clash",
+          "line_start": 127,
+          "line_end": 179,
+          "url": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/core/metrics/sample_ranking.py#L127-L179",
+          "range_sha256": "ccd1532bf8fa79e58be469caaa238c7b011145f0318d015cb7d02637e7b83345"
+        },
+        {
+          "model": "AF3",
+          "path": "run_alphafold.py",
+          "symbol": "write_outputs",
+          "line_start": 682,
+          "line_end": 733,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/run_alphafold.py#L682-L733",
+          "range_sha256": "5b765716e6357fc16bd69bcb6537359fff4fcb4b8db3c3ec9133935a966c9d00"
+        },
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/model.py",
+          "symbol": "Model.get_inference_result",
+          "line_start": 487,
+          "line_end": 525,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/model.py#L487-L525",
+          "range_sha256": "6a7a17c6a6e49646605d8e9a24ebcf8a45822608cc83a07545453d63875b79b6"
+        },
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/confidence_types.py",
+          "symbol": "_dump_json",
+          "line_start": 35,
+          "line_end": 43,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/confidence_types.py#L35-L43",
+          "range_sha256": "97a525c628d94faa3269ae27473760dda8a451f88dc5ce41378185a7d90fbfba"
+        },
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/confidence_types.py",
+          "symbol": "StructureConfidenceSummary",
+          "line_start": 178,
+          "line_end": 233,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/confidence_types.py#L178-L233",
+          "range_sha256": "99c7c43bf700241686d16c2490a814e01047a43ff2006ad3cf92c4575c1bb5c9"
+        },
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/confidence_types.py",
+          "symbol": "StructureConfidenceFull",
+          "line_start": 237,
+          "line_end": 296,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/confidence_types.py#L237-L296",
+          "range_sha256": "6bdb23ae49e462be23b6abbcd1da532512df4f3acd8609db03f59f9227129770"
+        },
+        {
+          "model": "OF3",
+          "path": "openfold3/core/runners/writer.py",
+          "symbol": "OF3OutputWriter.write_confidence_scores",
+          "line_start": 191,
+          "line_end": 230,
+          "url": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/core/runners/writer.py#L191-L230",
+          "range_sha256": "ddc7961fdb336d987a987d4b57324c509e88a85e5a834b158c75714c734cfde8"
+        },
+        {
+          "model": "OF3",
+          "path": "openfold3/core/runners/writer.py",
+          "symbol": "OF3OutputWriter.write_all_outputs",
+          "line_start": 232,
+          "line_end": 260,
+          "url": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/core/runners/writer.py#L232-L260",
+          "range_sha256": "30f3a2bbd3cd7100eeac54c1d664152205012c3b4bd67d7672f72cb07249ec43"
+        },
+        {
+          "model": "OF3",
+          "path": "openfold3/core/metrics/confidence.py",
+          "symbol": "compute_global_predicted_distance_error",
+          "line_start": 49,
+          "line_end": 76,
+          "url": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/core/metrics/confidence.py#L49-L76",
+          "range_sha256": "1b53c4ebe5e418913de5d3a57c95c37284e147b5d41ceb4a56574e26cefa9ad9"
+        },
+        {
+          "model": "OF3",
+          "path": "openfold3/core/metrics/model_selection.py",
+          "symbol": "compute_valid_model_selection_metrics",
+          "line_start": 74,
+          "line_end": 122,
+          "url": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/core/metrics/model_selection.py#L74-L122",
+          "range_sha256": "4eb51d412dcd1525b1b29ea0adcedf6de2045c526f55e6d13d0db87e862d5321"
+        }
+      ]
+    },
+    {
+      "id": "D09",
+      "heading": "21　OF3 的训练图里，哪些路径真正参与反向传播",
+      "diagram": "OF3 training losses",
+      "inputs": "trunk outputs, short rollout, aligned labels, parallel noise draws",
+      "outputs": "gradients of supervised single-step denoising, distance and confidence losses",
+      "references": [
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/model.py",
+          "symbol": "Model.__call__",
+          "line_start": 314,
+          "line_end": 344,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/model.py#L314-L344",
+          "range_sha256": "410c2025d1dc9cc9d7d5dbf00a1a8dff42c8c421a416b0db9b9d4b2847f72767"
+        },
+        {
+          "model": "OF3",
+          "path": "openfold3/projects/of3_all_atom/config/model_config.py",
+          "symbol": "shared.diffusion",
+          "line_start": 172,
+          "line_end": 188,
+          "url": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/projects/of3_all_atom/config/model_config.py#L172-L188",
+          "range_sha256": "1ee6ca3d66af4b903fba0ebc6541ac6dd0f72def4d7cce8138eafa13fc42d638"
+        },
+        {
+          "model": "OF3",
+          "path": "openfold3/projects/of3_all_atom/model.py",
+          "symbol": "OpenFold3.forward",
+          "line_start": 652,
+          "line_end": 723,
+          "url": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/projects/of3_all_atom/model.py#L652-L723",
+          "range_sha256": "ce490734056e29e1ed7f428e36d99dadd0b1780367469f2438a0a5ae0f5b17c4"
+        },
+        {
+          "model": "OF3",
+          "path": "openfold3/projects/of3_all_atom/model.py",
+          "symbol": "OpenFold3._rollout",
+          "line_start": 363,
+          "line_end": 438,
+          "url": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/projects/of3_all_atom/model.py#L363-L438",
+          "range_sha256": "d42b6c33f90e54fea1400ac9bb84ede65cfac28b9795681cdbbb6f9248902dcd"
+        },
+        {
+          "model": "OF3",
+          "path": "openfold3/projects/of3_all_atom/model.py",
+          "symbol": "OpenFold3._train_diffusion",
+          "line_start": 470,
+          "line_end": 513,
+          "url": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/projects/of3_all_atom/model.py#L470-L513",
+          "range_sha256": "5ce761bf02bfc08d4d5e5bcec76df25a174ac7d7262fad9859e40c94671f4376"
+        },
+        {
+          "model": "OF3",
+          "path": "openfold3/projects/of3_all_atom/model.py",
+          "symbol": "OpenFold3.run_trunk",
+          "line_start": 208,
+          "line_end": 240,
+          "url": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/projects/of3_all_atom/model.py#L208-L240",
+          "range_sha256": "e7bd933cb7c0a18324304d43242b97dd273586e835f4916c7cd97d4c790fab5a"
+        },
+        {
+          "model": "OF3",
+          "path": "openfold3/projects/of3_all_atom/model.py",
+          "symbol": "OpenFold3.forward",
+          "line_start": 694,
+          "line_end": 731,
+          "url": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/projects/of3_all_atom/model.py#L694-L731",
+          "range_sha256": "8845c063d585d1d2e1eefc35b866da03502c6ada1e4190744948a6504095bba3"
+        },
+        {
+          "model": "OF3",
+          "path": "openfold3/core/model/heads/head_modules.py",
+          "symbol": "AuxiliaryHeadsAllAtom.forward",
+          "line_start": 169,
+          "line_end": 206,
+          "url": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/core/model/heads/head_modules.py#L169-L206",
+          "range_sha256": "2460df0fb9aba10082151277788f7e74709782550ef226a7f350ae13626ee3c5"
+        },
+        {
+          "model": "OF3",
+          "path": "openfold3/projects/of3_all_atom/runner.py",
+          "symbol": "OpenFold3AllAtom",
+          "line_start": 113,
+          "line_end": 139,
+          "url": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/projects/of3_all_atom/runner.py#L113-L139",
+          "range_sha256": "c32a8d5116ea07b31dab5c9ab4586b0ac772986c7633215f2595c6b4991f3f79"
+        },
+        {
+          "model": "OF3",
+          "path": "openfold3/core/loss/loss_module.py",
+          "symbol": "OpenFold3Loss.loss",
+          "line_start": 40,
+          "line_end": 88,
+          "url": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/core/loss/loss_module.py#L40-L88",
+          "range_sha256": "f20e93227a282c4560c1ab7ef666b0b63b412b9453772b3c2599fe335363dd0b"
+        },
+        {
+          "model": "OF3",
+          "path": "openfold3/core/loss/diffusion.py",
+          "symbol": "weighted_rigid_align",
+          "line_start": 32,
+          "line_end": 98,
+          "url": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/core/loss/diffusion.py#L32-L98",
+          "range_sha256": "e064f7556e6c25d2a92a68a595fd757fb7e76da7502f56e9fb487aff3bc6d972"
+        },
+        {
+          "model": "OF3",
+          "path": "openfold3/core/loss/diffusion.py",
+          "symbol": "mse_loss",
+          "line_start": 131,
+          "line_end": 174,
+          "url": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/core/loss/diffusion.py#L131-L174",
+          "range_sha256": "b22e62d0ab584342ef87b9da83637dbf289a499b86c4f7a224781fd18f9da105"
+        },
+        {
+          "model": "OF3",
+          "path": "openfold3/core/loss/diffusion.py",
+          "symbol": "bond_loss",
+          "line_start": 177,
+          "line_end": 232,
+          "url": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/core/loss/diffusion.py#L177-L232",
+          "range_sha256": "f605eef97d3ba73f1d1909c902cd644a98906a1bf2f1f09c590c612c8a09dfec"
+        },
+        {
+          "model": "OF3",
+          "path": "openfold3/core/loss/diffusion.py",
+          "symbol": "smooth_lddt_loss",
+          "line_start": 385,
+          "line_end": 434,
+          "url": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/core/loss/diffusion.py#L385-L434",
+          "range_sha256": "1157fb0666657e44075e1913ecbafadaff635c93581d0a5f7be06f5639533225"
+        },
+        {
+          "model": "OF3",
+          "path": "openfold3/core/loss/diffusion.py",
+          "symbol": "diffusion_loss",
+          "line_start": 528,
+          "line_end": 613,
+          "url": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/core/loss/diffusion.py#L528-L613",
+          "range_sha256": "088c1b5b2060c377163ac0cee897903340f14f60dbbd9eaf063627661d15d6e8"
+        },
+        {
+          "model": "OF3",
+          "path": "openfold3/projects/of3_all_atom/config/model_config.py",
+          "symbol": "loss_module.diffusion",
+          "line_start": 502,
+          "line_end": 510,
+          "url": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/projects/of3_all_atom/config/model_config.py#L502-L510",
+          "range_sha256": "f2c48c7a5f47b97c4f6389bfd4fa9d13c7662512f9f6c69e907b3cef2318c265"
+        }
+      ]
+    },
+    {
+      "id": "D10",
+      "heading": "22　与 Looped Transformer 对照，末遍梯度能教会前几遍什么",
+      "diagram": "Truncation and looped transformers",
+      "inputs": "shared weights and iteration state",
+      "outputs": "local gradient versus full unrolling",
+      "references": [
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/model.py",
+          "symbol": "Model.__call__",
+          "line_start": 289,
+          "line_end": 325,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/model.py#L289-L325",
+          "range_sha256": "ad252f959f0915cde18b85b1934aee0cd356d0640ddf8ffe7548095afca2ec8d"
+        },
+        {
+          "model": "OF3",
+          "path": "openfold3/projects/of3_all_atom/model.py",
+          "symbol": "OpenFold3.run_trunk",
+          "line_start": 224,
+          "line_end": 325,
+          "url": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/projects/of3_all_atom/model.py#L224-L325",
+          "range_sha256": "df9b8e300a7cbdf3b1b5e0d449471e1193f23392772ace4ac66c3adcc054f365"
+        },
+        {
+          "model": "OF3",
+          "path": "openfold3/projects/of3_all_atom/model.py",
+          "symbol": "OpenFold3.forward",
+          "line_start": 652,
+          "line_end": 668,
+          "url": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/projects/of3_all_atom/model.py#L652-L668",
+          "range_sha256": "88b2f2637545d525dd2d89b3c2278e490d11ce2292ad0e67bac41d925ec3ddff"
+        },
+        {
+          "model": "OF3",
+          "path": "openfold3/projects/of3_all_atom/config/model_config.py",
+          "symbol": "shared.diffusion",
+          "line_start": 172,
+          "line_end": 188,
+          "url": "https://github.com/aqlaboratory/openfold-3/blob/914f5877c2bbd93f4edfb35d9dfab51319f2611d/openfold3/projects/of3_all_atom/config/model_config.py#L172-L188",
+          "range_sha256": "1ee6ca3d66af4b903fba0ebc6541ac6dd0f72def4d7cce8138eafa13fc42d638"
+        },
+        {
+          "model": "AF3",
+          "path": "src/alphafold3/model/network/diffusion_head.py",
+          "symbol": "sample",
+          "line_start": 333,
+          "line_end": 381,
+          "url": "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/network/diffusion_head.py#L333-L381",
+          "range_sha256": "a4ce92777bda6e442efca3365a4d0328de2c32b1a2db75a23c8e746e322af775"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="308" viewBox="0 0 780 308" role="img" aria-labelledby="title desc">
+<title id="title">共享循环，不同状态和梯度路径</title>
+<desc id="desc">共享参数的状态更新 Fθ。AF3-like：single / pair 表征。OFold EDR：固定 sigma 下的 token 隐状态。Looped LM：语言 token 的 latent state。末轮截断反传。完整 BPTT / 截断后缀 / 多深度 loss / 退出门</desc>
+<defs>
+<marker id="m0" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 L2.2 5 Z" fill="#4f7168"/></marker>
+<marker id="m1" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 L2.2 5 Z" fill="#166856"/></marker>
+<marker id="m2" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 L2.2 5 Z" fill="#994c22"/></marker>
+</defs>
+<rect width="780" height="308" rx="10" fill="#fffefa"/>
+<g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">
+<path d="M134 74 V112" fill="none" stroke="#4f7168" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m0)"/>
+<path d="M390 74 V112" fill="none" stroke="#4f7168" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m0)"/>
+<path d="M646 74 V112" fill="none" stroke="#4f7168" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m0)"/>
+<path d="M134 178 V199 H262 V219" fill="none" stroke="#166856" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m1)"/>
+<path d="M390 178 V199 H262" fill="none" stroke="#166856" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M646 178 V219" fill="none" stroke="#994c22" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m2)"/>
+<g><rect x="17" y="18" width="746" height="56" rx="8" fill="#123f36" stroke="#123f36" stroke-width="1.3"/>
+<text x="390.0" y="51.6" font-size="16" font-weight="610" fill="#fffefa" >同一组参数 θ 反复调用状态更新函数 Fθ</text>
+</g>
+<g><rect x="17" y="114" width="234" height="64" rx="8" fill="#e7f3ea" stroke="#7ab29e" stroke-width="1.3"/>
+<text x="134.0" y="140.1" font-size="16" font-weight="610" fill="#123f36" >AF3-like 主干</text>
+<text x="134.0" y="162.75" font-size="15" font-weight="460" fill="#3d665c" >单点与成对表征 s、z</text>
+</g>
+<g><rect x="273" y="114" width="234" height="64" rx="8" fill="#e7f3ea" stroke="#7ab29e" stroke-width="1.3"/>
+<text x="390.0" y="140.1" font-size="16" font-weight="610" fill="#123f36" >OFold EDR</text>
+<text x="390.0" y="162.75" font-size="15" font-weight="460" fill="#3d665c" >固定 σ 下的 token 隐状态</text>
+</g>
+<g><rect x="529" y="114" width="234" height="64" rx="8" fill="#fffefa" stroke="#b4cbc0" stroke-width="1.3"/>
+<text x="646.0" y="140.1" font-size="16" font-weight="610" fill="#123f36" >Looped Transformer</text>
+<text x="646.0" y="162.75" font-size="15" font-weight="460" fill="#3d665c" >语言 token 的隐状态</text>
+</g>
+<g><rect x="17" y="221" width="490" height="69" rx="8" fill="#e7f3ea" stroke="#7ab29e" stroke-width="1.3"/>
+<text x="262.0" y="249.6" font-size="16" font-weight="610" fill="#123f36" >此处采用的训练策略</text>
+<text x="262.0" y="272.25" font-size="15" font-weight="460" fill="#3d665c" >最后一次调用保留梯度，跨轮状态截断</text>
+</g>
+<g><rect x="529" y="221" width="234" height="69" rx="8" fill="#fff1e2" stroke="#d69b6e" stroke-width="1.3"/>
+<text x="646.0" y="249.25" font-size="15" font-weight="610" fill="#7d3c19" >可选完整或截断 BPTT</text>
+<text x="646.0" y="271.9" font-size="14" font-weight="460" fill="#8d4f2c" >多深度损失、退出门等</text>
+</g>
+</g></svg>

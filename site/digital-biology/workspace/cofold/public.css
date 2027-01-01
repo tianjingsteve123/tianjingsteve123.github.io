@@ -35,3 +35,7 @@ body{color-scheme:light}
   #benchmarks th:first-child{background:#e3eee5}
   #benchmarks table{min-width:600px}
 }
+.resources{margin-left:auto}
+.resources>div{z-index:30}
+.resources>div a{font-size:13px}
+@media(max-width:720px){.resources{margin-left:0}.resources>div{right:0}}

@@ -1,0 +1,4306 @@
+{
+  "schema_version": 1,
+  "line_convention": "One-based, including blank lines. Per-line SHA-256 uses UTF-8 without the newline, preserving whitespace. FAQ ranges are inclusive.",
+  "sources": {
+    "guide": {
+      "url": "https://alphafoldserver.com/guides",
+      "asset_url": "https://www.gstatic.com/alphafoldserver/app/app/components/learning/content/20250205-59521836-60cb-4b16-9b31-1d8a993487cc.md",
+      "asset_date": "2025-02-05",
+      "retrieved_utc": "2027-01-01",
+      "bytes": 57699,
+      "sha256": "2fdd3847949ce3de03a49f6467df9562a45c102340fbd1872eba7d6d6d1d75c3",
+      "lines": 389
+    },
+    "faq": {
+      "url": "https://alphafoldserver.com/faq",
+      "asset_url": "https://www.gstatic.com/alphafoldserver/app/app/components/faq/content/20260819-44486c4b-066f-4dc2-a1bd-3a674df83d89.md",
+      "asset_date": "2026-08-19",
+      "retrieved_utc": "2027-01-01",
+      "bytes": 38885,
+      "sha256": "d2d1cb134cff08b342c305baaeab5386633c7ba6d5e151ae44d5ba5d9605fe85",
+      "lines": 335
+    }
+  },
+  "excluded_nonblank_lines": [
+    {
+      "line": 1,
+      "reason": "linter directive"
+    },
+    {
+      "line": 387,
+      "reason": "embedded UI icon 1"
+    },
+    {
+      "line": 389,
+      "reason": "embedded UI icon 2"
+    }
+  ],
+  "output": {
+    "filename": "server-deep.zh.md",
+    "sha256": "b15329bf3f1a32c1916c65c930b860d2cd95f1746bb03d9baf5abf97e8981a16",
+    "bytes": 113419,
+    "lines": 1049
+  },
+  "count": 244,
+  "counts": {
+    "chapter": 5,
+    "paragraph": 202,
+    "subtitle": 25,
+    "media": 12
+  },
+  "records": [
+    {
+      "id": "G002",
+      "line": 2,
+      "source_line_sha256": "ddb81f5e45ff22f7deb4dd48cb61e2e3b61f83ca47f0d23e502ed9e43af1c3ff",
+      "kind": "chapter",
+      "topic": "从一个预测文件倒推需要的证据",
+      "guide_chapter_line": 2,
+      "guide_url": "https://alphafoldserver.com/guides",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 62,
+      "paragraph_line": 64,
+      "paragraph_sha256": "7b387629733d1e712f6df30365479a79e9708492c4365c8f3db2819152afe07e"
+    },
+    {
+      "id": "G004",
+      "line": 4,
+      "source_line_sha256": "6729a3767fd26f12e50f88e7c4ba4d393365b67a7cbc7e3b25c9b194dcb4cbfe",
+      "kind": "paragraph",
+      "topic": "一次任务描述哪一个分子系统",
+      "guide_chapter_line": 2,
+      "guide_url": "https://alphafoldserver.com/guides",
+      "faq_line_ranges": [
+        [
+          199,
+          202
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 66,
+      "paragraph_line": 68,
+      "paragraph_sha256": "9b1b1838ff2d8e528c83e9b8879bf21172e720b5c9edcb0c51cf2c4e74ef31d5"
+    },
+    {
+      "id": "G006",
+      "line": 6,
+      "source_line_sha256": "c70e434e255af07a0741b690b929dbc5b11c0b7aac34ca9bdf8b00b8020b1a63",
+      "kind": "paragraph",
+      "topic": "为什么先学 AF2 的置信度",
+      "guide_chapter_line": 2,
+      "guide_url": "https://alphafoldserver.com/guides",
+      "faq_line_ranges": [],
+      "evidence_urls": [
+        "https://www.ebi.ac.uk/training/online/courses/alphafold/"
+      ],
+      "heading_line": 70,
+      "paragraph_line": 72,
+      "paragraph_sha256": "3c60c96070d4731790d296a53a780c2b7f780446d1531ddc5671274b67511c0f"
+    },
+    {
+      "id": "G008",
+      "line": 8,
+      "source_line_sha256": "cb28d1633b075f9432ede6e7f4e63b0d4ebb1b2dfac825bd63eba1683b346ec3",
+      "kind": "subtitle",
+      "topic": "读完后应当能交付什么",
+      "guide_chapter_line": 2,
+      "guide_url": "https://alphafoldserver.com/guides",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 74,
+      "paragraph_line": 76,
+      "paragraph_sha256": "a64dcbd590691c02e8143c91f2c10de2d3ba074f92aa7398c8d0706b5f8aa5bf"
+    },
+    {
+      "id": "G010",
+      "line": 10,
+      "source_line_sha256": "117984b02bde32aaf463bea1bf1b4af9dc0a6282f03e1b805a5370c9a9d7bbf8",
+      "kind": "paragraph",
+      "topic": "先问哪一类结论可以检验",
+      "guide_chapter_line": 2,
+      "guide_url": "https://alphafoldserver.com/guides",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 78,
+      "paragraph_line": 80,
+      "paragraph_sha256": "a02ef541e196b1da374955bfcb864ab6ba4405fb99ff467567125e20142ac315"
+    },
+    {
+      "id": "G011",
+      "line": 11,
+      "source_line_sha256": "de4116665c49d1a5273b2bd6518b23b78be6121fc71bf55ba7fb6bef066ca477",
+      "kind": "paragraph",
+      "topic": "给 AF2 与 AF3 安排不同的比较任务",
+      "guide_chapter_line": 2,
+      "guide_url": "https://alphafoldserver.com/guides",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 82,
+      "paragraph_line": 84,
+      "paragraph_sha256": "4cf1c60dec7cfd82b5b68cef8d2c64446b217fcd058aa5d87196d91fd1359164"
+    },
+    {
+      "id": "G012",
+      "line": 12,
+      "source_line_sha256": "0f9455472bed1795e3c9f1e41a7809f06224f33a1ee5b0a323ebfda606c64596",
+      "kind": "paragraph",
+      "topic": "一次托管任务的证据链",
+      "guide_chapter_line": 2,
+      "guide_url": "https://alphafoldserver.com/guides",
+      "faq_line_ranges": [
+        [
+          163,
+          175
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 86,
+      "paragraph_line": 88,
+      "paragraph_sha256": "ddf4bb16bd43d162d2cb030b36c35bed9eefa0297edb301dab1b96845aca3f4e"
+    },
+    {
+      "id": "G013",
+      "line": 13,
+      "source_line_sha256": "71812723cf9bcd4dc55d0eac10940127b3d630598e0117e1320936e32b4871f9",
+      "kind": "paragraph",
+      "topic": "把结果写成可反驳的判断",
+      "guide_chapter_line": 2,
+      "guide_url": "https://alphafoldserver.com/guides",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 90,
+      "paragraph_line": 92,
+      "paragraph_sha256": "4753907d67b9354f6c0d8415881ff8e6148d94a8c4b95b7b57383dd4e9212d31"
+    },
+    {
+      "id": "G016",
+      "line": 16,
+      "source_line_sha256": "fc866e88837fe41ca4d358fbfaf9c3cb6c631b109bb3a8d4f17fac13d7d36842",
+      "kind": "chapter",
+      "topic": "第一章　从蛋白折叠到多组分结构",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 94,
+      "paragraph_line": 96,
+      "paragraph_sha256": "67624fc1f7b54a384e01eb9ccfbc4bd768af4a798bb58d5d825ad2a29ccae648"
+    },
+    {
+      "id": "G018",
+      "line": 18,
+      "source_line_sha256": "f34d588e54c7b9664f73b0e255d5f1b2867d866c128718209b8beebf2366e5af",
+      "kind": "subtitle",
+      "topic": "任务边界",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 98,
+      "paragraph_line": 100,
+      "paragraph_sha256": "40867ce9a8b1110aa7ff4bc50c734dd8766f02f22db1fad80d301cd78b742c79"
+    },
+    {
+      "id": "G020",
+      "line": 20,
+      "source_line_sha256": "9a8c3c140486b7a30488a356b942b8bf6acf8924172ca77066b9c757b92c2756",
+      "kind": "paragraph",
+      "topic": "为什么要区分架构、数据和产品",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [
+        [
+          218,
+          222
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 102,
+      "paragraph_line": 104,
+      "paragraph_sha256": "b61bbd76270198b909f1ae4222a0f9c0e3da60acfbd0514b6e54f7283d64946e"
+    },
+    {
+      "id": "G022",
+      "line": 22,
+      "source_line_sha256": "93e9825c137a24c85b4dd56719b23801ba01b1c56fc47a3bca444255f1fa8bed",
+      "kind": "subtitle",
+      "topic": "沿着数据流读架构",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 106,
+      "paragraph_line": 108,
+      "paragraph_sha256": "97291f5f6c67269681c69c52a3e47db7610ca54e14f3429640deb49db7c1855d"
+    },
+    {
+      "id": "G024",
+      "line": 24,
+      "source_line_sha256": "524d7ea20edad8b178b600a9800487302bcbb22d91deb2355477017caea2b775",
+      "kind": "paragraph",
+      "topic": "同一套模型怎样容纳多种化学成分",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 110,
+      "paragraph_line": 112,
+      "paragraph_sha256": "e8eafef5fc53235e05c20600869d2eb19a85c70cc71e8a60a16a2051604e4106"
+    },
+    {
+      "id": "G026",
+      "line": 26,
+      "source_line_sha256": "d48ba6fc1c7ddb75771cde98a50fb46ada8e47c6e8d040fdc6c9f4e3197936d7",
+      "kind": "subtitle",
+      "topic": "分子组成是问题的一部分",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 114,
+      "paragraph_line": 116,
+      "paragraph_sha256": "807d2b01e17431d7ff7177c1a4c2113d693d2841be1d6ea4261b5e47409d744d"
+    },
+    {
+      "id": "G028",
+      "line": 28,
+      "source_line_sha256": "d2ab32254c7ae09a0ba7a9b48c17556b424f5352975b719dd7be4503bdfd3bdf",
+      "kind": "paragraph",
+      "topic": "单独的一条链能解释多少功能",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 118,
+      "paragraph_line": 120,
+      "paragraph_sha256": "59aae04c0a04b904790d5a6f40e34621dbd8b9de0fa1475be12269f86d670bb9"
+    },
+    {
+      "id": "G030",
+      "line": 30,
+      "source_line_sha256": "8f751790789d237a673daab41c1c948772d203515c406baeb0a131056d63d8e7",
+      "kind": "paragraph",
+      "topic": "“完整复合物”中的完整指什么",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 122,
+      "paragraph_line": 124,
+      "paragraph_sha256": "2e53914731668f1c23fe3c124e404f6de19c545cbe8bd327c4838c6d61f22d6b"
+    },
+    {
+      "id": "G032",
+      "line": 32,
+      "source_line_sha256": "8ff3feb70e0f510efe5f74211144034154e50f8211f7f5c9272f5fdac94aa692",
+      "kind": "paragraph",
+      "topic": "AF2 的成功为什么可供借鉴",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 126,
+      "paragraph_line": 128,
+      "paragraph_sha256": "5dae47cb400c1e4b02db8456634e60ceb58aba3778959a87a8587a0a69b69eed"
+    },
+    {
+      "id": "G034",
+      "line": 34,
+      "source_line_sha256": "50d490700892c62d44e3bcf4ac2df7dc9cb49ce57359fc4fa1dc6eb1806784c3",
+      "kind": "paragraph",
+      "topic": "专用模型和通用模型要怎样比",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [
+        "https://doi.org/10.1038/s41467-023-37870-6",
+        "https://doi.org/10.1126/science.adl2528",
+        "https://doi.org/10.1039/D3SC04185A"
+      ],
+      "heading_line": 130,
+      "paragraph_line": 132,
+      "paragraph_sha256": "3402a5e7aa061716d5a952804454f0359e1b39021cb1964e923fb0fc9b099b16"
+    },
+    {
+      "id": "G036",
+      "line": 36,
+      "source_line_sha256": "aa5883f1d6856190e6a8204cc6be37f79e1b886c5d6e54aa2eb4e4c79963c924",
+      "kind": "paragraph",
+      "topic": "“覆盖 PDB 分子类型”该怎么读",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [
+        [
+          193,
+          195
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 134,
+      "paragraph_line": 136,
+      "paragraph_sha256": "ec9c5ef8a1dfd335c9218dcd1bd4062d5859351ee6a89af367bd289fc33e7f75"
+    },
+    {
+      "id": "G038",
+      "line": 38,
+      "source_line_sha256": "e05affe99ca1c69c09e5d537f9981dbb18b9f257e27e888c484a2f9a4636a3f2",
+      "kind": "paragraph",
+      "topic": "单分子也可以成为独立问题",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 138,
+      "paragraph_line": 140,
+      "paragraph_sha256": "3b22b56358eb0842974617012e34cebbda08a5a84a85d1c94adff9b17d23a532"
+    },
+    {
+      "id": "G040",
+      "line": 40,
+      "source_line_sha256": "29886ffb23fe18315b1da131b8a408a5f74339667d26bff8a7d7d8c509c6410d",
+      "kind": "paragraph",
+      "topic": "“领先”要附带评测时间和对手",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [
+        "https://doi.org/10.1038/s41586-024-07487-w"
+      ],
+      "heading_line": 142,
+      "paragraph_line": 144,
+      "paragraph_sha256": "4fb0a585098a756394787f65c76aef3583fce9df8cc0a206a36b84ca19751d24"
+    },
+    {
+      "id": "G043",
+      "line": 43,
+      "source_line_sha256": "a63e8101be68c0d1870bc42fea44669ef16dd017b4e3464b30625aebd378af6d",
+      "kind": "media",
+      "topic": "读图 1，先看纵轴计量什么",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 146,
+      "paragraph_line": 148,
+      "paragraph_sha256": "5827bfca14e2c5228e79f8bae34371edaecf26d8601f49f48fa20c49eb598dc2"
+    },
+    {
+      "id": "G045",
+      "line": 45,
+      "source_line_sha256": "e3327b59ead7e1b6a1b967eaaa1ebe84bb673d66266b7db81dc80e65f4326662",
+      "kind": "paragraph",
+      "topic": "配体姿势与化学有效性各查一遍",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [
+        "https://doi.org/10.1038/s41586-024-07487-w"
+      ],
+      "heading_line": 150,
+      "paragraph_line": 152,
+      "paragraph_sha256": "881fa282ebcca75e98d3cfff632ff4fb8a66d345535c283f8be14a463ba544dd"
+    },
+    {
+      "id": "G049",
+      "line": 49,
+      "source_line_sha256": "545b98c4f59ae611f12a2799df3e0b477d4a633ee453e1ae5bff92fd2b2fdd48",
+      "kind": "media",
+      "topic": "读 7R6R 叠合动画的参照系",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [
+        "https://www.rcsb.org/structure/7R6R"
+      ],
+      "heading_line": 154,
+      "paragraph_line": 156,
+      "paragraph_sha256": "a570f182729c9934e47916b9c9e3a791c52af96e82137bcd647aa917eb547ce7"
+    },
+    {
+      "id": "G051",
+      "line": 51,
+      "source_line_sha256": "aadd8d5de4297b53cfc3b1bf4c5d8d7edef893ce64ec28ab637fa17dd3488557",
+      "kind": "paragraph",
+      "topic": "7R6R 中哪部分吻合最有说服力",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 158,
+      "paragraph_line": 160,
+      "paragraph_sha256": "879ee670f53207f44cce6fdaa055406d447fa1c6ff5c023feca8f61c4bc0eb0f"
+    },
+    {
+      "id": "G053",
+      "line": 53,
+      "source_line_sha256": "8053e887c1cd49181e273ca640e1aefad2d5897ba13e9348809996f606ecc4a5",
+      "kind": "media",
+      "topic": "读 7PNM 时把界面分开",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [
+        "https://www.rcsb.org/structure/7PNM"
+      ],
+      "heading_line": 162,
+      "paragraph_line": 164,
+      "paragraph_sha256": "e8645b5af7e37aad9101a57e9838ce8aaddbfe5305b5173eed7088644739bb47"
+    },
+    {
+      "id": "G055",
+      "line": 55,
+      "source_line_sha256": "37c0c5e76fd71461d6b4e6de6260bca8ef148fc528f7a738180f209712989c88",
+      "kind": "paragraph",
+      "topic": "7PNM 的多个局部结论不能合并",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 166,
+      "paragraph_line": 168,
+      "paragraph_sha256": "8c481311882fff5f80ae32a2ba835cfe72ac69249b5b77727e22da5987c53be0"
+    },
+    {
+      "id": "G057",
+      "line": 57,
+      "source_line_sha256": "4d496a3cd8854ab5839a5a949af9808a7392fa838a40a4aa1f61f409e637a0a1",
+      "kind": "media",
+      "topic": "读 7BBV 时留意小组分",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [
+        "https://www.rcsb.org/structure/7BBV"
+      ],
+      "heading_line": 170,
+      "paragraph_line": 172,
+      "paragraph_sha256": "c6f0474bb4570922199224b221959e885b875cf27f413aced7f1d51c90edbfc0"
+    },
+    {
+      "id": "G059",
+      "line": 59,
+      "source_line_sha256": "f140cbe374032e2b555d3a229b7da700e747d49c0021c7f911d724eb20f47233",
+      "kind": "paragraph",
+      "topic": "从酶结构到功能还缺哪一步",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 174,
+      "paragraph_line": 176,
+      "paragraph_sha256": "ad40bbbf3efc0776082d77373f2c34bae7a78dba04c982b760e8acc38199e198"
+    },
+    {
+      "id": "G061",
+      "line": 61,
+      "source_line_sha256": "8d2b9ea71ff0ece610d71fe036595913861e7294b5367a25868bc435a4eae0de",
+      "kind": "subtitle",
+      "topic": "主干先推断关系，扩散再生成坐标",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 178,
+      "paragraph_line": 180,
+      "paragraph_sha256": "4874e29dcaaebc811e5d9ed4abf4447d0fe369d8ba25d0c78fe58231c85cb06a"
+    },
+    {
+      "id": "G063",
+      "line": 63,
+      "source_line_sha256": "fdbd9d5db0d0562343e1ec209ed100d387e6ff9be1c89d64790a32f1c146cc72",
+      "kind": "paragraph",
+      "topic": "两代模型共享的直觉",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 182,
+      "paragraph_line": 184,
+      "paragraph_sha256": "31a763347316a406b1473c34e5e78210af39c6575575808a23554947db66ec9d"
+    },
+    {
+      "id": "G065",
+      "line": 65,
+      "source_line_sha256": "e2b07229b4615d4d0bccf06be3216e0c2ce8f57c1ea0cecdeba7c00db8a5df24",
+      "kind": "paragraph",
+      "topic": "从 MSA 到成对表示",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 186,
+      "paragraph_line": 188,
+      "paragraph_sha256": "fa90e603b0e766629ed86ce8fb2971acbb1c60f2313a25a58f3ffde8527d14fd"
+    },
+    {
+      "id": "G067",
+      "line": 67,
+      "source_line_sha256": "ad1a929507cd50fc14896d3d3f2824eb220d2374d0df0b2c935b87f0f9851deb",
+      "kind": "paragraph",
+      "topic": "跨分子共享参数能带来什么",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 190,
+      "paragraph_line": 192,
+      "paragraph_sha256": "4366813882084465febee7ee7d7ee496eb755e52c8a71f618147aaaff8113e86"
+    },
+    {
+      "id": "G069",
+      "line": 69,
+      "source_line_sha256": "369c83a1dc3bd573b7818eaaf54e6b2057a9fbc5b38fa4cbea44c46c6269c014",
+      "kind": "media",
+      "topic": "图 2 应沿哪条路径阅读",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 194,
+      "paragraph_line": 196,
+      "paragraph_sha256": "fa0c4285bee71e35c8c0f083ade8b745548fa9d2a5e621ce46f2ebd1470468b8"
+    },
+    {
+      "id": "G071",
+      "line": 71,
+      "source_line_sha256": "082308c71f54e2634c903674daaac16788f47ac4d222bc1c877d2f492f69cc47",
+      "kind": "paragraph",
+      "topic": "图 2 的颜色区分数据类型",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 198,
+      "paragraph_line": 200,
+      "paragraph_sha256": "804dcb53a744cb924e7024deb9c9878aa1f2a603a93242eec6d4a8f851a387a0"
+    },
+    {
+      "id": "G073",
+      "line": 73,
+      "source_line_sha256": "5ea8368b57c230653cc1ec7f1797aaaedde9333e1d86e7d579ec9f31d13a8a3c",
+      "kind": "paragraph",
+      "topic": "弱化 MSA 依赖之后，哪些证据仍有用",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 202,
+      "paragraph_line": 204,
+      "paragraph_sha256": "5bb451bfd279894129341ceab97faedcf572aef884ef786d64621040be2fc86e"
+    },
+    {
+      "id": "G075",
+      "line": 75,
+      "source_line_sha256": "1275d6b147c44ce5f5e26f66f3ef448fa0e152773d152e84fcf811354b5bbdbb",
+      "kind": "paragraph",
+      "topic": "直接生成原子坐标改变了什么",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 206,
+      "paragraph_line": 208,
+      "paragraph_sha256": "d6d5565c37dd693093e9080650e1bea73f2baef243d382476990a247bae363ba"
+    },
+    {
+      "id": "G077",
+      "line": 77,
+      "source_line_sha256": "acd0231ca18288993a740207e301ce6222fb80c013f5297d44130e8153b8ce88",
+      "kind": "paragraph",
+      "topic": "为什么同一个输入可以产生多份结构",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 210,
+      "paragraph_line": 212,
+      "paragraph_sha256": "efc02ea0c853206c6ae2c2911dbc7e82ee3def5dab92f993fe1acd163ea271de"
+    },
+    {
+      "id": "G078",
+      "line": 78,
+      "source_line_sha256": "6a7114d0be3ca554cf85886e00b7210c42c4b3afbbe6c2eadcd0199ffc7198bd",
+      "kind": "paragraph",
+      "topic": "训练时加噪，推理时逐步去噪",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 214,
+      "paragraph_line": 216,
+      "paragraph_sha256": "5de79366c024b1df678c6fbf4f45223bb13cbc83bf61a560921ad1af6ede2917"
+    },
+    {
+      "id": "G079",
+      "line": 79,
+      "source_line_sha256": "9840edd3813020f2cb3e655c75fbb43f0a30c47ba58ef828805d0f8d47f7eb89",
+      "kind": "paragraph",
+      "topic": "序列是条件，坐标提供监督",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 218,
+      "paragraph_line": 220,
+      "paragraph_sha256": "44b6687298e875db04705d0e2095bcb1f432bcdd403d0c807e62bd959c28af2d"
+    },
+    {
+      "id": "G081",
+      "line": 81,
+      "source_line_sha256": "b68e0ae320b877175c9786b153ded67103d99ee6dab47ec8183500aa82abafb1",
+      "kind": "paragraph",
+      "topic": "为什么不把所有原子都做成 token",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 222,
+      "paragraph_line": 224,
+      "paragraph_sha256": "f89a9b0170e38c6c79635b19d2bce82123c2e01495c132cd3a8b8e4d18391679"
+    },
+    {
+      "id": "G083",
+      "line": 83,
+      "source_line_sha256": "659f56cb7b2dd65bfb692a40f8768e4174d85acf4a44d89fc542759abd5bdf54",
+      "kind": "paragraph",
+      "topic": "标准氨基酸按残基占位",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [
+        [
+          41,
+          48
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 226,
+      "paragraph_line": 228,
+      "paragraph_sha256": "62b4c15e6e3df606d7dceecca5065d442ddf8ef8a022c89948d40c0117312703"
+    },
+    {
+      "id": "G085",
+      "line": 85,
+      "source_line_sha256": "7abd2bc5fc34eeedb6761b98218af6cbb1a14b8da348c52f5bed78c487137e86",
+      "kind": "paragraph",
+      "topic": "标准核苷酸按碱基位置计数",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [
+        [
+          41,
+          48
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 230,
+      "paragraph_line": 232,
+      "paragraph_sha256": "cd8a205654173021422cab7a9e07d938b7c49853ca91b96b78d3f27f47b4189b"
+    },
+    {
+      "id": "G087",
+      "line": 87,
+      "source_line_sha256": "fde6662855e71e43da8d09ee42ca026f35a3c4728750863981e9c9de25e52d0b",
+      "kind": "paragraph",
+      "topic": "一个配体可以占据多行",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [
+        [
+          41,
+          48
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 234,
+      "paragraph_line": 236,
+      "paragraph_sha256": "10f8b1e2344cda3b0c11a646067b5c24bec04ab0d42a85aeafb6668f9011ea16"
+    },
+    {
+      "id": "G089",
+      "line": 89,
+      "source_line_sha256": "e84e1fa8923a4788e34f7016f0e69276757d3ca7f65d8aff4ef1d3b5b41c2af2",
+      "kind": "paragraph",
+      "topic": "离子数量与电荷分开计",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [
+        [
+          41,
+          48
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 238,
+      "paragraph_line": 240,
+      "paragraph_sha256": "ad32623097cd94de7ad888b0b88ab348878f6d0c998ed0b0b547ba0fb96d386f"
+    },
+    {
+      "id": "G091",
+      "line": 91,
+      "source_line_sha256": "8bb4253c8134b494cd4f0c997731cce561c6eadccb91b5053ab93f941c35b122",
+      "kind": "paragraph",
+      "topic": "修饰替换整个位点，糖链另计",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [
+        [
+          47,
+          48
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 242,
+      "paragraph_line": 244,
+      "paragraph_sha256": "84f4eda4d6da81217e40ee9ab4f948fb7d2fb9dbd2e15aa3372f041373e8ccd4"
+    },
+    {
+      "id": "G093",
+      "line": 93,
+      "source_line_sha256": "0c522181b990d2c88dc333fd08a6a86bf284c9dd143dd97f1a080d886c296ee1",
+      "kind": "paragraph",
+      "topic": "把 120 个 token 真正拆成矩阵",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 246,
+      "paragraph_line": 248,
+      "paragraph_sha256": "328fe088fd5248c8fd0f8d26cf61e19ab273f4bf7e102a42d6c59f6b00c02798"
+    },
+    {
+      "id": "G095",
+      "line": 95,
+      "source_line_sha256": "f1016d9169fbe13fcdc8a6a3f201d1c22726262efd60ce6b288e5ee519a475b8",
+      "kind": "paragraph",
+      "topic": "论文和公开代码各能证明什么",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [
+        "https://doi.org/10.1038/s41586-024-07487-w",
+        "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/model.py#L288-L340"
+      ],
+      "heading_line": 250,
+      "paragraph_line": 252,
+      "paragraph_sha256": "54c2427a43c91ae5eeb6456f1560db907a13e652f2e0c8db5be312578835f938"
+    },
+    {
+      "id": "G098",
+      "line": 98,
+      "source_line_sha256": "2f2306b57620092d122a55b9d1a44819a3d97f682693ece0bfa03e2f67cca904",
+      "kind": "subtitle",
+      "topic": "输入要记身份，输出要记层级",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 254,
+      "paragraph_line": 256,
+      "paragraph_sha256": "ee8bac6e1e431902502e3027499582c35c330d2c59e449ff4b6c1b7a4719d5b0"
+    },
+    {
+      "id": "G100",
+      "line": 100,
+      "source_line_sha256": "680af6bfd2ea033e06e97cbac4bf606665829be08f8ada787812cbbbe1031c1b",
+      "kind": "paragraph",
+      "topic": "SMILES、CCD 与序列分别承载什么",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [
+        [
+          65,
+          83
+        ]
+      ],
+      "evidence_urls": [
+        "https://www.wwpdb.org/data/ccd",
+        "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/docs/input.md"
+      ],
+      "heading_line": 258,
+      "paragraph_line": 260,
+      "paragraph_sha256": "f9e6b53d547218377e36aae2c0c3ed1b2f5e81cff35cd8ca771c83dbdb4c3620"
+    },
+    {
+      "id": "G101",
+      "line": 101,
+      "source_line_sha256": "d03a67564b36ef2110d831a5dd2f34d512f45c166ac918df2302ec6bbc6febfc",
+      "kind": "paragraph",
+      "topic": "MSA 和模板提供两种不同的先验",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [
+        [
+          86,
+          103
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 262,
+      "paragraph_line": 264,
+      "paragraph_sha256": "8336f5031831eb1eb0e040712a5ca33ef0669db741025c4c9c4fe9271b28362d"
+    },
+    {
+      "id": "G102",
+      "line": 102,
+      "source_line_sha256": "d67c2f9c96fb8433b5fc080c4329c0a5287bd64ea45d8eac283fdf0639aeca8c",
+      "kind": "paragraph",
+      "topic": "seed 如何改变推理轨迹",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [
+        [
+          157,
+          161
+        ]
+      ],
+      "evidence_urls": [
+        "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/model.py#L288-L325",
+        "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/network/evoformer.py#L217-L222"
+      ],
+      "heading_line": 266,
+      "paragraph_line": 268,
+      "paragraph_sha256": "35581ea34062844f45c076e892e292a147fa77cb2ea326c0ca254506c65c83f5"
+    },
+    {
+      "id": "G103",
+      "line": 103,
+      "source_line_sha256": "8f3d5ad5ab1cf94ad10b4d9b7f59ea0e04bef375d835323cbd1112f098eb7447",
+      "kind": "paragraph",
+      "topic": "旧版发布预告如何更新",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [
+        [
+          193,
+          195
+        ],
+        [
+          214,
+          216
+        ]
+      ],
+      "evidence_urls": [
+        "https://github.com/google-deepmind/alphafold3"
+      ],
+      "heading_line": 270,
+      "paragraph_line": 272,
+      "paragraph_sha256": "32d3fd991cbc9c60370313fff73ee85e7e24e241b14205c081bcda24bd015b42"
+    },
+    {
+      "id": "G104",
+      "line": 104,
+      "source_line_sha256": "32661ea9f8889b6af00671d89ca2f2a06796ad697e010901ec64a355cb921a5c",
+      "kind": "paragraph",
+      "topic": "一份主干表示为何能生成五个候选",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [
+        [
+          117,
+          123
+        ]
+      ],
+      "evidence_urls": [
+        "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/network/diffusion_head.py#L359-L380"
+      ],
+      "heading_line": 274,
+      "paragraph_line": 276,
+      "paragraph_sha256": "6e0aabd759314212f2bda0fecbe512fa22825f66e99eaf3cad184fe56ef44afb"
+    },
+    {
+      "id": "G105",
+      "line": 105,
+      "source_line_sha256": "751ff446c093b7ffd9c934842e455265683fb12febe0036b910bdc57e2ab5d16",
+      "kind": "paragraph",
+      "topic": "先判断指标属于哪个对象",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [
+        [
+          125,
+          147
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 278,
+      "paragraph_line": 280,
+      "paragraph_sha256": "acea84b13aaf909e1120833b685337825287cc9c71aa059626058b0f3108385f"
+    },
+    {
+      "id": "G106",
+      "line": 106,
+      "source_line_sha256": "bb4bed1e701631bebe187ed9646d838452b9fa9c68cab6c5cfe160aa253b8a1e",
+      "kind": "paragraph",
+      "topic": "局部有多可信",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [
+        [
+          109,
+          109
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 282,
+      "paragraph_line": 284,
+      "paragraph_sha256": "b1c9c44adb41ae5ad139ce050e25e9055861bdb2d7303cc2f8c79f9b363e6611"
+    },
+    {
+      "id": "G107",
+      "line": 107,
+      "source_line_sha256": "6a9a89ccf0aa3e6377b8916e18012c3066e933aa71b3d92dc47ce69d92e2ca91",
+      "kind": "paragraph",
+      "topic": "相对位置有多可信",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [
+        [
+          110,
+          110
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 286,
+      "paragraph_line": 288,
+      "paragraph_sha256": "bd23e646a2ad33c53f67607fc88ab184e476c1316103e50fb20bb996acb123b4"
+    },
+    {
+      "id": "G108",
+      "line": 108,
+      "source_line_sha256": "ca89b6761bbe3bc69f6a0696d6252ba97148c487cb6a027273907480f1dc9a5e",
+      "kind": "paragraph",
+      "topic": "整体轮廓有多可信",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [
+        [
+          111,
+          111
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 290,
+      "paragraph_line": 292,
+      "paragraph_sha256": "c39d21d88c617f083b8c2ebf980a20a25f5f9e992902bb9d3d360c0e4272a316"
+    },
+    {
+      "id": "G109",
+      "line": 109,
+      "source_line_sha256": "280fb00cc1d4bd6ba06ddc3a99e56b752e402e67b1832cbda58c48834c5f4493",
+      "kind": "paragraph",
+      "topic": "跨链定位有多可信",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [
+        [
+          111,
+          111
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 294,
+      "paragraph_line": 296,
+      "paragraph_sha256": "bb187f450981e45ade4fcdadf6e2520d1ddd2c66dfb588e3f153950f6bd8c7c0"
+    },
+    {
+      "id": "G110",
+      "line": 110,
+      "source_line_sha256": "d92694dc74b9ec76ec189fbb8d5d6716390b5c143291c8c5b67872ee25408dcc",
+      "kind": "paragraph",
+      "topic": "把整体判断收窄到目标链对",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [
+        [
+          136,
+          139
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 298,
+      "paragraph_line": 300,
+      "paragraph_sha256": "8b9072687364be25ad737ce1bf3b9eac8071ab10daa3d58aad3d355c29249fa6"
+    },
+    {
+      "id": "G112",
+      "line": 112,
+      "source_line_sha256": "f405de2ba916265794e18db911cba55fe5e58040d759400d2a4e1af3f3058507",
+      "kind": "subtitle",
+      "topic": "独立验证要先核对公平性",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 302,
+      "paragraph_line": 304,
+      "paragraph_sha256": "b1a9c5109f180cdaf86248ee89988f8c0a13be95ef32bc962bcd63225cfebe01"
+    },
+    {
+      "id": "G114",
+      "line": 114,
+      "source_line_sha256": "8d2edefe77a9ad102bab68900d52c53b43d1b89aa4ab2768851886a78da606c0",
+      "kind": "paragraph",
+      "topic": "如何阅读早期预印本",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [
+        "https://doi.org/10.1038/s41467-025-67127-3"
+      ],
+      "heading_line": 306,
+      "paragraph_line": 308,
+      "paragraph_sha256": "87d0dae2e71f024992a703c361a11be5cbd14072f250fc337af49a1a33c20842"
+    },
+    {
+      "id": "G115",
+      "line": 115,
+      "source_line_sha256": "7b089161ae9846451bf2df9a886458edf71b0e76b430d129b18fc09257d2c486",
+      "kind": "paragraph",
+      "topic": "金属位置吻合后仍要检查配位",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [
+        "https://doi.org/10.1101/2024.05.28.596236"
+      ],
+      "heading_line": 310,
+      "paragraph_line": 312,
+      "paragraph_sha256": "5c871fa2ff3d921941bf888b0ef3e8164316052661f6706fa703bfeeba2ab4d2"
+    },
+    {
+      "id": "G116",
+      "line": 116,
+      "source_line_sha256": "9da83d01e10257af2b2d4f6cb1e0d234142fde7337462d9021ff6abf50320a10",
+      "kind": "paragraph",
+      "topic": "当一种方法有 1,000 个候选，另一种只有 5 个",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [
+        "https://doi.org/10.1101/2024.05.21.595215"
+      ],
+      "heading_line": 314,
+      "paragraph_line": 316,
+      "paragraph_sha256": "57f8882dc311df9fbe2d64cb8443b75c654255855517250a8d77373ca42c622c"
+    },
+    {
+      "id": "G117",
+      "line": 117,
+      "source_line_sha256": "bf73aa37c2fd8669d2bea3a60f1717e40ef8715a72663a4895ed7d812a34fe66",
+      "kind": "paragraph",
+      "topic": "正确位置也可能来自错误归因",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [
+        "https://doi.org/10.1101/2024.06.03.597219"
+      ],
+      "heading_line": 318,
+      "paragraph_line": 320,
+      "paragraph_sha256": "bc6e995519af7d2a45226cf079a6a9b49a4c05a5099e567977f1831b9a748e2d"
+    },
+    {
+      "id": "G118",
+      "line": 118,
+      "source_line_sha256": "1945ad464da688f9f197dec0194aa3be15209ff42f9717cf6652aeb58517d1e0",
+      "kind": "paragraph",
+      "topic": "结构信息能否帮助自由能估计",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [
+        "https://doi.org/10.1101/2024.05.25.595871"
+      ],
+      "heading_line": 322,
+      "paragraph_line": 324,
+      "paragraph_sha256": "598602ba93600bdf7ea7e648e4e8f61ad848157f6d75dc1c7068938e33097914"
+    },
+    {
+      "id": "G120",
+      "line": 120,
+      "source_line_sha256": "9ef2c7377946eeb9573d6660f2779265bd7fe484116f01ad2178a01c708558d4",
+      "kind": "subtitle",
+      "topic": "哪些失误会被漂亮的结构图掩盖",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 326,
+      "paragraph_line": 328,
+      "paragraph_sha256": "15cafd9a44d09fa1f00c08e04211ba639becff76730fac378ac43c7345727d9e"
+    },
+    {
+      "id": "G122",
+      "line": 122,
+      "source_line_sha256": "437a61f4befe83500f13be84334b7e0990e8fb7f3ffb7f954410657026934426",
+      "kind": "paragraph",
+      "topic": "分子类型更多，可信度校准也更复杂",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [
+        [
+          183,
+          185
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 330,
+      "paragraph_line": 332,
+      "paragraph_sha256": "f6d6306d1894abe75fa95b66c624147d74f51d965b1706a93e525b17ae511ff9"
+    },
+    {
+      "id": "G124",
+      "line": 124,
+      "source_line_sha256": "b9aa968f6b1fc7155e6f51b5442d3f07d6fb90fde2c44b1bc65c9540e03f4859",
+      "kind": "paragraph",
+      "topic": "为什么多次预测不能拼成动力学轨迹",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 334,
+      "paragraph_line": 336,
+      "paragraph_sha256": "1618d75131a29b40eb4edfe6c659640aa9fe99fcc37a869b9a06230e5d1e511d"
+    },
+    {
+      "id": "G126",
+      "line": 126,
+      "source_line_sha256": "d30f8b39ceb18fcacd737446a688cbbd45c4c79669bb7bd38caf21dc96ed1780",
+      "kind": "paragraph",
+      "topic": "同一构象同时出现在有配体和无配体预测中",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 338,
+      "paragraph_line": 340,
+      "paragraph_sha256": "8acae171b591f0921797d70d85de720fa5f6fe9298bdee0d85e1111cb89fef94"
+    },
+    {
+      "id": "G128",
+      "line": 128,
+      "source_line_sha256": "7f153cc8da0dbe6e8b34ed0397548799275ab8d04eb8063dc6802d38a4dd37eb",
+      "kind": "paragraph",
+      "topic": "增加种子数能帮助哪些问题",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [
+        [
+          185,
+          185
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 342,
+      "paragraph_line": 344,
+      "paragraph_sha256": "4aedf049fddf6fe466f676eda5a06fbe51b19b6239830848dd457e825594bf6a"
+    },
+    {
+      "id": "G130",
+      "line": 130,
+      "source_line_sha256": "457ae4326cff3d12c7a633ac6eeb8a1eea89f9d7f88a15fe1528a848c563c2dc",
+      "kind": "paragraph",
+      "topic": "低置信度的规则螺旋仍值得怀疑",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [
+        [
+          181,
+          189
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 346,
+      "paragraph_line": 348,
+      "paragraph_sha256": "650196a39328c091231c03c2ae8fb4fd60443be046a7f935de339df87d7e3fe8"
+    },
+    {
+      "id": "G132",
+      "line": 132,
+      "source_line_sha256": "d90940cfc12266c1b34ace49a171d687a2e2556c3a3e7abd3a638c3c4c2e7320",
+      "kind": "paragraph",
+      "topic": "4.4% 这个数字的分母是什么",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [
+        [
+          191,
+          191
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 350,
+      "paragraph_line": 352,
+      "paragraph_sha256": "8d2437186ae0a32cd19acd05154d368b6bca276c8068dc30fe39f049f5dffaa6"
+    },
+    {
+      "id": "G134",
+      "line": 134,
+      "source_line_sha256": "8870cfac5d43fdce637ac0ee237713bb4f191d79be245892b99d867438f4e50f",
+      "kind": "paragraph",
+      "topic": "大体系里的碰撞如何解读",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [
+        [
+          187,
+          187
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 354,
+      "paragraph_line": 356,
+      "paragraph_sha256": "55b01820e6ac029ab46b052d1add45b655a0fb64b267ae2c9fe7c9f637dc0fcc"
+    },
+    {
+      "id": "G136",
+      "line": 136,
+      "source_line_sha256": "260ac2869da3324057195289a7a68cf8d876096ea8ff3a536a4cf250118c1aa2",
+      "kind": "subtitle",
+      "topic": "在 AF2 和 AF3 之间选择",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 358,
+      "paragraph_line": 360,
+      "paragraph_sha256": "d994fb55f767f2a23d9f52472eb0fc65779496c01380dd784488c4b108d61ede"
+    },
+    {
+      "id": "G138",
+      "line": 138,
+      "source_line_sha256": "01f6f8b15e32ec525c85fe134cad2364347c39daf2f46278318bc85f28054972",
+      "kind": "paragraph",
+      "topic": "从总体表现回到具体任务",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [
+        [
+          177,
+          185
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 362,
+      "paragraph_line": 364,
+      "paragraph_sha256": "daf5c6228e4ec9d46cb93671d1b26a7df7fbfb5f24b2dd32c2c7da2ebcaa969a"
+    },
+    {
+      "id": "G140",
+      "line": 140,
+      "source_line_sha256": "aa8308038e82ea041634201d368cb902dc248a9322eb6d39b9bc8775dea2e61b",
+      "kind": "paragraph",
+      "topic": "四份授权文件各管什么",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [
+        [
+          197,
+          202
+        ]
+      ],
+      "evidence_urls": [
+        "https://github.com/google-deepmind/alphafold",
+        "https://github.com/google-deepmind/alphafold3",
+        "https://alphafoldserver.com/terms",
+        "https://alphafoldserver.com/output-terms"
+      ],
+      "heading_line": 366,
+      "paragraph_line": 368,
+      "paragraph_sha256": "7ec87ca5fe059058d6a1984e03134b44daaa46c749e88f1f38e604d2ab25db53"
+    },
+    {
+      "id": "G142",
+      "line": 142,
+      "source_line_sha256": "b2008a5f47e38de00447baabf62d5d39b26e9cbf54ec0403e181dcb05d483faf",
+      "kind": "paragraph",
+      "topic": "输出在后续工作中能否复用",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [
+        [
+          197,
+          202
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 370,
+      "paragraph_line": 372,
+      "paragraph_sha256": "d4d4642fc20858cafec80bf1954d6fc6910eac608244f1bbe7a969801adb209c"
+    },
+    {
+      "id": "G144",
+      "line": 144,
+      "source_line_sha256": "117de69be9a623553eee3450d6f0675dafa10b3079e7d61e40ea0133c103b4e4",
+      "kind": "paragraph",
+      "topic": "为什么本地历史流程仍有价值",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 374,
+      "paragraph_line": 376,
+      "paragraph_sha256": "3d71461afafffee6394e6c3927a8359c1066bd83e6eb863369ef52515b370695"
+    },
+    {
+      "id": "G146",
+      "line": 146,
+      "source_line_sha256": "8a241d680f1088cb831890135deea0594d44f56a38c611223133663ccfc35ec4",
+      "kind": "paragraph",
+      "topic": "增加非聚合物会改变假设",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 378,
+      "paragraph_line": 380,
+      "paragraph_sha256": "f09efb058b052d859b0a1b314b18b95049779e0903ea7a80aa2fde65621bf508"
+    },
+    {
+      "id": "G148",
+      "line": 148,
+      "source_line_sha256": "41974bacfea2e9991b52205eb65310401609e666ad4c44b343dd3f18196fec2a",
+      "kind": "paragraph",
+      "topic": "对维护承诺应保存哪些信息",
+      "guide_chapter_line": 16,
+      "guide_url": "https://alphafoldserver.com/guides#section-1:-introducing-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 382,
+      "paragraph_line": 384,
+      "paragraph_sha256": "1e9fd024c45a02196f618697414701b81626b70b2f79fb333a56e0da3c426266"
+    },
+    {
+      "id": "G150",
+      "line": 150,
+      "source_line_sha256": "6dcab323f75a55b28d1c30c490c4eb113be2a7724eefb2aa0770a7e895eb6a09",
+      "kind": "chapter",
+      "topic": "第二章　让网页请求准确表达你的问题",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 386,
+      "paragraph_line": 388,
+      "paragraph_sha256": "48d71fdf29cea48099499acf4d77793b169b290bcae53b9ee3d456e3cf1f3508"
+    },
+    {
+      "id": "G152",
+      "line": 152,
+      "source_line_sha256": "f34d588e54c7b9664f73b0e255d5f1b2867d866c128718209b8beebf2366e5af",
+      "kind": "subtitle",
+      "topic": "先区分三个决定",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 390,
+      "paragraph_line": 392,
+      "paragraph_sha256": "0f774cdc003d6b8cea9d26a1ceab285f3df4cb0d2ac0a8fa471ad57ad381c5fa"
+    },
+    {
+      "id": "G154",
+      "line": 154,
+      "source_line_sha256": "987dbdca3520583dd222f1c408100759ade4c4ca5c58597a631a83adeaf301fc",
+      "kind": "paragraph",
+      "topic": "服务负责哪些环节",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 394,
+      "paragraph_line": 396,
+      "paragraph_sha256": "91075c7ddc4abec9bad8c1d085e8506412c2b0ca32058ed7bed755c1e8e3e3e0"
+    },
+    {
+      "id": "G156",
+      "line": 156,
+      "source_line_sha256": "93e9825c137a24c85b4dd56719b23801ba01b1c56fc47a3bca444255f1fa8bed",
+      "kind": "subtitle",
+      "topic": "从预览到下载怎样核对",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 398,
+      "paragraph_line": 400,
+      "paragraph_sha256": "f03c9db865e40a1a01be30666cade484cbf7b72ead55cb4ad00b65a39633a037"
+    },
+    {
+      "id": "G158",
+      "line": 158,
+      "source_line_sha256": "1853766a740c135f366aa1ff3d8b0eef412ed1a8189848d9eb66a4e673c462d9",
+      "kind": "paragraph",
+      "topic": "网页入口省掉了哪些成本",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [
+        "https://alphafoldserver.com/"
+      ],
+      "heading_line": 402,
+      "paragraph_line": 404,
+      "paragraph_sha256": "5744006554fbc0b8caa736e515e9960283dc74cd74b080da356ba4d5f97bb3f9"
+    },
+    {
+      "id": "G159",
+      "line": 159,
+      "source_line_sha256": "1a7d14dca1ad6074c128de5cae37877d91c58da172843752245a9deb4cf90cc1",
+      "kind": "paragraph",
+      "topic": "何时需要查服务限制",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [
+        [
+          193,
+          202
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 406,
+      "paragraph_line": 408,
+      "paragraph_sha256": "c879c2dc6ffa6c03a4aff8a9b5e188d96f34eabb509778d8c71abe09077c2252"
+    },
+    {
+      "id": "G160",
+      "line": 160,
+      "source_line_sha256": "70298ef83f5d106ca0123275b71ede0f0a1da74479b8f719f2678ca716798383",
+      "kind": "paragraph",
+      "topic": "高级功能解决的是可复查性",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [
+        [
+          163,
+          175
+        ],
+        [
+          270,
+          288
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 410,
+      "paragraph_line": 412,
+      "paragraph_sha256": "35d8201b084effe4b5aaf5dd63f244ca5ea4384367fec5a4a172aa2c9a7e91c0"
+    },
+    {
+      "id": "G162",
+      "line": 162,
+      "source_line_sha256": "2bd122e3a953b8ce6fe9f34dd70d5252843e1cfbc797f7d3537547a2ea31f046",
+      "kind": "subtitle",
+      "topic": "从实体清单读懂一个复合物",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 414,
+      "paragraph_line": 416,
+      "paragraph_sha256": "29e0e9d97a7e87b8ab34f8e7d21e268c5def6f17e0f099cd4d539dc4fd56b89c"
+    },
+    {
+      "id": "G164",
+      "line": 164,
+      "source_line_sha256": "b2c267c9414c61a19bae3b4dc9d0cf6c7730ea0bbe48eb310fd264f4256a3abf",
+      "kind": "paragraph",
+      "topic": "联合建模如何改变问题",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 418,
+      "paragraph_line": 420,
+      "paragraph_sha256": "c9a073080bfff6bfca332d9bc15ef49d4fe881cc67be6804636c851ba34dfe36"
+    },
+    {
+      "id": "G166",
+      "line": 166,
+      "source_line_sha256": "d098d30760311c51747713e4a1ef57bd2b2fd1cbfe81a46915fd91bcc5ef6750",
+      "kind": "media",
+      "topic": "图 3 先数实体，再看类型",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 422,
+      "paragraph_line": 424,
+      "paragraph_sha256": "6a15e6bc27734ae9906a9aa1ff64277b53ee676e4d9308e0a00ad22edf852805"
+    },
+    {
+      "id": "G168",
+      "line": 168,
+      "source_line_sha256": "3f34fb631e669a411d078593ca701d81f331b81061af9e95fbc34b90a8274ac9",
+      "kind": "paragraph",
+      "topic": "图 3 的蛋白、DNA 和两类离子",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 426,
+      "paragraph_line": 428,
+      "paragraph_sha256": "1559009674a68d3e00f8358fd627468766dcb67cb683ed802054a61ae427f607"
+    },
+    {
+      "id": "G170",
+      "line": 170,
+      "source_line_sha256": "8eb46d05d1e67ecb458f33520b8380c4fe71daabb1593350733cb5e7777475c6",
+      "kind": "paragraph",
+      "topic": "登录与免费计算的边界",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [
+        [
+          218,
+          222
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 430,
+      "paragraph_line": 432,
+      "paragraph_sha256": "95a951930c02ba87ba34ed5e5c4c3bf0e2063ac842804921a3735daa9207cc50"
+    },
+    {
+      "id": "G171",
+      "line": 171,
+      "source_line_sha256": "cea7f9bc01eda3abe99ae8d0c8bae38cef37c97b76fb683a39f3dce32623222c",
+      "kind": "paragraph",
+      "topic": "按项目用途判断资格",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [
+        [
+          197,
+          202
+        ]
+      ],
+      "evidence_urls": [
+        "https://alphafoldserver.com/terms"
+      ],
+      "heading_line": 434,
+      "paragraph_line": 436,
+      "paragraph_sha256": "2a97d248583ebb18567fb1dd1718759ce787f25393a1cbeba9a5ab990c95e79c"
+    },
+    {
+      "id": "G172",
+      "line": 172,
+      "source_line_sha256": "753a1811f58d19c923650e720bfe77e7fe54c89eda5743d4137b3c16d2b8a7cf",
+      "kind": "paragraph",
+      "topic": "把可用组分看作几种输入方式",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [
+        [
+          2,
+          37
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 438,
+      "paragraph_line": 440,
+      "paragraph_sha256": "36f29f2152d55f0b7ffa7a8a653823cd884a2def8bfc190178ccd8d4f0a145d8"
+    },
+    {
+      "id": "G173",
+      "line": 173,
+      "source_line_sha256": "a3767f1a81d801ddc4d69377b4daf1ebf3699dc5e78de9a1184ccb8bb38db351",
+      "kind": "paragraph",
+      "topic": "蛋白输入要明确构建体范围",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [
+        [
+          58,
+          58
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 442,
+      "paragraph_line": 444,
+      "paragraph_sha256": "a1d93b5bf53d889ddf456fb63d3f2f6868aae9fd5a58449caee1c35051445da3"
+    },
+    {
+      "id": "G174",
+      "line": 174,
+      "source_line_sha256": "9945868b07adfefb350453d4f97463cf07576703cd74addc5f3756e4ebf093b5",
+      "kind": "paragraph",
+      "topic": "DNA 的一条记录对应一条链",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [
+        [
+          59,
+          59
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 446,
+      "paragraph_line": 448,
+      "paragraph_sha256": "1cf0c9c1ccc9525dad2a00a8c3bdc2b8b09c90d068f74eb1891e21d22855ead4"
+    },
+    {
+      "id": "G175",
+      "line": 175,
+      "source_line_sha256": "6e3c56817bd85be960eee08237bca5053a36e94cd446734e5f3d071430c065ce",
+      "kind": "paragraph",
+      "topic": "RNA 与 DNA 的差别不止一个字母",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [
+        [
+          60,
+          60
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 450,
+      "paragraph_line": 452,
+      "paragraph_sha256": "71eb1e0de4e51ad8b564bb7fc2509d3764180d7b846d97fdafb6c3b1ff6752f5"
+    },
+    {
+      "id": "G176",
+      "line": 176,
+      "source_line_sha256": "8249fe2ea3c12a821c85bfb2981eccf479516e170cb882cd6a53cd38cbb23b62",
+      "kind": "paragraph",
+      "topic": "配体要核对到字典项",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [
+        [
+          34,
+          34
+        ],
+        [
+          65,
+          83
+        ],
+        [
+          195,
+          195
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 454,
+      "paragraph_line": 456,
+      "paragraph_sha256": "227f45dad9f3c17e688816ca17565ad9f98c07791003dc8a3a61cb4166bb727a"
+    },
+    {
+      "id": "G177",
+      "line": 177,
+      "source_line_sha256": "cb07e4e9a424ff3a09eafe83fe7f8ea8c013a03d043d9971db7ae7258a132e4e",
+      "kind": "paragraph",
+      "topic": "离子字段定义了哪些信息",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [
+        [
+          10,
+          10
+        ],
+        [
+          195,
+          195
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 458,
+      "paragraph_line": 460,
+      "paragraph_sha256": "37935285824336f6aa8aec55fdabc7fe26bf965926493125e26f3e447aaa8845"
+    },
+    {
+      "id": "G178",
+      "line": 178,
+      "source_line_sha256": "4efd1ba1b6f222f65756bd4d7eb728820da0846b38d559e7e0b8acee56ecd2bb",
+      "kind": "paragraph",
+      "topic": "翻译后修饰必须落到具体残基",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [
+        [
+          11,
+          23
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 462,
+      "paragraph_line": 464,
+      "paragraph_sha256": "5ce1e70377140438b4e0c874ffc77d14db5e3c0de57ad70d966f3a7c5ed8ff31"
+    },
+    {
+      "id": "G179",
+      "line": 179,
+      "source_line_sha256": "bf33df40c3b151db1e8a668a2b58d32dd3d192fc67973072b41a28b8e90569f3",
+      "kind": "paragraph",
+      "topic": "糖基化既有位点也有分支",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [
+        [
+          228,
+          252
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 466,
+      "paragraph_line": 468,
+      "paragraph_sha256": "a4dec09209fda2bb8e3bfbcf26837f792bb3c88c73fc1724594a24ec69105de8"
+    },
+    {
+      "id": "G180",
+      "line": 180,
+      "source_line_sha256": "f1bbfda90ba0e88f96452129090b83f4c57745bf730e6c8332af29b8f031bf65",
+      "kind": "paragraph",
+      "topic": "核酸化学修饰要与单链身份绑定",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [
+        [
+          24,
+          33
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 470,
+      "paragraph_line": 472,
+      "paragraph_sha256": "ba7bdb3c8c84b6c337815997927096a4c85be63b34a3400aded8b79de1829be0"
+    },
+    {
+      "id": "G181",
+      "line": 181,
+      "source_line_sha256": "7bdc5de89bfe94b87f3ecde9b85f1a361861f5d3bcd1e1d8f2da0d5d4ffa94cd",
+      "kind": "paragraph",
+      "topic": "“尝试所有相互作用”并不保证每对都接触",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [
+        [
+          37,
+          37
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 474,
+      "paragraph_line": 476,
+      "paragraph_sha256": "634004024c608c0a4650c4dbb1fb44693c81bacb49e3901c012679d4e7f00499"
+    },
+    {
+      "id": "G182",
+      "line": 182,
+      "source_line_sha256": "b1b2f66c47fff96930d0687ea47fcd6641ded5c3a1c769503cee32d41b27ef8d",
+      "kind": "paragraph",
+      "topic": "为什么服务按总 token 设上限",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [
+        [
+          39,
+          48
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 478,
+      "paragraph_line": 480,
+      "paragraph_sha256": "8857fa3fa25cb7d278a8f51ebd87ea50e61a50351d20d5256a96ffc384e357b6"
+    },
+    {
+      "id": "G183",
+      "line": 183,
+      "source_line_sha256": "203cd1733cfb1226fd7fd7d02168657c478d7b02b18a8035ed5c9bd24a9d2155",
+      "kind": "paragraph",
+      "topic": "拷贝数要乘进聚合物预算",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [
+        [
+          43,
+          44
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 482,
+      "paragraph_line": 484,
+      "paragraph_sha256": "898b7be7f26fcd2dcfca355c2c2edb073e59945cac169ac7a9c72774713ef8ca"
+    },
+    {
+      "id": "G184",
+      "line": 184,
+      "source_line_sha256": "b61af4dba9a5862573a40f12707e9b18492c3901f4f9018931a2fb71d2c276b5",
+      "kind": "paragraph",
+      "topic": "非聚合物与修饰如何加总",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [
+        [
+          45,
+          48
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 486,
+      "paragraph_line": 488,
+      "paragraph_sha256": "ce9fdc94403528c0d28f9ac37edef9de87166f0e6a0ac33a18572b2a8ecc7a2f"
+    },
+    {
+      "id": "G185",
+      "line": 185,
+      "source_line_sha256": "cab0baaccd5f4b231971b2c378a2bd978e7dab22d67c6320eea129b5d7cdeb45",
+      "kind": "paragraph",
+      "topic": "最短链和最长作业是两个约束",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [
+        [
+          50,
+          50
+        ],
+        [
+          266,
+          268
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 490,
+      "paragraph_line": 492,
+      "paragraph_sha256": "add695f625ddc276684401d33d27f6a0f40e1fbf4480584dcd36bb9a261cbe42"
+    },
+    {
+      "id": "G187",
+      "line": 187,
+      "source_line_sha256": "9b2dec398e884b9c3c4c06b35d8014380876314ffa120b6ad93cf63d4f08c092",
+      "kind": "subtitle",
+      "topic": "有三类限制不能混淆",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 494,
+      "paragraph_line": 496,
+      "paragraph_sha256": "44b2dff26ad0698982f63cd2a99ce7ec4aef1552c92885213dabd925699a8910"
+    },
+    {
+      "id": "G189",
+      "line": 189,
+      "source_line_sha256": "3ed09d61f7058007a101eafa082da3285d2965da0a33dcdf96326c6e7a1d34e9",
+      "kind": "paragraph",
+      "topic": "分享结果时还需要保留什么",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [
+        [
+          197,
+          202
+        ]
+      ],
+      "evidence_urls": [
+        "https://alphafoldserver.com/output-terms"
+      ],
+      "heading_line": 498,
+      "paragraph_line": 500,
+      "paragraph_sha256": "3eafa1a2727181c21698fe76eee93c6660e0374ee179e4c8face0e52dfe5dca0"
+    },
+    {
+      "id": "G190",
+      "line": 190,
+      "source_line_sha256": "b4610e4f393bbe9cfeae26779bbb3552808904dab7b7ec80aaf9592b2f828047",
+      "kind": "paragraph",
+      "topic": "哪一条旧限制已经改变",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [
+        [
+          65,
+          83
+        ],
+        [
+          193,
+          195
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 502,
+      "paragraph_line": 504,
+      "paragraph_sha256": "2d679425d0415ccd032e7ca2b25ce1f000bfdc5e3063a291fada234052ea050e"
+    },
+    {
+      "id": "G191",
+      "line": 191,
+      "source_line_sha256": "c08c349e184e93b0f4d6c50f19a51e6254123418a57dc2b0226a1e11f4043ca3",
+      "kind": "paragraph",
+      "topic": "有没有膜平面这个输入",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [
+        [
+          195,
+          195
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 506,
+      "paragraph_line": 508,
+      "paragraph_sha256": "daa23eb3c2a3edaadb4ddb587c66237b794eaf25bc94069fa043e117008407bd"
+    },
+    {
+      "id": "G192",
+      "line": 192,
+      "source_line_sha256": "4f4941190730dd9e0efdc6a7fa89846fc99d3fd7e7dbdecf38ef8bfa47709e73",
+      "kind": "paragraph",
+      "topic": "每天究竟能运行多少个任务",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [
+        [
+          52,
+          54
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 510,
+      "paragraph_line": 512,
+      "paragraph_sha256": "06b5dbec5f345f802209dbeadbcb134b04935756cf44be30b819395828edc013"
+    },
+    {
+      "id": "G193",
+      "line": 193,
+      "source_line_sha256": "6b5460c59c2508e9801b93af9a3325f7972634f5e7121b2b9787359e6cb65aba",
+      "kind": "paragraph",
+      "topic": "能否自定义 MSA 与模板",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [
+        [
+          86,
+          103
+        ],
+        [
+          292,
+          318
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 514,
+      "paragraph_line": 516,
+      "paragraph_sha256": "4a29de895072459410350b5b31bfc2c48cc858468a51bddf94998b52d368d35f"
+    },
+    {
+      "id": "G194",
+      "line": 194,
+      "source_line_sha256": "a5a332ae84696e5560113f285c0c97a898fb2c6d35c8935952bb56dfb3a70ff9",
+      "kind": "paragraph",
+      "topic": "托管服务继承了什么误差",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [
+        [
+          183,
+          191
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 518,
+      "paragraph_line": 520,
+      "paragraph_sha256": "b0b09e7f5b90c26e7db8b78ef85aa11687301f6e73c48dc81dbd1cfbe0413837"
+    },
+    {
+      "id": "G195",
+      "line": 195,
+      "source_line_sha256": "9ac78fac7875fd7b5ca60adf4efa74135c22e658bc19244fe45dc77d1f79b545",
+      "kind": "paragraph",
+      "topic": "变化中的服务如何留档",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 522,
+      "paragraph_line": 524,
+      "paragraph_sha256": "6c5216795529bab590960f3637d53d4a144ac37841e09c93a765eaf1bfd1a912"
+    },
+    {
+      "id": "G196",
+      "line": 196,
+      "source_line_sha256": "9a152e54449126328a3960f4ec78f833bc4b0112e9f25fe706585e6aff819c12",
+      "kind": "paragraph",
+      "topic": "从发布预告走到公开推理实现",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [
+        [
+          214,
+          216
+        ]
+      ],
+      "evidence_urls": [
+        "https://github.com/google-deepmind/alphafold3"
+      ],
+      "heading_line": 526,
+      "paragraph_line": 528,
+      "paragraph_sha256": "95e1b51115987fb5590c0ecffae143198503f57b23a457f47cb9bf179be759e5"
+    },
+    {
+      "id": "G198",
+      "line": 198,
+      "source_line_sha256": "5ec94a95da425900c44ac4559954c2a45b6fe3b1ff922130a43806a601d1ef9e",
+      "kind": "subtitle",
+      "topic": "从编辑区到历史记录",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 530,
+      "paragraph_line": 532,
+      "paragraph_sha256": "6149f96ee185ce42362e8ac8503cad9d75d26b2bbc1abd8c53a82c5521447f65"
+    },
+    {
+      "id": "G200",
+      "line": 200,
+      "source_line_sha256": "1ecf147fcce2ae0d761e482d3f5d0097e7ec4fc3643902ff841687307c32bcd2",
+      "kind": "paragraph",
+      "topic": "如何利用官方演示视频",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [
+        "https://www.youtube.com/watch?v=9ufplEgtq8w"
+      ],
+      "heading_line": 534,
+      "paragraph_line": 536,
+      "paragraph_sha256": "6916fa840ae37413660cc882430fc5f677675df855e9e7f11c70e263ca4cf319"
+    },
+    {
+      "id": "G201",
+      "line": 201,
+      "source_line_sha256": "0c0568e917077558125e61598b308fbf1db1d20d39a90aadf4c5f08a3eaee8c5",
+      "kind": "paragraph",
+      "topic": "先核对最小输入",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 538,
+      "paragraph_line": 540,
+      "paragraph_sha256": "3f0626ec0e33be0ab24dca4277dd4b9d0ca0eafb6b6d84c47c90088bf1b24f73"
+    },
+    {
+      "id": "G202",
+      "line": 202,
+      "source_line_sha256": "cadec8b2418ef2a6c81a487aae10bb56069bdb9ef3d369c73ae674b7626f250e",
+      "kind": "paragraph",
+      "topic": "蛋白 FASTA 中的标题和字母",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [
+        [
+          58,
+          58
+        ],
+        [
+          149,
+          155
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 542,
+      "paragraph_line": 544,
+      "paragraph_sha256": "208878e7f235bc9dc63e2b301828e30c5d658ade279279ce9e7be89b4fa8b910"
+    },
+    {
+      "id": "G203",
+      "line": 203,
+      "source_line_sha256": "d8ab06ddc433cebdddf5451e7a87a04610eb1794601c7a9da71909767ce3dcf4",
+      "kind": "paragraph",
+      "topic": "DNA 为什么要统一写成 5′ 到 3′",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [
+        [
+          59,
+          59
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 546,
+      "paragraph_line": 548,
+      "paragraph_sha256": "8b0fe6e034bef92eec6b0c11ffc057482fca7e3517778d10ad847f60c9150832"
+    },
+    {
+      "id": "G204",
+      "line": 204,
+      "source_line_sha256": "ee9a2c5a051cc85cb9e7de6a42ef5a338873b19b20b8a38fa1276df907fe0ce2",
+      "kind": "paragraph",
+      "topic": "RNA 的 U 如何影响类型判断",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [
+        [
+          60,
+          60
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 550,
+      "paragraph_line": 552,
+      "paragraph_sha256": "a606cc72e8fef709d6cac70cda5ea97df450706ec01064363fb7bb4e180e7118"
+    },
+    {
+      "id": "G205",
+      "line": 205,
+      "source_line_sha256": "493691c8c1eb2ea3b3062f5ce42c1f80a6b282a30c0cf1edf663fc75d9716570",
+      "kind": "paragraph",
+      "topic": "列表之外的配体如何检查",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [
+        [
+          61,
+          70
+        ],
+        [
+          75,
+          83
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 554,
+      "paragraph_line": 556,
+      "paragraph_sha256": "5e65e59c1744498e5c6ad8b5211ba68578145fb5baeb6b3245a25a00970f662b"
+    },
+    {
+      "id": "G206",
+      "line": 206,
+      "source_line_sha256": "46a84acde2bc4c1dc6b97590df38ac5a283dae9ee1404d40259383fa0028b243",
+      "kind": "paragraph",
+      "topic": "何时可以用 count",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 558,
+      "paragraph_line": 560,
+      "paragraph_sha256": "4b493d4b8fa48904d9c9366778f5aaed9642cd87c51a29b0d69c11af72297531"
+    },
+    {
+      "id": "G207",
+      "line": 207,
+      "source_line_sha256": "59f88f408c1035e21124d6b6a4ce6deb86d962cad64640bbd057de536c7a59e3",
+      "kind": "paragraph",
+      "topic": "多记录 FASTA 自动识别后的复核",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 562,
+      "paragraph_line": 564,
+      "paragraph_sha256": "7f1bf56ecb26202a37ed69b46132f9f83f99ddc2dc44d44aa5ca556208357a4e"
+    },
+    {
+      "id": "G208",
+      "line": 208,
+      "source_line_sha256": "55562e27ac46dc6b66deeaefae1e386ab5d1007bac770dae7c1be68b3e44546a",
+      "kind": "paragraph",
+      "topic": "两个三点菜单的作用域",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 566,
+      "paragraph_line": 568,
+      "paragraph_sha256": "adc77a594ef6ad6af27413f8b499e15013894d5542701b02bdbec112715bd093"
+    },
+    {
+      "id": "G209",
+      "line": 209,
+      "source_line_sha256": "5f6203535b73b1e8cce6ef8b5e5066ad6ba7cdc5f5cd53d049c9c5705aa3b00e",
+      "kind": "paragraph",
+      "topic": "删除一个实体会连带改变什么",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 570,
+      "paragraph_line": 572,
+      "paragraph_sha256": "5c06bff392b63ef8b540feb49e7c6b12bfa4e3cb2d7456c32614beb9a709bf03"
+    },
+    {
+      "id": "G210",
+      "line": 210,
+      "source_line_sha256": "cb79d3021cf65431c33a6f33281a17f26dd55dc2f7aab6f13df2dddbcf4f6efa",
+      "kind": "paragraph",
+      "topic": "蛋白修饰为何会锁住序列",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [
+        [
+          11,
+          23
+        ],
+        [
+          228,
+          252
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 574,
+      "paragraph_line": 576,
+      "paragraph_sha256": "d24298bfff4f1208bb6c935d13a2b7c88aba0fb4e00da2cfbfe0a3e362baa63e"
+    },
+    {
+      "id": "G211",
+      "line": 211,
+      "source_line_sha256": "ba1ea8d9b5a53a14ae64960cf193654fe964dc513ec06af59b6c8a19e5eabec3",
+      "kind": "paragraph",
+      "topic": "核酸修饰位置怎样复查",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [
+        [
+          24,
+          33
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 578,
+      "paragraph_line": 580,
+      "paragraph_sha256": "c48f2520d253849f0d7da5a63c78f85af6cb1ad3ec897b334d8adf1dec155ecd"
+    },
+    {
+      "id": "G212",
+      "line": 212,
+      "source_line_sha256": "bfa9db3e30ef40d2cb6c73ea45ba44f78d016dd65f5bc89b04f25f67a28d79ee",
+      "kind": "paragraph",
+      "topic": "为什么双链核酸要保留独立实体",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 582,
+      "paragraph_line": 584,
+      "paragraph_sha256": "10ddeb45beaae9f69df0523245a189ab47e461699b68e38e3ba3052fbfdbbd27"
+    },
+    {
+      "id": "G213",
+      "line": 213,
+      "source_line_sha256": "5eb24ffa86a329efafd83c435d4115dc43b208e1eff091b5808b2182d8b281ec",
+      "kind": "paragraph",
+      "topic": "反向互补按钮做了哪两件事",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [
+        [
+          59,
+          59
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 586,
+      "paragraph_line": 588,
+      "paragraph_sha256": "7b48bdea16247228ac2751e3cec2492c2f16355bd86d1cc623584a45ae4230bd"
+    },
+    {
+      "id": "G215",
+      "line": 215,
+      "source_line_sha256": "78131224cc75e73ad8c67657f8751b275b729cc687a2b9e37d07c8d45215601b",
+      "kind": "media",
+      "topic": "图 4 的核对重点",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 590,
+      "paragraph_line": 592,
+      "paragraph_sha256": "c3c8f9a3c76b583a2ee535b4a3e522ecc0e4627c93c94c837118c134d1fc9c5a"
+    },
+    {
+      "id": "G217",
+      "line": 217,
+      "source_line_sha256": "8d0654f707b68483003fbddb926d441c0c8db8a5e5677fd0801cd77357fa517a",
+      "kind": "paragraph",
+      "topic": "输入顺序与输出链序可能不同",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 594,
+      "paragraph_line": 596,
+      "paragraph_sha256": "e4416a79300a4f5bb0fec87325cdc26b2ca9c0d5b37c8fbac4a5403c2343fd7c"
+    },
+    {
+      "id": "G219",
+      "line": 219,
+      "source_line_sha256": "cf0acbc9967988a96b16a566208affd42ccb9f662e7022af5fb3b2a24cb3b90e",
+      "kind": "paragraph",
+      "topic": "Clear 清空的是当前编辑内容",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 598,
+      "paragraph_line": 600,
+      "paragraph_sha256": "74226df0dfeaa8981a8c58c4b305735e50a3de18dc5363ce82c044e67fcc9912"
+    },
+    {
+      "id": "G221",
+      "line": 221,
+      "source_line_sha256": "3788ab7c2576a0bec2e211b0f62b74918040ed43d0ea55a49a9a2d16275485a4",
+      "kind": "paragraph",
+      "topic": "草稿、运行中和已完成怎样区分",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [
+        [
+          163,
+          167
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 602,
+      "paragraph_line": 604,
+      "paragraph_sha256": "907568d4cb5caddc62a8a17c0ffd429f7eb3725c404544a7ed0eae0daddc97e5"
+    },
+    {
+      "id": "G223",
+      "line": 223,
+      "source_line_sha256": "1193ee3b0a308bed3e0265b6c4a0a839ac03e2bb5852cc42dec91b53d2dc6b0f",
+      "kind": "paragraph",
+      "topic": "提交前的最后一次核对",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [
+        [
+          157,
+          161
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 606,
+      "paragraph_line": 608,
+      "paragraph_sha256": "a2d1636090a29da55a31f64b312147498b64f72ed908f4c5051c1630d552ef9a"
+    },
+    {
+      "id": "G226",
+      "line": 226,
+      "source_line_sha256": "f970227a05273a959bd62b772587f56cf28ff1940896e6f6e5eaf28c43d416bd",
+      "kind": "media",
+      "topic": "图 5 为什么值得单独看",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 610,
+      "paragraph_line": 612,
+      "paragraph_sha256": "7eb339eb386564671348d88088731de2065d6ccbf8399788ff71425a4ea8a80e"
+    },
+    {
+      "id": "G228",
+      "line": 228,
+      "source_line_sha256": "5cbc137a6e75fcfc8ef2213d8f06dfd62c5412aea37727be82b68f149c7dd5cc",
+      "kind": "paragraph",
+      "topic": "从一行运行中和多行完成能推断什么",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 614,
+      "paragraph_line": 616,
+      "paragraph_sha256": "538ca8d7796092065966a8cc2111c5e784d73e1dbf7246248056c500e8b2c9ff"
+    },
+    {
+      "id": "G230",
+      "line": 230,
+      "source_line_sha256": "c8b75b9a8efc088f171ff19fdc7a51e3db756cfd79215fa6b1c30868059c17d4",
+      "kind": "paragraph",
+      "topic": "怎样读几分钟的耗时估计",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 618,
+      "paragraph_line": 620,
+      "paragraph_sha256": "dd42401a73262b60e28c30365b04746d980bf1a8f59a1509f889351feb9cfe09"
+    },
+    {
+      "id": "G232",
+      "line": 232,
+      "source_line_sha256": "7167963c295381f917d05343496aea6825b9a89e3687d4c6b7401c64c4fd984f",
+      "kind": "paragraph",
+      "topic": "History 菜单的四种操作",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 622,
+      "paragraph_line": 624,
+      "paragraph_sha256": "001eb1050f76723f7117ff81359840db3ef7ae7e2c65531ac1f4632b0a7b98a0"
+    },
+    {
+      "id": "G233",
+      "line": 233,
+      "source_line_sha256": "efb165ae9e05b6fce2f52bcdc0e2505c46893c5c367b8f29d7e31650c74ce49c",
+      "kind": "paragraph",
+      "topic": "删除记录前保存哪些证据",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 626,
+      "paragraph_line": 628,
+      "paragraph_sha256": "fa9f5fd6ca8e1d8cb6ace2a97ce4c6e73bc20fe9e8639553904ab85737f781af"
+    },
+    {
+      "id": "G234",
+      "line": 234,
+      "source_line_sha256": "1c439fcbdcd8eb4a474fe93c399063e6f24743ba44f310a18eef611a21b58c7b",
+      "kind": "paragraph",
+      "topic": "重命名会不会改变结果",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 630,
+      "paragraph_line": 632,
+      "paragraph_sha256": "b999d34ff1db8081773c4cba5a2d08657bfc454c4c64585916748d918aa266ac"
+    },
+    {
+      "id": "G235",
+      "line": 235,
+      "source_line_sha256": "52e49fbd493e0932f7f9c17c05cd09c4a7f269de24e77bac4b7a2d33d335c3f7",
+      "kind": "paragraph",
+      "topic": "何时看网页，何时下载",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [
+        [
+          117,
+          127
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 634,
+      "paragraph_line": 636,
+      "paragraph_sha256": "9d33185ce1dabd55a4a5dd6b3d09c66f7e219d47167309fa99561166d07945bb"
+    },
+    {
+      "id": "G236",
+      "line": 236,
+      "source_line_sha256": "8f8d3266c2891f17fa43f95663d4f2f1b3c6d3210a08efdae97fe989b0520863",
+      "kind": "paragraph",
+      "topic": "克隆保留哪些信息",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [
+        [
+          157,
+          175
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 638,
+      "paragraph_line": 640,
+      "paragraph_sha256": "d0d22fab7cd60d9d192bca8615f51156a5a78a4a4f90c73531d9832f96b0f828"
+    },
+    {
+      "id": "G238",
+      "line": 238,
+      "source_line_sha256": "6da78eef9bf07309a51716ae4faab6c4928b02f9b2f35ab34763de2965953399",
+      "kind": "paragraph",
+      "topic": "失败后先区分错误原因",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 642,
+      "paragraph_line": 644,
+      "paragraph_sha256": "53fc73b854eef340d3fd5e29803cfdce6856049fa55ca89a11dda3a5e3a3d868"
+    },
+    {
+      "id": "G239",
+      "line": 239,
+      "source_line_sha256": "f6ffdf81d18aefd5b57177fa5c970ad91b9b5c686555ef7ad48e8ecf4ae42090",
+      "kind": "paragraph",
+      "topic": "结果页默认让你看到什么",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [
+        [
+          117,
+          123
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 646,
+      "paragraph_line": 648,
+      "paragraph_sha256": "761d33107d4d732498cf436a33ce35a0367bcd3347b65fda66791a69386752d4"
+    },
+    {
+      "id": "G240",
+      "line": 240,
+      "source_line_sha256": "bdd3764be533d47b01b7df90c0d9de1ec4ff0bb3808a88549bb52ccb5b8a9e1c",
+      "kind": "paragraph",
+      "topic": "骨架着色回答局部可靠性",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [
+        [
+          258,
+          260
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 650,
+      "paragraph_line": 652,
+      "paragraph_sha256": "bab980b042b54d706cd972ff7abca2f630e95a9856ecbac22fcd8f61b5efa08a"
+    },
+    {
+      "id": "G241",
+      "line": 241,
+      "source_line_sha256": "33b1ba7c834e955a5a9bfdbd25ec67c339262ad3afe73bf1d15f0bdaa691b7e1",
+      "kind": "paragraph",
+      "topic": "PAE 图怎样联动三维结构",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [
+        [
+          262,
+          264
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 654,
+      "paragraph_line": 656,
+      "paragraph_sha256": "77f4050b73c4308023f4ef360a0fc4bf39d3dfa4fbda5dfb237ee37db303ef11"
+    },
+    {
+      "id": "G242",
+      "line": 242,
+      "source_line_sha256": "138b8570c10b76f9c1531991bc7999ebae0458b70989c4467fc09b43eb138bd5",
+      "kind": "paragraph",
+      "topic": "总体 pTM 先解决哪个问题",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [
+        [
+          111,
+          111
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 658,
+      "paragraph_line": 660,
+      "paragraph_sha256": "b76a3dd198159a899c629f78b3dcafd83f0cbfb2f220a2057716523b75790261"
+    },
+    {
+      "id": "G243",
+      "line": 243,
+      "source_line_sha256": "a6c69486e8b748e8a4d58a6f130daafa88c0a657c791cee46cf971998a905103",
+      "kind": "paragraph",
+      "topic": "ipTM 缺失时如何记录",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [
+        [
+          111,
+          111
+        ],
+        [
+          136,
+          139
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 662,
+      "paragraph_line": 664,
+      "paragraph_sha256": "139f9f3f827c0770a1a98dad6c1bbe989e6bda331683f091766f620ea3a2cada"
+    },
+    {
+      "id": "G244",
+      "line": 244,
+      "source_line_sha256": "28f5400d944e6ae1d492a2ff0dea42602a38a0234a8b2f39cb4d32d6a5435ec2",
+      "kind": "paragraph",
+      "topic": "显示的 seed 是复查时的关键字段",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [
+        [
+          157,
+          161
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 666,
+      "paragraph_line": 668,
+      "paragraph_sha256": "a8262dd5c7f21e338bb75c166bf4dda428b1f6e91451aecbacfe4520a67643c2"
+    },
+    {
+      "id": "G245",
+      "line": 245,
+      "source_line_sha256": "03f047047ba4838ed2ddbb1eee1ba8275da04652fcde39291065af70f27e121b",
+      "kind": "paragraph",
+      "topic": "下载与克隆分别保留什么",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [
+        [
+          169,
+          175
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 670,
+      "paragraph_line": 672,
+      "paragraph_sha256": "6f08fc66aa8c0d0466f8480fe4f52b8d57cfef188d94bac373aeaf35893fe841"
+    },
+    {
+      "id": "G246",
+      "line": 246,
+      "source_line_sha256": "a3682fe210694ad4be12981282a86f79b3de406712835da5acc101d0ad8a7813",
+      "kind": "paragraph",
+      "topic": "报告问题时提供哪些信息",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [
+        [
+          208,
+          212
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 674,
+      "paragraph_line": 676,
+      "paragraph_sha256": "efdd741267008e41685a2da21bdb43e0c8a7b36e5c87356624d5bc63e7c77684"
+    },
+    {
+      "id": "G248",
+      "line": 248,
+      "source_line_sha256": "efa66df52d3ae91b98bcb6c9bcf75945bc70fad7260b4d2aeab9b8bc8243bed4",
+      "kind": "media",
+      "topic": "图 6 怎样对应同一候选",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 678,
+      "paragraph_line": 680,
+      "paragraph_sha256": "3bf844eacd8abb1389eb838728537ead022adedd5ca6adb543a6d0853c34d8e7"
+    },
+    {
+      "id": "G250",
+      "line": 250,
+      "source_line_sha256": "7ce3dec66feddf6d112c94072a1503917234376d5f5f82d6ee4675aa0ef15fd9",
+      "kind": "paragraph",
+      "topic": "示例截图能说明什么",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 682,
+      "paragraph_line": 684,
+      "paragraph_sha256": "d2da949e34f33f4f213947a6273a2801714ee2b6d72101956f76bb642fecae69"
+    },
+    {
+      "id": "G252",
+      "line": 252,
+      "source_line_sha256": "9cf737c39a345d432793d9f1cf1f2638be2cd17d579381a074cf30034f088c31",
+      "kind": "paragraph",
+      "topic": "完整结果包比一组坐标多了什么",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [
+        [
+          270,
+          288
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 686,
+      "paragraph_line": 688,
+      "paragraph_sha256": "4b30e7d6507c277fe0d6e87d852375ffb9ba22526a7f049aca015e588f60ce29"
+    },
+    {
+      "id": "G255",
+      "line": 255,
+      "source_line_sha256": "64c5ad8d10a2d5154ec00b9b48bffd8f27185bc3edd14962d042bd8064ec9652",
+      "kind": "subtitle",
+      "topic": "高级选项如何服务于复查",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 690,
+      "paragraph_line": 692,
+      "paragraph_sha256": "0f3e6bc1f3e6207632b9c2b25367679db4be3eb71f12ac03c749eabf94218957"
+    },
+    {
+      "id": "G257",
+      "line": 257,
+      "source_line_sha256": "ddd913100c2287fb341a547b210fc0cc5941fbcab43081f90b8c28dd820bb814",
+      "kind": "paragraph",
+      "topic": "默认设置为何适合作为第一份记录",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 694,
+      "paragraph_line": 696,
+      "paragraph_sha256": "7bd99c4294b5ea9f03c857f3acd56f8755df207f6f0cd4b3cbbef67ff519a261"
+    },
+    {
+      "id": "G258",
+      "line": 258,
+      "source_line_sha256": "700aa10ecc2c3e1ed1055d765586fffc05c7094eac53e8722daa15129ac00cf1",
+      "kind": "paragraph",
+      "topic": "哪部分可以自动化",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [
+        [
+          163,
+          167
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 698,
+      "paragraph_line": 700,
+      "paragraph_sha256": "3e4a7999416f26470ccc9dfa4220d96839335632de822e99629f79bb1c9e6929"
+    },
+    {
+      "id": "G259",
+      "line": 259,
+      "source_line_sha256": "3f119bf63b5acfdebc26bd6acb8cf964f638892afaa8154a6aac60b53c0f6c47",
+      "kind": "paragraph",
+      "topic": "Server 的 JSON 与本地 AF3 有什么区别",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [
+        [
+          163,
+          167
+        ],
+        [
+          197,
+          202
+        ]
+      ],
+      "evidence_urls": [
+        "https://github.com/google-deepmind/alphafold/blob/c77e5d2a8961d1a353632c462914ff0a32a950f6/server/README.md"
+      ],
+      "heading_line": 702,
+      "paragraph_line": 704,
+      "paragraph_sha256": "40ac74625a2567c93367071555806d957adb741d904343defceac2c8fa9ebfa5"
+    },
+    {
+      "id": "G260",
+      "line": 260,
+      "source_line_sha256": "f76a5c275d2598149596c4201469822556b0c175fdf11233d5636d73a0806dae",
+      "kind": "paragraph",
+      "topic": "三个数量限制如何分别核算",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [
+        [
+          52,
+          54
+        ],
+        [
+          163,
+          167
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 706,
+      "paragraph_line": 708,
+      "paragraph_sha256": "a30e7aae029190880d1f37e792f16af0df32f77e75bd5b40a9ac698e6a8f1946"
+    },
+    {
+      "id": "G261",
+      "line": 261,
+      "source_line_sha256": "dd79682b8b69a46c56a09de510deb7e51d05d3a0964769307c3ca7d8aa52e3d2",
+      "kind": "paragraph",
+      "topic": "从旧请求文件读懂实体结构",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [
+        [
+          163,
+          167
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 710,
+      "paragraph_line": 712,
+      "paragraph_sha256": "c1ddde08c87e7013eb1f4cfd0c85f9bb339f2d8316e741792cf71b92fd27e2f9"
+    },
+    {
+      "id": "G262",
+      "line": 262,
+      "source_line_sha256": "e11ad8bc8cb27f4c1baf133eecbe1c60d8d34de10f3c175492afe5df53807967",
+      "kind": "paragraph",
+      "topic": "导入之后如何判断是否真的运行",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [
+        [
+          163,
+          167
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 714,
+      "paragraph_line": 716,
+      "paragraph_sha256": "e343ad580423331c5991091c6c7aa286125082f749e53affaa96b1f37cbf859b"
+    },
+    {
+      "id": "G265",
+      "line": 265,
+      "source_line_sha256": "5e5b8228532b9e73f43462c364acc95a87ee0badd52c05f9de87d04464d0385e",
+      "kind": "paragraph",
+      "topic": "多跑几次的收益到底来自哪里",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [
+        [
+          117,
+          123
+        ],
+        [
+          183,
+          185
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 718,
+      "paragraph_line": 720,
+      "paragraph_sha256": "9dfae46f866c1f60bb1b39bb1bfb11f9f2ac7f8aa58e4e9da62816b018b364e7"
+    },
+    {
+      "id": "G267",
+      "line": 267,
+      "source_line_sha256": "926c843d94516cef4e9c43a1ad03a1861f26988026695a06aa3281c6fd9027fc",
+      "kind": "paragraph",
+      "topic": "五个 seed 和五个 sample 的区别",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [
+        [
+          117,
+          123
+        ],
+        [
+          157,
+          165
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 722,
+      "paragraph_line": 724,
+      "paragraph_sha256": "81784e47e735d1fbbb67e3a932319a34a651a8dea06a248f964f29644741db6e"
+    },
+    {
+      "id": "G270",
+      "line": 270,
+      "source_line_sha256": "44d799fa720591729b20a1614f8c34364baa9cd8367d1f4c7a96b79f9d881018",
+      "kind": "media",
+      "topic": "图 7 如何确认随机性设置",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 726,
+      "paragraph_line": 728,
+      "paragraph_sha256": "01417ea342c39cf105428995bfba5e6426b6659a7e12b320341dfe331694a524"
+    },
+    {
+      "id": "G272",
+      "line": 272,
+      "source_line_sha256": "d43a217f14980f4890a17d757aa081256fb5aa56f4300c5486ae3c209551825e",
+      "kind": "paragraph",
+      "topic": "自动模式适合探索，手动模式便于比较",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [
+        [
+          157,
+          161
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 730,
+      "paragraph_line": 732,
+      "paragraph_sha256": "d10994b152361e97fbcd1826f18815af33fe21b908003bb6fcd3f2ebeecad154"
+    },
+    {
+      "id": "G274",
+      "line": 274,
+      "source_line_sha256": "9c7227fdc7313398160eaa373837beea63fefa3cbaf157e785e1f273e6a93e34",
+      "kind": "paragraph",
+      "topic": "相同 seed 为什么仍可能得到不同结果",
+      "guide_chapter_line": 150,
+      "guide_url": "https://alphafoldserver.com/guides#section-2:-alphafold-server:-your-gateway-to-alphafold-3",
+      "faq_line_ranges": [
+        [
+          169,
+          175
+        ],
+        [
+          270,
+          288
+        ],
+        [
+          320,
+          328
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 734,
+      "paragraph_line": 736,
+      "paragraph_sha256": "6998c60943a509bc8e58241f6e91f504ce7fcad3402a84127b943ebe7c456a66"
+    },
+    {
+      "id": "G276",
+      "line": 276,
+      "source_line_sha256": "75b3a5998223ec7801c7a90b6fd5c5c81b9d898c1848aaf581815bd866760928",
+      "kind": "chapter",
+      "topic": "第三章　同一份预测里，坐标和置信度怎样互相核查",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 738,
+      "paragraph_line": 740,
+      "paragraph_sha256": "dab4f35797960cfe9f6dee3e588847ec747ae2e50b8020eab6f4fdbac183f991"
+    },
+    {
+      "id": "G278",
+      "line": 278,
+      "source_line_sha256": "f34d588e54c7b9664f73b0e255d5f1b2867d866c128718209b8beebf2366e5af",
+      "kind": "subtitle",
+      "topic": "从观察到可验证的结论",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 742,
+      "paragraph_line": 744,
+      "paragraph_sha256": "10ef525e6e845fc2b5fd4a1de408e601425fd0365b98cfbbce9b64ec731798cc"
+    },
+    {
+      "id": "G280",
+      "line": 280,
+      "source_line_sha256": "db95bc9b4fc8f808b2b523b9f8852e72c102be156d02184231a77a88100b1b72",
+      "kind": "paragraph",
+      "topic": "先确定想解释哪个对象",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 746,
+      "paragraph_line": 748,
+      "paragraph_sha256": "bb0b745c49d3607b82df39965f36856eaff046dd3376ca3f913f36c89607c5b4"
+    },
+    {
+      "id": "G282",
+      "line": 282,
+      "source_line_sha256": "93e9825c137a24c85b4dd56719b23801ba01b1c56fc47a3bca444255f1fa8bed",
+      "kind": "subtitle",
+      "topic": "置信度需要两种参照",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 750,
+      "paragraph_line": 752,
+      "paragraph_sha256": "84381e0b7c2f6fd93d4adc440ad1a7b6a24c654b7f47c0902eb63d86fce7a88d"
+    },
+    {
+      "id": "G284",
+      "line": 284,
+      "source_line_sha256": "150a03e8f60e1b395d97a8f87350bc1e2dbb8c69177e6baa16fa8a8876e301a7",
+      "kind": "paragraph",
+      "topic": "相同的指标名可能改变粒度",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [
+        [
+          105,
+          115
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 754,
+      "paragraph_line": 756,
+      "paragraph_sha256": "098e1309b7da019da54378603410c6cd212bc545d2a616bd0de0a6de2744248a"
+    },
+    {
+      "id": "G286",
+      "line": 286,
+      "source_line_sha256": "05f8b666193c255654053e59a88210a9d39a2f09068775fe74476eaf8912e0f4",
+      "kind": "subtitle",
+      "topic": "打开 ZIP 后先做目录",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 758,
+      "paragraph_line": 760,
+      "paragraph_sha256": "876098b210acdf4ab2c983df38fcb099ee9a2158174ebf01b8852bea947c65e6"
+    },
+    {
+      "id": "G288",
+      "line": 288,
+      "source_line_sha256": "bfb72b68ca54468701a68a66bb04da8829e8f16fd46841608d1ddda77d7d322c",
+      "kind": "paragraph",
+      "topic": "五个候选共享了什么",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [
+        [
+          117,
+          119
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 762,
+      "paragraph_line": 764,
+      "paragraph_sha256": "b077ad581c87743f61994182fc0d5b229c2130131a35f02c30c7adec2ad2618b"
+    },
+    {
+      "id": "G289",
+      "line": 289,
+      "source_line_sha256": "15dfb40fd310f93b8f4e3feef245207fbb0f6f5c32ea8efea13b40e791240ba8",
+      "kind": "paragraph",
+      "topic": "排名第一为什么可能不符合局部目标",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [
+        [
+          119,
+          123
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 766,
+      "paragraph_line": 768,
+      "paragraph_sha256": "8296b79dc77bce60520f7b9942ca822627f7b192acd3df13655ee0e8777fee52"
+    },
+    {
+      "id": "G290",
+      "line": 290,
+      "source_line_sha256": "0972b33c42675b78755c9899ae8756626a119c9611f3ea457c0d24e9d66a9e45",
+      "kind": "paragraph",
+      "topic": "按角色清点文件",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [
+        [
+          125,
+          147
+        ],
+        [
+          270,
+          288
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 770,
+      "paragraph_line": 772,
+      "paragraph_sha256": "405f4b78a1986e38c41d717b2b77d8a170250ba9c8fe8c01c4950200787aaffe"
+    },
+    {
+      "id": "G291",
+      "line": 291,
+      "source_line_sha256": "b3fa799249d3aa2f4eb7963c1438ad013087ecc87cefa3f2adf2d215c767c262",
+      "kind": "paragraph",
+      "topic": "坐标文件的编号究竟是什么",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 774,
+      "paragraph_line": 776,
+      "paragraph_sha256": "a2cd38da1b096a3e7763434836de35bec2da1686106e360ec46f0ffcd0872cd9"
+    },
+    {
+      "id": "G292",
+      "line": 292,
+      "source_line_sha256": "1adb91fb6e72ece79ccc857adc6b40231dd3501ad22b886d16ed3c25af92fd59",
+      "kind": "paragraph",
+      "topic": "摘要文件能定位哪类问题",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [
+        [
+          127,
+          139
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 778,
+      "paragraph_line": 780,
+      "paragraph_sha256": "e0a988b8600855e1296764bf963cf07019402ad4ff9f0ada75eee05cfee82740"
+    },
+    {
+      "id": "G293",
+      "line": 293,
+      "source_line_sha256": "b162ad91946ab67e7014ef25cfb60e6335a44c64baa342e3faf88d959bee994b",
+      "kind": "paragraph",
+      "topic": "详细文件如何配对",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [
+        [
+          141,
+          147
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 782,
+      "paragraph_line": 784,
+      "paragraph_sha256": "d146c7ba379913c8676f906534e60d5c3f62db70464ce4f619927c0742ae9283"
+    },
+    {
+      "id": "G294",
+      "line": 294,
+      "source_line_sha256": "396a6fa43bcb6b8725b8e635902a945c1f7278c54f6f58c7a643b706d04ad5e8",
+      "kind": "paragraph",
+      "topic": "请求文件解释了哪些变量",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [
+        [
+          163,
+          175
+        ],
+        [
+          270,
+          288
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 786,
+      "paragraph_line": 788,
+      "paragraph_sha256": "be46958708ce6f81fe5f417d5a61650a5a9d280d11e3e8c3e55b0b5ff35790c0"
+    },
+    {
+      "id": "G295",
+      "line": 295,
+      "source_line_sha256": "89b3d8ceffae8e6fd5eb106eac2f6f6f325e2d8f866311492b55e2baa1f85e75",
+      "kind": "paragraph",
+      "topic": "条款为什么也属于研究记录",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [
+        [
+          197,
+          202
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 790,
+      "paragraph_line": 792,
+      "paragraph_sha256": "51b3f936d1d5cdad0c75f55cad67f9c0f77d9600b29f4a26e35ce9c13594debf"
+    },
+    {
+      "id": "G296",
+      "line": 296,
+      "source_line_sha256": "561080ec5f320c9548854a8a831169d338d61213f8d55b1e79c9da96c678005a",
+      "kind": "paragraph",
+      "topic": "JSON 可以直接读，但要验证类型",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 794,
+      "paragraph_line": 796,
+      "paragraph_sha256": "515a66e326c4ca40a5121ec48a568a417f5a2409ad19995a71549dca30c5f1f1"
+    },
+    {
+      "id": "G299",
+      "line": 299,
+      "source_line_sha256": "c1e5796c77c508fe3c6631bf4bbee444b42277e67f6871206480ebccd8bd8671",
+      "kind": "media",
+      "topic": "图 8 看的是摘要还是全量数组",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 798,
+      "paragraph_line": 800,
+      "paragraph_sha256": "a97d002cd8b60cc04be9dce147a9cf94ca6fe696e99b41740c58e4dc47b58ad7"
+    },
+    {
+      "id": "G301",
+      "line": 301,
+      "source_line_sha256": "86c82884edab9bd394e6f7297e85be7a5f358944e88f21ae4761f6c94b8a9acd",
+      "kind": "paragraph",
+      "topic": "从样例 JSON 反查尺度",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 802,
+      "paragraph_line": 804,
+      "paragraph_sha256": "1e62c122d2bca0bdc32536a65d660b550dd1d259c01b1d4b1f9a1e5f7bae8a69"
+    },
+    {
+      "id": "G303",
+      "line": 303,
+      "source_line_sha256": "e906334ad62c157d819cb345768a162cd35692579648f6e5d5d58df656c8c900",
+      "kind": "paragraph",
+      "topic": "看似相近的数值不能直接比较",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 806,
+      "paragraph_line": 808,
+      "paragraph_sha256": "2b6b8e58477860652cccb4c801d24510a4bb220c7837de65e6f5b4edd41a2c55"
+    },
+    {
+      "id": "G304",
+      "line": 304,
+      "source_line_sha256": "d1094674b0b2344d07ec054c91bd8666b0019ea60a066e976c12f0fa416fc005",
+      "kind": "paragraph",
+      "topic": "给摘要表设置三种索引",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [
+        [
+          127,
+          139
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 810,
+      "paragraph_line": 812,
+      "paragraph_sha256": "96178af77843c9fccf3369cff11fce8a64befb37b3214dd1ecf6b69da28c13b9"
+    },
+    {
+      "id": "G305",
+      "line": 305,
+      "source_line_sha256": "5add22ab4c4983de891e709e5831efdcba2642a792d53a61bbd96cb1edc4e6f7",
+      "kind": "paragraph",
+      "topic": "ptm 如何汇总全局信息",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [
+        [
+          131,
+          131
+        ]
+      ],
+      "evidence_urls": [
+        "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/confidences.py#L579-L632"
+      ],
+      "heading_line": 814,
+      "paragraph_line": 816,
+      "paragraph_sha256": "e90f4436129e931351a08cb57e39d21147ae19e9e2bfdb28de8eccdc998bc605"
+    },
+    {
+      "id": "G306",
+      "line": 306,
+      "source_line_sha256": "8a240c07189fe23dbd2a429ba9bd42fa083b573f6a63f48acf9528ba95d12c04",
+      "kind": "paragraph",
+      "topic": "iptm 用了不同的掩码",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [
+        [
+          132,
+          132
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 818,
+      "paragraph_line": 820,
+      "paragraph_sha256": "0dffcad98d5873ebfba52d8e5113ac56ce5274133d9404400160729a03922fd4"
+    },
+    {
+      "id": "G307",
+      "line": 307,
+      "source_line_sha256": "9d135c4a968852ff32cb9d32f1df92d820e35227669fc78f8135c09970871e3f",
+      "kind": "paragraph",
+      "topic": "fraction_disordered 从哪里来",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [
+        [
+          133,
+          133
+        ]
+      ],
+      "evidence_urls": [
+        "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/confidences.py#L99-L138"
+      ],
+      "heading_line": 822,
+      "paragraph_line": 824,
+      "paragraph_sha256": "15c8c6b13a9c43b735c14597e87baf3d4e88d6285e58a6f2bb15c4248b7c2df5"
+    },
+    {
+      "id": "G308",
+      "line": 308,
+      "source_line_sha256": "6a0f2bea222cd24be946c5dfdec70904050786fc284134b59a5e591c331e5d8d",
+      "kind": "paragraph",
+      "topic": "has_clash 到底查了什么",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [
+        [
+          134,
+          134
+        ]
+      ],
+      "evidence_urls": [
+        "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/confidences.py#L140-L191"
+      ],
+      "heading_line": 826,
+      "paragraph_line": 828,
+      "paragraph_sha256": "5b1d7a8918af144abcd70512f55004ac8cc727ecfdfc788af44d721bb1a08a76"
+    },
+    {
+      "id": "G309",
+      "line": 309,
+      "source_line_sha256": "8ded83156d4dcfdde58ab36993f937b6052dabf6067db096e22967a1615f8764",
+      "kind": "paragraph",
+      "topic": "ranking_score 可以超过 1",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [
+        [
+          135,
+          135
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 830,
+      "paragraph_line": 832,
+      "paragraph_sha256": "491425831c7e8fb9cfeb3a7831c9b493b71e825a83306c060019637226e9d126"
+    },
+    {
+      "id": "G310",
+      "line": 310,
+      "source_line_sha256": "6bba98746b1ceefa6fb342fe9c6bf52ee6a1274260224123521ee039a000b799",
+      "kind": "paragraph",
+      "topic": "把公式算一次",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [
+        [
+          135,
+          135
+        ]
+      ],
+      "evidence_urls": [
+        "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/confidences.py#L194-L206"
+      ],
+      "heading_line": 834,
+      "paragraph_line": 836,
+      "paragraph_sha256": "eaf63893e75d9fb459d831ec902a9e6d4c5fc6c2f8fa277f43c5fb2062dff29b"
+    },
+    {
+      "id": "G311",
+      "line": 311,
+      "source_line_sha256": "3bea9e992f7c28b7e99bab867e185d078b766580bee90851b4c38248d7c8a96e",
+      "kind": "paragraph",
+      "topic": "chain_pair_pae_min 是单点极值",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [
+        [
+          136,
+          136
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 838,
+      "paragraph_line": 840,
+      "paragraph_sha256": "47efe6f5066f16cc55a61fea98e1ab7f6fe5da8e84beee2ce705921e7fb20702"
+    },
+    {
+      "id": "G312",
+      "line": 312,
+      "source_line_sha256": "ff82b56eb35b66609752c94d8ed0496a38c8db3f5d78d3171f08cb9d5fe422fc",
+      "kind": "paragraph",
+      "topic": "chain_pair_iptm 对角线与非对角线",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [
+        [
+          137,
+          137
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 842,
+      "paragraph_line": 844,
+      "paragraph_sha256": "f4cc730fbee831abe94a140bdbfd9c15b6618d2e085783eb54a3acf40d028321"
+    },
+    {
+      "id": "G313",
+      "line": 313,
+      "source_line_sha256": "12fb6818d65356efe748573ca7d91814020cf2c64774411f262ea3fe35433e4b",
+      "kind": "paragraph",
+      "topic": "chain_ptm 适合发现哪条链拖累了整体",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [
+        [
+          138,
+          138
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 846,
+      "paragraph_line": 848,
+      "paragraph_sha256": "32bb05c1b54533198d18c08da30e23bfa8a0b8f8adb37f80cc31b5f3fd5bdf6e"
+    },
+    {
+      "id": "G314",
+      "line": 314,
+      "source_line_sha256": "c004f54e7da219ebaa19c538e50b2a74863d96110ce1038dec3e9b8eb81d146f",
+      "kind": "paragraph",
+      "topic": "chain_iptm 汇总了哪一组界面",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [
+        [
+          139,
+          139
+        ]
+      ],
+      "evidence_urls": [
+        "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/confidences.py#L563-L576"
+      ],
+      "heading_line": 850,
+      "paragraph_line": 852,
+      "paragraph_sha256": "13a59d28582b438610231f204d5f9b57dd1ab75e4c70dcde070f0ed1d5c2e189"
+    },
+    {
+      "id": "G315",
+      "line": 315,
+      "source_line_sha256": "d1668f5943ea35ca8d0f4d27fd2d62de0b5dd5d8ca1a65f1fede0a3fd588a212",
+      "kind": "paragraph",
+      "topic": "详细数组里有两套索引",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [
+        [
+          141,
+          147
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 854,
+      "paragraph_line": 856,
+      "paragraph_sha256": "8953e001ad8a9c35b6c51387a9357696f763775c616741782b2b4df10d777bcf"
+    },
+    {
+      "id": "G316",
+      "line": 316,
+      "source_line_sha256": "2fb8e25a5ad1eb1ea0d37c3652b967b67a7d7c672388b7b5c8ae0a7c9dd365c8",
+      "kind": "paragraph",
+      "topic": "pae 与 full_pae 的版本差异",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [
+        [
+          143,
+          143
+        ]
+      ],
+      "evidence_urls": [
+        "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/docs/output.md#L200-L205"
+      ],
+      "heading_line": 858,
+      "paragraph_line": 860,
+      "paragraph_sha256": "e7f572330e2f8ecfcac5a05bb6e550e175887e18429c1f5b8f39522b990ecae7"
+    },
+    {
+      "id": "G317",
+      "line": 317,
+      "source_line_sha256": "3111166e9acca9651ec0dc509da03c3eeff15c62dcf9ed520b685f964700031a",
+      "kind": "paragraph",
+      "topic": "atom_plddts 为什么不能直接贴到序列上",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [
+        [
+          144,
+          144
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 862,
+      "paragraph_line": 864,
+      "paragraph_sha256": "80ea3942253d888dc477807a1b2d6bf33735b014c43af1f9cad36bcbe352c0b1"
+    },
+    {
+      "id": "G318",
+      "line": 318,
+      "source_line_sha256": "cbfcbab460243b433e07573df6a0963f48f032dc63c8198720ede3ed6ee7de01",
+      "kind": "paragraph",
+      "topic": "contact_probs 与接触计数的口径",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [
+        [
+          145,
+          145
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 866,
+      "paragraph_line": 868,
+      "paragraph_sha256": "0081d0091740e93caf6884ba3c443fb9eb476264d5cdfa4bd67b8717b6fb930a"
+    },
+    {
+      "id": "G319",
+      "line": 319,
+      "source_line_sha256": "4d5c883fe531464b3a005f1fe8581fb534333431409406e8861e30e1bbf6be4b",
+      "kind": "paragraph",
+      "topic": "token_chain_ids 如何定位跨链块",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [
+        [
+          146,
+          146
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 870,
+      "paragraph_line": 872,
+      "paragraph_sha256": "42fc22b911826d133689b1326e94c86247612eeae3c2ddafe9f84b6868aea3fb"
+    },
+    {
+      "id": "G320",
+      "line": 320,
+      "source_line_sha256": "46297e72723161d50175ac82b3e41da8c0b854f6454f5288805c497fc9a4e7ac",
+      "kind": "paragraph",
+      "topic": "atom_chain_ids 只能确认链归属",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [
+        [
+          147,
+          147
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 874,
+      "paragraph_line": 876,
+      "paragraph_sha256": "4c9edfc92e4f8b35dd63cba1eecdb9e7167f477fb8c1b10a03e47b697974f5c7"
+    },
+    {
+      "id": "G322",
+      "line": 322,
+      "source_line_sha256": "df5fd94346613c494d60deaaeac147db3e1a1a947ee2bf01e16fbbf60f338789",
+      "kind": "paragraph",
+      "topic": "怎样用查看器交叉检查映射",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [
+        [
+          258,
+          264
+        ]
+      ],
+      "evidence_urls": [
+        "https://www.rbvi.ucsf.edu/chimerax/"
+      ],
+      "heading_line": 878,
+      "paragraph_line": 880,
+      "paragraph_sha256": "6e196553a5272e6d0857ad8d0b5cbc16b517af75222ec882fa9ad32a47e83a0e"
+    },
+    {
+      "id": "G324",
+      "line": 324,
+      "source_line_sha256": "07b2bdf56a5d107956f7c4ae54be7ec4944d107949be82fc8a4d5092e9b84b82",
+      "kind": "subtitle",
+      "topic": "结构质量需要按问题分层判断",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 882,
+      "paragraph_line": 884,
+      "paragraph_sha256": "98be03e713ba1cf788dd370fc20ac210bbec5481466a659910acb872fed5bfe4"
+    },
+    {
+      "id": "G326",
+      "line": 326,
+      "source_line_sha256": "abb385424b4b4d23bacb0d0b69828344f075833469743a38df2ce6dcd56dbc12",
+      "kind": "paragraph",
+      "topic": "遇到指标和外观冲突怎么办",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 886,
+      "paragraph_line": 888,
+      "paragraph_sha256": "44187d7323ff5d97605717a3c473f51cf151bb5a61812b1b93cca8db40ccb599"
+    },
+    {
+      "id": "G328",
+      "line": 328,
+      "source_line_sha256": "8a0b8276161103bec74ce8c25657258d1fc3fd05f60cdf747521830152a476b0",
+      "kind": "paragraph",
+      "topic": "Guide 中“按 token 计算”有哪些例外",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [
+        [
+          125,
+          147
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 890,
+      "paragraph_line": 892,
+      "paragraph_sha256": "3ddba8ec4363a023121a7f94c83e76f0917469375583f2d1947879c1109317da"
+    },
+    {
+      "id": "G330",
+      "line": 330,
+      "source_line_sha256": "3101034762698093684752d82ee70ff6255f0f5b574d84ee71afb9b4b1364913",
+      "kind": "paragraph",
+      "topic": "预测某个界面时先看什么",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 894,
+      "paragraph_line": 896,
+      "paragraph_sha256": "5020f75c02edad9c55e805d2beca9ea5baac9e07b2db2a86be151cacd2f79349"
+    },
+    {
+      "id": "G332",
+      "line": 332,
+      "source_line_sha256": "a3aca0243648ada6b2a3de985a231544769f44e24276894f49fdf40dd232e9db",
+      "kind": "paragraph",
+      "topic": "含与不含离子的两份结果如何比较",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 898,
+      "paragraph_line": 900,
+      "paragraph_sha256": "cf34ba672de354ff3b82ebe1fe31e2da5d8dc3981f59be3f35c84e7dffeee5aa"
+    },
+    {
+      "id": "G334",
+      "line": 334,
+      "source_line_sha256": "a3dc32dd36a6cfdc8451f544ae3b31f843999239d474313e81f221173a20c171",
+      "kind": "paragraph",
+      "topic": "把研究结果写到哪里为止",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [
+        [
+          197,
+          202
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 902,
+      "paragraph_line": 904,
+      "paragraph_sha256": "b9463a6c37f22210c418fc246df50a0a019d662b7548bf7193a712f04f717fe1"
+    },
+    {
+      "id": "G336",
+      "line": 336,
+      "source_line_sha256": "a375e91f16076ced3233efb277a162aedcedb4982eab483c0eeeb239e3cd1e2a",
+      "kind": "subtitle",
+      "topic": "pLDDT 要从原子周围的距离理解",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 906,
+      "paragraph_line": 908,
+      "paragraph_sha256": "bb8f0ee84dc01c2ae73bd2481620dd306c6618a87337819f0618df1bc401bcf6"
+    },
+    {
+      "id": "G338",
+      "line": 338,
+      "source_line_sha256": "5ff48dd6a0a6095e32b97f284e3570c2b1a67e1387ef57790ef64639b85d7070",
+      "kind": "paragraph",
+      "topic": "逐原子分数预测的量",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [
+        [
+          109,
+          109
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 910,
+      "paragraph_line": 912,
+      "paragraph_sha256": "3c58c568837ee38e0eb7b3260a3a27a4defa2f2bf7022b975f051fa0ef973f25"
+    },
+    {
+      "id": "G339",
+      "line": 339,
+      "source_line_sha256": "4c30978854dd63d895bf5d7ba3ee3a30d4e69407465bbe1347a7dc023c3ec56a",
+      "kind": "paragraph",
+      "topic": "90 与 50 怎么使用",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [
+        [
+          109,
+          109
+        ],
+        [
+          185,
+          185
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 914,
+      "paragraph_line": 916,
+      "paragraph_sha256": "34297eb1edcc60487a2fa7bcb2f68ff11452a8c97922bbfc257f59ec83c250a6"
+    },
+    {
+      "id": "G340",
+      "line": 340,
+      "source_line_sha256": "869c4b55bc76d6f7e395df6cb631888a8218a406f27d2ce37ee3dff787fe1529",
+      "kind": "paragraph",
+      "topic": "为什么预测文件的 B 因子颜色相反",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 918,
+      "paragraph_line": 920,
+      "paragraph_sha256": "4bdc934db504e7e6c6375a566ed2bd068e7e16799db34987d1c21672cf02956f"
+    },
+    {
+      "id": "G341",
+      "line": 341,
+      "source_line_sha256": "68805d607d1e68b973f76adf84135ee5095e6b844b9b6dedb8bbe5a9605c53a7",
+      "kind": "paragraph",
+      "topic": "颜色相同也要检查显示模式",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [
+        [
+          109,
+          109
+        ],
+        [
+          262,
+          264
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 922,
+      "paragraph_line": 924,
+      "paragraph_sha256": "1eb4b31169bf7abce679a5812b7bf9f9be242092b43063fa04bf84a0e0ad5b71"
+    },
+    {
+      "id": "G342",
+      "line": 342,
+      "source_line_sha256": "582dcbb50e04294644db1aebe66fb46ef463c2d98e5292afe084b15069b087b8",
+      "kind": "paragraph",
+      "topic": "配体和核酸的局部分数怎样读",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [
+        [
+          109,
+          109
+        ],
+        [
+          185,
+          185
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 926,
+      "paragraph_line": 928,
+      "paragraph_sha256": "dd08220557b5bafa9f285475dbf4c969530844f11e318a08abb8fe0a4a849156"
+    },
+    {
+      "id": "G343",
+      "line": 343,
+      "source_line_sha256": "4ad379cf0ea553f88fbf3ee3e888599be8637019a793ff8ca2c880acb7f7936c",
+      "kind": "paragraph",
+      "topic": "一个残基里也可以出现置信度梯度",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [
+        [
+          109,
+          109
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 930,
+      "paragraph_line": 932,
+      "paragraph_sha256": "afed301de43155a422bc67d94e600d6c2b005a7c3dcbafb0add48f5cce2c7400"
+    },
+    {
+      "id": "G344",
+      "line": 344,
+      "source_line_sha256": "266619f0c88f7bf3f7283494dcb1a99e11a101d614fe0d24cc3b5edaf81ed8ec",
+      "kind": "paragraph",
+      "topic": "修订后的 lDDT 选取哪些邻居",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [
+        [
+          109,
+          109
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 934,
+      "paragraph_line": 936,
+      "paragraph_sha256": "44e3f72c854ec154a43866753608440e4720c7b0077a8bd56dbe6adef997c89d"
+    },
+    {
+      "id": "G347",
+      "line": 347,
+      "source_line_sha256": "f82de6f7016b7ce311f66af5caf570f8daba9929dee94bac4f1b1c872b2b436d",
+      "kind": "subtitle",
+      "topic": "读 PAE 先固定参照方向",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 938,
+      "paragraph_line": 940,
+      "paragraph_sha256": "f80a5b4bf16363b1bdd99e99cafa8e1ac3cd1acb1a582711bfc916d91650378e"
+    },
+    {
+      "id": "G349",
+      "line": 349,
+      "source_line_sha256": "fbf174864a795eda52b1ca8642848570567585a0c1959a775df7e8b48933cab7",
+      "kind": "paragraph",
+      "topic": "两个位置相距很远，PAE 还能很低吗",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [
+        [
+          110,
+          110
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 942,
+      "paragraph_line": 944,
+      "paragraph_sha256": "f241793634b96b0c20e4e841094e568a3182821e5c1558b41b432c5c1238c417"
+    },
+    {
+      "id": "G350",
+      "line": 350,
+      "source_line_sha256": "0cc9ad2102cf679473765a52594ede4917822a82a35fc0e09e8a3fd2de9ec3ad",
+      "kind": "paragraph",
+      "topic": "数值越大为什么越不确定",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [
+        [
+          110,
+          110
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 946,
+      "paragraph_line": 948,
+      "paragraph_sha256": "071704129efc8ec30e3ecac75ed48d2c928343f88636d5ab1844d95b457faab0"
+    },
+    {
+      "id": "G351",
+      "line": 351,
+      "source_line_sha256": "cc1b3bac16d302171a59efe441470e984071ac6dda1cfec01eeeddc68683ed8f",
+      "kind": "paragraph",
+      "topic": "图上一条边界不等于一个残基",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [
+        [
+          143,
+          147
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 950,
+      "paragraph_line": 952,
+      "paragraph_sha256": "9849dd6f63295c2a968b5e7398df6951a3f5e7a8e8be4688b3e931d90f231dc1"
+    },
+    {
+      "id": "G352",
+      "line": 352,
+      "source_line_sha256": "cd94546ff70ac571532f1900bff49bb96c5535da1da60fa9367d07ae3034d472",
+      "kind": "paragraph",
+      "topic": "局部参考系需要足够的几何信息",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [
+        [
+          110,
+          110
+        ]
+      ],
+      "evidence_urls": [
+        "https://github.com/google-deepmind/alphafold3/blob/d620e0a7b89320a23c5a80937e549748982efde3/src/alphafold3/model/confidences.py#L612-L632"
+      ],
+      "heading_line": 954,
+      "paragraph_line": 956,
+      "paragraph_sha256": "1584abc9cef8355ce14a828a9f0944ed7ade054096e9252a3521787374b05c06"
+    },
+    {
+      "id": "G353",
+      "line": 353,
+      "source_line_sha256": "380f70bbbf06f151013ebc05f39249791d3d9253f9de2917416975102a960cc0",
+      "kind": "paragraph",
+      "topic": "低 PAE 能否证明直接相互作用",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [
+        [
+          110,
+          110
+        ],
+        [
+          145,
+          145
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 958,
+      "paragraph_line": 960,
+      "paragraph_sha256": "ed17a5a0386451b1c28352ede86772211539648c933ac962e329cdaf860dab79"
+    },
+    {
+      "id": "G356",
+      "line": 356,
+      "source_line_sha256": "7fd716f1c8fec20d57b412ea46d18193fc9f2fb6c6d465e8de7523e8e151a5a0",
+      "kind": "subtitle",
+      "topic": "pTM 与 ipTM 为什么共用一套思路",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 962,
+      "paragraph_line": 964,
+      "paragraph_sha256": "980519b53d6eddd57b3417c37879d4017fd19b13cbdf0d27350ca90ebbc275a9"
+    },
+    {
+      "id": "G358",
+      "line": 358,
+      "source_line_sha256": "baba01c976c212ed50997e66cebb836efbe85baed6b18195b0c4424ee4a6a0ce",
+      "kind": "paragraph",
+      "topic": "两个分数放在一起能排查什么",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [
+        [
+          111,
+          111
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 966,
+      "paragraph_line": 968,
+      "paragraph_sha256": "5b56ac37c12fd16a8c3f0c8eaa8efb50ec5913e964fc223ff7fde8d33e038c32"
+    },
+    {
+      "id": "G359",
+      "line": 359,
+      "source_line_sha256": "d36dd78ac709a1b60d60590ef8eba3554daa8921008e777d8f0bb852f9212d2f",
+      "kind": "paragraph",
+      "topic": "整体 pTM 与链 pTM 可以相反",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [
+        [
+          131,
+          131
+        ],
+        [
+          138,
+          138
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 970,
+      "paragraph_line": 972,
+      "paragraph_sha256": "60899f39b58b2ef353d27801f9dd79c2154384e0222d12ce4ae5a7acd0cad911"
+    },
+    {
+      "id": "G360",
+      "line": 360,
+      "source_line_sha256": "91ba7a54f2841a2b6e7b8777803f949982715418cae0db70e1dc9613bb79613c",
+      "kind": "paragraph",
+      "topic": "ipTM、chain_iptm 与 chain_pair_iptm 怎样选",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [
+        [
+          132,
+          132
+        ],
+        [
+          137,
+          139
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 974,
+      "paragraph_line": 976,
+      "paragraph_sha256": "05f7602e1a8e014daf4c389e11b888a1213700bf1fe8ceea9b236849f57688bb"
+    },
+    {
+      "id": "G361",
+      "line": 361,
+      "source_line_sha256": "4df8973f40c336045a1db92c3c17f7bd97e2113c6c7a43a93d908b2df340bbac",
+      "kind": "paragraph",
+      "topic": "0.8 的经验线能回答什么",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [
+        [
+          111,
+          111
+        ],
+        [
+          185,
+          185
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 978,
+      "paragraph_line": 980,
+      "paragraph_sha256": "653d0c2278a057046568e3834cb1d54a674d47fc6a637b945cd14f82569e09cc"
+    },
+    {
+      "id": "G362",
+      "line": 362,
+      "source_line_sha256": "6be8769993e4616f755f26b0d3e6d40485189e30e7edb0488179cc48a5792bb7",
+      "kind": "paragraph",
+      "topic": "为什么很短的链可能只有 0.03",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [
+        [
+          111,
+          111
+        ],
+        [
+          266,
+          268
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 982,
+      "paragraph_line": 984,
+      "paragraph_sha256": "2d9b04e91d19ca1036c16b063026f1d8574d56fd2583966bb595dec26d6b585f"
+    },
+    {
+      "id": "G363",
+      "line": 363,
+      "source_line_sha256": "997547116d030292685f15b713a41da9ed5e3621de4c13e25780508db2888635",
+      "kind": "paragraph",
+      "topic": "长无序区为什么会拖低全局判断",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [
+        [
+          111,
+          111
+        ],
+        [
+          189,
+          189
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 986,
+      "paragraph_line": 988,
+      "paragraph_sha256": "a73f23d4efa393084c9770842085fed0c7ad35fbb511beb865ab8c9b5ab0ff97"
+    },
+    {
+      "id": "G365",
+      "line": 365,
+      "source_line_sha256": "16d23813eb4faef38ca718a34aec7d3f92759270e4cda746a952a7771c3436f7",
+      "kind": "media",
+      "topic": "图 9 先看哪两个矩形",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [
+        [
+          262,
+          264
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 990,
+      "paragraph_line": 992,
+      "paragraph_sha256": "3ba10402146a409d9164c7492375da64c107354a1476c85e61a8c2ba2d26dc59"
+    },
+    {
+      "id": "G367",
+      "line": 367,
+      "source_line_sha256": "7910a4e783537c5ca34abfd28033d11bccd94fc2359ed6d10940a9d08759b8d4",
+      "kind": "paragraph",
+      "topic": "Swi5 的 0.27 和 0.42 如何写进结论",
+      "guide_chapter_line": 276,
+      "guide_url": "https://alphafoldserver.com/guides#section-3:-interpreting-results-from-alphafold-server",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 994,
+      "paragraph_line": 996,
+      "paragraph_sha256": "54ea17edc4f3f804e9aa996592f49d5cda4e595e254bdf56935dd1c08c87e27e"
+    },
+    {
+      "id": "G369",
+      "line": 369,
+      "source_line_sha256": "d3242803f0c1b1d149f4edc86c063881603c69e70eddfddd3ce09d74349d9aae",
+      "kind": "chapter",
+      "topic": "第四章　把结果变成可追溯的研究判断",
+      "guide_chapter_line": 369,
+      "guide_url": "https://alphafoldserver.com/guides",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 998,
+      "paragraph_line": 1000,
+      "paragraph_sha256": "5944ea8bbab546d713552aef4bdd399f91dafbebceba3d28cb9e57bc4b02381b"
+    },
+    {
+      "id": "G371",
+      "line": 371,
+      "source_line_sha256": "b2573daa7fa26ef6246522f0b13756ed2b3e3e4bba7d7c8a91388e9bba805208",
+      "kind": "paragraph",
+      "topic": "更宽的输入范围带来了什么",
+      "guide_chapter_line": 369,
+      "guide_url": "https://alphafoldserver.com/guides",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 1002,
+      "paragraph_line": 1004,
+      "paragraph_sha256": "705670a4f67327fd6a23714e3a8d8f78cb0a3b932fcf9aa9332b3a79f8daf277"
+    },
+    {
+      "id": "G373",
+      "line": 373,
+      "source_line_sha256": "1018047ae86923069a2c6d0bb8cb6bebfc9dd4ab77732477a7f354bcdd84b227",
+      "kind": "subtitle",
+      "topic": "把课程要点落实到记录中",
+      "guide_chapter_line": 369,
+      "guide_url": "https://alphafoldserver.com/guides",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 1006,
+      "paragraph_line": 1008,
+      "paragraph_sha256": "ddd88e707a1eefb02c3f3805d9482e050d10b90676b41313370f4867cec9f8f8"
+    },
+    {
+      "id": "G375",
+      "line": 375,
+      "source_line_sha256": "3ad66afc8c3ec2e611577926ebba45dbc32c31f553d86e6485cbc0214fd39c9d",
+      "kind": "paragraph",
+      "topic": "组分清单应包含哪些细节",
+      "guide_chapter_line": 369,
+      "guide_url": "https://alphafoldserver.com/guides",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 1010,
+      "paragraph_line": 1012,
+      "paragraph_sha256": "470e967a360665860cb9445bfe05b637fb70f9db91ccb0beb652e9bda5f54e93"
+    },
+    {
+      "id": "G376",
+      "line": 376,
+      "source_line_sha256": "c6c1d277115b735b77c4154d322de75c62c7ee85726887329c804168fc587744",
+      "kind": "paragraph",
+      "topic": "怎样判断一种架构是否更适合当前问题",
+      "guide_chapter_line": 369,
+      "guide_url": "https://alphafoldserver.com/guides",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 1014,
+      "paragraph_line": 1016,
+      "paragraph_sha256": "06a99c99bab5636f5f1c1a05031b2209e34af8ded9b3798d0f9ccdb1dc8accd3"
+    },
+    {
+      "id": "G377",
+      "line": 377,
+      "source_line_sha256": "e961ea4db69dc08ad28f52b8677bc834f6f8c6172c3cd89a606cd553980285d0",
+      "kind": "paragraph",
+      "topic": "如何交付一次完整的结果解释",
+      "guide_chapter_line": 369,
+      "guide_url": "https://alphafoldserver.com/guides",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 1018,
+      "paragraph_line": 1020,
+      "paragraph_sha256": "0bda741c72cfdb48b7e5cc8a982b0d3897524e39782f48d5388073ca224ce70f"
+    },
+    {
+      "id": "G379",
+      "line": 379,
+      "source_line_sha256": "4b697a6eea8682ec7fb8098a39295cd0f256e455c345ad7288d24bf4b76cba28",
+      "kind": "subtitle",
+      "topic": "如何读面向未来的功能预告",
+      "guide_chapter_line": 369,
+      "guide_url": "https://alphafoldserver.com/guides",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 1022,
+      "paragraph_line": 1024,
+      "paragraph_sha256": "c3f710f0d797f935fd1801f88822232869a3f7b0feb77b70e6b1625e30a44342"
+    },
+    {
+      "id": "G381",
+      "line": 381,
+      "source_line_sha256": "5b0284ef11fee0a389c579c79a32acd4478aa9893cedc1c4dd44da49bed84f22",
+      "kind": "paragraph",
+      "topic": "怎样决定旧笔记是否需要修订",
+      "guide_chapter_line": 369,
+      "guide_url": "https://alphafoldserver.com/guides",
+      "faq_line_ranges": [
+        [
+          52,
+          54
+        ],
+        [
+          65,
+          103
+        ]
+      ],
+      "evidence_urls": [],
+      "heading_line": 1026,
+      "paragraph_line": 1028,
+      "paragraph_sha256": "142006b9199ecc35fec3f0c3d061d403eeb4127828c2bdd62346773076207929"
+    },
+    {
+      "id": "G383",
+      "line": 383,
+      "source_line_sha256": "0a68410cdb3b0e18da7f82dba25ca9036ef9a54ed61b5b7d266b3f2fb122a816",
+      "kind": "subtitle",
+      "topic": "独立判断依赖哪些最小证据",
+      "guide_chapter_line": 369,
+      "guide_url": "https://alphafoldserver.com/guides",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 1030,
+      "paragraph_line": 1032,
+      "paragraph_sha256": "06ee4ea1bae4f35308c9989a5fbf9dce4a57ef0ccd09d521ded3e958dffde392"
+    },
+    {
+      "id": "G385",
+      "line": 385,
+      "source_line_sha256": "5baaf968f874944add0d710623c11ff950ef896b09034197d94169c59af15930",
+      "kind": "paragraph",
+      "topic": "把最后一句写成具体、有限的判断",
+      "guide_chapter_line": 369,
+      "guide_url": "https://alphafoldserver.com/guides",
+      "faq_line_ranges": [],
+      "evidence_urls": [],
+      "heading_line": 1034,
+      "paragraph_line": 1036,
+      "paragraph_sha256": "34905ec8f7c45a01e0c053dc21b7d6ef3761451148feaf2c67c7542f2a9140f7"
+    }
+  ]
+}

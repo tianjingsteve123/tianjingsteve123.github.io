@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="349" viewBox="0 0 780 349" role="img" aria-labelledby="title desc">
+<title id="title">如何从多个候选中辨认模型分歧</title>
+<desc id="desc">同一抗体–抗原输入：多模型 × seeds × samples。结构对齐与多构象叠合。Confidence / contacts / clash / 耗时。有实验结构与明确原子、链映射。DockQ / lDDT / RMSD。聚类、界面稳定性、模型分歧。选择可解释的候选并安排独立验证</desc>
+<defs>
+<marker id="m0" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 L2.2 5 Z" fill="#4f7168"/></marker>
+<marker id="m1" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 L2.2 5 Z" fill="#166856"/></marker>
+<marker id="m2" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 L2.2 5 Z" fill="#994c22"/></marker>
+</defs>
+<rect width="780" height="349" rx="10" fill="#fffefa"/>
+<g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">
+<path d="M130 84 V126" fill="none" stroke="#4f7168" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m0)"/>
+<path d="M130 190 V225" fill="none" stroke="#4f7168" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m0)"/>
+<path d="M391 84 V126" fill="none" stroke="#4f7168" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m0)"/>
+<path d="M391 190 V225" fill="none" stroke="#4f7168" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m0)"/>
+<path d="M649 84 V126" fill="none" stroke="#4f7168" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m0)"/>
+<path d="M649 190 V225" fill="none" stroke="#4f7168" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m0)"/>
+<path d="M390 271 V291" fill="none" stroke="#4f7168" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m0)"/>
+<g><rect x="17" y="20" width="487" height="64" rx="8" fill="#123f36" stroke="#123f36" stroke-width="1.3"/>
+<text x="260.5" y="46.1" font-size="16" font-weight="610" fill="#fffefa" >固定同一组抗体和抗原输入</text>
+<text x="260.5" y="68.75" font-size="15" font-weight="460" fill="#d5ece2" >多个模型 × 多个 seed × 多个样本</text>
+</g>
+<g><rect x="535" y="20" width="228" height="64" rx="8" fill="#fff1e2" stroke="#d69b6e" stroke-width="1.3"/>
+<text x="649.0" y="46.1" font-size="16" font-weight="610" fill="#7d3c19" >实验结构</text>
+<text x="649.0" y="68.75" font-size="15" font-weight="460" fill="#8d4f2c" >显式指定原子和链的映射</text>
+</g>
+<g><rect x="17" y="128" width="227" height="62" rx="8" fill="#e7f3ea" stroke="#7ab29e" stroke-width="1.3"/>
+<text x="130.5" y="153.1" font-size="16" font-weight="610" fill="#123f36" >结构对齐</text>
+<text x="130.5" y="175.75" font-size="15" font-weight="460" fill="#3d665c" >叠合多种构象</text>
+</g>
+<g><rect x="277" y="128" width="227" height="62" rx="8" fill="#e7f3ea" stroke="#7ab29e" stroke-width="1.3"/>
+<text x="390.5" y="153.1" font-size="16" font-weight="610" fill="#123f36" >独立检查</text>
+<text x="390.5" y="175.75" font-size="15" font-weight="460" fill="#3d665c" >置信度、接触、碰撞与耗时</text>
+</g>
+<g><rect x="535" y="128" width="228" height="62" rx="8" fill="#fff1e2" stroke="#d69b6e" stroke-width="1.3"/>
+<text x="649.0" y="153.1" font-size="16" font-weight="610" fill="#7d3c19" >参考结构评分</text>
+<text x="649.0" y="175.75" font-size="15" font-weight="460" fill="#8d4f2c" >DockQ、lDDT、RMSD</text>
+</g>
+<g><rect x="17" y="227" width="746" height="44" rx="8" fill="#e7f3ea" stroke="#7ab29e" stroke-width="1.3"/>
+<text x="390.0" y="254.6" font-size="16" font-weight="610" fill="#123f36" >聚类并比较界面稳定性，定位模型之间的分歧</text>
+</g>
+<g><rect x="17" y="293" width="746" height="40" rx="8" fill="#fffefa" stroke="#b4cbc0" stroke-width="1.3"/>
+<text x="390.0" y="318.6" font-size="16" font-weight="610" fill="#123f36" >选择有依据的候选，安排独立验证</text>
+</g>
+</g></svg>
