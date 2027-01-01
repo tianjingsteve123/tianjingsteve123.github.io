@@ -1,0 +1,249 @@
+{
+  "reviewed": "2027-01-02",
+  "title": "当AI成为基础设施，药企靠什么竞争？",
+  "source_title": "2027，当AI成为基础设施，药企靠什么竞争？",
+  "author": "Selaginella",
+  "publisher": "公众号 Selaginella99",
+  "published": "2027-01-01 19:25（截图显示香港）",
+  "source_url": null,
+  "access": "已读三页信息图及文章标题、导语截图；未取得公众号完整正文。事实另按一手资料核验。",
+  "infographic_title": "AI制药：从技术创新到产业格局重构",
+  "thesis": "把AI的价值拆成三步：提出有用的科学问题，产生可验证的产品差异化，再通过数据、资产权益与商业化能力取得回报。以下是研究框架，并非对2027—2030年的确定预测。",
+  "items": [
+    {
+      "number": 1,
+      "id": "insight-01",
+      "title": "研发经济学",
+      "claim": "探索成本下降，不保证每个成功药物的全程成本下降。",
+      "status": "数字已核实；因果解释未建立",
+      "facts": [
+        "Deloitte 2026年报告的20家大型药企样本：2024年平均每资产研发成本22.29亿美元，2025年26.71亿美元，估算含失败成本。"
+      ],
+      "limits": "这是队列估算，无法隔离AI采用、项目难度、晚期资产数量等因素；不能据此判定AI提高或降低行业总成本。",
+      "question": "比较同阶段、同难度项目的成功资产成本与决策周期，是否仍有优势？",
+      "references": [
+        [
+          "一手来源 1",
+          "https://www.deloitte.com/us/en/industries/life-sciences-health-care/perspectives/navigating-the-glp-boom.html"
+        ],
+        [
+          "一手来源 2",
+          "https://www.deloitte.com/uk/en/about/press-room/global-pharma-rd-returns-rise-as-one-glp-drugs-help-drive-forecast-growth.html"
+        ]
+      ]
+    },
+    {
+      "number": 2,
+      "id": "insight-02",
+      "title": "科学判断",
+      "claim": "候选假说越多，筛选和验证越重要。",
+      "status": "技术稿已核实；预印本与内部实验",
+      "facts": [
+        "Claude技术稿报告约230万条线索，经多轮筛选得到270项精选猜想；四项获得内部实验支持。"
+      ],
+      "limits": "270项并非随机实验样本，4/270不是成功率；新颖性和独立复现仍需逐项审查。",
+      "question": "能否用盲法、新颖性复核及独立实验衡量有用发现，而非只统计生成数量？",
+      "references": [
+        [
+          "一手来源 1",
+          "https://www.anthropic.com/conjectures"
+        ],
+        [
+          "一手来源 2",
+          "https://assets.claude.com/2f8597c2309bb90e3d0ff585508583bc4a045f3b.pdf"
+        ],
+        [
+          "一手来源 3",
+          "https://www.biorxiv.org/content/10.64898/2026.12.17.774882v1"
+        ]
+      ]
+    },
+    {
+      "number": 3,
+      "id": "insight-03",
+      "title": "产品创新",
+      "claim": "GB-0895用于检验长效蛋白工程是否形成临床差异化。",
+      "status": "I期PK与III期设计已核实；临床疗效待结果",
+      "facts": [
+        "I期摘要报告约89天半衰期。SOLAIRIA-1/2评估重症未控制哮喘中每6个月给药，主要终点为52周年化急性加重率。",
+        "I期：NCT07116889；III期：SOLAIRIA-1/NCT07276724、SOLAIRIA-2/NCT07359846。"
+      ],
+      "limits": "长半衰期不等于已证明临床获益。III期注册正文本次部分访问受限，编号及方案由原始会议摘要、HRA与EMA交叉核验；不推断最新入组状态。",
+      "question": "长效能否在疗效、安全性、依从性和支付方价值上优于现有抗TSLP治疗？",
+      "references": [
+        [
+          "ERS：I期原始摘要",
+          "https://publications.ersnet.org/content/erj/66/suppl69/oa2332"
+        ],
+        [
+          "Generate：III期启动",
+          "https://generatebiomedicines.com/news-releases/generatebiomedicines-to-initiate-global-phase-3-studies-of-gb-0895-a-long-acting-anti-tslp-antibody-for-severe-asthma-engineered-with-ai/"
+        ],
+        [
+          "ERS：SOLAIRIA方案",
+          "https://publications.ersnet.org/content/erj/68/suppl70/pa4793"
+        ],
+        [
+          "I期 NCT07116889",
+          "https://clinicaltrials.gov/study/NCT07116889"
+        ],
+        [
+          "SOLAIRIA-1 NCT07276724",
+          "https://clinicaltrials.gov/study/NCT07276724"
+        ],
+        [
+          "SOLAIRIA-2 NCT07359846",
+          "https://clinicaltrials.gov/study/NCT07359846"
+        ]
+      ]
+    },
+    {
+      "number": 4,
+      "id": "insight-04",
+      "title": "研发决策",
+      "claim": "更早识别低价值项目，可能比增加候选数量更有经济意义。",
+      "status": "BMS合作已证实；决策增益待验证",
+      "facts": [
+        "BMS于2026-05-20公布Anthropic战略协议；10月27日官方案例介绍用Claude评估早期临床方案与成功机会。"
+      ],
+      "limits": "没有公开具体药物/NCT、前瞻校准或对照结果，尚不能量化早停节省及漏杀好项目的代价。",
+      "question": "是否有前瞻对照，能同时测量无效投入减少与错误终止损失？",
+      "references": [
+        [
+          "一手来源 1",
+          "https://news.bms.com/news/details/2026/Bristol-Myers-Squibb-Announces-Strategic-Agreement-with-Anthropic-to-Position-Claude-Enterprise-as-the-Shared-Intelligence-Platform-Across-Its-Global-Operations/default.aspx"
+        ],
+        [
+          "一手来源 2",
+          "https://www.anthropic.com/research/early-progress-drug-development"
+        ]
+      ]
+    },
+    {
+      "number": 5,
+      "id": "insight-05",
+      "title": "研发体系",
+      "claim": "模型、实验和反馈形成持续学习流程。",
+      "status": "Lilly数字部分核实",
+      "facts": [
+        "Lilly官方Innovation Day材料披露AARO每轮144个反应、可24/7运行。"
+      ],
+      "limits": "图示432次/日依赖每天3轮；该口径目前仅在第三方逐字稿定位，仍待官方回放确认。反应数量不等于成功分子数。",
+      "question": "记录有效实验产出、失败重跑、人工介入、全成本及反馈对下一轮决策的改变。",
+      "references": [
+        [
+          "一手来源 1",
+          "https://lillyinnovationday2026.gcs-web.com/static-files/d630bf54-d0e7-48e2-9db1-5d6d0bb154eb"
+        ],
+        [
+          "一手来源 2",
+          "https://lillyinnovationday2026.gcs-web.com/media/presentations"
+        ]
+      ]
+    },
+    {
+      "number": 6,
+      "id": "insight-06",
+      "title": "药企基础设施",
+      "claim": "大药企可凭历史数据、实验与计算形成组合能力。",
+      "status": "两项企业披露已核实",
+      "facts": [
+        "Lilly估计TuneLab首批模型所用专有数据的历史获取成本超过10亿美元（2025-09-09）。",
+        "Roche于2026-03-16宣布本地与云合计超过3500枚Blackwell GPU，其中新增本地部署2176枚。"
+      ],
+      "limits": "历史数据成本不是TuneLab新增投资；GPU数量不是利用率、临床成功率或待成交订单。",
+      "question": "数据使用权、可追溯实验和可复现工作流，能否把计算能力转为有效研发结果？",
+      "references": [
+        [
+          "Lilly：TuneLab发布",
+          "https://investor.lilly.com/news-releases/news-release-details/lilly-launches-tunelab-platform-give-biotechnology-companies"
+        ],
+        [
+          "Roche：AI工厂公告",
+          "https://www.roche.com/media/releases/med-cor-2026-03-16"
+        ]
+      ]
+    },
+    {
+      "number": 7,
+      "id": "insight-07",
+      "title": "商业模式",
+      "claim": "直接参与药物研发与提供研发协同平台，可能形成不同的价值分配。",
+      "status": "公开方向与收购已核实；财务条款未知",
+      "facts": [
+        "Anthropic披露内部药物发现工作及Mithril收购；OpenAI于2026-10-20公告完成Orchestra Bio收购，强调研发协同。"
+      ],
+      "limits": "两者交易价格与资产权益细节未披露。业务方向不代表已实现成熟收入模式或临床成功，也不意味着二者永久互斥。",
+      "question": "收入来自订阅、研发服务、资产权益还是混合安排？谁承担失败、制造与临床成本？",
+      "references": [
+        [
+          "Anthropic：药研进展",
+          "https://www.anthropic.com/research/early-progress-drug-development"
+        ],
+        [
+          "OpenAI：Orchestra Bio收购",
+          "https://openai.com/index/openai-to-acquire-orchestra-bio/"
+        ]
+      ]
+    },
+    {
+      "number": 8,
+      "id": "insight-08",
+      "title": "组织变革",
+      "claim": "小型核心团队可以连接AI与外部专业实验网络。",
+      "status": "Mithril公司案例；临床前证据",
+      "facts": [
+        "Mithril为一名全职核心员工，另有兼职顾问和11家外部实验室；官方称不足18个月取得小鼠初步结果。"
+      ],
+      "limits": "不是一人承担全部研发，也不是人体临床验证；没有同等资源的受控生产率对照。",
+      "question": "外包管理、质量责任、实验重复与关键人才依赖，能否在项目增多后保持可控？",
+      "references": [
+        [
+          "一手来源 1",
+          "https://www.anthropic.com/research/early-progress-drug-development"
+        ]
+      ]
+    },
+    {
+      "number": 9,
+      "id": "insight-09",
+      "title": "稀缺资源",
+      "claim": "验证、临床转化和高质量数据可能具有更高战略价值。",
+      "status": "规模披露与未来目标需分开",
+      "facts": [
+        "Danaher自主实验室的最高8倍亲和试剂发现速度是设计目标，计划2027年初规模运行。",
+        "Flatiron于2026-10-01披露全球多癌种数据覆盖600万以上患者记录。"
+      ],
+      "limits": "8倍尚非实测，600万不是单一临床试验队列。规模不能证明独占权、数据完整性、因果识别能力或定价权。",
+      "question": "哪些数据与实验能力真正难以替代，客户愿为哪种质量和决策结果付费？",
+      "references": [
+        [
+          "Danaher：自主实验室目标",
+          "https://investors.danaher.com/2026-10-07-Danaher-Accelerates-Life-Sciences-Research-with-New-AI-powered-Autonomous-Lab"
+        ],
+        [
+          "Flatiron：Panoramic数据规模",
+          "https://resources.flatiron.com/press/flatiron-healths-breast-cancer-panoramic-dataset-surpasses-one-million-patients-enabling-real-world-research-at-unprecedented-scale"
+        ]
+      ]
+    },
+    {
+      "number": 10,
+      "id": "insight-10",
+      "title": "投资价值",
+      "claim": "经营改善与投资回报需要分别分析。",
+      "status": "估值恒等式示意；不是价格预测",
+      "facts": [
+        "对盈利企业，股价可写为每股盈利×市盈率。EPS变为2倍而倍数减半，乘积不变；该例不计分红。"
+      ],
+      "limits": "不适合直接估值亏损biotech。早期资产需看适应症、权益、阶段成功概率、现金消耗、融资稀释及商业化场景。",
+      "question": "用资产级rNPV与情景分析检查预期已经计价多少，以及哪些数据会改变估值。",
+      "references": [
+        [
+          "本站：药物资产与AI研发决策框架",
+          "https://tianjingsteve123.github.io/digital-biology/deals/framework/"
+        ]
+      ]
+    }
+  ]
+}

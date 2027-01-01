@@ -1,5 +1,5 @@
 {
-  "reviewed": "2027-01-01",
+  "reviewed": "2027-01-02",
   "episode": {
     "title": "2026年生命科学领域最有价值的十大发现（我评的！E.265",
     "show": "万物生长FM",
@@ -9,7 +9,7 @@
     "published_utc": "2026-12-28T23:00:00Z",
     "published_asia_shanghai": "2026-12-29T07:00:00+08:00",
     "duration_approx_minutes": 90,
-    "evidence_limit": "已读取节目公开简介与时间轴。未获取或收听音频，未读到逐字稿；章节标题中的生存获益、III期等表述属于节目主张。简介未列论文或试验号。"
+    "evidence_limit": "已再次尝试小宇宙、Apple、真实RSS及公开转写索引。仅取得简介与时间轴；RSS访问失败，未取得完整逐字稿或音频。下面核实的是独立文献与试验记录，不能视为已逐句核对节目。"
   },
   "topics": [
     [
@@ -74,8 +74,8 @@
     ],
     [
       "01:12:13",
-      "备选：女王分化相关成分",
-      "具体论文待核",
+      "备选：女王繁殖抑制",
+      "裸鼹鼠论文候选已匹配",
       "#alternatives"
     ],
     [
@@ -93,7 +93,8 @@
       "status": "官方计划已核实；猜想尚不等于已确立的发现",
       "paragraphs": [
         "Anthropic于12月17日发布的公告介绍了多智能体分析公开生物学数据、研究人员复核并建立候选发现目录的流程。最高1亿美元的承诺用于支持实验研究。这属于科研资助计划，不能证明每项猜想都成立，也不能据此认定发生了商业授权交易。",
-        "官方计划与节目明确点名的主题一致。开发者学习应重点拆解检索、序列分析与结构工具如何组成可审计的假设生成流程。在衡量吞吐量之外，还应衡量可重复性、新颖性核查和后续实验验证；加速计算机会需要通过实际工作负载分析来确认。"
+        "官方计划与节目明确点名的主题一致。开发者学习应重点拆解检索、序列分析与结构工具如何组成可审计的假设生成流程。在衡量吞吐量之外，还应衡量可重复性、新颖性核查和后续实验验证；加速计算机会需要通过实际工作负载分析来确认。",
+        "本次补充技术稿的筛选口径：约230万线索，经代理复核与人类筛选得到270项报告猜想；四项内部实验支持属于选择后的验证，不能用4/270估计实验成功率。"
       ],
       "references": [
         [
@@ -103,6 +104,10 @@
         [
           "候选目录：验证流程与资助说明",
           "https://conjectures.claude.com/about"
+        ],
+        [
+          "Claude Conjectures原始技术稿",
+          "https://assets.claude.com/2f8597c2309bb90e3d0ff585508583bc4a045f3b.pdf"
         ]
       ]
     },
@@ -175,6 +180,10 @@
         [
           "SpudCell：证据与局限说明",
           "https://biotic.org/faq/"
+        ],
+        [
+          "SpudCell原始预印本",
+          "https://doi.org/10.64898/2026.07.01.735724"
         ]
       ]
     },
@@ -196,24 +205,206 @@
     },
     {
       "id": "alternatives",
-      "title": "两项备选主题：保留待核问题与单细胞图谱线索",
+      "title": "两项备选：裸鼹鼠繁殖抑制与猪母胎图谱",
       "nav": "01:12:13 / 01:15:00 · 两项备选主题",
-      "status": "女王分化机制尚待核对；猪图谱已独立匹配",
+      "status": "两项均已找到高度匹配的原始研究；节目实际引文仍待完整文稿确认",
       "paragraphs": [
-        "第一个备选章节把一种与化妆品相关的成分与成为女王联系起来。公开简介没有提供物种、化合物或论文，这些细节仍待核对，不应自行补全。第二个章节与一项对猪母体和胎儿多组织进行单细胞测绘的Science研究高度匹配，涉及妊娠适应和胎儿生长受限。",
-        "可将两项都保留在学习资料中，并设置不同的证据标签。该图谱为跨组织整合、细胞注释和生物学验证提供具体资源。数据集贡献或机制发现本身并不构成商业交易，也不能证明人体治疗效果。"
+        "“化妆品成分与女王”已找到高度匹配的Nature论文：A queen odour mediates reproductive suppression in a eusocial mammal（2026-07-15在线发表）。研究对象为裸鼹鼠，肉豆蔻酸异丙酯（IPM）与女王对其他雌性的繁殖抑制有关。原章节没有指定昆虫，不能自行沿用昆虫假设。该动物机制不能外推为化妆品对人类的同等效应。",
+        "猪母胎章节匹配Science论文Family single-cell atlases reveal pig pregnancy and fetal growth restriction critical cell types（2026-03-26）。两项都是独立主题匹配，尚未通过逐字稿确认；不据此新增药物公司或人体试验。"
       ],
       "references": [
         [
-          "节目：公开主题目录",
-          "https://www.xiaoyuzhoufm.com/episode/6b2e0c2bb49fa4e70d419db9"
+          "Nature：裸鼹鼠女王化学信号",
+          "https://doi.org/10.1038/s41586-026-10772-5"
         ],
         [
-          "猪单细胞图谱：原始研究",
-          "https://pubmed.ncbi.nlm.nih.gov/41886583/"
+          "Science：猪母胎单细胞图谱",
+          "https://doi.org/10.1126/science.adu7265"
         ]
       ]
     }
   ],
-  "deals_url": "/digital-biology/deals/analysis/wanwu-e265/"
+  "deals_url": "/digital-biology/deals/analysis/wanwu-e265/",
+  "transcript_status": "unavailable",
+  "transcript_access_summary": "已再次尝试小宇宙、Apple、真实RSS及公开转写索引。仅取得简介与时间轴；RSS访问失败，未取得完整逐字稿或音频。下面核实的是独立文献与试验记录，不能视为已逐句核对节目。",
+  "evidence_map": [
+    {
+      "number": 1,
+      "title": "泛RAS与胰腺癌",
+      "papers": [
+        [
+          "Daraxonrasib or Chemotherapy in Previously Treated Metastatic Pancreatic Cancer",
+          "https://doi.org/10.1056/NEJMoa2605555"
+        ]
+      ],
+      "organization": "Revolution Medicines · daraxonrasib",
+      "trials": [
+        [
+          "RASolute 302 · NCT06625320",
+          "https://clinicaltrials.gov/study/NCT06625320"
+        ]
+      ],
+      "mapping_status": "独立主题匹配；节目实际引文未确认",
+      "limits": "已核实论文和试验身份；不能仅凭章节认定节目讨论的分析截止或亚组。"
+    },
+    {
+      "number": 2,
+      "title": "Claude Conjectures",
+      "papers": [
+        [
+          "Scaling agentic discovery reveals anomalous biological phenomena（预印本）",
+          "https://doi.org/10.64898/2026.12.17.774882"
+        ]
+      ],
+      "organization": "Anthropic",
+      "trials": [],
+      "mapping_status": "节目明确命名项目；技术稿独立核实",
+      "limits": "270项为精选猜想，四项内部实验支持不构成总体成功率；无对应人体试验。"
+    },
+    {
+      "number": 3,
+      "title": "灯塔水母逆向发育",
+      "papers": [
+        [
+          "Genome reprogramming drives life cycle reversal and organismal rejuvenation",
+          "https://doi.org/10.1016/j.cell.2026.10.048"
+        ]
+      ],
+      "organization": "学术基础研究；未建立药物公司对应",
+      "trials": [],
+      "mapping_status": "独立主题匹配；节目实际引文未确认",
+      "limits": "动物机制研究，无对应人体疗效或临床试验。"
+    },
+    {
+      "number": 4,
+      "title": "个体化mRNA癌症疫苗",
+      "papers": [
+        [
+          "Intismeran Autogene plus Pembrolizumab for Resected Stage IIB to IV Melanoma",
+          "https://doi.org/10.1056/NEJMoa2609762"
+        ]
+      ],
+      "organization": "Merck / Moderna · intismeran (V940)",
+      "trials": [
+        [
+          "INTerpath-001 · NCT05933577",
+          "https://clinicaltrials.gov/study/NCT05933577"
+        ]
+      ],
+      "mapping_status": "独立主题匹配；节目实际引文未确认",
+      "limits": "原始论文2026-11-11在线发表；2026-12-22公司公告FDA优先审评，目标日期2027-06-28，尚非批准。"
+    },
+    {
+      "number": 5,
+      "title": "熊蜂解决新问题",
+      "papers": [
+        [
+          "Spontaneous problem-solving in bumble bees",
+          "https://doi.org/10.1126/science.ady1618"
+        ]
+      ],
+      "organization": "学术行为研究；未建立药物公司对应",
+      "trials": [],
+      "mapping_status": "独立主题匹配；节目实际引文未确认",
+      "limits": "特定任务的行为证据；临床试验不适用。"
+    },
+    {
+      "number": 6,
+      "title": "AD血液标志物与衰老时钟",
+      "papers": [
+        [
+          "Biological age acceleration associates with Alzheimer's disease plasma biomarker levels",
+          "https://doi.org/10.1002/alz.71005"
+        ],
+        [
+          "Alzheimer’s Disease blood biomarkers measured through remote capillary sampling correlate with cognition in older adults",
+          "https://doi.org/10.1038/s41467-026-71448-2"
+        ],
+        [
+          "背景：Organ-specific proteomic aging clocks predict disease and longevity across diverse populations",
+          "https://doi.org/10.1038/s43587-025-01016-8"
+        ]
+      ],
+      "organization": "多个学术研究候选；具体产品/公司未知",
+      "trials": [],
+      "mapping_status": "存在多篇候选；原节目对应未解决",
+      "limits": "第三篇在线发表为2025年；不能当2026年新发表。观察性生物标志物研究不等于药物干预试验。"
+    },
+    {
+      "number": 7,
+      "title": "体内CAR-T、mRNA及编辑",
+      "papers": [
+        [
+          "背景：In vivo CAR T cell generation to treat cancer and autoimmune disease（2025）",
+          "https://doi.org/10.1126/science.ads8473"
+        ]
+      ],
+      "organization": "Capstan / AbbVie · CPTX2309 / ABBV-619",
+      "trials": [
+        [
+          "CPTX2309-01-01 · NCT06917742",
+          "https://clinicaltrials.gov/study/NCT06917742"
+        ]
+      ],
+      "mapping_status": "独立主题匹配；节目实际引文未确认",
+      "limits": "Science论文是2025年临床前背景；NCT为I期健康人/RA/SLE研究。不能确认代表该章节全部编辑案例。"
+    },
+    {
+      "number": 8,
+      "title": "SpudCell",
+      "papers": [
+        [
+          "A Chemically Defined Synthetic Cell Capable Of Growth And Replication（预印本）",
+          "https://doi.org/10.64898/2026.07.01.735724"
+        ]
+      ],
+      "organization": "University of Minnesota / Biotic",
+      "trials": [],
+      "mapping_status": "节目明确命名项目；预印本身份独立核实",
+      "limits": "仍依赖外部组分，不能写成完全自主生命；人体试验不适用。"
+    },
+    {
+      "number": 9,
+      "title": "NANOG与早期发育",
+      "papers": [
+        [
+          "Base editing reveals an essential role for NANOG in human embryogenesis",
+          "https://doi.org/10.1038/s41586-026-10792-1"
+        ]
+      ],
+      "organization": "学术发育研究；未建立药物公司对应",
+      "trials": [],
+      "mapping_status": "独立主题匹配；节目实际引文未确认",
+      "limits": "基础发育研究，不是治疗人体疾病的临床试验。"
+    },
+    {
+      "number": 10,
+      "title": "乙肝功能性治愈",
+      "papers": [
+        [
+          "Phase 3 Results of Bepirovirsen Treatment for Chronic Hepatitis B Virus Infection",
+          "https://doi.org/10.1056/NEJMoa2515131"
+        ]
+      ],
+      "organization": "GSK / Ionis · bepirovirsen",
+      "trials": [
+        [
+          "B-Well 1 · NCT05630807",
+          "https://clinicaltrials.gov/study/NCT05630807"
+        ],
+        [
+          "B-Well 2 · NCT05630820",
+          "https://clinicaltrials.gov/study/NCT05630820"
+        ]
+      ],
+      "mapping_status": "独立主题匹配；节目实际引文未确认",
+      "limits": "功能性治愈是规定随访窗口内的持续病毒控制；不可等同彻底清除所有病毒储库。"
+    }
+  ],
+  "pending": [
+    "完整逐字稿/音频仍未取得",
+    "AD章节具体论文、检测产品或公司未确认",
+    "体内编辑章节的全部项目范围未确认",
+    "独立候选匹配仍不能替代节目原话确认"
+  ]
 }

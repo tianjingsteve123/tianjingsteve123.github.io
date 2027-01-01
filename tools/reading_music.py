@@ -110,6 +110,10 @@ def destinations(site):
                 site / "digital-biology/ai-discovered-zh/index.html",
                 site / "digital-biology/biomni-swarm-zh/index.html",
                 site / "digital-biology/workspace/wanwu-e265/index.html",
+                site / "digital-biology/workspace/research-2027/index.html",
+                site / "digital-biology/workspace/ai-pharma-infrastructure-2027/index.html",
+                site / "digital-biology/deals/analysis/ai-pharma-infrastructure-2027/index.html",
+                site / "digital-biology/deals/analysis/jpm27/index.html",
                 site / "digital-biology/workspace/cofold/index.html",
                 site / "digital-biology/deals/analysis/wanwu-e265/index.html",
             ):

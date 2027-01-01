@@ -1,0 +1,258 @@
+{
+  "checkdate": "2027-01-02",
+  "timezone": "Asia/Shanghai",
+  "officialconference": {
+    "name": "45th Annual J.P. Morgan Healthcare Conference",
+    "date_start": "2027-01-11",
+    "date_end": "2027-01-14",
+    "conference_timezone": "America/Los_Angeles",
+    "location": "San Francisco, California",
+    "source": "https://www.jpmorgan.com/about-us/events-conferences/health-care-conference",
+    "source_type": "主办方官方页面",
+    "state_at_checkdate": "会前；截至2027-01-02尚未召开"
+  },
+  "verifiedannouncements": [],
+  "confirmed_pool_summary": "本次截至2027-01-02的一手检索未发现同时满足‘已公开签署/完成’和‘可直接归入JPM27’的重磅生物医药BD、并购或融资。可建立会前观察栏目，confirmed池保持为空。此结论是本次检索结果，不是对所有未索引公告的绝对不存在证明。",
+  "editorial_placement": {
+    "suggested_title": "JPM27：靶点、临床证据与BD交易",
+    "as_of_label": "会前观察 · 核验至2027-01-02 · 大会2027-01-11—14",
+    "confirmed_label": "已核实新交易",
+    "watch_label": "会前重点跟踪",
+    "historical_label": "历史可比与已授权权益",
+    "empty_confirmed_text": "截至1月2日，暂未核实可归入JPM27的重磅新交易。以下为重点跟踪方向与历史比较基准。",
+    "coverage_rule": "重磅候选同时看真实现金/收购规模、竞争格局变化与用户靶点相关度；未披露金额但有关键临床资产/平台权益的交易也可入选。不能仅按含最高或有里程碑的headline总额排名。",
+    "classification_rule": "只有一手公告明确签署、行权、完成或新融资，并提供与本届会议的时间/官方说明关系后进入confirmed池。announcement_date、effective_date、closing_date分别保存；已有交易在大会更新临床结果仅为catalyst。若是会前新签而公告无JPM联系，标‘2027会前新交易’，不杜撰JPM27归属。"
+  },
+  "focus_tracks": [
+    {
+      "id": "pd1-il2",
+      "track": "PD-1 × IL-2 / IBI363",
+      "priority_basis": "用户指定重点",
+      "target": [
+        "PD-1",
+        "IL-2 receptor engagement / IL-2α-bias"
+      ],
+      "pathway": "检查点解除抑制与IL-2受体介导T细胞扩增；需核对受体偏向、靶向局部激动和外周毒性，不把所有IL-2工程药视作等效。",
+      "indication": "优先看IO经治NSCLC及MSS CRC；按实际授权/试验人群、线别和组合拆分。",
+      "modality": "双特异性抗体-细胞因子融合蛋白",
+      "buyer_BD": "检验买方能否填补PD-(L)1耐药治疗空白、提供全球临床和组合开发；IBI363既有Takeda权益必须先扣除，不能称资产全球可自由授权。",
+      "catalyst": "全球随机试验启动/读出、耐药人群对照证据、剂量和免疫毒性、区域监管路径；日期以新公告确认。",
+      "baseline_source": "https://www.takeda.com/newsroom/newsreleases/2025/innovent/",
+      "jpm27_confirmed_deal": false
+    },
+    {
+      "id": "pd1-vegf",
+      "track": "PD-1 × VEGF / AK112（ivonescimab）",
+      "priority_basis": "用户指定重点",
+      "target": [
+        "PD-1",
+        "VEGF"
+      ],
+      "pathway": "免疫检查点与血管生成/肿瘤微环境的双重调节。",
+      "indication": "NSCLC为主，具体EGFR状态、PD-L1分层、治疗线别和化疗/ADC联用按试验逐项核对。",
+      "modality": "双特异性抗体",
+      "buyer_BD": "对照全球随机证据评估新资产能否提高差异化门槛；分清AK112既有区域权益与新权利，核对与买方ADC/IO组合的实际开发分工。",
+      "catalyst": "OS/PFS成熟度、全球注册、对照治疗及安全性；组合探索不能自动估为有效协同。",
+      "baseline_source": "https://news.abbvie.com/2026-01-12-AbbVie-and-RemeGen-Announce-Exclusive-Licensing-Agreement-to-Develop-A-Novel-Bispecific-Antibody-for-Advanced-Solid-Tumors",
+      "jpm27_confirmed_deal": false
+    },
+    {
+      "id": "adc",
+      "track": "ADC / 双靶点ADC",
+      "priority_basis": "用户指定重点",
+      "target": [
+        "仅填写交易披露的抗原；可参考CLDN18.2、EGFR×B7-H3等已披露历史资产"
+      ],
+      "pathway": "将抗原表达与内吞递送、连接子释放、payload杀伤机制分别记录；抗原不是完整作用通路。",
+      "indication": "按抗原表达门槛、病理类型、线别和伴随诊断界定患者，避免用全部癌种TAM。",
+      "modality": "抗体-药物偶联物；拆分抗体、linker、payload与DAR/偶联平台权益",
+      "buyer_BD": "分析其补充买方现有payload/靶点/组合矩阵，还是重复拥挤赛道；关注耐药、治疗窗、CMC和供应。",
+      "catalyst": "可比较的剂量扩展/随机数据、ILD及其他payload相关风险、批次一致性和可生产性。",
+      "jpm27_confirmed_deal": false
+    },
+    {
+      "id": "multispecific-vhh",
+      "track": "多特异性VHH / 纳米抗体",
+      "priority_basis": "用户指定重点",
+      "target": [
+        "待具体公告披露；VHH本身不是靶点"
+      ],
+      "pathway": "按真实组合及各臂作用归类，记录表位、几何结构、价态、协同/条件激活证据。",
+      "indication": "仅纳入与所披露靶点和临床方案相符的适应症，不因平台可设计就扩为泛肿瘤/泛免疫。",
+      "modality": "VHH多特异性、融合或偶联构型；记录是否Fc/半衰期延长",
+      "buyer_BD": "区分单资产许可、平台访问、共同发现、选择权与收购；看构型差异能否转化为组织暴露、给药便利和临床效益。",
+      "catalyst": "PK/组织暴露、免疫原性、可开发性及人体PoC。",
+      "jpm27_confirmed_deal": false
+    },
+    {
+      "id": "tl1a-tslp",
+      "track": "TL1A / TSLP（有相关交易时纳入）",
+      "priority_basis": "条件性相关，不硬加资产",
+      "target": [
+        "TL1A–DR3",
+        "TSLP–TSLPR/IL-7Rα，分别建条目"
+      ],
+      "pathway": "TL1A侧重炎症及纤维化生物学；TSLP侧重上皮报警素及下游免疫炎症。两者不能合并成相同通路。",
+      "indication": "TL1A主要核对IBD及纤维化相关人群；TSLP核对重症哮喘/COPD等具体研究人群。",
+      "modality": "单抗、双抗或其他已披露分子",
+      "buyer_BD": "检验持久缓解/纤维化、给药间隔、生物标志物分层与现有免疫产品组合；GB-0895为TSLP临床对照案例，不能替代新交易。",
+      "catalyst": "内镜/临床缓解或呼吸道急性加重等患者终点；半衰期或生物标志物下降不自动等于疗效优势。",
+      "jpm27_confirmed_deal": false
+    },
+    {
+      "id": "kras",
+      "track": "KRAS / RAS",
+      "priority_basis": "与本期十大发现及用户靶点BD逻辑相连",
+      "target": [
+        "按G12C/G12D/G12V等变体、RAS(ON)/RAS(OFF)、多选择性分别记录"
+      ],
+      "pathway": "RAS–RAF–MEK–ERK及反馈/旁路；不能把不同变体或状态抑制剂视为同一资产类别。",
+      "indication": "按分子入组条件拆分PDAC、NSCLC、CRC和线别。",
+      "modality": "依公告记录小分子、降解剂、疫苗或其他机制，避免混用",
+      "buyer_BD": "评估临床生存证据、耐药和组合可行性、已覆盖突变患者范围与买方肿瘤管线缺口。",
+      "catalyst": "随机OS/PFS、耐药谱、联合毒性与伴随诊断；融资/授权与临床进展分别归类。",
+      "jpm27_confirmed_deal": false
+    },
+    {
+      "id": "in-vivo-cart",
+      "track": "体内CAR-T",
+      "priority_basis": "与本期十大发现及平台BD直接相关",
+      "target": [
+        "治疗靶点如CD19/BCMA与递送细胞靶点分开填写"
+      ],
+      "pathway": "体内递送后效应细胞重编程与靶细胞清除；递送选择性、表达持续性和细胞命运是独立证据。",
+      "indication": "分别看B细胞驱动自身免疫病与血液肿瘤，不能由同一清除机制推导相同收益。",
+      "modality": "按实际技术区分靶向LNP/mRNA与病毒载体等；记录暂时/持续表达",
+      "buyer_BD": "拆分载体/递送平台、CAR构建体和具体资产权益；检验是否真正减少外周细胞制造负担并保留安全可控性。",
+      "catalyst": "人体递送选择性、持久临床缓解、再次给药、安全性及CMC规模化。",
+      "jpm27_confirmed_deal": false
+    },
+    {
+      "id": "glp1-peptide",
+      "track": "GLP-1 / 多受体激动多肽",
+      "priority_basis": "用户指定重点",
+      "target": [
+        "GLP-1R",
+        "实际披露时加入GIPR/GCGR或其他共同靶点"
+      ],
+      "pathway": "食欲、能量摄入与葡萄糖稳态；多受体贡献需实验或临床证据，整药比较不能分离各受体效应。",
+      "indication": "肥胖/T2D及公告明确的并发症适应症；罕见MC4R肥胖不自动归GLP-1。",
+      "modality": "多肽、融合蛋白、递送/长效化平台；口服非肽小分子单列",
+      "buyer_BD": "关注疗效、耐受、维持治疗、瘦体重、剂量和规模供应，判断买方是在补分子差异化、递送技术还是产能。",
+      "catalyst": "对照减重/维持结果、停药与胃肠道事件、真实制造成本及供给能力。",
+      "jpm27_confirmed_deal": false
+    },
+    {
+      "id": "ai-design",
+      "track": "AI分子设计 / 实验与研发协同",
+      "priority_basis": "用户数字生物学与开发者生态重点",
+      "target": [
+        "资产靶点或未披露；AI平台本身不是药物靶点"
+      ],
+      "pathway": "有具体药物时写生物通路；平台合作写设计→实验→临床决策任务及验证标准。",
+      "indication": "按合作范围记录；‘跨肿瘤/免疫/神经’不等于每个领域都有临床资产。",
+      "modality": "软件/模型、设计平台、实验闭环或具体药物；分别估经济价值",
+      "buyer_BD": "核对模型和数据使用权、资产/IP归属、可复用实验数据、专属/非专属、算力/实验成本承担，以及平台费、首付、里程碑、版税是否真实披露。",
+      "catalyst": "前瞻湿实验和临床可开发性；有效设计成功率及全流程成本、外部复现、具名资产阶段。GPU采用和部署不得凭合作品牌推断。",
+      "jpm27_confirmed_deal": false
+    }
+  ],
+  "per_deal_structure": {
+    "id": null,
+    "title": null,
+    "transaction_type": "license / option / option_exercise / collaboration / acquisition / financing",
+    "announcement_date": null,
+    "effective_date": null,
+    "closing_date": null,
+    "source_date": null,
+    "checked_at": null,
+    "jpm27_relation": "explicit_company_link / conference_week_announcement / preconference_context / historical_comparable",
+    "status": "announced_signed / pending_close / closed / planned / rumor",
+    "asset": null,
+    "seller": null,
+    "buyer": null,
+    "target": [],
+    "pathway": null,
+    "indication": {
+      "disease": null,
+      "line": null,
+      "biomarker": null,
+      "population": null
+    },
+    "modality": null,
+    "stage_at_signing": null,
+    "clinical_evidence": {
+      "trial_id": null,
+      "comparator": null,
+      "endpoint": null,
+      "followup": null,
+      "source": null
+    },
+    "buyer_BD": {
+      "disclosed_rationale": null,
+      "analyst_interpretation": null,
+      "portfolio_fit": null,
+      "build_buy_partner_comparison": null
+    },
+    "rights": {
+      "territories": null,
+      "asset_scope": null,
+      "indications": null,
+      "exclusive": null,
+      "manufacturing": null,
+      "co_development": null,
+      "cost_share": null,
+      "profit_share": null,
+      "data_model_IP_rights": null
+    },
+    "upfront": {
+      "currency": null,
+      "amount": null,
+      "license_cash": null,
+      "equity": null,
+      "paid_or_committed": null,
+      "disclosure_status": "undisclosed_until_sourced"
+    },
+    "contingent": {
+      "development": null,
+      "regulatory": null,
+      "commercial": null,
+      "option_exercise_fee": null,
+      "CVR": null,
+      "aggregate_ceiling": null,
+      "double_counting_note": null
+    },
+    "royalty": {
+      "rate": null,
+      "tiers": null,
+      "base": null,
+      "territory": null,
+      "disclosure_status": "undisclosed_until_sourced"
+    },
+    "financing_if_applicable": {
+      "round": null,
+      "gross_proceeds": null,
+      "net_proceeds": null,
+      "primary_vs_secondary": null,
+      "valuation": null,
+      "warrants": null,
+      "runway": null
+    },
+    "catalyst": {
+      "next_event": null,
+      "expected_date": null,
+      "timing_source": null,
+      "decision_variable_changed": null
+    },
+    "competition": null,
+    "material_risks": [],
+    "primary_sources": [],
+    "unknowns": [],
+    "field_rule": "未披露填null并说明，不填0；headline上限不等于现金首付/估值；交易事实、作者推断和未来催化分列。"
+  },
+  "coverage": {
+    "window": "2027-01-01 through 2027-02-28; conference week 2027-01-11 through 2027-01-14 (San Francisco local dates)",
+    "status": "targeted preconference check, not an exhaustive global census",
+    "review_date": "2027-01-02"
+  }
+}

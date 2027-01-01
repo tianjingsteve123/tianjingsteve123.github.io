@@ -139,9 +139,9 @@
       "name": "万物生长FM E.265",
       "channel": "Podcast",
       "url": "https://www.xiaoyuzhoufm.com/episode/6b2e0c2bb49fa4e70d419db9",
-      "checked": "2027-01-01",
+      "checked": "2027-01-02",
       "published": "2026-12-29",
-      "access": "public-show-notes-and-timeline; audio/transcript not reviewed",
+      "access": "Public show notes and timeline; repeated transcript/audio retrieval attempts unsuccessful.",
       "role": "Episode-specific discovery source; independently verify clinical and contractual evidence; retain original deal dates.",
       "analysis_url": "https://tianjingsteve123.github.io/digital-biology/deals/analysis/wanwu-e265/",
       "workspace_url": "https://tianjingsteve123.github.io/digital-biology/workspace/wanwu-e265/",
@@ -153,14 +153,40 @@
       ],
       "pending": [
         {
-          "topic": "Exact clinical asset mapping in episode",
-          "status": "public notes lack trial identifiers"
-        },
-        {
-          "topic": "AD papers and queen-related mechanism",
-          "status": "exact episode references unresolved"
+          "topic": "Episode-specific citations and AD/editing scope",
+          "status": "full transcript not obtained; independent matches remain candidates"
         }
-      ]
+      ],
+      "supplement": "Added original papers, clinical registry identifiers, INTerpath-001 priority review and a naked-mole-rat candidate for the queen chapter."
+    },
+    {
+      "id": "selaginella99-2027",
+      "name": "2027，当AI成为基础设施，药企靠什么竞争？",
+      "publisher": "Selaginella99",
+      "channel": "User-supplied article screenshots",
+      "published": "2027-01-01",
+      "checked": "2027-01-02",
+      "original_url": null,
+      "access": "Three infographic pages and article header/introduction; full article not obtained. Primary claims independently checked.",
+      "workspace_url": "https://tianjingsteve123.github.io/digital-biology/workspace/ai-pharma-infrastructure-2027/",
+      "analysis_url": "https://tianjingsteve123.github.io/digital-biology/deals/analysis/ai-pharma-infrastructure-2027/",
+      "role": "Strategy and evidence review; historical events retain original dates."
+    },
+    {
+      "id": "jpm27",
+      "name": "JPM27 major healthcare transaction watch",
+      "channel": "Conference and issuer primary disclosures",
+      "url": "https://www.jpmorgan.com/about-us/events-conferences/health-care-conference",
+      "checked": "2027-01-02",
+      "conference_dates": [
+        "2027-01-11",
+        "2027-01-14"
+      ],
+      "conference_timezone": "America/Los_Angeles",
+      "access": "Official schedule verified; targeted preconference search found no qualifying confirmed major deals.",
+      "analysis_url": "https://tianjingsteve123.github.io/digital-biology/deals/analysis/jpm27/",
+      "workspace_url": "https://tianjingsteve123.github.io/digital-biology/workspace/research-2027/",
+      "role": "Track all material verified licenses, M&A and financing found within documented coverage; connect target, pathway, indication, competition, buyer rationale, rights, cash versus contingent value and next trial catalyst; do not count old agreements as JPM27."
     }
   ]
 }

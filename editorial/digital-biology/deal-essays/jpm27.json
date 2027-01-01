@@ -1,0 +1,159 @@
+{
+  "date": "2027-01-02",
+  "category": "investment",
+  "original": true,
+  "source_title": "JPM27 healthcare transactions: target, pathway and business-development review",
+  "source_url": "https://www.jpmorgan.com/about-us/events-conferences/health-care-conference",
+  "title": "JPM27: targets, pathways and the logic behind major deals",
+  "topic": "January–February research collection · JPM27 transaction watch",
+  "summary": "Track major licenses, acquisitions and financings through clinical differentiation, buyer strategy, economic commitment and territorial rights.",
+  "lead": "For every major deal, ask what biology the buyer is acquiring, which patients could benefit, what gap it fills and what evidence can justify the price.",
+  "intro": "Preconference review as of 2 January 2027. The 45th J.P. Morgan Healthcare Conference is scheduled for 11–14 January in San Francisco. This targeted search has not yet verified a major new transaction attributable to JPM27; the confirmed pool is empty. This is a coverage statement, not proof that no unindexed announcement exists. Historical agreements and presentation invitations remain separate.",
+  "credit": "Independent transaction research within the 2027 January–February collection. Sources and original announcement dates remain attached to each future case.",
+  "decision": "Rank economic commitment and strategic significance separately. A large contingent ceiling is not cash paid. The strongest cases combine a defensible clinical difference, useful rights for the buyer and a specific next milestone that can confirm or challenge the rationale.",
+  "sections": [
+    {
+      "id": "confirmed",
+      "nav": "01 · Confirmed deals",
+      "title": "Confirmed major transactions",
+      "status": "No qualifying case verified as of 2 January 2027",
+      "paragraphs": [
+        "Newly signed licenses, option exercises, acquisitions and financings will enter this pool only after primary-source verification. Each case will distinguish the announcement, signing and closing dates and identify its relationship to the conference. A January announcement without a stated conference link can be labeled a preconference transaction.",
+        "Selection is not limited to a fixed top ten: include all material verified candidates found within the documented coverage. Cash commitment, control of differentiated assets, competitive impact and relevant platform rights can each justify inclusion. Prices and terms that are not disclosed remain unknown."
+      ],
+      "references": [
+        [
+          "J.P. Morgan · Official 2027 conference",
+          "https://www.jpmorgan.com/about-us/events-conferences/health-care-conference"
+        ]
+      ]
+    },
+    {
+      "id": "mechanism-map",
+      "nav": "02 · Target map",
+      "title": "Connect targets and pathways to patient populations",
+      "status": "Nine research directions; no presumption of a transaction",
+      "paragraphs": [
+        "Start with the clinical problem. Then test whether the mechanism, molecular format and evidence support the proposed difference from existing treatment. A dual-target label or promising structure alone cannot establish clinical synergy."
+      ],
+      "references": [
+        [
+          "Research collection · Evidence and industry framework",
+          "https://tianjingsteve123.github.io/digital-biology/workspace/research-2027/"
+        ]
+      ],
+      "table": {
+        "caption": "Priority mechanisms and diligence questions; these are watch directions, not announced JPM27 deals",
+        "head": [
+          "Target or modality",
+          "Biological question",
+          "BD question"
+        ],
+        "rows": [
+          [
+            "PD-1 × IL-2 / IBI363",
+            "Checkpoint relief plus receptor-biased immune stimulation",
+            "Separate resistant populations, dose, toxicity and existing rights"
+          ],
+          [
+            "PD-1 × VEGF / AK112",
+            "Checkpoint and vascular/tumor-microenvironment effects",
+            "Compare global randomized evidence, line of therapy and combination plans"
+          ],
+          [
+            "ADCs and dual-target ADCs",
+            "Antigen, internalization, linker and payload are separate variables",
+            "Assess biomarker population, therapeutic window, CMC and payload rights"
+          ],
+          [
+            "Multispecific VHHs",
+            "Evaluate each arm, geometry, exposure and half-life design",
+            "Distinguish an asset license from platform access or a discovery option"
+          ],
+          [
+            "TL1A and TSLP, when relevant",
+            "Distinct pathways and patient endpoints; avoid pooling the classes",
+            "Evaluate differentiation and dosing against the relevant standard of care"
+          ],
+          [
+            "KRAS / RAS",
+            "Mutation, activation state and resistance mechanisms matter",
+            "Check patient coverage, survival evidence and feasible combinations"
+          ],
+          [
+            "In vivo CAR-T",
+            "Separate the therapeutic target from delivery-cell targeting",
+            "Assess human durability, repeat dosing, safety and platform ownership"
+          ],
+          [
+            "GLP-1 and multi-receptor peptides",
+            "Compare complete products without inferring each receptor contribution",
+            "Evaluate efficacy, tolerability, maintenance and manufacturing supply"
+          ],
+          [
+            "AI design and experimental systems",
+            "Specify an asset target or a validated research task",
+            "Audit data/model/IP rights, validation, full costs and revenue structure"
+          ]
+        ],
+        "note": "For every actual asset, verify the pathway, indication, treatment line, biomarker population and trial ID from its own primary evidence. Do not substitute platform potential for clinical data."
+      }
+    },
+    {
+      "id": "buyer-and-terms",
+      "nav": "03 · Buyer and terms",
+      "title": "Explain why this buyer, this asset and this timing",
+      "status": "Public rationale and analytical inference are recorded separately",
+      "paragraphs": [
+        "Map the asset to the buyer’s pipeline gaps, existing drugs, combination opportunities, geographic channels and remaining patent life. Compare building internally, licensing, partnering and acquiring. Record the strongest competing explanation and the execution risk that would make the rationale fail.",
+        "Separate license cash, equity, development/regulatory/sales milestones, option fees, royalties and profit sharing. For acquisitions distinguish purchase price, debt, cash and contingent value rights. For financing distinguish new capital, secondary sales and valuation. Never add a disclosed total to its components.",
+        "The next catalyst must name the trial, population, endpoint and expected timing when disclosed. Explain how the result would change the biological thesis, addressable patient group, rights value or financing requirement."
+      ],
+      "references": [
+        [
+          "Deals · Asset and transaction analysis framework",
+          "https://tianjingsteve123.github.io/digital-biology/deals/framework/"
+        ]
+      ]
+    },
+    {
+      "id": "historical-comparables",
+      "nav": "04 · Historical comparisons",
+      "title": "Keep prior agreements as comparisons",
+      "status": "Original dates retained; excluded from JPM27 deal counts",
+      "paragraphs": [
+        "Use the existing 2026 JPM review and E.265 clinical/deal review for context. A 2025 or 2026 agreement discussed at JPM27 is still a historical agreement. New clinical data, a contractual milestone and a new grant of rights are different event types.",
+        "Similarly, a presentation invitation, planned meeting or financial adviser named J.P. Morgan does not establish a JPM27 deal. Announced and completed acquisitions remain distinct until closing is confirmed."
+      ],
+      "references": [
+        [
+          "Historical review · JPM 2026",
+          "https://tianjingsteve123.github.io/digital-biology/deals/analysis/2026-jpm/"
+        ],
+        [
+          "E.265 · Clinical evidence and rights",
+          "https://tianjingsteve123.github.io/digital-biology/deals/analysis/wanwu-e265/"
+        ]
+      ]
+    },
+    {
+      "id": "coverage",
+      "nav": "05 · Coverage and updates",
+      "title": "Follow the conference and subsequent disclosures through February",
+      "status": "Conference dates use San Francisco time; reviews use Shanghai time",
+      "paragraphs": [
+        "The collection covers January–February 2027, with particular attention to conference week, 11–14 January. Updates will preserve source dates, the last successful check and access gaps. A targeted check is not an exhaustive global census; no verified change does not justify inventing a transaction or refreshing its event date."
+      ],
+      "references": [
+        [
+          "JPM27 · Official conference dates",
+          "https://www.jpmorgan.com/about-us/events-conferences/health-care-conference"
+        ],
+        [
+          "January–February collection",
+          "https://tianjingsteve123.github.io/digital-biology/workspace/research-2027/"
+        ]
+      ]
+    }
+  ]
+}

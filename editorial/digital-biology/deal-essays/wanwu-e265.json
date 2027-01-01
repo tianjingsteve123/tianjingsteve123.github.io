@@ -9,7 +9,7 @@
   "topic": "Podcast evidence review · clinical development and business",
   "summary": "RAS, individualized cancer vaccines, in vivo CAR-T and hepatitis B: independently verified evidence, historical agreements and next milestones.",
   "lead": "The episode is a discovery source. Its clinical themes become useful deal intelligence when linked to a named asset, a defined patient population and the actual economic rights.",
-  "intro": "Reviewed on 1 January 2027. The public show notes and chapter times were checked; the audio and transcript were not reviewed. Published at 07:00 Shanghai time on 29 December 2026. Because the notes omit trial identifiers, the asset mappings below are independently researched candidates, not confirmed quotations from the speakers. Historic deals retain their original dates; this review adds no new transactions to the ledger.",
+  "intro": "Reviewed on 2 January 2027. Public show notes and chapter times are available; repeated attempts did not obtain the full transcript or audio. Asset mappings remain independently researched candidates, not confirmed speaker citations. This update adds original papers, trial identifiers and the 22 December vaccine review milestone. Historical agreements keep their original dates.",
   "decision": "Prioritize evidence that changes a decision: survival and resistance for RAS; regulatory progress, manufacturing time and mature outcomes for cancer vaccines; durable human responses and targeted delivery for in vivo CAR-T; and eligibility, safety and off-treatment durability for hepatitis B. Compute opportunities remain proposed workloads unless deployment or profiling is documented.",
   "credit": "Independent analysis prompted by Wanwu Shengzhang FM E.265. The complete topic map and basic-research notes are in the linked Workspace review.",
   "sections": [
@@ -35,6 +35,10 @@
         [
           "E.265 evidence · RASolute 302 primary trial",
           "https://doi.org/10.1056/NEJMoa2605555"
+        ],
+        [
+          "Registry · RASolute 302 / NCT06625320",
+          "https://clinicaltrials.gov/study/NCT06625320"
         ]
       ],
       "related": [
@@ -46,10 +50,10 @@
       "id": "mrna-vaccine",
       "nav": "29:05 · Cancer vaccine",
       "title": "Individualized cancer vaccines test the value of an existing alliance",
-      "status": "Merck / Moderna · INTerpath-001 · Phase 3 disclosure: 22 October 2026",
+      "status": "Merck / Moderna · Primary paper and FDA priority review · Target action: 28 June 2027",
       "paragraphs": [
-        "Merck and Moderna reported phase 3 INTerpath-001 results for intismeran autogene, also called V940 or mRNA-4157, on 22 October 2026. Among 1,137 randomized patients with completely resected stage IIB–IV melanoma, adding this individualized neoantigen therapy to pembrolizumab improved recurrence-free survival versus pembrolizumab alone: hazard ratio 0.58. Two-year recurrence-free survival was 82.2% versus 70.0%. The distant-metastasis-free survival hazard ratio was 0.62, after median follow-up of 24.6 months.",
-        "Overall survival was not mature at this disclosure. Recurrence endpoints should not be rewritten as a proven survival advantage, broad cancer prevention or benefit across unrelated tumor types. Patient selection, personalized manufacturing time and reproducible antigen selection remain material constraints.",
+        "The INTerpath-001 primary paper was published online on 11 November 2026. It randomized 1,137 patients with resected stage IIB–IV melanoma: 757 to intismeran plus pembrolizumab and 380 to placebo plus pembrolizumab. At median follow-up of 24.6 months, two-year recurrence-free survival was 82.2% versus 70.0%. The paper reports time-varying effects: recurrence-free survival hazard ratios were 0.99 before six months and 0.42 thereafter. Grade 3 or higher adverse events occurred in 23.6% versus 20.3%.",
+        "On 22 December 2026, the companies announced FDA acceptance and priority review, with a target action date of 28 June 2027. Acceptance is not approval. Overall survival remains a separate question, and personalized manufacturing time and reproducible antigen selection remain material constraints.",
         "The commercial anchor is the existing collaboration: on 12 October 2022, Merck announced exercise of its option for $250 million, with worldwide costs and profits shared equally. Record 2026 as clinical progress within that alliance. Follow regulatory decisions, manufacturing capacity and validated tumor-sequencing-to-antigen workflows rather than count the old payment as a new deal."
       ],
       "references": [
@@ -60,6 +64,18 @@
         [
           "Merck · Option and economics, 12 October 2022",
           "https://www.merck.com/news/merck-and-moderna-announce-exercise-of-option-by-merck-for-joint-development-and-commercialization-of-investigational-personalized-cancer-vaccine/"
+        ],
+        [
+          "Primary paper · INTerpath-001, 11 November 2026",
+          "https://doi.org/10.1056/NEJMoa2609762"
+        ],
+        [
+          "Registry · INTerpath-001 / NCT05933577",
+          "https://clinicaltrials.gov/study/NCT05933577"
+        ],
+        [
+          "Merck · FDA priority review, 22 December 2026",
+          "https://www.merck.com/news/merck-and-moderna-receive-u-s-fda-priority-review-for-intismeran-autogene-plus-keytruda-pembrolizumab-as-adjuvant-therapy-for-completely-resected-stage-iib-iv-melanoma/"
         ]
       ]
     },
@@ -71,7 +87,8 @@
       "paragraphs": [
         "AbbVie completed its acquisition of Capstan on 19 August 2025, following the announcement on 30 June. Its 2025 annual filing confirms $2.1 billion in cash consideration, or $1.9 billion net of acquired cash. This is a completed historical transaction, not a 2026 deal created by the podcast discussion.",
         "The independently verified asset is CPTX2309, now ABBV-619. A targeted lipid nanoparticle delivers mRNA encoding an anti-CD19 CAR to T cells in vivo. AbbVie lists phase 1 development in rheumatoid arthritis and systemic lupus erythematosus. An acquisition price does not establish durable clinical remission, comparative efficacy or regulatory approval.",
-        "Track cellular targeting, B-cell depletion and recovery, repeat dosing, safety and treatment-free remission. RNA-driven CAR expression and permanent genome editing are distinct mechanisms. Computational opportunities include delivery optimization and single-cell response analysis, but the platform thesis needs human evidence linking those measurements to outcomes."
+        "Track cellular targeting, B-cell depletion and recovery, repeat dosing, safety and treatment-free remission. RNA-driven CAR expression and permanent genome editing are distinct mechanisms. Computational opportunities include delivery optimization and single-cell response analysis, but the platform thesis needs human evidence linking those measurements to outcomes.",
+        "The related Science platform study was published in June 2025 and reports preclinical evidence. NCT06917742 is the separate phase 1 human study, including healthy participants and RA/SLE cohorts; it is not proof of established clinical efficacy or the complete set of editing programs discussed in the episode."
       ],
       "references": [
         [
@@ -85,6 +102,14 @@
         [
           "AbbVie · Current clinical pipeline",
           "https://www.abbvie.com/science/pipeline.html"
+        ],
+        [
+          "Sponsor trial · CPTX2309-01-01 / NCT06917742",
+          "https://www.abbvieclinicaltrials.com/study/CPTX2309-01-01"
+        ],
+        [
+          "Background paper · in vivo CAR-T, 19 June 2025",
+          "https://doi.org/10.1126/science.ads8473"
         ]
       ]
     },
@@ -110,6 +135,18 @@
         [
           "Ionis · Q3 2026 filing and amended economics",
           "https://www.sec.gov/Archives/edgar/data/874015/000087401526000271/form10q.htm"
+        ],
+        [
+          "Primary paper · B-Well 1 and B-Well 2",
+          "https://doi.org/10.1056/NEJMoa2515131"
+        ],
+        [
+          "Registry · B-Well 1 / NCT05630807",
+          "https://clinicaltrials.gov/study/NCT05630807"
+        ],
+        [
+          "Registry · B-Well 2 / NCT05630820",
+          "https://clinicaltrials.gov/study/NCT05630820"
         ]
       ]
     }
