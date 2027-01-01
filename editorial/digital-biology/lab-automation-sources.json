@@ -1,6 +1,6 @@
 {
-  "checked_on": "2026-12-31",
-  "cutoff": "2026-12-31T10:11:54Z",
+  "checked_on": "2027-01-01",
+  "cutoff": "2027-01-01T10:30:28Z",
   "review_window": "From the previous cutoff through the current check, with a 48-hour lookback. Source dates are separate from access dates.",
   "source_catalog": [
     {
@@ -12,10 +12,10 @@
         "https://www.lila.ai/news",
         "https://www.lila.ai/news/rss.xml"
       ],
-      "access": "Dec 31: official news index and RSS read, HTTP 200. The previously reviewed Dec 18 materials reports were not reclassified as new results.",
+      "access": "Jan 1: RSS readable, news index failed at TLS. Recent feed entries still point to the previously reviewed December 18 materials work; no new physical biology result established.",
       "use": "Track dated experimental architecture/results and disclosed failure boundaries; distinguish physical campaigns, simulated benchmarks and future targets.",
-      "follow_up_on": "2026-12-31",
-      "follow_up": "RSS read on Dec 31. Its Dec 23 entry and Dec 24 feed timestamp still point to the Dec 18 materials report, not a new physical campaign."
+      "follow_up_on": "2027-01-01",
+      "follow_up": "Jan 1: RSS readable, news index failed at TLS. Recent feed entries still point to the previously reviewed December 18 materials work; no new physical biology result established."
     },
     {
       "id": "opentrons-code-docs",
@@ -33,10 +33,10 @@
         "https://github.com/Opentrons/opentrons/commit/b2149983c8a42d5d55f8aa6c1212f9a633232195",
         "https://github.com/Opentrons/opentrons/commit/f7ebb615b7b3c4a8c61e08fc45ba83fe00fde6cc"
       ],
-      "access": "Dec 31: public GitHub releases, commit and issue records and the Python API documentation read. Marketing-homepage access was not retested.",
+      "access": "Jan 1: Python API documentation readable. Current GitHub heads, releases and issues could not be refreshed (EOF/403). Keep the previously verified code/tag dates; no current software or hardware update ruled out.",
       "use": "Prefer release tags, exact patches, API-version requirements and hardware restrictions over marketing release summaries.",
-      "follow_up_on": "2026-12-31",
-      "follow_up": "Stable v10.2.0, edge e17f591 and draft f7ebb61 remain separate and unchanged in this check. No new independent instrument or recovery log verified."
+      "follow_up_on": "2027-01-01",
+      "follow_up": "Jan 1: Python API documentation readable. Current GitHub heads, releases and issues could not be refreshed (EOF/403). Keep the previously verified code/tag dates; no current software or hardware update ruled out."
     },
     {
       "id": "eli-lilly-official",
@@ -50,10 +50,10 @@
         "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/commit/f53daaafc9e6292a15a1c521f46f9bf76dc082ca",
         "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/pull/72"
       ],
-      "access": "Dec 31: Lilly news index and NVIDIA newsroom search were readable. Lilly investor news returned HTTP 403. No new deployment report established.",
+      "access": "Jan 1: Lilly news failed at TLS; investor news returned 403 and NVIDIA search yielded only a shell. No new technical deployment could be verified.",
       "use": "Require a named assay, software/hardware implementation and measured workflow outcome before labeling pharma lab deployment validated.",
-      "follow_up_on": "2026-12-31",
-      "follow_up": "News page readable; investor page HTTP 403. BioNeMo Toolkit reached 1798daf through a standalone CodonFM skill update, not a demonstrated Lilly deployment."
+      "follow_up_on": "2027-01-01",
+      "follow_up": "Jan 1: Lilly news failed at TLS; investor news returned 403 and NVIDIA search yielded only a shell. No new technical deployment could be verified."
     },
     {
       "id": "sila-official",
@@ -65,10 +65,10 @@
         "https://gitlab.com/SiLA2",
         "https://sila2.gitlab.io/sila_python/"
       ],
-      "access": "Dec 31: official news index, SiLA2 GitLab group and legacy Python documentation read. Alternative SDK implementations were not audited.",
+      "access": "Jan 1: official news, GitLab group and legacy Python 0.14.0 documentation read. No new measured driver-interoperability record established; alternative implementations not audited.",
       "use": "Monitor standards, implementation maintenance, observable command semantics and instrument-driver interoperability.",
-      "follow_up_on": "2026-12-31",
-      "follow_up": "Official pages still distinguish SiLA 2 v1.1 from the legacy Python package 0.14.0. No new measured interoperability result verified."
+      "follow_up_on": "2027-01-01",
+      "follow_up": "Jan 1: official news, GitLab group and legacy Python 0.14.0 documentation read. No new measured driver-interoperability record established; alternative implementations not audited."
     },
     {
       "id": "megarobo-official",
@@ -80,10 +80,10 @@
         "https://www.megarobo.com/scilia",
         "https://www.megalaxylab.com/#platform"
       ],
-      "access": "Dec 31: Megalaxy homepage and API description readable. Scilia request failed with an HTTP/2 protocol error. No production experiment log retrieved.",
+      "access": "Jan 1: Megalaxy homepage and API description readable. API examples explicitly remain demonstrations. Scilia retrieval failed; no production assay log or valid-throughput dataset verified.",
       "use": "Separate platform/interface demonstrations and pricing claims from actual raw assay results and sustained autonomous production.",
-      "follow_up_on": "2026-12-31",
-      "follow_up": "Megalaxy API examples remain demonstrations, not production logs. Scilia failed at the HTTP/2 transport layer. No dated valid-throughput or recovery dataset verified."
+      "follow_up_on": "2027-01-01",
+      "follow_up": "Jan 1: Megalaxy homepage and API description readable. API examples explicitly remain demonstrations. Scilia retrieval failed; no production assay log or valid-throughput dataset verified."
     },
     {
       "id": "automata-official",
@@ -95,10 +95,10 @@
         "https://www.automata.tech/company-news/automata-and-cellvoyant-announce-strategic-partnership-to-deliver-ai-powered-closed-loop-cell-culture-workflows",
         "https://www.automata.tech/case-studies/reducing-human-interaction-in-a-genomics-testing-system/"
       ],
-      "access": "Dec 31: resource index, CellVoyant announcement and UK genomics case read. These sources do not supply a new complete valid-throughput measurement.",
+      "access": "Jan 1: resources index and UK genomics case readable. CellVoyant article failed at TLS after retry. No new complete valid-throughput, recovery or labor measurement verified.",
       "use": "Next-cycle priority: obtain dated CellVoyant/Crick/Royal Marsden deployment methods, actual operator interactions, assay acceptance, queue time and end-to-end throughput. Homepage multipliers alone are insufficient.",
-      "follow_up_on": "2026-12-31",
-      "follow_up": "Resources, CellVoyant announcement and UK genomics case read. No new dated result with complete valid-throughput, retries and human-work denominators was verified."
+      "follow_up_on": "2027-01-01",
+      "follow_up": "Jan 1: resources index and UK genomics case readable. CellVoyant article failed at TLS after retry. No new complete valid-throughput, recovery or labor measurement verified."
     },
     {
       "id": "tecan-official",
@@ -111,10 +111,10 @@
         "https://lifesciences.tecan.com/fluent-laboratory-automation-workstation",
         "https://www.tecan.com/customer-news/tecan-advances-secure-agentic-control-of-lab-automation-with-nvidia-openshell-2413"
       ],
-      "access": "Dec 31: archive, blog, Fluent page and Dec 1 OpenShell article accessible. The retrieved blog/article text was bounded; no exhaustive archive review or new complete production measurement is claimed.",
+      "access": "Jan 1: archive, blog, Fluent page and December 1 OpenShell article accessible with bounded text extraction. The old architecture announcement was not relabeled as January news. No new production dataset verified.",
       "use": "Watch named hardware/software integration releases and application validation; commercial purchase or distribution announcements go to Deals.",
-      "follow_up_on": "2026-12-31",
-      "follow_up": "Archive and blog are now accessible. The Dec 1 OpenShell article remains an earlier architecture announcement, not a Dec 31 measurement. No new full-workflow QC, labor or retry data verified."
+      "follow_up_on": "2027-01-01",
+      "follow_up": "Jan 1: archive, blog, Fluent page and December 1 OpenShell article accessible with bounded text extraction. The old architecture announcement was not relabeled as January news. No new production dataset verified."
     },
     {
       "id": "aria-ai-scientists",
@@ -124,10 +124,10 @@
       "updates_urls": [
         "https://aria.org.uk/ai-in-science/exploring-ai-in-science"
       ],
-      "access": "Dec 31: official program page returned HTTP 200 but only a minimal text shell. No independent experimental result verified from that response.",
+      "access": "Jan 1: official page returned only a minimal text shell. No new independent workcell result could be established.",
       "use": "Follow program-linked scientific methods, publications and independent demonstrations. Seek academic raw data and reproducible workflows, beyond vendor reports.",
-      "follow_up_on": "2026-12-31",
-      "follow_up": "The official page returned a text shell. No new independently measured workcell result could be established from it."
+      "follow_up_on": "2027-01-01",
+      "follow_up": "Jan 1: official page returned only a minimal text shell. No new independent workcell result could be established."
     },
     {
       "id": "madsci-public-project",
@@ -140,10 +140,10 @@
         "https://github.com/AD-SDL/MADSci/issues/414",
         "https://github.com/AD-SDL/MADSci/issues/416"
       ],
-      "access": "Dec 31: MADSci and WEI public Git histories, MADSci open issues and PR bodies read. No instrument execution performed.",
+      "access": "Jan 1: older open PRs 392/394 appeared in the issue feed; WEI history remains c31b6a1. MADSci main/release requests failed. No physical campaign, deployment or new recovery measurement verified.",
       "use": "Track orchestration changes and distinguish simulated task completion from validated physical observations, including recovery and provenance.",
-      "follow_up_on": "2026-12-31",
-      "follow_up": "Main remains 6543fea; WEI c31b6a1. PRs 392 and 394 were originally opened Nov 18 and updated Dec 30. Retry-After and stronger test assertions are open proposals, not a new physical deployment."
+      "follow_up_on": "2027-01-01",
+      "follow_up": "Jan 1: older open PRs 392/394 appeared in the issue feed; WEI history remains c31b6a1. MADSci main/release requests failed. No physical campaign, deployment or new recovery measurement verified."
     },
     {
       "id": "pylabrobot-public-project",
@@ -161,10 +161,10 @@
         "https://github.com/PyLabRobot/pylabrobot/pull/1726",
         "https://github.com/PyLabRobot/pylabrobot/issues/1787"
       ],
-      "access": "Dec 31: public Git history, issues 1826/1829, PR 1830 and its source/test diff read via GitHub API. The new recovery proposal was not run on hardware.",
+      "access": "Jan 1: recovery PR 1830 reread, still open at 3d2cb50. Main/release requests failed. The test-backend fixture is not a hardware recovery test.",
       "use": "Separate contributor device checks from test doubles and production sample tracking.",
-      "follow_up_on": "2026-12-31",
-      "follow_up": "Main remains d176232. Dec 30 PR 1830 (3d2cb50) repairs JSON channel-key restoration with a test-backend file round trip. Issues 1829 and 1826 report possible partial reads from code review. No corresponding instrument recovery test, valid-throughput rate or full cost verified."
+      "follow_up_on": "2027-01-01",
+      "follow_up": "Jan 1: recovery PR 1830 reread, still open at 3d2cb50. Main/release requests failed. The test-backend fixture is not a hardware recovery test."
     }
   ],
   "daily_priorities": [
@@ -177,5 +177,5 @@
     "Commercial financing, acquisitions, distribution and partnership economics go to Deals unless the announcement discloses a separable material technical implementation; crosslink rather than duplicate transaction counts."
   ],
   "scope": "Global technical discovery catalog for the daily Lab automation track. Source access is a dated snapshot; new checks must record current access and publication dates. Financing and transaction terms belong in Deals.",
-  "previous_cutoff": "2026-12-30T10:17:45Z"
+  "previous_cutoff": "2026-12-31T10:11:54Z"
 }

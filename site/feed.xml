@@ -7,6 +7,49 @@
     <language>en</language>
     <atom:link href="https://tianjingsteve123.github.io/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Digital Biology · Technology Daily · January 1, 2027</title>
+      <link>https://tianjingsteve123.github.io/digital-biology/daily/2027-01-01/</link>
+      <category>Technology</category>
+      <description>Multi-seed accuracy checks for folding optimizations</description>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 +0800</pubDate>
+      <guid isPermaLink="true">https://tianjingsteve123.github.io/digital-biology/daily/2027-01-01/</guid>
+    </item>
+    <item>
+      <title>Mamba 状态不再越过 CPU 缓存命中边界</title>
+      <link>https://tianjingsteve123.github.io/computer-science/#daily/2027-01-01</link>
+      <category>Inference Daily</category>
+      <description>vLLM 修复混合 Mamba 模型从 CPU 恢复缓存时可能静默答错的问题。AA 闭源组新增第 4 名 Grok 5，OpenEvals 将 AutomationBench 纳入综合指数。</description>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 +0800</pubDate>
+      <guid isPermaLink="true">https://tianjingsteve123.github.io/computer-science/#daily/2027-01-01</guid>
+      <atom:link rel="related" href="https://tianjingsteve123.github.io/computer-science/#daily/2027-01-01/pr-79134" title="vLLM · Mamba 状态不再越过 CPU 缓存命中边界" />
+      <atom:link rel="related" href="https://tianjingsteve123.github.io/computer-science/#daily/2027-01-01/pr-63104" title="SGLang · 双卡扩散推理修复单卡初始化失败引发的挂起" />
+      <atom:link rel="related" href="https://tianjingsteve123.github.io/computer-science/#daily/2027-01-01/strata-0248" title="Strata · v0.2.48 新增自动双卡并行和连续文本批处理" />
+      <atom:link rel="related" href="https://tianjingsteve123.github.io/computer-science/#daily/2027-01-01/aa-lmarena-tracker" title="Hugging Face · AA 与 LMArena Benchmark 追踪" />
+      <atom:link rel="related" href="https://tianjingsteve123.github.io/computer-science/#daily/2027-01-01/closed-model-leaderboard" title="Hugging Face · AA 综合能力 · 闭源模型" />
+      <atom:link rel="related" href="https://tianjingsteve123.github.io/computer-science/#daily/2027-01-01/closed-arena" title="Hugging Face · Arena 文本偏好 · 闭源模型" />
+      <atom:link rel="related" href="https://tianjingsteve123.github.io/computer-science/#daily/2027-01-01/model-leaderboard" title="Hugging Face · AA 综合能力 · 开放权重模型" />
+      <atom:link rel="related" href="https://tianjingsteve123.github.io/computer-science/#daily/2027-01-01/open-arena" title="Hugging Face · Arena 文本偏好 · 开放权重模型" />
+      <atom:link rel="related" href="https://tianjingsteve123.github.io/computer-science/#daily/2027-01-01/openevals-v03" title="Hugging Face · OpenEvals v0.3 将 AutomationBench 纳入综合指数" />
+      <atom:link rel="related" href="https://tianjingsteve123.github.io/computer-science/#daily/2027-01-01/pr-50659" title="Hugging Face · Transformers Serve 修正频率惩罚语义" />
+      <atom:link rel="related" href="https://tianjingsteve123.github.io/computer-science/#daily/2027-01-01/pr-6098" title="InferenceX · 并行基准作业隔离编译缓存" />
+      <atom:link rel="related" href="https://tianjingsteve123.github.io/computer-science/#daily/2027-01-01/pr-6072" title="InferenceX · MiniMax-M3.1-Flash 将在 M4 开放权重后退役" />
+    </item>
+    <item>
+      <title>How five seconds of training video became 29.3 seconds</title>
+      <link>https://tianjingsteve123.github.io/computer-science/#robotics/2027-01-01</link>
+      <category>Robotics Daily</category>
+      <description>A five-second video kept all 150 frames after a merge, yet it played for 29.3 seconds. In a separate simulator test, a six-step intervention left seven commands in the recording. Both errors are easy to miss when preparing demonstrations.</description>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 +0800</pubDate>
+      <guid isPermaLink="true">https://tianjingsteve123.github.io/computer-science/#robotics/2027-01-01</guid>
+      <atom:link rel="related" href="https://tianjingsteve123.github.io/computer-science/#robotics/2027-01-01/video-time-base" title="Fine-tuning · How five seconds of training video became 29.3 seconds" />
+      <atom:link rel="related" href="https://tianjingsteve123.github.io/computer-science/#robotics/2027-01-01/act-red-cube" title="Fine-tuning · Twice as many ACT demonstrations add 54% more frames" />
+      <atom:link rel="related" href="https://tianjingsteve123.github.io/computer-science/#robotics/2027-01-01/home-dagger" title="Fine-tuning · Why round 30 beat round 37 in SO-101 imitation learning" />
+      <atom:link rel="related" href="https://tianjingsteve123.github.io/computer-science/#robotics/2027-01-01/pi05-ppo-timing" title="Robot RL · NVIDIA MPS cut an hour from 55 iterations of π0.5 PPO training" />
+      <atom:link rel="related" href="https://tianjingsteve123.github.io/computer-science/#robotics/2027-01-01/intervention-release" title="Robot RL · The first step after a handoff can repeat the last human command" />
+      <atom:link rel="related" href="https://tianjingsteve123.github.io/computer-science/#robotics/2027-01-01/libero-camera-pool" title="Robot RL · LIBERO can share one camera worker while physics runs in parallel" />
+      <atom:link rel="related" href="https://tianjingsteve123.github.io/computer-science/#robotics/2027-01-01/chemlab-action-score" title="Lab automation · What the 97.8% on ChemLab’s robot board measures" />
+    </item>
+    <item>
       <title>Baimai’s profit thresholds and the cost of Inovio’s share sale</title>
       <link>https://tianjingsteve123.github.io/digital-biology/deals/2026-12-31/</link>
       <category>Deals</category>
@@ -682,28 +725,6 @@
       <description>Comparing Promera-2 and BindCraft2 across targets and designs</description>
       <pubDate>Fri, 18 Dec 2026 00:00:00 +0800</pubDate>
       <guid isPermaLink="true">https://tianjingsteve123.github.io/digital-biology/daily/2026-12-18/</guid>
-    </item>
-    <item>
-      <title>Faster first tokens, slower streaming</title>
-      <link>https://tianjingsteve123.github.io/computer-science/#daily/2026-12-18</link>
-      <category>Inference Daily</category>
-      <description>In a vLLM test on DGX Spark, the first token arrived sooner but the rest came more slowly. SGLang raised the threshold for rerouting cached prompts. A Strata contributor tested prefetching at 256K.</description>
-      <pubDate>Fri, 18 Dec 2026 00:00:00 +0800</pubDate>
-      <guid isPermaLink="true">https://tianjingsteve123.github.io/computer-science/#daily/2026-12-18</guid>
-      <atom:link rel="related" href="https://tianjingsteve123.github.io/computer-science/#daily/2026-12-18/pinned-kv" title="vLLM · Faster first tokens, slower streaming" />
-      <atom:link rel="related" href="https://tianjingsteve123.github.io/computer-science/#daily/2026-12-18/draft-length" title="vLLM · How many tokens did the drafter propose?" />
-      <atom:link rel="related" href="https://tianjingsteve123.github.io/computer-science/#daily/2026-12-18/balanced-routing" title="SGLang · When should a request leave its cached prefix?" />
-      <atom:link rel="related" href="https://tianjingsteve123.github.io/computer-science/#daily/2026-12-18/target-only" title="SGLang · Which rounds count toward acceptance?" />
-      <atom:link rel="related" href="https://tianjingsteve123.github.io/computer-science/#daily/2026-12-18/attention-prefetch" title="Strata · Prefetching trims attention time at 256K" />
-      <atom:link rel="related" href="https://tianjingsteve123.github.io/computer-science/#daily/2026-12-18/prefill-length" title="Strata · A gain at 4K turns into a loss at 16K" />
-    </item>
-    <item>
-      <title>Digital Biology · Technology Daily · December 17, 2026</title>
-      <link>https://tianjingsteve123.github.io/digital-biology/daily/2026-12-17/</link>
-      <category>Technology</category>
-      <description>Evaluating AbLab’s antibody property predictions</description>
-      <pubDate>Thu, 17 Dec 2026 00:00:00 +0800</pubDate>
-      <guid isPermaLink="true">https://tianjingsteve123.github.io/digital-biology/daily/2026-12-17/</guid>
     </item>
     <item>
       <title>What medical technology can reveal</title>

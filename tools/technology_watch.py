@@ -1,5 +1,5 @@
 """Render a source-linked technology watchlist with native, readable disclosures."""
-from datetime import date
+from datetime import date, datetime
 from html import escape
 import math
 import re
@@ -63,6 +63,14 @@ def validate(catalog):
                 if not isinstance(checked, str) or date.fromisoformat(checked) > reviewed:
                     raise ValueError("Object check date must not follow the catalog review")
             _validate_references(item.get("references"))
+            if "review" in item:
+                review = item["review"]
+                if not isinstance(review, dict):
+                    raise ValueError("Source review must be an object")
+                attempted = datetime.fromisoformat(_text(review, "attempted_at").replace("Z", "+00:00"))
+                if attempted.tzinfo is None or attempted.date() > reviewed:
+                    raise ValueError("Source review needs a dated, timezone-aware check")
+                _text(review, "access")
 
 
 def _date_label(value):
@@ -81,6 +89,9 @@ def _item(item, track):
     checked = _date_label(item["checked_on"]) if item.get("checked_on") else "Not yet verified"
     search = " ".join([track["name"], *(item[k] for k in ITEM_FIELDS)])
     sources = _sources(item["references"]) if item["references"] else '<p class="tw-source-pending">No source linked yet.</p>'
+    review = item.get("review")
+    access = (f'<div><dt>Latest source check</dt><dd>{escape(review["access"])}</dd></div>'
+              if review else "")
     return f'''<details class="tw-object" id="{item_id}" data-tw-object data-tw-track="{track['id']}" data-tw-status="{escape(item['status'], quote=True)}" data-tw-search="{escape(search, quote=True)}">
 <summary><span class="tw-object-identity"><span class="tw-object-type">{escape(item['type'])}</span>
 <span class="tw-object-name">{escape(item['name'])}</span><span class="tw-object-focus">{escape(item['focus'])}</span></span>
@@ -89,7 +100,7 @@ def _item(item, track):
 <span class="tw-disclosure" aria-hidden="true"></span></summary>
 <div class="tw-object-body"><dl class="tw-facts">
 <div><dt>Evidence</dt><dd>{escape(item['evidence'])}</dd></div>
-<div><dt>Checked on</dt><dd>{checked}</dd></div></dl>
+<div><dt>Checked on</dt><dd>{checked}</dd></div>{access}</dl>
 <div class="tw-reading"><section><h4>What changed</h4><p>{escape(item['change'])}</p></section>
 <section><h4>What’s worth checking</h4><p>{escape(item['reproduction_value'])}</p></section></div>
 <div class="tw-source-row"><div><h4>Sources</h4>{sources}</div>
@@ -171,14 +182,14 @@ def render_metrics(metrics):
                 raise ValueError("Evidence values must be finite and fall within their chart's scale")
             ordinal = f'<span class="tw-stage-number" aria-hidden="true">{index:02d}</span>' if kind == "funnel" else ""
             rows.append(f'''<tr><th scope="row">{ordinal}{escape(point['label'])}</th>
-<td><span class="tw-metric-reading"><span class="tw-metric-track" aria-hidden="true"><span style="width:{value / maximum * 100:.4f}%"></span></span><strong>{value:g}</strong></span></td></tr>''')
+<td><span class="tw-metric-reading"><span class="tw-metric-track" aria-hidden="true"><span style="width:{value / maximum * 100:.4f}%"></span></span><strong>{value}</strong></span></td></tr>''')
         source_date = _date_label(metric["source_date"]) if metric.get("source_date") else "Not recorded"
         checked = _date_label(metric["checked_on"]) if metric.get("checked_on") else "Not yet verified"
         key, unit = metric["id"], escape(metric["unit"])
         label = "Stage" if kind == "funnel" else "Measurement"
         figures.append(f'''<figure class="tw-metric tw-metric-{kind}" id="tw-metric-{key}" aria-labelledby="tw-metric-title-{key}">
 <figcaption><p class="tw-kicker">{'Screening stages' if kind == 'funnel' else 'Reported measurements'}</p><h3 id="tw-metric-title-{key}">{escape(metric['title'])}</h3></figcaption>
-<p class="tw-metric-axis">Scale: 0–{maximum:g} {unit}</p>
+<p class="tw-metric-axis">Scale: 0–{maximum} {unit}</p>
 <table class="tw-metric-table"><caption class="tw-visually-hidden">{escape(metric['title'])}; values in {unit}</caption><thead><tr><th scope="col">{label}</th><th scope="col">{unit}</th></tr></thead><tbody>{''.join(rows)}</tbody></table>
 <dl class="tw-metric-context"><div><dt>Conditions &amp; denominators</dt><dd>{escape(metric['conditions'])}</dd></div>
 <div><dt>Evidence level</dt><dd>{escape(metric['evidence'])}</dd></div></dl>

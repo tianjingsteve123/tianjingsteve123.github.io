@@ -88,6 +88,41 @@ class TechnologyWatchTests(unittest.TestCase):
         self.issue = next(issue for issue in reversed(self.issues) if issue.get("technical_metrics"))
         self.metrics = deepcopy(self.issue["technical_metrics"])
 
+    def test_source_access_is_visible_without_upgrading_the_release(self):
+        item = self.catalog["tracks"][0]["items"][0]
+        version, checked = item["version"], item["checked_on"]
+        item["review"] = {
+            "attempted_at": self.catalog["updated"] + "T10:00:00Z",
+            "access": "Release request failed <HTTP 403>; prior version retained.",
+        }
+        html = technology_watch.render(self.catalog)
+        detail = Document(html).root.by_id("tw-object-" + item["id"])
+        self.assertIn(item["review"]["access"], detail.text)
+        self.assertIn(version, detail.text)
+        self.assertIn("&lt;HTTP 403&gt;", html)
+        self.assertEqual(item["checked_on"], checked)
+
+    def test_metric_text_retains_source_precision_above_six_digits(self):
+        metric = deepcopy(self.metrics[0])
+        metric["max_value"] = 36000
+        metric["series"] = [{"label": "Reported", "value": 32945.43}]
+        root = Document(technology_watch.render_metrics([metric])).root
+        self.assertEqual(root.find_all("strong")[0].text, "32945.43")
+
+    def test_source_access_needs_a_valid_timestamp_and_nonempty_note(self):
+        item = self.catalog["tracks"][0]["items"][0]
+        for review in (
+            None,
+            {"attempted_at": "2027-01-01T10:00:00", "access": "Failed"},
+            {"attempted_at": "2099-01-01T10:00:00Z", "access": "Failed"},
+            {"attempted_at": "not-a-date", "access": "Failed"},
+            {"attempted_at": self.catalog["updated"] + "T10:00:00Z", "access": ""},
+        ):
+            with self.subTest(review=review):
+                item["review"] = review
+                with self.assertRaises(ValueError):
+                    technology_watch.validate(self.catalog)
+
     def test_counts_and_no_script_disclosures_follow_the_actual_catalog(self):
         root = Document(technology_watch.render(self.catalog)).root
         tracks = self.catalog["tracks"]

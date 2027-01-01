@@ -1,11 +1,110 @@
 {
   "week": "2026-12-28",
   "coverage_from": "2026-12-27",
-  "through": "2026-12-31",
+  "through": "2027-01-01",
   "dek": "OpenDDE’s pass rate rose on the A800. On the interfaces both versions finished, the mean score barely moved. A separate H200 timing study shows how much the choice of inputs matters.",
-  "technology_dek": "BioNeMo changes folding samplers and RFProteina pair storage. OpenMM contributors report precision-dependent AMOEBA speedups and a separate tilted-box correctness issue. Other reports examine OFold geometry, scoring contracts and laboratory-state recovery.",
+  "technology_dek": "January 1 adds multi-seed folding accuracy checks, Ada triangle-kernel measurements and a Biomni coordinate-fix proposal. Earlier reports retain their source dates. GPU measurements below are contributor reports, not our GPU reruns.",
   "items": {
     "aidd": [
+      {
+        "source_id": "colabfold-live-plane-ada",
+        "publisher": "ColabFold-CUDA contributors",
+        "date": "2027-01-01",
+        "checked_on": "2027-01-01",
+        "evidence_type": "Merged faster-branch PR 2142 · f2904a8; contributor measurements on earlier B68",
+        "title": "Triangle-product skipping in ColabFold-CUDA",
+        "summary": "PR 2142 enables LF_TRI_LIVE_PROD_SM89 on the faster branch. The optimization skips triangle-product planes whose outputs are zero and is restricted to Ada compute capability 8.9. In the contributor's 1,000-token Mol-1 case, warm fold time falls from 34,192.40 to 32,945.43 ms, a calculated 3.65% reduction. Most of the saving is in the trunk, from 30,827.85 to 29,659.17 ms; diffusion changes from 2,285.75 to 2,288.80 ms. Reported peak memory stays at 16,134 MiB. This is a compute-time saving, not evidence of less peak memory or higher measured memory bandwidth. The RTX 4090 was set to 480 W, with 10 recycles, five samples, 200 steps and --fp8 --approx=2. The author reports 114 identical output files across six parity cases and a clean memcheck. All GPU evidence used B68 866ac7391 and cpp ac7fec7ef. The later B69 baseline was statically audited and built, not rerun on a GPU. Merge f2904a8 therefore does not itself establish measured performance at the merged revision. These warm timings exclude a complete cold-start and preprocessing workflow; no H200/B300 result or raw HBM/NCCL trace was verified.",
+        "references": [
+          {
+            "label": "Timing, parity and untested revisions · PR 2142",
+            "url": "https://github.com/sokrypton/colabfold-cuda/pull/2142"
+          },
+          {
+            "label": "Merged faster-branch revision · f2904a8",
+            "url": "https://github.com/sokrypton/colabfold-cuda/commit/f2904a81ddb707a67747b692ef0185d825a3cf47"
+          },
+          {
+            "label": "Triangle dispatch at the merge",
+            "url": "https://github.com/sokrypton/colabfold-cuda/blob/f2904a81ddb707a67747b692ef0185d825a3cf47/af3/src/tricontract.cuh#L884-L945"
+          }
+        ]
+      },
+      {
+        "source_id": "colabfold-live-plane-second-card",
+        "publisher": "ColabFold-CUDA contributors",
+        "date": "2027-01-01",
+        "checked_on": "2027-01-01",
+        "evidence_type": "Open documentation PR 2204 · bdea748 · second-card contributor measurements",
+        "title": "Protenix-2 timing and negative controls on Ada",
+        "summary": "A separate 450 W RTX 4090 report tests the same live-plane switch on B69 3d55a56f8 with cpp ac7fec7ef. Warm mirrored ABBA runs use fresh processes, seed 50, 10 recycles, five samples and 200 steps. Protenix-2 fold time falls by 1.593% at 1,033 tokens and 1.564% at 1,838 tokens. Chai-1 changes by -0.010%, smaller than its baseline drift; OpenBind-0 changes by +0.043%, also smaller than drift. Those near-zero controls matter because an optimization need not affect every model. Protenix-2 memory sampled every 0.5 seconds peaks at 18,778 MiB in both arms at 1,033 tokens. That is a sampled in-flight peak, not an exact allocator maximum. The source's table and prose disagree about whether a roughly 40% fraction denotes live or dead transition units, so we do not use that fraction to explain the timing. The second card did not run Mol-1, OpenDDE or memcheck. Keep its different targets and power limit separate from PR 2142, and verify actual kernel launches before drawing a model-wide scaling curve.",
+        "references": [
+          {
+            "label": "Second-card measurements · bdea748",
+            "url": "https://github.com/sokrypton/colabfold-cuda/blob/bdea74875a62d082cb667818be238150a9f7cf9c/dev/af3.md"
+          },
+          {
+            "label": "Open report · PR 2204",
+            "url": "https://github.com/sokrypton/colabfold-cuda/pull/2204"
+          }
+        ]
+      },
+      {
+        "source_id": "colabfold-kernel-reachability",
+        "publisher": "ColabFold-CUDA contributors",
+        "date": "2027-01-01",
+        "checked_on": "2027-01-01",
+        "evidence_type": "Open documentation PR 2150 · 6209093 · contributor launch-profile report",
+        "title": "Matching folding models to the kernels they launch",
+        "summary": "A separate wide-pair optimization illustrates a common benchmarking error: the chosen model never enters the optimized path. PR 2150 reports OpenBind-0 at pair width 128 launching gp12::gridInP16K, while Chai-1 and Protenix-2 use a width-256 gridIn16RegFused80K path. The isWideC predicate admits widths 320, 384 and 448 at level 1, adding 256 and 512 at level 2. Thus a flat timing for OpenBind-0 cannot test this wide-pair option, and the width-256 models cannot test its level-1 path. Mol-1's reported widths 320 and 448 do reach gridInFullE8F32K. This is a different switch from live-plane skipping. Boltz-2 remains explicitly untested because it needs its own featurized input. The report names launched kernels, but we did not retrieve raw Nsight traces or reproduce the profile. A useful follow-up would publish launch counts alongside a matched accuracy and timing test, rather than infer reachability from a build flag alone.",
+        "references": [
+          {
+            "label": "Pair widths and launched kernels · PR 2150",
+            "url": "https://github.com/sokrypton/colabfold-cuda/pull/2150"
+          }
+        ]
+      },
+      {
+        "source_id": "biomni-restriction-coordinates",
+        "publisher": "Biomni contributors",
+        "date": "2027-01-01",
+        "checked_on": "2027-01-01",
+        "evidence_type": "Open PR 404 · source/test diff inspected; not executed",
+        "title": "Restriction-cut coordinates in Biomni",
+        "summary": "Biomni PR 404 proposes converting Biopython's one-based restriction-cut positions to the zero-based coordinates used by Python slicing. Its EcoRI test expects a cut at index 4 in an 11-base toy sequence; slicing at the unconverted position would move one base into the wrong fragment. The patch also clarifies that a cleavage position is not the start of the recognition sequence. Added offline fixtures cover linear and circular molecules, a site across the circular origin, multiple cuts and single-enzyme string input. We inspected the diff but did not execute the Biomni tests: Biopython is not installed in this review environment. PR metadata lists the proposal as open; the later head-SHA request failed, so no immutable head is assigned here. Correct coordinate semantics are necessary for an agent's tool output to be usable, but these fixtures do not establish a successful cloning experiment or autonomous laboratory performance.",
+        "references": [
+          {
+            "label": "Coordinate conversion and offline fixtures · PR 404",
+            "url": "https://github.com/snap-stanford/Biomni/pull/404"
+          },
+          {
+            "label": "Source and tests inspected on January 1",
+            "url": "https://github.com/snap-stanford/Biomni/pull/404/files"
+          }
+        ]
+      },
+      {
+        "source_id": "openmm-amoeba-precision",
+        "publisher": "OpenMM contributors",
+        "date": "2026-12-31",
+        "checked_on": "2026-12-31",
+        "evidence_type": "Open PR 5703 · contributor GPU measurements",
+        "title": "OpenMM AMOEBA GPU kernel performance",
+        "summary": "An open OpenMM patch removes redundant divisions and rotates atom data through CUDA warp registers in the AMOEBA induced-dipole kernel. On an A100-SXM4-40GB, the contributor reports PME throughput rising from 7.464 to 11.396 ns/day in double precision, a 1.53× gain. Mixed precision moves from 23.730 to 24.108 ns/day, or 1.02×. The same kernel edit has very different effects on these two workloads. Revision 153eaba was compared with 08dbd565f070 in three interleaved A/B repeats of 20 seconds, using CUDA 12.4.1. The contributor reports passing CUDA tests and small step-zero energy and force differences. OpenCL and HIP were inspected, not run. No raw profiler trace or run-to-run variance is supplied in the report; the exact benchmark command and system size also need recording. These short throughput tests do not establish long-trajectory stability or sampling convergence.",
+        "references": [
+          {
+            "label": "Open PR 5703 · conditions, timings and parity",
+            "url": "https://github.com/openmm/openmm/pull/5703",
+            "date": "2026-12-31",
+            "checked_on": "2026-12-31"
+          },
+          {
+            "label": "Kernel diff · 153eaba",
+            "url": "https://github.com/openmm/openmm/blob/153eaba072680187ed2ec8adb77793f6933ad0db/plugins/amoeba/platforms/common/src/kernels/multipoleInducedField.cc",
+            "date": "2026-12-31",
+            "checked_on": "2026-12-31"
+          }
+        ]
+      },
       {
         "source_id": "opendde-openbench-accuracy",
         "publisher": "Aureka Research",
@@ -944,34 +1043,23 @@
   },
   "highlights": {
     "aidd": {
-      "title": "OpenMM AMOEBA GPU kernel performance",
-      "summary": "An open OpenMM patch removes redundant divisions and rotates atom data through CUDA warp registers in the AMOEBA induced-dipole kernel. On an A100-SXM4-40GB, the contributor reports PME throughput rising from 7.464 to 11.396 ns/day in double precision, a 1.53× gain. Mixed precision moves from 23.730 to 24.108 ns/day, or 1.02×. The same kernel edit has very different effects on these two workloads.",
-      "takeaway": "Revision 153eaba was compared with 08dbd565f070 in three interleaved A/B repeats of 20 seconds, using CUDA 12.4.1. The contributor reports passing CUDA tests and small step-zero energy and force differences. OpenCL and HIP were inspected, not run. No raw profiler trace or run-to-run variance is supplied in the report; the exact benchmark command and system size also need recording. These short throughput tests do not establish long-trajectory stability or sampling convergence.",
+      "title": "Multi-seed accuracy checks for folding optimizations",
+      "summary": "The same OpenBind-0 optimization looked worse at one random seed and better at another. A January 1 ColabFold-CUDA report now follows five seeds on a fixed subset of FoldBench. Mean DockQ changed by -0.0017, with a reported 95% interval of -0.0193 to +0.0175, clearing the author's -0.02 noninferiority margin. But the share of acceptable interfaces fell by 0.91 percentage points, with an interval of -2.41 to 0.00. That lower bound misses its separate -2-point margin. The Seer option therefore remains off by default.",
+      "takeaway": "Both arms used B66 32f55d8e4, OpenBind-0, --fp8 --approx=2 --spatt and a 128-SM RTX 4090. The screen covers 21 inputs in the 900–4,096-token gate, with 44 scored interface pairs per seed. These are correlated observations on the same targets, not hundreds of independent proteins. The current e71afed document corrects its earlier ranking explanation and extends the PR body's three-seed account. Its confidence intervals are contributor results; we have not recomputed them from the complete raw runs. Reproduce the paired target/seed joins and both accuracy gates before considering a default change.",
       "references": [
         {
-          "label": "Open PR 5703 · conditions, timings and parity",
-          "url": "https://github.com/openmm/openmm/pull/5703",
-          "date": "2026-12-31",
-          "checked_on": "2026-12-31"
+          "label": "Five-seed analysis and ranking corrections · e71afed",
+          "url": "https://github.com/sokrypton/colabfold-cuda/blob/e71afedbd9f78c732675320ad475f416b24c790b/dev/af3.md",
+          "date": "2027-01-01",
+          "checked_on": "2027-01-01"
         },
         {
-          "label": "Kernel diff · 153eaba",
-          "url": "https://github.com/openmm/openmm/blob/153eaba072680187ed2ec8adb77793f6933ad0db/plugins/amoeba/platforms/common/src/kernels/multipoleInducedField.cc",
-          "date": "2026-12-31",
-          "checked_on": "2026-12-31"
+          "label": "Open documentation proposal · PR 2129",
+          "url": "https://github.com/sokrypton/colabfold-cuda/pull/2129",
+          "date": "2027-01-01",
+          "checked_on": "2027-01-01"
         }
-      ],
-      "homepage_ratios": {
-        "rows": {
-          "openmm-amoeba-pme-double": "PME double",
-          "openmm-amoeba-pme-mixed": "PME mixed"
-        },
-        "series": [
-          "Baseline",
-          "Proposed patch"
-        ],
-        "caption": "A100 40 GB · author report · open PR"
-      }
+      ]
     }
   },
   "prior_background": [
@@ -996,7 +1084,7 @@
       ]
     }
   ],
-  "checked_on": "2026-12-31",
+  "checked_on": "2027-01-01",
   "technical_metrics": [
     {
       "id": "opendde-memory-failures",
@@ -1515,7 +1603,95 @@
       "url": "https://arxiv.org/html/2612.46659v1",
       "source_date": "2026-12-29",
       "checked_on": "2026-12-31"
+    },
+    {
+      "id": "seer-8wt6-seed-50",
+      "title": "OpenBind-0, 8wt6: top-ranked DockQ at seed 50",
+      "unit": "DockQ",
+      "kind": "bars",
+      "series": [
+        {
+          "label": "Baseline",
+          "value": 0.8194
+        },
+        {
+          "label": "Seer",
+          "value": 0.3473
+        }
+      ],
+      "max_value": 1,
+      "conditions": "One target, 8wt6-assembly1, 1,838 tokens. Both arms B66 32f55d8e4, OpenBind-0, RTX 4090 with 128 SMs, --fp8 --approx=2 --spatt. Seed 50; top-ranked prediction from five samples, not oracle selection. Paired panels use the same 0–1 axis.",
+      "evidence": "Reported scores from the corrected e71afed documentation. The direction reverses between seeds 50 and 51. This example is not the five-seed aggregate, a statistically independent model comparison or wet-lab evidence. Ranking and metric joins require the raw results; confidence intervals were not recalculated here.",
+      "url": "https://github.com/sokrypton/colabfold-cuda/blob/e71afedbd9f78c732675320ad475f416b24c790b/dev/af3.md",
+      "source_date": "2027-01-01",
+      "checked_on": "2027-01-01"
+    },
+    {
+      "id": "seer-8wt6-seed-51",
+      "title": "OpenBind-0, 8wt6: top-ranked DockQ at seed 51",
+      "unit": "DockQ",
+      "kind": "bars",
+      "series": [
+        {
+          "label": "Baseline",
+          "value": 0.4258
+        },
+        {
+          "label": "Seer",
+          "value": 0.801
+        }
+      ],
+      "max_value": 1,
+      "conditions": "One target, 8wt6-assembly1, 1,838 tokens. Both arms B66 32f55d8e4, OpenBind-0, RTX 4090 with 128 SMs, --fp8 --approx=2 --spatt. Seed 51; top-ranked prediction from five samples, not oracle selection. Paired panels use the same 0–1 axis.",
+      "evidence": "Reported scores from the corrected e71afed documentation. The direction reverses between seeds 50 and 51. This example is not the five-seed aggregate, a statistically independent model comparison or wet-lab evidence. Ranking and metric joins require the raw results; confidence intervals were not recalculated here.",
+      "url": "https://github.com/sokrypton/colabfold-cuda/blob/e71afedbd9f78c732675320ad475f416b24c790b/dev/af3.md",
+      "source_date": "2027-01-01",
+      "checked_on": "2027-01-01"
+    },
+    {
+      "id": "mol1-ada-live-total",
+      "title": "Mol-1: warm fold time with live-plane skipping",
+      "unit": "ms",
+      "kind": "bars",
+      "series": [
+        {
+          "label": "Switch off",
+          "value": 34192.4
+        },
+        {
+          "label": "Switch on",
+          "value": 32945.43
+        }
+      ],
+      "max_value": 36000,
+      "conditions": "1,000-token Mol-1 input; RTX 4090, 480 W; B68 866ac7391, cpp ac7fec7ef. Warm unprofiled ABBABAAB; one warm and one measured batch per slot; 10 recycles, five samples, 200 steps; --fp8 --approx=2.",
+      "evidence": "Contributor report in PR 2142. The calculated reduction is (34,192.40 - 32,945.43) / 34,192.40 = 3.65%. The later B69 baseline had static/build checks only. This is warm fold time, not cold-start preprocessing, a GPU trace or a result for another architecture.",
+      "url": "https://github.com/sokrypton/colabfold-cuda/pull/2142",
+      "source_date": "2027-01-01",
+      "checked_on": "2027-01-01"
+    },
+    {
+      "id": "mol1-ada-live-trunk",
+      "title": "Mol-1: trunk time with live-plane skipping",
+      "unit": "ms",
+      "kind": "bars",
+      "series": [
+        {
+          "label": "Switch off",
+          "value": 30827.85
+        },
+        {
+          "label": "Switch on",
+          "value": 29659.17
+        }
+      ],
+      "max_value": 36000,
+      "conditions": "Same 1,000-token input, B68 code, RTX 4090 at 480 W and sampling budget as the warm-fold panel. The trunk excludes diffusion and other recorded work. Shared 0–36,000 ms axis.",
+      "evidence": "Contributor report. The trunk accounts for 1,168.68 ms of the reported 1,246.97 ms total saving. Diffusion is 2,285.75 versus 2,288.80 ms. Peak memory is 16,134 MiB in both arms. Time savings do not establish measured HBM bandwidth or NCCL overlap.",
+      "url": "https://github.com/sokrypton/colabfold-cuda/pull/2142",
+      "source_date": "2027-01-01",
+      "checked_on": "2027-01-01"
     }
   ],
-  "checked_at": "2026-12-31T10:11:54Z"
+  "checked_at": "2027-01-01T10:30:28Z"
 }
