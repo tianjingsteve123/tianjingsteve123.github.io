@@ -1,0 +1,306 @@
+{
+  "date": "2027-01-02",
+  "start": "2026-12-31 11:01",
+  "cutoff": "2027-01-02 18:49",
+  "lead": "A Ray worker read 24 rows twice. A Megatron run lost two optimizer updates to a weight. Both jobs loaded their checkpoints. The discrepancies showed up when the researchers checked row IDs and compared weights across the restart.",
+  "communities": [
+    {
+      "project": "Ray",
+      "articles": [
+        {
+          "id": "ray-69694",
+          "sourceDate": "2027-01-02",
+          "status": "Open issue · Ray Train",
+          "title": "Why a shuffled dataset replayed 24 rows after a restart",
+          "body": "One Ray Train worker read 24 of 48 rows from four Parquet files, saved a checkpoint and deliberately triggered a failure. With generated row IDs and the default object-store shuffle for random_shuffle() in Ray 2.61.0, the worker read all 48 rows on restart. The checkpoint listed the right IDs, but the combined read and shuffle operation lost the list of rows to skip.",
+          "implication": "In the case covered on December 31, the ID files were missing or out of date. Here, switching to disk shuffle or using an ID column from the source data let the worker read just the remaining 24 rows. The test counted row IDs. It did not train a model.",
+          "chart": {
+            "label": "Ray 2.61.0 · Duplicate rows after restart with generated IDs",
+            "unit": "rows",
+            "rows": [
+              [
+                "Object store",
+                24
+              ],
+              [
+                "Disk shuffle",
+                0
+              ]
+            ]
+          },
+          "refs": [
+            [
+              "Ray #69694 · Reproduction and controls",
+              "https://github.com/ray-project/ray/issues/69694"
+            ],
+            [
+              "How Ray marks rows to skip",
+              "https://github.com/ray-project/ray/blob/57eb4449db0fd947ffd304817e4e063bcf7adeb3/python/ray/data/_internal/planner/checkpoint/plan_generated_id_ops.py#L63-L124"
+            ],
+            [
+              "Read and shuffle fusion",
+              "https://github.com/ray-project/ray/blob/57eb4449db0fd947ffd304817e4e063bcf7adeb3/python/ray/data/_internal/logical/rules/operator_fusion.py#L785-L839"
+            ],
+            [
+              "Earlier checkpoint issue",
+              "https://github.com/ray-project/ray/issues/69543"
+            ]
+          ]
+        },
+        {
+          "id": "ray-69679",
+          "sourceDate": "2027-01-02",
+          "status": "Open draft · Multi-agent PPO",
+          "title": "How a missing dimension stalled two PPO learners",
+          "body": "In a turn-based game, an agent can act and still be waiting for its next observation when RLlib splits an episode between two learners. Appending that agent’s pending output flattened the array. One learner received 20 scalars where it expected 20 pairs of action scores and raised an error. Its partner kept waiting in all-reduce.",
+          "implication": "The draft appends the output along the time axis, keeping each pair together. In the contributor’s CPU tests, TicTacToe stalled on all eight seeds on Ray’s master branch. With the patch, all eight runs finished 40 iterations. The test checked whether training could continue. It did not measure how well the agents played.",
+          "refs": [
+            [
+              "Ray #69679 · CPU runs and limitations",
+              "https://github.com/ray-project/ray/pull/69679"
+            ],
+            [
+              "Preserve the time axis",
+              "https://github.com/ray-project/ray/blob/e9473fd8eeb5743ef89c8bc081ef5175fb86c74b/python/ray/rllib/env/utils/infinite_lookback_buffer.py#L440-L451"
+            ],
+            [
+              "Turn-based episode regression",
+              "https://github.com/ray-project/ray/blob/e9473fd8eeb5743ef89c8bc081ef5175fb86c74b/python/ray/rllib/env/tests/test_multi_agent_episode.py#L3420-L3445"
+            ],
+            [
+              "Pending-value regression",
+              "https://github.com/ray-project/ray/blob/e9473fd8eeb5743ef89c8bc081ef5175fb86c74b/python/ray/rllib/env/tests/test_infinite_lookback_buffer.py#L506-L520"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "PyTorch",
+      "articles": [
+        {
+          "id": "pytorch-212412",
+          "sourceDate": "2027-01-02",
+          "status": "Open issue · FSDP2",
+          "title": "How a baseline evaluation can block the first FSDP2 training step",
+          "body": "Two CPU workers ran their first forward pass under torch.inference_mode() in PyTorch 2.16.0. FSDP2 kept the full parameter it created during evaluation as an inference tensor. With resharding enabled, the next all-gather could not write to it. With resharding off, autograd could not save it for backward.",
+          "implication": "Running the baseline under torch.no_grad() allowed training to proceed in both cases. A test that starts with training would miss the problem. The report covers Gloo on macOS. There is no GPU confirmation yet.",
+          "refs": [
+            [
+              "PyTorch #212412 · Two-worker example",
+              "https://github.com/pytorch/pytorch/issues/212412"
+            ],
+            [
+              "Parameter creation and reuse",
+              "https://github.com/pytorch/pytorch/blob/2d1f4c11f869cbc6e25fd47cdb22af9aea6b750a/torch/distributed/fsdp/_fully_shard/_fsdp_param.py#L940-L1012"
+            ],
+            [
+              "All-gather copy",
+              "https://github.com/pytorch/pytorch/blob/2d1f4c11f869cbc6e25fd47cdb22af9aea6b750a/torch/distributed/fsdp/_fully_shard/_fsdp_collectives.py#L301-L311"
+            ]
+          ]
+        },
+        {
+          "id": "pytorch-190626-measurement",
+          "sourceDate": "2027-01-02",
+          "status": "Open issue · New CPU measurements",
+          "title": "How much did the precision of one all-reduce change training loss?",
+          "body": "A PyTorch 2.14.1 experiment requested FP32 gradient reductions. FSDP2 still summed some gradients in BF16 across the tensor-parallel group, including those for the router. A contributor ran a 1.1-million-parameter mixture of experts twice per seed, changing just that sum to FP32 for the second run.",
+          "implication": "Across three seeds and two layouts, the largest gap in mean loss over the last 20 of 300 AdamW steps was about 0.003. Changing the seed moved that mean by 0.044 to 0.046 with the FP32 sum. These numbers come from the published logs. The model had no attention layers and ran on eight CPU processes with Gloo. Larger GPU runs may differ.",
+          "refs": [
+            [
+              "PyTorch #190626 · January 2 results",
+              "https://github.com/pytorch/pytorch/issues/190626#issuecomment-8304719705"
+            ],
+            [
+              "Earlier proposal · Closed without merge",
+              "https://github.com/pytorch/pytorch/pull/190627"
+            ],
+            [
+              "Precision switch",
+              "https://github.com/Mattral/Composed-Mixture-of-Experts-Engine/blob/12fb56714a5de1ea48c284d58113aacf2fc783fd/moe-engine/benchmarks/tp_grad_reduce_dtype.py#L61-L73"
+            ],
+            [
+              "Paired training runs",
+              "https://github.com/Mattral/Composed-Mixture-of-Experts-Engine/blob/12fb56714a5de1ea48c284d58113aacf2fc783fd/moe-engine/benchmarks/tp_grad_reduce_dtype.py#L283-L314"
+            ],
+            [
+              "Loss table and limits",
+              "https://github.com/Mattral/Composed-Mixture-of-Experts-Engine/blob/12fb56714a5de1ea48c284d58113aacf2fc783fd/docs/evidence/tp_grad_reduce_dtype_results.md#L57-L84"
+            ],
+            [
+              "Paired losses · Seed 2",
+              "https://github.com/Mattral/Composed-Mixture-of-Experts-Engine/blob/12fb56714a5de1ea48c284d58113aacf2fc783fd/docs/evidence/tp_grad_reduce_dtype/train.json#L1573-L1883"
+            ]
+          ]
+        },
+        {
+          "id": "pytorch-212217",
+          "sourceDate": "2027-01-01",
+          "status": "Open draft · Compiled collectives",
+          "title": "A compiled all-gather turned a boolean mask into integers",
+          "body": "Two CPU workers each supplied two boolean values. In a PyTorch nightly build, applying ~ to the gathered mask gave [-2, -1, -1, -2]. Eager execution gave [false, true, true, false]. Inductor had treated the integer group size as data and promoted the mask to int64, changing how the inversion worked.",
+          "implication": "The draft disables that promotion. Its tests compare both the values and the data type with eager execution. The contributor reports 23 passes and one skip. Some compiler tests simulate the process group. The two-GPU test used RCCL on AMD Instinct MI355X devices.",
+          "refs": [
+            [
+              "PyTorch #212217",
+              "https://github.com/pytorch/pytorch/pull/212217"
+            ],
+            [
+              "Two-worker CPU reproduction",
+              "https://github.com/pytorch/pytorch/issues/212004"
+            ],
+            [
+              "Proposed lowering change",
+              "https://github.com/pytorch/pytorch/blob/c2999c8e14da8dd50ab24f2eb35b5029ecc60642/torch/_inductor/comm_lowering.py#L223-L227"
+            ],
+            [
+              "Two-GPU regression test",
+              "https://github.com/pytorch/pytorch/blob/c2999c8e14da8dd50ab24f2eb35b5029ecc60642/test/distributed/test_c10d_functional_native.py#L657-L738"
+            ],
+            [
+              "Fake process group in CPU checks",
+              "https://github.com/pytorch/pytorch/blob/c2999c8e14da8dd50ab24f2eb35b5029ecc60642/test/distributed/test_c10d_functional_native.py#L1147-L1161"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "Megatron Core",
+      "articles": [
+        {
+          "id": "megatron-11160",
+          "sourceDate": "2027-01-02",
+          "status": "Open draft · Distributed checkpoints",
+          "title": "An FP32 weight reverted to its starting value on restart",
+          "body": "In a mixed BF16/FP32 run on two H100s, two Adam updates moved a weight from 0.125 to 0.10508186. When the researcher turned off precision-aware optimization on restart, the weight returned to 0.125 before the next forward pass. With store_param_remainders=False, Adam had updated the FP32 shard in place while the checkpoint saved a separate copy that never changed.",
+          "implication": "The January 2 draft addresses the December 29 report by saving and restoring the live FP32 shard. A two-process Gloo test checks two checkpoint formats against an uninterrupted third step. The contributor tested the change on CPU with a stand-in for FusedAdam. The patch still needs confirmation on GPUs.",
+          "refs": [
+            [
+              "Megatron-LM #11160",
+              "https://github.com/NVIDIA/Megatron-LM/pull/11160"
+            ],
+            [
+              "Two-H100 reproduction",
+              "https://github.com/NVIDIA/Megatron-LM/issues/11076"
+            ],
+            [
+              "Save the live shard",
+              "https://github.com/NVIDIA/Megatron-LM/blob/2ebfef38f3d604fec30ebb487f84b85ae06e5846/megatron/core/optimizer/distrib_optimizer.py#L1342-L1352"
+            ],
+            [
+              "Restore into the active parameter",
+              "https://github.com/NVIDIA/Megatron-LM/blob/2ebfef38f3d604fec30ebb487f84b85ae06e5846/megatron/core/optimizer/distrib_optimizer.py#L1472-L1494"
+            ],
+            [
+              "CPU optimizer substitute",
+              "https://github.com/NVIDIA/Megatron-LM/blob/2ebfef38f3d604fec30ebb487f84b85ae06e5846/tests/unit_tests/optimizer/test_distrib_optimizer_pao_native_fp32.py#L20-L27"
+            ],
+            [
+              "Two-rank resume test",
+              "https://github.com/NVIDIA/Megatron-LM/blob/2ebfef38f3d604fec30ebb487f84b85ae06e5846/tests/unit_tests/optimizer/test_distrib_optimizer_pao_native_fp32.py#L285-L390"
+            ]
+          ]
+        },
+        {
+          "id": "megatron-10939",
+          "sourceDate": "2026-12-31",
+          "status": "Merged into main · Expert weight placement",
+          "title": "How Muon updates an expert’s weights locally",
+          "body": "Muon needs a complete matrix for each update. In Megatron’s example, four ranks share eight experts with two matrices each. By default, every rank holds a quarter of all 16 matrices. With whole_matrix, each rank holds four complete matrices for two experts, along with their gradients and optimizer state.",
+          "implication": "The owner can skip the matrix exchanges during the optimizer step. Forward and backward still communicate. A test blocks seven collective calls and checks that weights and momentum match a local reference bit for bit after two updates. The option requires eager execution, bias-free grouped experts, BF16 or native MXFP8, and TP=ETP=PP=CP=1.",
+          "refs": [
+            [
+              "Megatron-LM #10939",
+              "https://github.com/NVIDIA/Megatron-LM/pull/10939"
+            ],
+            [
+              "Owner placement and transfers",
+              "https://github.com/NVIDIA/Megatron-LM/blob/9df4f8dbdc6969e5b3c007b6a64aa7a1a529cc1f/megatron/core/tensor_parallel/gtp_placements.py#L270-L380"
+            ],
+            [
+              "No-collective update test",
+              "https://github.com/NVIDIA/Megatron-LM/blob/9df4f8dbdc6969e5b3c007b6a64aa7a1a529cc1f/tests/unit_tests/optimizer/test_layer_sharded_muon.py#L550-L593"
+            ],
+            [
+              "Restart across layouts",
+              "https://github.com/NVIDIA/Megatron-LM/blob/9df4f8dbdc6969e5b3c007b6a64aa7a1a529cc1f/tests/unit_tests/generalized_tensor_parallel/test_gtp_dcp.py#L2413-L2508"
+            ],
+            [
+              "Supported scope",
+              "https://github.com/NVIDIA/Megatron-LM/blob/9df4f8dbdc6969e5b3c007b6a64aa7a1a529cc1f/docs/api-guide/core/generalized_tensor_parallel.md#L1128-L1150"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "verl",
+      "articles": [
+        {
+          "id": "verl-9747",
+          "sourceDate": "2027-01-01",
+          "status": "Open proposal · PPO loss",
+          "title": "Why a masked token still gave the batch a NaN loss",
+          "body": "Two responses have token losses [1, NaN] and [2, 3]. Mask out the NaN and the response means are 1 and 2.5, for a batch mean of 1.75. The current sequence-mean code in PPO multiplies the excluded value by zero before summing. That leaves a NaN in the sum.",
+          "implication": "The proposal replaces masked values with zero before summing and returns zero for a fully masked batch. In a local CPU check of three aggregation modes, all nine cases went from NaN to the expected finite loss, with finite gradients on the input loss tensor. The check stopped before the optimizer step. Full PPO training remains untested here.",
+          "refs": [
+            [
+              "verl #9747",
+              "https://github.com/verl-project/verl/pull/9747"
+            ],
+            [
+              "Loss aggregation",
+              "https://github.com/verl-project/verl/blob/d4f556fcc841a7a59c175f96e6a468edf7eccc85/verl/trainer/ppo/core_algos.py#L1219-L1248"
+            ],
+            [
+              "Masked sum",
+              "https://github.com/verl-project/verl/blob/d4f556fcc841a7a59c175f96e6a468edf7eccc85/verl/utils/tensor/torch_functional.py#L343-L361"
+            ],
+            [
+              "Masked and empty-batch tests",
+              "https://github.com/verl-project/verl/blob/d4f556fcc841a7a59c175f96e6a468edf7eccc85/tests/trainer/ppo/test_loss_aggregation_on_cpu.py#L89-L121"
+            ]
+          ]
+        },
+        {
+          "id": "verl-9667",
+          "sourceDate": "2026-12-31",
+          "status": "Merged into main · NPU weight sync",
+          "title": "Four hardware checks delayed each rollout weight update",
+          "body": "After each transfer, the receiver and sender both ran npu-smi to check whether the hardware supported shared memory. Caching the answer eliminated four repeat checks per update across two Ascend 950DT NPUs. With Qwen3.5-35B-A3B text weights already on the devices, the median update took 1.254 seconds, down from 2.167.",
+          "implication": "The contributor ran 12 paired comparisons in BF16 eager mode with two tensor-parallel ranks, 2 GiB buckets and the same loader workaround on both sides. All eight generation checks matched the token IDs and log probabilities from a fresh load. The timer covered dispatch through reload and cache resets. It excluded training, startup and disk reads.",
+          "refs": [
+            [
+              "verl #9667 · Hardware results",
+              "https://github.com/verl-project/verl/pull/9667"
+            ],
+            [
+              "Cached capability check",
+              "https://github.com/verl-project/verl/blob/1336955255acc2ad6658797415dfe0ec6dd0cecf/verl/plugin/platform/platform_npu.py#L178-L202"
+            ],
+            [
+              "Retry and instance tests",
+              "https://github.com/verl-project/verl/blob/1336955255acc2ad6658797415dfe0ec6dd0cecf/tests/utils/test_check_npu_ipc_version_support_on_cpu.py#L346-L384"
+            ]
+          ],
+          "chart": {
+            "label": "Median rollout weight update · 12 pairs on two Ascend 950DT NPUs",
+            "unit": "s",
+            "rows": [
+              [
+                "Cache off",
+                2.167
+              ],
+              [
+                "Cache on",
+                1.254
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
