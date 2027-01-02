@@ -1,11 +1,91 @@
 {
   "week": "2026-12-28",
   "coverage_from": "2026-12-27",
-  "through": "2027-01-01",
+  "through": "2027-01-02",
   "dek": "OpenDDE’s pass rate rose on the A800. On the interfaces both versions finished, the mean score barely moved. A separate H200 timing study shows how much the choice of inputs matters.",
-  "technology_dek": "January 1 adds multi-seed folding accuracy checks, Ada triangle-kernel measurements and a Biomni coordinate-fix proposal. Earlier reports retain their source dates. GPU measurements below are contributor reports, not our GPU reruns.",
+  "technology_dek": "An H100 test separates tile reuse from time saved on a full fold. Earlier reports cover random seeds, Ada kernels and recovery after a device error.",
   "items": {
     "aidd": [
+      {
+        "source_id": "boltz2-resident-v",
+        "publisher": "ColabFold-CUDA contributors",
+        "date": "2027-01-02",
+        "checked_on": "2027-01-02",
+        "title": "Where the three-stage kernel runs",
+        "summary": "At 1,280 tokens the port still uses four stages. At 1,281 it switches to three with the option enabled. At 1,409 it streams values again. The contributor reports exact numerical agreement at these boundaries and at 1,408. Across the three timed lengths the geometric mean speedup was 0.216%. All six paired halves favored the patch, but these are repeated measurements on one H100, not six independent workloads. A single profiled run at 1,400 gave conflicting timings. Repeat the comparison with clocks logged before attributing a small difference to the kernel.",
+        "references": [
+          {
+            "label": "H100 timings and dispatch checks · open PR 2446",
+            "url": "https://github.com/sokrypton/colabfold-cuda/pull/2446"
+          },
+          {
+            "label": "Kernel changes · 2cc6d0b",
+            "url": "https://github.com/sokrypton/colabfold-cuda/commit/2cc6d0b59eb3ceb1315ca5723d8c2574f1d4318c"
+          }
+        ],
+        "evidence_type": "Open PR 2446 · 2cc6d0b on e88c24eba"
+      },
+      {
+        "source_id": "openmm-gb-resize-merge",
+        "publisher": "OpenMM",
+        "date": "2027-01-01",
+        "checked_on": "2027-01-02",
+        "title": "OpenMM repairs the Gay–Berne neighbor-list retry",
+        "summary": "OpenMM merged PR 5696 on January 1. After allocating a larger list, the code now clears the count and passes the new capacity to both kernels. The contributor’s many-neighbor regression test previously returned zero instead of −767.347 on Apple M3 Metal and OpenCL in single precision. Both test programs passed after the fix. This fixture differs from the original cutoff example. CUDA and HIP still need separate checks. The merge is on the development branch; the release list still shows 8.6.1.",
+        "references": [
+          {
+            "label": "Merged diff",
+            "url": "https://github.com/openmm/openmm/commit/d357fc5ef81bf962c739b0101e5bc9859546239a"
+          },
+          {
+            "label": "Regression test",
+            "url": "https://github.com/openmm/openmm/pull/5696"
+          }
+        ],
+        "evidence_type": "Merge d357fc5 · contributor tests"
+      },
+      {
+        "source_id": "plr-stop-recovery",
+        "publisher": "PyLabRobot",
+        "date": "2026-12-31",
+        "checked_on": "2027-01-02",
+        "title": "PyLabRobot handles a failed pump stop",
+        "summary": "December 31 backfill. A failed write used to interrupt shutdown of the remaining channels. The driver now attempts every channel, closes the connection and reports the first error. The test simulates a failure. It cannot tell an operator whether every pump physically stopped. That requires instrument feedback and a time-stamped recovery log. No valid-assay rate, operator time or full cost was reported.",
+        "references": [
+          {
+            "label": "Merged driver change",
+            "url": "https://github.com/PyLabRobot/pylabrobot/commit/6097b0d7ab368bc250d79a35ac7dc679bfd123b6"
+          },
+          {
+            "label": "Test limits",
+            "url": "https://github.com/PyLabRobot/pylabrobot/pull/1791"
+          }
+        ],
+        "evidence_type": "Merge 6097b0d · software test only"
+      },
+      {
+        "source_id": "seer-five-seeds",
+        "publisher": "ColabFold-CUDA contributors",
+        "date": "2027-01-01",
+        "checked_on": "2027-01-02",
+        "title": "Multi-seed accuracy checks for folding optimizations",
+        "summary": "The same OpenBind-0 optimization looked worse at one random seed and better at another. A January 1 ColabFold-CUDA report now follows five seeds on a fixed subset of FoldBench. Mean DockQ changed by -0.0017, with a reported 95% interval of -0.0193 to +0.0175, clearing the author's -0.02 noninferiority margin. But the share of acceptable interfaces fell by 0.91 percentage points, with an interval of -2.41 to 0.00. That lower bound misses its separate -2-point margin. The Seer option therefore remains off by default. Both arms used B66 32f55d8e4, OpenBind-0, --fp8 --approx=2 --spatt and a 128-SM RTX 4090. The screen covers 21 inputs in the 900–4,096-token gate, with 44 scored interface pairs per seed. These are correlated observations on the same targets, not hundreds of independent proteins. The current e71afed document corrects its earlier ranking explanation and extends the PR body's three-seed account. Its confidence intervals are contributor results; we have not recomputed them from the complete raw runs. Reproduce the paired target/seed joins and both accuracy gates before considering a default change.",
+        "references": [
+          {
+            "label": "Five-seed analysis and ranking corrections · e71afed",
+            "url": "https://github.com/sokrypton/colabfold-cuda/blob/e71afedbd9f78c732675320ad475f416b24c790b/dev/af3.md",
+            "date": "2027-01-01",
+            "checked_on": "2027-01-01"
+          },
+          {
+            "label": "Open documentation proposal · PR 2129",
+            "url": "https://github.com/sokrypton/colabfold-cuda/pull/2129",
+            "date": "2027-01-01",
+            "checked_on": "2027-01-01"
+          }
+        ],
+        "evidence_type": "Contributor analysis · e71afed"
+      },
       {
         "source_id": "colabfold-live-plane-ada",
         "publisher": "ColabFold-CUDA contributors",
@@ -1043,21 +1123,21 @@
   },
   "highlights": {
     "aidd": {
-      "title": "Multi-seed accuracy checks for folding optimizations",
-      "summary": "The same OpenBind-0 optimization looked worse at one random seed and better at another. A January 1 ColabFold-CUDA report now follows five seeds on a fixed subset of FoldBench. Mean DockQ changed by -0.0017, with a reported 95% interval of -0.0193 to +0.0175, clearing the author's -0.02 noninferiority margin. But the share of acceptable interfaces fell by 0.91 percentage points, with an interval of -2.41 to 0.00. That lower bound misses its separate -2-point margin. The Seer option therefore remains off by default.",
-      "takeaway": "Both arms used B66 32f55d8e4, OpenBind-0, --fp8 --approx=2 --spatt and a 128-SM RTX 4090. The screen covers 21 inputs in the 900–4,096-token gate, with 44 scored interface pairs per seed. These are correlated observations on the same targets, not hundreds of independent proteins. The current e71afed document corrects its earlier ranking explanation and extends the PR body's three-seed account. Its confidence intervals are contributor results; we have not recomputed them from the complete raw runs. Reproduce the paired target/seed joins and both accuracy gates before considering a default change.",
+      "title": "Boltz-2 tile reuse on H100",
+      "summary": "At 1,400 tokens, a ColabFold-CUDA contributor reduced logical requests for a value tile from eleven to one per group. A warm Boltz-2 fold took 9,949.77 ms instead of 9,967.12 ms. The difference was 17.35 ms. A repeated request can hit L2, so counting requests tells us little about how many bytes actually crossed the HBM interface.",
+      "takeaway": "The proposed kernel keeps values in shared memory during pair-weighted averaging over the multiple sequence alignment. With eleven chunks, three pipeline stages fit where four would exceed the shared-memory budget. The patch is off by default. A matched trace with L2 hits and DRAM bytes would test the cache explanation; the contributor’s unprofiled timings alone cannot.",
       "references": [
         {
-          "label": "Five-seed analysis and ranking corrections · e71afed",
-          "url": "https://github.com/sokrypton/colabfold-cuda/blob/e71afedbd9f78c732675320ad475f416b24c790b/dev/af3.md",
-          "date": "2027-01-01",
-          "checked_on": "2027-01-01"
+          "label": "H100 timings and dispatch checks · open PR 2446",
+          "url": "https://github.com/sokrypton/colabfold-cuda/pull/2446",
+          "date": "2027-01-02",
+          "checked_on": "2027-01-02"
         },
         {
-          "label": "Open documentation proposal · PR 2129",
-          "url": "https://github.com/sokrypton/colabfold-cuda/pull/2129",
-          "date": "2027-01-01",
-          "checked_on": "2027-01-01"
+          "label": "Kernel changes · 2cc6d0b",
+          "url": "https://github.com/sokrypton/colabfold-cuda/commit/2cc6d0b59eb3ceb1315ca5723d8c2574f1d4318c",
+          "date": "2027-01-02",
+          "checked_on": "2027-01-02"
         }
       ]
     }
@@ -1084,7 +1164,7 @@
       ]
     }
   ],
-  "checked_on": "2027-01-01",
+  "checked_on": "2027-01-02",
   "technical_metrics": [
     {
       "id": "opendde-memory-failures",
@@ -1691,7 +1771,73 @@
       "url": "https://github.com/sokrypton/colabfold-cuda/pull/2142",
       "source_date": "2027-01-01",
       "checked_on": "2027-01-01"
+    },
+    {
+      "id": "boltz2-h100-1281",
+      "title": "Boltz-2 at 1,281 tokens: 33.60 ms saved",
+      "unit": "ms",
+      "kind": "bars",
+      "series": [
+        {
+          "label": "Streaming",
+          "value": 8933.35
+        },
+        {
+          "label": "Resident V",
+          "value": 8899.75
+        }
+      ],
+      "max_value": 10500,
+      "conditions": "One 1281-token case on H100 80 GB HBM3, 700 W. ColabFold-CUDA PR 2446, base e88c24eba, patch 2cc6d0b. FP8, approx=2, 10 recycles, five samples, 200 steps. Warm mirrored ABBA, two halves.",
+      "evidence": "Contributor timing for the full warm fold. Both halves favored the patch, with reported zero ULP difference. No independent rerun, HBM counters or H200/B300 measurements.",
+      "url": "https://github.com/sokrypton/colabfold-cuda/pull/2446",
+      "source_date": "2027-01-02",
+      "checked_on": "2027-01-02"
+    },
+    {
+      "id": "boltz2-h100-1400",
+      "title": "Boltz-2 at 1,400 tokens: 17.35 ms saved",
+      "unit": "ms",
+      "kind": "bars",
+      "series": [
+        {
+          "label": "Streaming",
+          "value": 9967.12
+        },
+        {
+          "label": "Resident V",
+          "value": 9949.77
+        }
+      ],
+      "max_value": 10500,
+      "conditions": "One 1400-token case on H100 80 GB HBM3, 700 W. ColabFold-CUDA PR 2446, base e88c24eba, patch 2cc6d0b. FP8, approx=2, 10 recycles, five samples, 200 steps. Warm mirrored ABBA, two halves.",
+      "evidence": "Contributor timing for the full warm fold. Both halves favored the patch, with reported zero ULP difference. No independent rerun, HBM counters or H200/B300 measurements.",
+      "url": "https://github.com/sokrypton/colabfold-cuda/pull/2446",
+      "source_date": "2027-01-02",
+      "checked_on": "2027-01-02"
+    },
+    {
+      "id": "boltz2-h100-1408",
+      "title": "Boltz-2 at 1,408 tokens: 9.55 ms saved",
+      "unit": "ms",
+      "kind": "bars",
+      "series": [
+        {
+          "label": "Streaming",
+          "value": 10036.85
+        },
+        {
+          "label": "Resident V",
+          "value": 10027.3
+        }
+      ],
+      "max_value": 10500,
+      "conditions": "One 1408-token case on H100 80 GB HBM3, 700 W. ColabFold-CUDA PR 2446, base e88c24eba, patch 2cc6d0b. FP8, approx=2, 10 recycles, five samples, 200 steps. Warm mirrored ABBA, two halves.",
+      "evidence": "Contributor timing for the full warm fold. Both halves favored the patch, with reported zero ULP difference. No independent rerun, HBM counters or H200/B300 measurements.",
+      "url": "https://github.com/sokrypton/colabfold-cuda/pull/2446",
+      "source_date": "2027-01-02",
+      "checked_on": "2027-01-02"
     }
   ],
-  "checked_at": "2027-01-01T10:30:28Z"
+  "checked_at": "2027-01-02T10:08:07Z"
 }
