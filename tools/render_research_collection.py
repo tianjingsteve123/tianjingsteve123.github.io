@@ -34,7 +34,7 @@ def render_hub():
         if e['deals_url']!=e['url']:cards+=link('临床、产业与交易解读 →',e['deals_url'])
         cards+='</article>'
     body='<nav class="toc" aria-label="本页目录">'+link('研究目录','#catalog')+link('交叉研究框架','#synthesis')+link('JPM27重点交易',JPM)+'</nav>'
-    body+='<section id="catalog"><h2>年度发现 · 产业展望 · JPM27交易</h2><div class="cards">'+cards+'</div></section>'
+    body+='<section id="catalog"><h2>年度发现 · 产业展望 · GitHub研究 · JPM27交易</h2><div class="cards">'+cards+'</div></section>'
     body+='<section id="synthesis"><h2>让不同文章回答同一组问题</h2>'+table(['研究层面','交叉线索','判断焦点','下一证据'],[[h(v) for v in row] for row in j['synthesis']],'跨文章研究框架')+'<p class="note">这里的联系是分析框架：不因为某条管线在AI专题中被讨论，就认定它由AI设计；不因为模型或实验提速，就认定临床成功率和投资回报提高。</p></section>'
     body+='<section id="continuity"><h2>持续研究方式</h2><p>'+h(j['maintenance'])+'</p><p>JPM27按交易金额与战略意义分别判断重要性：保留现金首付款、或有里程碑、地域和适应症权益；对买方组合、靶点通路与下一关键读数作逐笔分析。</p></section>'
     page(HUB,j['title'],j['description'],body,j['reviewed'])

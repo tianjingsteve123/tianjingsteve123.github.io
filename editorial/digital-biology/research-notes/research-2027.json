@@ -2,7 +2,7 @@
   "title": "2027年初研究专题｜生命科学与AI制药",
   "period": "2027年1—2月",
   "reviewed": "2027-01-02",
-  "description": "汇集年度发现、产业展望与JPM27重点交易，以原始论文、临床证据和交易权益连接科学判断与BD决策。",
+  "description": "汇集年度发现、产业展望、GitHub方法研究与JPM27重点交易，以原始论文、计算审计、临床证据和交易权益连接科学判断与BD决策。",
   "entries": [
     {
       "id": "wanwu-e265",
@@ -23,6 +23,16 @@
       "summary": "核验十条战略判断涉及的数字、临床与合作，再连接产品差异化、研发体系和价值分配。",
       "status": "截图已读 · 一手证据核查",
       "deals_url": "/digital-biology/deals/analysis/ai-pharma-infrastructure-2027/?lang=zh"
+    },
+    {
+      "id": "anticancer-molecules-72",
+      "kind": "GitHub深度研究",
+      "title": "72个抗癌候选分子：结构设计与证据边界",
+      "date": "2027-01-02",
+      "url": "/digital-biology/workspace/anticancer-molecules-72/",
+      "summary": "独立复算12个面板的选择性，核查128飞秒轨迹、OpenMM归档、结构口袋与许可，连接通路、适应症和BD判断。",
+      "status": "数据已复算 · 结构抽查 · 尚无实验药效",
+      "deals_url": "/digital-biology/workspace/anticancer-molecules-72/"
     },
     {
       "id": "jpm27",
@@ -53,6 +63,12 @@
       "SpudCell、单细胞扰动；Lilly、Roche、Danaher",
       "数据—模型—实验—临床反馈",
       "每个有效结果的周期、成本和可重复性是否改善？"
+    ],
+    [
+      "计算证据",
+      "72个抗癌分子；结构、评分与MD",
+      "新颖性→结合→机制→药效→暴露",
+      "独立配对实验能否保留预测排序与选择性？"
     ],
     [
       "价值分配",
