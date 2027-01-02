@@ -1,0 +1,150 @@
+{
+  "date": "2027-01-02",
+  "start": "2027-01-01 11:38",
+  "cutoff": "2027-01-02 18:07",
+  "lead": "Two simulated SO-101 arms had 82.5 seconds to pass a cube in midair, place it in a basket and return home. SmolVLA finished 26 of 40 trials and ACT finished 20. The 20 randomized trials tell a different story.",
+  "communities": [
+    {
+      "project": "Fine-tuning",
+      "articles": [
+        {
+          "id": "so101-handover",
+          "status": "SO-101 Data Factory · Simulation",
+          "sourceDate": "2027-01-02",
+          "title": "ACT edges past SmolVLA on randomized SO-101 handovers",
+          "body": "Both policies learned from the same 100 simulated demonstrations. SmolVLA finished 16 of 20 standard trials, twice as many as ACT. On randomized trials, ACT led 12 to 10. Matching the logs by seed shows that both policies passed the same six randomized trials. Only ACT passed another six, only SmolVLA passed four and both failed four.",
+          "implication": "The score requires the cube to rest in the basket with both arms home for three seconds. The team used these 40 trials to select the SmolVLA checkpoint and a separate set of eight to select ACT. A fresh set of starts would give a fairer comparison.",
+          "refs": [
+            [
+              "Scoring rules",
+              "https://github.com/rynem89/so101-data-factory/blob/v1.0.1/docs/EVALUATION_AND_RESULTS.md"
+            ],
+            [
+              "SmolVLA trials",
+              "https://github.com/rynem89/so101-data-factory/blob/v1.0.1/results/smolvla_clean100_verified.json"
+            ],
+            [
+              "ACT trials",
+              "https://github.com/rynem89/so101-data-factory/blob/v1.0.1/results/act_adaptive_v2_clean100_verified.json"
+            ],
+            [
+              "Checkpoint selection",
+              "https://huggingface.co/rynem8/so101-newton-smolvla-clean100-ema/blob/f8f0f0aeffed32667433155ba3d5aac8e2ec111f/README.md"
+            ]
+          ]
+        },
+        {
+          "id": "so101-laptop-memory",
+          "status": "SO-101 · Community report",
+          "sourceDate": "2027-01-02",
+          "title": "ACT and SmolVLA each ran 50 updates on an 8 GB laptop GPU",
+          "body": "On a Windows 11 laptop with an RTX 4070 and 32 GB of system RAM, the Data Factory team trained each policy on Clean100 and saved both checkpoints. Each microbatch held eight examples. ACT accumulated gradients across 12 microbatches per update and SmolVLA across two. The driver reported peaks of 4,558 MiB and 5,137 MiB respectively.",
+          "implication": "Three-camera rendering stopped when free system RAM fell below the safety limit. On a separate RTX 5090, evaluating SmolVLA in 16 parallel simulations peaked at 14,490 MiB. The team has yet to verify the full pipeline on a 16 GB GPU. Start with the existing dataset and measure training and simulation separately.",
+          "refs": [
+            [
+              "Public release",
+              "https://github.com/rynem89/so101-data-factory/releases/tag/v1.0.0"
+            ],
+            [
+              "Hardware measurements",
+              "https://github.com/rynem89/so101-data-factory/blob/v1.0.1/docs/HARDWARE_AND_PERFORMANCE.md"
+            ],
+            [
+              "Clean100 dataset",
+              "https://huggingface.co/datasets/rynem8/so101-newton-clean100-causal12"
+            ]
+          ]
+        },
+        {
+          "id": "gr00t2-robodojo",
+          "status": "NVIDIA · Released weights",
+          "sourceDate": "2027-01-02",
+          "title": "GR00T 2’s RoboDojo weights alone take 20.86 GiB in BF16",
+          "body": "NVIDIA released the moving-average checkpoint from step 60,000 for a dual-arm ARX X5 with three cameras. NVIDIA reports 2,457 successes in 6,299 simulated RoboDojo episodes across 54 task configurations and three seeds. The policy used two denoising steps and executed eight actions per inference.",
+          "implication": "The weight index lists 22,400,422,928 bytes across five files. Keeping all of those tensors on one GPU at the published precision already exceeds 16 GB. The model card gives no peak training memory figure. The checkpoint targets the X5, so an SO-101 setup would also need camera and action mappings.",
+          "refs": [
+            [
+              "NVIDIA model card",
+              "https://huggingface.co/nvidia/gr00t2-robodojo/blob/21b0f99380a22ea44eaab7c332621de6773f5787/README.md"
+            ],
+            [
+              "Tensor sizes",
+              "https://huggingface.co/nvidia/gr00t2-robodojo/blob/21b0f99380a22ea44eaab7c332621de6773f5787/model.safetensors.index.json"
+            ]
+          ]
+        },
+        {
+          "id": "flowtether-smolvla",
+          "status": "FlowTether · Preprint",
+          "sourceDate": "2026-12-31",
+          "title": "SmolVLA completed 11 more physical trials after learning from π0.5",
+          "body": "The FlowTether authors fine-tuned both policies on 270 demonstrations, then ran ten rounds of online distillation on one RTX 4090. The π0.5 teacher intervened less often over time. The authors tested each policy autonomously on an AgileX Piper arm, using 20 matched starting poses for each of three tasks. SmolVLA went from 37 to 48 successes in 60 trials. It succeeded on 14 previously failed starts and missed three it had solved before.",
+          "implication": "Placing a bowl on a plate showed the largest gain, from 55% to 90%. In a separate RTX 4090 test with BF16, batch size one and prefix caching, peak inference memory was 1.27 GiB for the 450M-parameter SmolVLA and 9.78 GiB for π0.5. The authors give no peak memory figure for the distillation run.",
+          "refs": [
+            [
+              "FlowTether preprint",
+              "https://arxiv.org/abs/2612.50536v1"
+            ],
+            [
+              "Physical trials",
+              "https://arxiv.org/pdf/2612.50536v1#page=8"
+            ],
+            [
+              "Inference measurements",
+              "https://arxiv.org/pdf/2612.50536v1#page=7"
+            ]
+          ]
+        },
+        {
+          "id": "pi05-replay",
+          "status": "RoboITT · Preprint",
+          "sourceDate": "2027-01-01",
+          "title": "When should a human take over during a replay of a failed π0.5 trial?",
+          "body": "The RoboITT team replayed failed attempts on a dual-arm robot. Human operators took over either just before an error or at its onset. With 10,000 more training steps, either timing alone yielded 41 successes in 100 autonomous trials across five tasks. Combining both kinds of correction yielded 54 under the same training budget.",
+          "implication": "One successful drawer retrieval included a missed grasp. The team excluded 37 frames of the failed attempt and kept the adjustment and retry as separate demonstrations. For a 50-action chunk starting nine frames before the gap, only those nine actions contributed to the imitation loss.",
+          "refs": [
+            [
+              "RoboITT preprint",
+              "https://arxiv.org/abs/2612.51119v1"
+            ],
+            [
+              "Physical results",
+              "https://arxiv.org/pdf/2612.51119v1#page=10"
+            ],
+            [
+              "Grasp and retry",
+              "https://arxiv.org/pdf/2612.51119v1#page=11"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "Robot RL",
+      "articles": [
+        {
+          "id": "so101-encoder-wrap",
+          "status": "MuJoCo Playground · Open PR",
+          "sourceDate": "2027-01-02",
+          "title": "An SO-101 joint target can cross the encoder’s zero point",
+          "body": "An SO-101 encoder wraps from 4,095 to zero. A local CPU test set the shoulder zero to 100 and the elbow zero to 3,500. The deployment code returned −96 for a shoulder target 196 ticks below zero and 4,100 for an elbow target 600 ticks above zero. The proposed patch returned 4,000 and 4.",
+          "implication": "The test covered every integer offset from −600 to +600 at the shoulder and −1,000 to +1,096 at the elbow. The current code returned 1,001 out-of-range values. With the patch, all 3,298 targets stayed in range and converted back to the requested angles. The test used synthetic calibrations and only ran the conversion functions.",
+          "refs": [
+            [
+              "Proposal and test",
+              "https://github.com/google-deepmind/mujoco_playground/pull/421"
+            ],
+            [
+              "Conversion code",
+              "https://github.com/google-deepmind/mujoco_playground/blob/6a5dd7c76ce05cee971cedad718c770670da24a5/mujoco_playground/robots/so101/real/device.py#L356-L428"
+            ],
+            [
+              "Encoder constants",
+              "https://github.com/google-deepmind/mujoco_playground/blob/6a5dd7c76ce05cee971cedad718c770670da24a5/mujoco_playground/robots/so101/real/constant.py#L47-L58"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
