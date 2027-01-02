@@ -1,0 +1,31 @@
+{
+  "title": "Digital Biology Workspace",
+  "topics": [
+    {
+      "id": "cofold",
+      "keywords": "Tianjing Molecular Systems AF3 AF3-TF AlphaFold 3 OpenFold3 OFold-High OpenDDE-v2 Mol-1 ESMFold2 Protenix v1 v2 Promera-2 CoFold Arena FoldBench DockQ 3D MSA 模型评测 结构评估 教程 源码训练 AF3 models deep dive",
+      "eyebrow": "Tianjing Molecular Systems · CoFold Arena / FoldBench",
+      "title": "多模型共折叠评估工作台",
+      "description": "多跑一个模型，能补上哪些漏掉的目标？在同一批样本中找出只有一个模型达标的案例，对照三维实验结构检查分子界面。",
+      "links": [
+        ["打开评估工作台", "/digital-biology/workspace/cofold/"],
+        ["中文评估教程", "/digital-biology/workspace/cofold/evaluation/"],
+        ["AF3 models deep dive", "/digital-biology/workspace/cofold/deep-dive/"],
+        ["中英文课程路线", "/digital-biology/workspace/cofold/learn/"],
+        ["AF3 架构与源码", "/digital-biology/workspace/cofold/architecture/"]
+      ]
+    },
+    {
+      "id": "industry-research",
+      "keywords": "年度总结 产业展望 生命科学 AI制药 药企 BD 交易 靶点 信号通路 适应症",
+      "eyebrow": "临床试验 · AI 研究方法 · 科学发现 · 产业与交易",
+      "title": "行业研究专题｜生命科学与AI制药",
+      "description": "从论文、开源代码和临床试验中核对候选药的进展。结合适应症、竞品和授权条款，分析药企为何愿意为一项资产付费。",
+      "links": [
+        ["浏览研究专题", "/digital-biology/workspace/research-2027/"],
+        ["72 个抗癌候选分子核查", "/digital-biology/workspace/anticancer-molecules-72/"],
+        ["JPM27 靶点与交易追踪", "/digital-biology/deals/analysis/jpm27/?lang=zh"]
+      ]
+    }
+  ]
+}

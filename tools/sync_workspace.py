@@ -1,4 +1,4 @@
-"""Publish the two latest sourced headlines inline, using only this checkout."""
+"""Refresh both workspace entrances, homepage previews and RSS from this checkout."""
 import argparse
 from datetime import date, datetime
 from html import escape, unescape
@@ -8,10 +8,10 @@ import re
 
 from technology_watch import render_metrics
 from notebook_feed import render_feed
+from workspace_directory import sync_directory
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = ("index.html", "digital-biology/workspace/index.html")
-SLOT = re.compile(r'(<p(?: class="section-intro")? data-daily-briefs>).*?(</p>)', re.S)
 
 
 def read(path):
@@ -167,9 +167,7 @@ def sync(root, check=False):
     for name in PAGES:
         page = root / "site" / name
         original = page.read_text(encoding="utf-8")
-        rendered, count = SLOT.subn(lambda m: m[1] + text + m[2], original)
-        if count != 1:
-            raise ValueError(f"Expected one daily paragraph in {name}")
+        rendered = sync_directory(root, name, original)
         if name == "index.html":
             rendered = sync_profile(rendered, bio, cs)
             published = root / "site/digital-biology/index.html"

@@ -129,22 +129,18 @@
   };
   let index;
   function buildIndex() {
-    const sections = document.querySelectorAll('main .intro, .workspace-home, .lab-preview, #biology-weekly, .about-topic, .demo, .story, .gallery-grid figure, .research-feature, .publication, [data-daily-briefs] a, .feature-links a, .project-index a, .field-link');
-    return [...sections].map(node => {
-      // The generator emits a time before each date change. Shared dates apply
-      // to both stories, even when their destination URLs have different dates.
-      const briefs = node.closest('[data-daily-briefs]');
+    const sections = document.querySelectorAll('main .intro, .workspace-home, .lab-preview, #biology-weekly, .about-topic, .story, .gallery-grid figure, .research-feature, .publication, [data-home-brief] a, .feature-links a, .field-link');
+    const items = [...sections].map(node => {
+      const briefs = node.closest('[data-home-brief]');
       if (briefs) {
-        const date = node.previousElementSibling?.matches('time')
-          ? node.previousElementSibling : briefs.querySelector('time');
-        const field = node.getAttribute('aria-label')?.split(' · ')[0] || 'Briefing';
-        const topic = field + ' · ' + label(date);
+        const date = briefs.querySelector('time');
+        const topic = label(briefs.querySelector('span'));
         const title = label(node);
         const href = node.getAttribute('href');
         const text = searchable([topic, date.dateTime, title, node.dataset.originalTitle, href.split('/').pop()].join(' '));
         return { node, topic, title, key: searchable(title), id: '', href, text };
       }
-      if (node.matches('.feature-links a, .project-index a, .field-link')) {
+      if (node.matches('.feature-links a, .field-link')) {
         const title = label(node);
         const topic = label(node.closest('section').querySelector('h2'));
         const href = node.getAttribute('href');
@@ -163,6 +159,19 @@
         || (node.matches('a') ? node.getAttribute('href') : null);
       return { node, topic, title, key: searchable(title), id: clean(node.id), text, href };
     });
+    const directory = document.getElementById('workspace-index');
+    if (directory) {
+      for (const {title, topic, href, keywords} of JSON.parse(directory.textContent)) {
+        items.push({ topic, title, href, key: searchable(title), id: '',
+          text: searchable([topic, title, keywords, href].join(' ')) });
+      }
+    }
+    // The three earlier projects keep their searchable study links.
+    for (const [id, title] of [['rfd4', 'RFD4-Proteina'], ['openmm', 'OpenMM × cuPotential'], ['cardiac-eam', '3D cardiac mapping']]) {
+      items.push({ topic: 'Digital Biology', title, href: '/digital-biology/workspace/#' + id,
+        key: searchable(title), id: '', text: searchable(id + ' ' + title) });
+    }
+    return items;
   }
 
   // Keep the immediate, offline index. Fetch recent editions only on search,

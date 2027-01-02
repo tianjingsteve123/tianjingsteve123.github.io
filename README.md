@@ -4,7 +4,7 @@ An English personal homepage for [tianjingsteve123.github.io](https://tianjingst
 
 ## Edit and preview
 
-The complete site is in `site/`. Edit `site/index.html` for biography, demos, research, and writing; edit `site/styles.css` for the base layout and `site/proposal.css`, which loads after it, for the presentation layer. The homepage loads `site/workspace-feature.css` last for its typography, masthead, section layout, search, and music bar. The homepage requires no build step or JavaScript dependency. A small `demo-motion.js` controls the local animation previews. The full interactive demos are self-contained HTML artifacts served from `site/demos/`.
+The complete site is in `site/`. Edit `site/index.html` for biography, research, and writing; edit `site/styles.css` for the base layout and `site/proposal.css`, which loads after it, for the presentation layer. The homepage loads `site/workspace-feature.css` for its typography, masthead, section layout, search, and music bar. The homepage requires no build step or JavaScript dependency. The local `demo-motion.js` handles lazy loading of video posters. The full interactive demos are self-contained HTML artifacts served from `site/demos/`.
 
 ```sh
 python3 -m http.server 8862 --directory site --bind 127.0.0.1
@@ -22,9 +22,9 @@ The homepage AI drug discovery cover uses the same network illustration as the p
 
 For a lead comparing two benchmarks, the optional `highlights.aidd.homepage_ratios` in the weekly issue selects two published metric IDs and their short labels (`rows`), the baseline and comparison labels in order (`series`), and a `caption`. See the 2026-12-21 issue. The generator computes each ratio from its own baseline and checks the figures against the published article. A new lead without matching data returns to the illustrated cover automatically.
 
-Home shows the Inference Daily and Deals headlines below their respective previews. The two `data-home-brief` paragraphs use the same dated links as Workspace. The four illustrated selections under “From my notebook” are handpicked in `site/index.html` and use existing lightweight images. Keep their links pointed at the original articles or section anchors.
+Home shows the Inference Daily and Deals headlines below their respective previews. Each `data-home-brief` paragraph includes its own date and permalink. The four illustrated selections under “From my notebook” are handpicked in `site/index.html` and use existing lightweight images. Keep their links pointed at the original articles or section anchors.
 
-Run `node tools/homepage-previews.cjs` with Sharp 0.35.5 available to regenerate the previews, responsive photos, video posters, and lossless wordmarks from the original images. Apply the printed fingerprints to the corresponding homepage URLs, including each width in `srcset`. Update the PNG fingerprint in the workspace sharing metadata when the sharing image changes. No image processing is needed at deploy time.
+Run `node tools/homepage-previews.cjs` with Sharp 0.35.5 available to regenerate the previews, responsive photos, video posters, and lossless wordmarks from the original images. Apply the printed fingerprints to the corresponding homepage URLs, including each width in `srcset`. Use the same versioned sharing image on the homepage and in Workspace. No image processing is needed at deploy time.
 
 The two paper figures have `-240` and `-360` variants and the two story images have `-640`, `-960` and `-1280` variants next to the originals; the page picks one through `srcset`. The Kīlauea photo also has a `-1644` variant, which stands in for the 2200px original in its `srcset`; the original stays in the tree as the source of the variants. `site/assets/og-card.jpg` is the 1200×630 link-preview card and `site/apple-touch-icon.png` the home-screen icon; both use the homepage typography and colors. The card pairs the portrait with the personal introduction.
 
@@ -44,11 +44,11 @@ See [sources and image provenance](docs/sources.md). Career information came fro
 
 The Kīlauea essay remains in its separate repository. Its existing English and Chinese URLs are linked from the homepage.
 
-## Daily links in Workspace
+## Daily links on the homepage
 
-The existing introductions on the [homepage](https://tianjingsteve123.github.io/#workspace) and [project page](https://tianjingsteve123.github.io/digital-biology/workspace/) link to one article from each daily publication. The biology link goes to the first case in the latest published Deals edition. The computing link opens the public Hugging Face Trending section with its own observation date. Without a snapshot it falls back to the first sourced developer article. Both use dated permalinks. A date without a new story leaves that publication on its last available article.
+The [homepage](https://tianjingsteve123.github.io/) links to one article from each daily publication. The biology link goes to the first case in the latest published Deals edition. The computing link opens the public Hugging Face Trending section with its own observation date. Without a snapshot it falls back to the first sourced developer article. Both use dated permalinks. A date without a new story leaves that publication on its last available article.
 
-Run `python3 tools/sync_workspace.py` after publishing an issue locally. Pages runs it again before upload so either feed can advance independently. It refreshes the two `data-daily-briefs` paragraphs, homepage previews and `site/feed.xml`. The RSS feed includes up to 14 dated entries per briefing stream and selected notebook features. Feed dates use the start of the issue day in Shanghai. Technology uses the publication date and permalink of each rendered `/digital-biology/daily/YYYY-MM-DD/` brief. Only content already under `site/` is eligible. Add new standalone writing to `ESSAYS` in `tools/notebook_feed.py` and run the same sync command. No browser fetch, credentials or third-party services are required. Use `--check` to check an already rendered copy.
+Run `python3 tools/sync_workspace.py` after publishing an issue locally. Pages runs it again before upload so either feed can advance independently. It refreshes the shared Workspace directory, homepage previews and `site/feed.xml`. The RSS feed includes up to 14 dated entries per briefing stream and selected notebook features. Feed dates use the start of the issue day in Shanghai. Technology uses the publication date and permalink of each rendered `/digital-biology/daily/YYYY-MM-DD/` brief. Only content already under `site/` is eligible. Add new standalone writing to `ESSAYS` in `tools/notebook_feed.py` and run the same sync command. No browser fetch, credentials or third-party services are required. Use `--check` to check an already rendered copy.
 
 Homepage search reads related article links from the feed only when opened. Each training or inference issue keeps one RSS entry. A Chinese lead links to its original story and identifies the language. An optional entry in `editorial/home-previews.json` maps its exact article path to `original` and `english` titles. The translation applies only while the source title matches. An English revision automatically replaces it. Keep the homepage and sharing card free of job titles. Link to LinkedIn for career details.
 
@@ -122,7 +122,11 @@ The staging tool checks exact figure contents and immutable lesson history, adds
 
 The [Chinese Pairformer lesson](https://tianjingsteve123.github.io/digital-biology/pairformer-zh/) follows a schematic 120 aa VHH and 280 aa antigen through AF3's single/pair representations, Pairformer and atom-level diffusion. The standalone page uses inline SVG and local controls, with a static overview alongside it. It explains operations and tensor shapes; no model inference, molecular coordinates or measured attention values are presented. Keep the diagrams, accessible labels and numerical examples aligned with the pinned official sources. Preserve the page's silent presentation and check its controls and text at desktop and phone widths.
 
-The [personal homepage](https://tianjingsteve123.github.io/#workspace) and the [Digital Biology Workspace](https://tianjingsteve123.github.io/digital-biology/workspace/) feature the same projects. Both use the preview files in `site/assets/demos/` and share `site/demo-motion.js`. Keep the viewer URLs, code links and media versions in sync. The homepage still accepts `#demos`. The workspace owns project notes, run records and validation. Its static entry page is independent of the weekly generator. Existing backups retain older record types, including industry notes.
+The homepage navigation opens [Digital Biology Workspace](https://tianjingsteve123.github.io/digital-biology/workspace/) directly. Bookmarks at [#workspace](https://tianjingsteve123.github.io/#workspace) and `#demos` resolve to the same page. Readers without JavaScript get the same two topics and destinations in the homepage section.
+
+Edit `editorial/workspace.json` for the cofolding and industry links. Keep the collection title aligned with `editorial/digital-biology/research-notes/research-2027.json`. Run `python3 tools/render_research_collection.py` after editing that collection, then `python3 tools/sync_workspace.py` for both static directories, search indexes and stylesheet versions. The daily previews appear on the homepage profile.
+
+Older bookmarks still open the RFD4, OpenMM and cardiac mapping studies. The workspace keeps the project notes, run records and backup tools under `#lab/Projects`. Existing backups retain earlier record types, including industry notes.
 
 - [RFdiffusion4 / RFD4-Proteina](https://tianjingsteve123.github.io/demos/rfd4/): an interactive replay of six backbone designs from a scaled-down reference model trained on synthetic geometry. The original Chinese viewer is copied from the public `digital-bio` project with its MIT licence.
 - [cuPotential × OpenMM](https://tianjingsteve123.github.io/demos/cupotential/?lang=en&mode=workbench&autoplay=0): a Workbench, Story and Report built exclusively from the project's public synthetic sample. Its values are illustrative and do not report measured performance.
@@ -130,13 +134,10 @@ The [personal homepage](https://tianjingsteve123.github.io/#workspace) and the [
 
 The two molecular projects live in [digital-bio](https://github.com/tianjingsteve123/digital-bio). The exact source revision, data scope and notices are recorded in [sources](docs/sources.md). The Pages workflow checks the example package and renders the two daily links. Training, simulations, benchmarks and the demo frontend build run separately.
 
-## Homepage animations
+## Project preview assets
 
-The homepage uses silent H.264 loops with WebP posters in `site/assets/demos/`.
-They load and play when visible, pause offscreen or in a hidden tab, and respect
-manual Pause. Reduced-motion users can choose Play. The videos also provide
-native controls when JavaScript is unavailable. Full interactive links remain
-available below each preview.
+The earlier project previews are silent H.264 loops with WebP posters in `site/assets/demos/`.
+The directory keeps their URLs in an inert template for the archived projects. Opening the directory makes no requests for those videos.
 
 The RFD4 capture interface and scientific scope are documented in
 [`site/demos/rfd4/PREVIEW.md`](site/demos/rfd4/PREVIEW.md). The separate

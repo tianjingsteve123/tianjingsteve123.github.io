@@ -1,0 +1,73 @@
+/* The directory is also available in the static homepage for readers without scripts. */
+.workspace-directory {
+  --directory-ink:#162e2a;
+  --directory-muted:#495f5b;
+  --directory-accent:#006454;
+  --directory-line:#ceded7;
+  width:100%; max-width:60rem; margin-inline:auto; min-width:0;
+  color:var(--directory-ink); font:400 1.0625rem/1.75 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  text-align:left; container-type:inline-size; overflow-wrap:anywhere;
+}
+.workspace-directory * { box-sizing:border-box; }
+.workspace-directory .workspace-directory-title {
+  margin:0 0 1.5rem; color:var(--directory-ink); font:600 clamp(1.625rem,2.7vw,2.125rem)/1.22 system-ui,sans-serif;
+  letter-spacing:-.035em; text-wrap:balance;
+}
+.workspace-directory .workspace-topics { display:grid; gap:1.25rem; }
+.workspace-directory .workspace-topic {
+  display:grid; grid-template-columns:minmax(0,1fr); gap:1rem; align-items:start;
+  margin:0; padding:clamp(1rem,3.5cqi,1.875rem) clamp(1rem,4cqi,2rem) .875rem;
+  border:1px solid var(--directory-line); border-radius:12px; background:#fff; min-width:0;
+}
+.workspace-directory .workspace-topic-meta { margin:0 0 .55rem; color:var(--directory-muted); font:500 .8125rem/1.6 system-ui,sans-serif; text-wrap:balance; }
+.workspace-directory .workspace-topic :is(h2,h3) {
+  margin:0 0 .625rem; color:var(--directory-ink); font:600 clamp(1.25rem,3cqi,1.5rem)/1.4 system-ui,sans-serif;
+  letter-spacing:-.025em; text-wrap:balance;
+}
+.workspace-directory .workspace-topic .project-title { color:inherit; font:inherit; text-decoration:none; }
+.workspace-directory .workspace-topic-description { margin:0; color:var(--directory-muted); font:inherit; text-wrap:pretty; }
+.workspace-directory .workspace-topic-primary {
+  display:inline-flex; align-items:center; justify-content:space-between; gap:.8rem; min-height:44px;
+  justify-self:start; background:var(--directory-accent); color:white; border-radius:6px; padding:.65rem 1rem;
+  font:600 .9375rem/1.5 system-ui,sans-serif; text-decoration:none;
+}
+.workspace-directory .workspace-topic-links {
+  display:flex; flex-wrap:wrap; align-items:center; gap:0 1.75rem;
+  border-top:1px solid #dfe9e3; padding-top:.5rem; grid-column:1/-1;
+}
+.workspace-directory .workspace-topic-secondary {
+  display:inline-flex; align-items:center; min-height:44px; color:var(--directory-accent); font:500 .9375rem/1.5 system-ui,sans-serif;
+  text-decoration:underline; text-decoration-color:#a5c6bb; text-underline-offset:4px;
+}
+.workspace-directory .workspace-topic-primary:hover { background:#004e42; }
+.workspace-directory :is(.project-title,.workspace-topic-secondary):hover { color:var(--directory-accent); text-decoration:underline; text-underline-offset:4px; }
+.workspace-directory a:focus-visible { outline:3px solid #b86826; outline-offset:4px; border-radius:3px; }
+@container (min-width:44rem) {
+  .workspace-directory .workspace-topic { grid-template-columns:minmax(0,1fr) 10.25rem; gap:1.25rem 2.5rem; }
+  .workspace-directory .workspace-topic-primary { justify-self:stretch; margin-top:1.6rem; }
+}
+@container (max-width:40rem) {
+  .workspace-directory .workspace-directory-title { margin-bottom:1.125rem; }
+  .workspace-directory .workspace-topics { gap:1rem; }
+  .workspace-directory .workspace-topic-description { font-size:1rem; }
+  .workspace-directory .workspace-topic-links { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr)); gap:0 1rem; }
+  .workspace-directory .workspace-topic-primary { justify-self:stretch; }
+}
+@container (min-width:17rem) and (max-width:40rem) {
+  .workspace-directory [data-workspace-topic="cofold"] .workspace-topic-links { grid-template-columns:1fr 1.25fr; gap:0 .5rem; }
+  .workspace-directory [data-workspace-topic="cofold"] .workspace-topic-secondary { font-size:.875rem; }
+}
+@container (max-width:19rem) {
+  .workspace-directory .workspace-directory-title { font-size:1.5rem; }
+}
+@container (min-width:17rem) and (max-width:19rem) {
+  .workspace-directory [data-workspace-topic="cofold"] .workspace-topic-links { grid-template-columns:1fr 1.45fr; }
+  .workspace-directory [data-workspace-topic="cofold"] .workspace-topic-secondary { font-size:.8125rem; }
+}
+#workspace.section { display:block; padding-block:32px 48px; }
+.workspace-layout.is-directory { display:block; width:100%; }
+.workspace-layout.is-directory main { width:min(calc(100% - 40px),60rem); padding-block:clamp(24px,4vw,44px) 48px; }
+.workspace-layout.is-directory #nav, [data-workspace-tools][hidden], #project-library, .workspace-directory-view #local-notes { display:none; }
+@media print {
+  .workspace-directory .workspace-topic { break-inside:avoid; }
+}

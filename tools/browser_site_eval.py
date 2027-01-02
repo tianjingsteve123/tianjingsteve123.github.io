@@ -17,6 +17,8 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / 'site'
 RESULTS = []
+WORKSPACE = '/digital-biology/workspace/'
+TOPICS = ['多模型共折叠评估工作台', '行业研究专题｜生命科学与AI制药']
 ROUTES = [
     '/', '/computer-science/', '/digital-biology/workspace/',
     '/digital-biology/workspace/research-2027/', '/digital-biology/courses/',
@@ -50,8 +52,45 @@ def inspect_page(page, path, width, javascript, origin):
     page.wait_for_timeout(250)
     text = page.locator('main').inner_text()
     overflow = page.evaluate('Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) - innerWidth')
-    result(f'page:{path}:{width}:js={javascript}', response.status == 200 and len(text.strip()) > 350 and overflow <= 3,
+    if path == WORKSPACE:
+        content_ok = (page.locator('[data-workspace-topic] .project-title').all_inner_texts() == TOPICS
+                      and page.locator('[data-workspace-topic]:visible').count() == 2)
+    else:
+        content_ok = len(text.strip()) > 350
+    result(f'page:{path}:{width}:js={javascript}', response.status == 200 and content_ok and overflow <= 3,
            status=response.status, visible_characters=len(text.strip()), overflow_px=overflow)
+
+
+
+def check_workspace(page, origin, width):
+    snapshots = []
+    for path in (WORKSPACE, '/#workspace'):
+        page.goto(origin + path, wait_until='commit')
+        page.wait_for_url(origin + WORKSPACE, wait_until='load', timeout=10000)
+        directory = page.locator('[data-workspace-directory]')
+        directory.wait_for(state='visible', timeout=5000)
+        snapshots.append(directory.evaluate("""root => ({
+          text: root.innerText,
+          titles: [...root.querySelectorAll('.project-title')].map(a => a.innerText),
+          links: [...root.querySelectorAll('a')].map(a => a.getAttribute('href')),
+          layout: [...root.querySelectorAll('article, a')].map(el => {
+            const {x, y, width, height} = el.getBoundingClientRect();
+            return [x, y, width, height];
+          })
+        })"""))
+    first, second = snapshots
+    result(f'workspace-parity:{width}', first == second and first['titles'] == TOPICS
+           and len(set(first['links'])) == 8 and page.locator('main article:visible').count() == 2
+           and page.evaluate('document.documentElement.scrollWidth <= innerWidth'))
+    page.locator('.searchbtn').click()
+    page.locator('[data-global]').fill('Pairformer')
+    result(f'workspace-search:{width}',
+           page.locator('#matches a[href="/digital-biology/pairformer-zh/"]').is_visible())
+    page.keyboard.press('Escape')
+    page.locator('[data-workspace-topic="industry-research"] .workspace-topic-primary').click()
+    page.wait_for_url(origin + WORKSPACE + 'research-2027/')
+    result(f'workspace-collection:{width}', page.locator('h1').inner_text() == TOPICS[1]
+           and page.locator('main article:visible').count() == 8)
 
 
 def main():
@@ -80,6 +119,10 @@ def main():
                                               reduced_motion='reduce')
                 context.route('**/*', local_only)
                 page = context.new_page()
+                try:
+                    check_workspace(page, origin, width)
+                except Exception as error:
+                    result(f'workspace:{width}', False, error=str(error)[:600])
                 for path in ('/computer-science/', '/digital-biology/courses/', '/digital-biology/workspace/cofold/',
                              '/digital-biology/workspace/cofold/source/', '/digital-biology/workspace/cofold/af3-source/'):
                     try:

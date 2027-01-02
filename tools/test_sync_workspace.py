@@ -6,6 +6,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from sync_workspace import PAGES, sync
+from workspace_directory import COLLECTION
 from technology_watch import render_metrics
 
 
@@ -24,9 +25,18 @@ class DailyLinks(unittest.TestCase):
         self.slots = '<p data-home-brief="computing"></p><p data-home-brief="biology"></p>'
         self.write("site/digital-biology/index.html",
                    '<h2 id="aidd-title">AI drug discovery</h2>\n<h3>What counts?</h3>')
+        self.write("site/workspace-directory.css", "body{margin:0}")
+        self.write(COLLECTION, {"title": "Research", "entries": []})
+        self.write("editorial/workspace.json", {
+            "title": "Workspace",
+            "topics": [dict(id=key, title=title, links=[["Open", "/" + key + "/"]],
+                            description="Study", eyebrow="Lab")
+                       for key, title in [("cofold", "Models"), ("industry-research", "Research")]]
+        })
         for page in PAGES:
             prefix = self.cover + self.slots if page == "index.html" else ""
-            self.write("site/" + page, prefix + '<h1>Keep</h1><p data-daily-briefs>Old</p><p>Keep</p>')
+            self.write("site/" + page, prefix + '<link href="/workspace-directory.css"><h1>Keep</h1>'
+                       '<!-- workspace directory --><p>Old</p><!-- /workspace directory --><p>Keep</p>')
         self.deal = dict(id="biology", title="A & B", references=[["Source", "https://example.org/a"]])
         self.publish_bio(self.day)
         self.cs = dict(id="systems", title="Time < 1 s", refs=[["Source", "https://example.org/b"]])
@@ -58,8 +68,21 @@ class DailyLinks(unittest.TestCase):
         )
         for page in PAGES:
             prefix = self.cover + preview if page == "index.html" else ""
-            self.assertEqual((self.root / "site" / page).read_text(),
-                             prefix + f'<h1>Keep</h1><p data-daily-briefs>{text}</p><p>Keep</p>')
+            rendered = (self.root / "site" / page).read_text()
+            self.assertTrue(rendered.startswith(prefix + '<link href="/workspace-directory.css?v='))
+            self.assertIn('<h1>Keep</h1><!-- workspace directory -->', rendered)
+            self.assertTrue(rendered.endswith('<!-- /workspace directory --><p>Keep</p>'))
+            self.assertEqual(rendered.count('data-workspace-topic='), 2)
+            self.assertNotIn('data-daily-briefs', rendered)
+            if page != "index.html":
+                self.assertNotIn('<time ', rendered)
+
+    def test_missing_directory_stops_both_writes(self):
+        workspace = self.root / "site" / PAGES[1]
+        workspace.write_text(workspace.read_text().replace('<!-- workspace directory -->', ''))
+        with self.assertRaisesRegex(ValueError, "one workspace directory"):
+            sync(self.root)
+        self.assertIn(">Old<", (self.root / "site/index.html").read_text())
 
     def test_missing_home_slot_does_not_overwrite_other_work(self):
         home = self.root / "site/index.html"

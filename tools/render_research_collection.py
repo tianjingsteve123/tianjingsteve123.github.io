@@ -1,4 +1,4 @@
-"""Render the January–February research collection from dated evidence records."""
+"""Render the industry research collection from dated evidence records."""
 from html import escape as h
 import json
 from pathlib import Path
@@ -21,24 +21,75 @@ def table(headers, rows, caption):
 
 CSS='''body{margin:0;background:#f7f6f2;color:#1e3435;font:17px/1.8 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1120px;margin:auto;padding:30px clamp(16px,4vw,50px) 70px}a{color:#166b69;text-underline-offset:3px;overflow-wrap:anywhere}a:focus-visible{outline:3px solid #ae6b32;outline-offset:3px}h1{font-size:clamp(30px,4.4vw,48px);line-height:1.24;letter-spacing:-.04em;margin:18px 0}h2{font-size:26px;margin:0 0 16px}h3{font-size:21px;line-height:1.5}p{margin:12px 0}header{border-bottom:1px solid #cbd5ce;padding-bottom:28px}.eyebrow,.meta{font-size:14px;color:#52716c}.lead{font-size:21px;max-width:52em}.toplinks,.toc{display:flex;flex-wrap:wrap;gap:12px 22px}.toc{margin:24px 0;padding:18px 0;border-bottom:1px solid #ccd7d1}.note{padding:18px 22px;background:#e8efeb;border-left:4px solid #2a7770}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin:22px 0}.card{border:1px solid #cbd6cf;background:white;border-radius:12px;padding:23px}.pill{display:inline-block;font-size:13px;line-height:1.5;background:#e8f0e9;border-radius:20px;padding:5px 10px}.action{display:block;margin-top:15px;font-weight:650}section{margin:40px 0;scroll-margin-top:20px}.table-scroll{overflow-x:auto;max-width:100%;border:1px solid #c7d1ca;border-radius:8px}table{border-collapse:collapse;width:100%;min-width:690px;font-size:15px}th,td{text-align:left;vertical-align:top;padding:14px;border-bottom:1px solid #d6ded8}th{background:#edf2ed}caption{text-align:left;padding:12px;font-weight:600}td p{margin:6px 0}.refs{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;margin-top:20px}.refs a{display:inline-block}.audit{background:white;border:1px solid #d0d9d3;border-radius:12px;padding:clamp(18px,3vw,30px)}.number{font-size:14px;color:#39766f;font-weight:700}.limit{font-size:15px;color:#5c655d}.question{border-top:1px solid #e0e6e1;padding-top:12px;font-weight:600}.essay-refs{display:flex;flex-wrap:wrap;gap:14px;font-size:14px}.essay-status{font-size:14px;color:#536f66}footer{font-size:14px;border-top:1px solid #cdd6ce;padding-top:20px;margin-top:40px}@media(max-width:600px){main{padding-top:18px}.lead{font-size:19px}section{margin:30px 0}.card{padding:18px}}'''
 
+HUB_CSS = '''
+h1, .card h3 { text-wrap:balance }
+h2 { font-size:clamp(22px,3vw,26px); line-height:1.4 }
+.toc { margin:0; padding:12px 0; gap:0 22px }
+nav a { display:inline-flex; align-items:center; min-height:44px }
+.cards { margin:14px 0; grid-template-columns:repeat(2,minmax(0,1fr)) }
+.card h3 { margin:12px 0; font-size:clamp(20px,2vw,23px) }
+.card .meta { display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; margin:0 }
+.card p:last-child { margin-bottom:0 }
+.card .limit { border-top:1px solid #d6ded8; padding-top:10px; color:#455d58 }
+.card > a { display:inline-flex; align-items:center; min-height:44px; font-size:15px }
+@media(max-width:700px) {
+  .cards { grid-template-columns:minmax(0,1fr); gap:14px }
+  .toc { font-size:15px; gap:0 16px }
+}
+'''
+
 def page(path,title,lead,body,reviewed='2027-01-02',metadata=''):
     target=SITE/path.strip('/')/'index.html';target.parent.mkdir(parents=True,exist_ok=True)
-    html=f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{h(title)}</title><meta name="description" content="{h(lead,quote=True)}"><link rel="canonical" href="{ORIGIN}{path}"><link rel="icon" href="/favicon.svg"><style>{CSS}</style></head><body><main id="main"><header><nav class="toplinks" aria-label="研究导航">{link('← Workspace','/digital-biology/workspace/')}{link('专题合集',HUB)}{link('Deals','/digital-biology/deals/?lang=zh')}</nav><p class="eyebrow">2027年1—2月 · 生命科学与AI制药 · 核查 {h(reviewed)}</p><h1>{h(title)}</h1><p class="lead">{h(lead)}</p>{metadata}</header>{body}<footer>保留原始发布日期与核查日期。来源事实、作者观点及本专题的分析分别记录。{link('返回专题合集',HUB)}</footer></main></body></html>'''
+    is_hub = path == HUB
+    nav = link('← Workspace','/digital-biology/workspace/')
+    if not is_hub:
+        nav += link('专题合集',HUB)
+    nav += link('Deals','/digital-biology/deals/?lang=zh')
+    label = '专题核查' if is_hub else '2027年1—2月 · 生命科学与AI制药 · 核查'
+    back = link('返回目录','#catalog') if is_hub else link('返回专题合集',HUB)
+    styles = CSS + HUB_CSS if is_hub else CSS
+    html=f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{h(title)}</title><meta name="description" content="{h(lead,quote=True)}"><link rel="canonical" href="{ORIGIN}{path}"><link rel="icon" href="/favicon.svg"><style>{styles}</style></head><body><main id="main"><header><nav class="toplinks" aria-label="研究导航">{nav}</nav><p class="eyebrow">{label} {h(reviewed)}</p><h1>{h(title)}</h1><p class="lead">{h(lead)}</p>{metadata}</header>{body}<footer>保留原始发布日期与核查日期。来源事实、作者观点及本专题的分析分别记录。{back}</footer></main></body></html>'''
     target.write_text(html+'\n')
 
+
+def research_card(entry):
+    date = h(entry['date'])
+    parts = [
+        f'<article class="card" id="{h(entry["id"])}">',
+        f'<p class="meta"><span class="pill">{h(entry["kind"])}</span><time datetime="{date}">{date}</time></p>',
+        f'<h3>{link(entry["title"], entry["url"])}</h3>',
+        f'<p>{h(entry["summary"])}</p>',
+    ]
+    if entry.get('status'):
+        parts.append(f'<p class="limit">{h(entry["status"])}</p>')
+    if entry.get('deals_url') and entry['deals_url'] != entry['url']:
+        parts.append(link(entry['deals_label'], entry['deals_url']))
+    if entry.get('replay_url'):
+        parts.append(f'<a href="{h(entry["replay_url"])}" target="_blank" rel="noopener noreferrer">罕见病回放 ↗</a>')
+    return ''.join(parts) + '</article>'
+
+
 def render_hub():
-    j=read('research-2027.json')
-    cards=''
-    for e in j['entries']:
-        cards+=f'<article class="card"><span class="pill">{h(e["kind"])}</span><h2>{link(e["title"],e["url"])}</h2><p>{h(e["summary"])}</p><p class="meta">{h(e["date"])} · {h(e["status"])}</p><a class="action" href="{h(e["url"])}">进入专题 →</a>'
-        if e['deals_url']!=e['url']:cards+=link('临床、产业与交易解读 →',e['deals_url'])
-        cards+='</article>'
-    body='<nav class="toc" aria-label="本页目录">'+link('研究目录','#catalog')+link('交叉研究框架','#synthesis')+link('JPM27重点交易',JPM)+'</nav>'
-    body+='<p>阅读顺序：先用年度发现建立科学问题，再看产业展望中的产品与价值分配；GitHub专题检查计算证据能支持到哪一步，JPM27交易检验买方为什么为这些证据和权益付款。每篇保留来源日期、核查范围与下一验证节点，可独立阅读。</p>'
-    body+='<section id="catalog"><h2>年度发现 · 产业展望 · GitHub研究 · JPM27交易</h2><div class="cards">'+cards+'</div></section>'
-    body+='<section id="synthesis"><h2>让不同文章回答同一组问题</h2>'+table(['研究层面','交叉线索','判断焦点','下一证据'],[[h(v) for v in row] for row in j['synthesis']],'跨文章研究框架')+'<p class="note">这里的联系是分析框架：不因为某条管线在AI专题中被讨论，就认定它由AI设计；不因为模型或实验提速，就认定临床成功率和投资回报提高。</p></section>'
-    body+='<section id="continuity"><h2>持续研究方式</h2><p>'+h(j['maintenance'])+'</p><p>JPM27按交易金额与战略意义分别判断重要性：保留现金首付款、或有里程碑、地域和适应症权益；对买方组合、靶点通路与下一关键读数作逐笔分析。</p></section>'
-    page(HUB,j['title'],j['description'],body,j['reviewed'])
+    j = read('research-2027.json')
+    groups = j['groups']
+    cards = {key: [] for key in groups}
+    for entry in j['entries']:
+        cards[entry['group']].append(research_card(entry))
+
+    body = '<nav id="catalog" class="toc" aria-label="本页目录">'
+    body += ''.join(link(title, '#' + key) for key, title in groups.items())
+    body += link('交叉研究框架', '#synthesis') + '</nav>'
+    for key, title in groups.items():
+        body += f'<section id="{h(key)}"><h2>{h(title)}</h2><div class="cards">'
+        body += ''.join(cards[key]) + '</div></section>'
+    body += '<section id="synthesis"><h2>交叉研究框架</h2>'
+    body += table(['研究层面','交叉线索','判断焦点','下一证据'],
+                  [[h(v) for v in row] for row in j['synthesis']], '跨文章研究框架')
+    body += '<p class="note">收录在 AI 专题中的管线未必由 AI 设计。模型计算或实验提速，也不足以证明临床成功率或投资回报提高。</p></section>'
+    body += '<section id="continuity"><h2>研究范围与更新方式</h2><p>' + h(j['maintenance']) + '</p>'
+    body += '<p>JPM27 分别评估交易金额与战略意义。分析逐笔区分现金首付款和或有里程碑，核对地域与适应症权益，并结合买方的产品组合、靶点通路和下一项关键结果判断交易价值。</p></section>'
+    page(HUB, j['title'], j['description'], body, j['reviewed'])
+
 
 def render_article():
     j=read('ai-pharma-infrastructure-2027.json')

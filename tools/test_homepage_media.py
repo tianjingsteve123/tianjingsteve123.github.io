@@ -47,8 +47,12 @@ class MediaTests(unittest.TestCase):
 
     def test_section_media(self):
         self.assertRegex(HOME, r'<link id="portrait"[^>]*media="not all"')
-        for section, lead in (("workspace", "rfd4"), ("research", "protein-design"),
-                              ("writing", "luv-sic"), ("gallery", "days-off")):
+        workspace = HOME.split('id="workspace"', 1)[1].split('</section>', 1)[0]
+        self.assertIn('data-workspace-directory', workspace)
+        self.assertNotIn('<video', workspace)
+        self.assertNotIn('data-lead', workspace)
+        for section, lead in (("research", "protein-design"), ("writing", "luv-sic"),
+                              ("gallery", "days-off")):
             with self.subTest(section=section):
                 html = HOME.split(f'<section class="section" id="{section}"', 1)[1].split("</section>", 1)[0]
                 self.assertIn(f'id="{lead}" data-lead>', html)

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-yLezjRmbqBgK9e+Cg+max12drarCQOKCfTdPu2RqANg='; style-src 'self'; img-src 'self'; media-src 'self' data:; frame-src https://w.soundcloud.com; connect-src 'self' https://abacus.jasoncameron.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-iVHtaPou5Xn0Y7DJh7ARCGx6THpyN0VhuqJtWqAoOGg='; style-src 'self'; img-src 'self'; media-src 'self' data:; frame-src https://w.soundcloud.com; connect-src 'self' https://abacus.jasoncameron.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="color-scheme" content="only light">
   <meta name="theme-color" content="#fbf8f1">
@@ -19,6 +19,19 @@
   // Start the selected section's media as soon as its markup is available,
   // before the stylesheets and deferred navigation have finished loading.
   (() => {
+    // Both old bookmarks and in-page fragment changes open the same workspace.
+    const workspacePaths = new Map([
+      ['#workspace', ''], ['#demos', ''], ['#rfd4', '#rfd4'], ['#openmm', '#openmm'],
+      ['#cupotential', '#openmm'], ['#cardiac-eam', '#cardiac-eam']
+    ]);
+    function openWorkspace() {
+      const target = workspacePaths.get(location.hash);
+      if (target === undefined) return false;
+      location.replace('/digital-biology/workspace/' + target);
+      return true;
+    }
+    if (openWorkspace()) return;
+    window.addEventListener('hashchange', openWorkspace);
     if (!location.hash || ['#top', '#profile', '#main'].includes(location.hash)) {
       document.getElementById('portrait').media = 'all';
     } else {
@@ -69,7 +82,7 @@
       }
       if (section) prepare(id === 'demos' ? section : byId(id), true);
       // Keyboard and pointer intent can warm covers, never a recording.
-      for (const link of document.querySelectorAll('.site-nav a[href^="#"], .project-index a[href^="#"]')) {
+      for (const link of document.querySelectorAll('.site-nav a[href^="#"]')) {
         const events = limited ? ['click'] : ['pointerenter', 'pointerdown', 'focus', 'click'];
         const warm = () => {
           prepare(byId(link.hash.slice(1)), false);
@@ -83,7 +96,8 @@
   <link rel="stylesheet" href="styles.css?v=26068d03e3ba">
   <link rel="stylesheet" href="proposal.css?v=5cd11093100b">
   <link rel="stylesheet" href="workspace-feature.css?v=53e4b06226af">
-  <script src="site-navigation.js?v=e466c9fced11" defer fetchpriority="high"></script>
+  <link rel="stylesheet" href="/workspace-directory.css?v=dc64a7e148da">
+  <script src="site-navigation.js?v=d6bf600780cf" defer fetchpriority="high"></script>
   <script src="demo-motion.js?v=8fdc2d386980" defer></script>
   <script src="site-music.js?v=5489aee678b2" defer></script>
   <meta property="og:type" content="website">
@@ -132,7 +146,7 @@
       <a class="biology-link" href="/digital-biology/">Digital Biology <span aria-hidden="true">↗</span></a>
       <nav class="site-nav" aria-label="Main navigation">
         <a href="#profile">Home</a>
-        <a href="#workspace">Workspace</a>
+        <a href="/digital-biology/workspace/">Workspace</a>
         <a href="#research">Research</a>
         <a href="#writing">Writing</a>
         <a href="#gallery">Gallery</a>
@@ -289,7 +303,7 @@
               Why I keep playing Luv(sic) Part 3
             </a>
           </header>
-          <a href="#rfd4">
+          <a href="/digital-biology/workspace/#rfd4">
             <span class="notebook-art">
               <img src="assets/demos/rfd4-poster-preview.webp?v=dffd03d1b4bd" width="960" height="600" loading="lazy" decoding="async" alt="">
             </span>
@@ -329,81 +343,35 @@
 
       <div id="demos" aria-hidden="true"></div>
       <section class="section" id="workspace" aria-labelledby="projects-heading">
-        <div class="section-heading">
-          <span class="number" aria-hidden="true">01</span>
-          <h2 id="projects-heading">Workspaces</h2>
-        </div>
-        <div class="section-content">
-          <p class="section-intro" data-daily-briefs><time datetime="2026-12-31">Dec&nbsp;31</time> · <a href="/digital-biology/deals/2026-12-31/#gempharmatech-nanjing-baimai" aria-label="Digital Biology · Two profit thresholds in the Baimai acquisition">Two profit thresholds in the Baimai acquisition</a> · <time datetime="2027-01-01">Jan&nbsp;1</time> · <a href="/computer-science/#daily/2027-01-01/pr-79134" hreflang="zh" data-original-title="Mamba 状态不再越过 CPU 缓存命中边界" aria-label="Computer Science · vLLM · PR #79134 (in Chinese)">vLLM · PR #79134 (in Chinese)</a></p>
-          <nav class="project-index" aria-label="Workspace shortcuts">
-            <a href="/digital-biology/workspace/">Digital Biology Workspace</a><a href="/computer-science/">Computer Science ↗</a>
-            <a href="#rfd4">RFD4</a><a href="#cupotential">OpenMM</a><a href="#cardiac-eam">Cardiac mapping</a>
-            <a href="/digital-biology/workspace/#lab/Projects">Project notes ↗</a>
-          </nav>
-          <ul class="demo-list" role="list">
-            <li class="demo" id="rfd4" data-lead>
-              <h3><a href="/digital-biology/workspace/#rfd4">RFdiffusion4 / RFD4-Proteina</a></h3>
-              <figure class="demo-preview" aria-label="Animated preview of a recorded backbone design">
-                <video width="960" height="600" controls muted loop playsinline preload="none" loading="lazy" data-poster="assets/demos/rfd4-poster-preview.webp?v=dffd03d1b4bd" aria-label="A recorded protein backbone denoising trajectory" aria-describedby="rfd4-motion-description" data-demo-video="RFD4">
-                  <source media="(max-width: 600px)" src="assets/demos/rfd4-640.mp4?v=2f331e480847" type="video/mp4">
-                  <source src="assets/demos/rfd4-loop.mp4?v=02c9bc3c951f" type="video/mp4">
-                </video>
-                <figcaption class="preview-label">Backbone design <span>Recorded trajectory</span></figcaption>
-                <p class="sr-only" id="rfd4-motion-description">Silent animation: a disordered backbone changes into a generated design as stored denoising frames play and the camera slowly rotates. The loop ends with a hold on the final structure. Playback timing does not represent physical folding time.</p>
-                <button class="motion-toggle" type="button" aria-label="Play RFD4 animation" hidden><span class="motion-symbol" aria-hidden="true">▶</span> <span data-motion-label>Play</span></button>
-              </figure>
-              <p>A small reference model trained on synthetic geometry generated these six protein backbones on a GPU. You can replay the denoising steps and rotate each finished design.</p>
-              <p class="demo-note">The replay fills in frames between recorded steps. Separate runs tested whether the 435M model would fit on one GPU. References · <a href="https://web.rfd4-proteina.org/" rel="noopener noreferrer" target="_blank">AtomWorks Studio ↗</a> · <a href="https://www.youtube.com/watch?v=pVfDxmH0awY" rel="noopener noreferrer" target="_blank">YouTube ↗</a></p>
-              <div class="demo-links">
-                <a href="demos/rfd4/?embed=1&amp;autoplay=0">Replay six designs</a>
-                <a href="demos/rfd4/" hreflang="zh-CN">3D viewer in Chinese</a>
-                <a href="/digital-biology/workspace/#rfd4">435M model run records</a>
-                <a class="field-link" href="/digital-biology/proteina-weekly/">Multi-GPU scaling weekly</a>
-                <a href="https://github.com/tianjingsteve123/digital-bio/tree/main/rfd4-proteina">Code &amp; reproduction notes</a>
-              </div>
-            </li>
-            <li class="demo" id="cupotential">
-              <h3><a href="/digital-biology/workspace/#openmm">cuPotential × OpenMM</a></h3>
-              <figure class="demo-preview" aria-label="Animated preview of the cuPotential complex view">
-                <video width="960" height="600" controls muted loop playsinline preload="none" loading="lazy" data-poster="assets/demos/cupotential-poster-preview.webp?v=b2c15b0d9e15" aria-label="A synthetic molecular complex with an illustrative ligand transformation" aria-describedby="cupotential-motion-description" data-demo-video="cuPotential">
-                  <source media="(max-width: 600px)" src="assets/demos/cupotential-640.mp4?v=fd57d6a899a2" type="video/mp4">
-                  <source src="assets/demos/cupotential-loop.mp4?v=61c9d860f93c" type="video/mp4">
-                </video>
-                <figcaption class="preview-label">Molecular complex <span>Synthetic sample</span></figcaption>
-                <p class="sr-only" id="cupotential-motion-description">Silent animation: the camera rocks around a synthetic protein–ligand complex while two ligand groups fade between states and back. This illustrates a ligand transformation using sample coordinates, not a molecular dynamics trajectory.</p>
-                <button class="motion-toggle" type="button" aria-label="Play cuPotential animation" hidden><span class="motion-symbol" aria-hidden="true">▶</span> <span data-motion-label>Play</span></button>
-              </figure>
-              <p>Can cuPotential speed up relative binding free energy calculations in OpenMM? The guided tour shows the molecular trajectories, compares runs with and without cuPotential and walks through a sample report.</p>
-              <p class="demo-note">The demo uses synthetic data. We still need GPU results to see whether cuPotential saves time at the same accuracy.</p>
-              <div class="demo-links">
-                <a href="demos/cupotential/?lang=en&amp;mode=workbench&amp;sel=edge%3Acomplex&amp;autoplay=0">Explore the complex (desktop)</a>
-                <a href="demos/cupotential/?lang=en&amp;mode=report&amp;autoplay=0">Read the sample report</a>
-                <a href="/digital-biology/workspace/#openmm">RBFE protocol and checks</a>
-                <a href="https://github.com/tianjingsteve123/digital-bio/tree/aee2d097e2df240fd4112a3235498a9184c1a62f/projects/26-cupotential-openmm-md">Code &amp; setup</a>
-              </div>
-            </li>
-            <li class="demo" id="cardiac-eam">
-              <h3><a href="/digital-biology/workspace/#cardiac-eam">3D cardiac mapping</a></h3>
-              <figure class="demo-preview" aria-label="Left ventricular activation replay">
-                <video width="960" height="600" controls muted loop playsinline preload="none" loading="lazy" data-poster="assets/demos/cardiac-eam-poster-preview.webp?v=932214102176" aria-label="Electrical activation across the left ventricle during sinus rhythm" aria-describedby="cardiac-eam-motion-description" data-demo-video="3D cardiac mapping">
-                  <source media="(max-width: 600px)" src="assets/demos/cardiac-eam-640.mp4?v=19c882a9c0f4" type="video/mp4">
-                  <source src="assets/demos/cardiac-eam-loop.mp4?v=37e193ee06e8" type="video/mp4">
-                </video>
-                <figcaption class="preview-label">Activation replay <span>Sinus rhythm</span></figcaption>
-                <p class="sr-only" id="cardiac-eam-motion-description">A yellow band traces electrical activation across a rotating model of the left ventricle. Blue areas activate later, orange areas have just activated, and teal areas activated earlier. Gray marks missing data. The replay aligns recordings from multiple heartbeats.</p>
-                <button class="motion-toggle" type="button" aria-label="Play 3D cardiac mapping animation" hidden><span class="motion-symbol" aria-hidden="true">▶</span> <span data-motion-label>Play</span></button>
-              </figure>
-              <p>One of my former interns now works in cardiac electrophysiology. I’m especially interested in how a 3D map might help a doctor trace an abnormal rhythm back to its source. I used GPT-6.3 Astra to study how catheter recordings become a map like this one.</p>
-              <p class="demo-note">CARTO 3 activation map · Adapted from <a href="https://physionet.org/content/argo/1.0.0/">Orrù et al., ARGO</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></p>
-              <div class="demo-links">
-                <a href="demos/cardiac-eam/">Explore the 3D map</a>
-                <a href="demos/cardiac-eam/#principles">Read the research notes</a>
-                <a href="/digital-biology/workspace/#cardiac-eam">Reproduce the map</a>
-                <a href="https://github.com/tianjingsteve123/tianjingsteve123.github.io/tree/6b181c6bff86d9479603e0250004949740d2217f/site/demos/cardiac-eam">Code &amp; tests</a>
-              </div>
-            </li>
-          </ul>
-        </div>
+<!-- workspace directory -->
+<div class="workspace-directory" data-workspace-directory lang="zh-CN">
+<h2 class="workspace-directory-title" lang="en" id="projects-heading">Digital Biology Workspace</h2>
+<div class="workspace-topics">
+<article class="workspace-topic" data-workspace-topic="cofold" aria-labelledby="cofold-title">
+<div class="workspace-topic-copy">
+<p class="workspace-topic-meta">Tianjing Molecular Systems&nbsp;· CoFold Arena / FoldBench</p>
+<h3 id="cofold-title"><a class="project-title" href="/digital-biology/workspace/cofold/">多模型共折叠评估工作台</a></h3>
+<p class="workspace-topic-description">多跑一个模型，能补上哪些漏掉的目标？在同一批样本中找出只有一个模型达标的案例，对照三维实验结构检查分子界面。</p></div>
+<a class="workspace-topic-primary" href="/digital-biology/workspace/cofold/">打开评估工作台 <span aria-hidden="true">→</span></a>
+<div class="workspace-topic-links">
+<a class="workspace-topic-secondary" href="/digital-biology/workspace/cofold/evaluation/">中文评估教程</a>
+<a class="workspace-topic-secondary" href="/digital-biology/workspace/cofold/deep-dive/">AF3 models deep dive</a>
+<a class="workspace-topic-secondary" href="/digital-biology/workspace/cofold/learn/">中英文课程路线</a>
+<a class="workspace-topic-secondary" href="/digital-biology/workspace/cofold/architecture/">AF3 架构与源码</a>
+</div></article>
+<article class="workspace-topic" data-workspace-topic="industry-research" aria-labelledby="research-2027-title">
+<div class="workspace-topic-copy">
+<p class="workspace-topic-meta">临床试验&nbsp;· AI 研究方法&nbsp;· 科学发现&nbsp;· 产业与交易</p>
+<h3 id="research-2027-title"><a class="project-title" href="/digital-biology/workspace/research-2027/">行业研究专题｜生命科学与AI制药</a></h3>
+<p class="workspace-topic-description">从论文、开源代码和临床试验中核对候选药的进展。结合适应症、竞品和授权条款，分析药企为何愿意为一项资产付费。</p></div>
+<a class="workspace-topic-primary" href="/digital-biology/workspace/research-2027/">浏览研究专题 <span aria-hidden="true">→</span></a>
+<div class="workspace-topic-links">
+<a class="workspace-topic-secondary" href="/digital-biology/workspace/anticancer-molecules-72/">72 个抗癌候选分子核查</a>
+<a class="workspace-topic-secondary" href="/digital-biology/deals/analysis/jpm27/?lang=zh">JPM27 靶点与交易追踪</a>
+</div></article>
+</div></div>
+<script type="application/json" id="workspace-index">[{"href":"/digital-biology/workspace/cofold/","title":"多模型共折叠评估工作台","topic":"Tianjing Molecular Systems · CoFold Arena / FoldBench","keywords":"打开评估工作台 多跑一个模型，能补上哪些漏掉的目标？在同一批样本中找出只有一个模型达标的案例，对照三维实验结构检查分子界面。 Tianjing Molecular Systems AF3 AF3-TF AlphaFold 3 OpenFold3 OFold-High OpenDDE-v2 Mol-1 ESMFold2 Protenix v1 v2 Promera-2 CoFold Arena FoldBench DockQ 3D MSA 模型评测 结构评估 教程 源码训练 AF3 models deep dive"},{"href":"/digital-biology/workspace/cofold/evaluation/","title":"中文评估教程","topic":"多模型共折叠评估工作台","keywords":""},{"href":"/digital-biology/workspace/cofold/deep-dive/","title":"AF3 models deep dive","topic":"多模型共折叠评估工作台","keywords":""},{"href":"/digital-biology/workspace/cofold/learn/","title":"中英文课程路线","topic":"多模型共折叠评估工作台","keywords":""},{"href":"/digital-biology/workspace/cofold/architecture/","title":"AF3 架构与源码","topic":"多模型共折叠评估工作台","keywords":""},{"href":"/digital-biology/workspace/research-2027/","title":"行业研究专题｜生命科学与AI制药","topic":"临床试验 · AI 研究方法 · 科学发现 · 产业与交易","keywords":"浏览研究专题 从论文、开源代码和临床试验中核对候选药的进展。结合适应症、竞品和授权条款，分析药企为何愿意为一项资产付费。 年度总结 产业展望 生命科学 AI制药 药企 BD 交易 靶点 信号通路 适应症"},{"href":"/digital-biology/workspace/anticancer-molecules-72/","title":"72个抗癌候选分子：结构设计与证据边界","topic":"GitHub深度研究","keywords":"2027-01-02 独立复算12个面板的选择性，核查128飞秒轨迹、OpenMM归档、结构口袋与许可，连接通路、适应症和BD判断。 Selaginella KRAS PARP1 OpenMM GitHub 72 个抗癌候选分子核查"},{"href":"/digital-biology/deals/analysis/jpm27/?lang=zh","title":"JPM27：从靶点、通路到BD逻辑","topic":"JPM27重点交易","keywords":"2027-01-02 跟进重点授权、并购与融资，拆解适应症、竞品、买方意图、现金承诺及地域权益。 信号通路 适应症 买方 BD JPM27 靶点与交易追踪"},{"href":"/digital-biology/deals/clinical-watch-2027/","title":"2027 年临床试验，哪些结果会改变判断？","topic":"临床试验观察","keywords":"2027-01-01 房颤抗凝能否减少出血，免清淋 CAR-T 能否改善患者的日常生活，依沃西单抗能否延长生存？详读三项Ⅲ期研究，另附减重、降脂等六个方向的试验时间表。 阿尔法Biotech Alpha Lab 2027 年最值得关注的十大临床试验 HARMONi-3 依沃西单抗 ivonescimab milvexian 房颤 LIBREXIA AF Descartes-08 AURORA CAR-T 免清淋 重症肌无力 clinical trial readouts NCT05899608 NCT05757869 NCT06799247 MARITIME-1 maridebart cafraglutide（MariTide） NCT06858839 减重 AZURE-LDL laroprovstat（AZD0780） NCT07000123 降脂 TroFuse-004 芦康沙妥珠单抗（sacituzumab tirumotecan） NCT06074588 抗体偶联药物（ADC） RASolve 301 daraxonrasib（RMC-6236） NCT06881784 广谱 RAS 抑制剂 INTerpath-005 intismeran autogene（V940） NCT06305767 肿瘤疫苗 TRAILBLAZER-ALZ 3 多奈单抗（donanemab） NCT05026866 阿尔茨海默病预防 "},{"href":"/digital-biology/ai-discovered-zh/","title":"107 个“AI 发现”的候选药，临床进展如何？","topic":"论文导读","keywords":"2026-12-27 25 个分子有明确的Ⅱ期结局，其中 12 个结果阳性，7 个进入Ⅲ期或获批。同一批分子，换个口径就差了 5 个。 AI-discovered AI-derived drug candidates Georgi Tancev AI Chemistry clinical trials rentosertib 10.3390/aichem1040023 "},{"href":"/digital-biology/biomni-swarm-zh/","title":"Biomni Swarm 罕见病图谱","topic":"多智能体研究回放","keywords":"2026-12-28 500 个智能体为 100 种罕见病整理出 4,539 条关系。另两段回放记录了 50 次 CYP 抑制预测实验，以及智能体如何给 33 个肿瘤免疫治疗假说排名。 知识图谱 100 种罕见病 Phylo Biomni Lab Swarm agent replay multi-agent rare disease atlas Orphanet knowledge graph OpenADMET CYP inhibition macro-RMSE checkpoint therapy immunotherapy Elo 多智能体 免疫检查点 假设 "},{"href":"/digital-biology/pairformer-zh/","title":"从 400 个残基到三维复合物","topic":"中文图解","keywords":"2026-12-26 以 120 aa 的 VHH 和 280 aa 的抗原为例，图解 Pairformer 怎样更新 single 和 pair，扩散模型又怎样生成原子坐标。这里用图示说明原理，没有运行结构预测。 AF3 AlphaFold 3 Pairformer "},{"href":"/digital-biology/workspace/wanwu-e265/","title":"万物生长 E.265：十项发现的证据地图","topic":"年度发现","keywords":"2026-12-29 逐项核对原始论文、公司及临床试验注册号。节目全文尚未取得，所列文献与节目引文的对应关系仍待确认。  "},{"href":"/digital-biology/workspace/ai-pharma-infrastructure-2027/","title":"当AI成为基础设施，药企靠什么竞争？","topic":"产业展望","keywords":"2027-01-01 核验十条战略判断涉及的数字、临床与合作，再连接产品差异化、研发体系和价值分配。  "}]</script>
+<!-- /workspace directory -->
       </section>
 
       <section class="section" id="research" aria-labelledby="research-heading">
@@ -833,7 +801,7 @@
               <source type="image/avif" srcset="assets/about/digital-biology-workbench.avif">
               <img class="about-topic-image" src="assets/about/digital-biology-workbench.jpg" width="720" height="480" alt="Illustrated lab workbench with a protein model on a monitor and an automated liquid-handling robot" loading="lazy" decoding="async">
             </picture>
-            <p>I’ve worked on <a href="#protein-design">protein structure prediction and de novo design</a> as well as <a href="#cupotential">molecular dynamics simulations</a>. I’ve also worked with teams in China on AI tools for drug discovery.</p>
+            <p>I’ve worked on <a href="#protein-design">protein structure prediction and de novo design</a> as well as <a href="/digital-biology/workspace/#openmm">molecular dynamics simulations</a>. I’ve also worked with teams in China on AI tools for drug discovery.</p>
             <p>I’m curious how AI might change which drugs researchers choose to pursue. If two studies disagree about a target, an agent could flag the discrepancy and help the team weigh the evidence before deciding what to test next.</p>
             <p>Over the next five to ten years, I’d like to work with researchers and engineers on tools that other developers can try for themselves. I hope that sharing the tools and publishing what we learn will bring more developers into digital biology.</p>
             <ul class="about-directions">

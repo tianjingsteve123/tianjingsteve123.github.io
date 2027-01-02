@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#153d36">
   <title>Digital Biology Workspace</title>
   <link rel="alternate" type="application/rss+xml" title="Tianjing Zhang · Notes and briefings" href="/feed.xml">
-  <meta name="description" content="Compare cofolding models on shared benchmarks, inspect experimental structures and explore RFD4-Proteina, cuPotential × OpenMM and cardiac mapping.">
+  <meta name="description" content="Compare cofolding models and review life-science research, clinical evidence and AI drug discovery.">
   <meta property="og:title" content="Digital Biology Workspace">
-  <meta property="og:description" content="Compare cofolding predictions and review experimental structures, protein design, molecular simulation and cardiac mapping.">
-  <meta property="og:image" content="https://tianjingsteve123.github.io/assets/demos/cardiac-eam-poster-preview.jpg">
+  <meta property="og:description" content="Two research themes: a multi-model cofolding workbench and evidence reviews in life sciences and AI drug discovery.">
+  <meta property="og:image" content="https://tianjingsteve123.github.io/assets/og-card.jpg?v=e616afd551a9">
   <meta property="og:url" content="https://tianjingsteve123.github.io/digital-biology/workspace/">
   <link rel="canonical" href="https://tianjingsteve123.github.io/digital-biology/workspace/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -311,6 +311,7 @@ main { padding-top:clamp(1.35rem,2.3vw,2rem) }
 }
 @media(max-width:50rem){
   .mastInner { gap:0 .4rem; padding-top:.5rem }
+  .mast .brand { max-width:calc(100% - 3rem); white-space:normal; line-height:1.15; overflow-wrap:anywhere }
   .sections { flex-wrap:wrap; gap:0 .5rem }
   .sections a { padding:0; min-height:2.8rem; font-size:.94rem }
 }
@@ -404,9 +405,6 @@ details[open]>summary::after {content:"−"}
 }
 </style>
   <style>
-    #biomni-actions {grid-template-columns:1fr;gap:.6rem}
-    @media(max-width:38rem) { #projects #biomni-actions {display:grid;grid-template-columns:repeat(auto-fit,minmax(8.6rem,1fr));width:100%} }
-    #biomni-actions a {min-height:2.75rem;white-space:nowrap}
     @media screen and (min-width: 78rem) {
       .workspace-layout { display:grid; grid-template-columns:11rem minmax(0,1fr); gap:2rem; width:min(94%,85rem); margin:auto }
       .workspace-layout main { width:100%; min-width:0 }
@@ -415,12 +413,13 @@ details[open]>summary::after {content:"−"}
       .workspace-layout #nav a.on { border-color:currentColor; background:#12604d0d }
     }
   </style>
+  <link rel="stylesheet" href="/workspace-directory.css?v=dc64a7e148da">
   <noscript><style>
     .workspace-layout { display:block }
     #nav,.evidence,.searchbtn,footer button { display: none !important }
   </style></noscript>
 </head>
-<body>
+<body class="workspace-directory-view">
   <a class="skip" href="#main" onclick="document.getElementById('main').focus();return false">Skip to content</a>
   <header class="mast">
     <div class="mastInner">
@@ -435,73 +434,41 @@ details[open]>summary::after {content:"−"}
       <button class="iconbtn searchbtn" data-act="search" aria-label="Search workspace" title="Search (Ctrl or Command + K)"></button>
     </div>
   </header>
-  <div class="workspace-layout">
-  <nav aria-label="Workspace" id="nav"></nav>
+  <div class="workspace-layout is-directory">
+  <nav aria-label="Workspace" id="nav" hidden></nav>
   <main id="main" tabindex="-1">
     <div id="projects">
-      <header class="topline">
-        <div>
-          <h1>Digital Biology Workspace</h1>
-          <p>Follow a research question from model comparison to a reproducible experiment. Open the cofolding workbench for shared benchmarks, the research collection for evidence reviews, or the project notes for recorded results.</p>
-          <p class="sub">Directory reviewed <time datetime="2027-01-02">January 2, 2027</time> · <a href="/digital-biology/courses/">Learning paths and lesson library</a> · <a href="/digital-biology/archive/">Dated briefings</a></p>
-          <p data-daily-briefs><time datetime="2026-12-31">Dec&nbsp;31</time> · <a href="/digital-biology/deals/2026-12-31/#gempharmatech-nanjing-baimai" aria-label="Digital Biology · Two profit thresholds in the Baimai acquisition">Two profit thresholds in the Baimai acquisition</a> · <time datetime="2027-01-01">Jan&nbsp;1</time> · <a href="/computer-science/#daily/2027-01-01/pr-79134" hreflang="zh" data-original-title="Mamba 状态不再越过 CPU 缓存命中边界" aria-label="Computer Science · vLLM · PR #79134 (in Chinese)">vLLM · PR #79134 (in Chinese)</a></p>
-        </div>
-      </header>
-      <aside class="project-item" lang="zh-CN" aria-labelledby="cofold-title" data-keywords="Tianjing Molecular Systems AF3 AF3-TF AlphaFold 3 OpenFold3 OFold-High OpenDDE-v2 Mol-1 ESMFold2 Protenix v1 v2 Promera-2 CoFold Arena FoldBench DockQ 3D MSA 模型评测 结构评估 教程 源码训练 AF3 models deep dive">
-        <div><div class="sub">Tianjing Molecular Systems · CoFold Arena / FoldBench</div>
-          <h2 id="cofold-title"><a class="project-title" href="/digital-biology/workspace/cofold/">多模型共折叠评估工作台</a></h2>
-          <p>多跑一个模型，能补上哪些漏掉的目标？在同一批样本上比较模型，筛出只有一方达标的案例，再打开三维实验结构检查界面。</p>
-        </div>
-        <div class="actions">
-          <a class="btn primary" href="/digital-biology/workspace/cofold/">打开评估工作台 →</a>
-          <a class="linkbtn" href="/digital-biology/workspace/cofold/evaluation/">中文评估教程 →</a>
-          <a class="linkbtn" href="/digital-biology/workspace/cofold/deep-dive/">AF3 models deep dive →</a>
-          <a class="linkbtn" href="/digital-biology/workspace/cofold/learn/">中英文课程路线 →</a>
-          <a class="linkbtn" href="/digital-biology/workspace/cofold/architecture/">AF3 架构与源码 →</a>
-        </div>
-      </aside>
-      <aside class="project-item" lang="zh-CN" aria-labelledby="research-2027-title" data-keywords="2027 1月 2月 年度总结 生命科学 AI制药 JPM27 BD 交易 靶点 信号通路 适应症 万物生长 E.265 Selaginella GitHub anticancer-molecules-72 KRAS PARP1 OpenMM 抗癌">
-        <div><div class="sub">2027年1—2月 · 年度发现 / 产业展望 / GitHub研究 / JPM27交易</div>
-          <h2 id="research-2027-title"><a class="project-title" href="/digital-biology/workspace/research-2027/">2027年初研究专题｜生命科学与AI制药</a></h2>
-          <p>持续收纳年度总结、产业展望与GitHub深度研究，核对论文、计算结果和临床证据。新增72个抗癌候选分子审计；JPM27交易结合靶点、通路、适应症与买方BD逻辑展开。</p>
-        </div>
-        <div class="actions">
-          <a class="btn primary" href="/digital-biology/workspace/research-2027/">浏览研究专题合集 →</a>
-          <a class="btn" href="/digital-biology/workspace/anticancer-molecules-72/">72个抗癌分子：GitHub核查 →</a>
-          <a class="btn" href="/digital-biology/deals/analysis/jpm27/?lang=zh">JPM27靶点与交易追踪 →</a>
-        </div>
-      </aside>
-      <aside class="project-item" lang="zh-CN" aria-labelledby="trials-2027-title" data-keywords="阿尔法Biotech Alpha Lab 2027 年最值得关注的十大临床试验 HARMONi-3 依沃西单抗 ivonescimab milvexian 房颤 LIBREXIA AF Descartes-08 AURORA CAR-T 免清淋 重症肌无力 clinical trial readouts NCT05899608 NCT05757869 NCT06799247 MARITIME-1 maridebart cafraglutide（MariTide） NCT06858839 减重 AZURE-LDL laroprovstat（AZD0780） NCT07000123 降脂 TroFuse-004 芦康沙妥珠单抗（sacituzumab tirumotecan） NCT06074588 抗体偶联药物（ADC） RASolve 301 daraxonrasib（RMC-6236） NCT06881784 广谱 RAS 抑制剂 INTerpath-005 intismeran autogene（V940） NCT06305767 肿瘤疫苗 TRAILBLAZER-ALZ 3 多奈单抗（donanemab） NCT05026866 阿尔茨海默病预防">
-        <div><div class="sub">临床试验观察 · 2027-01-01</div>
-          <h2 id="trials-2027-title"><a class="project-title" href="/digital-biology/deals/clinical-watch-2027/">2027 年临床试验，哪些结果会改变判断？</a></h2>
-          <p>房颤抗凝能否减少出血，免清淋 CAR-T 能否改善患者的日常生活，依沃西单抗能否延长生存？详读三项Ⅲ期研究，另附减重、降脂等六个方向的试验时间表。</p>
-        </div>
-        <a class="btn primary" href="/digital-biology/deals/clinical-watch-2027/">查看试验与时间表 →</a>
-      </aside>
-      <aside class="project-item" lang="zh-CN" aria-labelledby="biomni-title" data-keywords="知识图谱 100 种罕见病 Phylo Biomni Lab Swarm agent replay multi-agent rare disease atlas Orphanet knowledge graph OpenADMET CYP inhibition macro-RMSE checkpoint therapy immunotherapy Elo 多智能体 免疫检查点 假设">
-        <div><div class="sub">多智能体研究回放 · 2026-12-28</div>
-          <h2 id="biomni-title"><a class="project-title" href="/digital-biology/biomni-swarm-zh/">Biomni Swarm 罕见病图谱</a></h2>
-          <p>500 个智能体为 100 种罕见病整理出 4,539 条关系。另两段回放记录了 50 次 CYP 抑制预测实验，以及智能体如何给 33 个肿瘤免疫治疗假说排名。</p>
-        </div>
-        <div id="biomni-actions">
-          <a class="btn primary" href="/digital-biology/biomni-swarm-zh/">三组案例图解 →</a>
-          <a class="btn" href="https://biomni.phylo.bio/replay/share_e0967dcbdf52481e8ce09892bf190be8" target="_blank" rel="noopener noreferrer">罕见病回放 ↗</a>
-        </div>
-      </aside>
-      <aside class="project-item" lang="zh-CN" aria-labelledby="ai-discovered-title" data-keywords="AI-discovered AI-derived drug candidates Georgi Tancev AI Chemistry clinical trials rentosertib 10.3390/aichem1040023">
-        <div><div class="sub">论文导读 · 2026-12-27</div>
-          <h2 id="ai-discovered-title"><a class="project-title" href="/digital-biology/ai-discovered-zh/">107 个“AI 发现”的候选药，临床进展如何？</a></h2>
-          <p>25 个分子有明确的Ⅱ期结局，其中 12 个结果阳性，7 个进入Ⅲ期或获批。同一批分子，换个口径就差了 5 个。</p>
-        </div>
-        <a class="btn primary" href="/digital-biology/ai-discovered-zh/">阅读中文导读 →</a>
-      </aside>
-      <aside class="project-item" lang="zh-CN" aria-labelledby="pairformer-lesson-title">
-        <div><div class="sub">中文图解 · 2026-12-26</div>
-          <h2 id="pairformer-lesson-title"><a class="project-title" href="/digital-biology/pairformer-zh/">从 400 个残基到三维复合物</a></h2>
-          <p>以 120 aa 的 VHH 和 280 aa 的抗原为例，图解 Pairformer 怎样更新 single 和 pair，扩散模型又怎样生成原子坐标。这里用图示说明原理，没有运行结构预测。</p>
-        </div>
-        <a class="btn primary" href="/digital-biology/pairformer-zh/">打开中文图解 →</a>
-      </aside>
+<!-- workspace directory -->
+<div class="workspace-directory" data-workspace-directory lang="zh-CN">
+<h1 class="workspace-directory-title" lang="en" id="projects-heading">Digital Biology Workspace</h1>
+<div class="workspace-topics">
+<article class="workspace-topic" data-workspace-topic="cofold" aria-labelledby="cofold-title">
+<div class="workspace-topic-copy">
+<p class="workspace-topic-meta">Tianjing Molecular Systems&nbsp;· CoFold Arena / FoldBench</p>
+<h2 id="cofold-title"><a class="project-title" href="/digital-biology/workspace/cofold/">多模型共折叠评估工作台</a></h2>
+<p class="workspace-topic-description">多跑一个模型，能补上哪些漏掉的目标？在同一批样本中找出只有一个模型达标的案例，对照三维实验结构检查分子界面。</p></div>
+<a class="workspace-topic-primary" href="/digital-biology/workspace/cofold/">打开评估工作台 <span aria-hidden="true">→</span></a>
+<div class="workspace-topic-links">
+<a class="workspace-topic-secondary" href="/digital-biology/workspace/cofold/evaluation/">中文评估教程</a>
+<a class="workspace-topic-secondary" href="/digital-biology/workspace/cofold/deep-dive/">AF3 models deep dive</a>
+<a class="workspace-topic-secondary" href="/digital-biology/workspace/cofold/learn/">中英文课程路线</a>
+<a class="workspace-topic-secondary" href="/digital-biology/workspace/cofold/architecture/">AF3 架构与源码</a>
+</div></article>
+<article class="workspace-topic" data-workspace-topic="industry-research" aria-labelledby="research-2027-title">
+<div class="workspace-topic-copy">
+<p class="workspace-topic-meta">临床试验&nbsp;· AI 研究方法&nbsp;· 科学发现&nbsp;· 产业与交易</p>
+<h2 id="research-2027-title"><a class="project-title" href="/digital-biology/workspace/research-2027/">行业研究专题｜生命科学与AI制药</a></h2>
+<p class="workspace-topic-description">从论文、开源代码和临床试验中核对候选药的进展。结合适应症、竞品和授权条款，分析药企为何愿意为一项资产付费。</p></div>
+<a class="workspace-topic-primary" href="/digital-biology/workspace/research-2027/">浏览研究专题 <span aria-hidden="true">→</span></a>
+<div class="workspace-topic-links">
+<a class="workspace-topic-secondary" href="/digital-biology/workspace/anticancer-molecules-72/">72 个抗癌候选分子核查</a>
+<a class="workspace-topic-secondary" href="/digital-biology/deals/analysis/jpm27/?lang=zh">JPM27 靶点与交易追踪</a>
+</div></article>
+</div></div>
+<script type="application/json" id="workspace-index">[{"href":"/digital-biology/workspace/cofold/","title":"多模型共折叠评估工作台","topic":"Tianjing Molecular Systems · CoFold Arena / FoldBench","keywords":"打开评估工作台 多跑一个模型，能补上哪些漏掉的目标？在同一批样本中找出只有一个模型达标的案例，对照三维实验结构检查分子界面。 Tianjing Molecular Systems AF3 AF3-TF AlphaFold 3 OpenFold3 OFold-High OpenDDE-v2 Mol-1 ESMFold2 Protenix v1 v2 Promera-2 CoFold Arena FoldBench DockQ 3D MSA 模型评测 结构评估 教程 源码训练 AF3 models deep dive"},{"href":"/digital-biology/workspace/cofold/evaluation/","title":"中文评估教程","topic":"多模型共折叠评估工作台","keywords":""},{"href":"/digital-biology/workspace/cofold/deep-dive/","title":"AF3 models deep dive","topic":"多模型共折叠评估工作台","keywords":""},{"href":"/digital-biology/workspace/cofold/learn/","title":"中英文课程路线","topic":"多模型共折叠评估工作台","keywords":""},{"href":"/digital-biology/workspace/cofold/architecture/","title":"AF3 架构与源码","topic":"多模型共折叠评估工作台","keywords":""},{"href":"/digital-biology/workspace/research-2027/","title":"行业研究专题｜生命科学与AI制药","topic":"临床试验 · AI 研究方法 · 科学发现 · 产业与交易","keywords":"浏览研究专题 从论文、开源代码和临床试验中核对候选药的进展。结合适应症、竞品和授权条款，分析药企为何愿意为一项资产付费。 年度总结 产业展望 生命科学 AI制药 药企 BD 交易 靶点 信号通路 适应症"},{"href":"/digital-biology/workspace/anticancer-molecules-72/","title":"72个抗癌候选分子：结构设计与证据边界","topic":"GitHub深度研究","keywords":"2027-01-02 独立复算12个面板的选择性，核查128飞秒轨迹、OpenMM归档、结构口袋与许可，连接通路、适应症和BD判断。 Selaginella KRAS PARP1 OpenMM GitHub 72 个抗癌候选分子核查"},{"href":"/digital-biology/deals/analysis/jpm27/?lang=zh","title":"JPM27：从靶点、通路到BD逻辑","topic":"JPM27重点交易","keywords":"2027-01-02 跟进重点授权、并购与融资，拆解适应症、竞品、买方意图、现金承诺及地域权益。 信号通路 适应症 买方 BD JPM27 靶点与交易追踪"},{"href":"/digital-biology/deals/clinical-watch-2027/","title":"2027 年临床试验，哪些结果会改变判断？","topic":"临床试验观察","keywords":"2027-01-01 房颤抗凝能否减少出血，免清淋 CAR-T 能否改善患者的日常生活，依沃西单抗能否延长生存？详读三项Ⅲ期研究，另附减重、降脂等六个方向的试验时间表。 阿尔法Biotech Alpha Lab 2027 年最值得关注的十大临床试验 HARMONi-3 依沃西单抗 ivonescimab milvexian 房颤 LIBREXIA AF Descartes-08 AURORA CAR-T 免清淋 重症肌无力 clinical trial readouts NCT05899608 NCT05757869 NCT06799247 MARITIME-1 maridebart cafraglutide（MariTide） NCT06858839 减重 AZURE-LDL laroprovstat（AZD0780） NCT07000123 降脂 TroFuse-004 芦康沙妥珠单抗（sacituzumab tirumotecan） NCT06074588 抗体偶联药物（ADC） RASolve 301 daraxonrasib（RMC-6236） NCT06881784 广谱 RAS 抑制剂 INTerpath-005 intismeran autogene（V940） NCT06305767 肿瘤疫苗 TRAILBLAZER-ALZ 3 多奈单抗（donanemab） NCT05026866 阿尔茨海默病预防 "},{"href":"/digital-biology/ai-discovered-zh/","title":"107 个“AI 发现”的候选药，临床进展如何？","topic":"论文导读","keywords":"2026-12-27 25 个分子有明确的Ⅱ期结局，其中 12 个结果阳性，7 个进入Ⅲ期或获批。同一批分子，换个口径就差了 5 个。 AI-discovered AI-derived drug candidates Georgi Tancev AI Chemistry clinical trials rentosertib 10.3390/aichem1040023 "},{"href":"/digital-biology/biomni-swarm-zh/","title":"Biomni Swarm 罕见病图谱","topic":"多智能体研究回放","keywords":"2026-12-28 500 个智能体为 100 种罕见病整理出 4,539 条关系。另两段回放记录了 50 次 CYP 抑制预测实验，以及智能体如何给 33 个肿瘤免疫治疗假说排名。 知识图谱 100 种罕见病 Phylo Biomni Lab Swarm agent replay multi-agent rare disease atlas Orphanet knowledge graph OpenADMET CYP inhibition macro-RMSE checkpoint therapy immunotherapy Elo 多智能体 免疫检查点 假设 "},{"href":"/digital-biology/pairformer-zh/","title":"从 400 个残基到三维复合物","topic":"中文图解","keywords":"2026-12-26 以 120 aa 的 VHH 和 280 aa 的抗原为例，图解 Pairformer 怎样更新 single 和 pair，扩散模型又怎样生成原子坐标。这里用图示说明原理，没有运行结构预测。 AF3 AlphaFold 3 Pairformer "},{"href":"/digital-biology/workspace/wanwu-e265/","title":"万物生长 E.265：十项发现的证据地图","topic":"年度发现","keywords":"2026-12-29 逐项核对原始论文、公司及临床试验注册号。节目全文尚未取得，所列文献与节目引文的对应关系仍待确认。  "},{"href":"/digital-biology/workspace/ai-pharma-infrastructure-2027/","title":"当AI成为基础设施，药企靠什么竞争？","topic":"产业展望","keywords":"2027-01-01 核验十条战略判断涉及的数字、临床与合作，再连接产品差异化、研发体系和价值分配。  "}]</script>
+<!-- /workspace directory -->
+    </div>
+    <template id="project-library">
       <div class="project-grid">
         <article class="project" data-project="rfd4">
           <figure class="demo-preview" aria-label="Animated preview of a recorded backbone design">
@@ -593,17 +560,15 @@ details[open]>summary::after {content:"−"}
         </article>
       </div>
       <p class="credit">Cardiac mapping adapted from <a href="https://physionet.org/content/argo/1.0.0/">Orrù et al., ARGO 1.0.0</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></p>
-      <noscript>Enable JavaScript for project notes, validation details and the run log.</noscript>
-    </div>
+    </template>
     <div id="notebook" hidden></div>
   </main>
   </div>
-  <script defer src="/demo-motion.js?v=ecad67146132"></script>
   <details id="local-notes" hidden><summary>My saved notes</summary></details>
   <script defer src="../local-notes.js?v=03fe47b51632"></script>
   <footer>
     <a class="footerbrand" href="/">Tianjing Zhang</a>
-    <div class="rowflex">
+    <div class="rowflex" id="workspace-tools" data-workspace-tools hidden>
       <span id="mode"></span>
       <button class="linkbtn" data-act="backup">Back up</button>
       <button class="linkbtn" data-act="restore">Restore</button>
@@ -976,14 +941,18 @@ function planText() {
 }
 
 const studies = {rfd4, openmm, 'cardiac-eam': cardiac};
-const projectCards = new Map([...document.querySelectorAll('[data-project]')].map(el => [el.dataset.project, el]));
+const workspaceIndex = JSON.parse($('workspace-index').textContent);
+const projectCards = new Map([...$('project-library').content.querySelectorAll('[data-project]')].map(el => [el.dataset.project, el]));
 
 function render() {
   const active = view === 'lab' ? 'lab/' + sub : 'home';
   const links = [['home','Projects'], ...Object.entries(notebookTabs).map(([tab,[name]]) => ['lab/'+tab,name])];
   $('nav').innerHTML = links.map(([id,name]) =>
     `<a href="#${id}" ${id===active?'class="on" aria-current="page"':''}>${name}</a>`).join('');
-  // Keep the preview elements mounted so manual pauses survive navigation.
+  $('nav').hidden = view === 'home';
+  $('workspace-tools').hidden = view === 'home';
+  document.querySelector('.workspace-layout').classList.toggle('is-directory', view === 'home');
+  document.body.classList.toggle('workspace-directory-view', view === 'home');
   $('projects').hidden = view !== 'home';
   $('notebook').hidden = view === 'home';
   $('notebook').innerHTML = view === 'home' ? '' : view === 'lab' ? lab() : studies[view]();
@@ -1006,6 +975,7 @@ function route() {
   if ($('dialog').open) close();
   render();
   if (page === 'local-notes') {
+    document.body.classList.remove('workspace-directory-view');
     requestAnimationFrame(() => $('local-notes').scrollIntoView());
   } else {
     window.scrollTo(0,0);
@@ -1043,12 +1013,10 @@ function searchResults(s) {
     [r.title, r.category, r.note, r.next, r.hardware, r.model_variant, r.sources?.map(x=>x.title).join(' '),
      r.id === 'rfd4' ? '环肽研究 cyclic peptide study CADD SARP' : '']
       .join(' ').toLowerCase().includes(query)).slice(0,40);
-  const articles = [...document.querySelectorAll('#projects aside.project-item')]
-    .filter(item => (item.textContent + ' ' + (item.dataset.keywords || '')).toLowerCase().includes(query))
-    .map(item => {
-      const link = item.querySelector('a.project-title');
-      return `<a class="lookup" lang="zh-CN" href="${esc(link.getAttribute('href'))}">${esc(link.textContent)}<small>${esc(item.querySelector('.sub').textContent)}</small></a>`;
-    }).join('');
+  const articles = workspaceIndex
+    .filter(({title, topic, keywords, href}) => [title, topic, keywords, href].join(' ').toLowerCase().includes(query))
+    .map(({title, topic, href}) =>
+      `<a class="lookup" lang="zh-CN" href="${esc(href)}">${esc(title)}<small>${esc(topic)}</small></a>`).join('');
   $('matches').innerHTML = articles + res.map(r => `<button class="lookup" data-act="detail" data-id="${esc(r.id)}">
     ${esc(r.title)}<small>${({topic:'Project',report:'Run',task:'Task'})[r.kind]} · ${esc(r.date)}</small></button>`).join('') || empty('No matches');
 }
