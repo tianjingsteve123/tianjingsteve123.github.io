@@ -1,23 +1,53 @@
 {
   "date": "2027-01-02",
-  "start": "2027-01-01 09:10",
-  "cutoff": "2027-01-02 09:39",
-  "lead": "vLLM 修复了 KV 卸载与 NIXL 并发时可能静默写错缓存的问题。使用 MultiConnector 的服务应优先回放前缀命中请求。",
+  "start": "2027-01-01 10:34",
+  "cutoff": "2027-01-02 19:10",
+  "lead": "SGLang more than doubled Inkling 2 Mini throughput on one B300. For the 372 requests both runs completed, the 90th percentile of time to first token rose from 4.0 to 5.3 seconds. Arcee released two Neo base models, and vLLM fixed a cache race that could change an answer.",
   "communities": [
     {
       "project": "vLLM",
       "articles": [
         {
           "id": "pr-78797",
-          "status": "已合并 · 发版待核",
+          "status": "Merged · developer tests",
           "sourceDate": "2027-01-01",
-          "title": "#78797｜防止旧请求的缓存键指向新请求的数据",
-          "body": "1 月 1 日 14:25 合并。旧请求卸载尚未读完 GPU 块时，NIXL 可能已将新请求写入复用块。修复会先等待冲突的读操作，并在多路张量并行时同步各进程。",
-          "implication": "作者在两张 A100 上复现，命中 1,024 个 token 后贪心首 token 从 424 变为 309。结合抢占场景对照关闭卸载的输出，确认一致后再看尾延迟。",
+          "title": "vLLM protects cached prefixes when NIXL reuses GPU blocks",
+          "body": "A new request could overwrite a GPU block while MultiConnector was still copying the old contents to the CPU. In a two-A100 test with Qwen3-0.6B in BF16, reusing 1,024 cached tokens changed the first token ID from 424 to 309 under greedy decoding. vLLM now waits for conflicting reads and synchronizes the decoder ranks before the transfer.",
+          "implication": "The cost depends on how often blocks overlap. In a separate three-A100 test with one prefill GPU and two decode GPUs, the median paired increase in dispatch time was 5.55 ms across 40 forced conflicts. Without a conflict the median increase was 0.05 ms.",
           "refs": [
             [
-              "PR #78797",
+              "vLLM #78797",
               "https://github.com/vllm-project/vllm/pull/78797"
+            ],
+            [
+              "Original reproduction",
+              "https://github.com/1ucayu/vllm/tree/cd66dccd499398474c9d9d0466be3270dda4d657#measured-outcomes"
+            ],
+            [
+              "Paired timings",
+              "https://github.com/1ucayu/vllm/tree/b67844dbbf60f153e5c7935851de63a01176e678/offloading-only/tp2-cost"
+            ],
+            [
+              "Qwen3-0.6B",
+              "https://huggingface.co/Qwen/Qwen3-0.6B/tree/c1899de289a04d12100db370d81485cdf75e47ca"
+            ]
+          ]
+        },
+        {
+          "id": "pr-79623",
+          "status": "Merged · CPU test",
+          "sourceDate": "2027-01-02",
+          "title": "Inkling 2 layers share one attention plan per forward pass",
+          "body": "On NVIDIA GPUs, vLLM now captures the setup work for Inkling 2 attention in a CUDA graph. Layers with matching geometry can share a plan within one pass. The next batch gets a fresh plan even when it has the same token count.",
+          "implication": "The author swapped two prompts of 100 and 360 tokens in a CPU test. The new plan put the boundary at 360 as expected. The test did not replay a CUDA graph, and the author reported no end-to-end speed measurement.",
+          "refs": [
+            [
+              "vLLM #79623",
+              "https://github.com/vllm-project/vllm/pull/79623"
+            ],
+            [
+              "Merged changes",
+              "https://github.com/vllm-project/vllm/commit/26449692fe2b3633751117f8d28166e130455e38"
             ]
           ]
         }
@@ -27,29 +57,83 @@
       "project": "SGLang",
       "articles": [
         {
-          "id": "pr-63777",
-          "status": "已合并 · 发版待核",
+          "id": "pr-63369",
+          "status": "Merged · developer benchmark",
           "sourceDate": "2027-01-01",
-          "title": "#63777｜FoPE 热更新后刷新旋转位置表",
-          "body": "直接写入权重曾绕过缓存失效钩子。现在重算派生表并原位写回，使已捕获的 CUDA Graph 也能读取新值。",
-          "implication": "使用 direct 热更新时，比较热切换与冷启动的首步 logits。固定权重服务无需为此单独升级。",
+          "title": "Inkling 2 Mini doubles throughput at 32 users",
+          "body": "SGLang now passes relative position bias directly to FlashAttention 4 when Inkling 2 uses an MXFP8 KV cache. On one B300 with BF16 weights, the author ran a 20-minute AgentX replay twice, once on build 03ed041519 and once with the patch. At 32 users, new tokens per GPU-second rose from 1,550 to 3,271, excluding cache reads.",
+          "implication": "Across the full runs, p90 time to first token fell from 4.0 to 3.8 seconds. For the 372 requests both runs completed, it rose from 4.0 to 5.3 seconds, even as p90 completion time fell from 137.8 to 46.4 seconds. The default BF16 cache path is unchanged.",
+          "chart": {
+            "label": "Inkling-2-Mini · 32 users on one B300",
+            "unit": "new tok/GPU-s",
+            "rows": [
+              [
+                "Callback",
+                1550
+              ],
+              [
+                "Direct bias",
+                3271
+              ]
+            ]
+          },
           "refs": [
             [
-              "PR #63777",
+              "SGLang #63369",
+              "https://github.com/sgl-project/sglang/pull/63369"
+            ],
+            [
+              "Inkling-2-Mini",
+              "https://huggingface.co/thinkingmachines/Inkling-2-Mini"
+            ]
+          ]
+        },
+        {
+          "id": "pr-61997",
+          "status": "Merged · developer benchmark",
+          "sourceDate": "2027-01-02",
+          "title": "New Muse Glimmer defaults raise output on an RTX 5090",
+          "body": "SGLang changed several attention and FP4 kernels together for SM120. On one RTX 5090, the author tested Muse Glimmer 1.5 30B NVFP4 with its DFlash assistant, a BF16 KV cache and 16 evaluation threads. Across all 1,319 GSM8K questions, aggregate output rose from 742 to 1,713 tokens/s.",
+          "implication": "The model answered 1,280 questions correctly, down from 1,283. This compares parent 72c31d80064 with revision 99c49283f40e, before a later change for short contexts. The test cannot isolate the effect of any one kernel.",
+          "refs": [
+            [
+              "SGLang #61997",
+              "https://github.com/sgl-project/sglang/pull/61997"
+            ],
+            [
+              "NVFP4 weights",
+              "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-NVFP4/tree/10be8b0abc62ea899ac715f7d9ad29517b203604"
+            ],
+            [
+              "DFlash assistant",
+              "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-NVFP4-assistant/tree/29586efd3008f8df8f0c6fd573ec283e3cd85e43"
+            ]
+          ]
+        },
+        {
+          "id": "pr-63777",
+          "status": "Merged · GPU test",
+          "sourceDate": "2027-01-01",
+          "title": "Direct weight updates now refresh the FoPE rotation table",
+          "body": "SGLang could acknowledge a weight update while a captured CUDA graph kept using the old Fourier position coefficients. The updater now rebuilds the table in the same buffer so the graph sees the new values.",
+          "implication": "On one RTX PRO 6000 Blackwell, FP32 and BF16 outputs matched a fresh load in both eager execution and graph replay. The developer tested the rotary component. Full-server and multi-GPU behavior remain unverified.",
+          "refs": [
+            [
+              "SGLang #63777",
               "https://github.com/sgl-project/sglang/pull/63777"
             ]
           ]
         },
         {
           "id": "pr-63869",
-          "status": "已合并 · 发版待核",
+          "status": "Merged · benchmark fix",
           "sourceDate": "2027-01-02",
-          "title": "#63869｜批量基准等待分层缓存回写",
-          "body": "server_batch 在用例之间以 timeout=300 请求清空缓存，允许调度器等存储回写结束。",
-          "implication": "若此前因 /flush_cache 返回 400 中断，可重跑失败用例。等待策略变化不代表推理加速。",
+          "title": "Batch benchmarks wait for pending cache writes",
+          "body": "Even with an empty request queue, a slow storage tier can still be saving KV blocks from the last test. The server_batch client now lets the scheduler wait up to 300 seconds for the engine to become idle before it flushes the cache.",
+          "implication": "This prevents premature HTTP 400 errors between test cases. The wait falls outside the timed interval, so it should leave reported inference speed unchanged.",
           "refs": [
             [
-              "PR #63869",
+              "SGLang #63869",
               "https://github.com/sgl-project/sglang/pull/63869"
             ]
           ]
@@ -61,15 +145,19 @@
       "articles": [
         {
           "id": "strata-0249",
-          "status": "已发布",
+          "status": "Released",
           "sourceDate": "2027-01-02",
-          "title": "v0.2.49｜更新多后端模型包和桌面升级器",
-          "body": "北京时间 1 月 2 日发布，engine 和 Control 为 0.1.101。重建 Muse-Glimmer 1.5 30B、Inkling-2-Mini、Qwen4-35B-A3B 与 Mistral 5 NemoChonk 模型包。",
-          "implication": "Glimmer 对超过 448×448 的图片采用原生 32×32 窗口注意力。做小字 OCR 的团队值得用同一批表格复测字符错误率和峰值内存。",
+          "title": "Strata 0.2.49 brings native window attention to large Glimmer images",
+          "body": "Strata updated its engine and Control to 0.1.101. For images above 448 × 448 pixels, Muse Glimmer 1.5 30B now uses its native 32 × 32 attention windows. Strata rebuilt Inkling-2-Mini packages for NVIDIA, AMD, Intel Arc and Apple Silicon. It also fixed garbled Qwen4-35B-A3B output when two GPUs offload expert weights to system memory.",
+          "implication": "Strata says the change improves recognition of small text and tables. The release notes give no paired error rates, so the size of the OCR improvement is still unclear.",
           "refs": [
             [
-              "发布说明",
+              "Strata 0.2.49",
               "https://github.com/Niko1221/Strata/releases/tag/v0.2.49"
+            ],
+            [
+              "Glimmer model card",
+              "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"
             ]
           ]
         }
@@ -77,65 +165,116 @@
     },
     {
       "project": "Hugging Face",
+      "note": "The public top five are unchanged since the previous snapshot. New to this snapshot, Arcee’s Neo Lite and Neo Flash rank No. 72 and No. 75. Trending measures interest. The scores below come from separate evaluations.",
+      "trending": {
+        "observedAt": "2027-01-02T19:10:33+08:00",
+        "models": [
+          "TelegramMessenger/TinyASR",
+          "openbmb/MiniCPM-o-5_5",
+          "Qwen/Qwen4-35B-A3B",
+          "sand-ai/MAGI-2",
+          "neuphonic/neutts-mini-1"
+        ]
+      },
       "articles": [
+        {
+          "id": "arcee-neo-base",
+          "sourceDate": "2027-01-02",
+          "status": "Weights released",
+          "title": "Arcee releases Neo Flash and Neo Lite base models",
+          "body": "Arcee trained the 426B Neo-Flash-Base on 18 trillion tokens. For the last 7.5 trillion, each token passed through the middle 24 layers three times. That gives 96 layer visits from 48 stored layers. Neo-Lite-Base, a 206B model trained on 65 trillion tokens, doubles Trinity Large’s pool of routed experts to 512 per layer. Each token still uses four of them and one shared expert.",
+          "implication": "Flash reuses weights but repeats the computation. Arcee counts 13.19 billion weight activations per token across all passes, up from 7.04 billion for one pass. Both checkpoints support 512K tokens and arrived on Jan 2 Beijing time under OpenMDW 1.1, in BF16 and prepacked for four-way expert parallelism. Use plain text for completion or fine-tuning. Neither model has had instruction tuning.",
+          "refs": [
+            [
+              "Flash model card",
+              "https://huggingface.co/arcee-ai/Neo-Flash-Base"
+            ],
+            [
+              "Lite model card",
+              "https://huggingface.co/arcee-ai/Neo-Lite-Base"
+            ],
+            [
+              "Flash weights",
+              "https://huggingface.co/arcee-ai/Neo-Flash-Base/commit/577797b0fe24bd596185f374d58cc0faa6445119"
+            ],
+            [
+              "Lite weights",
+              "https://huggingface.co/arcee-ai/Neo-Lite-Base/commit/3cee61a84d48a40ade5b027951ed3fca893477ff"
+            ],
+            [
+              "Trinity Large",
+              "https://huggingface.co/arcee-ai/Trinity-Large-Base"
+            ],
+            [
+              "OpenMDW 1.1",
+              "https://huggingface.co/arcee-ai/Neo-Flash-Base/blob/577797b0fe24bd596185f374d58cc0faa6445119/LICENSE"
+            ]
+          ]
+        },
+        {
+          "id": "tinyasr-english-v11",
+          "sourceDate": "2027-01-02",
+          "status": "Weights updated",
+          "title": "TinyASR adds a separate English speech recognition model",
+          "body": "Telegram’s Jan 2 update assigns US, Canadian, British and Australian English to a new version 11 download. Apps that request the generic English code still get version 10, shared with Russian and Ukrainian. Both downloads use the Apache 2.0 license.",
+          "implication": "The language code now determines which weights an app loads. Separately, the Jan 1 Zipformer training update lets developers train a decoder vector for each language. Its test uses a small random model. Telegram has yet to say whether the new English pack uses that feature or report a change in word error rate.",
+          "refs": [
+            [
+              "Language mapping",
+              "https://huggingface.co/TelegramMessenger/TinyASR/blob/cff162d1ec1a8cd3bd18ad1ac893c5718f9a4f98/models.json"
+            ],
+            [
+              "English weights",
+              "https://huggingface.co/TelegramMessenger/TinyASR/commit/c9188f4fb1fc75333a4e3141d91e841c4d7965c9"
+            ],
+            [
+              "Training change",
+              "https://huggingface.co/TelegramMessenger/TinyASR/commit/688bb321efd4609a4ff1378647faba0a6ce4e48e"
+            ],
+            [
+              "Decoder test",
+              "https://huggingface.co/TelegramMessenger/TinyASR/blob/688bb321efd4609a4ff1378647faba0a6ce4e48e/train/zipformer_v9a/test_lang_dec.py"
+            ],
+            [
+              "TinyASR license",
+              "https://huggingface.co/TelegramMessenger/TinyASR#license"
+            ]
+          ]
+        },
         {
           "id": "aa-lmarena-tracker",
           "sourceDate": "2027-01-02",
-          "status": "已核对",
-          "title": "AA 与 LMArena Benchmark 追踪",
-          "body": "与 1 月 1 日相比，四榜前 20 名及分数持平。AA v5.1.1（1 月 2 日查阅）闭源由 Claude Opus 5.6 Max 以 65 分领跑，开放权重由 Kimi K3.1 Pro Max 以 43 分领跑。Arena Text 风格控制 Overall 最新批次为 12 月 28 日，两组首位分别为 GPT-6.3 Astra Max 和 Kimi K3 Max。两榜独立计分。",
-          "implication": "重点关注 · NVIDIA Nemotron｜4 Lightning、Super、Ultra 均未核实到正式发布、成品权重下载或 AA、Arena 具名上榜的新进展。",
+          "status": "Benchmark snapshot",
+          "title": "Why the two open-weight rankings have different leaders",
+          "body": "Kimi K3.1 Pro (Max) leads the open-weight group on the Artificial Analysis Intelligence Index with 43 points. Kimi K3 (Max) leads Arena’s Dec 28 text results. All four top 20 lists below have the same models and scores as in the Jan 1 edition.",
+          "implication": "Artificial Analysis measures task performance. Arena asks people to choose between two answers and adjusts for writing style. The two rankings answer different questions, and the Arena estimates for the two Kimi models have overlapping 95% intervals.",
           "refs": [
             [
-              "AA model leaderboard",
+              "AA model scores",
               "https://artificialanalysis.ai/leaderboards/models"
             ],
             [
-              "AA evaluation method",
+              "Index method",
               "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index"
             ],
             [
-              "Arena Text",
-              "https://arena.ai/leaderboard/chat/text"
-            ],
-            [
-              "Arena source data",
+              "Arena data",
               "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest"
             ],
             [
-              "NVIDIA release announcement",
-              "https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries"
-            ],
-            [
-              "Nemotron 3.5",
-              "https://research.nvidia.com/labs/nemotron/Nemotron-3.5-Super-and-Lightning/"
-            ],
-            [
-              "Mistral 5",
-              "https://mistral.ai/news/mistral-5/"
-            ],
-            [
-              "Grok 5",
-              "https://artificialanalysis.ai/models/grok-5"
-            ],
-            [
-              "NVIDIA on AA",
-              "https://artificialanalysis.ai/models/creators/nvidia"
-            ],
-            [
               "Arena methodology",
-              "https://arena.ai/leaderboard/methodology"
+              "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset#notes"
             ]
           ]
         },
         {
           "id": "closed-model-leaderboard",
           "sourceDate": "2027-01-02",
-          "status": "已核对",
-          "title": "闭源模型 Top 20 · AA",
-          "body": "第 20 名 Claude Haiku 5.5 为 34 分，第 21 名 GPT-6 Luna 为 24 分。Kimi K3.2 Flash、MiniMax-M4 仍按 AA 的 Proprietary 分类，开放计划不计作权重已发布。",
+          "status": "Benchmark snapshot",
+          "title": "AA Intelligence Index · proprietary models",
+          "body": "Claude Opus 5.6 (Max) leads with 65 points. Artificial Analysis still classifies Kimi K3.2 Flash and MiniMax-M4 as proprietary. Both developers have announced plans to release weights.",
           "chart": {
-            "label": "AA Intelligence Index v5.1.1 · 2027-01-02 查阅",
+            "label": "Intelligence Index v5.1.1 · Checked Jan 2, 2027",
             "unit": "pts",
             "rows": [
               [
@@ -220,7 +359,7 @@
               ]
             ]
           },
-          "implication": "仅取 Current 有分模型，同版保留最高分档位，同分沿用原榜次序。",
+          "implication": "The table includes current models with a published score. It keeps the best-scoring setting for each version and preserves the source order for ties.",
           "refs": [
             [
               "AA model leaderboard",
@@ -243,23 +382,23 @@
               "https://www.minimax.io/blog/m4"
             ],
             [
-              "Arena license fields",
-              "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest"
+              "MiniMax release status",
+              "https://github.com/MiniMax-AI/MiniMax-M4"
             ],
             [
-              "Grok 5",
-              "https://artificialanalysis.ai/models/grok-5"
+              "Arena license fields",
+              "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest"
             ]
           ]
         },
         {
           "id": "closed-arena",
           "sourceDate": "2026-12-28",
-          "status": "已核对",
-          "title": "闭源模型 Top 20 · Arena",
-          "body": "第 20 名 Gemini 3.7 Flash 为 1490.4，第 21 名 Claude Opus 5 为 1489.6，区间重叠。",
+          "status": "Benchmark snapshot",
+          "title": "Arena Text · proprietary models",
+          "body": "GPT-6.3 Astra (Max) leads with 1,550.8 points. At the cutoff, Gemini 3.7 Flash (High) scores 1,490.4 and Claude Opus 5 (High) scores 1,489.6. Their intervals overlap.",
           "chart": {
-            "label": "Arena Text · Overall 风格控制 · 2026-12-28",
+            "label": "Overall, adjusted for style · Dec 28, 2026",
             "unit": "pts",
             "rows": [
               [
@@ -426,7 +565,7 @@
               ]
             ]
           },
-          "implication": "Arena CC BY 4.0。按许可分组并重排，同版保留最佳档位。按原始评分排序，线段为 95% 区间。",
+          "implication": "Adapted from Arena under CC BY 4.0. Each group keeps the best-scoring setting per model version and sorts by unrounded rating. Lines show 95% intervals.",
           "refs": [
             [
               "Official data",
@@ -445,11 +584,11 @@
         {
           "id": "model-leaderboard",
           "sourceDate": "2027-01-02",
-          "status": "已核对",
-          "title": "开放权重模型 Top 20 · AA",
-          "body": "Nemotron 3.5 Super VL 以 13 分排第 20，第 21 名 Command A+ 为 6 分。开放权重不保证满足 OSI 开源定义。",
+          "status": "Benchmark snapshot",
+          "title": "AA Intelligence Index · open-weight models",
+          "body": "GLM-5.4 (Max) and Mistral 5 Flash (Max) each score 37. Nemotron 3.5 Super VL closes the top 20 with 13. Each publisher sets its own terms for using the weights.",
           "chart": {
-            "label": "AA Intelligence Index v5.1.1 · 2027-01-02 查阅",
+            "label": "Intelligence Index v5.1.1 · Checked Jan 2, 2027",
             "unit": "pts",
             "rows": [
               [
@@ -534,7 +673,7 @@
               ]
             ]
           },
-          "implication": "仅取 Current 有分模型，同版保留最高分档位，同分沿用原榜次序。",
+          "implication": "The table includes current models with a published score. It keeps the best-scoring setting for each version and preserves the source order for ties.",
           "refs": [
             [
               "AA model leaderboard",
@@ -561,11 +700,11 @@
         {
           "id": "open-arena",
           "sourceDate": "2026-12-28",
-          "status": "已核对",
-          "title": "开放权重模型 Top 20 · Arena",
-          "body": "GLM-4.7 和 Mistral 5 Flash（max）分列第 20、21。两者显示均为 1441.4，原始评分相差约 0.037，区间重叠，不能据此判断部署优劣。",
+          "status": "Benchmark snapshot",
+          "title": "Arena Text · open-weight models",
+          "body": "GLM-4.7 ranks 20th and Mistral 5 Flash (Max) 21st. Both round to 1,441.4 points. Just 0.037 points separate them, well within the uncertainty of either estimate.",
           "chart": {
-            "label": "Arena Text · Overall 风格控制 · 2026-12-28",
+            "label": "Overall, adjusted for style · Dec 28, 2026",
             "unit": "pts",
             "rows": [
               [
@@ -732,7 +871,7 @@
               ]
             ]
           },
-          "implication": "Arena CC BY 4.0。按许可分组并重排，同版保留最佳档位。按原始评分排序，线段为 95% 区间。",
+          "implication": "Adapted from Arena under CC BY 4.0. Each group keeps the best-scoring setting per model version and sorts by unrounded rating. Lines show 95% intervals.",
           "refs": [
             [
               "Official data",
@@ -754,23 +893,27 @@
         },
         {
           "id": "openevals-500de39",
-          "status": "作者公布",
           "sourceDate": "2027-01-02",
-          "title": "OpenEvals v0.3｜本地榜新增三项，前十未变",
-          "body": "500de39 将排名从 31 项扩至 34 项。GLM-5.3-Flash UD-Q2_K_XL（llama.cpp，max）第 23，DeepSWE、TB 2.1、AutomationBench 分别为 57.6、57.6、48.1，各占三分之一。综合 54.43，重复次数 2/3/3，运行间 95% 区间 52.0–56.9。",
-          "implication": "Spark-X2.6-4B Q4_K_M（high）与 Ornith-1.5-35B-A3B Q4_K_M 分列 29、30，区间重叠。提交说明称 Spark 的 DeepSWE 按零处理，原表却列 0.9 且运行次数为零，暂不据此选型。TB 4.1 单列。",
+          "status": "Benchmark update",
+          "title": "GLM-5.3-Flash slipped one place with the same score",
+          "body": "OpenEvals expanded its v0.3 index from 34 to 39 ranked configurations on Jan 2. GLM-5.3-Flash UD-Q2_K_XL (llama.cpp, max) moved from 23rd to 24th. Its scores held at 57.6 on DeepSWE, 57.6 on Terminal-Bench 2.1 and 48.1 on AutomationBench. Each counts for a third of its 54.43 points.",
+          "implication": "Qwen4 Ora 3.5bpw (llama.cpp, xhigh) entered the table and finished the update in 22nd place at 57.17. Its 95% interval across runs, 54.8–59.6, overlaps GLM’s 52.0–56.9. The models used different quantization and reasoning settings. GLM’s change in rank reflects a larger field.",
           "refs": [
             [
-              "版本记录",
-              "https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard/commits/main"
+              "Morning results",
+              "https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard/raw/500de395347cf436b75a593913971973f1b07e48/index.json"
             ],
             [
-              "原始指数",
-              "https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard/blob/main/index.json"
+              "Evening results",
+              "https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard/raw/ecd532bc80e406a6a4a5d1e29b4f33fe96c7bd61/index.json"
             ],
             [
-              "方法",
-              "https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard/blob/main/methodology.html"
+              "Revision notes",
+              "https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard/commit/ecd532bc80e406a6a4a5d1e29b4f33fe96c7bd61"
+            ],
+            [
+              "Index method",
+              "https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard/blob/ecd532bc80e406a6a4a5d1e29b4f33fe96c7bd61/methodology.html"
             ]
           ]
         }
@@ -781,35 +924,95 @@
       "articles": [
         {
           "id": "pr-6099",
-          "status": "已合并 · 作者实测",
+          "status": "Merged · Video benchmark",
           "sourceDate": "2027-01-01",
-          "title": "#6099｜RTX PRO 6000 新增 12 个视频测试点",
-          "body": "运行 52849093711 覆盖 H3 和 Wan2.2，BF16、并发 1，分别用 2、4、8 卡运行 SGLang Diffusion 和 vLLM-Omni。每点预热一次，正式生成 20 段。",
-          "implication": "指标为请求至下载完成的单片中位耗时。八卡 Wan2.2 分别为 180.4 和 210.2 秒。框架构建与输出规格未完整复核，不外推吞吐或单位成本。",
+          "title": "A five-second Wan clip took about three minutes on eight RTX PRO 6000 GPUs",
+          "body": "InferenceX added 12 video results on Jan 1. In tests that began on Dec 31 UTC on eight RTX PRO 6000 Blackwell Server Edition GPUs, SGLang Diffusion 1.0.1 took a median 180.4 seconds per clip and vLLM-Omni 0.32.0 took 210.2. Both ran Wan2.2-T2V-A14B-Diffusers in BF16, one request at a time, with 40 denoising steps and 81 frames at 1280 × 720 and 16 fps.",
+          "implication": "The timings include encoding and downloading the MP4. Each engine ran the same 20 prompts and seeds after one warmup. The initial quality check skipped all 120 Wan clips across the three GPU counts. A Jan 2 draft matched them to reference clips, but the review is still open. Visual quality may differ.",
+          "chart": {
+            "label": "Wan2.2 · Median seconds per clip on eight RTX PRO 6000 GPUs",
+            "unit": "s",
+            "rows": [
+              [
+                "SGLang 1.0.1",
+                180.4
+              ],
+              [
+                "vLLM-Omni 0.32.0",
+                210.2
+              ]
+            ]
+          },
           "refs": [
             [
-              "PR #6099",
+              "Results #6099",
               "https://github.com/SemiAnalysisAI/InferenceX/pull/6099"
             ],
             [
-              "原始运行",
+              "RTX PRO run",
               "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/52849093711"
+            ],
+            [
+              "Workload",
+              "https://github.com/SemiAnalysisAI/InferenceX/blob/36acdd3e09e53b449270cc4105813da25a733f02/video-generation/specs/wan22-v2.yaml#L3-L22"
+            ],
+            [
+              "Wan checkpoint",
+              "https://huggingface.co/Wan-AI/Wan2.2-T2V-A14B-Diffusers/tree/5be7df9619b54f4e2667b2755bc6a756675b5cd7"
+            ],
+            [
+              "Quality review #6121",
+              "https://github.com/SemiAnalysisAI/InferenceX/pull/6121"
+            ],
+            [
+              "Preview run",
+              "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/53261097400"
             ]
           ]
         },
         {
           "id": "pr-6115",
-          "status": "已合并",
+          "status": "Merged · Benchmark rules",
           "sourceDate": "2027-01-01",
-          "title": "#6115｜八卡跨节点结果单列",
-          "body": "v0.1 规则 3 区分单机八卡和双机各四卡。双机共同处理同一请求流，需覆盖全部八卡的功耗记录。",
-          "implication": "复核 GB200、GB300 成本时保留拓扑标签，不合并不同布局的功耗样本。",
+          "title": "Eight GB300 GPUs nearly halved generation time for a Wan clip",
+          "body": "VideoGenX now lists eight GPUs in one host separately from two hosts with four each. Both hosts must work on the same request and report power for all eight GPUs. In the Jan 1 run (Beijing time), SGLang Diffusion 1.0.1 split the work between two four-GPU hosts. Compared with one host, median time fell from 75.43 to 38.64 seconds per clip, down 48.8%. Mean GPU energy rose 2.0%, from 407 to 415 kJ per clip.",
+          "implication": "With vLLM-Omni 0.32.0 the median fell from 87.10 to 46.46 seconds and mean GPU energy rose 5.3%, from 462 to 486 kJ per clip. Each configuration ran the same 20 Wan2.2-T2V-A14B-Diffusers prompts in BF16 at concurrency one. GPU count, host layout and parallelism changed together. These timings cannot establish equal visual quality. The energy figures cover GPUs alone.",
           "refs": [
             [
-              "PR #6115",
+              "Rule change #6115",
               "https://github.com/SemiAnalysisAI/InferenceX/pull/6115"
+            ],
+            [
+              "VideoGenX v0.1",
+              "https://github.com/SemiAnalysisAI/InferenceX/blob/f328bf4668f205e41d2a8d400d1222b0bd074163/video-generation/STANDARD.md#L36-L60"
+            ],
+            [
+              "GB300 results #6086",
+              "https://github.com/SemiAnalysisAI/InferenceX/pull/6086"
+            ],
+            [
+              "GB300 run",
+              "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/53002818454"
+            ],
+            [
+              "Wan checkpoint",
+              "https://huggingface.co/Wan-AI/Wan2.2-T2V-A14B-Diffusers/tree/5be7df9619b54f4e2667b2755bc6a756675b5cd7"
             ]
-          ]
+          ],
+          "chart": {
+            "label": "Wan2.2 · Median seconds per clip with SGLang Diffusion 1.0.1",
+            "unit": "s",
+            "rows": [
+              [
+                "4 GB300s · one host",
+                75.43
+              ],
+              [
+                "8 GB300s · two hosts",
+                38.64
+              ]
+            ]
+          }
         }
       ]
     }
