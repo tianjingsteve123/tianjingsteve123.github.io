@@ -1,0 +1,817 @@
+{
+  "date": "2027-01-02",
+  "start": "2027-01-01 09:10",
+  "cutoff": "2027-01-02 09:39",
+  "lead": "vLLM 修复了 KV 卸载与 NIXL 并发时可能静默写错缓存的问题。使用 MultiConnector 的服务应优先回放前缀命中请求。",
+  "communities": [
+    {
+      "project": "vLLM",
+      "articles": [
+        {
+          "id": "pr-78797",
+          "status": "已合并 · 发版待核",
+          "sourceDate": "2027-01-01",
+          "title": "#78797｜防止旧请求的缓存键指向新请求的数据",
+          "body": "1 月 1 日 14:25 合并。旧请求卸载尚未读完 GPU 块时，NIXL 可能已将新请求写入复用块。修复会先等待冲突的读操作，并在多路张量并行时同步各进程。",
+          "implication": "作者在两张 A100 上复现，命中 1,024 个 token 后贪心首 token 从 424 变为 309。结合抢占场景对照关闭卸载的输出，确认一致后再看尾延迟。",
+          "refs": [
+            [
+              "PR #78797",
+              "https://github.com/vllm-project/vllm/pull/78797"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "SGLang",
+      "articles": [
+        {
+          "id": "pr-63777",
+          "status": "已合并 · 发版待核",
+          "sourceDate": "2027-01-01",
+          "title": "#63777｜FoPE 热更新后刷新旋转位置表",
+          "body": "直接写入权重曾绕过缓存失效钩子。现在重算派生表并原位写回，使已捕获的 CUDA Graph 也能读取新值。",
+          "implication": "使用 direct 热更新时，比较热切换与冷启动的首步 logits。固定权重服务无需为此单独升级。",
+          "refs": [
+            [
+              "PR #63777",
+              "https://github.com/sgl-project/sglang/pull/63777"
+            ]
+          ]
+        },
+        {
+          "id": "pr-63869",
+          "status": "已合并 · 发版待核",
+          "sourceDate": "2027-01-02",
+          "title": "#63869｜批量基准等待分层缓存回写",
+          "body": "server_batch 在用例之间以 timeout=300 请求清空缓存，允许调度器等存储回写结束。",
+          "implication": "若此前因 /flush_cache 返回 400 中断，可重跑失败用例。等待策略变化不代表推理加速。",
+          "refs": [
+            [
+              "PR #63869",
+              "https://github.com/sgl-project/sglang/pull/63869"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "Strata",
+      "articles": [
+        {
+          "id": "strata-0249",
+          "status": "已发布",
+          "sourceDate": "2027-01-02",
+          "title": "v0.2.49｜更新多后端模型包和桌面升级器",
+          "body": "北京时间 1 月 2 日发布，engine 和 Control 为 0.1.101。重建 Muse-Glimmer 1.5 30B、Inkling-2-Mini、Qwen4-35B-A3B 与 Mistral 5 NemoChonk 模型包。",
+          "implication": "Glimmer 对超过 448×448 的图片采用原生 32×32 窗口注意力。做小字 OCR 的团队值得用同一批表格复测字符错误率和峰值内存。",
+          "refs": [
+            [
+              "发布说明",
+              "https://github.com/Niko1221/Strata/releases/tag/v0.2.49"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "Hugging Face",
+      "articles": [
+        {
+          "id": "aa-lmarena-tracker",
+          "sourceDate": "2027-01-02",
+          "status": "已核对",
+          "title": "AA 与 LMArena Benchmark 追踪",
+          "body": "与 1 月 1 日相比，四榜前 20 名及分数持平。AA v5.1.1（1 月 2 日查阅）闭源由 Claude Opus 5.6 Max 以 65 分领跑，开放权重由 Kimi K3.1 Pro Max 以 43 分领跑。Arena Text 风格控制 Overall 最新批次为 12 月 28 日，两组首位分别为 GPT-6.3 Astra Max 和 Kimi K3 Max。两榜独立计分。",
+          "implication": "重点关注 · NVIDIA Nemotron｜4 Lightning、Super、Ultra 均未核实到正式发布、成品权重下载或 AA、Arena 具名上榜的新进展。",
+          "refs": [
+            [
+              "AA model leaderboard",
+              "https://artificialanalysis.ai/leaderboards/models"
+            ],
+            [
+              "AA evaluation method",
+              "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index"
+            ],
+            [
+              "Arena Text",
+              "https://arena.ai/leaderboard/chat/text"
+            ],
+            [
+              "Arena source data",
+              "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest"
+            ],
+            [
+              "NVIDIA release announcement",
+              "https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries"
+            ],
+            [
+              "Nemotron 3.5",
+              "https://research.nvidia.com/labs/nemotron/Nemotron-3.5-Super-and-Lightning/"
+            ],
+            [
+              "Mistral 5",
+              "https://mistral.ai/news/mistral-5/"
+            ],
+            [
+              "Grok 5",
+              "https://artificialanalysis.ai/models/grok-5"
+            ],
+            [
+              "NVIDIA on AA",
+              "https://artificialanalysis.ai/models/creators/nvidia"
+            ],
+            [
+              "Arena methodology",
+              "https://arena.ai/leaderboard/methodology"
+            ]
+          ]
+        },
+        {
+          "id": "closed-model-leaderboard",
+          "sourceDate": "2027-01-02",
+          "status": "已核对",
+          "title": "闭源模型 Top 20 · AA",
+          "body": "第 20 名 Claude Haiku 5.5 为 34 分，第 21 名 GPT-6 Luna 为 24 分。Kimi K3.2 Flash、MiniMax-M4 仍按 AA 的 Proprietary 分类，开放计划不计作权重已发布。",
+          "chart": {
+            "label": "AA Intelligence Index v5.1.1 · 2027-01-02 查阅",
+            "unit": "pts",
+            "rows": [
+              [
+                "Claude Opus 5.6 (Max)",
+                65
+              ],
+              [
+                "Claude Fable 5.2 (Max)",
+                62
+              ],
+              [
+                "GPT-6.3 Astra (Max)",
+                61
+              ],
+              [
+                "Grok 5 (High)",
+                60
+              ],
+              [
+                "Gemini 4 Neon (xHigh)",
+                59
+              ],
+              [
+                "Claude Sonnet 5.6 (Max)",
+                59
+              ],
+              [
+                "Gemini 4 Carbon (High)",
+                55
+              ],
+              [
+                "Gemini Helium (xHigh)",
+                55
+              ],
+              [
+                "GPT-6.2 Sol (Max)",
+                54
+              ],
+              [
+                "Gemini 4 Hydrogen (xHigh)",
+                51
+              ],
+              [
+                "GPT-6.1 Terra (Max)",
+                47
+              ],
+              [
+                "Muse Wonder Full (Max)",
+                46
+              ],
+              [
+                "Kimi K3.2 Flash (Max)",
+                44
+              ],
+              [
+                "MiniMax-M4 (Max)",
+                43
+              ],
+              [
+                "Muse Wonder (Max)",
+                40
+              ],
+              [
+                "Qwen4 Max",
+                39
+              ],
+              [
+                "SubQ Savant 1.5",
+                38
+              ],
+              [
+                "Muse Ember 1.1 (Max)",
+                37
+              ],
+              [
+                "Step 5",
+                37
+              ],
+              [
+                "Claude Haiku 5.5 (Max)",
+                34
+              ]
+            ]
+          },
+          "implication": "仅取 Current 有分模型，同版保留最高分档位，同分沿用原榜次序。",
+          "refs": [
+            [
+              "AA model leaderboard",
+              "https://artificialanalysis.ai/leaderboards/models"
+            ],
+            [
+              "Weight classification",
+              "https://artificialanalysis.ai/models/releases"
+            ],
+            [
+              "Index methodology",
+              "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
+            ],
+            [
+              "Kimi announcement",
+              "https://www.kimi.com/en/blog/kimi-k3-2-flash"
+            ],
+            [
+              "MiniMax announcement",
+              "https://www.minimax.io/blog/m4"
+            ],
+            [
+              "Arena license fields",
+              "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest"
+            ],
+            [
+              "Grok 5",
+              "https://artificialanalysis.ai/models/grok-5"
+            ]
+          ]
+        },
+        {
+          "id": "closed-arena",
+          "sourceDate": "2026-12-28",
+          "status": "已核对",
+          "title": "闭源模型 Top 20 · Arena",
+          "body": "第 20 名 Gemini 3.7 Flash 为 1490.4，第 21 名 Claude Opus 5 为 1489.6，区间重叠。",
+          "chart": {
+            "label": "Arena Text · Overall 风格控制 · 2026-12-28",
+            "unit": "pts",
+            "rows": [
+              [
+                "GPT-6.3 Astra (Max)",
+                1550.810593
+              ],
+              [
+                "Gemini 4 Carbon (High)",
+                1530.79278
+              ],
+              [
+                "Gemini 4 Argon (High)",
+                1523.271424
+              ],
+              [
+                "Gemini 4 Neon (xHigh)",
+                1518.505499
+              ],
+              [
+                "Muse Wonder (Max)",
+                1513.50271
+              ],
+              [
+                "Claude Fable 5 (High)",
+                1503.799764
+              ],
+              [
+                "Claude Fable 5.2 (Max)",
+                1503.787906
+              ],
+              [
+                "Claude Opus 5.5 (High)",
+                1503.05396
+              ],
+              [
+                "Claude Opus 4.6 (High)",
+                1502.873803
+              ],
+              [
+                "Claude Opus 4.7 (High)",
+                1501.257192
+              ],
+              [
+                "Claude Fable 5.1 (Max)",
+                1500.251046
+              ],
+              [
+                "Gemini 4 Hydrogen (xHigh)",
+                1498.296411
+              ],
+              [
+                "Gemini 3.8 Flash (High)",
+                1498.066475
+              ],
+              [
+                "Muse Spark 1.3 (Max)",
+                1497.898691
+              ],
+              [
+                "Gemini Helium (xHigh)",
+                1496.195122
+              ],
+              [
+                "Claude Opus 5.6 (Medium)",
+                1494.596279
+              ],
+              [
+                "Muse Spark 1.2 (xHigh)",
+                1494.455198
+              ],
+              [
+                "Claude Sonnet 5.6 (Medium)",
+                1493.445459
+              ],
+              [
+                "Muse Spark 1.1",
+                1491.399624
+              ],
+              [
+                "Gemini 3.7 Flash (High)",
+                1490.40012
+              ]
+            ],
+            "intervals": [
+              [
+                1540.977346,
+                1560.64384
+              ],
+              [
+                1524.622243,
+                1536.963318
+              ],
+              [
+                1518.724308,
+                1527.81854
+              ],
+              [
+                1512.39439,
+                1524.616608
+              ],
+              [
+                1508.445359,
+                1518.560062
+              ],
+              [
+                1499.62199,
+                1507.977538
+              ],
+              [
+                1496.920476,
+                1510.655336
+              ],
+              [
+                1497.888349,
+                1508.219572
+              ],
+              [
+                1499.616551,
+                1506.131054
+              ],
+              [
+                1497.485973,
+                1505.028412
+              ],
+              [
+                1495.323143,
+                1505.178949
+              ],
+              [
+                1492.277114,
+                1504.315707
+              ],
+              [
+                1494.625058,
+                1501.507891
+              ],
+              [
+                1493.483711,
+                1502.313671
+              ],
+              [
+                1486.613118,
+                1505.777125
+              ],
+              [
+                1484.790901,
+                1504.401657
+              ],
+              [
+                1489.425729,
+                1499.484667
+              ],
+              [
+                1483.700505,
+                1503.190414
+              ],
+              [
+                1487.225371,
+                1495.573877
+              ],
+              [
+                1485.701472,
+                1495.098768
+              ]
+            ]
+          },
+          "implication": "Arena CC BY 4.0。按许可分组并重排，同版保留最佳档位。按原始评分排序，线段为 95% 区间。",
+          "refs": [
+            [
+              "Official data",
+              "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest"
+            ],
+            [
+              "Scoring and fields",
+              "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset#notes"
+            ],
+            [
+              "CC BY 4.0",
+              "https://creativecommons.org/licenses/by/4.0/"
+            ]
+          ]
+        },
+        {
+          "id": "model-leaderboard",
+          "sourceDate": "2027-01-02",
+          "status": "已核对",
+          "title": "开放权重模型 Top 20 · AA",
+          "body": "Nemotron 3.5 Super VL 以 13 分排第 20，第 21 名 Command A+ 为 6 分。开放权重不保证满足 OSI 开源定义。",
+          "chart": {
+            "label": "AA Intelligence Index v5.1.1 · 2027-01-02 查阅",
+            "unit": "pts",
+            "rows": [
+              [
+                "Kimi K3.1 Pro (Max)",
+                43
+              ],
+              [
+                "Ling 3.3 Flash",
+                41
+              ],
+              [
+                "DeepSeek V4.1 Flash 1214 (Max)",
+                40
+              ],
+              [
+                "GLM-5.4 (Max)",
+                37
+              ],
+              [
+                "Mistral 5 Flash (Max)",
+                37
+              ],
+              [
+                "Amazon Ergo",
+                35
+              ],
+              [
+                "Mistral 5 Nano (Max)",
+                34
+              ],
+              [
+                "Xing4.1-flash",
+                33
+              ],
+              [
+                "Tencent Hy4",
+                32
+              ],
+              [
+                "Muse Glimmer 1.5 (xHigh)",
+                31
+              ],
+              [
+                "ERNIE 5.5 Flash Preview",
+                29
+              ],
+              [
+                "Inkling 2 Small",
+                28
+              ],
+              [
+                "MiMo-V2.6-Pro",
+                27
+              ],
+              [
+                "GLM-5.3-Flash (Max)",
+                26
+              ],
+              [
+                "Mistral Large 4 (High)",
+                24
+              ],
+              [
+                "Qwen4 35B A3B (xHigh)",
+                24
+              ],
+              [
+                "Tencent Hy4 Flash",
+                22
+              ],
+              [
+                "Inkling 2 Mini",
+                19
+              ],
+              [
+                "Beam 1.0",
+                15
+              ],
+              [
+                "Nemotron 3.5 Super VL",
+                13
+              ]
+            ]
+          },
+          "implication": "仅取 Current 有分模型，同版保留最高分档位，同分沿用原榜次序。",
+          "refs": [
+            [
+              "AA model leaderboard",
+              "https://artificialanalysis.ai/leaderboards/models"
+            ],
+            [
+              "Weight classification",
+              "https://artificialanalysis.ai/models/releases"
+            ],
+            [
+              "Index methodology",
+              "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
+            ],
+            [
+              "Kimi weights",
+              "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
+            ],
+            [
+              "Nemotron score",
+              "https://artificialanalysis.ai/models/nemotron-3-5-super-vl"
+            ]
+          ]
+        },
+        {
+          "id": "open-arena",
+          "sourceDate": "2026-12-28",
+          "status": "已核对",
+          "title": "开放权重模型 Top 20 · Arena",
+          "body": "GLM-4.7 和 Mistral 5 Flash（max）分列第 20、21。两者显示均为 1441.4，原始评分相差约 0.037，区间重叠，不能据此判断部署优劣。",
+          "chart": {
+            "label": "Arena Text · Overall 风格控制 · 2026-12-28",
+            "unit": "pts",
+            "rows": [
+              [
+                "Kimi K3 (Max)",
+                1487.607214
+              ],
+              [
+                "GLM-5.3 (Max)",
+                1481.830186
+              ],
+              [
+                "Kimi K3.1 Pro (Max)",
+                1481.061053
+              ],
+              [
+                "MiMo-V2.6-Pro",
+                1480.650919
+              ],
+              [
+                "GLM-5.2 (Max)",
+                1475.475418
+              ],
+              [
+                "GLM-5.3-Flash",
+                1474.897045
+              ],
+              [
+                "MiMo-V2.5-Pro",
+                1466.305634
+              ],
+              [
+                "GLM-5.1",
+                1465.435907
+              ],
+              [
+                "DeepSeek-V4-Pro 0813 (High)",
+                1463.70438
+              ],
+              [
+                "Kimi K2.6",
+                1461.601591
+              ],
+              [
+                "DeepSeek-V4-Pro",
+                1458.468463
+              ],
+              [
+                "GLM-5",
+                1457.041526
+              ],
+              [
+                "Hy3",
+                1456.51262
+              ],
+              [
+                "DeepSeek-V4-Pro Preview (High)",
+                1454.918894
+              ],
+              [
+                "Gemma 4 31B",
+                1452.165326
+              ],
+              [
+                "MiMo-V2.6-Flash",
+                1450.18725
+              ],
+              [
+                "Muse Glimmer 1.5 (xHigh)",
+                1449.736112
+              ],
+              [
+                "Kimi K2.5 (Thinking)",
+                1449.295389
+              ],
+              [
+                "Inkling",
+                1442.21163
+              ],
+              [
+                "GLM-4.7",
+                1441.434284
+              ]
+            ],
+            "intervals": [
+              [
+                1483.700227,
+                1491.514202
+              ],
+              [
+                1477.587681,
+                1486.072691
+              ],
+              [
+                1474.893891,
+                1487.228215
+              ],
+              [
+                1471.131223,
+                1490.170615
+              ],
+              [
+                1471.394125,
+                1479.55671
+              ],
+              [
+                1471.118568,
+                1478.675523
+              ],
+              [
+                1462.785523,
+                1469.825745
+              ],
+              [
+                1461.918409,
+                1468.953405
+              ],
+              [
+                1457.018696,
+                1470.390064
+              ],
+              [
+                1457.158256,
+                1466.044926
+              ],
+              [
+                1454.555586,
+                1462.38134
+              ],
+              [
+                1452.790103,
+                1461.292948
+              ],
+              [
+                1451.336472,
+                1461.688769
+              ],
+              [
+                1450.929449,
+                1458.908339
+              ],
+              [
+                1444.699301,
+                1459.631352
+              ],
+              [
+                1445.965824,
+                1454.408677
+              ],
+              [
+                1439.98958,
+                1459.482645
+              ],
+              [
+                1446.011919,
+                1452.578859
+              ],
+              [
+                1438.412306,
+                1446.010954
+              ],
+              [
+                1435.356182,
+                1447.512385
+              ]
+            ]
+          },
+          "implication": "Arena CC BY 4.0。按许可分组并重排，同版保留最佳档位。按原始评分排序，线段为 95% 区间。",
+          "refs": [
+            [
+              "Official data",
+              "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest"
+            ],
+            [
+              "Further rows",
+              "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest?p=1"
+            ],
+            [
+              "Scoring and fields",
+              "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset#notes"
+            ],
+            [
+              "CC BY 4.0",
+              "https://creativecommons.org/licenses/by/4.0/"
+            ]
+          ]
+        },
+        {
+          "id": "openevals-500de39",
+          "status": "作者公布",
+          "sourceDate": "2027-01-02",
+          "title": "OpenEvals v0.3｜本地榜新增三项，前十未变",
+          "body": "500de39 将排名从 31 项扩至 34 项。GLM-5.3-Flash UD-Q2_K_XL（llama.cpp，max）第 23，DeepSWE、TB 2.1、AutomationBench 分别为 57.6、57.6、48.1，各占三分之一。综合 54.43，重复次数 2/3/3，运行间 95% 区间 52.0–56.9。",
+          "implication": "Spark-X2.6-4B Q4_K_M（high）与 Ornith-1.5-35B-A3B Q4_K_M 分列 29、30，区间重叠。提交说明称 Spark 的 DeepSWE 按零处理，原表却列 0.9 且运行次数为零，暂不据此选型。TB 4.1 单列。",
+          "refs": [
+            [
+              "版本记录",
+              "https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard/commits/main"
+            ],
+            [
+              "原始指数",
+              "https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard/blob/main/index.json"
+            ],
+            [
+              "方法",
+              "https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard/blob/main/methodology.html"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "InferenceX",
+      "articles": [
+        {
+          "id": "pr-6099",
+          "status": "已合并 · 作者实测",
+          "sourceDate": "2027-01-01",
+          "title": "#6099｜RTX PRO 6000 新增 12 个视频测试点",
+          "body": "运行 52849093711 覆盖 H3 和 Wan2.2，BF16、并发 1，分别用 2、4、8 卡运行 SGLang Diffusion 和 vLLM-Omni。每点预热一次，正式生成 20 段。",
+          "implication": "指标为请求至下载完成的单片中位耗时。八卡 Wan2.2 分别为 180.4 和 210.2 秒。框架构建与输出规格未完整复核，不外推吞吐或单位成本。",
+          "refs": [
+            [
+              "PR #6099",
+              "https://github.com/SemiAnalysisAI/InferenceX/pull/6099"
+            ],
+            [
+              "原始运行",
+              "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/52849093711"
+            ]
+          ]
+        },
+        {
+          "id": "pr-6115",
+          "status": "已合并",
+          "sourceDate": "2027-01-01",
+          "title": "#6115｜八卡跨节点结果单列",
+          "body": "v0.1 规则 3 区分单机八卡和双机各四卡。双机共同处理同一请求流，需覆盖全部八卡的功耗记录。",
+          "implication": "复核 GB200、GB300 成本时保留拓扑标签，不合并不同布局的功耗样本。",
+          "refs": [
+            [
+              "PR #6115",
+              "https://github.com/SemiAnalysisAI/InferenceX/pull/6115"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
