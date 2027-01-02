@@ -80,7 +80,8 @@ def main():
                                               reduced_motion='reduce')
                 context.route('**/*', local_only)
                 page = context.new_page()
-                for path in ('/computer-science/', '/digital-biology/courses/', '/digital-biology/workspace/cofold/'):
+                for path in ('/computer-science/', '/digital-biology/courses/', '/digital-biology/workspace/cofold/',
+                             '/digital-biology/workspace/cofold/source/', '/digital-biology/workspace/cofold/af3-source/'):
                     try:
                         inspect_page(page, path, width, True, origin)
                         if path == '/computer-science/':
@@ -89,9 +90,14 @@ def main():
                         elif path.endswith('/cofold/'):
                             page.wait_for_selector('#pair-shell', state='visible', timeout=20000)
                             result(f'cofold-enhancement:{width}', not page.locator('#static-overview').is_visible())
-                        else:
+                        elif path.endswith('/courses/'):
                             result(f'course-direct-link:{width}', page.locator('a[href="/digital-biology/course/"]').count() > 0
                                    and len(page.locator('#current-course').inner_text()) > 100)
+                        else:
+                            page.wait_for_selector('#results button', timeout=20000)
+                            page.wait_for_function('document.querySelector("#source-status").textContent === ""', timeout=20000)
+                            result(f'source-enhancement:{path}:{width}', page.locator('#detail .code-line').count() > 20
+                                   and page.locator('#query').is_enabled())
                     except Exception as error:
                         result(f'enhancement:{path}:{width}', False, error=str(error)[:600])
                 context.close()
@@ -109,6 +115,17 @@ def main():
             page.wait_for_timeout(500)
             result('course-fetch-failure-keeps-direct-lesson',
                    page.locator('#current-course a[href*="/course/lessons/"]').count() == 1)
+            for name in ('source', 'af3-source'):
+                path = f'/digital-biology/workspace/cofold/{name}/'
+                page.route('**' + path + 'manifest.json', lambda route: route.abort())
+                page.goto(origin + path, wait_until='domcontentloaded')
+                page.wait_for_function('document.querySelector("#source-status").textContent.includes("加载失败")', timeout=10000)
+                result(f'{name}-index-failure-keeps-static-source', page.locator('#detail .code-line').count() > 20)
+                page.unroute('**' + path + 'manifest.json')
+                page.route('**' + path + 'files/*.json', lambda route: route.abort())
+                page.goto(origin + path, wait_until='domcontentloaded')
+                page.wait_for_function('document.querySelector("#source-status").textContent.includes("读取失败")', timeout=10000)
+                result(f'{name}-file-failure-keeps-static-source', page.locator('#detail .code-line').count() > 20)
             context.close()
 
             context = browser.new_context(viewport={'width': 1440, 'height': 1000}, reduced_motion='reduce')
@@ -123,6 +140,7 @@ def main():
             result('gallery-photo-escape-restores-focus', photo.evaluate('(el) => el === document.activeElement'))
             page.goto(origin + '/#a-few-songs-i-sang', wait_until='domcontentloaded')
             recordings = page.locator('video[data-gallery-recording]')
+            result('gallery-has-two-user-recordings', recordings.count() == 2)
             for index in range(recordings.count()):
                 recording = recordings.nth(index)
                 try:

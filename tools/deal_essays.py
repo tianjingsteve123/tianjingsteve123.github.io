@@ -103,7 +103,7 @@ def _table(table):
             f'<tbody>{"".join(rows)}</tbody></table><p class="essay-note">{escape(table["note"])}</p>')
 
 
-def _section(item):
+def _section(item, source_labels=False):
     blocks = [f'<p>{escape(p)}</p>' for p in item["paragraphs"]]
     if item.get("workflow"):
         steps = "".join(f'<li><strong>{escape(step[0])}</strong><span>{escape(step[1])}</span></li>'
@@ -134,8 +134,9 @@ def _section(item):
     refs = "".join(_link(*ref) for ref in item["references"])
     if item.get("rank"):
         blocks.append('<a class="back-to-index" href="#clinical-index">Back to the ten drugs ↑</a>')
+    source_label = '<p class="essay-note">Sources</p>' if source_labels else ''
     return (f'<section id="{item["id"]}" tabindex="-1"><h2>{escape(item["title"])}</h2>'
-            + "".join(blocks) + f'<p class="essay-note">Sources</p><div class="essay-refs" role="group" aria-label="Sources">{refs}</div></section>')
+            + "".join(blocks) + source_label + f'<div class="essay-refs" role="group" aria-label="Sources">{refs}</div></section>')
 
 
 def article(row):
@@ -150,7 +151,7 @@ def article(row):
                   if item.get("short_status") else "")
         links.append(f'<a href="#{item["id"]}">{escape(item["nav"])}{status}</a>')
     links = "".join(links)
-    sections = "\n".join(_section(s) for s in row["sections"])
+    sections = "\n".join(_section(s, row.get("source_labels", False)) for s in row["sections"])
     credit = escape(row["source_title"])
     if row.get("source_url"):
         credit = _link(row["source_title"], row["source_url"])
