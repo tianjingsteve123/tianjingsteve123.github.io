@@ -80,8 +80,25 @@ def check_workspace(page, origin, width):
         })"""))
     first, second = snapshots
     result(f'workspace-parity:{width}', first == second and first['titles'] == TOPICS
-           and len(set(first['links'])) == 8 and page.locator('main article:visible').count() == 2
+           and page.locator('main article:visible').count() == 5
+           and page.locator('[data-project]:visible').evaluate_all(
+               '(cards) => cards.map(c => c.dataset.project)') == ['rfd4', 'openmm', 'cardiac-eam']
+           and page.locator('[data-project] .source:visible').count() == 3
+           and page.locator('[data-project] video:visible').count() == 3
            and page.evaluate('document.documentElement.scrollWidth <= innerWidth'))
+    for key in ('rfd4', 'openmm', 'cardiac-eam'):
+        card = page.locator(f'[data-project="{key}"]')
+        viewer = card.locator('.viewer').get_attribute('href')
+        source = card.locator('.source').get_attribute('href')
+        card.locator('.evidence').click()
+        page.wait_for_url(origin + WORKSPACE + '#' + key)
+        page.locator('.study-head').wait_for()
+        result(f'workspace-study:{key}:{width}', viewer.startswith('/demos/')
+               and source.startswith('https://github.com/tianjingsteve123/')
+               and page.locator('.study-head .source').get_attribute('href') == source
+               and page.locator('.study-head .viewer').get_attribute('href') == viewer)
+        page.locator('.study-head .crumb a').click()
+        card.wait_for()
     page.locator('.searchbtn').click()
     page.locator('[data-global]').fill('Pairformer')
     result(f'workspace-search:{width}',

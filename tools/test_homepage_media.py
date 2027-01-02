@@ -49,7 +49,9 @@ class MediaTests(unittest.TestCase):
         self.assertRegex(HOME, r'<link id="portrait"[^>]*media="not all"')
         workspace = HOME.split('id="workspace"', 1)[1].split('</section>', 1)[0]
         self.assertIn('data-workspace-directory', workspace)
-        self.assertNotIn('<video', workspace)
+        fallback = workspace.split('<noscript>', 1)[1].split('</noscript>', 1)[0]
+        self.assertEqual(fallback.count('data-demo-video='), 3)
+        self.assertNotIn('<video', workspace.replace(fallback, ''))
         self.assertNotIn('data-lead', workspace)
         for section, lead in (("research", "protein-design"), ("writing", "luv-sic"),
                               ("gallery", "days-off")):

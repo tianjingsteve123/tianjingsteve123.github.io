@@ -1,4 +1,4 @@
-"""Render a static two-topic directory and its offline search index at both entrances."""
+"""Render both research topics, GitHub projects and offline search at both entrances."""
 from hashlib import sha256
 from html import escape
 import json
@@ -50,7 +50,14 @@ def render(root, page):
             add_result(href, label, title)
             parts.append(f'<a class="workspace-topic-secondary" href="{escape(href)}">{escape(label)}</a>')
         parts.append('</div></article>')
-    parts.append('</div></div>')
+    parts.append('</div>')
+    # Both entrances share the cards. With scripts enabled the homepage redirects,
+    # so keep its fallback videos inert and avoid fetching previews on the profile.
+    cards = (root / "editorial/workspace-projects.html").read_text().strip()
+    if page == "index.html":
+        cards = re.sub(r'(<\/?)h([234])(?=[ >])', lambda m: m[1] + "h" + str(int(m[2]) + 1), cards)
+        cards = "<noscript>" + cards + "</noscript>"
+    parts.extend([cards, '</div>'])
     for entry in research["entries"]:
         add_result(entry["url"], entry["title"], entry["kind"], entry["date"], entry["summary"],
                    entry.get("keywords", ""), index.get(entry["url"], {}).get("title", ""))

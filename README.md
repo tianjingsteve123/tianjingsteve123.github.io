@@ -122,11 +122,11 @@ The staging tool checks exact figure contents and immutable lesson history, adds
 
 The [Chinese Pairformer lesson](https://tianjingsteve123.github.io/digital-biology/pairformer-zh/) follows a schematic 120 aa VHH and 280 aa antigen through AF3's single/pair representations, Pairformer and atom-level diffusion. The standalone page uses inline SVG and local controls, with a static overview alongside it. It explains operations and tensor shapes; no model inference, molecular coordinates or measured attention values are presented. Keep the diagrams, accessible labels and numerical examples aligned with the pinned official sources. Preserve the page's silent presentation and check its controls and text at desktop and phone widths.
 
-The homepage navigation opens [Digital Biology Workspace](https://tianjingsteve123.github.io/digital-biology/workspace/) directly. Bookmarks at [#workspace](https://tianjingsteve123.github.io/#workspace) and `#demos` resolve to the same page. Readers without JavaScript get the same two topics and destinations in the homepage section.
+The homepage navigation opens [Digital Biology Workspace](https://tianjingsteve123.github.io/digital-biology/workspace/) directly. Bookmarks at [#workspace](https://tianjingsteve123.github.io/#workspace) and `#demos` resolve to the same page. The two research topics and the three GitHub projects also appear in the static homepage fallback.
 
 Edit `editorial/workspace.json` for the cofolding and industry links. Keep the collection title aligned with `editorial/digital-biology/research-notes/research-2027.json`. Run `python3 tools/render_research_collection.py` after editing that collection, then `python3 tools/sync_workspace.py` for both static directories, search indexes and stylesheet versions. The daily previews appear on the homepage profile.
 
-Older bookmarks still open the RFD4, OpenMM and cardiac mapping studies. The workspace keeps the project notes, run records and backup tools under `#lab/Projects`. Existing backups retain earlier record types, including industry notes.
+Edit the project cards in `editorial/workspace-projects.html` and run the same sync command. Each card links to its demo, source directory and study. Older bookmarks still open the RFD4, OpenMM and cardiac mapping studies. The workspace keeps the project notes, run records and backup tools under `#lab/Projects`. Existing backups retain earlier record types, including industry notes.
 
 - [RFdiffusion4 / RFD4-Proteina](https://tianjingsteve123.github.io/demos/rfd4/): an interactive replay of six backbone designs from a scaled-down reference model trained on synthetic geometry. The original Chinese viewer is copied from the public `digital-bio` project with its MIT licence.
 - [cuPotential × OpenMM](https://tianjingsteve123.github.io/demos/cupotential/?lang=en&mode=workbench&autoplay=0): a Workbench, Story and Report built exclusively from the project's public synthetic sample. Its values are illustrative and do not report measured performance.
@@ -136,8 +136,8 @@ The two molecular projects live in [digital-bio](https://github.com/tianjingstev
 
 ## Project preview assets
 
-The earlier project previews are silent H.264 loops with WebP posters in `site/assets/demos/`.
-The directory keeps their URLs in an inert template for the archived projects. Opening the directory makes no requests for those videos.
+The project previews use silent H.264 loops with WebP posters in `site/assets/demos/`.
+Previews play in view unless the visitor prefers reduced motion or data saving. The homepage keeps the same cards in a `noscript` fallback so the profile does not fetch the videos.
 
 The RFD4 capture interface and scientific scope are documented in
 [`site/demos/rfd4/PREVIEW.md`](site/demos/rfd4/PREVIEW.md). The separate

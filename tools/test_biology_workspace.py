@@ -1,4 +1,4 @@
-"""Check the two static entrances, industry catalog and archived project links."""
+"""Check the two static entrances, industry catalog and visible project links."""
 from hashlib import sha256
 from html.parser import HTMLParser
 import json
@@ -73,7 +73,9 @@ class WorkspaceTests(unittest.TestCase):
                     links = {a.get("href") for a in item.iter("a")}
                     self.assertEqual(links, destinations[item.get("data-workspace-topic")])
                 urls = [a.get("href") for a in directory.iter("a")]
-                self.assertEqual(len(set(urls)), 8)
+                self.assertEqual(len({a.get("href") for t in topics for a in t.iter("a")}), 8)
+                self.assertEqual(text(directory.find(".//*[@id='github-projects']")), "我的 GitHub 项目")
+                self.assertIsNotNone(directory.find(".//a[@href='https://github.com/tianjingsteve123?tab=repositories']"))
                 directories.append((text(directory), urls))
                 css = sha256((SITE / "workspace-directory.css").read_bytes()).hexdigest()[:12]
                 self.assertIsNotNone(page.find(f".//link[@href='/workspace-directory.css?v={css}']"))
@@ -114,10 +116,18 @@ class WorkspaceTests(unittest.TestCase):
         self.assertEqual(links.count(replay), 1)
         self.assertIsNotNone(hub.find(f".//article[@id='biomni-swarm-zh']//a[@href='{replay}']"))
 
-    def test_legacy_projects_keep_their_study_links_and_media(self):
+    def test_visible_github_projects_keep_their_study_links_and_media(self):
         workspace = StaticPage(WORKSPACE).root
-        library, = workspace.findall(".//template[@id='project-library']")
-        projects = library.findall(".//article[@data-project]")
+        self.assertIsNone(workspace.find(".//template//*[@data-project]"))
+        self.assertIsNone(workspace.find(".//*[@hidden]//*[@data-project]"))
+        projects = workspace.findall(".//*[@id='projects']//*[@data-workspace-directory]//article[@data-project]")
+        motion = sha256((SITE / "demo-motion.js").read_bytes()).hexdigest()[:12]
+        self.assertIsNotNone(workspace.find(f".//script[@src='/demo-motion.js?v={motion}']"))
+        repos = {
+            "rfd4": "digital-bio/tree/main/rfd4-proteina",
+            "openmm": "digital-bio/tree/main/cupotential-openmm-md",
+            "cardiac-eam": "tianjingsteve123.github.io/tree/main/site/demos/cardiac-eam",
+        }
         self.assertEqual(workspace.findall(".//*[@data-project]"), projects)
         self.assertEqual([item.get("data-project") for item in projects], ["rfd4", "openmm", "cardiac-eam"])
         for item in projects:
@@ -127,7 +137,9 @@ class WorkspaceTests(unittest.TestCase):
                         for attr in ("href", "poster", "data-poster", "src") if el.get(attr)}
                 self.assertIn(WORKSPACE + "#" + key, urls)
                 self.assertTrue(any(url.startswith("/demos/") for url in urls))
-                self.assertTrue(any(url.startswith("https://github.com/") for url in urls))
+                self.assertIn("https://github.com/tianjingsteve123/" + repos[key], urls)
+                self.assertEqual(item.find(".//video").get("preload"), "none")
+                self.assertEqual(len(item.findall(".//video/source")), 2)
                 media = [urlsplit(url) for url in urls if url.startswith("/assets/demos/")]
                 self.assertEqual(len(media), 3)
                 for asset in media:

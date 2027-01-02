@@ -26,6 +26,7 @@ class DailyLinks(unittest.TestCase):
         self.write("site/digital-biology/index.html",
                    '<h2 id="aidd-title">AI drug discovery</h2>\n<h3>What counts?</h3>')
         self.write("site/workspace-directory.css", "body{margin:0}")
+        self.write("editorial/workspace-projects.html", "<div><h2>My GitHub projects</h2></div>")
         self.write(COLLECTION, {"title": "Research", "entries": []})
         self.write("editorial/workspace.json", {
             "title": "Workspace",
@@ -73,6 +74,8 @@ class DailyLinks(unittest.TestCase):
             self.assertIn('<h1>Keep</h1><!-- workspace directory -->', rendered)
             self.assertTrue(rendered.endswith('<!-- /workspace directory --><p>Keep</p>'))
             self.assertEqual(rendered.count('data-workspace-topic='), 2)
+            self.assertIn('<noscript><div><h3>My GitHub projects</h3></div></noscript>' if page == "index.html"
+                          else '<div><h2>My GitHub projects</h2></div>', rendered)
             self.assertNotIn('data-daily-briefs', rendered)
             if page != "index.html":
                 self.assertNotIn('<time ', rendered)
