@@ -1,0 +1,1085 @@
+{
+  "date": "2027-01-02",
+  "cutoff": "2027-01-02T19:38:09+08:00",
+  "editorial_version": 3,
+  "headline": "Fosun’s rights to JS203 and the payments tied to sales",
+  "summary": "Junshi is due RMB 218 million at signing. Sales milestones alone could add up to RMB 1,150.1 million. Two venture transactions show what changes hands when investors contribute equity or sign a SAFE.",
+  "coverage_note": "I checked disclosures from December 31 at 10:50 through January 2 at 19:38 Shanghai time and rechecked the prior 48 hours. December 30 items are additions from that review. I checked six publications and 15 biotech investor sites. Endpoints, Fierce Biotech and ARCH blocked access. Some investor lists, SEC searches and WeChat posts were unavailable. I used public copies of filings where possible. The review may have missed other events.",
+  "cases": [
+    {
+      "id": "junshi-wanbang-js203",
+      "event_date": "2026-12-31",
+      "transaction_type": "bd",
+      "parties": "Junshi Biosciences × Fosun Wanbang",
+      "status": "License effective at signing",
+      "amount": "RMB 218m upfront",
+      "title": "What Fosun gets for its RMB 218 million upfront payment on JS203",
+      "terms": "Fosun Wanbang secured exclusive rights to develop, register and sell products containing JS203 in mainland China, Hong Kong, Macao and Taiwan. Manufacturing rights are co-exclusive. Junshi is due RMB 218 million upfront, nonrefundable. Neither filing confirms receipt.",
+      "rationale": "Fosun can sublicense these rights and would hold the marketing authorization. It also takes on trial costs after signing. The first phase 3 study had already dosed its first patient in October, so a portion of the cost changed hands while enrollment was under way.",
+      "risk": "JS203 brings CD3-positive T cells into contact with CD20-positive lymphoma cells. The phase 1 abstract reported responses in 19 of 30 evaluable patients with relapsed or refractory diffuse large B-cell lymphoma at the recommended dose through July 25, 2025. Junshi quotes 69.7% of 33 from the conference presentation. A changed denominator and an unspecified second cutoff leave the reason for the difference open.",
+      "competition": "Glofitamab already has survival data. STARGLO randomly assigned 274 transplant-ineligible patients to glofitamab or rituximab with gemcitabine and oxaliplatin. At 35.1 months of median follow-up, median survival was 25.5 versus 12.5 months (HR 0.60, 95% CI 0.4–0.8). The trial did not test JS203.",
+      "watch": "The phase 3 trial plans to enroll 282 patients and compare JS203 with rituximab, both with the same chemotherapy. Overall survival against rituximab will matter more for Fosun than an early response rate from a single arm. A positive result would still leave the choice between the two bispecifics open.",
+      "course_lens": {
+        "focus": "function",
+        "evidence_gate": "Does overall survival improve without more treatment discontinuations from toxicity?",
+        "capital_question": "How much trial spending will Fosun assume before the next clinical milestone falls due?"
+      },
+      "map": {
+        "asset": "JS203",
+        "modality": "CD20 × CD3 bispecific antibody",
+        "stage": "Phase 3 under way · license signed",
+        "targets": [
+          "CD20",
+          "CD3"
+        ]
+      },
+      "economics": {
+        "initial": "RMB 218m due at signing, tax included. Receipt unconfirmed.",
+        "contingent": "RMB 53m for near-term progress, up to RMB 487.6m for further development and transfer and RMB 1,150.1m for sales. Prior trial costs capped separately at RMB 25m.",
+        "royalties": "Tiered double-digit share of regional net sales, subject to reductions. Upstream obligations may require separate terms.",
+        "financing": "Fosun bears future trial costs. No equity financing disclosed.",
+        "rights": "Greater China, all human diseases. Exclusive development, registration and sales. Co-exclusive manufacturing."
+      },
+      "references": [
+        [
+          "Junshi · Hong Kong filing, pp. 1–3 (PDF)",
+          "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1231/2026123101913.pdf"
+        ],
+        [
+          "Fosun Pharma · filing 2026-178, pp. 2–4 (Chinese PDF via Eastmoney)",
+          "https://pdf.dfcfw.com/pdf/H2_AN202612311833511167_1.pdf"
+        ],
+        [
+          "Blood · phase 1 abstract 1957, publisher text via Crossref",
+          "https://api.crossref.org/works/10.1182/blood-2025-1957"
+        ],
+        [
+          "Junshi · December 31 account of the ASH presentation",
+          "https://www.junshipharma.com/en/junshi-biosciences-enters-into-license-agreement-for-js203-cd20-cd3-bsab-with-fosun-wanbang/"
+        ],
+        [
+          "STARGLO · trial population and randomization, PMID 39550172",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:39550172%20AND%20SRC:MED&resultType=core&format=json"
+        ],
+        [
+          "STARGLO · three-year follow-up, PMID 42269085",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:42269085%20AND%20SRC:MED&resultType=core&format=json"
+        ],
+        [
+          "NCT07808827 · title, treatment arms and primary outcome",
+          "https://clinicaltrials.gov/api/v2/studies/NCT07808827"
+        ]
+      ],
+      "inline_sources": {
+        "terms": [
+          0,
+          1
+        ],
+        "rationale": [
+          1,
+          0
+        ],
+        "risk": [
+          2,
+          3
+        ],
+        "competition": [
+          4,
+          5
+        ],
+        "watch": [
+          6,
+          1
+        ]
+      },
+      "evidence_review": {
+        "status": "conflict",
+        "finding": "The brief summary of NCT07808827 names glofitamab. Its title, detailed description, intervention list and Fosun’s filing identify JS203. The registered control is rituximab plus chemotherapy.",
+        "references": [
+          6,
+          1
+        ]
+      },
+      "notes": [
+        {
+          "text": "Junshi receives tiered, double-digit royalties on regional net sales, subject to reductions. The term runs until the latest of three dates, 15 years after launch, expiry of the last relevant core patent claim or expiry of regulatory exclusivity. Neither party lists the patent families by jurisdiction. Fosun Wanbang can terminate on advance written notice.",
+          "references": [
+            0,
+            1
+          ]
+        }
+      ],
+      "spotlight": {
+        "label": "License economics",
+        "headline": "Where the sales milestones enter the calculation",
+        "caption": "How much could Junshi receive? Cumulative scenarios in RMB millions, including tax",
+        "columns": [
+          "Payment trigger",
+          "Added",
+          "Cumulative"
+        ],
+        "rows": [
+          [
+            "Agreement takes effect",
+            "218",
+            "218"
+          ],
+          [
+            "Near-term clinical milestone",
+            "53",
+            "271"
+          ],
+          [
+            "All further development and transfer milestones",
+            "487.6",
+            "758.6"
+          ],
+          [
+            "All sales thresholds met",
+            "1,150.1",
+            "1,908.7"
+          ]
+        ],
+        "note": "My calculation assumes each condition is met in turn, without discounting. Fosun’s RMB 540.6m development and transfer cap already includes RMB 53m. The table excludes royalties and up to RMB 25m for prior phase 3 costs. Actual payment dates may differ.",
+        "references": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "anke-afana-a1-plus",
+      "event_date": "2026-12-31",
+      "transaction_type": "venture",
+      "parties": "Anke Biotechnology × 合肥阿法纳生物",
+      "status": "A1+ agreement signed · registration pending",
+      "amount": "RMB 56.66m in equity contributed under the agreement",
+      "title": "Anke trades a stake in a subsidiary for a direct holding in its parent",
+      "terms": "Anke agreed to contribute its entire 40.0012% stake in the jointly owned company 阿法纳安科 to the A1+ round of its majority owner, 合肥阿法纳生物. The parties valued the stake at RMB 56.66 million. Anke would receive 5.3961% directly in the parent and retain indirect interests through two funds.",
+      "rationale": "Anke would gain exposure to the parent’s broader mRNA portfolio, including vaccines and cell therapies. The parent would consolidate ownership of the subsidiary. Anke disclosed a related-party transaction because one of its executives sits on the parent’s board.",
+      "risk": "The parent reported a 2025 net loss of about RMB 24.42 million. Anke contributes no new cash. Other investors subscribed at the same price, but the filing does not say how much cash they paid, who led the round or how the company will spend the proceeds.",
+      "watch": "The agreement calls for shareholder registration after the investors fulfill their commitments. Look for that registration and a separate statement of cash received before estimating how long the company can fund trials.",
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "How much cash from other investors reached the company?",
+        "capital_question": "Can that cash cover the next period of clinical spending?"
+      },
+      "map": {
+        "asset": "合肥阿法纳生物 A1+",
+        "modality": "mRNA vaccines and cell therapies",
+        "stage": "Equity contribution agreed",
+        "targets": []
+      },
+      "economics": {
+        "initial": "Existing stake valued at RMB 56.66m, payable in kind.",
+        "contingent": "Registration follows contribution. No milestone disclosed.",
+        "royalties": "No sales royalty disclosed.",
+        "financing": "A1+ round. Total cash, valuation and lead investor undisclosed.",
+        "rights": "5.3961% of the parent directly upon completion. No product license disclosed."
+      },
+      "references": [
+        [
+          "Anke · filing 2026-067, sections I–VI (Chinese PDF via Eastmoney)",
+          "https://pdf.dfcfw.com/pdf/H2_AN202612311833524873_1.pdf"
+        ]
+      ],
+      "inline_sources": {
+        "terms": [
+          0
+        ],
+        "rationale": [
+          0
+        ],
+        "risk": [
+          0
+        ],
+        "watch": [
+          0
+        ]
+      },
+      "evidence_review": {
+        "status": "checked",
+        "finding": "Anke’s RMB 1,838,685 subscription divided by RMB 34,074,106 of post-round registered capital gives 5.3961%. The rest of the agreed value goes to capital reserve. These figures do not establish the round’s cash proceeds.",
+        "references": [
+          0
+        ]
+      },
+      "funding": {
+        "round": "A1+",
+        "lead_investors": "Undisclosed",
+        "financing_status": "Signed. Completion unconfirmed.",
+        "amount_raised": "Undisclosed total. Anke’s RMB 56.66m commitment is in kind.",
+        "valuation": "Undisclosed",
+        "use_of_proceeds": "Undisclosed"
+      }
+    },
+    {
+      "id": "intodna-bitspiration-safe",
+      "event_date": "2026-12-30",
+      "transaction_type": "venture",
+      "parties": "intoDNA × Bitspiration Biotech III",
+      "status": "Standalone SAFE announced",
+      "amount": "€1M in future equity financing",
+      "title": "intoDNA raises €1 million to test whether DNA repair can guide cancer treatment",
+      "terms": "Bitspiration Biotech III invested €1 million in intoDNA under a simple agreement for future equity (SAFE). In a December 30 interview, partner Sebastian Soluch confirmed the fund took no shares at signing. XYZ reported that the fund invested alone. The valuation and cash receipt date remain undisclosed.",
+      "rationale": "CEO Magda Kordon-Kiszala says customer revenue and grants roughly cover core operations. Investor capital will support clinical validation, product development and US expansion. The planned US lab would start with research and method verification.",
+      "risk": "STRIDE measures DNA breaks and repair activity in tumor samples. A test may reliably detect damage yet tell doctors little about which treatment a patient should receive. The company says it still needs evidence linking the test result to treatment response in larger groups of patients.",
+      "watch": "In a comparative trial, does the treatment advantage over the control differ between patients above and below a prespecified test threshold?",
+      "course_lens": {
+        "focus": "function",
+        "evidence_gate": "Does STRIDE predict a difference in treatment benefit beyond what genetic tests already tell us?",
+        "capital_question": "How much of the €1 million can fund clinical validation after the cost of setting up the US lab?"
+      },
+      "references": [
+        [
+          "Bitspiration VC and intoDNA · December 30 press materials via Manager+",
+          "https://managerplus.pl/intodna-milion-euro-bitspiration-ekspansja-usa-87390"
+        ],
+        [
+          "XYZ · December 30 interviews with the fund partner and intoDNA CEO",
+          "https://xyz.pl/bitspiration-inwestuje-w-polski-startup-ktory-zdobyl-uznanie-gigantow-farmacji-potencjal-na-setki-milionow/"
+        ],
+        [
+          "intoDNA · what STRIDE measures",
+          "https://intodna.com/about-the-strider-platform/"
+        ]
+      ],
+      "map": {
+        "asset": "STRIDE cancer biomarkers",
+        "modality": "Functional DNA repair assays",
+        "targets": [],
+        "stage": "Research use · companion diagnostic planned"
+      },
+      "economics": {
+        "initial": "No licensing upfront in this investment.",
+        "contingent": "Future share issuance terms undisclosed.",
+        "royalties": "No royalty arrangement disclosed.",
+        "financing": "€1M standalone SAFE. Net proceeds undisclosed.",
+        "rights": "Right to future equity. No shares at signing or disclosed drug rights."
+      },
+      "evidence_review": {
+        "status": "checked",
+        "finding": "The parties describe a single €1 million investment. The roughly US$6 million raised previously included grants, and the fund’s €50 million target refers to its own fundraising.",
+        "references": [
+          0,
+          1
+        ]
+      },
+      "inline_sources": {
+        "terms": [
+          0,
+          1
+        ],
+        "rationale": [
+          1,
+          0
+        ],
+        "risk": [
+          2,
+          1
+        ]
+      },
+      "funding": {
+        "round": "Standalone SAFE outside a priced round",
+        "lead_investors": "Bitspiration Biotech III, sole investor per XYZ",
+        "financing_status": "Investment announced December 30. Cash receipt date undisclosed.",
+        "amount_raised": "€1 million",
+        "valuation": "Undisclosed",
+        "use_of_proceeds": "Clinical validation, product development and US expansion."
+      }
+    },
+    {
+      "id": "duopharma-biocon-insulin",
+      "event_date": "2026-12-30",
+      "transaction_type": "bd",
+      "parties": "Duopharma × Biocon",
+      "status": "Manufacturing agreement signed",
+      "amount": "Fees and volumes undisclosed",
+      "title": "A ten-year insulin contract with no public volume guarantee",
+      "terms": "Biocon appointed Duopharma subsidiary DMSB as its exclusive contract manufacturer for Malaysian tenders for recombinant human insulin. DMSB will fill and finish the product in Klang for ten years. Extension requires both parties’ consent.",
+      "rationale": "Local filling could make supply more reliable. For Duopharma, the commercial benefit depends on how often Biocon uses the line and what it pays per batch.",
+      "risk": "Duopharma already supplies the Malaysian health ministry. Some volume could move to this line from an existing supplier without increasing total orders.",
+      "watch": "Check the first batches released and delivered, incremental orders and collection times. Compare receipts with the cost of staffing and maintaining the line.",
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "Which batches represent new orders?",
+        "capital_question": "Does the fee at actual utilization cover the cost of keeping capacity available?"
+      },
+      "map": {
+        "asset": "Recombinant human insulin",
+        "modality": "Fill and finish",
+        "stage": "Malaysian tender supply · ten-year term",
+        "targets": []
+      },
+      "economics": {
+        "initial": "No upfront payment specified.",
+        "contingent": "No minimum volume or unit fee disclosed in the release.",
+        "royalties": "No royalty disclosed.",
+        "financing": "No new financing announced.",
+        "rights": "Exclusive fill and finish for Malaysian insulin tenders for ten years."
+      },
+      "references": [
+        [
+          "Duopharma · December 30 manufacturing agreement",
+          "https://duopharmabiotech.com/duopharma-biotech-advances-local-insulin-manufacturing-capabilities-with-biocon/"
+        ],
+        [
+          "Duopharma · Bursa notice via KLSE Screener",
+          "https://www.klsescreener.com/v2/announcements/view/11722385"
+        ]
+      ],
+      "inline_sources": {
+        "terms": [
+          0,
+          1
+        ],
+        "rationale": [
+          0
+        ],
+        "risk": [
+          0
+        ],
+        "watch": [
+          0
+        ]
+      },
+      "evidence_review": {
+        "status": "checked",
+        "finding": "The RM 155.3 million figure belongs to a separate three-year ministry supply contract through June 2029. The parties gave no value for the ten-year agreement.",
+        "references": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "towa-tanabe-factory",
+      "event_date": "2026-12-30",
+      "transaction_type": "acquisition",
+      "parties": "Towa Pharmaceutical × Tanabe Pharma",
+      "status": "Share transfer completed",
+      "amount": "Purchase price undisclosed",
+      "title": "Towa owns the manufacturer. The 35 product approvals follow a separate timetable.",
+      "terms": "Towa completed its purchase of 100% of Tanabe Pharma Factory on December 30. In October the parties had moved the scheduled closing from late November to late December. They withheld both the share price and the separate price for product approvals.",
+      "rationale": "Towa wants a more reliable domestic supply of medicines. It could consolidate overlapping products once the corresponding approvals transfer. Until then, ownership of the plant alone says little about how much additional product it can sell.",
+      "risk": "Towa expects an accounting gain on the purchase. It has yet to quantify that gain or its effect on earnings for the year ending March 2027. The gain would say little about recurring cash flow.",
+      "watch": "Track the approvals transferred, saleable output and investment in new equipment. Towa’s four to five billion tablets of annual capacity for the subsidiary is a fiscal 2036 goal.",
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "How many of the 35 product authorizations have transferred?",
+        "capital_question": "Will operating cash cover the equipment investment?"
+      },
+      "map": {
+        "asset": "Tanabe Pharma Factory",
+        "modality": "Drug manufacturing",
+        "stage": "100% acquired",
+        "targets": []
+      },
+      "economics": {
+        "initial": "Share price undisclosed by agreement.",
+        "contingent": "Transfer of authorizations separately priced, amount undisclosed.",
+        "royalties": "No royalties identified in the filings.",
+        "financing": "Financing terms undisclosed.",
+        "rights": "100% of Tanabe Pharma Factory. Product authorizations follow separately."
+      },
+      "references": [
+        [
+          "Towa · December 30 completion notice (Japanese PDF)",
+          "https://www.towayakuhin.co.jp/assets/news261230.pdf"
+        ],
+        [
+          "Towa · October 30 timing revision (Japanese PDF)",
+          "https://www.towayakuhin.co.jp/assets/news261030.pdf"
+        ],
+        [
+          "Towa · July 3 terms, sections 5–8 (Japanese PDF)",
+          "https://www.towayakuhin.co.jp/assets/news260703.pdf"
+        ]
+      ],
+      "inline_sources": {
+        "terms": [
+          0,
+          1,
+          2
+        ],
+        "rationale": [
+          2
+        ],
+        "risk": [
+          0
+        ],
+        "watch": [
+          2
+        ]
+      },
+      "evidence_review": {
+        "status": "updated",
+        "finding": "The July agreement scheduled the transfer of approvals for 35 products covering 17 active ingredients from April 2027 onward. The December notice confirms only the share transfer.",
+        "references": [
+          2,
+          0
+        ]
+      }
+    },
+    {
+      "id": "bafna-katsuyama",
+      "event_date": "2026-12-30",
+      "transaction_type": "acquisition",
+      "parties": "Bafna Pharmaceuticals × Katsuyama Pharmaceuticals",
+      "status": "Board approval · closing pending",
+      "amount": "JPY 45.9m for 90%",
+      "title": "Katsuyama’s sales fell 42% before Bafna’s proposed purchase",
+      "terms": "Bafna’s board approved buying 459,000 of Katsuyama’s 510,000 shares from Ramanagaram Enterprises and authorized a purchase agreement. The seller would receive the rupee equivalent of JPY 45.9 million at closing. All three companies share directors and a promoter group.",
+      "rationale": "Katsuyama makes and packages medicines in Japan and exports to several Asian markets. Bafna would gain control of that business without buying the final 10%.",
+      "risk": "Revenue fell from INR 472.85 crore to INR 274.75 crore in the year to March 2026, a 41.9% decline by my calculation. Without margins and net debt, the share price says little about the cash needed to sustain production.",
+      "watch": "Bafna expects completion within two months of signing, subject to approvals and other conditions. Check the actual closing date, liabilities assumed and customer orders retained.",
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "Will customer orders recover after the transfer?",
+        "capital_question": "How much working capital will Bafna have to provide?"
+      },
+      "map": {
+        "asset": "Katsuyama Pharmaceuticals",
+        "modality": "Pharmaceutical manufacturing and packaging",
+        "stage": "Related-party purchase proposed",
+        "targets": []
+      },
+      "economics": {
+        "initial": "JPY 45.9m equivalent in INR at closing to Ramanagaram.",
+        "contingent": "Closing conditional. No earnout stated.",
+        "royalties": "No royalty in the disclosed share terms.",
+        "financing": "Source of cash undisclosed.",
+        "rights": "Proposed 90% controlling stake in the Japanese manufacturer."
+      },
+      "references": [
+        [
+          "Bafna · December 30 BSE filing and annex, pp. 1–3 (PDF)",
+          "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=8a718122-f576-44c4-8f5c-7b64b6b9557c.pdf"
+        ]
+      ],
+      "inline_sources": {
+        "terms": [
+          0
+        ],
+        "rationale": [
+          0
+        ],
+        "risk": [
+          0
+        ],
+        "watch": [
+          0
+        ]
+      },
+      "evidence_review": {
+        "status": "checked",
+        "finding": "JPY 45.9 million divided by 459,000 shares gives JPY 100 per share. The proposed payment goes to the selling shareholder. Katsuyama receives no fresh capital from this transfer.",
+        "references": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "liminatus-series-a-b-warrants",
+      "event_date": "2026-12-30",
+      "transaction_type": "financing",
+      "parties": "Liminatus Pharma × unnamed investors",
+      "status": "Warrant purchase agreements signed, shareholder vote pending",
+      "amount": "US$220,000 due after approval",
+      "title": "What has to happen for Liminatus to collect US$66 million?",
+      "terms": "In agreements signed on December 29 and 30, investors committed to pay one cent per underlying share for warrants covering 22 million shares. The US$220,000 falls due within five business days of shareholder approval. Liminatus issues the warrants upon payment.",
+      "rationale": "At September 30, Liminatus held about US$1.04 million in cash and owed US$1.44 million in short-term debt to related parties. The initial warrant payment alone would have covered just over half of that gap. Those balances predate a separate December debt conversion agreement.",
+      "risk": "Investors have a year to exercise once shareholders approve and the resale registration takes effect. They can let the warrants expire. The standard 4.99% ownership cap can also limit how many shares a holder takes at once.",
+      "watch": "Check the vote and receipt of the purchase price first. Later filings should show cash paid on exercise, new shares issued and net proceeds after expenses.",
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "Do investors exercise either series for cash?",
+        "capital_question": "Can Liminatus cover operating expenses if neither series is exercised?"
+      },
+      "map": {
+        "asset": "Liminatus Series A and B warrants",
+        "modality": "Private warrant financing",
+        "targets": [],
+        "stage": "Approval required before payment"
+      },
+      "economics": {
+        "initial": "Investors owe Liminatus US$220,000 after approval. Receipt unconfirmed.",
+        "contingent": "Full cash exercise would add US$22M from Series A and US$44M from Series B before expenses.",
+        "royalties": "No royalties attach to the warrants.",
+        "financing": "The purchase price is separate from the exercise proceeds. Net cash after fees is unknown.",
+        "rights": "Each series covers 11 million common shares. Exercise costs US$2 per share for A and US$4 for B."
+      },
+      "references": [
+        [
+          "Liminatus · December 30 Form 8-K, items 1.01 and 3.02 via BamSEC",
+          "https://www.bamsec.com/filing/110465926141741/1?cik=1971387"
+        ],
+        [
+          "Liminatus · Purchase agreement form, exhibit 10.1, sections 1.1–1.2 via BamSEC",
+          "https://www.bamsec.com/filing/110465926141741/3?cik=1971387"
+        ],
+        [
+          "Liminatus · Warrant form, exhibit 4.1, exercise terms via BamSEC",
+          "https://www.bamsec.com/filing/110465926141741/2?cik=1971387"
+        ],
+        [
+          "Liminatus · Q3 Form 10-Q, liquidity and capital resources, p. 32 via BamSEC",
+          "https://www.bamsec.com/filing/110465926131161/1?cik=1971387"
+        ],
+        [
+          "Liminatus · December 10 Form 8-K, debt conversion, item 1.01 via BamSEC",
+          "https://www.bamsec.com/filing/110465926136250/1?cik=1971387"
+        ]
+      ],
+      "inline_sources": {
+        "terms": [
+          0,
+          1
+        ],
+        "rationale": [
+          3,
+          4
+        ],
+        "risk": [
+          0,
+          2
+        ],
+        "watch": [
+          1,
+          2
+        ]
+      },
+      "evidence_review": {
+        "status": "checked",
+        "finding": "US$220,000 covers the warrants. Holders receive no credit for that payment when exercising them. The additional US$66 million requires cash purchases of all 22 million shares at the original prices.",
+        "references": [
+          0,
+          1,
+          2
+        ]
+      },
+      "spotlight": {
+        "label": "Liminatus · Warrant proceeds",
+        "headline": "How much cash does each series bring in?",
+        "caption": "Shares issued in millions and gross exercise proceeds in US$ millions",
+        "columns": [
+          "A shares at US$2",
+          "B shares at US$4",
+          "Gross exercise cash"
+        ],
+        "rows": [
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "11",
+            "0",
+            "22"
+          ],
+          [
+            "11",
+            "11",
+            "66"
+          ]
+        ],
+        "note": "I hold exercise prices constant and assume approvals, registration and compliance with ownership limits over time. These scenarios exclude the separate US$220,000 purchase price.",
+        "references": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "id": "matinas-pipe-first-close",
+      "event_date": "2026-12-31",
+      "transaction_type": "financing",
+      "parties": "Matinas BioPharma",
+      "status": "Common shares sold · preferred closing pending",
+      "amount": "About US$4M gross at first closing",
+      "title": "Matinas closes the $4 million common share sale",
+      "terms": "Matinas sold 3,322,255 common shares at $1.204 each. The company expects to sell 1,500 Series E convertible preferred shares for a further $1.5 million in January 2027, subject to closing conditions. Both sales belong to the $5.5 million placement announced on December 23.",
+      "rationale": "The purchase agreement lets Matinas use part of the first payment to meet obligations listed in Schedule 4.7. Transaction costs also come out of the proceeds. The company has yet to say how much cash remains for operations.",
+      "risk": "The second sale can fall through without reversing the first. If it closes, the preferred shares could initially convert into up to 1,245,846 additional common shares.",
+      "watch": "Check the January closing notice and the next cash flow statement for net proceeds.",
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "How much operating cash remains after the scheduled payments?",
+        "capital_question": "How long could the first sale alone cover cash expenses?"
+      },
+      "references": [
+        [
+          "Matinas · December 31 first closing",
+          "https://www.matinasbiopharma.com/investors/news-events/press-releases/detail/488/matinas-biopharma-announces-initial-closing-of-5-5-million"
+        ],
+        [
+          "Matinas · purchase agreement §§2.1 and 4.7",
+          "https://www.matinasbiopharma.com/investors/sec-filings/all-sec-filings/content/0001493152-26-058007/ex10-1.htm"
+        ],
+        [
+          "Matinas · Form 8-K, share counts and conversion terms",
+          "https://www.matinasbiopharma.com/investors/sec-filings/all-sec-filings/content/0001493152-26-058007/form8-k.htm"
+        ],
+        [
+          "December 25 brief · original placement",
+          "https://tianjingsteve123.github.io/digital-biology/deals/2026-12-25/#matinas-pipe"
+        ]
+      ],
+      "map": {
+        "asset": "Matinas private placement",
+        "modality": "Common and convertible preferred shares",
+        "targets": [],
+        "stage": "First of two closings completed"
+      },
+      "economics": {
+        "initial": "No license payment in the placement.",
+        "contingent": "US$1.5M gross remains conditional on the second closing.",
+        "royalties": "No royalties on the share issue.",
+        "financing": "About US$4M gross closed within the US$5.5M placement. Net proceeds undisclosed.",
+        "rights": "Equity only. The placement transfers no MAT2203 product rights."
+      },
+      "evidence_review": {
+        "status": "updated",
+        "finding": "Both closings were pending in the December 25 brief. The share count and price now give $3,999,995.02 before expenses for the first sale.",
+        "references": [
+          0,
+          3
+        ]
+      },
+      "inline_sources": {
+        "terms": [
+          0,
+          2
+        ],
+        "rationale": [
+          1,
+          0
+        ],
+        "risk": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "id": "silexion-atm-sale",
+      "event_date": "2026-12-31",
+      "transaction_type": "financing",
+      "parties": "Silexion Therapeutics × H.C. Wainwright",
+      "status": "Market sale completed",
+      "amount": "US$3.2m net",
+      "title": "Silexion sells six million shares to meet a listing requirement",
+      "terms": "On December 31 Silexion sold six million ordinary shares through H.C. Wainwright at the market. It received US$3.2 million after issuance costs. The company used this sale in place of a planned private placement.",
+      "rationale": "Silexion estimated shareholders’ equity at US$4.2 million, about US$1.7 million above Nasdaq’s minimum. It was still waiting for Nasdaq to confirm compliance.",
+      "risk": "That margin can shrink with operating losses. Up to US$5.8 million of unused sale capacity remained. Using it would dilute existing shareholders further.",
+      "watch": "Check Nasdaq’s response and the terms of a separate public offering of at least US$5 million required by March 31, 2027.",
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "Has Nasdaq accepted the evidence of compliance?",
+        "capital_question": "How much equity will losses consume before the next offering?"
+      },
+      "map": {
+        "asset": "Silexion ordinary shares",
+        "modality": "At-the-market sale",
+        "stage": "Six million shares sold",
+        "targets": []
+      },
+      "economics": {
+        "initial": "No asset consideration.",
+        "contingent": "Separate US$5m minimum offering still required.",
+        "royalties": "No royalties on the share sale.",
+        "financing": "US$3.2m net. Remaining US$5.8m capacity unsold.",
+        "rights": "Six million ordinary shares, no license conveyed."
+      },
+      "references": [
+        [
+          "Silexion · December 31 Form 8-K, item 8.01 via s6y",
+          "https://s6y.io/c/slxn/8-K-20261231-1/zk2636751.htm"
+        ]
+      ],
+      "inline_sources": {
+        "terms": [
+          0
+        ],
+        "rationale": [
+          0
+        ],
+        "risk": [
+          0
+        ],
+        "watch": [
+          0
+        ]
+      },
+      "evidence_review": {
+        "status": "checked",
+        "finding": "Net proceeds work out to about US$0.53 per share. The gross execution price and fees for this sale are not itemized.",
+        "references": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "kringle-macquarie-series-19",
+      "event_date": "2026-12-30",
+      "transaction_type": "financing",
+      "parties": "Kringle Pharma × Macquarie Bank",
+      "status": "Series 19 exercised in full",
+      "amount": "JPY 643.8m gross, calculated",
+      "title": "Kringle delivers 1,073,000 shares as the first warrant series closes",
+      "terms": "Kringle confirmed full exercise of the 10,730 Series 19 warrants issued to Macquarie Bank on December 7. Each warrant covered 100 shares. No Series 19 warrants remain.",
+      "rationale": "Exercise adds funding in exchange for new shares. The JPY 5,418,650 that Kringle received earlier for issuing both warrant series was a separate payment.",
+      "risk": "Series 20 covers a further 1,073,000 shares at an initial strike of JPY 1,000. Kringle said it had no current plans to activate the price reset. A higher strike can leave this second source of funds unused.",
+      "watch": "Check Series 20 exercise notices and net proceeds before adding any further cash or dilution.",
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "What net amount did the exercise add to cash?",
+        "capital_question": "Can Kringle fund operations without relying on Series 20?"
+      },
+      "map": {
+        "asset": "Kringle Series 19 warrants",
+        "modality": "Warrant exercise",
+        "stage": "Series 19 completed",
+        "targets": []
+      },
+      "economics": {
+        "initial": "Warrant issuance premiums were paid separately.",
+        "contingent": "Future Series 20 exercise unconfirmed.",
+        "royalties": "No product royalty.",
+        "financing": "JPY 643.8m gross at the published strike, before costs.",
+        "rights": "1,073,000 shares delivered for Series 19."
+      },
+      "references": [
+        [
+          "Kringle · December 30 exercise report (Japanese PDF)",
+          "https://ssl4.eir-parts.net/doc/4884/tdnet/2935367/00.pdf"
+        ],
+        [
+          "Kringle · December 7 issuance and exercise prices (Japanese PDF)",
+          "https://ssl4.eir-parts.net/doc/4884/tdnet/2926643/00.pdf"
+        ]
+      ],
+      "inline_sources": {
+        "terms": [
+          0,
+          1
+        ],
+        "rationale": [
+          1
+        ],
+        "risk": [
+          0,
+          1
+        ],
+        "watch": [
+          1
+        ]
+      },
+      "evidence_review": {
+        "status": "checked",
+        "finding": "At the published JPY 600 strike, 1,073,000 shares imply JPY 643.8 million before fees, assuming no adjustment. The closing notice reports the share count only.",
+        "references": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "indaptus-atm-ceiling",
+      "event_date": "2026-12-31",
+      "transaction_type": "financing",
+      "parties": "Indaptus × H.C. Wainwright",
+      "status": "At-the-market offering amended",
+      "amount": "US$196.5M offering limit",
+      "title": "Indaptus raises its share sale limit to $196.5 million",
+      "terms": "On December 31, Indaptus raised the ceiling on its at-the-market share offering from $100 million to $196.5 million. The new limit excludes 845,650 shares already sold for about $3.434 million before expenses. Wainwright has no minimum sales commitment.",
+      "rationale": "The company can sell shares over time. Its November quarterly filing reported no active clinical programs after enrollment in the Decoy20 study ended. The amendment identifies no new trial budget.",
+      "risk": "Wainwright charges 3% on agency sales. At the filing’s illustrative $3.02 per share, filling the entire limit would require about 65.1 million new shares. A lower price would mean greater dilution for the same cash.",
+      "watch": "Check shares sold, average price and cash after fees in the next filing.",
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "How many shares has Indaptus sold since the amendment, and at what net price?",
+        "capital_question": "What operating or research commitments would new proceeds cover?"
+      },
+      "references": [
+        [
+          "Indaptus · December 31 prospectus supplement, SEC filing via s6y",
+          "https://s6y.io/c/indp/0001493152-26-059046/form424b5.htm"
+        ],
+        [
+          "Indaptus · Form 8-K on the sales amendment via s6y",
+          "https://s6y.io/c/indp/0001493152-26-059062/form8-k.htm"
+        ],
+        [
+          "Indaptus · August 31 prospectus, agent terms via s6y",
+          "https://s6y.io/c/indp/424B5-20260831/form424b5.htm"
+        ],
+        [
+          "Indaptus · November 13 quarterly report via s6y",
+          "https://s6y.io/c/indp/10-Q-20261113/form10-q.htm"
+        ]
+      ],
+      "map": {
+        "asset": "Indaptus common stock",
+        "modality": "At-the-market equity offering",
+        "targets": [],
+        "stage": "Higher limit filed · sales discretionary"
+      },
+      "economics": {
+        "initial": "No upfront payment for expanding the limit.",
+        "contingent": "Sales depend on market prices, available shares and Form S-3 eligibility.",
+        "royalties": "No royalties on the share issue.",
+        "financing": "Up to US$196.5M gross in future sales. Agency commission of 3% before other expenses.",
+        "rights": "Common stock. No product license granted."
+      },
+      "evidence_review": {
+        "status": "checked",
+        "finding": "The December 29 agreement removed the fixed cap. The December 31 prospectus sets the current ceiling. Neither document confirms sales against the new limit.",
+        "references": [
+          0,
+          1
+        ]
+      },
+      "inline_sources": {
+        "terms": [
+          0,
+          2
+        ],
+        "rationale": [
+          3,
+          0
+        ],
+        "risk": [
+          2,
+          0
+        ]
+      }
+    },
+    {
+      "id": "indaptus-series-b-note-extension",
+      "event_date": "2026-12-31",
+      "transaction_type": "financing",
+      "parties": "Indaptus × non-US investor",
+      "status": "Funding deadline extended · no tranche closed",
+      "amount": "US$3M initial note pending",
+      "title": "Indaptus gives the note buyer until March to fund $3 million",
+      "terms": "A December 28 amendment moved the payment deadline for a Series B convertible note from December 31, 2026 to March 31, 2027. The investor may pay in installments of at least $500,000, except for the last. By December 31 no tranche had closed and Indaptus had issued no signing shares.",
+      "rationale": "Each tranche needs cleared funds and closing conditions met or waived. Only then does its three-year term start and simple interest accrue at 0.5% a year. The initial conversion price is $1.30 a share.",
+      "risk": "The investor earns a share of 250,000 signing shares as each tranche closes. For example, an initial $500,000 closing would earn 41,666 shares, rounded down, alongside $2,500 in annual interest if that principal stays outstanding.",
+      "watch": "Look for the first confirmed closing. The investor’s one-year option to buy a further $3 million note begins only after the full initial $3 million closes.",
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "What principal has closed, and how many signing shares has the investor earned?",
+        "capital_question": "How much funding can Indaptus count on before March 31?"
+      },
+      "references": [
+        [
+          "Indaptus · December 31 Form 8-K/A, SEC filing via s6y",
+          "https://s6y.io/c/indp/0001493152-26-058977/form8-ka.htm"
+        ],
+        [
+          "Indaptus · Exhibit 10.3, installment and share terms via s6y",
+          "https://s6y.io/c/indp/0001493152-26-058977/ex10-3.htm"
+        ],
+        [
+          "Indaptus · November 25 original note terms via s6y",
+          "https://s6y.io/c/indp/0001493152-26-054210/form8-k.htm"
+        ]
+      ],
+      "map": {
+        "asset": "Indaptus Series B note",
+        "modality": "Unsecured convertible debt",
+        "targets": [],
+        "stage": "Installments allowed · no tranche closed"
+      },
+      "economics": {
+        "initial": "No license payment applies to this note.",
+        "contingent": "An additional US$3M is at the investor’s option after full initial closing.",
+        "royalties": "No royalties on this debt.",
+        "financing": "US$3M conditional, 0.5% annual simple interest on closed tranches. None closed by December 31.",
+        "rights": "Conversion at an initial US$1.30 per share plus up to 250,000 signing shares."
+      },
+      "evidence_review": {
+        "status": "updated",
+        "finding": "The original $3 million principal is unchanged. The amendment allows separate closings and postpones the deadline. This is a debt financing, unrelated to a venture Series B round.",
+        "references": [
+          0,
+          2
+        ]
+      },
+      "inline_sources": {
+        "terms": [
+          0,
+          1
+        ],
+        "rationale": [
+          1,
+          2
+        ],
+        "risk": [
+          1,
+          2
+        ],
+        "watch": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "acura-ad-pharma-ltx-03",
+      "event_date": "2026-12-31",
+      "transaction_type": "financing",
+      "parties": "Acura Pharmaceuticals × Abuse Deterrent Pharma",
+      "status": "Loans received, filing acceptance and debt deadlines extended",
+      "amount": "US$200,000 in two loans",
+      "title": "Acura has until June for LTX-03 but needs cash by mid-January",
+      "terms": "Acura received US$100,000 each on December 18 and 31 from AD Pharma. Amendments effective December 28 moved two deadlines from December 31 to June 30, 2027. Acura must repay the secured note and secure FDA acceptance of its LTX-03 application for review by that date.",
+      "rationale": "AD Pharma owns about 65% of Acura and holds the LTX-03 license. Extending the loan gives Acura more time to protect its rights to the hydrocodone and acetaminophen tablet. In return, the lender keeps its warrant for 10 million shares through June 30.",
+      "risk": "Acura used the loans for routine expenses. It warned that without more money by mid-January it may have to cut staff, stop operating or seek bankruptcy protection. If the FDA has yet to accept the application by June 30, AD Pharma may terminate the license and take ownership of the LTX-03 intellectual property.",
+      "watch": "The next financing disclosure will show whether Acura can keep operating. FDA acceptance would start a review, with approval still undecided.",
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "Can Acura secure operating funds by mid-January?",
+        "capital_question": "How much cash will Acura need before the June repayment date?"
+      },
+      "map": {
+        "asset": "LTX-03 and secured note",
+        "modality": "Secured loans linked to a license amendment",
+        "targets": [],
+        "stage": "Funds received, FDA filing acceptance pending"
+      },
+      "economics": {
+        "initial": "Acura received two US$100,000 advances for operations.",
+        "contingent": "AD Pharma can terminate and take the LTX-03 IP if Acura misses the deadline. A later acceptance ends this option if still unexercised.",
+        "royalties": "The amendment discloses no change to royalties.",
+        "financing": "US$11,835,886 in reported principal at 5.25%. Overdue amounts bear 7.5%. Principal and interest are due June 30, 2027.",
+        "rights": "The existing license remains in place. AD Pharma’s warrant covers 10 million shares at US$0.01 each."
+      },
+      "references": [
+        [
+          "Acura · December 31 Form 8-K, item 1.01 via BamSEC",
+          "https://www.bamsec.com/filing/110465926142000/1?cik=786947"
+        ],
+        [
+          "Acura · License amendment 15, exhibit 99.1, section 1.1 via BamSEC",
+          "https://www.bamsec.com/filing/110465926142000/2?cik=786947"
+        ],
+        [
+          "Acura · Secured note amendment 9, exhibit 99.2, section 1.1 via BamSEC",
+          "https://www.bamsec.com/filing/110465926142000/3?cik=786947"
+        ],
+        [
+          "Acura · Warrant amendment 7, exhibit 99.3 via BamSEC",
+          "https://www.bamsec.com/filing/110465926142000/4?cik=786947"
+        ],
+        [
+          "Acura · December 7 loan schedule, exhibit 99.1, loan 70 via BamSEC",
+          "https://www.bamsec.com/filing/110465926135223/2?cik=786947"
+        ]
+      ],
+      "inline_sources": {
+        "terms": [
+          0,
+          1,
+          2
+        ],
+        "rationale": [
+          0,
+          3
+        ],
+        "risk": [
+          0
+        ],
+        "watch": [
+          0,
+          1
+        ]
+      },
+      "evidence_review": {
+        "status": "limit",
+        "finding": "The December 7 schedule shows US$11,635,886.09 outstanding. Adding both loans matches the reported US$11,835,886 to the nearest dollar. The filing dates accrued interest to December 30, a day before the last advance, so the year-end payoff remains unclear.",
+        "references": [
+          4,
+          0
+        ]
+      }
+    },
+    {
+      "id": "igc-pharma-agp-atm-extension",
+      "event_date": "2026-12-31",
+      "transaction_type": "financing",
+      "parties": "IGC Pharma × A.G.P./Alliance Global Partners",
+      "status": "Share sale agreement extended",
+      "amount": "No new proceeds disclosed",
+      "title": "How much of IGC’s US$100 million shelf could it use?",
+      "terms": "On December 31, IGC reported extending its at-the-market stock sale agreement with A.G.P. The amendment, dated December 24, covers only the old registration. Sales can continue while it remains available, no later than July 7, 2027. A.G.P. still earns 3% of gross sales.",
+      "rationale": "The extension lets IGC seek cash while a replacement registration awaits effectiveness. The company lists the IGC-AD1 clinical program for agitation in Alzheimer’s dementia and working capital among possible uses of future proceeds.",
+      "risk": "For the offerings covered by Form S-3 instruction I.B.6, I estimate about US$3.24 million of unused capacity at the disclosed figures. Take one third of US$22,244,438 in public float and subtract US$4,172,556 sold over the previous 12 months. Both inputs can change.",
+      "watch": "Check when the replacement registration takes effect and which agreement covers subsequent sales. Net proceeds per new share will show the cost of raising cash.",
+      "course_lens": {
+        "focus": "capital",
+        "evidence_gate": "How many shares does IGC actually sell and how much does it retain?",
+        "capital_question": "Can proceeds cover clinical expenses after working capital needs?"
+      },
+      "map": {
+        "asset": "IGC Pharma common stock",
+        "modality": "At-the-market sales extension",
+        "targets": [],
+        "stage": "Existing registration only"
+      },
+      "economics": {
+        "initial": "No guaranteed proceeds from the amendment.",
+        "contingent": "Cash depends on prices, eligible capacity and completed sales.",
+        "royalties": "No royalties on common stock sales.",
+        "financing": "IGC pays A.G.P. 3% of gross sales. The original disclosure also lists a US$10,000 annual fee.",
+        "rights": "A.G.P. may sell stock under registration 333-276330. The amendment does not cover its replacement."
+      },
+      "references": [
+        [
+          "IGC · December 31 Form 8-K, item 1.01 via BamSEC",
+          "https://www.bamsec.com/filing/118518526006337/1?cik=1326205"
+        ],
+        [
+          "IGC · Amendment 1, exhibit 10.1, sections 1–2 via BamSEC",
+          "https://www.bamsec.com/filing/118518526006337/2?cik=1326205"
+        ],
+        [
+          "IGC · December 31 Form S-3, cover and pp. 1, 5 via BamSEC",
+          "https://www.bamsec.com/filing/118518526006336/1?cik=1326205"
+        ],
+        [
+          "IGC · March 2024 Form 8-K, sale commissions and fees via BamSEC",
+          "https://www.bamsec.com/filing/118518524000301/1?cik=1326205"
+        ]
+      ],
+      "inline_sources": {
+        "terms": [
+          0,
+          1,
+          3
+        ],
+        "rationale": [
+          1,
+          2
+        ],
+        "risk": [
+          2
+        ],
+        "watch": [
+          1,
+          2
+        ]
+      },
+      "evidence_review": {
+        "status": "checked",
+        "finding": "The proposed US$100 million registration carries forward US$89,195,591 in unsold securities and adds US$10,804,409. Neither amount represents cash received.",
+        "references": [
+          2
+        ]
+      }
+    }
+  ],
+  "context_snapshot": "2026-12-28-through-2027-01-02",
+  "reviewed_on": "2027-01-02"
+}
