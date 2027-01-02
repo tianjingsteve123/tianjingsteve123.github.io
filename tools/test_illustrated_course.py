@@ -36,7 +36,7 @@ class AtlasHomepageTests(unittest.TestCase):
             if 'id="technology-evidence"' in page:
                 self.assertLess(page.index('id="aidd"'), page.index('id="technology-evidence"'))
         listing = weekly.courses()
-        self.assertIn('href="/digital-biology/course/">Browse all lessons', listing)
+        self.assertIn('href="/digital-biology/course/">Open the lesson library', listing)
         self.assertNotIn('current.html', listing)
         self.assertLess(listing.index('class="course-gallery"'), listing.index('id="current-course"'))
         gallery = listing.split('<div class="course-trio">', 1)[1].split('</section>', 1)[0]

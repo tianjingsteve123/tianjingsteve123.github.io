@@ -36,7 +36,7 @@
   function ranking(){
     const t=arena.tracking;
     const band=$("ranking");band.replaceChildren();
-    $("ranking-meta").textContent=`${t.updated}　抗体–抗原 · ${t.targets} 个目标 · MSA · 按家族排位 · 平均 DockQ`;
+    $("ranking-meta").textContent=`原站更新 ${t.updated} · 数据核查 ${t.checked}　抗体–抗原 · ${t.targets} 个目标 · MSA · 按家族排位 · 平均 DockQ`;
     for(const r of t.rows){
       const btn=element("button");btn.dataset.rank=r.rank;btn.dataset.model=r.id;
       btn.append(element("small",String(r.rank).padStart(2,"0")),element("strong",r.name),element("span",r.mean_dockq.toFixed(3)));
@@ -290,5 +290,7 @@
       $("third-model").value=c;$("third-panel").open=true;third();
     }
     $("pair-shell").hidden=false;
+    // Keep the published snapshot readable until the interactive view is ready.
+    const fallback=$("static-overview");if(fallback)fallback.hidden=true;
   }).catch(e=>{$("pair-error").hidden=false;$("pair-error").textContent="无法读取基准数据。请刷新页面重试。"+e.message;});
 })();

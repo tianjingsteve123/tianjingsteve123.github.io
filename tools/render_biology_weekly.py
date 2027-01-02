@@ -443,14 +443,33 @@ def render_archive(issue, previous=None):
     return doc(f"Digital Biology · Technology · {interval}", technical_dek, permalink, body)
 
 
+def current_lesson_summary():
+    """Publish the approved manifest entry as a regular, directly linked article."""
+    manifest = read(SITE / 'course/current.json')
+    lesson = manifest['current']
+    digest = lesson['content_sha256']
+    expected = f'lessons/{lesson["date"]}-{digest[:16]}.html'
+    if lesson['approval_status'] != 'approved' or lesson['href'] != expected:
+        raise ValueError('Invalid approved lesson reference')
+    date.fromisoformat(lesson['date'])
+    return (f'<section class="course-entry" aria-labelledby="latest-lesson-title"><div>'
+            '<span class="course-kicker">Latest published lesson</span>'
+            f'<h2 id="latest-lesson-title">{e(lesson["title"])}</h2>'
+            f'<p><time datetime="{e(lesson["date"])}">{e(lesson["date"])}</time> · '
+            f'{e(lesson["estimated_minutes"])} min · {e(lesson["pillar"])}</p>'
+            f'<p class="lesson-objective">{e(lesson["objective"])}</p></div>'
+            f'<div class="lesson-actions"><a href="{BASE}course/{e(lesson["href"])}">Read the full lesson →</a></div></section>')
+
+
 def courses():
     previews = {name: f"/assets/demos/{name}-poster-preview.webp?v={stamp(ROOT / 'site/assets/demos' / (name + '-poster-preview.webp'))}"
                 for name in ("cupotential", "rfd4")}
     body = f'''<div id="courses"><header class="course-heading">
-<div><h1>Digital Biology Open Course</h1><p>By Tianjing Zhang</p></div>
-<a class="btn" href="{BASE}course/">Browse all lessons →</a></header>
+<div><h1>Digital Biology learning paths</h1><p>By Tianjing Zhang</p></div>
+<a class="btn" href="{BASE}course/">Open the lesson library →</a></header>
+<p>Start here to choose a learning path: molecular foundations, receptor biology or research decisions. The <a href="{BASE}course/">lesson library</a> holds the dated, individual lessons; the <a href="{BASE}workspace/">Workspace</a> holds project results and evidence reviews.</p>
 {course_gallery()}
-<div id="current-course"></div>
+<div id="current-course">{current_lesson_summary()}</div>
 <section class="studies" id="research" aria-labelledby="workspace-heading" tabindex="-1">
 <h2 id="workspace-heading">Computational studies</h2>
 <div class="study-list">
@@ -463,8 +482,8 @@ def courses():
 </div></section>
 </div>
 <section class="reader" id="reader" hidden><p><a href="#home">← Courses &amp; studies</a></p><h1 tabindex="-1">Digital Biology course</h1><div id="lesson-panel"></div></section>'''
-    return doc("Digital Biology courses and studies",
-               "Tianjing Zhang’s Digital Biology lessons, three illustrated courses and results from the OpenMM and RFD4-Proteina studies.",
+    return doc("Digital Biology learning paths",
+               "Choose a Digital Biology learning path, read the latest published lesson, or explore recorded computational studies.",
                BASE+"courses/", body, section="courses")
 
 

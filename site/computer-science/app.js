@@ -550,6 +550,28 @@ function dailyHTML(feed,data) {
     }).join('')}</div></div>`;
 }
 $('issueDate').addEventListener('change',e=>{location.hash=$('daily').dataset.feed+'/'+e.target.value;});
+function briefStatus(message, retry=false) {
+  const status=$('briefStatus');
+  if(!status) return;
+  status.textContent=message;
+  status.hidden=!message;
+  if(retry){
+    const button=document.createElement('button');
+    button.type='button';button.textContent='Retry';button.onclick=route;
+    status.append(button);
+  }
+}
+function retainReadableIssue(message) {
+  const report=$('report');
+  const day=report.dataset.day || report.dataset.staticDay;
+  const feed=report.dataset.feed || 'daily';
+  if(day){
+    $('dailyLabel').textContent=briefs[feed].label;
+    $('issueTitle').textContent=briefs[feed].title;
+    document.title=briefs[feed].title+' · '+dateLabel(day)+' | Tianjing Zhang';
+    briefStatus(message+' Showing '+briefs[feed].title+' from '+dateLabel(day)+'.',true);
+  }else briefStatus(message,true);
+}
 async function renderIssue(feed,day,story,ticket) {
   const spec=briefs[feed], report=$('report'), select=$('issueDate');
   const changed=$('daily').dataset.feed!==feed;
@@ -561,9 +583,8 @@ async function renderIssue(feed,day,story,ticket) {
   if(changed){
     select.disabled=true;
     select.innerHTML='<option>Loading…</option>';
-    report.textContent='Loading the brief…';
-    delete report.dataset.day;
   }
+  briefStatus('Loading the selected issue. The last readable edition remains below.');
   try {
     const dates=await issueDates(feed);
     if(ticket!==routeNumber) return;
@@ -574,23 +595,23 @@ async function renderIssue(feed,day,story,ticket) {
       select.disabled=false;
     }
     if(day && !dates.includes(day)){
-      delete report.dataset.day;
       select.selectedIndex=-1;
-      report.innerHTML=`<p>This issue couldn’t be loaded. <a href="#${feed}">Read the latest issue →</a></p>`;
+      retainReadableIssue('The requested issue is not in this archive.');
       return;
     }
     day=day || dates[0];
     select.value=day;
-    if(report.dataset.day!==day){
-      report.textContent='Loading the brief…';
-      delete report.dataset.day;
+    if(report.dataset.day!==day || report.dataset.feed!==feed){
       const data=await readIssue(feed,day);
       if(ticket!==routeNumber) return;
       report.innerHTML=dailyHTML(feed,data);
+      delete report.dataset.staticDay;
       report.querySelectorAll('.rank-choice [aria-pressed="true"]').forEach(pairRanks);
       report.dataset.day=day;
+      report.dataset.feed=feed;
       indexIssue(feed,data);
     }
+    briefStatus('');
     if(feed==='daily' && day<firstDeveloperIssue){
       $('dailyLabel').textContent='Industry archive · '+dateLabel(day);
       $('issueTitle').textContent='AI Infrastructure Daily';
@@ -607,8 +628,7 @@ async function renderIssue(feed,day,story,ticket) {
     if(target) goTo(target);
   } catch {
     if(ticket!==routeNumber) return;
-    $('report').innerHTML='<p>This issue could not load. <button type="button" id="retryIssue">Retry</button></p>';
-    $('retryIssue').onclick=route;
+    retainReadableIssue('The selected issue could not load.');
   }
 }
 const parts=[
@@ -931,6 +951,12 @@ function route(){
   stopWorkflow=()=>{};
   const ticket=++routeNumber;
   let [page,id='',story]=location.hash.slice(1).split('/');
+  // Static in-page links also work without JavaScript. Enhance the same links
+  // into dated reader routes when the application has loaded.
+  if(page.startsWith('story-')){
+    story=page.slice(6);page='daily';
+    id=$('report').dataset.day || $('report').dataset.staticDay || '';
+  }
   if(!Object.hasOwn(pages,page)) page='daily';
   if(page==='daily' && id==='benchmarks'){ id=''; story=benchmarkId; }
   const panel=Object.hasOwn(briefs,page)?'daily':page;

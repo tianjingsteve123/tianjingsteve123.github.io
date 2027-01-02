@@ -6,14 +6,14 @@
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#fcfcfa">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
-  <title>Computer Science · Inference, Training, Robotics Daily &amp; Robot RL | Tianjing Zhang</title>
+  <title>Inference Daily · 2027-01-02 | Computer Science · Tianjing Zhang</title>
   <meta name="author" content="Tianjing Zhang">
   <link rel="alternate" type="application/rss+xml" title="Tianjing Zhang · Notes and briefings" href="/feed.xml">
   <meta name="referrer" content="no-referrer">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Computer Science · Inference, Training, Robotics Daily &amp; Robot RL | Tianjing Zhang">
+  <meta property="og:title" content="Inference Daily · 2027-01-02 | Computer Science · Tianjing Zhang">
   <meta property="og:url" content="https://tianjingsteve123.github.io/computer-science/">
-  <meta property="og:description" content="My daily notes on inference, training and robotics, plus a course on fine-tuning an SO-101 arm and teaching it to grasp a cube with reinforcement learning.">
+  <meta property="og:description" content="Inference Daily · 2027-01-02. vLLM 修复了 KV 卸载与 NIXL 并发时可能静默写错缓存的问题。使用 MultiConnector 的服务应优先回放前缀命中请求。">
   <meta property="og:image" content="https://tianjingsteve123.github.io/computer-science/share.png?v=8f318ff4207b">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -22,10 +22,11 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://tianjingsteve123.github.io/computer-science/share.png?v=8f318ff4207b">
   <meta name="twitter:image:alt" content="Tianjing Zhang’s KV cache lab compares memory per request for MHA, GQA and MQA at 8,192 tokens.">
-  <meta name="description" content="Inference Daily tracks vLLM, SGLang, Strata, Hugging Face and InferenceX. Training Daily covers distributed training and reinforcement learning in Ray, PyTorch, Megatron Core and verl. Follow Robotics Daily and explore Robot RL with an SO-101.">
+  <meta name="description" content="Inference Daily · 2027-01-02. vLLM 修复了 KV 卸载与 NIXL 并发时可能静默写错缓存的问题。使用 MultiConnector 的服务应优先回放前缀命中请求。">
   <link rel="canonical" href="https://tianjingsteve123.github.io/computer-science/">
   <link rel="icon" href="../favicon.svg?v=0617cb65e856">
   <link rel="stylesheet" href="style.css?v=42abb25b1b21">
+  <link rel="stylesheet" href="static-daily.css?v=5868d31c0276">
   <link rel="stylesheet" href="workflows.css?v=06e4daee9c79">
   <link rel="stylesheet" href="gpu-controls.css?v=cd7532dc39a7">
   <link rel="stylesheet" href="figures/flow.css?v=977f1d5f654b">
@@ -46,7 +47,7 @@
   <link rel="stylesheet" href="robot-rl.css?v=b75c20516b56">
   <script defer src="robot-lessons.js?v=0263f0de7e39"></script>
   <script defer src="robot-rl.js?v=5383e6e39f00"></script>
-  <script defer src="app.js?v=e4ee931f1998"></script>
+  <script defer src="app.js?v=943af0273226"></script>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -73,12 +74,11 @@
   </dialog>
   <main class="wrap" id="content" tabindex="-1">
     <noscript>
-      <h1>Computer Science</h1>
-      <p>Enable JavaScript for the daily briefs, practice sets and calculators. These readings are available directly.</p>
+      <p>The published Inference Daily below includes the full text, comparison tables and sources. JavaScript adds the issue selector, search, courses and calculators. These readings are also available directly.</p>
       <p class="sources"><a href="systems/" lang="zh-CN">计算机体系课程</a> <a href="kv-cache/">KV cache tutorial</a> <a href="https://mlc.ai/modern-gpu-programming-for-mlsys/">Modern GPU Programming for ML Systems</a>
       <a href="https://docs.vllm.ai/">vLLM</a><a href="https://docs.ray.io/en/latest/serve/llm/index.html">Ray Serve</a><a href="https://zero-to-sglang.datawhale.cc/eng/">SGLang textbook</a><a href="https://csapp.cs.cmu.edu/3e/labs.html">CS:APP labs</a></p>
     </noscript>
-    <section id="daily" hidden>
+    <section id="daily" data-feed="daily">
       <a class="course-link" href="systems/">
         <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
           <path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>
@@ -88,13 +88,102 @@
       </a>
       <div class="heading">
         <div><div class="kicker" id="dailyLabel">Model serving</div><h1 id="issueTitle">Inference Daily</h1></div>
-        <label class="archive"><span class="visually-hidden">Issue date</span><select id="issueDate" disabled><option>Loading…</option></select></label>
+        <label class="archive"><span class="visually-hidden">Issue date</span><select id="issueDate" disabled><option value="2027-01-02">2027-01-02</option></select></label>
       </div>
       <nav id="rr-daily-links" hidden aria-label="Related reading">
         <a href="#robot-rl">Robot RL course →</a><a href="#robot-rl/zh" lang="zh-CN">中文课程 →</a>
         <a href="#robot-rl/lab-automation">Lab automation →</a><a href="/feed.xml">RSS ↗</a>
       </nav>
-      <div id="report" aria-busy="true"></div>
+      <div id="briefStatus" class="brief-status" role="status" hidden></div>
+      <!-- cs-static:start -->
+<div id="report" aria-busy="false" data-static-day="2027-01-02">
+<p class="static-stamp">Published Inference Daily · <time datetime="2027-01-02">2027-01-02</time> · As of 2027-01-02 09:39 UTC+8</p>
+<p class="lead" lang="zh-CN">vLLM 修复了 KV 卸载与 NIXL 并发时可能静默写错缓存的问题。使用 MultiConnector 的服务应优先回放前缀命中请求。</p>
+<nav class="projects static-projects" aria-label="Projects in the published issue"><a href="#story-vllm">vLLM <span>1</span></a><a href="#story-sglang">SGLang <span>2</span></a><a href="#story-strata">Strata <span>1</span></a><a href="#story-hugging-face">Hugging Face <span>6</span></a><a href="#story-inferencex">InferenceX <span>2</span></a></nav>
+<section class="project" id="story-vllm" aria-labelledby="heading-vllm"><h2 id="heading-vllm">vLLM</h2>
+<article class="event" id="story-pr-78797" lang="zh-CN">
+<div class="byline">已合并 · 发版待核 · <time datetime="2027-01-01">2027-01-01</time></div><h3>#78797｜防止旧请求的缓存键指向新请求的数据</h3>
+<p>1 月 1 日 14:25 合并。旧请求卸载尚未读完 GPU 块时，NIXL 可能已将新请求写入复用块。修复会先等待冲突的读操作，并在多路张量并行时同步各进程。</p>
+
+<p class="interpretation">作者在两张 A100 上复现，命中 1,024 个 token 后贪心首 token 从 424 变为 309。结合抢占场景对照关闭卸载的输出，确认一致后再看尾延迟。</p>
+<div class="sources"><a href="https://github.com/vllm-project/vllm/pull/78797" rel="noopener noreferrer">PR #78797 ↗</a></div></article>
+</section>
+<section class="project" id="story-sglang" aria-labelledby="heading-sglang"><h2 id="heading-sglang">SGLang</h2>
+<article class="event" id="story-pr-63777" lang="zh-CN">
+<div class="byline">已合并 · 发版待核 · <time datetime="2027-01-01">2027-01-01</time></div><h3>#63777｜FoPE 热更新后刷新旋转位置表</h3>
+<p>直接写入权重曾绕过缓存失效钩子。现在重算派生表并原位写回，使已捕获的 CUDA Graph 也能读取新值。</p>
+
+<p class="interpretation">使用 direct 热更新时，比较热切换与冷启动的首步 logits。固定权重服务无需为此单独升级。</p>
+<div class="sources"><a href="https://github.com/sgl-project/sglang/pull/63777" rel="noopener noreferrer">PR #63777 ↗</a></div></article>
+<article class="event" id="story-pr-63869" lang="zh-CN">
+<div class="byline">已合并 · 发版待核 · <time datetime="2027-01-02">2027-01-02</time></div><h3>#63869｜批量基准等待分层缓存回写</h3>
+<p>server_batch 在用例之间以 timeout=300 请求清空缓存，允许调度器等存储回写结束。</p>
+
+<p class="interpretation">若此前因 /flush_cache 返回 400 中断，可重跑失败用例。等待策略变化不代表推理加速。</p>
+<div class="sources"><a href="https://github.com/sgl-project/sglang/pull/63869" rel="noopener noreferrer">PR #63869 ↗</a></div></article>
+</section>
+<section class="project" id="story-strata" aria-labelledby="heading-strata"><h2 id="heading-strata">Strata</h2>
+<article class="event" id="story-strata-0249" lang="zh-CN">
+<div class="byline">已发布 · <time datetime="2027-01-02">2027-01-02</time></div><h3>v0.2.49｜更新多后端模型包和桌面升级器</h3>
+<p>北京时间 1 月 2 日发布，engine 和 Control 为 0.1.101。重建 Muse-Glimmer 1.5 30B、Inkling-2-Mini、Qwen4-35B-A3B 与 Mistral 5 NemoChonk 模型包。</p>
+
+<p class="interpretation">Glimmer 对超过 448×448 的图片采用原生 32×32 窗口注意力。做小字 OCR 的团队值得用同一批表格复测字符错误率和峰值内存。</p>
+<div class="sources"><a href="https://github.com/Niko1221/Strata/releases/tag/v0.2.49" rel="noopener noreferrer">发布说明 ↗</a></div></article>
+</section>
+<section class="project" id="story-hugging-face" aria-labelledby="heading-hugging-face"><h2 id="heading-hugging-face">Hugging Face</h2>
+<article class="event" id="story-aa-lmarena-tracker" lang="zh-CN">
+<div class="byline">已核对 · <time datetime="2027-01-02">2027-01-02</time></div><h3>AA 与 LMArena Benchmark 追踪</h3>
+<p>与 1 月 1 日相比，四榜前 20 名及分数持平。AA v5.1.1（1 月 2 日查阅）闭源由 Claude Opus 5.6 Max 以 65 分领跑，开放权重由 Kimi K3.1 Pro Max 以 43 分领跑。Arena Text 风格控制 Overall 最新批次为 12 月 28 日，两组首位分别为 GPT-6.3 Astra Max 和 Kimi K3 Max。两榜独立计分。</p>
+
+<p class="interpretation">重点关注 · NVIDIA Nemotron｜4 Lightning、Super、Ultra 均未核实到正式发布、成品权重下载或 AA、Arena 具名上榜的新进展。</p>
+<div class="sources"><a href="https://artificialanalysis.ai/leaderboards/models" rel="noopener noreferrer">AA model leaderboard ↗</a><a href="https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index" rel="noopener noreferrer">AA evaluation method ↗</a><a href="https://arena.ai/leaderboard/chat/text" rel="noopener noreferrer">Arena Text ↗</a><a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest" rel="noopener noreferrer">Arena source data ↗</a><a href="https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries" rel="noopener noreferrer">NVIDIA release announcement ↗</a><a href="https://research.nvidia.com/labs/nemotron/Nemotron-3.5-Super-and-Lightning/" rel="noopener noreferrer">Nemotron 3.5 ↗</a><a href="https://mistral.ai/news/mistral-5/" rel="noopener noreferrer">Mistral 5 ↗</a><a href="https://artificialanalysis.ai/models/grok-5" rel="noopener noreferrer">Grok 5 ↗</a><a href="https://artificialanalysis.ai/models/creators/nvidia" rel="noopener noreferrer">NVIDIA on AA ↗</a><a href="https://arena.ai/leaderboard/methodology" rel="noopener noreferrer">Arena methodology ↗</a></div></article>
+<article class="event" id="story-closed-model-leaderboard" lang="zh-CN">
+<div class="byline">已核对 · <time datetime="2027-01-02">2027-01-02</time></div><h3>闭源模型 Top 20 · AA</h3>
+<p>第 20 名 Claude Haiku 5.5 为 34 分，第 21 名 GPT-6 Luna 为 24 分。Kimi K3.2 Flash、MiniMax-M4 仍按 AA 的 Proprietary 分类，开放计划不计作权重已发布。</p>
+<div class="static-table" role="region" tabindex="0" aria-label="AA Intelligence Index v5.1.1 · 2027-01-02 查阅"><table><caption>AA Intelligence Index v5.1.1 · 2027-01-02 查阅</caption><thead><tr><th scope="col">Model / configuration</th><th scope="col">pts</th></tr></thead><tbody><tr><th scope="row">Claude Opus 5.6 (Max)</th><td>65</td></tr><tr><th scope="row">Claude Fable 5.2 (Max)</th><td>62</td></tr><tr><th scope="row">GPT-6.3 Astra (Max)</th><td>61</td></tr><tr><th scope="row">Grok 5 (High)</th><td>60</td></tr><tr><th scope="row">Gemini 4 Neon (xHigh)</th><td>59</td></tr><tr><th scope="row">Claude Sonnet 5.6 (Max)</th><td>59</td></tr><tr><th scope="row">Gemini 4 Carbon (High)</th><td>55</td></tr><tr><th scope="row">Gemini Helium (xHigh)</th><td>55</td></tr><tr><th scope="row">GPT-6.2 Sol (Max)</th><td>54</td></tr><tr><th scope="row">Gemini 4 Hydrogen (xHigh)</th><td>51</td></tr><tr><th scope="row">GPT-6.1 Terra (Max)</th><td>47</td></tr><tr><th scope="row">Muse Wonder Full (Max)</th><td>46</td></tr><tr><th scope="row">Kimi K3.2 Flash (Max)</th><td>44</td></tr><tr><th scope="row">MiniMax-M4 (Max)</th><td>43</td></tr><tr><th scope="row">Muse Wonder (Max)</th><td>40</td></tr><tr><th scope="row">Qwen4 Max</th><td>39</td></tr><tr><th scope="row">SubQ Savant 1.5</th><td>38</td></tr><tr><th scope="row">Muse Ember 1.1 (Max)</th><td>37</td></tr><tr><th scope="row">Step 5</th><td>37</td></tr><tr><th scope="row">Claude Haiku 5.5 (Max)</th><td>34</td></tr></tbody></table></div>
+<p class="interpretation">仅取 Current 有分模型，同版保留最高分档位，同分沿用原榜次序。</p>
+<div class="sources"><a href="https://artificialanalysis.ai/leaderboards/models" rel="noopener noreferrer">AA model leaderboard ↗</a><a href="https://artificialanalysis.ai/models/releases" rel="noopener noreferrer">Weight classification ↗</a><a href="https://artificialanalysis.ai/methodology/intelligence-benchmarking" rel="noopener noreferrer">Index methodology ↗</a><a href="https://www.kimi.com/en/blog/kimi-k3-2-flash" rel="noopener noreferrer">Kimi announcement ↗</a><a href="https://www.minimax.io/blog/m4" rel="noopener noreferrer">MiniMax announcement ↗</a><a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest" rel="noopener noreferrer">Arena license fields ↗</a><a href="https://artificialanalysis.ai/models/grok-5" rel="noopener noreferrer">Grok 5 ↗</a></div></article>
+<article class="event" id="story-closed-arena" lang="zh-CN">
+<div class="byline">已核对 · <time datetime="2026-12-28">2026-12-28</time></div><h3>闭源模型 Top 20 · Arena</h3>
+<p>第 20 名 Gemini 3.7 Flash 为 1490.4，第 21 名 Claude Opus 5 为 1489.6，区间重叠。</p>
+<div class="static-table" role="region" tabindex="0" aria-label="Arena Text · Overall 风格控制 · 2026-12-28"><table><caption>Arena Text · Overall 风格控制 · 2026-12-28</caption><thead><tr><th scope="col">Model / configuration</th><th scope="col">pts</th><th scope="col">95% interval</th></tr></thead><tbody><tr><th scope="row">GPT-6.3 Astra (Max)</th><td>1550.810593</td><td>1540.977346–1560.64384</td></tr><tr><th scope="row">Gemini 4 Carbon (High)</th><td>1530.79278</td><td>1524.622243–1536.963318</td></tr><tr><th scope="row">Gemini 4 Argon (High)</th><td>1523.271424</td><td>1518.724308–1527.81854</td></tr><tr><th scope="row">Gemini 4 Neon (xHigh)</th><td>1518.505499</td><td>1512.39439–1524.616608</td></tr><tr><th scope="row">Muse Wonder (Max)</th><td>1513.50271</td><td>1508.445359–1518.560062</td></tr><tr><th scope="row">Claude Fable 5 (High)</th><td>1503.799764</td><td>1499.62199–1507.977538</td></tr><tr><th scope="row">Claude Fable 5.2 (Max)</th><td>1503.787906</td><td>1496.920476–1510.655336</td></tr><tr><th scope="row">Claude Opus 5.5 (High)</th><td>1503.05396</td><td>1497.888349–1508.219572</td></tr><tr><th scope="row">Claude Opus 4.6 (High)</th><td>1502.873803</td><td>1499.616551–1506.131054</td></tr><tr><th scope="row">Claude Opus 4.7 (High)</th><td>1501.257192</td><td>1497.485973–1505.028412</td></tr><tr><th scope="row">Claude Fable 5.1 (Max)</th><td>1500.251046</td><td>1495.323143–1505.178949</td></tr><tr><th scope="row">Gemini 4 Hydrogen (xHigh)</th><td>1498.296411</td><td>1492.277114–1504.315707</td></tr><tr><th scope="row">Gemini 3.8 Flash (High)</th><td>1498.066475</td><td>1494.625058–1501.507891</td></tr><tr><th scope="row">Muse Spark 1.3 (Max)</th><td>1497.898691</td><td>1493.483711–1502.313671</td></tr><tr><th scope="row">Gemini Helium (xHigh)</th><td>1496.195122</td><td>1486.613118–1505.777125</td></tr><tr><th scope="row">Claude Opus 5.6 (Medium)</th><td>1494.596279</td><td>1484.790901–1504.401657</td></tr><tr><th scope="row">Muse Spark 1.2 (xHigh)</th><td>1494.455198</td><td>1489.425729–1499.484667</td></tr><tr><th scope="row">Claude Sonnet 5.6 (Medium)</th><td>1493.445459</td><td>1483.700505–1503.190414</td></tr><tr><th scope="row">Muse Spark 1.1</th><td>1491.399624</td><td>1487.225371–1495.573877</td></tr><tr><th scope="row">Gemini 3.7 Flash (High)</th><td>1490.40012</td><td>1485.701472–1495.098768</td></tr></tbody></table></div>
+<p class="interpretation">Arena CC BY 4.0。按许可分组并重排，同版保留最佳档位。按原始评分排序，线段为 95% 区间。</p>
+<div class="sources"><a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest" rel="noopener noreferrer">Official data ↗</a><a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset#notes" rel="noopener noreferrer">Scoring and fields ↗</a><a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener noreferrer">CC BY 4.0 ↗</a></div></article>
+<article class="event" id="story-model-leaderboard" lang="zh-CN">
+<div class="byline">已核对 · <time datetime="2027-01-02">2027-01-02</time></div><h3>开放权重模型 Top 20 · AA</h3>
+<p>Nemotron 3.5 Super VL 以 13 分排第 20，第 21 名 Command A+ 为 6 分。开放权重不保证满足 OSI 开源定义。</p>
+<div class="static-table" role="region" tabindex="0" aria-label="AA Intelligence Index v5.1.1 · 2027-01-02 查阅"><table><caption>AA Intelligence Index v5.1.1 · 2027-01-02 查阅</caption><thead><tr><th scope="col">Model / configuration</th><th scope="col">pts</th></tr></thead><tbody><tr><th scope="row">Kimi K3.1 Pro (Max)</th><td>43</td></tr><tr><th scope="row">Ling 3.3 Flash</th><td>41</td></tr><tr><th scope="row">DeepSeek V4.1 Flash 1214 (Max)</th><td>40</td></tr><tr><th scope="row">GLM-5.4 (Max)</th><td>37</td></tr><tr><th scope="row">Mistral 5 Flash (Max)</th><td>37</td></tr><tr><th scope="row">Amazon Ergo</th><td>35</td></tr><tr><th scope="row">Mistral 5 Nano (Max)</th><td>34</td></tr><tr><th scope="row">Xing4.1-flash</th><td>33</td></tr><tr><th scope="row">Tencent Hy4</th><td>32</td></tr><tr><th scope="row">Muse Glimmer 1.5 (xHigh)</th><td>31</td></tr><tr><th scope="row">ERNIE 5.5 Flash Preview</th><td>29</td></tr><tr><th scope="row">Inkling 2 Small</th><td>28</td></tr><tr><th scope="row">MiMo-V2.6-Pro</th><td>27</td></tr><tr><th scope="row">GLM-5.3-Flash (Max)</th><td>26</td></tr><tr><th scope="row">Mistral Large 4 (High)</th><td>24</td></tr><tr><th scope="row">Qwen4 35B A3B (xHigh)</th><td>24</td></tr><tr><th scope="row">Tencent Hy4 Flash</th><td>22</td></tr><tr><th scope="row">Inkling 2 Mini</th><td>19</td></tr><tr><th scope="row">Beam 1.0</th><td>15</td></tr><tr><th scope="row">Nemotron 3.5 Super VL</th><td>13</td></tr></tbody></table></div>
+<p class="interpretation">仅取 Current 有分模型，同版保留最高分档位，同分沿用原榜次序。</p>
+<div class="sources"><a href="https://artificialanalysis.ai/leaderboards/models" rel="noopener noreferrer">AA model leaderboard ↗</a><a href="https://artificialanalysis.ai/models/releases" rel="noopener noreferrer">Weight classification ↗</a><a href="https://artificialanalysis.ai/methodology/intelligence-benchmarking" rel="noopener noreferrer">Index methodology ↗</a><a href="https://huggingface.co/moonshotai/Kimi-K3.1-Pro" rel="noopener noreferrer">Kimi weights ↗</a><a href="https://artificialanalysis.ai/models/nemotron-3-5-super-vl" rel="noopener noreferrer">Nemotron score ↗</a></div></article>
+<article class="event" id="story-open-arena" lang="zh-CN">
+<div class="byline">已核对 · <time datetime="2026-12-28">2026-12-28</time></div><h3>开放权重模型 Top 20 · Arena</h3>
+<p>GLM-4.7 和 Mistral 5 Flash（max）分列第 20、21。两者显示均为 1441.4，原始评分相差约 0.037，区间重叠，不能据此判断部署优劣。</p>
+<div class="static-table" role="region" tabindex="0" aria-label="Arena Text · Overall 风格控制 · 2026-12-28"><table><caption>Arena Text · Overall 风格控制 · 2026-12-28</caption><thead><tr><th scope="col">Model / configuration</th><th scope="col">pts</th><th scope="col">95% interval</th></tr></thead><tbody><tr><th scope="row">Kimi K3 (Max)</th><td>1487.607214</td><td>1483.700227–1491.514202</td></tr><tr><th scope="row">GLM-5.3 (Max)</th><td>1481.830186</td><td>1477.587681–1486.072691</td></tr><tr><th scope="row">Kimi K3.1 Pro (Max)</th><td>1481.061053</td><td>1474.893891–1487.228215</td></tr><tr><th scope="row">MiMo-V2.6-Pro</th><td>1480.650919</td><td>1471.131223–1490.170615</td></tr><tr><th scope="row">GLM-5.2 (Max)</th><td>1475.475418</td><td>1471.394125–1479.55671</td></tr><tr><th scope="row">GLM-5.3-Flash</th><td>1474.897045</td><td>1471.118568–1478.675523</td></tr><tr><th scope="row">MiMo-V2.5-Pro</th><td>1466.305634</td><td>1462.785523–1469.825745</td></tr><tr><th scope="row">GLM-5.1</th><td>1465.435907</td><td>1461.918409–1468.953405</td></tr><tr><th scope="row">DeepSeek-V4-Pro 0813 (High)</th><td>1463.70438</td><td>1457.018696–1470.390064</td></tr><tr><th scope="row">Kimi K2.6</th><td>1461.601591</td><td>1457.158256–1466.044926</td></tr><tr><th scope="row">DeepSeek-V4-Pro</th><td>1458.468463</td><td>1454.555586–1462.38134</td></tr><tr><th scope="row">GLM-5</th><td>1457.041526</td><td>1452.790103–1461.292948</td></tr><tr><th scope="row">Hy3</th><td>1456.51262</td><td>1451.336472–1461.688769</td></tr><tr><th scope="row">DeepSeek-V4-Pro Preview (High)</th><td>1454.918894</td><td>1450.929449–1458.908339</td></tr><tr><th scope="row">Gemma 4 31B</th><td>1452.165326</td><td>1444.699301–1459.631352</td></tr><tr><th scope="row">MiMo-V2.6-Flash</th><td>1450.18725</td><td>1445.965824–1454.408677</td></tr><tr><th scope="row">Muse Glimmer 1.5 (xHigh)</th><td>1449.736112</td><td>1439.98958–1459.482645</td></tr><tr><th scope="row">Kimi K2.5 (Thinking)</th><td>1449.295389</td><td>1446.011919–1452.578859</td></tr><tr><th scope="row">Inkling</th><td>1442.21163</td><td>1438.412306–1446.010954</td></tr><tr><th scope="row">GLM-4.7</th><td>1441.434284</td><td>1435.356182–1447.512385</td></tr></tbody></table></div>
+<p class="interpretation">Arena CC BY 4.0。按许可分组并重排，同版保留最佳档位。按原始评分排序，线段为 95% 区间。</p>
+<div class="sources"><a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest" rel="noopener noreferrer">Official data ↗</a><a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest?p=1" rel="noopener noreferrer">Further rows ↗</a><a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset#notes" rel="noopener noreferrer">Scoring and fields ↗</a><a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener noreferrer">CC BY 4.0 ↗</a></div></article>
+<article class="event" id="story-openevals-500de39" lang="zh-CN">
+<div class="byline">作者公布 · <time datetime="2027-01-02">2027-01-02</time></div><h3>OpenEvals v0.3｜本地榜新增三项，前十未变</h3>
+<p>500de39 将排名从 31 项扩至 34 项。GLM-5.3-Flash UD-Q2_K_XL（llama.cpp，max）第 23，DeepSWE、TB 2.1、AutomationBench 分别为 57.6、57.6、48.1，各占三分之一。综合 54.43，重复次数 2/3/3，运行间 95% 区间 52.0–56.9。</p>
+
+<p class="interpretation">Spark-X2.6-4B Q4_K_M（high）与 Ornith-1.5-35B-A3B Q4_K_M 分列 29、30，区间重叠。提交说明称 Spark 的 DeepSWE 按零处理，原表却列 0.9 且运行次数为零，暂不据此选型。TB 4.1 单列。</p>
+<div class="sources"><a href="https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard/commits/main" rel="noopener noreferrer">版本记录 ↗</a><a href="https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard/blob/main/index.json" rel="noopener noreferrer">原始指数 ↗</a><a href="https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard/blob/main/methodology.html" rel="noopener noreferrer">方法 ↗</a></div></article>
+</section>
+<section class="project" id="story-inferencex" aria-labelledby="heading-inferencex"><h2 id="heading-inferencex">InferenceX</h2>
+<article class="event" id="story-pr-6099" lang="zh-CN">
+<div class="byline">已合并 · 作者实测 · <time datetime="2027-01-01">2027-01-01</time></div><h3>#6099｜RTX PRO 6000 新增 12 个视频测试点</h3>
+<p>运行 52849093711 覆盖 H3 和 Wan2.2，BF16、并发 1，分别用 2、4、8 卡运行 SGLang Diffusion 和 vLLM-Omni。每点预热一次，正式生成 20 段。</p>
+
+<p class="interpretation">指标为请求至下载完成的单片中位耗时。八卡 Wan2.2 分别为 180.4 和 210.2 秒。框架构建与输出规格未完整复核，不外推吞吐或单位成本。</p>
+<div class="sources"><a href="https://github.com/SemiAnalysisAI/InferenceX/pull/6099" rel="noopener noreferrer">PR #6099 ↗</a><a href="https://github.com/SemiAnalysisAI/InferenceX/actions/runs/52849093711" rel="noopener noreferrer">原始运行 ↗</a></div></article>
+<article class="event" id="story-pr-6115" lang="zh-CN">
+<div class="byline">已合并 · <time datetime="2027-01-01">2027-01-01</time></div><h3>#6115｜八卡跨节点结果单列</h3>
+<p>v0.1 规则 3 区分单机八卡和双机各四卡。双机共同处理同一请求流，需覆盖全部八卡的功耗记录。</p>
+
+<p class="interpretation">复核 GB200、GB300 成本时保留拓扑标签，不合并不同布局的功耗样本。</p>
+<div class="sources"><a href="https://github.com/SemiAnalysisAI/InferenceX/pull/6115" rel="noopener noreferrer">PR #6115 ↗</a></div></article>
+</section>
+<div class="sources static-reading"><a href="systems/">Computer Systems course →</a><a href="kv-cache/">KV cache tutorial →</a><a href="daily/2027-01-02.json">Dated source data ↗</a><a href="/feed.xml">RSS ↗</a></div></div>
+    <!-- cs-static:end -->
     </section>
     <section id="robot-rl" hidden></section>
     <section id="vllm" hidden></section>

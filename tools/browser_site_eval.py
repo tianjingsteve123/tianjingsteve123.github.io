@@ -1,0 +1,150 @@
+"""Browser acceptance checks for the repaired entrances, using local site files only.
+
+Mobile means Chromium viewport/touch emulation, not a physical iPhone or Safari.
+Media tests cover the user's existing local Gallery recordings, never external music.
+"""
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import json
+import os
+from pathlib import Path
+import shutil
+import threading
+from urllib.parse import urlsplit
+
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+SITE = ROOT / 'site'
+RESULTS = []
+ROUTES = [
+    '/', '/computer-science/', '/digital-biology/workspace/',
+    '/digital-biology/workspace/research-2027/', '/digital-biology/courses/',
+    '/digital-biology/archive/', '/digital-biology/workspace/cofold/',
+    '/digital-biology/workspace/cofold/source/',
+    '/digital-biology/workspace/cofold/af3-source/',
+    '/digital-biology/deals/framework/', '/digital-biology/deals/analysis/unmet-needs/',
+    '/research/imaging-notes/',
+]
+
+
+class QuietHandler(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+def result(name, passed, **details):
+    RESULTS.append(dict(check=name, passed=bool(passed), **details))
+    print(json.dumps(RESULTS[-1], ensure_ascii=False), flush=True)
+
+
+def local_only(route):
+    if urlsplit(route.request.url).hostname in ('127.0.0.1', 'localhost'):
+        route.continue_()
+    else:
+        route.abort()
+
+
+def inspect_page(page, path, width, javascript, origin):
+    response = page.goto(origin + path, wait_until='domcontentloaded')
+    page.wait_for_timeout(250)
+    text = page.locator('main').inner_text()
+    overflow = page.evaluate('Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) - innerWidth')
+    result(f'page:{path}:{width}:js={javascript}', response.status == 200 and len(text.strip()) > 350 and overflow <= 3,
+           status=response.status, visible_characters=len(text.strip()), overflow_px=overflow)
+
+
+def main():
+    server = ThreadingHTTPServer(('127.0.0.1', 0), partial(QuietHandler, directory=str(SITE)))
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    origin = f'http://127.0.0.1:{server.server_port}'
+    try:
+        with sync_playwright() as pw:
+            chrome = os.environ.get('SITE_EVAL_CHROME') or shutil.which('google-chrome')
+            browser = pw.chromium.launch(headless=True, **({'executable_path': chrome} if chrome else {}))
+            for width in (1440, 390):
+                context = browser.new_context(java_script_enabled=False, viewport={'width': width, 'height': 900},
+                                              is_mobile=width == 390, has_touch=width == 390)
+                context.route('**/*', local_only)
+                page = context.new_page()
+                for path in ROUTES:
+                    try:
+                        inspect_page(page, path, width, False, origin)
+                    except Exception as error:
+                        result(f'page:{path}:{width}:js=False', False, error=str(error)[:600])
+                context.close()
+
+            for width in (1440, 390):
+                context = browser.new_context(viewport={'width': width, 'height': 900},
+                                              is_mobile=width == 390, has_touch=width == 390,
+                                              reduced_motion='reduce')
+                context.route('**/*', local_only)
+                page = context.new_page()
+                for path in ('/computer-science/', '/digital-biology/courses/', '/digital-biology/workspace/cofold/'):
+                    try:
+                        inspect_page(page, path, width, True, origin)
+                        if path == '/computer-science/':
+                            page.wait_for_selector('#report[data-day][data-feed]', timeout=20000)
+                            result(f'cs-enhancement:{width}', page.locator('#report').get_attribute('data-static-day') is None)
+                        elif path.endswith('/cofold/'):
+                            page.wait_for_selector('#pair-shell', state='visible', timeout=20000)
+                            result(f'cofold-enhancement:{width}', not page.locator('#static-overview').is_visible())
+                        else:
+                            result(f'course-direct-link:{width}', page.locator('a[href="/digital-biology/course/"]').count() > 0
+                                   and len(page.locator('#current-course').inner_text()) > 100)
+                    except Exception as error:
+                        result(f'enhancement:{path}:{width}', False, error=str(error)[:600])
+                context.close()
+
+            context = browser.new_context(viewport={'width': 390, 'height': 844}, reduced_motion='reduce')
+            context.route('**/*', local_only)
+            page = context.new_page()
+            page.route('**/computer-science/daily/*.json', lambda route: route.abort())
+            page.goto(origin + '/computer-science/', wait_until='domcontentloaded')
+            page.wait_for_timeout(1200)
+            result('cs-fetch-failure-keeps-published-edition',
+                   page.locator('#report[data-static-day]').count() == 1 and len(page.locator('#report').inner_text()) > 1000)
+            page.route('**/digital-biology/course/current.json', lambda route: route.abort())
+            page.goto(origin + '/digital-biology/courses/', wait_until='domcontentloaded')
+            page.wait_for_timeout(500)
+            result('course-fetch-failure-keeps-direct-lesson',
+                   page.locator('#current-course a[href*="/course/lessons/"]').count() == 1)
+            context.close()
+
+            context = browser.new_context(viewport={'width': 1440, 'height': 1000}, reduced_motion='reduce')
+            context.route('**/*', local_only)
+            page = context.new_page()
+            page.goto(origin + '/#guangzhou-drone-show', wait_until='domcontentloaded')
+            photo = page.locator('#guangzhou-drone-show a[href$="guitarist.jpg"]')
+            photo.click()
+            page.wait_for_selector('#photo-viewer[open]', timeout=10000)
+            result('gallery-drone-photo-opens', page.locator('#photo-viewer[open]').count() == 1)
+            page.keyboard.press('Escape')
+            result('gallery-photo-escape-restores-focus', photo.evaluate('(el) => el === document.activeElement'))
+            page.goto(origin + '/#a-few-songs-i-sang', wait_until='domcontentloaded')
+            recordings = page.locator('video[data-gallery-recording]')
+            for index in range(recordings.count()):
+                recording = recordings.nth(index)
+                try:
+                    recording.scroll_into_view_if_needed()
+                    # Invoke native media playback; mute to avoid headless autoplay policy differences.
+                    recording.evaluate('(video) => { video.muted = true; return video.play(); }')
+                    page.wait_for_function('(i) => document.querySelectorAll("video[data-gallery-recording]")[i].currentTime > 0.15', arg=index, timeout=20000)
+                    state = recording.evaluate('(video) => ({seconds: video.currentTime, width: video.videoWidth, error: video.error?.code ?? null, source: new URL(video.currentSrc).pathname})')
+                    recording.evaluate('(video) => video.pause()')
+                    result(f'gallery-recording-{index+1}-decodes-and-advances', state['width'] > 0 and state['error'] is None, **state)
+                except Exception as error:
+                    result(f'gallery-recording-{index+1}-decodes-and-advances', False, error=str(error)[:600])
+            context.close()
+            browser.close()
+    finally:
+        server.shutdown()
+        Path('site-eval-results.json').write_text(json.dumps({'checks': RESULTS,
+            'scope': 'Local built artifact; Chromium desktop and mobile emulation. External network blocked. No physical-device, audio-listening, or search-index verification.'}, ensure_ascii=False, indent=2) + '\n')
+    failures = sum(not item['passed'] for item in RESULTS)
+    print(f'Browser evaluation: {len(RESULTS)-failures}/{len(RESULTS)} checks passed.')
+    raise SystemExit(bool(failures))
+
+
+if __name__ == '__main__':
+    main()

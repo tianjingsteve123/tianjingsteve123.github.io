@@ -1,5 +1,6 @@
 "use strict";
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const snapshotDate=$('revision').querySelector('time')?.outerHTML||'';
 for(const c of document.querySelectorAll('button,input,select'))c.disabled=true;
 let manifest,records=new Map(),symbols,paths,selected='',limit=80,request=0;
 const list=v=>Array.isArray(v)?v:[v];
@@ -23,14 +24,14 @@ function explanation(a){if(!a)return '<p class="source-note">下方参数、文�
 async function choose(key,filePath,push=true){
  if(!manifest)return;
  const serial=++request, sym=key?symbols.get(key):null, file=paths.get(sym?.path||filePath);
- if(!file){$('detail').innerHTML='<p>这个符号不在固定版本索引中。请按路径搜索。</p>';return}
+ if(!file){$('source-status').textContent='这个符号不在固定版本索引中。可继续阅读当前内容，或按路径搜索。';return}
  selected=key||file.path;filter();
- $('detail').innerHTML='<p>读取 '+esc(file.path)+'…</p>';
+ $('source-status').textContent='读取 '+file.path+'…';$('detail').setAttribute('aria-busy','true');
  let row=records.get(file.id);
- try{if(!row){const response=await fetch('files/'+file.id+'.json');if(!response.ok)throw Error('HTTP '+response.status);row=await response.json();records.set(file.id,row)}}catch(e){if(serial!==request)return;$('detail').innerHTML='<p>读取失败：'+esc(e.message)+'。请刷新重试。</p>';return}
+ try{if(!row){const response=await fetch('files/'+file.id+'.json');if(!response.ok)throw Error('HTTP '+response.status);row=await response.json();records.set(file.id,row)}}catch(e){if(serial!==request)return;$('source-status').textContent='读取失败：'+e.message+'。保留当前阅读内容；也可使用固定版本原仓库链接。';$('detail').removeAttribute('aria-busy');return}
  if(serial!==request)return;
  const fn=key?row.functions.find(x=>x.key===key):null;
- if(key&&!fn){$('detail').innerHTML='<p>该函数不在指定文件中。请按路径重新搜索。</p>';return}
+ if(key&&!fn){$('source-status').textContent='该函数不在指定文件中。保留当前内容，请按路径重新搜索。';$('detail').removeAttribute('aria-busy');return}
  let html='<p class="crumb">'+esc(row.path)+'</p><h2>'+esc(fn?.qualname||row.path.split('/').pop())+'</h2><div class="source-meta"><a href="'+esc(codeLink(row.path,fn?.line))+'" target="_blank" rel="noreferrer">固定版本源码 ↗</a><span>'+(fn?'L'+fn.line+'–'+fn.end:row.lines+' 行 · '+row.functions.length+' 函数')+'</span><button data-file="'+esc(row.path)+'">查看本文件</button></div>';
  if(fn){
   html+='<pre class="signature"><code>'+esc(fn.signature)+'</code></pre>';
@@ -52,13 +53,14 @@ async function choose(key,filePath,push=true){
   html+=panel('完整文件源码 · 保留原版权说明',code(row.source),true);
  }
  $('detail').innerHTML=html;
+ $('source-status').textContent='';$('detail').removeAttribute('aria-busy');
  if(push){const u=new URL(location);u.search='';if(key)u.searchParams.set('symbol',key);else u.searchParams.set('file',row.path);u.hash='';history.pushState(null,'',u)}
  if(location.hash.startsWith('#L')){const el=document.getElementById(location.hash.slice(1));el?.classList.add('highlight-line');el?.scrollIntoView({block:'center'})}
  else if(push){const r=$('detail').getBoundingClientRect();if(r.top<0||r.top>innerHeight-100)$('detail').scrollIntoView({block:'start'})}
 }
-document.addEventListener('click',e=>{const b=e.target.closest('button[data-key],button[data-file]');if(!b)return;choose(b.dataset.key,b.dataset.file)});
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-key],button[data-file],a[data-key],a[data-file]');if(!b||!manifest)return;e.preventDefault();choose(b.dataset.key,b.dataset.file)});
 for(const id of ['query','group','mode'])$(id).addEventListener(id==='query'?'input':'change',()=>{limit=80;filter()});
 $('more').addEventListener('click',()=>{limit+=80;filter()});
-function openURL(){const p=new URLSearchParams(location.search);return choose(p.get('symbol'),p.get('file')||(!p.get('symbol')?manifest.defaultFile:null),false)}
+function openURL(){if(!manifest)return;const p=new URLSearchParams(location.search);return choose(p.get('symbol'),p.get('file')||(!p.get('symbol')?manifest.defaultFile:null),false)}
 window.addEventListener('popstate',openURL);
-(async()=>{const r=await fetch('manifest.json');if(!r.ok)throw Error('版本索引 '+r.status);manifest=await r.json();for(const c of document.querySelectorAll('button,input,select'))c.disabled=false;symbols=new Map(manifest.symbols.map(s=>[s.key,s]));paths=new Map(manifest.files.map(f=>[f.path,f]));const s=manifest.stats;$('revision').innerHTML='<a href="'+manifest.repo+'/tree/'+manifest.commit+'" target="_blank" rel="noreferrer">'+manifest.commit.slice(0,12)+'</a> · '+s.python_files+' 个 Python 文件 · '+s.functions+' 个函数 · '+(s.files-s.python_files)+' 个辅助脚本/配置 · '+s.annotated+' 个机制注释';filter();await openURL()})().catch(e=>{$('revision').textContent='加载失败：'+e.message});
+(async()=>{const r=await fetch('manifest.json');if(!r.ok)throw Error('版本索引 '+r.status);manifest=await r.json();symbols=new Map(manifest.symbols.map(s=>[s.key,s]));paths=new Map(manifest.files.map(f=>[f.path,f]));for(const c of document.querySelectorAll('button,input,select'))c.disabled=false;const s=manifest.stats;$('revision').innerHTML='<a href="'+manifest.repo+'/tree/'+manifest.commit+'" target="_blank" rel="noreferrer">'+manifest.commit.slice(0,12)+'</a> · '+s.python_files+' 个 Python 文件 · '+s.functions+' 个函数 · '+(s.files-s.python_files)+' 个辅助脚本/配置 · '+s.annotated+' 个机制注释'+(snapshotDate?' · 阅读版更新 '+snapshotDate:'');filter();await openURL()})().catch(e=>{$('source-status').textContent='交互索引加载失败：'+e.message+'。固定版本目录、机制注释和源码仍可直接阅读。'});

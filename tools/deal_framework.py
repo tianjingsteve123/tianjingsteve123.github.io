@@ -123,14 +123,14 @@ def render(framework, catalog, fund_catalog=None):
             parsed = urlsplit(fund["url"])
             if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
                 raise ValueError("Investor coverage needs public HTTPS sources")
-            examples = []
+            fund_examples = []
             for example in fund.get("examples", []):
                 source = urlsplit(example.get("url", ""))
                 if (not example.get("label", "").strip() or source.scheme != "https" or not source.hostname
                         or not source.path.strip("/") or source.username or source.password):
                     raise ValueError("Each investor example needs a labeled, direct HTTPS disclosure")
-                examples.append(f'<a href="{escape(example["url"], quote=True)}" rel="noreferrer">{escape(example["label"])}</a>')
-            evidence = '<span class="refs">' + " ".join(examples) + '</span>' if examples else ""
+                fund_examples.append(f'<a href="{escape(example["url"], quote=True)}" rel="noreferrer">{escape(example["label"])}</a>')
+            evidence = '<span class="refs">' + " ".join(fund_examples) + '</span>' if fund_examples else ""
             fund_rows.append(f'<li><a href="{escape(fund["url"], quote=True)}" rel="noreferrer">{escape(fund["name"])}</a>'
                              f'<span>{escape(fund["role"])}{evidence}</span></li>')
         access_summary = fund_catalog.get("access_summary", "")

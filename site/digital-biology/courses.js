@@ -14,7 +14,9 @@
       panel.innerHTML = bridge.panel();
     } else {
       panel.replaceChildren();
-      document.getElementById('current-course').innerHTML = bridge.summary();
+      const slot = document.getElementById('current-course');
+      // Keep the published lesson readable while the manifest loads or fails.
+      if (bridge.ready() || !slot.textContent.trim()) slot.innerHTML = bridge.summary();
     }
     bridge.mount();
   }

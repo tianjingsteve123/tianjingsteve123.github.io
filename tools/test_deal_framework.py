@@ -86,6 +86,18 @@ class DealFrameworkTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'known references'):
             deal_framework.render(self.framework, self.catalog)
 
+    def test_investor_examples_do_not_replace_patent_cases(self):
+        funds = json.loads((DATA / 'deal-funds.json').read_text())
+        for examples in ([], [{'label': 'Issuer example', 'url': 'https://example.org/disclosure'}]):
+            funds['funds'][-1]['examples'] = examples
+            html = deal_framework.render(self.framework, self.catalog, funds)
+            patent_section = html.split('id="patent-lens"', 1)[1].split('</section>', 1)[0]
+            for case in self.framework['patent_lens']['cases']:
+                self.assertIn(escape(case['title']), patent_section)
+                self.assertIn(escape(case['body']), patent_section)
+            self.assertNotIn('[]', patent_section)
+            self.assertNotIn('Issuer example', patent_section)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -95,5 +95,5 @@ window.CourseBridge = (() => {
   document.addEventListener('click', event => {
     if (event.target.closest('[data-course-retry]')) load();
   });
-  return { summary, panel, mount, load };
+  return { summary, panel, mount, load, ready: () => Boolean(manifest) };
 })();

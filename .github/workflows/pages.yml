@@ -25,11 +25,29 @@ jobs:
         timeout-minutes: 3
         run: |
           python3 -B tools/check_computer_science.py
+          python3 -B tools/render_computer_science_static.py
+          python3 -B tools/render_cofold_static.py
+          python3 -B tools/render_site_directories.py
           python3 -B tools/sync_workspace.py
           python3 -B -m unittest discover -s tools -p 'test_*.py'
           node --test tools/test_lab_models.cjs
       - name: Include the homepage player on reading pages
         run: python3 -B tools/reading_music.py
+      - name: Evaluate readable pages, mobile layouts and Gallery playback
+        timeout-minutes: 7
+        run: |
+          python3 -m pip install --disable-pip-version-check playwright==1.62.0
+          if ! command -v google-chrome >/dev/null; then
+            python3 -m playwright install --with-deps chromium
+          fi
+          python3 -B tools/browser_site_eval.py
+      - name: Save browser evaluation results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-evaluation
+          path: site-eval-results.json
+          if-no-files-found: ignore
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

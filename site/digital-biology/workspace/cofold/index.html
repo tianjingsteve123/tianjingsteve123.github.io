@@ -1,10 +1,16 @@
 <!doctype html>
 <html lang="zh-CN">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>多模型共折叠评估工作台 · Tianjing Molecular Systems</title>
-<meta name="description" content="对比 CoFold Arena 和 FoldBench 的逐例评测，检查模型独有命中、三维实验结构和采样预算。">
+<meta name="description" content="CoFold Arena与FoldBench的静态结果、共同分母和逐例模型对比；附实验结构、采样预算及中英文源码课程。">
 <meta name="theme-color" content="#123f36">
 <link rel="canonical" href="https://tianjingsteve123.github.io/digital-biology/workspace/cofold/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'self'"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="compare.css"><link rel="icon" href="data:,"><link rel="stylesheet" href="structure.css"><link rel="stylesheet" href="public.css"></head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'self'"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="compare.css"><link rel="icon" href="data:,"><link rel="stylesheet" href="structure.css"><link rel="stylesheet" href="public.css"><meta property="og:title" content="多模型共折叠评估工作台 · Tianjing">
+<meta property="og:description" content="CoFold Arena与FoldBench的静态结果、共同分母和逐例模型对比；附实验结构、采样预算及中英文源码课程。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tianjingsteve123.github.io/digital-biology/workspace/cofold/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="static.css">
+</head>
 <body>
 <header><a class="brand" href="/digital-biology/workspace/"><span class="brand-mark">T</span>TIANJING<span class="brand-light">MOLECULAR SYSTEMS</span></a>
 <nav class="tabs" aria-label="工作台">
@@ -17,11 +23,28 @@
 <a href="learn/">中英文课程 · 三条学习路线</a><a href="learn-en/">English courses</a><a href="evaluation/">中文评估教程</a><a href="deep-dive/">AF3 models deep dive</a><a href="architecture/">AF3 架构逐模块</a><a href="server-guide/">Server 逐段伴读</a><a href="openfold3-guide/">OpenFold3 训练与数据</a><a href="model-walkthrough/">训练推理调用链</a><a href="runtime/">Seed · Recycle · GPU 执行</a><a href="training-audit/">训练开放度核验</a><a href="source/">OpenFold3 源码</a><a href="af3-source/">官方 AF3 源码</a>
 <a href="/digital-biology/workspace/">← Workspace</a></div></details>
 </header>
-<noscript>互动图表和三维结构需要启用 JavaScript。</noscript>
+<noscript><p class="static-noscript">当前显示可直接阅读的结果快照；筛选、三维旋转和预算滑块需要JavaScript。课程与原始来源链接不受影响。</p></noscript>
 <main>
 <section id="compare" class="tab-panel active">
 <div class="pair-heading"><div><p class="eyebrow">01 &nbsp; / &nbsp; PAIRED BENCHMARKS</p><h1>多测一个模型，能多覆盖多少目标？</h1></div><button class="story" id="rna-story">看一组同分案例 &nbsp; ↗</button></div>
+<!-- static:benchmark -->
+<section id="static-overview" class="static-snapshot" aria-label="基准结果与阅读入口">
+<p class="snapshot-meta">数据核查 <time datetime="2027-01-01">2027-01-01</time> · Arena更新 2026-12-25 · 本地结果快照，未重新运行模型</p>
+<h2>先看分母，再看第二个模型增加了什么</h2>
+<p>在共享MSA、DockQ ≥ 0.49的 277 个共同目标中，OFold-High与OpenDDE-v2共同达标 84 个，仅前者达标 40 个，仅后者达标 36 个，均未达标 117 个。加入第二模型的事后并集是 160/277；它不等于部署时已能选出正确模型的成功率。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="CoFold Arena · 共享MSA · 默认前五"><table><caption>CoFold Arena · 共享MSA · 默认前五</caption><thead><tr><th scope="col">模型 / 家族代表</th><th scope="col">平均 DockQ</th><th scope="col">目标数</th><th scope="col">DockQ ≥ 0.49</th></tr></thead><tbody><tr><th scope="row">OFold-High</th><td>0.3964</td><td>277</td><td>44.8%</td></tr><tr><th scope="row">OpenDDE-v2</th><td>0.3869</td><td>277</td><td>43.3%</td></tr><tr><th scope="row">Mol-1</th><td>0.3488</td><td>277</td><td>37.5%</td></tr><tr><th scope="row">Promera-2</th><td>0.3215</td><td>277</td><td>33.9%</td></tr><tr><th scope="row">ESMFold2</th><td>0.2582</td><td>277</td><td>28.9%</td></tr></tbody></table></div>
+<p>榜单按模型家族取代表，窗口为 2025-07-01—2026-12-25。各模型训练截止、输入处理与缺测情况仍需分开检查。<a href="https://cofoldarena.ai/methodology">Arena原始方法</a> · <a href="data/arena.json">本页JSON快照</a></p>
+<h3>FoldBench的六种任务不能混成一个分数</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="FoldBench v1 · 五模型共同可评分子集"><table><caption>FoldBench v1 · 五模型共同可评分子集</caption><thead><tr><th scope="col">任务</th><th scope="col">共同可评分界面</th><th scope="col">阈值</th></tr></thead><tbody><tr><th scope="row">蛋白–蛋白</th><td>237</td><td>DockQ ≥ 0.23</td></tr><tr><th scope="row">抗体–抗原</th><td>160</td><td>DockQ ≥ 0.23</td></tr><tr><th scope="row">蛋白–配体</th><td>441</td><td>LRMSD &lt; 2 Å 且 lDDT-PLI &gt; 0.8</td></tr><tr><th scope="row">蛋白–肽</th><td>35</td><td>DockQ ≥ 0.23</td></tr><tr><th scope="row">蛋白–DNA</th><td>274</td><td>DockQ ≥ 0.23</td></tr><tr><th scope="row">蛋白–RNA</th><td>46</td><td>DockQ ≥ 0.23</td></tr></tbody></table></div>
+<p>每条记录为一个界面。同一组装体可含多个界面。 配对只保留共同可评分界面，可能偏向容易评分的案例；论文版本、输入与指标均不与Arena直接混合。<a href="https://doi.org/10.1038/s41467-025-67127-3">原论文与补充材料</a> · <a href="data/foldbench.json">逐任务结果快照</a></p>
+<h3>结构与采样预算</h3>
+<p>结构库收录 10 个实验坐标案例，核查日期 2027-01-01；不是模型预测成功案例集。<a href="https://www.rcsb.org/structure/1CKA">1CKA 线性肽</a> · <a href="https://www.rcsb.org/structure/3PTB">3PTB 小分子</a> · <a href="https://www.rcsb.org/structure/1CWA">1CWA 环肽</a> · <a href="https://www.rcsb.org/structure/1LMB">1LMB 蛋白 · DNA</a> · <a href="https://www.rcsb.org/structure/2PTC">2PTC 蛋白复合物</a> · <a href="https://www.rcsb.org/structure/9LAD">9LAD 单域抗体</a> · <a href="https://www.rcsb.org/structure/9PUO">9PUO Fab · 瘦素</a> · <a href="https://www.rcsb.org/structure/9PI9">9PI9 Fab · TROP2</a> · <a href="https://www.rcsb.org/structure/9GVN">9GVN Fab · IL-5</a> · <a href="https://www.rcsb.org/structure/8VTD">8VTD Fab · TIGIT</a></p>
+<p>Seeds、每seed的diffusion samples与trunk passes是不同预算。默认5 seeds × 5 samples产生25个候选；按10次主干前向计数，共50次主干调用。官方AF3的10次额外recycles则是每seed 11次前向。这里计算调用次数，不推算未经实测的耗时与准确率。</p>
+<nav class="snapshot-reading" aria-label="中英文静态阅读入口"><a href="learn/">中文课程路线</a> <a href="learn-en/">English learning routes</a> <a href="evaluation/">评估方法与分母</a> <a href="evaluation-en/">Evaluation in English</a> <a href="source/">OpenFold3源码与注释</a> <a href="af3-source/">官方AF3源码与注释</a></nav>
+<p class="snapshot-meta">交互面板就绪后显示同一快照的筛选与逐例对比。脚本不可用或数据加载失败时，上述结果与阅读入口仍可使用。</p>
+</section>
 <div id="pair-error" role="alert" hidden></div>
+<!-- /static:benchmark -->
 <div id="pair-shell" hidden>
 <section id="leaderboard" aria-label="CoFold Arena 官方默认前五">
 <div class="ranking-info"><strong>CoFold Arena · Top 5</strong><span id="ranking-meta"></span><button id="ranking-export" class="text-button">下载榜单 ↓</button></div>

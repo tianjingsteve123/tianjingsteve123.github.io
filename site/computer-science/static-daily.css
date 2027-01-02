@@ -1,0 +1,18 @@
+/* The published edition remains usable before JavaScript and on fetch failure. */
+.static-stamp { margin:0 0 14px; color:var(--sub); font-size:14px }
+.static-projects { position:static; display:flex; flex-wrap:wrap; gap:10px 20px; margin:24px 0 }
+.static-projects a { min-height:44px; display:inline-flex; align-items:center; gap:10px }
+.static-projects span { color:var(--sub); font-size:13px }
+[data-static-day] > .project { margin:32px 0 }
+[data-static-day] .event { max-width:100%; margin:18px 0; padding:20px 0; border-bottom:1px solid var(--line) }
+[data-static-day] .event p { margin-top:12px; max-width:70em }
+[data-static-day] .interpretation { white-space:pre-line }
+.static-table { overflow-x:auto; max-width:100%; border:1px solid var(--line); border-radius:6px; margin:18px 0 }
+.static-table table { border-collapse:collapse; width:100%; min-width:340px; font-size:14px }
+.static-table caption { text-align:left; padding:12px; font-weight:600; color:var(--sub) }
+.static-table th,.static-table td { padding:9px 12px; border-top:1px solid var(--line); text-align:left; vertical-align:top }
+.static-table thead th { background:#edf2fa }
+.static-table td { font-variant-numeric:tabular-nums; white-space:nowrap }
+.brief-status { border-left:3px solid var(--blue); padding:12px 16px; margin:18px 0; background:#edf2fa }
+.brief-status button { margin-left:12px }
+.static-reading { border-top:1px solid var(--line); padding-top:18px }

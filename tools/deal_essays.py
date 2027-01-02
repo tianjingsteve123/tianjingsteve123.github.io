@@ -135,7 +135,7 @@ def _section(item):
     if item.get("rank"):
         blocks.append('<a class="back-to-index" href="#clinical-index">Back to the ten drugs ↑</a>')
     return (f'<section id="{item["id"]}" tabindex="-1"><h2>{escape(item["title"])}</h2>'
-            + "".join(blocks) + f'<div class="essay-refs" role="group" aria-label="Sources">{refs}</div></section>')
+            + "".join(blocks) + f'<p class="essay-note">Sources</p><div class="essay-refs" role="group" aria-label="Sources">{refs}</div></section>')
 
 
 def article(row):
